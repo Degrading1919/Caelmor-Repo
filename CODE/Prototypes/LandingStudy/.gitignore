@@ -1,0 +1,10 @@
+.work/
+node_modules/
+**/bin/
+**/obj/
+native/.godot/
+native/*.uid
+native/*.import
+native/*.glb
+native/*.png
+native/*.csv

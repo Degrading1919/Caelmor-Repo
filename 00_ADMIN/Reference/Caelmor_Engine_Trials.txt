@@ -1,0 +1,183 @@
+net
+http://127.0.0.1:8950/
+start {
+  tick: 36,
+  id: 2,
+  players: [ [ 1, -1.5, 8 ], [ 2, -1.5, 8 ] ],
+  note: 'Find the clerk'
+}
+clicked {
+  tick: 42,
+  id: 2,
+  players: [ [ 1, -1.5, 8 ], [ 2, -1, 9 ] ],
+  note: 'Arrived'
+}
+1.5 2 [{"tick":47,"id":2,"players":[[1,-1.5,8],[2,-1,9]],"note":"Blocked"},{"tick":47,"id":1,"players":[[1,-1.5,8],[2,-1,9]],"note":"Find the clerk"}]
+-1.5 0 [{"tick":80,"id":2,"players":[[1,-1.5,8],[2,-1.5,0]],"note":"Arrived"},{"tick":80,"id":1,"players":[[1,-1.5,8],[2,-1.5,0]],"note":"Find the clerk"}]
+2.5 4 [{"tick":125,"id":2,"players":[[1,-1.5,8],[2,2.5,4]],"note":"Arrived"},{"tick":125,"id":1,"players":[[1,-1.5,8],[2,2.5,4]],"note":"Find the clerk"}]
+inspect [{"tick":130,"id":2,"players":[[1,-1.5,8],[2,2.5,4]],"note":"Clerk: two dry sacks recorded"},{"tick":130,"id":1,"players":[[1,-1.5,8],[2,2.5,4]],"note":"Find the clerk"}]
+ticks=220 peak=2 payload=14222 paths=4 missed=0 max_finish_lag_ms=58.92
+netG
+http://127.0.0.1:8950/
+start {
+  tick: 35,
+  id: 2,
+  players: [ [ 1, -1.5, 8 ], [ 2, -1.5, 8 ] ],
+  note: 'Find the clerk'
+}
+clicked {
+  tick: 41,
+  id: 2,
+  players: [ [ 1, -1.5, 8 ], [ 2, -1, 9 ] ],
+  note: 'Arrived'
+}
+1.5 2 [{"tick":46,"id":2,"players":[[1,-1.5,8],[2,-1,9]],"note":"Blocked"},{"tick":46,"id":1,"players":[[1,-1.5,8],[2,-1,9]],"note":"Find the clerk"}]
+-1.5 0 [{"tick":78,"id":2,"players":[[1,-1.5,8],[2,-1.5,0]],"note":"Arrived"},{"tick":78,"id":1,"players":[[1,-1.5,8],[2,-1.5,0]],"note":"Find the clerk"}]
+2.5 4 [{"tick":123,"id":2,"players":[[1,-1.5,8],[2,2.5,4]],"note":"Arrived"},{"tick":123,"id":1,"players":[[1,-1.5,8],[2,2.5,4]],"note":"Find the clerk"}]
+inspect [{"tick":129,"id":2,"players":[[1,-1.5,8],[2,2.5,4]],"note":"Clerk: two dry sacks recorded"},{"tick":129,"id":1,"players":[[1,-1.5,8],[2,2.5,4]],"note":"Find the clerk"}]
+Godot Engine v4.8.stable.mono.official.6b1d9928d - https://godotengine.org
+ticks=220 peak=2 payload=14001 paths=4 missed=0 max_finish_lag_ms=40.65
+nclient
+Godot Engine v4.8.stable.mono.official.6b1d9928d - https://godotengine.org
+OpenGL API 3.3.0 NVIDIA 617.42 - Compatibility - Using Device: NVIDIA - NVIDIA GeForce RTX 5070 Laptop GPU
+import nodes 5
+terrain instances 1
+MultiMesh 2800
+frame 0 (-1.5, 0.95379794, 8) Find the clerk
+frame 10 (-1.5, 1.1527945, 3) Walking
+frame 20 (-1.5, 1.261085, 0) Arrived
+frame 30 (-0.5, 1.261085, 1.5) Walking
+frame 40 (2.5, 0.93568957, 3.5) Walking
+frame 50 (2.5, 0.9243485, 4) Arrived
+frame 60 (2.5, 0.9243485, 4) Clerk: two dry sacks recorded
+nHost
+Godot Engine v4.8.stable.mono.official.6b1d9928d - https://godotengine.org
+ticks=190 peak=1 payload=3813 paths=2 missed=0 max_finish_lag_ms=35.81
+draw2
+Godot Engine v4.8.stable.mono.official.6b1d9928d - https://godotengine.org
+OpenGL API 3.3.0 NVIDIA 617.42 - Compatibility - Using Device: NVIDIA - NVIDIA GeForce RTX 5070 Laptop GPU
+import nodes 5
+native median=0.8425 p95=2.8822 max=3.3601 rss=287305728 draws=20
+disk
+disk write_ms=7.4665/9.3796 read_ms=0.2901/0.4754
+CAELMOR_GAMEPLAY_CHECKS_PASSED: authority, click paths, obstacle avoidance, retarget, invalid/unreachable destinations, cancellation, normalized movement, walk/sprint, lifecycle, residency, reach, target, LOS, collision, committed events
+CAELMOR_LOWMARK_PASSED: real host commands, connected NavMesh hubs, True Line, Bank Walk and Flood Kitchen completion, melee/dodge, flock scatter/noncombat recovery, closed nesting ground, tagged meals, quiet water state, hazards/validated push, repeatable economy, disk restore and lifecycle gates
+CAELMOR_SMOKE_PASSED: deterministic gameplay assertions and live 10Hz scheduler (11 ticks in 1.151 seconds)
+No valid Unity Editor license found. Please activate your license.
+Exiting without the bug reporter. Application will terminate with return code 198
+CHECK site 5 4128 0 0 0
+CHECK shelter 4 2808 0 0 0
+CHECK pier 3 864 0 0 0
+CHECK pallet 3 660 0 0 0
+CHECK terrain 1 9216 0 0 0
+CHECK foliage 2800 22400 0 0 0
+RESULT frame0 4fd6f5a485d79db325f478a3a6c13d0f220f2231fcec685aa0630ba2ee686745 0.02827939996495843
+RESULT frame1 4fd6f5a485d79db325f478a3a6c13d0f220f2231fcec685aa0630ba2ee686745 0.0374157999176532
+PASS 26.B2.1_OwnershipEnforced
+PASS 26.B2.2_AtomicMutations
+PASS 26.B2.3_IdempotentOperations
+PASS 26.B2.4_NoMidTickMutation
+PASS 26.B2.5_DeterministicOrdering
+PASS Scenario 1 — Combat Executes Only During Simulation Execution
+PASS Scenario 2 — Ineligible Entities Cannot Participate
+PASS Scenario 3 — Deterministic Resolution Under Identical Inputs
+PASS Scenario 4 — No Mid-Tick Eligibility Or Lifecycle Mutation
+PASS Scenario 5 — Bounded Intent Throughput And Ordering
+PASS Scenario 6 — Drained Combat Events Preserve Payload And Bounds
+PASS Scenario 7 — Canonical Replication Payload Reaches Presentation
+PASS Scenario 1 — NPCs only simulated when Active
+PASS Scenario 2 — Activation requires zone residency
+PASS Scenario 3 — NPCs cannot have multiple zone residencies
+PASS Scenario 4 — State changes are rejected mid-tick
+PASS Scenario 5 — Deterministic ordering for NPC iteration
+PASS Scenario 6 — Spawn/despawn transitions are explicit and safe
+PASS Scenario 1 — Successful Onboarding
+PASS Scenario 2 — Identity Binding Failure
+PASS Scenario 3 — Zone Attachment Failure
+PASS Scenario 4 — Duplicate / In-Flight Onboarding
+PASS Scenario 5 — Duplicate Rejection Cannot Poison Successful Onboarding
+PASS Scenario 6 — Concurrent Handoff Success Authorizes Exactly Once
+PASS Scenario 1 — Successful Server Binding
+PASS Scenario 2 — Idempotent Rebind
+PASS Scenario 3 — Client-Provided PlayerId Rejection
+PASS Scenario 4 — Client-Provided SaveId / Binding Token Rejection
+PASS Scenario 1 — Restore Gates Activation, Residency, And Simulation
+PASS Scenario 2 — Restore Rejected Mid-Tick
+PASS Scenario 3 — Idempotent Restore Requests
+PASS Scenario 4 — Failed Restore Prevents Activation
+PASS Scenario 1 — Activation Requires Residency
+PASS Scenario 2 — Simulation Eligibility Only While Active
+PASS Scenario 3 — Invalid Transitions Fail Deterministically
+PASS Scenario 4 — Idempotent Transitions Hold Invariants
+PASS Scenario 5 — Mutation Forbidden Mid-Tick
+PASS Scenario 6 — Simulation Revoked Before Suspend Or Deactivate
+PASS Scenario 1 — Successful Player Creation
+PASS Scenario 2 — Idempotent Creation
+PASS Scenario 3 — Invalid PlayerId Rejection
+PASS Scenario 4 — Deterministic Destruction
+PASS Scenario 1 — Deterministic Progression
+PASS Scenario 2 — Invalid Transitions Rejected
+PASS Scenario 3 — Mid-Tick Mutation Blocked
+PASS Scenario 4 — Lifecycle Eligibility Required
+PASS Scenario 5 — Three-State Lifecycle Only (Inactive, Active, Completed)
+PASS Scenario 1 — Snapshots Reflect Committed State
+PASS Scenario 2 — No Mid-Tick Snapshots
+PASS Scenario 3 — Eligibility Enforced
+PASS Scenario 4 — Deterministic Snapshot Contents
+PASS Scenario 5 — Outbound Send Pump Drains Snapshots
+PASS Scenario 6 — Lifecycle Mailbox Applies Disconnect On Tick
+PASS Scenario 7 — Runtime pipeline fails fast when hooks are missing
+PASS Scenario 8 — Fingerprints Change With State Mutation
+PASS Scenario 9 — Deferred Delivery Keeps Its Stamped Committed State
+PASS Scenario 10 — Optional Combat Composition Keeps Configured Wiring Guards
+PASS transport_inbound_pump_end_to_end
+PASS authoritative_command_consume_tick_hook
+PASS Scenario 1 — Tick Phases Execute In Order
+PASS Scenario 2 — Eligibility Evaluated Pre-Tick Only
+PASS Scenario 3 — Mid-Tick Eligibility Change Rejected
+PASS Scenario 4 — Deterministic Execution Order
+PASS Scenario 5 — Non-Eligible Entities Are Excluded
+PASS Scenario 6 — No Side Effects Escape Tick Boundary
+PASS Scenario 7 — Persistence completions applied on tick
+PASS Scenario 1 — Attachments Are Accepted Once
+PASS Scenario 2 — Attach Rejected When Already Resident
+PASS Scenario 3 — Detach Is Idempotent And Safe
+PASS Scenario 4 — Non-Resident Reporting
+PASS Scenario 5 — Invalid Operations Leave No State
+PASS Scenario 6 — Detach With Mismatched Zone Is Rejected
+PASS 1.1_atomic_inventory_grant_persistence
+PASS 1.2_deterministic_inventory_mutation_ordering
+PASS 2.1_node_depletion_persistence_across_save
+PASS 2.2_node_respawn_determinism_after_load
+PASS 3.1_crafting_commit_integrity_on_disconnect
+PASS 3.2_crafting_rejection_persistence
+PASS 4.1_simultaneous_node_interaction_resolution
+PASS 4.2_contention_persistence_after_save
+PASS 5.1_mid_tick_disconnect_safety
+PASS 5.2_session_resume_without_replay
+PASS 6.1_cross_tick_action_ordering
+PASS 6.2_save_request_during_active_tick
+PASS economy_real_mutation_checkpoint_and_hydration
+PASS validation_suite_coverage
+PASS headless_in_process_transport_proof
+PASS inventory_repeated_keys_are_atomic
+PASS inventory_invalid_restore_preserves_state
+PASS gameplay_phase_authority_and_visibility
+PASS true_line_full_optional_evidence_and_repeatable_economy
+PASS true_line_guaranteed_proof_without_optional_leads
+PASS true_line_rivercrew_evidence_choice
+PASS gameplay_interruptions_and_corrupt_restore
+PASS true_line_carry_reload_recovery
+PASS bank_walk_keep_bank_and_hazard_restore
+PASS bank_walk_cut_bank_branch
+PASS bank_walk_build_landing_branch
+PASS flood_kitchen_crew_crate_route
+PASS flood_kitchen_family_wood_route
+PASS flood_kitchen_own_food_accepts_other_cooked_item
+PASS flock_warning_closed_ground_and_recovery_authority
+PASS kitchen_missing_inputs_and_replenishment
+PASS tagged_recipe_overlap_is_one_atomic_transaction
+PASS kitchen_generic_production_progress_and_atomic_overflow
+Validation: 105 passed, 0 failed.
+Executed 72 registered scenarios in 13 suites plus focused regressions and the threaded transport proof.
+Also executed all 12 injected Stage 9 economy/save/restore scenarios using cloned in-memory storage. The gameplay integration checks additionally execute real atomic disk checkpoint writes and validated reads.
