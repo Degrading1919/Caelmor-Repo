@@ -1,0 +1,22 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><link rel="icon" href="data:,"><title>Whisperflow Landing · Caelmor</title>
+<meta name="viewport" content="width=device-width, initial-scale=1"><style>
+*{box-sizing:border-box}body{margin:0;overflow:hidden;color:#f5e5c3;background:#1b231e;font:16px Georgia,serif;user-select:none}
+canvas{display:block;touch-action:none}#hud{position:absolute;inset:0;pointer-events:none;text-shadow:0 2px 4px #0e1210}
+header,nav,aside,#info{position:absolute;background:linear-gradient(120deg,#1c211ff2,#252821da);border:1px solid #ae9165;outline:2px solid #26241caa;box-shadow:0 4px 18px #12161245}
+header{top:21px;left:22px;padding:11px 24px 13px 18px;border-radius:2px 16px 2px 2px}
+small{display:block;font:600 10px system-ui;letter-spacing:.21em;color:#d7b87e;text-transform:uppercase}
+#place{font-size:21px;line-height:1.5}nav{right:22px;top:21px;pointer-events:auto;display:flex}
+button{font:15px Georgia;color:inherit;cursor:pointer;background:transparent;border:0;padding:12px 16px}
+button:hover,button:focus{background:#7d694c}
+aside{bottom:17px;left:50%;transform:translateX(-50%);padding:10px 20px;max-width:95%;width:max-content;font:13px system-ui;text-align:center}
+#info{bottom:81px;left:50%;transform:translateX(-50%);padding:16px 23px;text-align:center;width:min(440px,90%);line-height:1.45}
+#info small{margin-bottom:8px}#list{position:absolute;right:22px;top:69px;pointer-events:auto;background:#20251fee;border:1px solid #9b835f}
+#list button{display:block;width:100%;text-align:left}#loading{position:absolute;top:47%;width:100%;text-align:center;letter-spacing:.1em}
+@media(max-width:650px){header{left:7px;top:8px;padding:7px}nav{right:7px;top:8px}button{font-size:13px;padding:10px}#place{font-size:15px}}
+</style>
+<script type=importmap>{"imports":{"three":"./node_modules/three/build/three.module.js","three/addons/":"./node_modules/three/examples/jsm/"}}</script></head>
+<body><div id="loading">Whisperflow Landing · Lowmark Vale</div>
+<div id="hud" hidden><header><small>Caelmor &nbsp; ✦ &nbsp; Lowmark Vale</small><div id="place">Whisperflow Landing</div></header>
+<nav><button id="map">Explore ▾</button><button id="tour">Overview</button><button id="help">?</button></nav>
+<div id="list" hidden></div><div id="info" hidden></div><aside id="tips">Click to walk &nbsp; · &nbsp; Drag to orbit &nbsp; · &nbsp; Scroll to zoom &nbsp; · &nbsp; E to inspect &nbsp; · &nbsp; H hides the interface</aside></div>
+<script type=module src="./world.js"></script></body></html>

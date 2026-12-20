@@ -1,0 +1,40 @@
+{
+  "source": {
+    "bounds": [
+      -25.1595,
+      -1.39,
+      -24.7625,
+      23.7302,
+      7.2578,
+      8.9287
+    ],
+    "meshes": 34,
+    "triangles": 93328,
+    "materials": 14,
+    "vertexColored": 31,
+    "uv": 34,
+    "maps": 9
+  },
+  "return": {
+    "bounds": [
+      -25.1595,
+      -1.39,
+      -24.7625,
+      23.7302,
+      7.2578,
+      8.9287
+    ],
+    "meshes": 34,
+    "triangles": 93328,
+    "materials": 14,
+    "vertexColored": 31,
+    "uv": 34,
+    "maps": 9
+  },
+  "bytes": 14381760,
+  "errors": 0,
+  "warnings": 0,
+  "diagnostics": [
+    "UNUSED_OBJECT"
+  ]
+}

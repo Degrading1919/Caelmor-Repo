@@ -1,0 +1,305 @@
+{
+  "runs": [
+    {
+      "mode": "full",
+      "device": "ANGLE (AMD, AMD Radeon 780M Graphics (0x00001900) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0",
+      "loadToProbeMs": 4152,
+      "startVisits": [
+        [
+          "The crossing",
+          true
+        ],
+        [
+          "The waiting carts",
+          true
+        ],
+        [
+          "Crew fire",
+          true
+        ],
+        [
+          "The marker bank",
+          true
+        ],
+        [
+          "Ferry steps",
+          true
+        ],
+        [
+          "The drowned pier",
+          true
+        ],
+        [
+          "Grain holding shed",
+          true
+        ],
+        [
+          "High landing",
+          true
+        ],
+        [
+          "Reed walk",
+          true
+        ],
+        [
+          "The old footing",
+          true
+        ],
+        [
+          "Brookhollow road",
+          true
+        ],
+        [
+          "Renewal coppice",
+          true
+        ]
+      ],
+      "runs": [
+        {
+          "view": "Overview",
+          "median": 12.1,
+          "p95": 18.1,
+          "worst": 18.5,
+          "fps": 90.6,
+          "calls": [
+            388,
+            1067
+          ],
+          "triangles": [
+            973889,
+            2486665
+          ],
+          "textures": 27,
+          "jsHeap": 322000000
+        },
+        {
+          "view": "The crossing",
+          "median": 11.9,
+          "p95": 12.3,
+          "worst": 18.3,
+          "fps": 103.7,
+          "calls": [
+            268,
+            858
+          ],
+          "triangles": [
+            941169,
+            2422341
+          ],
+          "textures": 27,
+          "jsHeap": 322000000
+        },
+        {
+          "view": "Ferry steps",
+          "median": 6.1,
+          "p95": 6.3,
+          "worst": 18,
+          "fps": 155.52,
+          "calls": [
+            52,
+            382
+          ],
+          "triangles": [
+            802457,
+            2139511
+          ],
+          "textures": 27,
+          "jsHeap": 322000000
+        },
+        {
+          "view": "Crew fire",
+          "median": 11.9,
+          "p95": 18.1,
+          "worst": 18.3,
+          "fps": 102.42,
+          "calls": [
+            302,
+            922
+          ],
+          "triangles": [
+            929545,
+            2415787
+          ],
+          "textures": 27,
+          "jsHeap": 322000000
+        }
+      ],
+      "meshCount": 359,
+      "geometries": 359,
+      "geometryBufferBytes": 99419736,
+      "materials": 47,
+      "mapCount": 19,
+      "mapPixels": 3309568,
+      "sceneTriangles": 978989,
+      "inMotion": {
+        "frames": 373,
+        "elapsedMs": 2802.1000000000004,
+        "fps": 133,
+        "median": 6.100000000000364,
+        "p95": 12.200000000000728,
+        "worst": 12.400000000001455
+      },
+      "inputs": {
+        "st": [
+          -3.7,
+          0.36605858239301164,
+          -2
+        ],
+        "end": [
+          -4.172553633396028,
+          0.5260433874997597,
+          -3.3694895194928636
+        ],
+        "afterKeyboard": [
+          -2.831871187659654,
+          0.5207751283717261,
+          -2.8571851835807665
+        ],
+        "info": "THE CROSSING\nA pin cuts through the chalk. The clean paper claims the crossing is open."
+      }
+    },
+    {
+      "mode": "simple",
+      "device": "ANGLE (AMD, AMD Radeon 780M Graphics (0x00001900) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0",
+      "loadToProbeMs": 3065,
+      "startVisits": [
+        [
+          "The crossing",
+          true
+        ],
+        [
+          "The waiting carts",
+          true
+        ],
+        [
+          "Crew fire",
+          true
+        ],
+        [
+          "The marker bank",
+          true
+        ],
+        [
+          "Ferry steps",
+          true
+        ],
+        [
+          "The drowned pier",
+          true
+        ],
+        [
+          "Grain holding shed",
+          true
+        ],
+        [
+          "High landing",
+          true
+        ],
+        [
+          "Reed walk",
+          true
+        ],
+        [
+          "The old footing",
+          true
+        ],
+        [
+          "Brookhollow road",
+          true
+        ],
+        [
+          "Renewal coppice",
+          true
+        ]
+      ],
+      "runs": [
+        {
+          "view": "Overview",
+          "median": 12.1,
+          "p95": 18.2,
+          "worst": 24.5,
+          "fps": 84.56,
+          "calls": [
+            387,
+            1066
+          ],
+          "triangles": [
+            973887,
+            2486663
+          ],
+          "textures": 25,
+          "jsHeap": 322000000
+        },
+        {
+          "view": "The crossing",
+          "median": 11.9,
+          "p95": 12.4,
+          "worst": 18.4,
+          "fps": 101.15,
+          "calls": [
+            267,
+            857
+          ],
+          "triangles": [
+            941167,
+            2422339
+          ],
+          "textures": 25,
+          "jsHeap": 322000000
+        },
+        {
+          "view": "Ferry steps",
+          "median": 6.1,
+          "p95": 6.4,
+          "worst": 12.1,
+          "fps": 158.53,
+          "calls": [
+            51,
+            381
+          ],
+          "triangles": [
+            802455,
+            2139509
+          ],
+          "textures": 25,
+          "jsHeap": 322000000
+        },
+        {
+          "view": "Crew fire",
+          "median": 12,
+          "p95": 18.1,
+          "worst": 23.9,
+          "fps": 94.21,
+          "calls": [
+            300,
+            921
+          ],
+          "triangles": [
+            929467,
+            2415785
+          ],
+          "textures": 25,
+          "jsHeap": 322000000
+        }
+      ],
+      "meshCount": 359,
+      "geometries": 359,
+      "geometryBufferBytes": 99419736,
+      "materials": 47,
+      "mapCount": 19,
+      "mapPixels": 3309568,
+      "sceneTriangles": 978989,
+      "inMotion": {
+        "frames": 367,
+        "elapsedMs": 2808.3,
+        "fps": 131,
+        "median": 6.100000000000364,
+        "p95": 12.299999999999272,
+        "worst": 18.300000000000182
+      }
+    }
+  ],
+  "errors": []
+}
