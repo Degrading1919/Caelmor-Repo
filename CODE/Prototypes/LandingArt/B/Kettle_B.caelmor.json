@@ -1,0 +1,121 @@
+{
+  "format": "CaelmorBuildingExport",
+  "version": 1,
+  "generator_version": "LandingArt",
+  "functional_program": null,
+  "settings": {},
+  "architecture": "LandingArtTrial",
+  "construction_zones": [],
+  "source_validation": {
+    "valid": true,
+    "scope": "Static study source geometry and GLB structure only",
+    "units": "metres",
+    "objects": 6,
+    "source_triangles": 3872
+  },
+  "source_geometry_hash": "6d09d919644d5531dddfa5db4a59d83d37311317beaa375341d44b4e9de8f9d4",
+  "has_protected_buffers": false,
+  "protected_buffer_count": 0,
+  "units": "metres",
+  "up_axis": "Y",
+  "collision": {
+    "file": "Kettle_B.collision.glb",
+    "object_count": 2,
+    "note": "Simplified gameplay solids. No overhead clearance or camera mesh."
+  },
+  "anchor": {
+    "name": "Kettle_B_Anchor",
+    "location": [
+      0,
+      0,
+      0
+    ],
+    "rotation_euler": [
+      0,
+      0,
+      0
+    ],
+    "scale": [
+      1,
+      1,
+      1
+    ]
+  },
+  "layers": [
+    "Body"
+  ],
+  "objects": [
+    {
+      "name": "Body_D_Char",
+      "layer": "Body",
+      "material": "D_Char",
+      "semantic": "Body",
+      "world_zone": "main",
+      "protected": false,
+      "structural_role": "Body",
+      "functional_role": "",
+      "roof_envelope": null,
+      "support_surface": null
+    },
+    {
+      "name": "Body_D_Flax",
+      "layer": "Body",
+      "material": "D_Flax",
+      "semantic": "Body",
+      "world_zone": "main",
+      "protected": false,
+      "structural_role": "Body",
+      "functional_role": "",
+      "roof_envelope": null,
+      "support_surface": null
+    },
+    {
+      "name": "Body_D_Iron",
+      "layer": "Body",
+      "material": "D_Iron",
+      "semantic": "Body",
+      "world_zone": "main",
+      "protected": false,
+      "structural_role": "Body",
+      "functional_role": "",
+      "roof_envelope": null,
+      "support_surface": null
+    },
+    {
+      "name": "Body_D_Oak",
+      "layer": "Body",
+      "material": "D_Oak",
+      "semantic": "Body",
+      "world_zone": "main",
+      "protected": false,
+      "structural_role": "Body",
+      "functional_role": "",
+      "roof_envelope": null,
+      "support_surface": null
+    },
+    {
+      "name": "Body_D_Stone",
+      "layer": "Body",
+      "material": "D_Stone",
+      "semantic": "Body",
+      "world_zone": "main",
+      "protected": false,
+      "structural_role": "Body",
+      "functional_role": "",
+      "roof_envelope": null,
+      "support_surface": null
+    },
+    {
+      "name": "Body_D_Tar",
+      "layer": "Body",
+      "material": "D_Tar",
+      "semantic": "Body",
+      "world_zone": "main",
+      "protected": false,
+      "structural_role": "Body",
+      "functional_role": "",
+      "roof_envelope": null,
+      "support_surface": null
+    }
+  ]
+}

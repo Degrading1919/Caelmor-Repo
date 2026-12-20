@@ -1,0 +1,123 @@
+== Three timed builds per workflow including protected-edit hashes. Third run includes baseline and edited GLB checks before the workbench seam fix. ==
+AUTHOR A 0.3947351999813691 98 15102
+B geometry 1795 [ -5.087739180858435, -4.625151210864938, -0.548859715461731 ] [ 5.032737493257462, 3.4645000026226045, 5.864469824520729 ]
+Three build, traverse and write ms 165.0156
+AUTHOR B 0.3342821999685839 104 16807
+B geometry 49 [ -0.7550824284553528, -0.727911651134491, -0.1634770780801773 ] [ 0.7550824284553528, 0.8642157316207886, 2.0953493118286133 ]
+AUTHOR B 0.18716239999048412 10 1906
+KETTLE A 0.2190415000077337
+B geometry 32 [ -4.370000004768372, -4.625151210864938, -0.26637402141478256 ] [ 0.6099999976158144, 1.644999885559082, 1.4400000047683714 ]
+Three build, traverse and write ms 11.5364
+PATCH B 6 entry objects 93 protected aca8de0bb037ede9fed25a200e468c6aa00bae1a215b8889bad7175631ee49aa
+EDIT B 0.629712300025858
+PATCH A 6 entry objects 88 protected 5680d5c279b1dc72fefebd303d468d83ef36aea06fdaefb03322207a847cf206
+EDIT A 0.5571252999361604
+B geometry 1795 [ -5.087739180858435, -4.625151210864938, -0.548859715461731 ] [ 5.032737493257462, 3.4645000026226045, 5.864469824520729 ]
+Three build, traverse and write ms 134.89839999999998
+AUTHOR B 0.39780639996752143 104 16807
+AUTHOR A 0.27308009995613247 98 15102
+KETTLE A 0.1648841000860557
+B geometry 49 [ -0.7550824284553528, -0.727911651134491, -0.1634770780801773 ] [ 0.7550824284553528, 0.8642157316207886, 2.0953493118286133 ]
+AUTHOR B 0.20009649998974055 10 1906
+PATCH A 6 entry objects 88 protected 5680d5c279b1dc72fefebd303d468d83ef36aea06fdaefb03322207a847cf206
+EDIT A 0.4841525999363512
+B geometry 32 [ -4.370000004768372, -4.625151210864938, -0.26637402141478256 ] [ 0.6099999976158144, 1.644999885559082, 1.4400000047683714 ]
+Three build, traverse and write ms 11.519700000000007
+PATCH B 6 entry objects 93 protected aca8de0bb037ede9fed25a200e468c6aa00bae1a215b8889bad7175631ee49aa
+EDIT B 0.8687850000569597
+AUTHOR A 0.2707030000165105 98 15102
+B geometry 1795 [ -5.087739180858435, -4.625151210864938, -0.548859715461731 ] [ 5.032737493257462, 3.4645000026226045, 5.864469824520729 ]
+Three build, traverse and write ms 129.6429
+AUTHOR B 0.3634843999752775 104 16807
+B geometry 49 [ -0.7550824284553528, -0.727911651134491, -0.1634770780801773 ] [ 0.7550824284553528, 0.8642157316207886, 2.0953493118286133 ]
+AUTHOR B 0.16110600007232279 10 1906
+KETTLE A 0.16445049992762506
+PACKAGE Crew_A {'units': 'metres', 'objects': 21, 'source_triangles': 30152, 'clear_width_m': 1.716, 'threshold_center_x': -1.88} 9129432 1.737
+PACKAGE Kettle_A {'units': 'metres', 'objects': 6, 'source_triangles': 4110} 2022608 0.125
+PACKAGE Crew_B {'units': 'metres', 'objects': 21, 'source_triangles': 33388, 'clear_width_m': 1.723, 'threshold_center_x': -1.8795} 9501312 0.582
+PACKAGE Kettle_B {'units': 'metres', 'objects': 6, 'source_triangles': 3872} 1925620 0.123
+MESH Crew_A.glb 30152 0 0 0 {}
+ROUTE Crew_A.glb 9 clear 2 closed gaps 0 step 0.038
+MESH Crew_A.collision.glb 216 0 0 0 {}
+ROUTE Crew_A.collision.glb 9 clear 2 closed gaps 0 step 0.00638
+DELTA Crew_A 0.0368
+MESH Kettle_A.glb 4110 0 0 0 {}
+MESH Kettle_A.collision.glb 24 0 0 0 {}
+MESH Crew_B.glb 33388 0 0 0 {}
+ROUTE Crew_B.glb 9 clear 2 closed gaps 0 step 0.026
+MESH Crew_B.collision.glb 216 0 0 0 {}
+ROUTE Crew_B.collision.glb 9 clear 2 closed gaps 0 step 0.00638
+DELTA Crew_B 0.026
+MESH Kettle_B.glb 3872 0 0 0 {}
+MESH Kettle_B.collision.glb 24 0 0 0 {}
+B geometry 32 [ -4.370000004768372, -4.625151210864938, -0.26637402141478256 ] [ 0.6099999976158144, 1.644999885559082, 1.4400000047683714 ]
+Three build, traverse and write ms 11.810499999999998
+PATCH B 6 entry objects 93 protected aca8de0bb037ede9fed25a200e468c6aa00bae1a215b8889bad7175631ee49aa
+EDIT B 0.7836046000011265
+PATCH A 6 entry objects 88 protected 5680d5c279b1dc72fefebd303d468d83ef36aea06fdaefb03322207a847cf206
+EDIT A 0.48090480000246316
+PACKAGE Crew_A {'units': 'metres', 'objects': 21, 'source_triangles': 30152, 'clear_width_m': 2.196, 'threshold_center_x': -1.2} 9129076 1.128
+PACKAGE Kettle_A {'units': 'metres', 'objects': 6, 'source_triangles': 4110} 2022608 0.129
+PACKAGE Crew_B {'units': 'metres', 'objects': 21, 'source_triangles': 33388, 'clear_width_m': 2.203, 'threshold_center_x': -1.2005} 9500624 0.572
+PACKAGE Kettle_B {'units': 'metres', 'objects': 6, 'source_triangles': 3872} 1925620 0.124
+MESH Crew_A.glb 30152 0 0 0 {}
+ROUTE Crew_A.glb 9 clear 2 closed gaps 0 step 0.038
+MESH Crew_A.collision.glb 216 0 0 0 {}
+ROUTE Crew_A.collision.glb 9 clear 2 closed gaps 0 step 0.00638
+DELTA Crew_A 0.0368
+MESH Kettle_A.glb 4110 0 0 0 {}
+MESH Kettle_A.collision.glb 24 0 0 0 {}
+MESH Crew_B.glb 33388 0 0 0 {}
+ROUTE Crew_B.glb 9 clear 2 closed gaps 0 step 0.026
+MESH Crew_B.collision.glb 216 0 0 0 {}
+ROUTE Crew_B.collision.glb 9 clear 2 closed gaps 0 step 0.00638
+DELTA Crew_B 0.026
+MESH Kettle_B.glb 3872 0 0 0 {}
+MESH Kettle_B.collision.glb 24 0 0 0 {}
+unique maps 19
+== Extended side bay test before change (stopped on A) ==
+BAY A bench reached False support at x=.752 False
+== Final exports including 20 mm overlap ==
+PACKAGE Crew_A {'units': 'metres', 'objects': 21, 'source_triangles': 30152, 'clear_width_m': 2.196, 'threshold_center_x': -1.2} 9129076 1.314
+PACKAGE Kettle_A {'units': 'metres', 'objects': 6, 'source_triangles': 4110} 2022608 0.127
+PACKAGE Crew_B {'units': 'metres', 'objects': 21, 'source_triangles': 33388, 'clear_width_m': 2.203, 'threshold_center_x': -1.2005} 9500624 0.644
+PACKAGE Kettle_B {'units': 'metres', 'objects': 6, 'source_triangles': 3872} 1925620 0.132
+MESH Crew_A.glb 30152 0 0 0 {}
+ROUTE Crew_A.glb 9 clear 2 closed gaps 0 step 0.038
+MESH Crew_A.collision.glb 216 0 0 0 {}
+ROUTE Crew_A.collision.glb 9 clear 2 closed gaps 0 step 0.00638
+DELTA Crew_A 0.0368
+MESH Kettle_A.glb 4110 0 0 0 {}
+MESH Kettle_A.collision.glb 24 0 0 0 {}
+MESH Crew_B.glb 33388 0 0 0 {}
+ROUTE Crew_B.glb 9 clear 2 closed gaps 0 step 0.026
+MESH Crew_B.collision.glb 216 0 0 0 {}
+ROUTE Crew_B.collision.glb 9 clear 2 closed gaps 0 step 0.00638
+DELTA Crew_B 0.026
+MESH Kettle_B.glb 3872 0 0 0 {}
+MESH Kettle_B.collision.glb 24 0 0 0 {}
+BAY A bench reached True support at x=.752 True
+PATH A m 9.333 gate X -0.5 points 79 step 0.0499
+BAY B bench reached True support at x=.752 True
+PATH B m 9.333 gate X -0.5 points 79 step 0.0499
+A/Crew_A.glb,21,30152,72259,11,19,9129076,5451927,22369621,0,0
+UNUSED_MESH_TANGENT
+A/Crew_A.collision.glb,18,216,432,0,0,36824,0,0,0,0
+UNUSED_MESH_TANGENT,UNUSED_OBJECT
+A/Kettle_A.glb,6,4110,11326,6,10,2022608,1444836,6116693,0,0
+UNUSED_MESH_TANGENT
+A/Kettle_A.collision.glb,2,24,48,0,0,4424,0,0,0,0
+UNUSED_MESH_TANGENT,UNUSED_OBJECT
+B/Crew_B.glb,21,33388,79595,11,19,9500624,5451927,22369621,0,0
+UNUSED_MESH_TANGENT
+B/Crew_B.collision.glb,18,216,432,0,0,36824,0,0,0,0
+UNUSED_MESH_TANGENT,UNUSED_OBJECT
+B/Kettle_B.glb,6,3872,9335,6,10,1925620,1444836,6116693,0,0
+UNUSED_MESH_TANGENT
+B/Kettle_B.collision.glb,2,24,48,0,0,4424,0,0,0,0
+UNUSED_MESH_TANGENT,UNUSED_OBJECT
+unique maps 19
+== Unity 6000.5.5f1, Crew_A, final attempt ==
+[Licensing::Module] Error: 'com.unity.editor.headless' was not found.
+No valid Unity Editor license found. Please activate your license.
+Exiting without the bug reporter. Application will terminate with return code 198

@@ -1,0 +1,9 @@
+file,primitives,triangles,vertices,materials,images,file_bytes,packed_png_bytes,estimated_rgba8_mip_bytes,errors,warnings
+A/Crew_A.glb,21,30152,72259,11,19,9129076,5451927,22369621,0,0
+A/Crew_A.collision.glb,18,216,432,0,0,36824,0,0,0,0
+A/Kettle_A.glb,6,4110,11326,6,10,2022608,1444836,6116693,0,0
+A/Kettle_A.collision.glb,2,24,48,0,0,4424,0,0,0,0
+B/Crew_B.glb,21,33388,79595,11,19,9500624,5451927,22369621,0,0
+B/Crew_B.collision.glb,18,216,432,0,0,36824,0,0,0,0
+B/Kettle_B.glb,6,3872,9335,6,10,1925620,1444836,6116693,0,0
+B/Kettle_B.collision.glb,2,24,48,0,0,4424,0,0,0,0

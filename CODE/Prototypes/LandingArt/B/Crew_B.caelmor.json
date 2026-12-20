@@ -1,0 +1,305 @@
+{
+  "format": "CaelmorBuildingExport",
+  "version": 1,
+  "generator_version": "LandingArt",
+  "functional_program": null,
+  "settings": {},
+  "architecture": "LandingArtTrial",
+  "construction_zones": [],
+  "source_validation": {
+    "valid": true,
+    "scope": "Static study source geometry and GLB structure only",
+    "units": "metres",
+    "objects": 21,
+    "source_triangles": 33388,
+    "clear_width_m": 2.203,
+    "threshold_center_x": -1.2005
+  },
+  "source_geometry_hash": "134a7011b2647ab39303326bbe2949c6c674f89704c08a304c1d6c5882979737",
+  "has_protected_buffers": false,
+  "protected_buffer_count": 0,
+  "units": "metres",
+  "up_axis": "Y",
+  "collision": {
+    "file": "Crew_B.collision.glb",
+    "object_count": 18,
+    "note": "Simplified gameplay solids. No overhead clearance or camera mesh."
+  },
+  "anchor": {
+    "name": "Crew_B_Anchor",
+    "location": [
+      0,
+      0,
+      0
+    ],
+    "rotation_euler": [
+      0,
+      0,
+      0
+    ],
+    "scale": [
+      1,
+      1,
+      1
+    ]
+  },
+  "layers": [
+    "Body",
+    "Entry",
+    "Top"
+  ],
+  "objects": [
+    {
+      "name": "Body_D_Ash",
+      "layer": "Body",
+      "material": "D_Ash",
+      "semantic": "Body",
+      "world_zone": "main",
+      "protected": false,
+      "structural_role": "Body",
+      "functional_role": "",
+      "roof_envelope": null,
+      "support_surface": null
+    },
+    {
+      "name": "Body_D_Flax",
+      "layer": "Body",
+      "material": "D_Flax",
+      "semantic": "Body",
+      "world_zone": "main",
+      "protected": false,
+      "structural_role": "Body",
+      "functional_role": "",
+      "roof_envelope": null,
+      "support_surface": null
+    },
+    {
+      "name": "Body_D_Iron",
+      "layer": "Body",
+      "material": "D_Iron",
+      "semantic": "Body",
+      "world_zone": "main",
+      "protected": false,
+      "structural_role": "Body",
+      "functional_role": "",
+      "roof_envelope": null,
+      "support_surface": null
+    },
+    {
+      "name": "Body_D_Lime",
+      "layer": "Body",
+      "material": "D_Lime",
+      "semantic": "Body",
+      "world_zone": "main",
+      "protected": false,
+      "structural_role": "Body",
+      "functional_role": "",
+      "roof_envelope": null,
+      "support_surface": null
+    },
+    {
+      "name": "Body_D_Oak",
+      "layer": "Body",
+      "material": "D_Oak",
+      "semantic": "Body",
+      "world_zone": "main",
+      "protected": false,
+      "structural_role": "Body",
+      "functional_role": "",
+      "roof_envelope": null,
+      "support_surface": null
+    },
+    {
+      "name": "Body_D_Ochre",
+      "layer": "Body",
+      "material": "D_Ochre",
+      "semantic": "Body",
+      "world_zone": "main",
+      "protected": false,
+      "structural_role": "Body",
+      "functional_role": "",
+      "roof_envelope": null,
+      "support_surface": null
+    },
+    {
+      "name": "Body_D_Patch",
+      "layer": "Body",
+      "material": "D_Patch",
+      "semantic": "Body",
+      "world_zone": "main",
+      "protected": false,
+      "structural_role": "Body",
+      "functional_role": "",
+      "roof_envelope": null,
+      "support_surface": null
+    },
+    {
+      "name": "Body_D_Stone",
+      "layer": "Body",
+      "material": "D_Stone",
+      "semantic": "Body",
+      "world_zone": "main",
+      "protected": false,
+      "structural_role": "Body",
+      "functional_role": "",
+      "roof_envelope": null,
+      "support_surface": null
+    },
+    {
+      "name": "Body_D_Tar",
+      "layer": "Body",
+      "material": "D_Tar",
+      "semantic": "Body",
+      "world_zone": "main",
+      "protected": false,
+      "structural_role": "Body",
+      "functional_role": "",
+      "roof_envelope": null,
+      "support_surface": null
+    },
+    {
+      "name": "Body_D_Woad",
+      "layer": "Body",
+      "material": "D_Woad",
+      "semantic": "Body",
+      "world_zone": "main",
+      "protected": false,
+      "structural_role": "Body",
+      "functional_role": "",
+      "roof_envelope": null,
+      "support_surface": null
+    },
+    {
+      "name": "Entry_D_Ash",
+      "layer": "Entry",
+      "material": "D_Ash",
+      "semantic": "Entry",
+      "world_zone": "main",
+      "protected": false,
+      "structural_role": "Entry",
+      "functional_role": "",
+      "roof_envelope": null,
+      "support_surface": null
+    },
+    {
+      "name": "Entry_D_Oak",
+      "layer": "Entry",
+      "material": "D_Oak",
+      "semantic": "Entry",
+      "world_zone": "main",
+      "protected": false,
+      "structural_role": "Entry",
+      "functional_role": "",
+      "roof_envelope": null,
+      "support_surface": null
+    },
+    {
+      "name": "Entry_D_Tar",
+      "layer": "Entry",
+      "material": "D_Tar",
+      "semantic": "Entry",
+      "world_zone": "main",
+      "protected": false,
+      "structural_role": "Entry",
+      "functional_role": "",
+      "roof_envelope": null,
+      "support_surface": null
+    },
+    {
+      "name": "Top_D_Ash",
+      "layer": "Top",
+      "material": "D_Ash",
+      "semantic": "Top",
+      "world_zone": "main",
+      "protected": false,
+      "structural_role": "Top",
+      "functional_role": "",
+      "roof_envelope": null,
+      "support_surface": null
+    },
+    {
+      "name": "Top_D_Flax",
+      "layer": "Top",
+      "material": "D_Flax",
+      "semantic": "Top",
+      "world_zone": "main",
+      "protected": false,
+      "structural_role": "Top",
+      "functional_role": "",
+      "roof_envelope": null,
+      "support_surface": null
+    },
+    {
+      "name": "Top_D_Iron",
+      "layer": "Top",
+      "material": "D_Iron",
+      "semantic": "Top",
+      "world_zone": "main",
+      "protected": false,
+      "structural_role": "Top",
+      "functional_role": "",
+      "roof_envelope": null,
+      "support_surface": null
+    },
+    {
+      "name": "Top_D_Oak",
+      "layer": "Top",
+      "material": "D_Oak",
+      "semantic": "Top",
+      "world_zone": "main",
+      "protected": false,
+      "structural_role": "Top",
+      "functional_role": "",
+      "roof_envelope": null,
+      "support_surface": null
+    },
+    {
+      "name": "Top_D_Ochre",
+      "layer": "Top",
+      "material": "D_Ochre",
+      "semantic": "Top",
+      "world_zone": "main",
+      "protected": false,
+      "structural_role": "Top",
+      "functional_role": "",
+      "roof_envelope": null,
+      "support_surface": null
+    },
+    {
+      "name": "Top_D_Patch",
+      "layer": "Top",
+      "material": "D_Patch",
+      "semantic": "Top",
+      "world_zone": "main",
+      "protected": false,
+      "structural_role": "Top",
+      "functional_role": "",
+      "roof_envelope": null,
+      "support_surface": null
+    },
+    {
+      "name": "Top_D_Shakes",
+      "layer": "Top",
+      "material": "D_Shakes",
+      "semantic": "Top",
+      "world_zone": "main",
+      "protected": false,
+      "structural_role": "Top",
+      "functional_role": "",
+      "roof_envelope": null,
+      "support_surface": null
+    },
+    {
+      "name": "Top_D_Tar",
+      "layer": "Top",
+      "material": "D_Tar",
+      "semantic": "Top",
+      "world_zone": "main",
+      "protected": false,
+      "structural_role": "Top",
+      "functional_role": "",
+      "roof_envelope": null,
+      "support_surface": null
+    }
+  ]
+}
