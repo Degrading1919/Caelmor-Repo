@@ -1,0 +1,39 @@
+{
+  "duplicateReceivedFrame": false,
+  "water": {
+    "x": -3.7,
+    "z": -2,
+    "notice": "Blocked · choose open ground",
+    "denied": 0,
+    "tick": 410
+  },
+  "replay": {
+    "x": -3.7,
+    "z": -2,
+    "denied": 1
+  },
+  "shed": {
+    "x": -20,
+    "z": -16,
+    "notice": "",
+    "denied": 1,
+    "tick": 456
+  },
+  "dock": {
+    "x": 4,
+    "z": 6,
+    "notice": "",
+    "denied": 1,
+    "tick": 525
+  },
+  "stop": {
+    "x": 4,
+    "z": 6,
+    "notice": "",
+    "denied": 1,
+    "tick": 526
+  },
+  "maxMetresPerTick": 0.5500010535135371,
+  "unknownFieldsDisconnected": true,
+  "badLayoutRefused": true
+}

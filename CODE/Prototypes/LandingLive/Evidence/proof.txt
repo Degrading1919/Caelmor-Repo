@@ -1,0 +1,76 @@
+lowmark_playable:4E421480AE9BF208C3E89BA5BA20F0FF2552A9DAFF1952635255FA7251394ED8 AC2FAC777A363CAEF8C0E20CE0A3AB5E692C8956CE41DB16DF395197618B2499
+arrival -3.8 -2.0
+maelin -2.0 -6.0
+hollis 0.8 -5.6
+nan -12.4 -9.0
+wynn -7.0 -8.0
+tovin -11.6 -6.4
+dace 15.0 -9.0
+false_post -1.6 -1.2
+old_post 32.0 -2.0
+footing 46.0 -0.8
+maelin_footing 43.0 -2.0
+coppice -33.0 -19.0
+timber -35.0 -20.0
+skiff -15.4 -2.0
+grain -7.8 -9.6
+trunk -12.0 -6.4
+camp -23.0 -27.0
+fire -24.0 -26.0
+maelin_camp -22.0 -28.0
+hollis_camp -21.0 -26.0
+nan_camp -25.0 -26.0
+tovin_camp -24.0 -28.0
+ansel -20.0 -27.0
+chalk_ring -22.0 -25.0
+crossing 3.0 -1.4
+silt1 43.0 -1.0
+silt2 49.0 0.0
+silt3 45.0 -5.0
+leech 50.0 -5.0
+goose1 25.0 -3.0
+goose2 28.0 -4.0
+boar -14.0 -23.0
+wild_boar -34.0 -32.0
+wreck1 -18.0 -2.0
+wreck2 -16.0 -5.0
+wreck3 -19.0 -6.0
+maelin_return -2.0 -6.0
+dace_camp -25.0 -29.0
+wynn_camp -22.0 -30.0
+true_post 46.0 -0.6
+11 hear_order 1 100  Hollis: Grain for the far-bank households, sent under emergency provision. They were promised it three days ago.
+14 hear_river 1 100  Maelin: See the posts down the bank? Grey ones. Same notch, same height on every one.
+17 settle 2 100  Hollis: If the marker's false, prove it. Show me, and I'll write it down and shut the crossing myself.
+25 notch 2 100  The notch is cut a hand higher than on the grey posts. The water sits just under it.
+26 earth 2 100  The earth at the base is fresh and boot-tamped. No silt line on the wood. This went in overnight.
+27 drag 3 100  Two furrows run upstream into the reeds. Something heavy was dragged.
+87 post_found 4 100  A grey marker post, snapped at the base. Its notch matches the others on the bank.
+115 @footing 4 100  A grey marker post, snapped at the base. Its notch matches the others on the bank.
+179 !silt1 4 94  Silt Swimmer defeated.
+259 !silt2 4 88  Silt Swimmer defeated.
+339 !silt3 4 82  Silt Swimmer defeated.
+399 !leech 4 78  River Leech defeated.
+436 clear 5 78  Older than the post. Older than the pier. The notch sits exactly where the grey posts' notches sit.
+442 hatchet 5 78  Maelin: Pulled out and snapped. Somebody wanted it gone, not moved. That one's finished.
+635 stem 6 78  A straight marker stem, cut from a ribboned stool.
+819 notch_cut 6 78  The stone's notch is the guide.
+949 seat 6 78  Seat the post...
+952 maelin_after 7 78  Maelin: ...It's done that before. Never where anyone was looking.
+1030 proof_notches 7 78  Hollis: That's... a hand. That's a whole hand.
+1031 proof_walk 7 78  Hollis: The earth's fresh. No silt line. Fine. Fine.
+1032 close_crossing 8 78  Hollis: Whisperflow crossing is shut. By the keepers, by the river. Until the true post reads clear.
+1052 lift1 8 78 sack1 Wynn: Mind that one, it's split. No, the other. Fine, it's both.
+1097 deliver1 8 78  Grain moved above the flood line.
+1138 lift2 8 78 sack2 Wynn: Mind that one, it's split. No, the other. Fine, it's both.
+1179 deliver2 8 78  Grain moved above the flood line.
+1220 lift3 8 78 sack3 Wynn: Boar! It's in the sacks!
+1261 deliver3 8 78  Grain moved above the flood line.
+1307 trunk_lift 8 78 nan_trunk Nan: Slowly. My mother's good plates are in there. Plate.
+1353 trunk_set 8 78  Nan and Duchess are above the flood line.
+1848 !boar 8 12  Furrow Boar defeated.
+1863 uphill_done 9 12  Maelin: Nobody stays on the low bank tonight.
+1865 TL_EVIDENCE_PLAYER 9 12  Maelin: Then don't lose it.
+1866 TL_STONE_KEPT 10 12  Maelin: That's what my teacher said. I'll have the crews look under the other old posts. Quietly.
+1867 quest_finish 11 12  Maelin: River'll fall by morning. When the true post reads clear, I'll take you across. First, before the grain.
+{"stage":11,"objective":"The True Line complete","menu":[{"op":"act","key":"ansel_hook","name":"Ansel Corrie","label":"Has the water been heavy lately?","target":"ansel"},{"op":"act","key":"marker_read","name":"Whisperflow crossing","label":"Read the crossing marker","target":"crossing"},{"op":"act","key":"timber_cut","name":"Renewal coppice","label":"Gather coppice timber","target":"timber"},{"op":"act","key":"cook_meat","name":"High landing fire","label":"Cook dried game strips","target":"fire"},{"op":"act","key":"feed_camp","name":"Nan Ferrin","label":"Offer cooked food to the crowd","target":"nan_camp"},{"op":"act","key":"boar_harvest","name":"Furrow Boar","label":"Harvest game meat","target":"boar"},{"op":"act","key":"eat_food","name":"High landing fire","label":"Eat dried game strips","target":"fire"},{"op":"act","key":"stone_dry","name":"Old footing / Marking Stone","label":"Inspect the dry groove","target":"footing"},{"op":"act","key":"epilogue_player","name":"Maelin Rowe","label":"I\u0027m still holding the proof.","target":"maelin_camp"},{"op":"act","key":"maelin_who","name":"Maelin Rowe","label":"Who moved the post, Maelin?","target":"maelin_camp"},{"op":"act","key":"maelin_across","name":"Maelin Rowe","label":"What\u0027s across the river?","target":"maelin_camp"},{"op":"act","key":"hollis_player","name":"Hollis Avery","label":"I\u0027ll keep the post safe.","target":"hollis_camp"},{"op":"act","key":"nan_tune","name":"Nan Ferrin","label":"What\u0027s that tune?","target":"nan_camp"},{"op":"act","key":"dace_unfed","name":"Dace","label":"How are you, Dace?","target":"dace_camp"},{"op":"act","key":"wynn_camp_line","name":"Wynn Tarrow","label":"The grain is safe.","target":"wynn_camp"},{"op":"attack","key":"wild_boar","name":"Furrow Boar","label":"Attack","target":"wild_boar"},{"op":"attack","key":"wreck1","name":"Silt Swimmer","label":"Attack","target":"wreck1"},{"op":"attack","key":"wreck2","name":"Silt Swimmer","label":"Attack","target":"wreck2"},{"op":"attack","key":"wreck3","name":"River Leech","label":"Attack","target":"wreck3"}],"bag":[{"id":"weathered_marker_post","name":"Weathered marker post","heal":0,"count":1},{"id":"crew_hatchet","name":"Crew hatchet","heal":0,"count":1},{"id":"payment","name":"Payment","heal":0,"count":8}],"hp":12,"carry":"","text":"Checkpoint restored. Interrupted channels, combat and carries were cleared.","status":"Completed","activity":"","notice":"","saved":0}

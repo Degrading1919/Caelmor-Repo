@@ -1,0 +1,57 @@
+{
+  "layout": "AC2FAC777A363CAEF8C0E20CE0A3AB5E692C8956CE41DB16DF395197618B2499",
+  "x": -22.037846,
+  "z": -26.850622,
+  "progress": {
+    "contentId": "lowmark_playable:4E421480AE9BF208C3E89BA5BA20F0FF2552A9DAFF1952635255FA7251394ED8",
+    "version": 1,
+    "health": 14,
+    "tick": 1628,
+    "quests": [
+      {
+        "id": "lowmark.main.01_true_line",
+        "stage": 11
+      },
+      {
+        "id": "lowmark.side.bank_walk",
+        "stage": 0
+      },
+      {
+        "id": "lowmark.side.flood_kitchen",
+        "stage": 0
+      }
+    ],
+    "items": [
+      {
+        "id": "crew_hatchet",
+        "count": 1
+      },
+      {
+        "id": "payment",
+        "count": 8
+      },
+      {
+        "id": "weathered_marker_post",
+        "count": 1
+      }
+    ],
+    "xp": [
+      {
+        "id": "woodcutting",
+        "count": 22
+      },
+      {
+        "id": "hunting",
+        "count": 0
+      },
+      {
+        "id": "cooking",
+        "count": 0
+      },
+      {
+        "id": "melee",
+        "count": 240
+      }
+    ]
+  }
+}

@@ -1,0 +1,76 @@
+{
+  "samples": [
+    {
+      "load": 4562,
+      "dual": false,
+      "gpu": "ANGLE (AMD, AMD Radeon 780M Graphics (0x00001900) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "frames": 838,
+      "dt": 7.2054,
+      "p50": 6.200000000000728,
+      "p95": 12.299999999999272,
+      "max": 24,
+      "fps": 116.30166264190746,
+      "calls": 561,
+      "tri": 1508858,
+      "geometries": 328,
+      "textures": 27,
+      "peers": 0,
+      "down": 17114,
+      "ticks": 72,
+      "jsHeap": 30627184,
+      "mainThreadBusy": 7.178832
+    },
+    {
+      "load": 4355,
+      "dual": true,
+      "gpu": "ANGLE (AMD, AMD Radeon 780M Graphics (0x00001900) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "frames": 473,
+      "dt": 7.2111,
+      "p50": 17.900000000000546,
+      "p95": 24.200000000000728,
+      "max": 24.399999999999636,
+      "fps": 65.5933214072749,
+      "calls": 591,
+      "tri": 1521170,
+      "geometries": 343,
+      "textures": 27,
+      "peers": 1,
+      "down": 23550,
+      "ticks": 72,
+      "jsHeap": 29855804,
+      "mainThreadBusy": 5.212651
+    },
+    {
+      "load": 2766,
+      "dual": false,
+      "gpu": "ANGLE (AMD, AMD Radeon 780M Graphics (0x00001900) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "cells": {
+        "count": 132,
+        "bytes": 32055012,
+        "triangles": 242841,
+        "ms": 118.60000002384186
+      },
+      "frames": 752,
+      "dt": 7.2053,
+      "p50": 11.899999999999636,
+      "p95": 12.300000000001091,
+      "max": 30.09999999999991,
+      "fps": 104.3676182809876,
+      "calls": 638,
+      "tri": 1327360,
+      "geometries": 392,
+      "textures": 27,
+      "peers": 0,
+      "down": 21750,
+      "ticks": 72,
+      "jsHeap": 22492952,
+      "mainThreadBusy": 7.202809
+    }
+  ],
+  "click": {
+    "tick": 279,
+    "x": -5.057,
+    "z": -1.563,
+    "notice": ""
+  }
+}

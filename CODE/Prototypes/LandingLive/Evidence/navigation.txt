@@ -1,0 +1,27 @@
+{
+  w: 521,
+  h: 336,
+  scale: 5,
+  x0: -52,
+  z0: -59,
+  proxies: 329,
+  rails: 57,
+  steep: 0,
+  reachable: 134750,
+  arrivals: [
+    [ 'The crossing', true ],
+    [ 'The waiting carts', true ],
+    [ 'Crew fire', true ],
+    [ 'The marker bank', true ],
+    [ 'Ferry steps', true ],
+    [ 'The drowned pier', true ],
+    [ 'Grain holding shed', true ],
+    [ 'High landing', true ],
+    [ 'Reed walk', true ],
+    [ 'The old footing', true ],
+    [ 'Brookhollow road', true ],
+    [ 'Renewal coppice', true ]
+  ],
+  bytes: 21882,
+  sha256: '01e47bdc87b720d3c8329ba55f1940b2ec87d4b2bd10730d9abd28090ba810cc'
+}
