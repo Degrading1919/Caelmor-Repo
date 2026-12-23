@@ -1,0 +1,138 @@
+[
+ {
+  "gpu": "high-performance",
+  "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Laptop GPU (0x00002D58) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "width": 1920,
+  "height": 1080,
+  "simple": false,
+  "laps": [
+   {
+    "label": "lap 1",
+    "direction": "Landing → Greyharrow",
+    "seconds": 333.519,
+    "ok": true,
+    "frames": 107138,
+    "worstP99": 29.9,
+    "worstMax": 752.6,
+    "minFps": 174.5,
+    "over100": 4,
+    "peakGeometries": 1260,
+    "peakTextures": 59,
+    "peakHeapMB": 595.5,
+    "server": {
+     "clients": 31,
+     "p95": 5.541100000031292,
+     "max": 226.72789999993984,
+     "deadlines": 36,
+     "workingSetMB": 304
+    }
+   },
+   {
+    "label": "lap 2",
+    "direction": "Greyharrow → Landing",
+    "seconds": 333.802,
+    "ok": true,
+    "frames": 216026,
+    "worstP99": 13.4,
+    "worstMax": 75.4,
+    "minFps": 185.5,
+    "over100": 0,
+    "peakGeometries": 1831,
+    "peakTextures": 67,
+    "peakHeapMB": 637.8,
+    "server": {
+     "clients": 31,
+     "p95": 5.400400000042282,
+     "max": 226.72789999993984,
+     "deadlines": 36,
+     "workingSetMB": 305
+    }
+   },
+   {
+    "label": "lap 3",
+    "direction": "Landing → Greyharrow",
+    "seconds": 333.679,
+    "ok": true,
+    "frames": 309150,
+    "worstP99": 11,
+    "worstMax": 130.5,
+    "minFps": 181.8,
+    "over100": 3,
+    "peakGeometries": 2397,
+    "peakTextures": 69,
+    "peakHeapMB": 839,
+    "server": {
+     "clients": 31,
+     "p95": 5.2510999999940395,
+     "max": 226.72789999993984,
+     "deadlines": 36,
+     "workingSetMB": 286
+    }
+   },
+   {
+    "label": "lap 4",
+    "direction": "Greyharrow → Landing",
+    "seconds": 333.337,
+    "ok": true,
+    "frames": 419152,
+    "worstP99": 13.4,
+    "worstMax": 65.5,
+    "minFps": 175.7,
+    "over100": 0,
+    "peakGeometries": 3160,
+    "peakTextures": 77,
+    "peakHeapMB": 860.5,
+    "server": {
+     "clients": 31,
+     "p95": 5.424200000008568,
+     "max": 226.72789999993984,
+     "deadlines": 36,
+     "workingSetMB": 290
+    }
+   },
+   {
+    "label": "lap 5",
+    "direction": "Landing → Greyharrow",
+    "seconds": 333.436,
+    "ok": true,
+    "frames": 506220,
+    "worstP99": 12.3,
+    "worstMax": 136.2,
+    "minFps": 162.9,
+    "over100": 5,
+    "peakGeometries": 3655,
+    "peakTextures": 79,
+    "peakHeapMB": 1021.2,
+    "server": {
+     "clients": 31,
+     "p95": 5.288599999854341,
+     "max": 226.72789999993984,
+     "deadlines": 36,
+     "workingSetMB": 295
+    }
+   },
+   {
+    "label": "lap 6",
+    "direction": "Greyharrow → Landing",
+    "seconds": 333.733,
+    "ok": true,
+    "frames": 611460,
+    "worstP99": 14.2,
+    "worstMax": 63,
+    "minFps": 158.4,
+    "over100": 0,
+    "peakGeometries": 4495,
+    "peakTextures": 87,
+    "peakHeapMB": 1041.5,
+    "server": {
+     "clients": 31,
+     "p95": 4.5364999999292195,
+     "max": 106.94930000021122,
+     "deadlines": 36,
+     "workingSetMB": 300
+    }
+   }
+  ],
+  "errors": []
+ }
+]

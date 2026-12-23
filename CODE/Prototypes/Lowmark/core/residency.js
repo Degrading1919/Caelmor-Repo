@@ -65,7 +65,20 @@ export class Places {
  reveal(g) {g.traverse(o => {if (o.isMesh || o.isPoints || o.isSprite) {if (o.visible) {o.visible = false; this.pending.push(o)}}})}
  drip(budget) {
   const t0 = performance.now(); let n = 0;
-  while (this.pending.length && n < 16 && performance.now() - t0 < budget) {this.pending.shift().visible = true; n++}
+  // Uploads happen at first draw, so pace by what each mesh will upload: its
+  // textures go up here (synchronously, inside the time budget) and its vertex
+  // buffers count against a per-frame byte budget.
+  let bytes = 0;
+  this.uploaded ||= new WeakSet();
+  while (this.pending.length && n < 16 && bytes < 6e6 && performance.now() - t0 < budget) {
+   const o = this.pending.shift();
+   for (const m of [].concat(o.material || [])) for (const k of ['map', 'normalMap', 'roughnessMap', 'emissiveMap', 'alphaMap', 'aoMap', 'bumpMap']) {
+    const t = m[k]; if (t && !this.uploaded.has(t)) {this.uploaded.add(t); this.renderer?.initTexture?.(t)}
+   }
+   const g = o.geometry;
+   if (g && !g.userData.counted) {for (const at of Object.values(g.attributes)) bytes += at.array.byteLength; if (g.index) bytes += g.index.array.byteLength}
+   o.visible = true; n++;
+  }
  }
  floorsOn(rec, on) {
   for (const f of rec.loc.floors || []) {const i = this.floors.indexOf(f); if (on && i < 0) this.floors.push(f); if (!on && i >= 0) this.floors.splice(i, 1)}

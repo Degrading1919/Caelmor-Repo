@@ -25,7 +25,8 @@ export class Atmosphere {
  set(phase) {if (phase !== this.to) {this.from = this.current(); this.to = phase; this.k = 0}}
  current() {return this.k >= 1 ? this.to : this.from}
  get night() {return this.state.night}
- // home: 1 inside the Whisperflow haze, 0 out on the roads. tint: location fog colour override.
+ // home: 1 inside the Whisperflow haze, 0 out on the roads. tint: location override
+ // {color, amount, density}: fog colour blend and an optional density cap.
  update(dt, home = 0, tint = null) {
   this.k = Math.min(1, this.k + dt / 3);
   const name = this.override || this.to, a = P[this.override ? name : this.from], b = P[name], t = this.override ? 1 : smooth(0, 1, this.k);
@@ -37,7 +38,10 @@ export class Atmosphere {
   if (tint) c.fog.lerp(new T.Color(tint.color), tint.amount), c.bg.lerp(new T.Color(tint.color), tint.amount * .6);
   this.scene.background.copy(c.bg);
   this.scene.fog.color.copy(c.fog);
-  this.scene.fog.density = s.far + (s.density - s.far) * home;
+  // A location tint may also cap fog density (clear air over a lamplit town).
+  let density = s.far + (s.density - s.far) * home;
+  if (tint?.density !== undefined) density = Math.min(density, tint.density);
+  this.scene.fog.density = density;
   this.sun.color.copy(c.sun); this.sun.intensity = s.sunI;
   this.hemi.color.copy(c.sky); this.hemi.groundColor.copy(c.ground); this.hemi.intensity = s.hemiI;
   for (const m of this.waters) {if (m.uniforms.dusk) m.uniforms.dusk.value = s.water; if (m.uniforms.sky) m.uniforms.sky.value.copy(c.fog).lerp(c.sky, .3)}

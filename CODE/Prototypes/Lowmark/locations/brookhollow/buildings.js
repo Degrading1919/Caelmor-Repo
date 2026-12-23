@@ -59,15 +59,26 @@ function finishes(){
 }
 // Lamplit window glass: its emissive intensity follows the story's light.
 export const lamplight=()=>finishes().glow;
-export function house(kind,seed=1){
+export function house(kind,seed=1,opts={}){
  const materials=finishes(), fields=Object.fromEntries(Object.keys(materials).map(k=>[k,new Field()]));
  const r=random(seed*97241+1931),j=d=>(r()-.5)*2*d, pick=a=>a[Math.floor(r()*a.length)];
  const barn=kind==='shelter',inn=kind==='lamb',glass=kind==='glass',mend=kind==='mender',home=kind==='home'||kind==='narrow',trade=kind==='trade'||kind==='wide';
  const [w,d]=({shelter:[14,10],glass:[9,8],mender:[9,8],lamb:[13,10],trade:[11,8],home:[8,7],narrow:[6,7],wide:[12,7]})[kind];
- const a=w*.5,b=d*.5,two=inn||trade||glass||(home&&seed%3===0),lo=barn?4.48:3.04,hi=lo+(two?2.51:0),jet=two?.32:0;
- const cream=glass?0xe5d7b5:inn?0xe3c28e:pick([0xe1c5a0,0xc6b38b,0xe8d7b2,0xdab588]);
- const stain=glass?0x387479:inn?0x8c3829:mend?0x617748:trade?0xa35d39:pick([0x6b7760,0x896254,0x5d6767]);
- const tile=inn?0xa15c42:glass?0x637980:barn?0x85765e:pick([0x817362,0x737570,0x745e55,0x94805e]);
+ // Variation (2026-12 pass): storeys, jetty depth, eaves height, masonry or
+ // weatherboarded storeys, dormers and lean-tos come from the seed, so the street
+ // reads as houses built by different hands rather than one module repeated.
+ const a=w*.5,b=d*.5;
+ const narrow=kind==='narrow',wide=kind==='wide',special=barn||inn||glass||mend;
+ const levels=special?(inn||glass?2:1):narrow?(seed%3===1?3:2):wide?(seed%2?2:1):kind==='trade'?(seed%4===1?3:2):(seed%5<2?2:1);
+ const two=levels>1;
+ const lo=barn?4.48:inn||glass||mend?3.04:2.86+((seed*37)%9)*.05;
+ const upper=narrow?2.36:2.51,jet=two?(special?.32:.22+((seed*13)%7)*.07):0;
+ const hi=lo+(levels>1?upper:0)+(levels>2?2.24:0);
+ const masonry=!special&&seed%4===2, boarded=!special&&two&&seed%5===3;
+ const cream=glass?0xe5d7b5:inn?0xe3c28e:pick([0xe1c5a0,0xc6b38b,0xe8d7b2,0xdab588,0xd9bf7a,0xcfae98,0xbcbca6,0xe9e2cf,0xc9a77a]);
+ const stain=glass?0x387479:inn?0x8c3829:mend?0x617748:trade?pick([0xa35d39,0x5a6f78,0x7b5a2f]):pick([0x6b7760,0x896254,0x5d6767,0x7a4f3c,0x4f5b46,0x8a7a4a]);
+ const tile=inn?0xa15c42:glass?0x637980:barn?0x85765e:pick([0x817362,0x737570,0x745e55,0x94805e,0x6d6458,0x8a6a52,0x5f6461]);
+ const base0=masonry?pick([0x8d857a,0x7f7a70,0x9a8f7c]):cream;
  // Each wall's local X runs along it, Z runs out into the street.
  let transform=(x,y,z)=>[x,y,z];
  const at=(x,y,z)=>transform(x,y,z);
@@ -139,8 +150,14 @@ export function house(kind,seed=1){
  function wall(length,base,height,front=false){
   let half=length/2,count=Math.round(length/2.36),step=length/count;
   let open=front&&barn;
+  const stoneStorey=masonry&&!base,boards=boarded&&base>lo+.1;
   const core=(u,v)=>{
-   bar(cream,(u+v)*.5,base+height*.5,-.15,v-u,height,.3,0,'stone');
+   bar(stoneStorey?base0:cream,(u+v)*.5,base+height*.5,-.15,v-u,height,.3,0,'stone');
+   if(stoneStorey)for(let row=0;row<Math.floor(height/.31);row++){
+    let x=u+(row%2)*.23;
+    while(x<v-.05){let w=Math.min(v-x,.42+r()*.5);bar(pick([stone,0x7f786c,0x948a78,0x6f695f]),x+w*.5,.62+row*.31,.012,w-.03,.27,.05,0,'stone');x+=w}
+   }
+   if(boards)for(let y=base+.18;y<base+height-.1;y+=.2)bar(pick([heart,0x7a5a3e,0x6c4d35,timber]),(u+v)*.5,y,.03+((y*7)%1)*.015,v-u,.21,.05,.02);
    if(!base){
     bar(0x605750,(u+v)*.5,.1,-.14,v-u,.81,.4,0,'stone');
     for(let row=0;row<3;row++){
@@ -163,6 +180,7 @@ export function house(kind,seed=1){
   for(let i=0;i<=count;i++){
    let x=i*step-half;
    if(open&&abs(x)<2)continue;
+   if((stoneStorey||boards)&&i>0&&i<count)continue;
    bar(timber,x,base+height/2,.102,.19,height,.212);
    if(i===0||i===count||(!front&&i%2===0)){
     let s=i===count?-1:1;
@@ -240,7 +258,19 @@ export function house(kind,seed=1){
  function pantry(){
   // Open bay, doors folded flat, ladder to a visible boarded loft.
   bar(tar,0,.094,-2.43,4.82,.17,5.16);
-  bar(voids,0,1.98,-4.2,5.15,4,.25);
+  // The bay reads as the warehouse floor beyond: a plank back wall the hearth
+  // and the interior lamp light, families' sacking, wet clothes under the loft.
+  bar(voids,0,1.98,-4.32,5.15,4,.08);
+  for(let i=0;i<20;i++)bar(pick([0x8a6446,0x7a583c,0x94704c]),-2.4+i*.253,1.9,-4.22,.24,3.7,.06);
+  for(let s of sides){
+   for(let i=0;i<(s<0?2:3);i++){
+    const z=-3.6+i*1.12;
+    bar(pick([0xa48c62,0x8f7a55,0xb39a6c]),s*1.62,.24,z,1.25,.16,.98,j(.05),'stone');
+    bar(pick([0x8f4d3a,0x5d6d73,0xb7a585,0x7b6b49]),s*1.82,.38,z+.1,.5,.16,.62,j(.1),'plain')
+   }
+  }
+  spar(0xb39966,-2.3,3.12,-.9,2.3,3.05,.025);
+  for(let i=0;i<9;i++){const x=-2+i*.5+j(.08),h=.5+r()*.45,k=pick([0xb7a585,0x8f4d3a,0x5d6d73,0xd8cdb2,0x7b6b49,0x6c5a7a]);fields.plain.quad(at(x-.2,3.09-.04*sin(x),-.9),at(x+.2,3.09-.04*sin(x),-.9),at(x+.19,3.09-h,-.86),at(x-.19,3.09-h*1.04,-.86),color(k),color(k,.7))}
   bar(timber,0,3.75,-2.3,7,.22,4.42);
   for(let s of sides){
    bar(tar,s*2.47,1.96,-2, .14,3.64,4.23);
@@ -278,6 +308,27 @@ export function house(kind,seed=1){
   bar(heart,0,4.48,.87,.22,.249,2.71);
   turn(tar,0,3.32,2.08,[[0,.06],[.26,.06],[.29,0]],6);
   bar(0xb39966,0,3.95,2.08,.044,1.1,.044);
+ }
+ // Boarded lean-to against a gable (lean ±1) or the back wall (lean 2).
+ function leanTo(where){
+  const back=where===2,len=(back?w:d)*(back?.62:.72),D=2,h0=1.95,h1=Math.min(lo-.15,2.75);
+  const go=back?()=>face(j(.8),-b,PI,body):()=>face(where*a,j(.4),where*PI/2,body);
+  function body(){
+   const n=Math.round(len/.23),st=len/n;
+   for(let i=0;i<n;i++)bar(pick([heart,0x7d5a3c,timber,0x8a6a48]),-len/2+(i+.5)*st,h0/2,D,st-.012,h0+j(.05),.05);
+   for(const t of sides)for(let z=.12;z<D;z+=.23){const h=h1+(h0-h1)*z/D;bar(pick([heart,0x7d5a3c,timber]),t*len/2,h/2,z,.05,h,.22)}
+   for(const t of sides)bar(timber,t*len/2,h0/2,D,.14,h0,.14);
+   spar(timber,-len/2-.1,h0,D,len/2+.1,h0,.14,.16);
+   const rows=6;
+   for(let q=0;q<rows;q++){
+    const z0=-.05+(D+.3)*q/rows,z1=-.05+(D+.3)*(q+1)/rows+.06,y=z=>h1+.08+(h0+.02-h1-.08)*z/D;
+    const k=color(tile,.85+j(.15));
+    fields.roof.quad(at(-len/2-.22,y(z0),z0),at(len/2+.22,y(z0),z0),at(len/2+.22,y(z1)+.05,z1),at(-len/2-.22,y(z1)+.05,z1),k,k.clone().multiplyScalar(.8));
+   }
+   if(!back){bar(voids,len*.18,.95,D+.03,.9,1.8,.04);for(let i=0;i<4;i++)bar(stain,len*.18-.33+i*.22,.95,D+.06,.2,1.75,.04)}
+   else for(let i=0;i<3;i++)for(let k=0;k<5-i;k++)bar(pick([heart,0x8a6a48,newOak]),-len/2+.5+k*.24,.12+i*.21,D+.32,.2,.2,1.1+j(.2));
+  }
+  go()
  }
  function awning(x,w,k,base=2.75){
   let n=Math.round(w/.54),step=w/n;
@@ -370,24 +421,28 @@ export function house(kind,seed=1){
    if(s===1){if(barn)pantry();else shop()}
   });
   face(a*s,0,s*PI/2,()=>wall(d,0,lo));
-  if(two){
-   face(0,s*(b+jet),s===1?0:PI,()=>wall(w+2*jet,lo,hi-lo,s===1));
-   face((a+jet)*s,0,s*PI/2,()=>wall(d+2*jet,lo,hi-lo));
-   for(let i=0;i<=w;i++)bar(heart,i-a,lo-.028,s*b,.193,.222,.974);
-   for(let i=0;i<=d;i++)bar(heart,s*a,lo-.028,i-b,.974,.222,.193)
+  for(let k=1;k<levels;k++){
+   const e=jet*k,p=jet*(k-1),base=lo+(k>1?upper:0),height=k===1?upper:2.24;
+   face(0,s*(b+e),s===1?0:PI,()=>wall(w+2*e,base,height,s===1));
+   face((a+e)*s,0,s*PI/2,()=>wall(d+2*e,base,height));
+   for(let i=0;i<=w+2*p;i++)bar(heart,i-a-p,base-.028,s*(b+p),.193,.222,.974);
+   for(let i=0;i<=d+2*p;i++)bar(heart,s*(a+p),base-.028,i-b-p,.974,.222,.193)
   }
  }
- let rise=barn?3.18:inn?3.61:glass?3.97:mend?2.18:trade?3.15:2.65+j(.45);
- const cross=glass||home&&seed%2===0;
- if(cross)face(0,0,PI*.5,()=>roof(d+jet*2,w+jet*2,hi,rise,tile));
- else roof(w+jet*2,d+jet*2,hi,rise,tile);
- if(inn||trade||mend){
-  let x=mend?-.82:-a+2.79,depth=inn?3.38:2.6;
-  face(x,b+jet-depth/2+.266,PI*.5,()=>roof(depth,inn?4.56:3.49,hi-.063,inn?2.71:2.31,tile,.319));
+ const J=jet*(levels-1);
+ let rise=barn?3.18:inn?3.61:glass?3.97:mend?2.18:narrow?3.5+j(.7):wide?(seed%3?1.75+j(.25):3.2+j(.3)):trade?2.6+j(.9):(seed%4===1?3.6+j(.4):2.1+j(.5));
+ const cross=glass||narrow||home&&seed%3!==1||wide&&seed%3===0;
+ if(cross)face(0,0,PI*.5,()=>roof(d+J*2,w+J*2,hi,rise,tile));
+ else roof(w+J*2,d+J*2,hi,rise,tile);
+ const dormer=!cross&&!special&&(trade||seed%3===0);
+ if(inn||mend||dormer){
+  let x=mend?-.82:inn?-a+2.79:(seed%2?-1:1)*(a*.38),depth=inn?3.38:2.6;
+  face(x,b+J-depth/2+.266,PI*.5,()=>roof(depth,inn?4.56:wide||trade?3.49:2.7,hi-.063,inn?2.71:levels>1?2.31:1.9,tile,.319));
  }
+ if(opts.lean)leanTo(opts.lean);
  if(!barn){
-  let x=glass?3.46:inn?3.85:trade?-a+1.03:1.84,z=glass?.63:-1.57;
-  let top=hi+rise+(glass?-.766:.508)+j(.21);
+  let x=glass?3.46:inn?3.85:narrow?0:trade?(seed%2?-a+1.03:a-1.03):seed%3===1?-1.84:1.84,z=glass?.63:narrow?-b+.6:seed%2&&!special?1.2:-1.57;
+  let top=hi+rise+(glass?-.766:.508)+j(.21)+(narrow?-.6:0);
   bar(0x806c5c,x,(top+hi)/2-.25,z,.642,top-hi+.5,.816,0,'stone');
   for(let i=0;i<6;i++)bar(i%2?stone:0x9b6b53,x,top-.157*i,z,.713+j(.02),.142,.83,0,'stone');
   bar(0x665b52,x,top+.11,z,.897,.182,.95,0,'stone');

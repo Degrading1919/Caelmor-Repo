@@ -27,7 +27,7 @@ export async function open(browser, {id, width = 1600, height = 900, query = '',
  const errors = [];
  page.on('pageerror', e => errors.push(String(e.stack || e)));
  page.on('console', m => {if (m.type() === 'error') errors.push(m.text())});
- await page.goto(URL + query);
+ await page.goto(URL + query, {timeout: 120000});
  await page.waitForFunction(live ? () => window.ready && window.lab?.live?.state?.me?.ready && window.lab.live.journal : () => window.ready, null, {timeout: 180000});
  return {context, page, errors};
 }

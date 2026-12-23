@@ -1,0 +1,476 @@
+[
+ {
+  "gpu": "high-performance",
+  "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Laptop GPU (0x00002D58) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "width": 1280,
+  "height": 720,
+  "simple": false,
+  "views": {
+   "landing": {
+    "frames": 1070,
+    "fps": 178.5,
+    "p50": 5.7,
+    "p95": 8.9,
+    "p99": 12.5,
+    "max": 15.4,
+    "over33": 0,
+    "over100": 0,
+    "calls": 933,
+    "tris": 1053245,
+    "geometries": 551,
+    "textures": 33,
+    "programs": 41,
+    "heapMB": 185.1,
+    "places": {
+     "brookhollow": "cold",
+     "greyharrow": "cold",
+     "whisperflow": "resident"
+    },
+    "tiles": 142,
+    "plants": 20
+   },
+   "street": {
+    "frames": 3946,
+    "fps": 328.6,
+    "p50": 2.9,
+    "p95": 4,
+    "p99": 5.2,
+    "max": 10.9,
+    "over33": 0,
+    "over100": 0,
+    "calls": 243,
+    "tris": 1072298,
+    "geometries": 819,
+    "textures": 46,
+    "programs": 96,
+    "heapMB": 373.4,
+    "places": {
+     "brookhollow": "resident",
+     "greyharrow": "cold",
+     "whisperflow": "hidden"
+    },
+    "tiles": 158,
+    "plants": 32
+   },
+   "square": {
+    "frames": 7038,
+    "fps": 390.8,
+    "p50": 2.4,
+    "p95": 3.7,
+    "p99": 7.5,
+    "max": 11,
+    "over33": 0,
+    "over100": 0,
+    "calls": 214,
+    "tris": 494710,
+    "geometries": 468,
+    "textures": 56,
+    "programs": 90,
+    "heapMB": 450.7,
+    "places": {
+     "brookhollow": "cold",
+     "greyharrow": "resident",
+     "whisperflow": "parked"
+    },
+    "tiles": 172,
+    "plants": 41
+   }
+  },
+  "errors": []
+ },
+ {
+  "gpu": "high-performance",
+  "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Laptop GPU (0x00002D58) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "width": 1920,
+  "height": 1080,
+  "simple": false,
+  "views": {
+   "landing": {
+    "frames": 1093,
+    "fps": 182.3,
+    "p50": 5.6,
+    "p95": 8.5,
+    "p99": 12.5,
+    "max": 16.6,
+    "over33": 0,
+    "over100": 0,
+    "calls": 933,
+    "tris": 1653998,
+    "geometries": 551,
+    "textures": 33,
+    "programs": 41,
+    "heapMB": 184.8,
+    "places": {
+     "brookhollow": "cold",
+     "greyharrow": "cold",
+     "whisperflow": "resident"
+    },
+    "tiles": 142,
+    "plants": 20
+   },
+   "street": {
+    "frames": 3858,
+    "fps": 320.9,
+    "p50": 3,
+    "p95": 4.2,
+    "p99": 5.3,
+    "max": 10.6,
+    "over33": 0,
+    "over100": 0,
+    "calls": 243,
+    "tris": 1072298,
+    "geometries": 819,
+    "textures": 46,
+    "programs": 96,
+    "heapMB": 375.4,
+    "places": {
+     "brookhollow": "resident",
+     "greyharrow": "cold",
+     "whisperflow": "hidden"
+    },
+    "tiles": 158,
+    "plants": 32
+   },
+   "square": {
+    "frames": 6552,
+    "fps": 363.9,
+    "p50": 2.6,
+    "p95": 4,
+    "p99": 7.6,
+    "max": 10.2,
+    "over33": 0,
+    "over100": 0,
+    "calls": 214,
+    "tris": 956569,
+    "geometries": 468,
+    "textures": 56,
+    "programs": 90,
+    "heapMB": 429.5,
+    "places": {
+     "brookhollow": "cold",
+     "greyharrow": "resident",
+     "whisperflow": "parked"
+    },
+    "tiles": 172,
+    "plants": 41
+   }
+  },
+  "errors": []
+ },
+ {
+  "gpu": "high-performance",
+  "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Laptop GPU (0x00002D58) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "width": 2560,
+  "height": 1440,
+  "simple": false,
+  "views": {
+   "landing": {
+    "frames": 1070,
+    "fps": 178.2,
+    "p50": 5.9,
+    "p95": 9,
+    "p99": 12.5,
+    "max": 17,
+    "over33": 0,
+    "over100": 0,
+    "calls": 935,
+    "tris": 1653998,
+    "geometries": 551,
+    "textures": 33,
+    "programs": 41,
+    "heapMB": 187,
+    "places": {
+     "brookhollow": "cold",
+     "greyharrow": "cold",
+     "whisperflow": "resident"
+    },
+    "tiles": 142,
+    "plants": 20
+   },
+   "street": {
+    "frames": 3592,
+    "fps": 299.2,
+    "p50": 3.2,
+    "p95": 4.7,
+    "p99": 6.6,
+    "max": 11,
+    "over33": 0,
+    "over100": 0,
+    "calls": 243,
+    "tris": 1072298,
+    "geometries": 819,
+    "textures": 46,
+    "programs": 96,
+    "heapMB": 364.4,
+    "places": {
+     "brookhollow": "resident",
+     "greyharrow": "cold",
+     "whisperflow": "hidden"
+    },
+    "tiles": 158,
+    "plants": 32
+   },
+   "square": {
+    "frames": 6834,
+    "fps": 378.8,
+    "p50": 2.1,
+    "p95": 4.4,
+    "p99": 18.9,
+    "max": 39.5,
+    "over33": 24,
+    "over100": 0,
+    "calls": 218,
+    "tris": 494710,
+    "geometries": 468,
+    "textures": 56,
+    "programs": 90,
+    "heapMB": 441.7,
+    "places": {
+     "brookhollow": "cold",
+     "greyharrow": "resident",
+     "whisperflow": "parked"
+    },
+    "tiles": 172,
+    "plants": 41
+   }
+  },
+  "errors": []
+ },
+ {
+  "gpu": "low-power",
+  "renderer": "ANGLE (AMD, AMD Radeon 780M Graphics (0x00001900) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "width": 1280,
+  "height": 720,
+  "simple": false,
+  "views": {
+   "landing": {
+    "frames": 688,
+    "fps": 114.7,
+    "p50": 9,
+    "p95": 12.8,
+    "p99": 14.7,
+    "max": 15.9,
+    "over33": 0,
+    "over100": 0,
+    "calls": 935,
+    "tris": 1992464,
+    "geometries": 551,
+    "textures": 33,
+    "programs": 41,
+    "heapMB": 179.3,
+    "places": {
+     "brookhollow": "cold",
+     "greyharrow": "cold",
+     "whisperflow": "resident"
+    },
+    "tiles": 142,
+    "plants": 20
+   },
+   "street": {
+    "frames": 2244,
+    "fps": 187,
+    "p50": 5.3,
+    "p95": 7.2,
+    "p99": 9,
+    "max": 11.1,
+    "over33": 0,
+    "over100": 0,
+    "calls": 243,
+    "tris": 699688,
+    "geometries": 819,
+    "textures": 46,
+    "programs": 96,
+    "heapMB": 365.2,
+    "places": {
+     "brookhollow": "resident",
+     "greyharrow": "cold",
+     "whisperflow": "hidden"
+    },
+    "tiles": 158,
+    "plants": 32
+   },
+   "square": {
+    "frames": 3900,
+    "fps": 216.3,
+    "p50": 4.5,
+    "p95": 6.5,
+    "p99": 8.5,
+    "max": 11,
+    "over33": 0,
+    "over100": 0,
+    "calls": 221,
+    "tris": 494710,
+    "geometries": 468,
+    "textures": 56,
+    "programs": 90,
+    "heapMB": 450.8,
+    "places": {
+     "brookhollow": "cold",
+     "greyharrow": "resident",
+     "whisperflow": "parked"
+    },
+    "tiles": 172,
+    "plants": 41
+   }
+  },
+  "errors": []
+ },
+ {
+  "gpu": "low-power",
+  "renderer": "ANGLE (AMD, AMD Radeon 780M Graphics (0x00001900) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "width": 1920,
+  "height": 1080,
+  "simple": false,
+  "views": {
+   "landing": {
+    "frames": 498,
+    "fps": 83.2,
+    "p50": 10.2,
+    "p95": 29.3,
+    "p99": 33.2,
+    "max": 36,
+    "over33": 4,
+    "over100": 0,
+    "calls": 935,
+    "tris": 1992464,
+    "geometries": 551,
+    "textures": 33,
+    "programs": 41,
+    "heapMB": 181,
+    "places": {
+     "brookhollow": "cold",
+     "greyharrow": "cold",
+     "whisperflow": "resident"
+    },
+    "tiles": 142,
+    "plants": 20
+   },
+   "street": {
+    "frames": 1492,
+    "fps": 124.5,
+    "p50": 8.2,
+    "p95": 9.9,
+    "p99": 11.5,
+    "max": 13.3,
+    "over33": 0,
+    "over100": 0,
+    "calls": 243,
+    "tris": 699688,
+    "geometries": 819,
+    "textures": 46,
+    "programs": 96,
+    "heapMB": 280.5,
+    "places": {
+     "brookhollow": "resident",
+     "greyharrow": "cold",
+     "whisperflow": "hidden"
+    },
+    "tiles": 158,
+    "plants": 32
+   },
+   "square": {
+    "frames": 2991,
+    "fps": 165.8,
+    "p50": 5.2,
+    "p95": 11.5,
+    "p99": 14.8,
+    "max": 40.1,
+    "over33": 3,
+    "over100": 0,
+    "calls": 222,
+    "tris": 494710,
+    "geometries": 468,
+    "textures": 56,
+    "programs": 90,
+    "heapMB": 444.1,
+    "places": {
+     "brookhollow": "cold",
+     "greyharrow": "resident",
+     "whisperflow": "parked"
+    },
+    "tiles": 172,
+    "plants": 41
+   }
+  },
+  "errors": []
+ },
+ {
+  "gpu": "low-power",
+  "renderer": "ANGLE (AMD, AMD Radeon 780M Graphics (0x00001900) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "width": 2560,
+  "height": 1440,
+  "simple": false,
+  "views": {
+   "landing": {
+    "frames": 366,
+    "fps": 60.9,
+    "p50": 12.8,
+    "p95": 40.9,
+    "p99": 58,
+    "max": 62.9,
+    "over33": 30,
+    "over100": 0,
+    "calls": 933,
+    "tris": 1053245,
+    "geometries": 551,
+    "textures": 33,
+    "programs": 41,
+    "heapMB": 172.8,
+    "places": {
+     "brookhollow": "cold",
+     "greyharrow": "cold",
+     "whisperflow": "resident"
+    },
+    "tiles": 142,
+    "plants": 20
+   },
+   "street": {
+    "frames": 1032,
+    "fps": 85.9,
+    "p50": 11.6,
+    "p95": 13.9,
+    "p99": 15,
+    "max": 16.5,
+    "over33": 0,
+    "over100": 0,
+    "calls": 243,
+    "tris": 699688,
+    "geometries": 819,
+    "textures": 46,
+    "programs": 96,
+    "heapMB": 265.1,
+    "places": {
+     "brookhollow": "resident",
+     "greyharrow": "cold",
+     "whisperflow": "hidden"
+    },
+    "tiles": 158,
+    "plants": 32
+   },
+   "square": {
+    "frames": 2223,
+    "fps": 123.6,
+    "p50": 8.1,
+    "p95": 12.8,
+    "p99": 16,
+    "max": 30.3,
+    "over33": 0,
+    "over100": 0,
+    "calls": 224,
+    "tris": 960599,
+    "geometries": 468,
+    "textures": 56,
+    "programs": 90,
+    "heapMB": 442.8,
+    "places": {
+     "brookhollow": "cold",
+     "greyharrow": "resident",
+     "whisperflow": "parked"
+    },
+    "tiles": 172,
+    "plants": 41
+   }
+  },
+  "errors": []
+ }
+]

@@ -177,7 +177,7 @@ export function ribbon(world, river, mat, skip = () => false) {
  for (let k = 0; k < n; k++) {
   const p = line.at((k + .5) * line.length / n);
   if (skip(p.x, p.z)) continue;
-  for (let a = 0; a < 8; a++) {const q = k * 9 + a; idx.push(q, q + 9, q + 1, q + 1, q + 9, q + 10)}
+  for (let a = 0; a < 8; a++) {const q = k * 9 + a; idx.push(q, q + 1, q + 9, q + 1, q + 10, q + 9)}
  }
  const g = new T.BufferGeometry();
  g.setAttribute('position', new T.Float32BufferAttribute(pos, 3)); g.setAttribute('uv', new T.Float32BufferAttribute(uv, 2)); g.setIndex(idx);

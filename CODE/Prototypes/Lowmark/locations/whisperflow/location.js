@@ -113,6 +113,7 @@ export default function whisperflow(ctx) {
   shadowAnchor: [0, 0],
   surface(x, z) {const o = outside(x, z); if (o >= PANEL.blend) return null; return {h: H(x, z), w: o <= 0 ? 1 : 1 - smooth(0, PANEL.blend, o)}},
   distance: outside,
+  ownsWater: (x, z) => outside(x, z) <= 0,
   wild: (x, z) => outside(x, z) > 0,
   haze: (x, z) => 1 - smooth(0, 70, outside(x, z) + max(0, z - 22)),
   actor(a) {

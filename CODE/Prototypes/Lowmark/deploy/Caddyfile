@@ -1,0 +1,6 @@
+# TLS and WebSocket proxy in front of the host. Set LOWMARK_ORIGIN to the
+# public https origin so the host accepts the socket's Origin header.
+lowmark.example.org {
+	encode zstd gzip
+	reverse_proxy 127.0.0.1:8080
+}

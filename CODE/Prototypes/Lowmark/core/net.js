@@ -35,6 +35,17 @@ export function connect(ctx) {
  const nav = document.querySelector('nav'); nav.id = 'liveNav';
  $('hud').insertAdjacentHTML('beforeend', '<section id="book"><div id="quest"></div><div id="pack" hidden></div><div id="choices"></div></section><div id="bar">Connecting…</div><div id="speech">Waiting for the crossing keeper…</div>');
  const socket = new WebSocket((location.protocol === 'https:' ? 'wss://' : 'ws://') + location.host + '/live');
+ // Peer rigs are kept by key and reused when a player re-enters interest range,
+ // so walking past the same people does not build new geometry each time.
+ // The cache holds the 48 most recent; older rigs release their buffers.
+ const rigs = new Map();
+ const rig = k => {
+  let o = rigs.get(k);
+  if (o) rigs.delete(k); else o = make('player', k + 5);
+  rigs.set(k, o);
+  if (rigs.size > 48) for (const [old, r] of rigs) {if ([...peers.values()].some(p => p.o === r)) continue; r.traverse(m => m.geometry?.dispose()); rigs.delete(old); break}
+  return o;
+ };
  let seq = 0, j = null, near = [], lastMove = 0, lastMenu = '', sent = 0, received = 0, frames = 0, fulls = 0;
  const me = {x: 0, z: 0, key: -1, moving: false, wait: 0, rise: 0, ready: false};
  const peers = new Map(), actors = new Map(), tags = [], point = new T.Vector3();
@@ -110,7 +121,7 @@ export function connect(ctx) {
   }
   for (const [k, x, z] of f.p || []) {
    let p = peers.get(k);
-   if (!p) {const o = make('player', k + 5); scene.add(o); p = {o, x: x / 100, z: z / 100, key: k}; peers.set(k, p); o.position.set(p.x, seat(p.x, p.z), p.z); changed = true}
+   if (!p) {const o = rig(k); scene.add(o); p = {o, x: x / 100, z: z / 100, key: k}; peers.set(k, p); o.position.set(p.x, seat(p.x, p.z), p.z); changed = true}
    p.x = x / 100; p.z = z / 100; p.o.visible = true;
   }
   for (const k of f.g || []) {const p = peers.get(k); if (p) {scene.remove(p.o); peers.delete(k); changed = true}}

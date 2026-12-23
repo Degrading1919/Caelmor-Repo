@@ -1,0 +1,308 @@
+// Greyharrow's buildings from layout.py, the gatehouse at the road bridge, the
+// silent bell tower (P25) with its outside stair and lookout gallery, and the
+// north palisade. Generic pieces come from kit/masonry.js.
+import * as T from 'three';
+import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
+import {Mesher, col} from '../../kit/mesher.js';
+import {building, wall, quoins, frame, roof, windowFill, doorFill, stair, chimney, gable, C} from '../../kit/masonry.js';
+import {lantern, barrel, crate, firewood, bench, waterButt, sack, poleRack, ladder, stake} from '../../kit/props.js';
+import {PALISADE, NORTH_GATE} from './plan.js';
+
+const {sin, cos, PI, abs, max, min, floor, hypot, atan2} = Math, sides = [-1, 1];
+
+export function footprints(list) {
+ return list.map(([kind, u, v, a, w, d, floors, style, seed]) => {const r = a * PI / 180; return {kind, u, v, a: r, w, d, floors, style, seed, c: cos(r), s: sin(r)}})
+  .map(f => f.kind === 'gatehouse' ? {...f, w: 14.4, d: 5.2} : f);
+}
+let shadowTex = null;
+function contact() {
+ if (!shadowTex) {
+  const c = document.createElement('canvas'); c.width = c.height = 128; const g = c.getContext('2d');
+  const gr = g.createRadialGradient(64, 64, 10, 64, 64, 64); gr.addColorStop(0, 'rgba(22,16,10,.75)'); gr.addColorStop(.55, 'rgba(26,18,10,.45)'); gr.addColorStop(1, 'rgba(26,18,10,0)');
+  g.fillStyle = gr; g.fillRect(0, 0, 128, 128); shadowTex = new T.CanvasTexture(c);
+ }
+ const m = new T.MeshBasicMaterial({map: shadowTex, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -3}); m.name = 'Greyharrow contact shade'; return m;
+}
+
+export function* townBuildings(env) {
+ const {add, Hg, boxes, lights, feet, ticks} = env;
+ const shade = contact(), clusters = new Map(), shades = [];
+ // Buildings merge into a few area clusters, one mesh per finish per cluster.
+ const cluster = (u, v) => {const key = (u < -15 ? 0 : u < 15 ? 1 : 2) + ',' + (v < 15 ? 0 : 1); if (!clusters.has(key)) clusters.set(key, new Mesher(31 + clusters.size * 17)); return clusters.get(key)};
+ for (const f of feet) {
+  const {kind, u, v, a, w, d, floors, style, seed} = f;
+  const corners = [[-w / 2, -d / 2], [w / 2, -d / 2], [w / 2, d / 2], [-w / 2, d / 2]].map(([x, z]) => Hg(u + x * f.c + z * f.s, v - x * f.s + z * f.c));
+  const base = max(...corners) - .03;
+  const k = cluster(u, v);
+  k.push(u, base, v, a);
+  let top;
+  if (kind === 'gatehouse') top = gatehouse(k, seed, lights, env, base);
+  else if (kind === 'tower') top = tower(k, seed, env, base);
+  else {
+   const spec = {w, d, floors, style, seed};
+   if (kind === 'barracks') Object.assign(spec, {door: -3.6, hood: true, lit: .7, chimney: -1, signs: k2 => militia(k2, w, d)});
+   if (seed === 4) Object.assign(spec, {door: 2.6, lit: .8, wash: 0xf2ecdf, signs: (k2, o) => tallyHouse(k2, o)});
+   if (seed === 6) Object.assign(spec, {door: -2.2, lit: .9, hood: true});
+   if (seed === 14) Object.assign(spec, {roof: 'thatch', rise: 3.4, door: 1.6, open: .3, chimney: 0, loft: false, stone: 0xb3ab9c, signs: (k2, o) => iceHouse(k2, o)});
+   if (seed === 28) Object.assign(spec, {roof: 'slate', open: 1.4, signs: (k2, o) => {crate(k2, 2.7, 0, 3.8, .7, .5, .5, .3); crate(k2, 3.1, .5, 3.7, .6, .45, .45, -.2); sack(k2, -2.9, 0, 3.6); sack(k2, -3.4, 0, 3.9, .9, 1)}});
+   if (style === 'render' && seed % 4 === 1) spec.roofTone = 0xa08c62;
+   const b = building(spec, k);
+   top = b.ridge;
+   dressHouse(k, spec, b);
+  }
+  k.pop();
+  // Contact shade on the ground, rotated with the house.
+  shades.push(new T.PlaneGeometry(w + 3, d + 3).rotateX(-PI / 2).rotateY(a).translate(u, Hg(u, v) + .05, v));
+  boxes.push([u, v, w / 2, d / 2, base + top, f.c, f.s]);
+  yield;
+ }
+ for (const [key, k] of clusters) {add(k.build('Greyharrow buildings ' + key)); yield}
+ const sh = new T.Mesh(mergeGeometries(shades), shade); sh.renderOrder = 3; sh.userData.ownMaterial = true; add(sh, 'Greyharrow contact shade');
+ palisade(env);
+ yield;
+}
+
+// Small working clutter at doors so no house stands bare.
+function dressHouse(k, spec, b) {
+ const {w, d, seed, style} = spec, r = k.r;
+ if (style === 'store' || spec.signs) return;
+ const fz = d / 2 + (b.jetty || 0) * 0;
+ const side = spec.door ?? 0;
+ const pick = seed % 5;
+ if (pick === 0) waterButt(k, w / 2 - .5, 0, fz + .45);
+ if (pick === 1) {firewood(k, -w / 2 + 1.2, 0, fz + .5, 1.6, .8); }
+ if (pick === 2) bench(k, side > 0 ? -w / 4 : w / 4, 0, fz + .45, 1.5);
+ if (pick === 3) {barrel(k, w / 2 - .6, 0, fz + .45, .9); barrel(k, w / 2 - 1.2, 0, fz + .55, .85, 1.1)}
+ if (pick === 4) {sack(k, -w / 2 + .7, 0, fz + .45); crate(k, -w / 2 + 1.4, 0, fz + .5, .6, .45, .45, .4)}
+ if (seed % 3 === 0) lantern(k, side + .9, 2.1, fz);
+ // Back yard: woodpile against the rear wall.
+ k.push(0, 0, -d / 2, PI); firewood(k, k.j(w * .2), 0, .5, min(2.4, w * .35), .9); k.pop();
+ void r;
+}
+
+function militia(k, w, d) {
+ // Spear and pole rack, a bench under the windows, the lookout lantern.
+ poleRack(k, w / 2 - 1.6, 0, d / 2 + .4, 0, 5, 3.2, {hooks: false});
+ bench(k, 0, 0, d / 2 + .45, 2);
+ lantern(k, -2.4, 2.25, d / 2);
+ barrel(k, -w / 2 + .7, 0, d / 2 + .5, .95);
+ crate(k, -w / 2 + 1.5, 0, d / 2 + .45, .7, .5, .5, .2);
+}
+// The tally house: a rack of notched tally sticks and a chalked slate by the door.
+function tallyHouse(k, o) {
+ const {w, d, plinth} = o, z = d / 2 + .06;
+ k.box('oak', -1.2, 1.55, z + .03, 1.7, 1.1, .06, col(0x4a3828));
+ k.box('slate', -1.2, 1.55, z + .065, 1.5, .9, .01, col(0x3c3f3e), {uv: 'unit'});
+ for (let c = 0; c < 6; c++) for (let i = 0; i < 7; i++) {
+  const x = -1.85 + c * .25, y = 1.88 - i * .11;
+  for (let s = 0; s < 4; s++) k.box('plain', x + s * .03, y, z + .072, .008, .07, .004, col(0xe8e4da));
+  k.box('plain', x + .045, y, z + .072, .14, .008, .004, col(0xe8e4da), {a: .5});
+ }
+ // Tally sticks hung on pegs.
+ k.box('oak', -3, 2.15, z + .06, 1.3, .08, .08, col(0x4a3828));
+ for (let i = 0; i < 9; i++) {
+  const x = -3.55 + i * .14, L = .45 + .2 * sin(i * 2.3);
+  k.box('oak', x, 2.1 - L / 2, z + .1, .035, L, .03, col(0xb59468, 1 + k.j(.1)));
+  for (let n = 0; n < 6; n++) k.box('plain', x + .018, 2.06 - n * .065, z + .1, .01, .012, .032, col(0x3a2a1c));
+ }
+ bench(k, 1.2 - w / 2 + 6, 0, d / 2 + .45, 1.4);
+ crate(k, -w / 2 + 1, 0, d / 2 + .5, .6, .45, .45, .3); crate(k, -w / 2 + 1.05, .45, d / 2 + .5, .55, .4, .4, -.1);
+ void plinth;
+}
+// Coombe ice house: straw-packed doorway, ice poles racked, a sled.
+function iceHouse(k, o) {
+ const {w, d} = o, z = d / 2;
+ poleRack(k, -w / 2 + 1.6, 0, z + .5, 0, 6, 4.4);
+ for (let i = 0; i < 4; i++) k.box('straw', 1.6 + k.j(.4), .18 + i * .3, z + .7 + k.j(.2), 1.0, .32, .6, col(0xc9b07a, 1 + k.j(.12)), {ry: k.j(.3), uv: 'unit'});
+ k.box('straw', 1.6, .05, z + 1.2, 2.2, .1, 1.4, col(0xb59b66), {uv: 'unit'});
+ // Sled with runners for hauling ice up from the jetty.
+ k.push(w / 2 - 1.3, 0, z + 1.1, .2);
+ for (const s of sides) k.box('oak', s * .4, .08, 0, .07, .12, 1.8, col(0x6b5038));
+ for (let i = 0; i < 5; i++) k.box('oak', 0, .18, -.8 + i * .4, .95, .05, .22, col(0x8a6c4e));
+ k.pop();
+}
+
+function gatehouse(k, seed, lights, env, base) {
+ const PW = 3.2, PD = 5.2, gap = 8, H1 = 6.4, H2 = 9.1, W = gap + PW * 2;
+ const stoneK = 0xbcb4a5;
+ // Piers: four stone faces each, quoined, arrow slits on the outer faces.
+ for (const s of sides) {
+  const cx = s * (gap / 2 + PW / 2);
+  k.push(cx, 0, 0);
+  const faces = [[0, PD / 2, 0, PW], [0, -PD / 2, PI, PW], [PW / 2, 0, PI / 2, PD], [-PW / 2, 0, -PI / 2, PD]];
+  faces.forEach(([x, z, ry, len], i) => {
+   k.push(x, 0, z, ry);
+   const outer = (s < 0 && i === 3) || (s > 0 && i === 2);
+   const ops = outer || i < 2 ? [{x: 0, w: .22, y0: 3.4, y1: 4.5, depth: .5, fill: (kk, o) => kk.quad('plain', [o.x - .11, o.y0, -.45], [o.x + .11, o.y0, -.45], [o.x + .11, o.y1, -.45], [o.x - .11, o.y1, -.45], col(0x141210), col(0x141210))}] : [];
+   wall(k, len, {mat: 'stone', k: stoneK, y0: 0, y1: H1, ou: i * 3 + s * 7, openings: ops});
+   quoins(k, -len / 2, 0, H1, 1); quoins(k, len / 2, 0, H1, -1);
+   k.box('ashlar', 0, .35, .08, len + .2, .7, .16, col(0xaaa292), {uv: 'unit'});
+   k.pop();
+  });
+  k.pop();
+ }
+ // The arch over the passage, both faces, with a soffit.
+ const spring = 3.6, rise = 2.1;
+ for (const fz of [PD / 2, -PD / 2]) {
+  k.push(0, 0, fz, fz > 0 ? 0 : PI);
+  wall(k, gap, {mat: 'stone', k: stoneK, y0: 0, y1: H1, ou: 11, openings: [{x: 0, w: gap, y0: 0, y1: spring + rise, arch: rise / (gap / 2), depth: PD}]});
+  k.pop();
+ }
+ // Passage walls inside (plain fieldstone) and a cobbled threshold.
+ for (const s of sides) {k.push(s * gap / 2, 0, 0, -s * PI / 2); k.plane('stone', -PD / 2, 0, PD / 2, spring + .2, 0, col(0x8c8476), col(0xa69e8f), 2.4); k.pop()}
+ // Gate leaves standing open against the passage walls.
+ for (const s of sides) {
+  k.push(s * (gap / 2 - .18), 0, -PD / 2 + .3, -s * PI / 2);
+  const gw = 3.6, gh = spring + .6;
+  for (let i = 0; i < 12; i++) k.box('oak', .15 + (i + .5) * gw / 12, gh / 2 + .02, 0, gw / 12 - .01, gh - (i > 8 ? (i - 8) * .25 : 0), .09, col(0x5b4330, 1 + k.j(.12)));
+  for (const y of [.6, gh * .5, gh - .7]) {k.box('oak', .15 + gw / 2, y, .07, gw, .16, .06, col(0x3f2f22)); k.box('iron', .15 + gw * .35, y, .105, gw * .66, .07, .02, col(C.iron))}
+  k.beam('oak', .3, .7, .15 + gw - .2, gh - .8, .08, .14, .06, col(0x3f2f22));
+  k.pop();
+ }
+ // Upper chamber: jettied timber frame spanning both piers, hipped slate roof.
+ const cz = PD / 2 + .35;
+ for (const fz of sides) {
+  k.push(0, 0, fz * cz, fz > 0 ? 0 : PI);
+  const ops = [-4.6, -1.5, 1.5, 4.6].map(x => ({x, w: .9, y0: H1 + .7, y1: H1 + 1.75, depth: .14, fill: (kk, o) => windowFill(kk, o, {lit: kk.r() < .6, stone: false, leaded: true})}));
+  wall(k, W + .3, {mat: 'lime', k: 0xf2eee5, y0: H1, y1: H2, ou: 3, s: 3, grime: 1, openings: ops});
+  frame(k, W + .3, H1, H2, {studs: .6, rail: true, braces: true, skip: ops.map(o => [o.x - .5, o.x + .5])});
+  for (let i = 0; i <= 18; i++) k.box('oak', -W / 2 + i * W / 18, H1 - .05, -.15, .14, .16, .55, col(C.darkOak));
+  k.pop();
+ }
+ for (const s of sides) {k.push(s * (W / 2 + .15), 0, 0, s * PI / 2); wall(k, PD + .7, {mat: 'lime', k: 0xf2eee5, y0: H1, y1: H2, s: 3, grime: 1}); frame(k, PD + .7, H1, H2, {studs: .6}); k.pop()}
+ k.box('oak', 0, H1 - .12, 0, W + .5, .2, PD + .9, col(C.darkOak), {faces: 0b100000});
+ roof(k, 'slate', W + .3, PD + .7, H2, 2.6, {over: .5});
+ chimney(k, W / 2 - .9, -.6, H2 + 3.3, {w: .8, d: .6});
+ // Lanterns on the pier faces at the bridge end and in the passage.
+ for (const s of sides) lantern(k, s * (gap / 2 + .3), 3.2, PD / 2 + .02);
+ for (const s of sides) {
+  const [x, z] = env.W(-50 + s * 4.6, 43.5 + 3.1);
+  lights.push({position: new T.Vector3(x, base + 3, z), color: 0xffa04c, intensity: 2.2, distance: 9, night: true, flicker: () => .9 + .1 * sin(performance.now() * .009 + s)});
+ }
+ // Stone mounting block and a militia bench inside the town face.
+ k.box('ashlar', -gap / 2 - PW - .6, .3, -PD / 2 - .6, .9, .6, .9, col(0xb6ae9f), {uv: 'unit'});
+ bench(k, gap / 2 + PW / 2, 0, -PD / 2 - .5, 2, PI);
+ barrel(k, gap / 2 + PW + .1, 0, -PD / 2 - .7, .9);
+ return H2 + 2.6;
+}
+
+function tower(k, seed, env, base) {
+ const S = 5.4, H = 12.6, B0 = H, B1 = H + 3.3, stoneK = 0xb9b1a2;
+ // Stone shaft with a slight batter at the foot; doorway on the square (north, -Z).
+ for (let f = 0; f < 4; f++) {
+  k.push(...[[0, 0, S / 2, 0], [S / 2, 0, 0, PI / 2], [0, 0, -S / 2, PI], [-S / 2, 0, 0, -PI / 2]][f]);
+  const ops = [];
+  if (f === 3) ops.push({x: 0, w: 1.6, y0: .05, y1: 3.1, arch: 1, depth: .7});
+  for (let lv = 1; lv < 4; lv++) ops.push({x: f % 2 ? .6 : -.5, w: .26, y0: lv * 3.2 + .4, y1: lv * 3.2 + 1.5, depth: .6, fill: (kk, o) => kk.quad('plain', [o.x - .13, o.y0, -.55], [o.x + .13, o.y0, -.55], [o.x + .13, o.y1, -.55], [o.x - .13, o.y1, -.55], col(0x121010), col(0x121010))});
+  if (f === 1) ops.push({x: -1.2, w: .95, y0: 6.6, y1: 8.6, depth: .55, fill: (kk, o) => doorFill(kk, o, {paint: 0x4f4a3e, step: false, stone: true})});
+  if (f === 0) ops.push({x: .6, w: .9, y0: 6.6, y1: 8.6, depth: .55, fill: (kk, o) => doorFill(kk, o, {paint: 0x4f4a3e, step: false, stone: true, open: 1.3})});
+  wall(k, S, {mat: 'stone', k: stoneK, y0: 0, y1: H, ou: f * 3.1, openings: ops});
+  quoins(k, -S / 2, 0, H, 1); quoins(k, S / 2, 0, H, -1);
+  k.box('stone', 0, .45, .18, S + .5, .9, .36, col(0xa39b8c), {uv: 2.4});
+  k.box('ashlar', 0, .92, .2, S + .54, .1, .42, col(0xb8b0a0), {uv: 'unit'});
+  for (const y of [3.2, 6.4, 9.6]) k.box('ashlar', 0, y, .05, S + .1, .14, .14, col(0xbdb5a5), {uv: 'unit'});
+  k.box('ashlar', 0, H - .1, .14, S + .3, .22, .3, col(0xc2baa9), {uv: 'unit'});
+  k.pop();
+ }
+ // Inside the doorway: dark floor, ceiling with a rope hole, the three-colour rope.
+ k.quad('plain', [-S / 2 + .5, .02, -S / 2 + .5], [S / 2 - .5, .02, -S / 2 + .5], [S / 2 - .5, .02, S / 2 - .5], [-S / 2 + .5, .02, S / 2 - .5], col(0x2a2520), col(0x2a2520));
+ k.quad('plain', [-S / 2 + .5, 3.2, S / 2 - .5], [S / 2 - .5, 3.2, S / 2 - .5], [S / 2 - .5, 3.2, -S / 2 + .5], [-S / 2 + .5, 3.2, -S / 2 + .5], col(0x1d1916), col(0x1d1916));
+ for (const [x, z, ry] of [[0, S / 2 - .5, PI], [S / 2 - .5, 0, -PI / 2], [0, -S / 2 + .5, 0]]) {k.push(x, 0, z, ry); k.plane('stone', -S / 2 + .5, 0, S / 2 - .5, 3.2, 0, col(0x3c3630), col(0x4c453d), 2.4); k.pop()}
+ k.lathe('plain', 0, 3.19, .2, [[0, .22], [.001, 0]], 10, col(0x050404));
+ const dyes = [0xb04a33, 0x2f5e74, 0xd8b04c];
+ for (let i = 0; i < 26; i++) {
+  const y0 = 3.2 - i * .1, y1 = y0 - .1, a0 = i * .9;
+  for (let s = 0; s < 3; s++) {const a = a0 + s * 2.09; k.span('plain', [.025 * cos(a), y0, .2 + .025 * sin(a)], [.025 * cos(a + .9), y1, .2 + .025 * sin(a + .9)], .019, .019, col(dyes[s]), 4, false)}
+ }
+ k.lathe('plain', 0, .62, .2, [[0, .03], [.12, .06], [.18, .02]], 6, col(0xd8b04c));
+ // Outside stone stair up the east face to the militia gallery door.
+ k.push(S / 2, 0, 0, PI / 2);
+ stair(k, S / 2 + 2.4, 0, -6.3, 6.5, 1.05);
+ k.box('ashlar', -1.75, 6.48, .55, 1.5, .14, 1.1, col(0xb7af9f), {uv: 'unit'});
+ k.box('stone', -1.75, 3.2, .55, 1.5, 6.4, 1.05, col(0xa8a091), {uv: 2.4});
+ k.pop();
+ // Lookout gallery: timber balcony round the south (water) and west faces.
+ const gy = 6.55;
+ for (const [x, z, ry, len] of [[0, S / 2, 0, S + 2], [-S / 2, 0, -PI / 2, S + 2]]) {
+  k.push(x, 0, z, ry);
+  k.box('oak', 0, gy, .55, len, .1, 1.1, col(0x7a5c42), {uv: 'grain'});
+  for (let i = 0; i <= 6; i++) {const bx = -len / 2 + i * len / 6; k.beam('oak', bx, gy - 1.2, bx, gy - .05, .1, .12, .12, col(C.darkOak), {rx: -.7}); k.box('oak', bx, gy + .5, 1.05, .09, 1, .09, col(C.darkOak))}
+  k.box('oak', 0, gy + 1.02, 1.05, len, .1, .12, col(0x6b4f39));
+  k.box('oak', 0, gy + .55, 1.05, len, .06, .06, col(0x6b4f39));
+  k.pop();
+ }
+ lantern(k, .6 + 1.1, 7.9, -S / 2 - .02);
+ // Belfry: a timber louvred stage above the stone, louvres on all four sides.
+ const bs = S + .3;
+ k.box('oak', 0, B0 + .1, 0, bs + .4, .2, bs + .4, col(C.darkOak));
+ for (let f = 0; f < 4; f++) {
+  k.push(...[[0, 0, bs / 2, 0], [bs / 2, 0, 0, PI / 2], [0, 0, -bs / 2, PI], [-bs / 2, 0, 0, -PI / 2]][f]);
+  for (const x of [-bs / 2 + .12, -bs / 6, bs / 6, bs / 2 - .12]) k.box('oak', x, (B0 + B1) / 2, 0, .22, B1 - B0, .22, col(C.darkOak, 1 + k.j(.08)));
+  k.box('oak', 0, B1 - .1, 0, bs + .2, .22, .24, col(C.darkOak));
+  for (let bay = 0; bay < 3; bay++) {
+   const cx = -bs / 3 + bay * bs / 3;
+   for (let i = 0; i < 9; i++) k.box('oak', cx, B0 + .45 + i * .3, -.02, bs / 3 - .22, .05, .34, col(0x6e5844, 1 + k.j(.1)), {rx: -.62});
+   k.quad('plain', [cx - bs / 6 + .1, B0 + .3, -.3], [cx + bs / 6 - .1, B0 + .3, -.3], [cx + bs / 6 - .1, B1 - .3, -.3], [cx - bs / 6 + .1, B1 - .3, -.3], col(0x0f0d0c), col(0x0f0d0c));
+  }
+  k.pop();
+ }
+ // Pyramid roof of stone slate, with a weathered finial.
+ const rh = 3.6, half = bs / 2 + .55;
+ for (let f = 0; f < 4; f++) {
+  k.push(0, 0, 0, f * PI / 2);
+  const rows = 13;
+  for (let i = 0; i < rows; i++) {
+   const q0 = i / rows, q1 = (i + 1.25) / rows, w0 = half * (1 - q0), w1 = half * (1 - min(1, q1));
+   const n = max(2, Math.round(w0 * 2 / .32));
+   for (let j = 0; j < n; j++) {
+    const x0 = -w0 + j * 2 * w0 / n + (i % 2) * .08, x1 = x0 + 2 * w0 / n - .015, t = (x => x / w0);
+    const c = col(C.slate, 1 + k.j(.16)), c2 = c.clone().multiplyScalar(.72);
+    k.quad('slate', [x0, B1 + q0 * rh + .03, w0], [min(x1, w0), B1 + q0 * rh + .03, w0], [min(x1, w0) * w1 / w0, B1 + min(1, q1) * rh, w1], [x0 * w1 / w0, B1 + min(1, q1) * rh, w1], c2, c);
+    void t;
+   }
+  }
+  k.quad('plain', [-half, B1 - .01, half], [half, B1 - .01, half], [0, B1 + rh - .02, 0], [0, B1 + rh - .02, 0], col(0x2a2420), col(0x2a2420));
+  k.span('ashlar', [half, B1 + .05, half], [0, B1 + rh, 0], .08, .06, col(0xa49c8e), 5, false);
+  k.pop();
+ }
+ k.span('iron', [0, B1 + rh - .1, 0], [0, B1 + rh + 1.3, 0], .035, .02, col(C.iron), 5);
+ k.box('iron', .18, B1 + rh + 1.05, 0, .5, .03, .03, col(C.iron));
+ const [lx, lz] = env.W(1.7, 45 - S / 2 - .5);
+ env.lights.push({position: new T.Vector3(lx, base + 7.6, lz), color: 0xffa04c, intensity: 1.6, distance: 8, night: true, flicker: () => .92 + .08 * sin(performance.now() * .007)});
+ return B1 + rh;
+}
+
+function palisade(env) {
+ const {add, Hg} = env, k = new Mesher(919);
+ const {v, u0, u1} = PALISADE, g = NORTH_GATE;
+ // Continuous along the open sides: west flank, north front, east flank.
+ const runs = [[[-65, 27], [-65, v]], [[u0, v], [u1, v]], [[u1, v], [u1 - 1, 40]]];
+ for (const [[a, b], [c, d]] of runs) {
+  const L = hypot(c - a, d - b), n = floor(L / .32), nx = -(d - b) / L, nz = (c - a) / L;
+  for (let i = 0; i <= n; i++) {
+   const t = i / n, u = a + (c - a) * t, w = b + (d - b) * t;
+   if (abs(w - v) < .1 && abs(u - g.u) < g.gap) continue;
+   const y = Hg(u, w), h = 3.1 + .35 * sin(i * 3.7) + k.j(.15), lean = k.j(.03), r = .15 + k.j(.03);
+   k.span('oak', [u, y - .6, w], [u + lean, y + h, w + lean], r, r * .95, col(0x6b5440, 1 + k.j(.12)), 6, false);
+   k.span('oak', [u + lean, y + h, w + lean], [u + lean, y + h + .45, w + lean], r * .95, .02, col(0x5a4636), 6, false);
+  }
+  for (let i = 0; i < floor(L / 2.6); i++) {
+   const t0 = i * 2.6 / L, t1 = min(1, (i + 1) * 2.6 / L), p = [a + (c - a) * t0, b + (d - b) * t0], q = [a + (c - a) * t1, b + (d - b) * t1], m = [(p[0] + q[0]) / 2, (p[1] + q[1]) / 2];
+   if (abs(m[1] - v) < .1 && abs(m[0] - g.u) < g.gap + 1) continue;
+   const y = Hg(...m), sgn = (a === c ? (a < 0 ? 1 : -1) : 1);
+   for (const h of [1, 2.3]) k.box('oak', m[0] + nx * .25 * sgn, y + h, m[1] + nz * .25 * sgn, 2.65, .14, .12, col(0x5b4535), {ry: -atan2(q[1] - p[1], q[0] - p[0])});
+   k.span('oak', [m[0] + nx * 2 * sgn, y - .1, m[1] + nz * 2 * sgn], [m[0] + nx * .3 * sgn, y + 2.1, m[1] + nz * .3 * sgn], .07, .06, col(0x5b4535), 5);
+  }
+ }
+ // North gate posts, lintel and the two leaves opened outwards.
+ const y0 = Hg(g.u, v);
+ for (const s of sides) {
+  k.span('oak', [s * g.gap, y0 - .5, v], [s * g.gap, y0 + 4.2, v], .24, .22, col(0x5a4636), 7);
+  k.push(s * g.gap, y0, v, s * -1.15);
+  for (let i = 0; i < 8; i++) k.box('oak', -s * (.25 + i * .44), 1.4, -.1, .4, 2.6, .1, col(0x6b5440, 1 + k.j(.1)));
+  for (const h of [.6, 2.2]) k.box('oak', -s * 1.8, h, -.18, 3.5, .14, .08, col(0x4a382b));
+  k.pop();
+ }
+ k.box('oak', 0, y0 + 4, v, g.gap * 2 + .8, .3, .32, col(0x4a382b));
+ const o = k.build('Greyharrow palisade'); add(o);
+}

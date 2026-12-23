@@ -43,11 +43,14 @@ static partial class Host
             case "spread":Spread(int.Parse(args[1]));return;
             case "coop":Coop(int.Parse(args[1]));return;
             case "churn":Churn(int.Parse(args[1]));return;
+            // Many test characters for the socket soak: True Line done, waiting at the Landing,
+            // so they can cross the ferry and walk the roads. Ids 00..0c000+i.
+            case "seedmany":if(run is "test" or "bench"){world=new();Directory.CreateDirectory(root);int made=0;for(int i=0;i<int.Parse(args[1]);i++){var gid=Guid.ParseExact((0xc000+i).ToString("x32"),"N");if(File.Exists(Path.Combine(root,gid.ToString("N")+".save")))continue;var sl=Connect(gid);Drive(sl,TrueLine,false);Close(sl);made++;}Saves.Flush();Console.WriteLine($"seeded {made}");}return;
             case "probe":{var t=Data.targets[Index(args[1])];float r=args.Length>2?float.Parse(args[2]):8;Console.WriteLine($"{t.id} {t.x:F1},{t.z:F1}");for(float z=t.z-r;z<=t.z+r;z+=.4f){var sb=new System.Text.StringBuilder();for(float x=t.x-r;x<=t.x+r;x+=.4f)sb.Append(MathF.Abs(x-t.x)<.2f&&MathF.Abs(z-t.z)<.2f?'@':Nav.Legal(x,z)?'.':'#');Console.WriteLine(sb);}return;}
             case "graph":Console.WriteLine(Nav.Diagnose());foreach(var l in World.Locations)foreach(var w in l.Waypoints)Console.WriteLine(l.Id+": "+string.Join(" ",w.Zip(w.Skip(1).Append(w[^1])).Select(q=>{var (u,v)=l.UV(q.First.x,q.First.z);return $"({u:F0},{v:F0}){(Nav.Legal(q.First.x,q.First.z)?"":"X")}{(Nav.Sight(q.First.x,q.First.z,q.Second.x,q.Second.z)?"-":"|")}";})));foreach(var l in World.Locations)foreach(var (k,gt) in l.Gates)Console.WriteLine($"{l.Id}.{k} {gt.x:F1},{gt.z:F1} legal {Nav.Legal(gt.x,gt.z)}");foreach(var r in World.Routes){var a=r.Line[0];var b=r.Line[^1];Console.WriteLine($"{r.Id} start {Nav.Legal(a.x,a.z)} end {Nav.Legal(b.x,b.z)}");}return;
         }
         var id=Guid.NewGuid();
-        bool seed=args[0]=="seed"&&run=="test"&&args.Length>=2;
+        bool seed=args[0]=="seed"&&run is "test" or "bench"&&args.Length>=2;
         if(seed){id=Guid.ParseExact(args[1],"N");if(File.Exists(Path.Combine(root,id.ToString("N")+".save")))throw new InvalidOperationException("test subject exists");}
         var lnk=Connect(id);var p=lnk.P;
         if(!seed)foreach(var t in Data.targets.Where(t=>Placed(t.id))){

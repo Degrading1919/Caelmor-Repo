@@ -1,0 +1,75 @@
+[
+ {
+  "gpu": "high-performance",
+  "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Laptop GPU (0x00002D58) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "width": 1920,
+  "height": 1080,
+  "simple": false,
+  "laps": [
+   {
+    "label": "lap 1",
+    "direction": "Landing → Greyharrow",
+    "seconds": 431.209,
+    "ok": true,
+    "frames": 125886,
+    "worstP99": 10.6,
+    "worstMax": 354.6,
+    "minFps": 178.4,
+    "over100": 5,
+    "peakGeometries": 1015,
+    "peakTextures": 59,
+    "peakHeapMB": 569.1,
+    "server": {
+     "clients": 31,
+     "p95": 4.500099999830127,
+     "max": 32.49649999989197,
+     "deadlines": 36,
+     "workingSetMB": 295
+    }
+   },
+   {
+    "label": "lap 2",
+    "direction": "Greyharrow → Landing",
+    "seconds": 333.352,
+    "ok": true,
+    "frames": 215104,
+    "worstP99": 13.4,
+    "worstMax": 75.9,
+    "minFps": 173.9,
+    "over100": 0,
+    "peakGeometries": 1016,
+    "peakTextures": 67,
+    "peakHeapMB": 604.1,
+    "server": {
+     "clients": 31,
+     "p95": 4.509499999694526,
+     "max": 32.49649999989197,
+     "deadlines": 36,
+     "workingSetMB": 302
+    }
+   },
+   {
+    "label": "lap 3",
+    "direction": "Landing → Greyharrow",
+    "seconds": 332.724,
+    "ok": true,
+    "frames": 314040,
+    "worstP99": 11.7,
+    "worstMax": 132,
+    "minFps": 167.1,
+    "over100": 3,
+    "peakGeometries": 1051,
+    "peakTextures": 69,
+    "peakHeapMB": 775.7,
+    "server": {
+     "clients": 31,
+     "p95": 4.485599999781698,
+     "max": 28.380000000819564,
+     "deadlines": 36,
+     "workingSetMB": 312
+    }
+   }
+  ],
+  "errors": []
+ }
+]

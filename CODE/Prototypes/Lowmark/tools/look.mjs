@@ -1,4 +1,6 @@
-// Review captures for the Gauntlet Loop. Usage: node tools/look.mjs <outDir> [views...]
+// Review captures for the Gauntlet Loop. Usage: [ID=<test guid>] node tools/look.mjs <outDir> [views...]
+// Test identities: b001 Brookhollow after The True Line (dusk); b002 at Greyharrow
+// after The True Line; b003 at the Landing after The True Line.
 // Views are fixed camera plates expressed in each location's own frame.
 import {launch, open, renderer, settle} from './harness.mjs';
 import {mkdirSync, readFileSync} from 'node:fs';
@@ -21,13 +23,20 @@ export const views = {
  lanes: P('brookhollow', -10, 38, .6, 18, 1.55 + Math.PI / 4, 30),
  quay: P('brookhollow', 0, 66, .8, 22, 3.5 + Math.PI / 4, 22),
  bhaerial: P('brookhollow', -5, 20, 1, 95, 1.9 + Math.PI / 4, 42, 45),
+ bhbay: P('brookhollow', .3, -3.3, 2.1, 5.4, Math.PI / 4 - .4, 3, 46),
+ bhlamb: P('brookhollow', -12, 54.5, .8, 16, Math.PI / 4 - .15, 20, 50),
+ bhwest: P('brookhollow', -44, 7, 1.8, 16, 3.93 + Math.PI / 4 + .5, 22, 50),
  gate: P('greyharrow', -50, 60, 2, 20, 0, 18),
  square: P('greyharrow', 0, 22, 2, 22, .6, 24),
  bank: P('greyharrow', 20, 30, 1, 22, 1.2, 26),
  ghaerial: P('greyharrow', -5, 10, 1, 110, .8, 42, 45),
+ ghbank: P('greyharrow', 30, 52, 5, 26, 2.2, 24),
+ ghwalk: P('greyharrow', 66, 98, 4, 24, 2.3, 30, 50),
+ ghdocks: P('greyharrow', 26, 58, 3.5, 22, 3.4, 26, 50),
+ ghstory: P('greyharrow', 60, 90, 4, 36, 0, 28, 50),
 };
 const browser = await launch({gpu: process.env.GPU || 'high-performance'});
-const {page, errors} = await open(browser, {width: +(process.env.W || 1600), height: +(process.env.H || 900), query: '?review', live: process.env.LIVE !== '0'});
+const {page, errors} = await open(browser, {id: process.env.ID, width: +(process.env.W || 1600), height: +(process.env.H || 900), query: '?review', live: process.env.LIVE !== '0'});
 console.log(JSON.stringify(await renderer(page)));
 await settle(page, 3000);
 for (const [name, plate] of Object.entries(views)) {
