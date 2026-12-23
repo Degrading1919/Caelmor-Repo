@@ -1,0 +1,1149 @@
+[
+ {
+  "gpu": "high-performance",
+  "requested": "high-performance",
+  "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Laptop GPU (0x00002D58) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "width": 1280,
+  "height": 720,
+  "traversal": {
+   "direction": "Brookhollow to Landing",
+   "ok": true,
+   "failed": "",
+   "wallSeconds": 75.796,
+   "frames": 22298,
+   "seconds": 75.83619999999999,
+   "fps": 294.0284455181035,
+   "p50": 3,
+   "p95": 6.19999999999709,
+   "p99": 8.300000000001091,
+   "max": 58.5,
+   "over33": 3,
+   "over50": 3,
+   "over100": 0,
+   "callsMedian": 281,
+   "callsMax": 1233,
+   "geometries": 561,
+   "textures": 40,
+   "heapMB": 206.2078046798706,
+   "received": 252773,
+   "peers": 0,
+   "res": {
+    "built": 458,
+    "freed": 277,
+    "parked": 1,
+    "uploads": 0,
+    "buildMs": 2378.800000220537,
+    "worstSliceMs": 32.70000000298023,
+    "parkedMB": 68.2
+   },
+   "stats": {
+    "frames": 23497,
+    "tiles": 141,
+    "plants": 26,
+    "triangles": 0,
+    "townState": "parked",
+    "panelState": "resident",
+    "streamMs": 0,
+    "stallFrames": 0
+   },
+   "downKBps": 3.137881513371418,
+   "mainThreadBusy": 75.52486699999999,
+   "jsHeapMB": 51.85516357421875,
+   "serverTickP95": 3.522499999962747,
+   "serverTickMax": 611.9694000002928,
+   "serverDeadlines": 0,
+   "residency": [
+    {
+     "t": 4259,
+     "kind": "request",
+     "name": "Brookhollow",
+     "ms": 0
+    },
+    {
+     "t": 4278,
+     "kind": "hide",
+     "name": "Whisperflow",
+     "ms": 0
+    },
+    {
+     "t": 4378,
+     "kind": "compiled",
+     "name": "Whisperflow panel",
+     "ms": 118.7
+    },
+    {
+     "t": 5209,
+     "kind": "built",
+     "name": "Brookhollow",
+     "ms": 407.1
+    },
+    {
+     "t": 5285,
+     "kind": "compiled",
+     "name": "Brookhollow",
+     "ms": 76.1
+    },
+    {
+     "t": 5349,
+     "kind": "show",
+     "name": "Brookhollow",
+     "ms": 0
+    },
+    {
+     "t": 22300,
+     "kind": "show",
+     "name": "Whisperflow",
+     "ms": 0
+    },
+    {
+     "t": 60103,
+     "kind": "park",
+     "name": "Brookhollow",
+     "ms": 0
+    }
+   ],
+   "long": [
+    [
+     4368,
+     80,
+     "179,296"
+    ],
+    [
+     4527,
+     95,
+     "179,296"
+    ],
+    [
+     5509,
+     168,
+     "179,296"
+    ],
+    [
+     12545,
+     51,
+     "152,271"
+    ],
+    [
+     78765,
+     59,
+     "4,8"
+    ],
+    [
+     80606,
+     54,
+     "4,-2"
+    ]
+   ]
+  },
+  "populated": {
+   "bots": 40,
+   "frames": 3113,
+   "seconds": 20.022800000000018,
+   "fps": 155.47276105240013,
+   "p50": 6,
+   "p95": 9.400000000023283,
+   "p99": 10.700000000011642,
+   "max": 26.5,
+   "over33": 0,
+   "over50": 0,
+   "over100": 0,
+   "callsMedian": 659,
+   "callsMax": 1677,
+   "geometries": 1218,
+   "textures": 40,
+   "heapMB": 249.65012645721436,
+   "received": 916521,
+   "peers": 38,
+   "res": {
+    "built": 757,
+    "freed": 537,
+    "parked": 2,
+    "uploads": 0,
+    "buildMs": 3975.9000001847744,
+    "worstSliceMs": 32.70000000298023,
+    "parkedMB": 94
+   },
+   "stats": {
+    "frames": 49947,
+    "tiles": 161,
+    "plants": 34,
+    "triangles": 0,
+    "townState": "resident",
+    "panelState": "parked",
+    "streamMs": 0,
+    "stallFrames": 0
+   },
+   "downKBps": 16.47275390625,
+   "botDownKBpsEach": 19.205754059436273,
+   "mainThreadBusy": 19.965282000000002,
+   "serverClients": 41,
+   "serverTickP50": 0.2880000000586733,
+   "serverTickP95": 3.593400000128895,
+   "serverTickMax": 611.9694000002928,
+   "serverDeadlines": 0,
+   "serverOutKBps": 596.294970703125,
+   "serverWorkingSetMB": 311.2890625
+  },
+  "errors": []
+ },
+ {
+  "gpu": "high-performance",
+  "requested": "high-performance",
+  "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Laptop GPU (0x00002D58) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "width": 1920,
+  "height": 1080,
+  "traversal": {
+   "direction": "Brookhollow to Landing",
+   "ok": true,
+   "failed": "",
+   "wallSeconds": 75.669,
+   "frames": 21443,
+   "seconds": 75.6977,
+   "fps": 283.27148645203226,
+   "p50": 3.1999999999989086,
+   "p95": 6.399999999994179,
+   "p99": 8.400000000001455,
+   "max": 182.19999999999982,
+   "over33": 3,
+   "over50": 3,
+   "over100": 1,
+   "callsMedian": 282,
+   "callsMax": 1230,
+   "geometries": 563,
+   "textures": 40,
+   "heapMB": 224.88536643981934,
+   "received": 255584,
+   "peers": 0,
+   "res": {
+    "built": 457,
+    "freed": 275,
+    "parked": 1,
+    "uploads": 0,
+    "buildMs": 2359.60000012815,
+    "worstSliceMs": 28.799999997019768,
+    "parkedMB": 68.2
+   },
+   "stats": {
+    "frames": 23495,
+    "tiles": 142,
+    "plants": 27,
+    "triangles": 0,
+    "townState": "parked",
+    "panelState": "resident",
+    "streamMs": 0,
+    "stallFrames": 0
+   },
+   "downKBps": 3.177851481452114,
+   "mainThreadBusy": 75.398571,
+   "jsHeapMB": 38.6965217590332,
+   "serverTickP95": 3.7902999999932945,
+   "serverTickMax": 611.9694000002928,
+   "serverDeadlines": 0,
+   "residency": [
+    {
+     "t": 4439,
+     "kind": "request",
+     "name": "Brookhollow",
+     "ms": 0
+    },
+    {
+     "t": 4453,
+     "kind": "hide",
+     "name": "Whisperflow",
+     "ms": 0
+    },
+    {
+     "t": 4616,
+     "kind": "compiled",
+     "name": "Whisperflow panel",
+     "ms": 177
+    },
+    {
+     "t": 5381,
+     "kind": "built",
+     "name": "Brookhollow",
+     "ms": 393.8
+    },
+    {
+     "t": 5460,
+     "kind": "compiled",
+     "name": "Brookhollow",
+     "ms": 79.4
+    },
+    {
+     "t": 5556,
+     "kind": "show",
+     "name": "Brookhollow",
+     "ms": 0
+    },
+    {
+     "t": 22504,
+     "kind": "show",
+     "name": "Whisperflow",
+     "ms": 0
+    },
+    {
+     "t": 60051,
+     "kind": "park",
+     "name": "Brookhollow",
+     "ms": 0
+    }
+   ],
+   "long": [
+    [
+     4566,
+     110,
+     "179,296"
+    ],
+    [
+     4733,
+     111,
+     "179,296"
+    ],
+    [
+     5731,
+     182,
+     "179,296"
+    ],
+    [
+     12753,
+     51,
+     "151,270"
+    ],
+    [
+     78768,
+     58,
+     "4,8"
+    ]
+   ]
+  },
+  "populated": {
+   "bots": 40,
+   "frames": 3043,
+   "seconds": 20.0245,
+   "fps": 151.96384429074385,
+   "p50": 6.100000000005821,
+   "p95": 9.60000000000582,
+   "p99": 10.89999999999418,
+   "max": 14.200000000011642,
+   "over33": 0,
+   "over50": 0,
+   "over100": 0,
+   "callsMedian": 640,
+   "callsMax": 1655,
+   "geometries": 1218,
+   "textures": 40,
+   "heapMB": 261.8769340515137,
+   "received": 911385,
+   "peers": 36,
+   "res": {
+    "built": 757,
+    "freed": 537,
+    "parked": 2,
+    "uploads": 0,
+    "buildMs": 3977.40000025928,
+    "worstSliceMs": 28.799999997019768,
+    "parkedMB": 94
+   },
+   "stats": {
+    "frames": 48039,
+    "tiles": 161,
+    "plants": 34,
+    "triangles": 0,
+    "townState": "resident",
+    "panelState": "parked",
+    "streamMs": 0,
+    "stallFrames": 0
+   },
+   "downKBps": 16.387255859375,
+   "botDownKBpsEach": 19.41311274509804,
+   "mainThreadBusy": 19.96717700000002,
+   "serverClients": 41,
+   "serverTickP50": 0.2985000000335276,
+   "serverTickP95": 3.835899999830872,
+   "serverTickMax": 611.9694000002928,
+   "serverDeadlines": 0,
+   "serverOutKBps": 791.46875,
+   "serverWorkingSetMB": 297.01953125
+  },
+  "errors": []
+ },
+ {
+  "gpu": "high-performance",
+  "requested": "high-performance",
+  "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Laptop GPU (0x00002D58) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "width": 2560,
+  "height": 1440,
+  "traversal": {
+   "direction": "Brookhollow to Landing",
+   "ok": true,
+   "failed": "",
+   "wallSeconds": 76.021,
+   "frames": 19027,
+   "seconds": 76.05560000000001,
+   "fps": 250.17224241213003,
+   "p50": 3.400000000001455,
+   "p95": 7.5,
+   "p99": 10.19999999999709,
+   "max": 183.70000000000073,
+   "over33": 3,
+   "over50": 3,
+   "over100": 1,
+   "callsMedian": 281,
+   "callsMax": 1233,
+   "geometries": 561,
+   "textures": 40,
+   "heapMB": 202.25559616088867,
+   "received": 246794,
+   "peers": 0,
+   "res": {
+    "built": 457,
+    "freed": 276,
+    "parked": 1,
+    "uploads": 0,
+    "buildMs": 2423.500000014901,
+    "worstSliceMs": 31.299999997019768,
+    "parkedMB": 68.2
+   },
+   "stats": {
+    "frames": 20709,
+    "tiles": 141,
+    "plants": 26,
+    "triangles": 0,
+    "townState": "parked",
+    "panelState": "resident",
+    "streamMs": 0,
+    "stallFrames": 0
+   },
+   "downKBps": 3.050221114889307,
+   "mainThreadBusy": 75.76753599999999,
+   "jsHeapMB": 48.53063201904297,
+   "serverTickP95": 3.8212999999523163,
+   "serverTickMax": 611.9694000002928,
+   "serverDeadlines": 0,
+   "residency": [
+    {
+     "t": 4562,
+     "kind": "request",
+     "name": "Brookhollow",
+     "ms": 0
+    },
+    {
+     "t": 4576,
+     "kind": "hide",
+     "name": "Whisperflow",
+     "ms": 0
+    },
+    {
+     "t": 4738,
+     "kind": "compiled",
+     "name": "Whisperflow panel",
+     "ms": 175
+    },
+    {
+     "t": 5599,
+     "kind": "built",
+     "name": "Brookhollow",
+     "ms": 388.9
+    },
+    {
+     "t": 5700,
+     "kind": "compiled",
+     "name": "Brookhollow",
+     "ms": 100.6
+    },
+    {
+     "t": 5764,
+     "kind": "show",
+     "name": "Brookhollow",
+     "ms": 0
+    },
+    {
+     "t": 22722,
+     "kind": "show",
+     "name": "Whisperflow",
+     "ms": 0
+    },
+    {
+     "t": 60506,
+     "kind": "park",
+     "name": "Brookhollow",
+     "ms": 0
+    }
+   ],
+   "long": [
+    [
+     4722,
+     144,
+     "179,296"
+    ],
+    [
+     4944,
+     163,
+     "179,296"
+    ],
+    [
+     5937,
+     184,
+     "178,296"
+    ],
+    [
+     12722,
+     51,
+     "152,271"
+    ],
+    [
+     79014,
+     81,
+     "4,8"
+    ]
+   ]
+  },
+  "populated": {
+   "bots": 40,
+   "frames": 2169,
+   "seconds": 20.046699999999984,
+   "fps": 108.19735916634667,
+   "p50": 8.60000000000582,
+   "p95": 14.299999999988358,
+   "p99": 16.39999999999418,
+   "max": 31.39999999999418,
+   "over33": 0,
+   "over50": 0,
+   "over100": 0,
+   "callsMedian": 721,
+   "callsMax": 1708,
+   "geometries": 1218,
+   "textures": 40,
+   "heapMB": 256.16930294036865,
+   "received": 905472,
+   "peers": 39,
+   "res": {
+    "built": 756,
+    "freed": 536,
+    "parked": 2,
+    "uploads": 0,
+    "buildMs": 4421.799999937415,
+    "worstSliceMs": 31.299999997019768,
+    "parkedMB": 94
+   },
+   "stats": {
+    "frames": 37695,
+    "tiles": 161,
+    "plants": 34,
+    "triangles": 0,
+    "townState": "resident",
+    "panelState": "parked",
+    "streamMs": 0,
+    "stallFrames": 0
+   },
+   "downKBps": 16.47470703125,
+   "botDownKBpsEach": 19.451358570772058,
+   "mainThreadBusy": 19.987569000000008,
+   "serverClients": 41,
+   "serverTickP50": 0.2991999997757375,
+   "serverTickP95": 3.931299999821931,
+   "serverTickMax": 611.9694000002928,
+   "serverDeadlines": 5,
+   "serverOutKBps": 776.619970703125,
+   "serverWorkingSetMB": 314.2265625
+  },
+  "errors": []
+ },
+ {
+  "gpu": "low-power",
+  "requested": "low-power",
+  "renderer": "ANGLE (AMD, AMD Radeon 780M Graphics (0x00001900) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "width": 1280,
+  "height": 720,
+  "traversal": {
+   "direction": "Brookhollow to Landing",
+   "ok": true,
+   "failed": "",
+   "wallSeconds": 75.876,
+   "frames": 13715,
+   "seconds": 76.0742,
+   "fps": 180.2845117004188,
+   "p50": 5.099999999998545,
+   "p95": 9.69999999999709,
+   "p99": 11.700000000011642,
+   "max": 164.60000000000036,
+   "over33": 3,
+   "over50": 2,
+   "over100": 1,
+   "callsMedian": 281,
+   "callsMax": 1234,
+   "geometries": 561,
+   "textures": 40,
+   "heapMB": 264.95327377319336,
+   "received": 255417,
+   "peers": 0,
+   "res": {
+    "built": 458,
+    "freed": 277,
+    "parked": 1,
+    "uploads": 0,
+    "buildMs": 2471.9999999701977,
+    "worstSliceMs": 30.700000002980232,
+    "parkedMB": 68.2
+   },
+   "stats": {
+    "frames": 14473,
+    "tiles": 141,
+    "plants": 26,
+    "triangles": 0,
+    "townState": "parked",
+    "panelState": "resident",
+    "streamMs": 0,
+    "stallFrames": 0
+   },
+   "downKBps": 3.1367095861998524,
+   "mainThreadBusy": 75.644954,
+   "jsHeapMB": 67.28938293457031,
+   "serverTickP95": 3.9231000002473593,
+   "serverTickMax": 611.9694000002928,
+   "serverDeadlines": 0,
+   "residency": [
+    {
+     "t": 4539,
+     "kind": "request",
+     "name": "Brookhollow",
+     "ms": 0
+    },
+    {
+     "t": 4559,
+     "kind": "hide",
+     "name": "Whisperflow",
+     "ms": 0
+    },
+    {
+     "t": 4823,
+     "kind": "compiled",
+     "name": "Whisperflow panel",
+     "ms": 282.8
+    },
+    {
+     "t": 5649,
+     "kind": "built",
+     "name": "Brookhollow",
+     "ms": 396.8
+    },
+    {
+     "t": 5735,
+     "kind": "compiled",
+     "name": "Brookhollow",
+     "ms": 85.9
+    },
+    {
+     "t": 5821,
+     "kind": "show",
+     "name": "Brookhollow",
+     "ms": 0
+    },
+    {
+     "t": 22545,
+     "kind": "show",
+     "name": "Whisperflow",
+     "ms": 0
+    },
+    {
+     "t": 60770,
+     "kind": "park",
+     "name": "Brookhollow",
+     "ms": 0
+    }
+   ],
+   "long": [
+    [
+     4823,
+     255,
+     "179,296"
+    ],
+    [
+     4995,
+     112,
+     "179,296"
+    ],
+    [
+     5977,
+     165,
+     "179,296"
+    ],
+    [
+     79489,
+     61,
+     "4,8"
+    ]
+   ]
+  },
+  "populated": {
+   "bots": 40,
+   "frames": 2473,
+   "seconds": 20.041599999999978,
+   "fps": 123.39334184895431,
+   "p50": 7.599999999976717,
+   "p95": 11.60000000000582,
+   "p99": 12.799999999988358,
+   "max": 15.799999999988358,
+   "over33": 0,
+   "over50": 0,
+   "over100": 0,
+   "callsMedian": 675,
+   "callsMax": 1669,
+   "geometries": 1218,
+   "textures": 40,
+   "heapMB": 250.18626499176025,
+   "received": 915647,
+   "peers": 39,
+   "res": {
+    "built": 757,
+    "freed": 537,
+    "parked": 2,
+    "uploads": 0,
+    "buildMs": 4143.800000041723,
+    "worstSliceMs": 30.700000002980232,
+    "parkedMB": 94
+   },
+   "stats": {
+    "frames": 30821,
+    "tiles": 161,
+    "plants": 34,
+    "triangles": 0,
+    "townState": "resident",
+    "panelState": "parked",
+    "streamMs": 0,
+    "stallFrames": 0
+   },
+   "downKBps": 16.251318359375,
+   "botDownKBpsEach": 18.732016888786767,
+   "mainThreadBusy": 19.985930999999994,
+   "serverClients": 41,
+   "serverTickP50": 0.3043999997898936,
+   "serverTickP95": 4.01949999993667,
+   "serverTickMax": 611.9694000002928,
+   "serverDeadlines": 5,
+   "serverOutKBps": 772.443017578125,
+   "serverWorkingSetMB": 304.86328125
+  },
+  "errors": []
+ },
+ {
+  "gpu": "low-power",
+  "requested": "low-power",
+  "renderer": "ANGLE (AMD, AMD Radeon 780M Graphics (0x00001900) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "width": 1920,
+  "height": 1080,
+  "traversal": {
+   "direction": "Brookhollow to Landing",
+   "ok": true,
+   "failed": "",
+   "wallSeconds": 75.653,
+   "frames": 10278,
+   "seconds": 75.7119,
+   "fps": 135.75144726258355,
+   "p50": 6.599999999998545,
+   "p95": 13.099999999998545,
+   "p99": 17.099999999998545,
+   "max": 174.89999999999964,
+   "over33": 8,
+   "over50": 4,
+   "over100": 1,
+   "callsMedian": 281,
+   "callsMax": 1232,
+   "geometries": 561,
+   "textures": 40,
+   "heapMB": 207.7416648864746,
+   "received": 255721,
+   "peers": 0,
+   "res": {
+    "built": 457,
+    "freed": 276,
+    "parked": 1,
+    "uploads": 0,
+    "buildMs": 2998.500000014901,
+    "worstSliceMs": 48.30000001192093,
+    "parkedMB": 68.2
+   },
+   "stats": {
+    "frames": 10845,
+    "tiles": 141,
+    "plants": 26,
+    "triangles": 0,
+    "townState": "parked",
+    "panelState": "resident",
+    "streamMs": 0,
+    "stallFrames": 0
+   },
+   "downKBps": 3.151454564756189,
+   "mainThreadBusy": 75.417914,
+   "jsHeapMB": 23.623218536376953,
+   "serverTickP95": 4.014499999815598,
+   "serverTickMax": 611.9694000002928,
+   "serverDeadlines": 0,
+   "residency": [
+    {
+     "t": 4267,
+     "kind": "request",
+     "name": "Brookhollow",
+     "ms": 0
+    },
+    {
+     "t": 4285,
+     "kind": "hide",
+     "name": "Whisperflow",
+     "ms": 0
+    },
+    {
+     "t": 4712,
+     "kind": "compiled",
+     "name": "Whisperflow panel",
+     "ms": 443.8
+    },
+    {
+     "t": 5668,
+     "kind": "built",
+     "name": "Brookhollow",
+     "ms": 457.8
+    },
+    {
+     "t": 5687,
+     "kind": "show",
+     "name": "Brookhollow",
+     "ms": 0
+    },
+    {
+     "t": 5877,
+     "kind": "compiled",
+     "name": "Brookhollow",
+     "ms": 209
+    },
+    {
+     "t": 22232,
+     "kind": "show",
+     "name": "Whisperflow",
+     "ms": 0
+    },
+    {
+     "t": 60398,
+     "kind": "park",
+     "name": "Brookhollow",
+     "ms": 0
+    }
+   ],
+   "long": [
+    [
+     4650,
+     347,
+     "179,296"
+    ],
+    [
+     4880,
+     112,
+     "179,296"
+    ],
+    [
+     5861,
+     175,
+     "178,296"
+    ],
+    [
+     18004,
+     51,
+     "128,251"
+    ],
+    [
+     19776,
+     65,
+     "121,245"
+    ],
+    [
+     78911,
+     63,
+     "4,8"
+    ]
+   ]
+  },
+  "populated": {
+   "bots": 40,
+   "frames": 2091,
+   "seconds": 20.028699999999983,
+   "fps": 104.40018573347255,
+   "p50": 9,
+   "p95": 13.200000000011642,
+   "p99": 14,
+   "max": 16.5,
+   "over33": 0,
+   "over50": 0,
+   "over100": 0,
+   "callsMedian": 643,
+   "callsMax": 1667,
+   "geometries": 1218,
+   "textures": 40,
+   "heapMB": 263.60674953460693,
+   "received": 917613,
+   "peers": 38,
+   "res": {
+    "built": 756,
+    "freed": 536,
+    "parked": 2,
+    "uploads": 0,
+    "buildMs": 5040.300000041723,
+    "worstSliceMs": 48.30000001192093,
+    "parkedMB": 94
+   },
+   "stats": {
+    "frames": 23514,
+    "tiles": 161,
+    "plants": 34,
+    "triangles": 0,
+    "townState": "resident",
+    "panelState": "parked",
+    "streamMs": 0,
+    "stallFrames": 0
+   },
+   "downKBps": 16.735107421875,
+   "botDownKBpsEach": 19.23493891697304,
+   "mainThreadBusy": 19.98264499999999,
+   "serverClients": 41,
+   "serverTickP50": 0.33559999987483025,
+   "serverTickP95": 4.279300000052899,
+   "serverTickMax": 611.9694000002928,
+   "serverDeadlines": 6,
+   "serverOutKBps": 794.123388671875,
+   "serverWorkingSetMB": 291.30078125
+  },
+  "errors": []
+ },
+ {
+  "gpu": "low-power",
+  "requested": "low-power",
+  "renderer": "ANGLE (AMD, AMD Radeon 780M Graphics (0x00001900) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "width": 2560,
+  "height": 1440,
+  "traversal": {
+   "direction": "Brookhollow to Landing",
+   "ok": true,
+   "failed": "",
+   "wallSeconds": 75.867,
+   "frames": 7835,
+   "seconds": 75.89540000000001,
+   "fps": 103.23418810626202,
+   "p50": 7.900000000001455,
+   "p95": 25.89999999999418,
+   "p99": 32.30000000000109,
+   "max": 184.39999999999964,
+   "over33": 49,
+   "over50": 13,
+   "over100": 2,
+   "callsMedian": 282,
+   "callsMax": 1233,
+   "geometries": 561,
+   "textures": 40,
+   "heapMB": 232.7472734451294,
+   "received": 252693,
+   "peers": 0,
+   "res": {
+    "built": 457,
+    "freed": 276,
+    "parked": 1,
+    "uploads": 0,
+    "buildMs": 4334.299999982119,
+    "worstSliceMs": 48.099999994039536,
+    "parkedMB": 68.2
+   },
+   "stats": {
+    "frames": 8290,
+    "tiles": 141,
+    "plants": 26,
+    "triangles": 0,
+    "townState": "parked",
+    "panelState": "resident",
+    "streamMs": 2.5,
+    "stallFrames": 0
+   },
+   "downKBps": 3.1307743938405364,
+   "mainThreadBusy": 75.627822,
+   "jsHeapMB": 42.52736282348633,
+   "serverTickP95": 4.276899999938905,
+   "serverTickMax": 611.9694000002928,
+   "serverDeadlines": 1,
+   "residency": [
+    {
+     "t": 4403,
+     "kind": "request",
+     "name": "Brookhollow",
+     "ms": 0
+    },
+    {
+     "t": 4419,
+     "kind": "hide",
+     "name": "Whisperflow",
+     "ms": 0
+    },
+    {
+     "t": 4871,
+     "kind": "compiled",
+     "name": "Whisperflow panel",
+     "ms": 467.2
+    },
+    {
+     "t": 5965,
+     "kind": "built",
+     "name": "Brookhollow",
+     "ms": 454.9
+    },
+    {
+     "t": 6047,
+     "kind": "compiled",
+     "name": "Brookhollow",
+     "ms": 81.9
+    },
+    {
+     "t": 6126,
+     "kind": "show",
+     "name": "Brookhollow",
+     "ms": 0
+    },
+    {
+     "t": 22379,
+     "kind": "show",
+     "name": "Whisperflow",
+     "ms": 0
+    },
+    {
+     "t": 60072,
+     "kind": "park",
+     "name": "Brookhollow",
+     "ms": 0
+    }
+   ],
+   "long": [
+    [
+     4860,
+     433,
+     "179,296"
+    ],
+    [
+     5154,
+     130,
+     "179,296"
+    ],
+    [
+     6300,
+     184,
+     "177,294"
+    ],
+    [
+     12825,
+     156,
+     "151,270"
+    ],
+    [
+     15382,
+     94,
+     "140,261"
+    ],
+    [
+     16918,
+     69,
+     "133,256"
+    ],
+    [
+     18915,
+     52,
+     "125,249"
+    ],
+    [
+     22983,
+     51,
+     "107,236"
+    ],
+    [
+     27289,
+     53,
+     "87,226"
+    ],
+    [
+     52535,
+     92,
+     "-4,126"
+    ],
+    [
+     72182,
+     52,
+     "-6,39"
+    ],
+    [
+     79181,
+     93,
+     "4,8"
+    ],
+    [
+     80326,
+     66,
+     "4,2"
+    ],
+    [
+     80592,
+     59,
+     "4,1"
+    ],
+    [
+     80781,
+     91,
+     "4,-1"
+    ]
+   ]
+  },
+  "populated": {
+   "bots": 40,
+   "frames": 1747,
+   "seconds": 20.073799999999988,
+   "fps": 87.02886349370827,
+   "p50": 11,
+   "p95": 15.699999999982538,
+   "p99": 17.599999999976717,
+   "max": 32.69999999998254,
+   "over33": 0,
+   "over50": 0,
+   "over100": 0,
+   "callsMedian": 645,
+   "callsMax": 1646,
+   "geometries": 1218,
+   "textures": 40,
+   "heapMB": 293.61487770080566,
+   "received": 886163,
+   "peers": 36,
+   "res": {
+    "built": 756,
+    "freed": 536,
+    "parked": 2,
+    "uploads": 0,
+    "buildMs": 7637.299999952316,
+    "worstSliceMs": 48.099999994039536,
+    "parkedMB": 94
+   },
+   "stats": {
+    "frames": 18137,
+    "tiles": 161,
+    "plants": 34,
+    "triangles": 0,
+    "townState": "resident",
+    "panelState": "parked",
+    "streamMs": 0,
+    "stallFrames": 0
+   },
+   "downKBps": 15.748193359375,
+   "botDownKBpsEach": 18.910021254595588,
+   "mainThreadBusy": 19.987157999999994,
+   "serverClients": 41,
+   "serverTickP50": 0.3521000000182539,
+   "serverTickP95": 4.402800000272691,
+   "serverTickMax": 662.317300000228,
+   "serverDeadlines": 1,
+   "serverOutKBps": 780.106591796875,
+   "serverWorkingSetMB": 309.6796875
+  },
+  "errors": []
+ }
+]

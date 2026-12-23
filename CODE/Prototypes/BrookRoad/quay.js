@@ -298,12 +298,12 @@ export function waterfront(group,H,ticks){
 
  // The stake colours survive even where the feed traces disappear into the sedges.
  for(let i=0;i<9;i++){
-  const x=42+i*1.78,z=64.1+.91*sin(i*.58),y=H(x,z);
-  const p=[x+rand(-.15,.15),y+rand(1.22,1.58),z+.088];
+  const x=42+i*1.78+rand(-.55,.55),z=64.1+.91*sin(i*.58)+rand(-.3,.3),y=H(x,z);
+  const p=[x+rand(-.38,.38),y+rand(1.12,1.62),z+rand(-.2,.3)];
   rod([x,y-.23,z],p,.079,.057,oak,6);
-  for(let k=0;k<3;k++)post(p[0],p[2],p[1]-.25+k*.041,p[1]-.21+k*.041,.082,red,7);
+  for(let k=0;k<3;k++)post(p[0],p[2],p[1]-.25+k*.041,p[1]-.21+k*.041,.082,i%4===2?0x8a4a32:0x9c8a62,7);
   for(let n=0;n<(i%3===1?1:2);n++){
-   const k=color(n===0?0xb4462c:0xe0c28c);
+   const k=color(n===0?(i%4===2?0x8e4630:0xb39a62):0xcdbb94,rand(.85,1.05));
    const point=(j,d)=>[p[0]+j*(n===0?.136:.096),p[1]-.104+.072*d-j*j*(n?.024:.012),p[2]+.075*sin(j*1.9)+n*.065];
    for(let j=0;j<4;j++)f.quad(point(j,-1),point(j+1,-1),point(j+1,1),point(j,1),k);
    f.tri(point(4,-1),point(4,1),point(5,1),k)

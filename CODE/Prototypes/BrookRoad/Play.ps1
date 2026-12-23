@@ -1,4 +1,4 @@
-# Run from the existing checkout. All generated files stay inside LandingLive.
+# Run from the existing checkout. All generated files stay inside BrookRoad/.work.
 $ErrorActionPreference = 'Stop'
 Push-Location $PSScriptRoot
 try {

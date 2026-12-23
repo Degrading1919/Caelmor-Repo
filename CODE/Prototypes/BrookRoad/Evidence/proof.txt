@@ -1,0 +1,134 @@
+﻿lowmark_playable:4E421480AE9BF208C3E89BA5BA20F0FF2552A9DAFF1952635255FA7251394ED8 8ACA0C803B28477207541EA49C0F3BF40FDA298268B3ACD94211F3F59128FEAE
+arrival -3.6 -2.0
+maelin -2.0 -6.0
+hollis 0.8 -5.6
+nan -12.4 -9.0
+wynn -6.8 -8.0
+tovin -11.6 -6.4
+dace 15.0 -9.0
+false_post -1.6 -1.2
+old_post 32.0 -2.0
+footing 46.0 -0.8
+maelin_footing 43.0 -2.0
+coppice -33.0 -19.0
+timber -35.0 -20.0
+skiff -15.4 -2.0
+grain -7.8 -9.6
+trunk -12.0 -6.4
+camp -23.0 -27.0
+fire -24.0 -26.0
+maelin_camp -22.0 -28.0
+hollis_camp -21.0 -26.0
+nan_camp -25.0 -26.0
+tovin_camp -24.0 -28.0
+ansel -20.0 -27.0
+chalk_ring -22.0 -25.0
+crossing 3.0 -1.4
+silt1 43.0 -1.0
+silt2 49.0 0.0
+silt3 45.0 -5.0
+leech 50.0 -5.0
+goose1 25.0 -3.0
+goose2 28.0 -4.0
+boar -14.0 -23.0
+wild_boar -34.0 -32.0
+wreck1 -18.0 -2.0
+wreck2 -16.0 -5.0
+wreck3 -19.0 -6.0
+maelin_return -2.0 -6.0
+dace_camp -25.0 -29.0
+wynn_camp -22.0 -30.0
+true_post 46.0 -0.6
+fk_shelter 184.6 293.4
+fk_nan 184.8 291.8
+fk_hearth 186.4 295.0
+fk_loft_crates 181.0 288.4
+fk_flood_wall 182.8 288.4
+fk_wet_wood 188.8 296.2
+fk_stores 188.8 297.6
+fk_water_step 168.2 309.8
+fk_household1 176.8 291.4
+fk_household2 177.4 294.8
+fk_household3 182.4 299.8
+fk_household4 185.2 301.2
+fk_crew 187.4 302.0
+fk_family 187.0 303.8
+fk_feeding_traces 159.0 355.6
+fk_cover 159.0 358.6
+fk_sentinel 162.0 362.8
+fk_flock_far 164.0 367.6
+fk_recovery 161.2 366.2
+fk_nesting 171.8 374.0
+fk_stakes 169.8 372.0
+fk_deep_water 164.0 370.4
+fk_lanes_clearing 188.8 300.6
+fk_extra_night 187.4 300.6
+fk_all_fed 188.0 299.8
+fk_shelter_post1 181.8 287.8
+fk_shelter_post2 190.2 296.2
+fk_shelter_post3 177.4 290.6
+fk_shelter_post4 187.4 300.6
+fk_nest_north 174.0 372.0
+fk_nest_east 174.0 376.2
+fk_nest_south 169.8 376.2
+fk_nest_west 169.8 372.0
+FK_goose1 171.2 367.6
+FK_goose2 174.0 369.2
+FK_leech 164.0 369.2
+11 hear_order 1/0 -0.1,-4.9 100  Hollis: Grain for the far-bank households, sent under emergency provision. They were promised it three days ago.
+14 hear_river 1/0 -1.0,-5.4 100  Maelin: See the posts down the bank? Grey ones. Same notch, same height on every one.
+17 settle 2/0 -0.3,-5.5 100  Hollis: If the marker's false, prove it. Show me, and I'll write it down and shut the crossing myself.
+25 notch 2/0 -1.3,-2.3 100  The notch is cut a hand higher than on the grey posts. The water sits just under it.
+26 earth 2/0 -1.3,-2.3 100  The earth at the base is fresh and boot-tamped. No silt line on the wood. This went in overnight.
+27 drag 3/0 -1.3,-2.3 100  Two furrows run upstream into the reeds. Something heavy was dragged.
+87 post_found 4/0 30.9,-2.0 100  A grey marker post, snapped at the base. Its notch matches the others on the bank.
+115 @footing 4/0 46.0,-0.8 100  A grey marker post, snapped at the base. Its notch matches the others on the bank.
+179 !silt1 4/0 44.5,-0.9 94  Silt Swimmer defeated.
+259 !silt2 4/0 47.5,-0.3 88  Silt Swimmer defeated.
+339 !silt3 4/0 45.7,-3.7 82  Silt Swimmer defeated.
+399 !leech 4/0 48.6,-4.6 78  River Leech defeated.
+436 clear 5/0 46.7,-1.7 78  Older than the post. Older than the pier. The notch sits exactly where the grey posts' notches sit.
+442 hatchet 5/0 44.1,-1.9 78  Maelin: Pulled out and snapped. Somebody wanted it gone, not moved. That one's finished.
+642 stem 6/0 -32.6,-17.9 78  A straight marker stem, cut from a ribboned stool.
+827 notch_cut 6/0 44.9,-0.8 78  The stone's notch is the guide.
+957 seat 6/0 44.9,-0.8 78  Seat the post...
+960 maelin_after 7/0 44.0,-1.4 78  Maelin: ...It's done that before. Never where anyone was looking.
+1038 proof_notches 7/0 1.9,-5.4 78  Hollis: That's... a hand. That's a whole hand.
+1039 proof_walk 7/0 1.9,-5.4 78  Hollis: The earth's fresh. No silt line. Fine. Fine.
+1040 close_crossing 8/0 1.9,-5.4 78  Hollis: Whisperflow crossing is shut. By the keepers, by the river. Until the true post reads clear.
+1060 lift1 8/0 -6.9,-8.9 78 sack1 Wynn: Mind that one, it's split. No, the other. Fine, it's both.
+1105 deliver1 8/0 -22.0,-26.4 78  Grain moved above the flood line.
+1147 lift2 8/0 -7.8,-10.8 78 sack2 Wynn: Mind that one, it's split. No, the other. Fine, it's both.
+1188 deliver2 8/0 -22.0,-26.4 78  Grain moved above the flood line.
+1230 lift3 8/0 -7.8,-10.8 78 sack3 Wynn: Boar! It's in the sacks!
+1271 deliver3 8/0 -22.0,-26.4 78  Grain moved above the flood line.
+1317 trunk_lift 8/0 -13.1,-6.4 78 nan_trunk Nan: Slowly. My mother's good plates are in there. Plate.
+1363 trunk_set 8/0 -22.0,-26.4 78  Nan and Duchess are above the flood line.
+1858 !boar 8/0 -15.5,-23.0 12  Furrow Boar defeated.
+1873 uphill_done 9/0 -22.0,-26.4 12  Maelin: Nobody stays on the low bank tonight.
+1875 TL_EVIDENCE_PLAYER 9/0 -22.0,-26.9 12  Maelin: Then don't lose it.
+1876 TL_STONE_KEPT 10/0 -22.0,-26.9 12  Maelin: That's what my teacher said. I'll have the crews look under the other old posts. Quietly.
+1877 quest_finish 11/0 -22.0,-26.9 12  Maelin: River'll fall by morning. When the true post reads clear, I'll take you across. First, before the grain.
+2683 @fk_shelter 11/0 184.6,293.4 12  Nan: Oh good. Hands. Are those hands? Come here with them.
+2685 FK_start 11/1 184.7,292.9 12  Nan: Dry wood. The loft has old crates if you've none. Then fowl. The geese below the docks are fat and rude.
+2695 FK_lift1 11/1 181.7,289.3 12 FK_crate1 Dry slats from the loft. Nan is waiting by the hearth.
+2708 FK_deposit1 11/1 185.7,294.1 12  Dry slats stacked at the hearth.
+2721 FK_lift2 11/1 181.7,289.3 12 FK_crate2 Dry slats from the loft. Nan is waiting by the hearth.
+2734 FK_deposit2 11/1 185.7,294.1 12  Dry slats stacked at the hearth.
+2764 FK_light_fire 11/2 185.7,294.1 12  The kitchen hearth catches. Nan sets the pot over it.
+3019 FK_prepare 11/2 159.4,357.5 12  You settle into the reed cover and prepare a quiet approach.
+3036 FK_resolve 11/2 161.5,361.8 12  A fowl drops into the recovery shallows.
+3097 FK_recover1 11/2 161.3,365.1 12  A cleanly recovered fowl, fit for the pot.
+3126 FK_prepare 11/2 159.4,359.7 12  You settle into the reed cover and prepare a quiet approach.
+3137 FK_resolve 11/2 161.3,361.9 12  A fowl drops into the recovery shallows.
+3198 FK_recover2 11/3 161.2,365.1 12  Two fowl for Nan's kitchen.
+3396 FK_cook_batch 11/4 186.2,296.1 12  Four hot portions for the shelter.
+3415 FK_feed1 11/4 177.8,291.9 12  Dock family: Hot. Something hot. You've no idea.
+3420 FK_feed2 11/4 177.6,293.7 12  Old couple: He won't say thank you. Thank you.
+3434 FK_feed3 11/4 181.7,298.9 12  Carter: If you ever need anything carted. Anything. Not uphill.
+3441 FK_feed4 11/5 184.2,300.6 12  Mother: Say thank you.
+3456 FK_crew 11/6 184.7,292.9 12  Nan: Crew, then.
+3457 FK_tune 11/6 184.7,292.9 12  Nan: Same as at the crossing. The listeners' tune. Shelters always want it.
+3458 FK_finish_crew 11/7 184.7,292.9 12  Nan: Eat that. Not later. Now.
+{"title":"The Flood Kitchen","trueLine":11,"kitchen":7,"lit":true,"stage":7,"objective":"The Flood Kitchen complete","menu":[{"op":"act","key":"FK_lanes","name":"Nan Ferrin","label":"What happened to the lanes?","target":"fk_nan"},{"op":"act","key":"FK_whisperflow","name":"Nan Ferrin","label":"You were at Whisperflow.","target":"fk_nan"},{"op":"act","key":"FK_flood_lines","name":"Old chalk flood lines","label":"Inspect the chalk flood lines","target":"fk_flood_wall"},{"op":"act","key":"FK_wet_wood","name":"Wet woodpile","label":"Inspect the wet wood","target":"fk_wet_wood"},{"op":"act","key":"FK_tracks","name":"Fresh feeding traces","label":"Read the feeding traces","target":"fk_feeding_traces"},{"op":"act","key":"FK_sentinel","name":"Reed-margin flock","label":"Read the sentinel bird","target":"fk_sentinel"},{"op":"act","key":"FK_nesting","name":"Rag-tied nesting stakes","label":"Read the rag stakes","target":"fk_stakes"},{"op":"visit","key":"fk_nesting","name":"Closed nesting ground","label":"Approach","target":"fk_nesting"},{"op":"act","key":"FK_prepare","name":"Reed cover","label":"Prepare in reed cover","target":"fk_cover"},{"op":"act","key":"FK_cook_repeat","name":"Shelter kitchen hearth","label":"Cook fowl stew (fowl \u002B timber)","target":"fk_hearth"},{"op":"act","key":"FK_hush","name":"Nan Ferrin","label":"The geese went quiet first.","target":"fk_nan"},{"op":"act","key":"FK_crew_after","name":"Lane crew","label":"How are the lanes?","target":"fk_crew"},{"op":"act","key":"FK_nan_after","name":"Nan Ferrin","label":"How is Duchess?","target":"fk_nan"},{"op":"act","key":"FK_bottom_step","name":"Shelter bottom step","label":"Inspect the bottom step","target":"fk_water_step"},{"op":"attack","key":"wild_boar","name":"Furrow Boar","label":"Attack","target":"wild_boar"},{"op":"attack","key":"wreck1","name":"Silt Swimmer","label":"Attack","target":"wreck1"},{"op":"attack","key":"wreck2","name":"Silt Swimmer","label":"Attack","target":"wreck2"},{"op":"attack","key":"wreck3","name":"River Leech","label":"Attack","target":"wreck3"},{"op":"attack","key":"FK_leech","name":"River Leech","label":"Attack","target":"FK_leech"}],"bag":[{"id":"weathered_marker_post","name":"Weathered marker post","heal":0,"count":1},{"id":"crew_hatchet","name":"Crew hatchet","heal":0,"count":1},{"id":"payment","name":"Payment","heal":0,"count":12},{"id":"fowl_stew","name":"Fowl stew","heal":20,"count":1}],"hp":12,"carry":"","text":"Checkpoint restored. Interrupted channels, combat and carries were cleared.","status":"Completed","activity":"","notice":"","saved":0}
+Restored Completed / Completed

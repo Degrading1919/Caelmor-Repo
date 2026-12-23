@@ -21,6 +21,10 @@ static class Nav
     // Claim the entire town envelope before considering the cart route. No road
     // stroke may override a building footprint, blocked shore or rack.
     static bool Inside(float u,float v)=>u>=-90&&u<=90&&v>=-65&&v<=85;
+    // Walkable half-width of the cart road outside the two settlements.
+    const float Corridor=4.2f;
+    // Interior of Maelin's ferry lane. Residents decide who may use it.
+    public static bool Ferry(float x,float z)=>MathF.Abs(x-Plan.Route[0].x)<.6f&&z>Plan.Route[0].z+.5f&&z<Plan.Route[1].z-.4f;
     static float Segment(float x,float z,int i,out float station){
         var (a,b)=Plan.Route[i-1];
         var (c,d)=Plan.Route[i];
@@ -39,7 +43,7 @@ static class Nav
         var (u,v)=Plan.UV(x,z);
         if(Inside(u,v))return Plan.InTown(u,v);
         if(z<Plan.Route[1].z)return MathF.Abs(x-4)<=.36f;
-        for(int i=2;i<Plan.Route.Length;i++)if(Segment(x,z,i,out _)<=3.5f*3.5f)return true;
+        for(int i=2;i<Plan.Route.Length;i++)if(Segment(x,z,i,out _)<=Corridor*Corridor)return true;
         return false;
     }
     // Each 12.8 m tile has 512 bytes of occupancy and 512 bytes marking
