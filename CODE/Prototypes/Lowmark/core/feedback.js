@@ -6,7 +6,7 @@
 // or texture), so nothing grows over a long session.
 import * as T from 'three';
 
-const {sin, min, max, hypot, PI} = Math;
+const {sin, cos, min, max, hypot, PI} = Math;
 const css = document.createElement('style');
 css.textContent = `
 #fx{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:1}
@@ -22,6 +22,10 @@ css.textContent = `
 .fxs svg{position:absolute;inset:0;width:100%;height:100%;filter:drop-shadow(0 1px 1px #000c)}
 .fxs b{position:relative;font:700 clamp(15px,1.9vh,25px) system-ui,sans-serif;color:#fff6e4;text-shadow:1px 1px 0 #000,-1px 1px 0 #000,1px -1px 0 #000,-1px -1px 0 #000}
 .fxs .miss{display:none}.fxs.miss .hit{display:none}.fxs.miss .miss{display:block}
+/* Level-up sparks and the recovery pack glyph. */
+.fxk{position:absolute;left:0;top:0;width:clamp(5px,.6vh,8px);height:clamp(5px,.6vh,8px);margin:-3px 0 0 -3px;border-radius:50%;opacity:0;box-shadow:0 0 6px 1px currentColor,0 0 2px #fff}
+.fxpack{position:absolute;width:clamp(30px,3.4vh,46px);height:clamp(30px,3.4vh,46px);transform:translate(-50%,-100%);display:none;filter:drop-shadow(0 2px 3px #000c)}
+.fxpack svg{width:100%;height:100%}
 `;
 document.head.append(css);
 
@@ -40,8 +44,11 @@ export function feedback({scene, cam, seat, hud}) {
  const dest = ringMesh(.32, .4, 0xf5d79a, .9, 21), destDot = ringMesh(0, .09, 0xf5d79a, .9, 21);
  const hover = ringMesh(.55, .64, 0xf3cf86, .85, 22);
  const reach = ringMesh(.94, 1, 0xffb66b, .7, 20), wind = ringMesh(0, 1, 0xff4534, .32, 19, true), windEdge = ringMesh(.9, 1, 0xff4534, .95, 20, true);
+ // This player's recovery pack (after a death): a slow gold ring on the ground
+ // and a bundle glyph bobbing above it (the minimap marks it too).
+ const packRing = ringMesh(.5, .62, 0xf2c25a, .85, 21), packDot = ringMesh(0, .5, 0xf2c25a, .18, 21);
  const group = new T.Group(); group.name = 'Feedback'; scene.add(group);
- for (const m of [dest, destDot, hover, reach, wind, windEdge]) group.add(m);
+ for (const m of [dest, destDot, hover, reach, wind, windEdge, packRing, packDot]) group.add(m);
  // Hit splats: a fixed pool; up to four on one combatant at once, laid out
  // centre, above, lower left, lower right; each shows for 1.2 s and rides on
  // the combatant as it moves.
@@ -50,6 +57,11 @@ export function feedback({scene, cam, seat, hud}) {
  const SLOTS = [[0, 0], [0, -1.05], [-.62, .55], [.62, .55]];
  // Floating numbers.
  const pool = Array.from({length: 14}, () => {const e = document.createElement('div'); e.className = 'fxn'; layer.append(e); return {e, t: -9, x: 0, y: 0, z: 0}});
+ // Level-up fireworks over the player's head: a fixed pool of sparks (DOM).
+ const sparks = Array.from({length: 36}, () => {const e = document.createElement('i'); e.className = 'fxk'; layer.append(e); return {e, a: 0, v: 0, c: 0}});
+ let fireAt = -9;
+ const packTag = document.createElement('div'); packTag.className = 'fxpack'; packTag.innerHTML = '<svg viewBox="0 0 32 32"><path fill="#d9a64e" stroke="#140e09" stroke-width="1.6" d="M9 12c2-5 12-5 14 0 4 3 5 12 1 15H8c-4-3-3-12 1-15z"/><path fill="none" stroke="#5a3a1c" stroke-width="2" d="M9 12c4 3 10 3 14 0M16 6v8"/><circle cx="16" cy="6" r="2.2" fill="#f3dc9a" stroke="#140e09"/></svg>'; layer.append(packTag);
+ let pack = null;
  let next = 0, destAt = -9, hurtAt = -9, now = 0;
  const v = new T.Vector3();
  const toScreen = (x, y, z) => {v.set(x, y, z).project(cam); return v.z < 1 && v.z > -1 ? [(v.x + 1) * innerWidth / 2, (1 - v.y) * innerHeight / 2] : null};
@@ -61,6 +73,14 @@ export function feedback({scene, cam, seat, hud}) {
   // A number rising from a world point: kind 'enemy' | 'me' | 'heal'.
   number(text, x, y, z, kind = 'enemy') {const p = pool[next++ % pool.length]; p.e.textContent = text; p.e.className = 'fxn ' + kind; Object.assign(p, {t: now, x, y, z, dx: (Math.random() - .5) * 26})},
   hurt() {hurtAt = now},
+  // Fireworks for a level gained (pre-EoC idiom; drawn in Caelmor's palette).
+  fireworks() {
+   fireAt = now;
+   const tones = ['#ffd27a', '#ff9a4a', '#fff1c0', '#9fe07a', '#e8b2ff'];
+   sparks.forEach((p, i) => {p.a = i / sparks.length * PI * 2 + Math.random() * .2; p.v = 60 + Math.random() * 80; p.c = i % 3; p.e.style.background = tones[(i * 7) % tones.length]; p.d = Math.random() * .35});
+  },
+  // This player's recovery pack position, or null.
+  pack(p) {pack = p && p.x != null ? p : null; packRing.visible = packDot.visible = !!pack; if (!pack) packTag.style.display = 'none'},
   // A splat on a combatant object: amount, miss, height of its body centre.
   splat(o, amount, miss, height = 1) {
    if (!o) return;
@@ -123,6 +143,21 @@ export function feedback({scene, cam, seat, hud}) {
     p.e.style.opacity = a > .85 ? ((1 - a) / .15).toFixed(2) : '1';
    }
    hurtVeil.style.opacity = max(0, 1 - (t - hurtAt) / .5).toFixed(2);
+   // Fireworks: three bursts over 1.6 s, rising from the head.
+   const fa = t - fireAt, top = fa < 2.2 && toScreen(s.me.x, seat(s.me.x, s.me.z) + 2.2, s.me.z);
+   for (const p of sparks) {
+    const k = (fa - p.d - p.c * .4) / 1.1;
+    if (!top || k < 0 || k > 1) {if (p.e.style.opacity !== '0') p.e.style.opacity = '0'; continue}
+    const r = p.v * (1 - (1 - k) ** 2.2), x = top[0] + cos(p.a) * r, y = top[1] - 30 - p.c * 18 + sin(p.a) * r * .8 + 60 * k * k;
+    p.e.style.transform = 'translate(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px)'; p.e.style.opacity = (1 - k).toFixed(2);
+   }
+   if (pack) {
+    const y = seat(pack.x, pack.z) + .06; packRing.position.set(pack.x, y, pack.z); packDot.position.set(pack.x, y, pack.z);
+    packRing.scale.setScalar(1 + .12 * sin(t * 2.4)); packRing.rotation.z = t * .5;
+    const at = toScreen(pack.x, y + 1.4 + .12 * sin(t * 2.6), pack.z), far = hypot(pack.x - s.me.x, pack.z - s.me.z) > 30 || at && (at[0] < 0 || at[1] < 0 || at[0] > innerWidth || at[1] > innerHeight);
+    packTag.style.display = at && !far ? 'block' : 'none';
+    if (at && !far) {packTag.style.left = at[0] + 'px'; packTag.style.top = at[1] + 'px'}
+   }
   }
  };
  return api;

@@ -178,6 +178,22 @@ export function sound() {
   progress: () => {for (const [f, at] of [[523, 0], [659, .12], [784, .24]]) tone({freq: f, gain: .045, decay: .5, at})},
   notice: () => tone({freq: 440, to: 392, gain: .04, decay: .25}),
   click: () => tone({freq: 880, gain: .02, attack: .002, decay: .04}),
+  // Milestones (the system UI, core/ui/notify.js): short original phrases.
+  // A level: a rising open fifth on a plucked lute-like voice over a held drone.
+  levelup: () => {
+   for (const [f, at, d] of [[392, 0, .35], [523, .14, .35], [587, .28, .3], [784, .42, 1.1]]) {tone({freq: f, type: 'triangle', gain: .07, decay: d, at}); tone({freq: f * 2, gain: .018, decay: d * .7, at})}
+   tone({freq: 196, type: 'triangle', gain: .045, attack: .2, decay: 1.4, at: .1});
+   for (const k of [0, 1, 2]) burst({freq: 5200, q: 3, gain: .02, decay: .3, at: .5 + k * .11});
+  },
+  // A quest: a longer cadence that settles home.
+  quest: () => {
+   for (const [f, at, d] of [[523, 0, .3], [659, .16, .3], [784, .32, .3], [698, .5, .3], [659, .66, .3], [523, .84, 1.4]]) tone({freq: f, type: 'triangle', gain: .06, decay: d, at});
+   for (const [f, at] of [[262, .84], [392, .84]]) tone({freq: f, type: 'triangle', gain: .035, attack: .15, decay: 1.6, at});
+  },
+  fallen: () => {for (const [f, at] of [[392, 0], [330, .3], [262, .6], [196, .95]]) tone({freq: f, type: 'triangle', gain: .055, decay: .9, at}); burst({type: 'lowpass', freq: 160, gain: .2, decay: .8, at: .1})},
+  reclaim: () => {tone({freq: 494, gain: .04, decay: .3}); tone({freq: 740, gain: .035, decay: .45, at: .1}); burst({freq: 2400, q: 2, gain: .04, decay: .1, at: .05})},
+  equip: () => {burst({freq: 2600, q: 4, gain: .05, decay: .12}); burst({type: 'lowpass', freq: 400, gain: .08, decay: .08, at: .03})},
+  coins: () => {for (const at of [0, .05, .11]) burst({freq: 3800 + random() * 1200, q: 6, gain: .04, decay: .09, at})},
   heal: () => {tone({freq: 587, gain: .035, decay: .25}); tone({freq: 880, gain: .025, decay: .3, at: .07})}
  };
  // Footsteps are rare (Director, 23 Dec 2026: hearing every step is annoying

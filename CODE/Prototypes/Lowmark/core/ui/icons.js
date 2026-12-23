@@ -83,6 +83,41 @@ const draw = {
   g.beginPath(); g.moveTo(10, 34); g.quadraticCurveTo(12, 58, 36, 58); g.quadraticCurveTo(60, 58, 62, 34); g.closePath(); g.fillStyle = shade(g, '#9b6d42', 10, 34, 62, 58, .5); g.fill(); outline(g);
   g.beginPath(); g.ellipse(36, 34, 26, 8, 0, 0, 7); g.fillStyle = '#4e3420'; g.fill(); outline(g, 2.5);
  },
+ knife(g) {
+  g.save(); g.translate(36, 36); g.rotate(-.78);
+  g.beginPath(); g.rect(-4, 6, 8, 22); g.fillStyle = shade(g, '#7a4f2c', -4, 0, 4, 0); g.fill(); outline(g);
+  g.beginPath(); g.rect(-7, 3, 14, 4); g.fillStyle = '#6e6a64'; g.fill(); outline(g, 2);
+  g.beginPath(); g.moveTo(-4, 3); g.lineTo(-4, -22); g.quadraticCurveTo(2, -30, 5, -24); g.lineTo(4, 3); g.closePath(); g.fillStyle = shade(g, '#c9cdd0', -4, -26, 5, 3, .45); g.fill(); outline(g);
+  g.restore();
+ },
+ bow(g) {
+  g.save(); g.translate(36, 36); g.rotate(-.78);
+  g.beginPath(); g.moveTo(-2, -28); g.quadraticCurveTo(20, 0, -2, 28); g.lineWidth = 7; g.strokeStyle = '#140e09'; g.stroke(); g.lineWidth = 4.2; g.strokeStyle = '#a3713f'; g.stroke();
+  g.beginPath(); g.moveTo(-2, -28); g.lineTo(-2, 28); g.lineWidth = 1.6; g.strokeStyle = '#efe2c4'; g.stroke();
+  g.beginPath(); g.rect(5, -4, 6, 8); g.fillStyle = '#5a3a20'; g.fill(); outline(g, 1.6);
+  g.restore();
+ },
+ arrows(g) {
+  for (const k of [-1, 0, 1]) {
+   g.save(); g.translate(36 + k * 7, 38); g.rotate(-.78 + k * .12);
+   g.beginPath(); g.moveTo(0, -26); g.lineTo(0, 24); g.lineWidth = 4.5; g.strokeStyle = '#140e09'; g.stroke(); g.lineWidth = 2.4; g.strokeStyle = '#c8a169'; g.stroke();
+   g.beginPath(); g.moveTo(0, -31); g.lineTo(4, -23); g.lineTo(-4, -23); g.closePath(); g.fillStyle = '#b9bdc0'; g.fill(); outline(g, 1.5);
+   g.beginPath(); g.moveTo(0, 16); g.lineTo(5, 25); g.lineTo(0, 22); g.lineTo(-5, 25); g.closePath(); g.fillStyle = '#e9e2d2'; g.fill(); outline(g, 1.3);
+   g.restore();
+  }
+ },
+ jerkin(g) {
+  g.beginPath(); g.moveTo(24, 12); g.lineTo(48, 12); g.lineTo(62, 22); g.lineTo(56, 34); g.lineTo(50, 30); g.lineTo(50, 60); g.lineTo(22, 60); g.lineTo(22, 30); g.lineTo(16, 34); g.lineTo(10, 22); g.closePath();
+  g.fillStyle = shade(g, '#8c6038', 10, 12, 62, 60, .5); g.fill(); outline(g);
+  g.beginPath(); g.moveTo(30, 12); g.lineTo(36, 24); g.lineTo(42, 12); g.strokeStyle = '#140e09'; g.lineWidth = 2.4; g.stroke();
+  g.strokeStyle = '#d8b27a'; g.lineWidth = 2; for (const y of [34, 44]) {g.beginPath(); g.moveTo(24, y); g.lineTo(48, y); g.stroke()}
+  g.beginPath(); g.moveTo(36, 24); g.lineTo(36, 58); g.strokeStyle = '#4a3018'; g.lineWidth = 1.6; g.stroke();
+ },
+ shard(g) {
+  g.beginPath(); g.moveTo(36, 8); g.lineTo(50, 30); g.lineTo(42, 62); g.lineTo(24, 50); g.lineTo(22, 26); g.closePath();
+  g.fillStyle = shade(g, '#f08a3a', 22, 8, 50, 62, .55); g.fill(); outline(g);
+  g.beginPath(); g.moveTo(36, 12); g.lineTo(34, 46); g.lineTo(42, 60); g.strokeStyle = '#ffd59a'; g.lineWidth = 1.6; g.stroke();
+ },
  bundle(g) {
   g.beginPath(); g.moveTo(18, 30); g.quadraticCurveTo(36, 10, 54, 30); g.quadraticCurveTo(62, 56, 36, 58); g.quadraticCurveTo(10, 56, 18, 30);
   g.fillStyle = shade(g, '#a98d62', 18, 12, 54, 58, .5); g.fill(); outline(g);
@@ -95,7 +130,12 @@ function kind(id, name = '') {
  if (/stem|stake/.test(s)) return 'stem';
  if (/post|marker/.test(s)) return 'post';
  if (/order|letter|note|dispatch|cord|paper/.test(s)) return 'paper';
+ if (/knife/.test(s)) return 'knife';
  if (/hatchet|axe/.test(s)) return 'hatchet';
+ if (/arrow|bolt/.test(s)) return 'arrows';
+ if (/bow/.test(s)) return 'bow';
+ if (/jerkin|leathers|hide/.test(s)) return 'jerkin';
+ if (/shard|ember/.test(s)) return 'shard';
  if (/bark/.test(s)) return 'bark';
  if (/timber|log|wood/.test(s)) return 'logs';
  if (/strip/.test(s)) return 'strips';
@@ -132,6 +172,10 @@ export const SKILL = {
  hunting: svg(`<path fill="none" stroke="#c9a36a" stroke-width="2.4" d="M8 4c10 4 10 20 0 24"/><path stroke="#efe2c4" stroke-width="1.2" d="M8 4v24"/><path fill="#b8bcbf" stroke="#140e09" d="M6 16h18l-3-3m3 3-3 3"/>`),
  cooking: svg(`<path fill="#7d6a52" stroke="#140e09" stroke-width="1.5" d="M5 14h22c0 8-5 12-11 12S5 22 5 14z"/><path fill="none" stroke="#efe4d0" stroke-width="1.6" d="M12 10c-2-2 2-4 0-6M19 10c-2-2 2-4 0-6"/>`),
  melee: svg(`<path fill="#c7cbcf" stroke="#140e09" stroke-width="1.5" d="M22 4h6v6L14 22l-4-4z"/><path fill="#8a5c34" stroke="#140e09" stroke-width="1.5" d="M8 16l8 8-2 2-3-3-4 4-2-2 4-4-3-3z"/>`),
+ ranged: svg(`<path fill="none" stroke="#140e09" stroke-width="4" d="M10 4c12 4 12 20 0 24"/><path fill="none" stroke="#b27c44" stroke-width="2.4" d="M10 4c12 4 12 20 0 24"/><path stroke="#efe2c4" stroke-width="1.1" d="M10 4l8 12-8 12"/><path stroke="#140e09" stroke-width="3" d="M4 24L26 7"/><path stroke="#d9c39a" stroke-width="1.5" d="M4 24L26 7"/><path fill="#c9cdd0" stroke="#140e09" d="M29 4l-6 1 2 4z"/>`),
+ magic: svg(`<path fill="#f3a54a" stroke="#140e09" stroke-width="1.5" d="M16 3c2 6 9 8 9 15a9 9 0 0 1-18 0c0-4 2-6 4-8 0 3 1 5 3 5-1-4 0-8 2-12z"/><path fill="#ffe2a0" d="M16 15c2 3 4 4 4 7a4 4 0 0 1-8 0c0-2 2-4 4-7z"/>`),
+ defence: svg(`<path fill="#7d8a93" stroke="#140e09" stroke-width="1.6" d="M16 3l11 4c0 11-4 17-11 22C9 24 5 18 5 7z"/><path fill="none" stroke="#d9dde0" stroke-width="1.6" d="M16 7v18M9 10l7 3 7-3"/>`),
+ vitality: svg(`<path fill="#c2392b" stroke="#140e09" stroke-width="1.5" d="M16 28S4 20 4 12a6 6 0 0 1 12-2 6 6 0 0 1 12 2c0 8-12 16-12 16z"/><path fill="none" stroke="#ffd8cf" stroke-width="2.2" stroke-linecap="round" d="M16 12v9M11.5 16.5h9"/>`),
  _: svg(`<circle cx="16" cy="16" r="9" fill="#a7894e" stroke="#140e09" stroke-width="1.5"/>`)
 };
 export const ORB = {
@@ -147,8 +191,13 @@ export const SLOT = {
  'off hand': svg(`<path fill="#fff" d="M16 4l11 4c0 10-4 16-11 20C9 24 5 18 5 8z"/>`),
  hands: svg(`<path fill="#fff" d="M9 27V12a2 2 0 0 1 4 0V8a2 2 0 0 1 4 0v1a2 2 0 0 1 4 0v3a2 2 0 0 1 4 0v8c0 4-3 7-7 7z"/>`),
  legs: svg(`<path fill="#fff" d="M9 4h14l1 23h-5l-3-15-3 15H8z"/>`),
- feet: svg(`<path fill="#fff" d="M9 6h6v12l11 4v5H7z"/>`)
+ feet: svg(`<path fill="#fff" d="M9 6h6v12l11 4v5H7z"/>`),
+ ammunition: svg(`<path fill="none" stroke="#fff" stroke-width="2.4" d="M8 26L24 8M12 28L27 12M5 22L20 5"/><path fill="#fff" d="M24 4l5 0 0 5zM27 9l3 0 0 4zM20 2l4 0-1 4z"/>`)
 };
+// Schema slot ids (items[].equipment.slot) to glyph keys.
+SLOT.main_hand = SLOT['main hand']; SLOT.off_hand = SLOT['off hand'];
+// A recovery pack: a tied bundle, for the minimap and the death window.
+export const PACK = svg(`<path fill="#b98e55" stroke="#140e09" stroke-width="1.6" d="M9 12c2-5 12-5 14 0 4 3 5 12 1 15H8c-4-3-3-12 1-15z"/><path fill="none" stroke="#5a3a1c" stroke-width="2" d="M9 12c4 3 10 3 14 0M16 6v8"/><circle cx="16" cy="6" r="2.2" fill="#e9cf8e" stroke="#140e09"/>`);
 // The Caelmor emblem: a river crossed by a single true post, in a ring.
 export const EMBLEM = `<svg viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="emb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6dfa6"/><stop offset="1" stop-color="#a87b3e"/></linearGradient></defs>
 <circle cx="50" cy="50" r="44" fill="#1b1914" stroke="url(#emb)" stroke-width="5"/><circle cx="50" cy="50" r="36" fill="none" stroke="#a87b3e" stroke-width="1.2"/>

@@ -35,6 +35,7 @@ Abbreviations: **CPF** is the proposal above. **MMF** is `DESIGNS/Economy Design
 | `game_meat`, `dried_game_strips`, `raw_fowl`, `fowl_stew` | value | 3 | MMF §2 L23 (edible unit) |
 | `tannin_rich_bark` | value | 7 | MMF §2 L25 |
 | `payment` | value | 1 | MMF L8: neutral value units. One payment unit is one value unit |
+| `crew_hatchet` | value | 33 | Material reference: one plain carbon steel stock (MMF §2 L33, trade reference 30) plus one ordinary-wood unit for the haft (MMF §2 L24, 3). Equipment sells at or below 60–75% of this (MMF L100), so it is not a money route. Added 23 Dec (Systems Engineer, for the lead) so the D12 keep-3 rule ranks the player's only weapon above timber and bark. `iron_axe`, `steel_axe` and the other gear still have no value and rank last |
 | `payment`, `iron_arrows`, `emberstone_shard` | stackable | true | D7, CPF L434 (currency, ammunition, casting media); §4.2 L247 |
 | All other items | stackable | false | Same. Small materials stay unstacked until D7 is widened |
 | `crew_hatchet` | main hand, Melee, 22 ticks, accuracy +5, power +10 | | CPF §4.2 L238; tool-weapon interim, §4.4 L261 |

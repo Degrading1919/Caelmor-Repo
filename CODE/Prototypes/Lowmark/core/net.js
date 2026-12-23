@@ -7,7 +7,11 @@
 // (`hp`), resolved hits (`hits`), moving enemies (`en`, `eg`) and the snapped
 // walk destination (`dst`, when the host sends it). WS3 adds roaming people
 // (`np`: [[id, x, z], ...] in centimetres, on change and on a full refresh;
-// `ng`: ids that left), so a walking NPC never resends the whole view.
+// `ng`: ids that left), so a walking NPC never resends the whole view. The
+// foundation host (.work/sys/contract.md) adds milestone events: `lv` levels
+// gained, `cl` combat level, `xp` XP gained, `qc` quest complete, and `dd` a
+// death when sent; they reach the interface through onEvent(name, data), as
+// does `jump` (this player moved more than 6 m in one frame: a respawn).
 //
 // Motion: every presented position (this player, peers, people, enemies) is
 // drawn on a short, fixed delay behind the host and interpolated between host
@@ -27,8 +31,12 @@ import {creature} from '../kit/creatures.js';
 import * as anim from './anim.js';
 import {figure, dress, catalogue} from './ui/look.js';
 import {setFocus} from '../kit/figure.js';
+import {Mesher} from '../kit/mesher.js';
+import {chest, bundle, table, crate} from '../kit/props.js';
 
 const max = Math.max, TICK = .1, DELAY = .14;
+// Ops that leave the camera where it is (interface changes, not orders to move).
+const QUIET = new Set(['save', 'sprint', 'run', 'retaliate', 'examine', 'slot', 'profile', 'equip', 'unequip', 'stance', 'questskill', 'deposit', 'withdraw', 'closebank', 'eat']);
 const clock = () => performance.now() / 1000;
 
 // Host-tick samples of one presented position, read back at a delayed time.
@@ -81,7 +89,8 @@ export function connect(ctx) {
  let seq = 0, j = null, near = [], lastMove = 0, sent = 0, received = 0, frames = 0, fulls = 0, open = false;
  const me = {x: 0, z: 0, key: -1, moving: false, wait: 0, rise: 0, ready: false, energy: undefined, run: undefined, hp: null, hpMax: null, dst: null};
  const peers = new Map(), actors = new Map();
- const listeners = new Set(), catListeners = new Set(), hitListeners = new Set();
+ const listeners = new Set(), catListeners = new Set(), hitListeners = new Set(), eventListeners = new Set();
+ const emit = (name, d) => {for (const fn of eventListeners) fn(name, d)};
  // Interpolation: one track per presented id ('me', 'peer k', target id).
  const tracks = new Map(), tr = id => {let t = tracks.get(id); if (!t) tracks.set(id, t = track()); return t};
  let offset = null, hostTime = 0;
@@ -98,7 +107,7 @@ export function connect(ctx) {
  let prevHp = null, prevStage = null, prevDone = 0, waitMax = 0, now = 0;
  function send(op, key = '', x = 0, z = 0, a) {
   if (socket.readyState !== 1) return;
-  if (op !== 'save' && op !== 'sprint' && op !== 'run' && op !== 'retaliate' && op !== 'examine' && op !== 'slot' && op !== 'profile') follow();
+  if (!QUIET.has(op)) follow();
   const m = {n: ++seq, op, key, x, z}; if (a) m.a = a;
   const msg = JSON.stringify(m); socket.send(msg); sent += msg.length; return seq;
  }
@@ -110,7 +119,16 @@ export function connect(ctx) {
  function figureFor(a, enemy) {
   if (enemy) {const o = creature(a.id); o.userData.flashable = true; return o}
   if (a.kind === 'flock') return creature('goose');
-  if (a.kind === 'npc') return 'person';
+  if (a.kind === 'npc' || a.kind === 'keeper') return 'person';
+  // Foundation pseudo-entities with no location object (.work/sys/contract.md):
+  // a bank's strongbox on a counting table, a deposit chest, a recovery pack.
+  if (a.kind === 'bank' || a.kind === 'pack') {
+   const k = new Mesher(a.id.length * 7 + 3);
+   if (a.kind === 'pack') bundle(k, 0, 0, 0, .4, {tone: 0x9a7448, s: .9});
+   else if (/chest/.test(a.id)) chest(k, 0, 0, 0, 0);
+   else {table(k, 0, 0, 0, 0, {len: 1.6}); chest(k, -.3, .78, 0, 0, 0x6e3c26); crate(k, .5, .78, 0, .4, .3, .35, .2)}
+   const g = k.build(a.kind === 'pack' ? 'Recovery pack' : 'Bank: ' + a.name); return g;
+  }
   return null;
  }
  function place(a, o) {
@@ -225,7 +243,9 @@ export function connect(ctx) {
    offset = offset === null || est < offset || est - offset > 1 ? est : offset + (est - offset) * .01;
   }
   if (f.me !== undefined) {
-   me.x = f.x / 100; me.z = f.z / 100; me.key = f.me;
+   const nx = f.x / 100, nz = f.z / 100;
+   if (me.ready && Math.hypot(nx - me.x, nz - me.z) > 6) emit('jump', {from: [me.x, me.z], to: [nx, nz], hp: me.hp, hpMax: me.hpMax});
+   me.x = nx; me.z = nz; me.key = f.me;
    if (!me.ready) tr('me').push(hostTime, me.x, me.z);
    me.ready = true;
   }
@@ -234,6 +254,8 @@ export function connect(ctx) {
   if (f.e !== undefined) me.energy = f.e;
   if (f.rn !== undefined) {me.run = !!f.rn; ws2 = true}
   if (f.hp !== undefined) {me.hp = f.hp[0]; me.hpMax = f.hp[1]; ws2 = true}
+  // Milestones, in order: levels before the combat level they may raise.
+  for (const k of ['xp', 'lv', 'cl', 'qc', 'dd']) if (f[k] !== undefined) {if (k === 'cl') me.cl = f.cl; emit(k, f[k])}
   if (f.dst !== undefined) me.dst = f.dst && f.dst.length ? {x: f.dst[0] / 100, z: f.dst[1] / 100} : null;
   if (me.ready) tr('me').push(hostTime, me.x, me.z);
   if (me.wait > 0 && !(wasWait > 0)) {waitMax = me.wait; cue('start', {label: j?.activity})}
@@ -323,7 +345,7 @@ export function connect(ctx) {
   get state() {return {me, j, near, sent, received, frames, fulls, peers: [...peers.values()].map(p => ({key: p.key, x: p.x, z: p.z}))}},
   get journal() {return j}, get view() {return view}, get cat() {return cat}, get open() {return open},
   get ws2() {return ws2},
-  me, send, options, onView: fn => listeners.add(fn), onCatalogue: fn => {catListeners.add(fn); if (cat) fn(cat)}, onHit: fn => hitListeners.add(fn),
+  me, send, options, onView: fn => listeners.add(fn), onEvent: fn => eventListeners.add(fn), onCatalogue: fn => {catListeners.add(fn); if (cat) fn(cat)}, onHit: fn => hitListeners.add(fn),
   get channel() {return me.wait > 0 && j ? {label: j.activity, frac: waitMax ? 1 - (me.wait - 1) / waitMax : 0} : null},
   // The figure that stands for a target id (dialogue heads), or for this player.
   figure(id) {if (id === 'me' || id === 'player') return player; const o = actors.get(id); return o && o.visible && attached(o) ? o : null},
@@ -351,7 +373,7 @@ export function connect(ctx) {
     const enemy = a.kind === 'enemy', opts = options(a);
     if (!opts.length) continue;
     const o = actors.get(a.id), x = o?.visible && !o.userData.owned ? o.position.x : a.x, z = o?.visible && !o.userData.owned ? o.position.z : a.z;
-    out.push({a, id: a.id, x, z, enemy, kind: a.kind, name: a.name, lvl: a.lvl ?? cat?.targets?.[a.id]?.lvl, opts, height: enemy ? 1.1 : a.kind === 'npc' ? 1.85 : 1.2});
+    out.push({a, id: a.id, x, z, enemy, kind: a.kind, name: a.name, lvl: a.lvl ?? cat?.targets?.[a.id]?.lvl, opts, height: enemy ? 1.1 : a.kind === 'npc' || a.kind === 'keeper' ? 1.85 : a.kind === 'pack' ? .8 : a.kind === 'bank' ? 1.5 : 1.2});
    }
    for (const p of peers.values()) if (p.o?.visible) {
     const nm = names.get(p.key) || 'Traveller';

@@ -1,0 +1,27 @@
+﻿lowmark_playable@1 92B412D579433F6E634B918FD29951C90B55722A45CA54E126BA122E03096CD7 graph 422
+PASS returned one-time quest enemy cannot be fought by a player who already holds its kill
+PASS no XP for a player who already killed the returned enemy
+PASS late arrival completes the step through their own play
+PASS skitter 1: not offered to a partner who has not started The Bank Walk
+PASS skitter 2: not offered to a partner who has not started The Bank Walk
+PASS skitter 3: not offered to a partner who has not started The Bank Walk
+PASS skitter 4: not offered to a partner who has not started The Bank Walk
+PASS skitter 5: not offered to a partner who has not started The Bank Walk
+PASS five shared kills, not ten
+PASS both eligible partners credited for every kill
+PASS partner on another step receives no credit
+PASS shared jam cut credits the present partner once
+PASS partner's credited work follows the action's ordinary effects
+PASS jam cut not credited to a partner who is not on that step
+PASS simultaneous shared action completes for both
+PASS simultaneous shared action rewards both exactly once
+PASS leaner felling credits the present partner
+PASS A's choice is A's own
+PASS B's choice is B's own
+PASS late arrival completes the jam alone after partners finished
+PASS earlier partner gains nothing from the late arrival's fight
+PASS remaining player finishes after a partner leaves
+PASS choices and credits persist per player after reconnect
+PASS sprinting approach scatters the flock (production rushing rule)
+PASS one player scattering the flock scatters it for a present partner (FK.9)
+CDR-6 25/25 passed; shared kills 45, shared work 2, flock scatters 1

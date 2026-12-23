@@ -41,7 +41,7 @@ static class Presentation
         foreach(var t in D.targets)examine[t.id]=!string.IsNullOrEmpty(t.examine)?t.examine:kinds.TryGetProperty(t.kind,out var k)?k.GetString()!:t.name+".";
         foreach(var m in D.items)examine["item:"+m.id]=!string.IsNullOrEmpty(m.examine)?m.examine:m.name+".";
         foreach(var b in D.banks??Array.Empty<BankDefinition>())examine["bank:"+b.id]=b.kind=="deposit_chest"?b.name+". You can leave things here; collect them at a bank.":b.name+". Your belongings are kept safe here, the same at every bank.";
-        Catalogue=JsonSerializer.SerializeToUtf8Bytes(new{cat=Build()});
+        Catalogue=JsonSerializer.SerializeToUtf8Bytes(new{cat=Build()},Content.Json);
     }
     // Display level for hover text and the right-click menu (RuneScape's
     // "level-N"): the enemy's content stats.level (CPF §1.5).

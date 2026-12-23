@@ -44,6 +44,7 @@
       "quest": false,
       "tags": [],
       "stackable": false,
+      "value": 33,
       "examine": "A crew hatchet. The haft is worn smooth where hands go.",
       "equipment": {
         "slot": "main_hand",

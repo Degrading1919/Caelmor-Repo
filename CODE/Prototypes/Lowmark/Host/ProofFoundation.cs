@@ -222,7 +222,29 @@ static partial class Host
         foreach(var kv in p.Bank.ToList())Op(l,"withdraw",kv.Key,0);
         Op(l,"equip","crew_hatchet");Op(l,"equip","hide_jerkin");Op(l,"equip","iron_arrows");
         Ok(Same(p.Owned(),want)&&p.Bank.Count==0,"withdraw all returns every unit");
+        // ---- Wire shapes: catalogue, view and frame carry the field-based content types ----
+        {
+            var cat=JsonDocument.Parse(Presentation.Catalogue).RootElement.GetProperty("cat");
+            var st=cat.GetProperty("combat").GetProperty("stances");
+            var stanceObjs=st.ValueKind==JsonValueKind.Array?st.EnumerateArray().ToList():st.EnumerateObject().Select(o=>o.Value).ToList();
+            Ok(stanceObjs.Count>=2&&stanceObjs.All(s=>s.ValueKind==JsonValueKind.Object&&s.EnumerateObject().Count()>=2),$"catalogue: combat.stances carry their fields ({st.GetRawText().Length} bytes)");
+            var items=cat.GetProperty("items");
+            var hatchet=items.GetProperty("crew_hatchet").GetProperty("eq");var steel=items.GetProperty("steel_axe").GetProperty("eq");
+            bool accOk=hatchet.GetProperty("acc").TryGetProperty("melee",out var a)&&a.GetInt32()==5&&hatchet.GetProperty("pow").GetProperty("melee").GetInt32()==10;
+            bool reqOk=steel.GetProperty("req").GetArrayLength()==1&&steel.GetProperty("req")[0].GetProperty("skill").GetString()=="melee"&&steel.GetProperty("req")[0].GetProperty("level").GetInt32()==10;
+            Ok(accOk&&reqOk,$"catalogue: equipment bonuses and requirements are filled (hatchet acc {hatchet.GetProperty("acc").GetRawText()} pow {hatchet.GetProperty("pow").GetRawText()}; steel axe req {steel.GetProperty("req").GetRawText()})");
+            string? lastView=null;Host.FrameTap=(lk,b)=>{if(lk==l){var f=JsonDocument.Parse(b).RootElement;if(f.TryGetProperty("v",out var v))lastView=v.GetString();}};
+            l.Receive(world,new(++seq+l.Ack,"unequip","main_hand",0,0));Frame(true);Op(l,"equip","crew_hatchet");Frame(true);Frame(true);
+            var view=lastView==null?default:JsonDocument.Parse(lastView).RootElement;
+            bool bonusOk=lastView!=null&&view.GetProperty("bonus").GetProperty("accuracy").GetProperty("melee").GetInt32()==5&&view.GetProperty("bonus").GetProperty("power").GetProperty("melee").GetInt32()==10;
+            var sk=lastView==null?default:view.GetProperty("skills").EnumerateArray().First(s=>s.GetProperty("id").GetString()=="melee");
+            bool prevOk=lastView!=null&&sk.GetProperty("prev").GetInt32()<=sk.GetProperty("xp").GetInt32()&&sk.GetProperty("prev").GetInt32()==Data.skills.First(s=>s.id=="melee").thresholds[sk.GetProperty("level").GetInt32()-1];
+            Ok(bonusOk&&prevOk,$"view: bonus numbers on the wire (melee acc/pow {(lastView==null?"none":view.GetProperty("bonus").GetProperty("accuracy").GetProperty("melee")+"/"+view.GetProperty("bonus").GetProperty("power").GetProperty("melee"))}); skills carry prev (melee {(lastView==null?"":sk.GetRawText())})");
+            Host.FrameTap=null;
+        }
         // ---- Deaths outside the tutorial ----
+        JsonElement? deathFrame=null;
+        Host.FrameTap=(lk,b)=>{if(lk==l&&b.AsSpan().IndexOf("\"dd\""u8)>=0)deathFrame=JsonDocument.Parse(b).RootElement.GetProperty("dd").Clone();};
         void Die(){int d0=Resident.Deaths;p.Game.HostHit(p.Game.Health+5);Wait(()=>Resident.Deaths>d0,5);Frame(true);}
         var before=p.Owned();
         var quest=Data.items.Where(m=>m.quest&&p.Game.Quantity(m.id)>0).Select(m=>m.id).ToList();
@@ -231,6 +253,9 @@ static partial class Host
         int keptUnits=Data.items.Where(m=>!m.quest).Sum(m=>p.Game.Quantity(m.id))+p.Gear.Values.Sum(g=>g.count);
         Ok(p.Packs.Count==1&&quest.All(q=>p.Game.Quantity(q)>0)&&keptUnits==Math.Min(3,before.Where(kv=>!Data.items.First(m=>m.id==kv.Key).quest).Sum(kv=>kv.Value))&&Same(p.Owned(),before),
             $"death: quest items and {keptUnits} most valuable units kept ({string.Join(",",Data.items.Where(m=>p.Game.Quantity(m.id)>0).Select(m=>m.id).Concat(p.Gear.Values.Select(g=>"worn "+g.id)))}), the rest in one owner-only pack; nothing lost");
+        var ddOk=deathFrame is {} de&&!de.GetProperty("protected").GetBoolean()&&de.GetProperty("kept").GetArrayLength()>=1&&de.GetProperty("pack").ValueKind==JsonValueKind.Object&&de.GetProperty("pack").GetProperty("id").GetInt32()==p.Packs[0].id&&de.GetProperty("pack").GetProperty("expires").GetInt32()==900&&de.GetProperty("wake").GetString()!.Length>0;
+        Ok(ddOk,$"frame: one dd death event with kept, pack and wake ({(deathFrame is {} d0?d0.GetRawText():"none")})");
+        Host.FrameTap=null;
         report.AppendLine("DEATH: kept after death 1: "+string.Join(",",Data.items.Where(m=>p.Game.Quantity(m.id)>0).Select(m=>$"{m.id}x{p.Game.Quantity(m.id)}").Concat(p.Gear.Values.Select(g=>$"worn {g.id}x{g.count}")))+" | pack: "+Show(p.Packs[0].items));
         // A second death before reclaiming, carrying more than three things again: the first
         // pack goes to the keeper, never lost.
@@ -275,9 +300,12 @@ static partial class Host
         // ---- Tutorial protection ----
         var T=Connect(Guid.NewGuid());var tp=T.P;
         Drive(T,"hear_order hear_river settle notch earth drag post_found @footing !silt1",false);
+        JsonElement? tdd=null;Host.FrameTap=(lk,b)=>{if(lk==T&&b.AsSpan().IndexOf("\"dd\""u8)>=0)tdd=JsonDocument.Parse(b).RootElement.GetProperty("dd").Clone();};
         var tb=tp.Owned();int d1=Resident.Deaths;tp.Game.HostHit(tp.Game.Health+5);Wait(()=>Resident.Deaths>d1,5);Frame(true);
         var fire=Data.targets[Index("fire")];
         Ok(tp.Packs.Count==0&&Same(tp.Owned(),tb)&&tp.Dist(fire.x,fire.z)<5&&tp.Game.Feedback.StartsWith("You recovered at the crew fire"),$"tutorial protection: dying during The True Line keeps everything and recovers at the crew fire ({tp.Dist(fire.x,fire.z):F1} m)");
+        Ok(tdd is {} te&&te.GetProperty("protected").GetBoolean()&&te.GetProperty("pack").ValueKind==JsonValueKind.Null,$"frame: protected death event ({(tdd is {} t1?t1.GetRawText():"none")})");
+        Host.FrameTap=null;
         // Landing deposit chest: closed during the tutorial (content availability afterTutorial).
         var chest=Data.banks!.First(b=>b.id=="landing_deposit_chest");
         Ok(!tp.BankAvailable(chest),$"Landing deposit chest unavailable before The True Line is complete (availability {chest.availability})");

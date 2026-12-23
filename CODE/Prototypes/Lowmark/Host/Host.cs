@@ -105,7 +105,7 @@ sealed class Link(Guid id)
         if(gone!=null)foreach(var k in gone){sent.Remove(k);looks.Remove(k);}
         var v=new Dictionary<string,object?>{["journal"]=p.State(),["near"]=p.Nearby()};
         p.Extra(v);
-        var view=JsonSerializer.Serialize(v);
+        var view=JsonSerializer.Serialize(v,Content.Json);
         bool update=view!=prior||tick-viewTick>=100;
         if(update){prior=view;viewTick=tick;}
         int mx=(int)MathF.Round(p.X*100),mz=(int)MathF.Round(p.Z*100);
@@ -128,6 +128,7 @@ sealed class Link(Guid id)
         int hp=game.Health,hmax=game.MaxHealth;if(hp!=lastHp||hmax!=lastMax||refresh){lastHp=hp;lastMax=hmax;frame["hp"]=new[]{hp,hmax};}
         // Foundation: level-ups, XP drops, combat level, quest-complete scroll (contract §2).
         if(game.LevelUps.Count>0)frame["lv"]=game.LevelUps.Select(u=>new object[]{Data.skills[u.skill].id,u.level}).ToArray();
+        if(p.DeathEvent is {} dd){frame["dd"]=dd;p.DeathEvent=null;}
         if(game.XpGains.Count>0)frame["xp"]=game.XpGains.Select(u=>new object[]{Data.skills[u.skill].id,u.amount}).ToArray();
         int cl=p.CombatLevel;if(cl!=lastCl||refresh){lastCl=cl;frame["cl"]=cl;}
         foreach(var q in game.QuestsCompleted){var qd=Data.quests[q];
@@ -162,7 +163,7 @@ sealed class Link(Guid id)
         if(ng!=null)foreach(var id in ng)walkers.Remove(id);
         if(np!=null)frame["np"]=np;
         if(ng!=null)frame["ng"]=ng;
-        return JsonSerializer.SerializeToUtf8Bytes(frame);
+        return JsonSerializer.SerializeToUtf8Bytes(frame,Content.Json);
     }
 }
 // Checkpoint publication off the world thread, one ordered queue. A rejoin
@@ -242,12 +243,14 @@ static partial class Host
             // WS1: the static catalogue goes once, ahead of the first frame.
             if(!l.Catalogued){l.Catalogued=true;if(bench)outbound+=Presentation.Catalogue.Length;else if(!l.Outbox.Writer.TryWrite(Presentation.Catalogue))l.Closed=true;}
             var bytes=l.Frame(world,grid,scratch);
+            FrameTap?.Invoke(l,bytes);
             if(bench)outbound+=bytes.Length;
             else if(!l.Outbox.Writer.TryWrite(bytes))l.Closed=true;
         }
         Phase[2]=Math.Max(Phase[2],Resident.Budget.Elapsed.TotalMilliseconds-fstart);
     }
     public static readonly double[] Phase=new double[3];
+    public static Action<Link,byte[]>? FrameTap;   // proofs only
     static object Metrics(){
         var t=ms.Order().ToArray();
         double at(double p)=>t.Length==0?0:t[(int)((t.Length-1)*p)];

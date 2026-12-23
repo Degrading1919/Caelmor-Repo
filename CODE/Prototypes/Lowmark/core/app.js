@@ -196,8 +196,12 @@ function present(t, dt, weights) {
   const dots = [];
   for (const a of s?.near || []) if (a.kind === 'npc') dots.push({x: a.x, z: a.z, c: '#f2dc6a'}); else if (a.kind === 'enemy') dots.push({x: a.x, z: a.z, c: '#e8492f'});
   for (const pr of s?.peers || []) dots.push({x: pr.x, z: pr.z, c: '#ffffff'});
-  ui.frame(t, dt, {x: p.x, z: p.z, yaw, facing: player.rotation.y, dots, quests: questStarts(), bars, project, energy: live?.me.energy ?? live?.view?.me?.energy, hp: live?.me.hp != null ? [live.me.hp, live.me.hpMax] : null,
-   status: me?.wait && j ? j.activity : danger?.close ? 'In combat' : ''});
+  // This player's recovery packs: minimap, ground ring and the time left (counted down between views).
+  const packs = (live?.view?.packs || []).map(k => ({x: k.x, z: k.z, left: k.left - (performance.now() - (k.seen || performance.now())) / 100}));
+  fx.pack(packs[0] || null);
+  const packStatus = packs.length ? 'Recovery pack · ' + ui.clock(Math.min(...packs.map(k => k.left))) : '';
+  ui.frame(t, dt, {x: p.x, z: p.z, yaw, facing: player.rotation.y, dots, quests: questStarts(), packs, bars, project, energy: live?.me.energy ?? live?.view?.me?.energy, hp: live?.me.hp != null ? [live.me.hp, live.me.hpMax] : null,
+   status: me?.wait && j ? j.activity : danger?.close ? 'In combat' : packStatus});
  }
 }
 // Quest starts on the minimap: each location's unstarted quests whose
@@ -361,16 +365,21 @@ function onView(j, near, v, closed) {
  }
  // A blocked click walks to the nearest open ground (host); never a blocked message.
  if (j.notice !== lastNotice) {if (j.notice && lastNotice !== null && !/^blocked/i.test(j.notice)) ui.chat(j.notice, performance.now() - examined < 3000 ? 'ex' : 'game'); lastNotice = j.notice}
- // Levels and quest states, announced once.
+ // Levels and quest states, announced once (the host's `lv` and `qc` events
+ // usually arrive first; core/ui/hud.js announces each level and quest once).
  for (const s of v?.skills || []) {
   const was = levels.get(s.id); levels.set(s.id, s.level);
-  if (was != null && s.level > was) {ui.chat('Your ' + (live.cat?.skills?.find(k => k.id === s.id)?.name || s.id) + ' level is now ' + s.level + '.', 'lvl'); audio.cue('progress')}
+  if (was == null) ui.seenLevels([s]); else if (s.level > was) ui.levelUp(s.id, s.level);
  }
  for (const qs of v?.quests || []) {
   const was = questState.get(qs.id); questState.set(qs.id, qs.status + '|' + qs.stage);
   if (!was) continue;
   const name = live.cat?.quests?.find(k => k.id === qs.id)?.name || qs.id, [ws] = was.split('|');
-  if (qs.status === 'complete' && ws !== 'complete') ui.chat('Quest complete: ' + name + '!', 'quest');
+  if (qs.status === 'complete' && ws !== 'complete') {
+   // A host without `qc`: the scroll from content.
+   const c = live.cat?.quests?.find(k => k.id === qs.id);
+   setTimeout(() => ui.questComplete({id: qs.id, name, qp: c?.qp || 0, xp: Object.entries((c?.xp || []).reduce((m, x) => (m[x.skill] = (m[x.skill] || 0) + x.amount, m), {})), rewards: c?.rewards || []}), 1600);
+  }
   else if (qs.status === 'in_progress' && ws === 'not_started') ui.chat('Quest started: ' + name + '.', 'quest');
   else if (was !== qs.status + '|' + qs.stage && qs.status === 'in_progress') ui.chat('Your journal is updated: ' + name + '.', 'quest');
  }
@@ -406,6 +415,8 @@ onkeydown = e => {
  if (k === 'e' && !talk.open) interactNearest();
  if (k === 'm') {audio.toggle(); ui?.refresh()}
  if (k === 'escape') {
+  // An open menu closes first, on its own (the bank or a window behind it stays).
+  if (ui.menuOpen) {ui.closeMenu(); return}
   const closed = talk.open || ui.windowOpen || ui.menuOpen;
   talk.hide(); ui.closeWindows(); live?.send('cancel'); inspecting = false; $('list').hidden = true; plate = null;
   if (!closed) ui.toggleSettings();
@@ -494,11 +505,46 @@ live = connect({scene, player, seat, make, cam, follow, cue, actorFor: a => {con
 }
 const ui = makeHud({root: $('ui'), send: (op, ...a) => {if (op === 'examine') examined = performance.now(); return live.send(op, ...a)}, audio, debug, renderer: r, scene, world, places, clip: mat.clip, go,
  hideForMap: () => [player, fx.group], busy: () => res.queue.length + places.pending.length + (lab.ghost || lab.focus || inspecting ? 1 : 0), setYaw: v => {yaw = v; plate = null},
- onRun: on => {localStorage.setItem('lowmark.run', on ? 'on' : 'off'); setSprint()}, onRetaliate: on => live.send('retaliate', '', on ? 1 : 0), onLogout: logout, chat: (t, k) => ui.chat(t, k)});
+ onRun: on => {localStorage.setItem('lowmark.run', on ? 'on' : 'off'); setSprint()}, onRetaliate: on => live.send('retaliate', '', on ? 1 : 0), onLogout: logout, chat: (t, k) => ui.chat(t, k),
+ fireworks: () => fx.fireworks(), talkOpen: () => talk?.open, here: () => world.at(player.position.x, player.position.z)?.def.id});
 const talk = makeDialogue({renderer: r, scene, clip: mat.clip, root: $('ui')});
 // The host keeps the run toggle in the save (WS2); an older host uses this browser's choice.
 setTimeout(() => {if (!live.ws2) ui.setRun(localStorage.getItem('lowmark.run') === 'on')}, 4000);
 live.onView(onView);
+// ---- Milestones and death (core/ui/notify.js) ----------------------------------
+// A death: the host's `dd` when sent; otherwise a respawn jump (more than 6 m in
+// one frame after a fight), with a new recovery pack in the view for a death
+// that cost something, or none for the Landing's protection.
+let packIds = null, lastDeath = -1e9, fightAt = -1e9;
+live.onHit(d => {if (d.me || d.mine) fightAt = performance.now()});
+// Where this player woke: the host's own words ("You recovered at the crew fire."), else the place name.
+const respawnName = () => /recovered at (the [^.,;]+)/i.exec(live.journal?.text || '')?.[1] || placeName(live.me.x, live.me.z);
+const hostSaid = () => /recovered at/i.test(live.journal?.text || '');
+const carried = v => [...Object.values(v?.gear || {}), ...(v?.bag || [])].filter(s => s?.id);
+function fallen(d) {lastDeath = performance.now(); ui.fallen(d)}
+live.onEvent((name, d) => {
+ if (name === 'jump') {
+  if (performance.now() - fightAt > 15000 && !(d.hp != null && d.hp <= 0)) return;
+  const at = performance.now();
+  setTimeout(() => {
+   if (lastDeath >= at) return;
+   const v = live.view;
+   // Protected: the host says nothing was lost ("you keep everything"), or the tutorial rule from the catalogue.
+   fallen({protected: /keep everything|nothing (is|was) lost/i.test(live.journal?.text || '') || ui.protectedNow(), kept: carried(v), lost: [], pack: null, respawn: respawnName(), hostSaid: hostSaid()});
+  }, 1400);
+ } else if (name === 'dd') {
+  const v = live.view, pk = d.pack ? (v?.packs || []).find(p => p.id === d.pack) : null;
+  fallen({protected: !!d.protected, kept: d.kept || carried(v), lost: pk?.items || [], pack: pk, place: pk ? placeName(pk.x, pk.z) : '', respawn: respawnName()});
+ } else ui.event(name, d);
+});
+live.onView((j, n, v) => {
+ if (!v) return;
+ const ids = (v.packs || []).map(p => p.id);
+ if (packIds) for (const p of v.packs || []) if (!packIds.includes(p.id) && performance.now() - lastDeath > 3000)
+  fallen({protected: false, kept: carried(v), lost: p.items || [], pack: p, place: placeName(p.x, p.z), respawn: respawnName(), hostSaid: hostSaid()});
+ for (const p of v.packs || []) p.seen = performance.now();
+ packIds = ids;
+});
 live.onView(j => {
  for (const loc of world.locations) loc.present?.(new Set(j?.flags || []));
 });

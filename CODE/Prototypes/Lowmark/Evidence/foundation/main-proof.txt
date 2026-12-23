@@ -1,0 +1,278 @@
+﻿lowmark_playable@1 92B412D579433F6E634B918FD29951C90B55722A45CA54E126BA122E03096CD7 graph 422
+18 hear_order 1/0/0 -0.1,-4.9 40 Hollis: Grain for the far-bank households, sent under emergency provision. They were promised it three days ago.
+23 hear_river 1/0/0 -1.0,-5.4 40 Maelin: See the posts down the bank? Grey ones. Same notch, same height on every one.
+27 settle 2/0/0 -0.3,-5.5 40 Hollis: If the marker's false, prove it. Show me, and I'll write it down and shut the crossing myself.
+40 notch 2/0/0 -1.3,-2.3 40 The notch is cut a hand higher than on the grey posts. The water sits just under it.
+41 earth 2/0/0 -1.3,-2.3 40 The earth at the base is fresh and boot-tamped. No silt line on the wood. This went in overnight.
+42 drag 3/0/0 -1.3,-2.3 40 Two furrows run upstream into the reeds. Something heavy was dragged.
+151 post_found 4/0/0 30.9,-2.0 40 Marsh Fen Goose hits for 1.
+202 @footing 4/0/0 46.0,-0.8 39 Marsh Fen Goose hits for 1.
+263 !silt1 4/0/0 45.9,-0.8 35 Silt Swimmer defeated together.
+483 !silt2 4/0/0 45.9,-0.8 30 Silt Swimmer defeated together.
+603 !silt3 4/0/0 46.2,-2.0 26 Silt Swimmer defeated together.
+763 !leech 4/0/0 47.5,-4.3 22 River Leech defeated together.
+803 clear 5/0/0 46.5,-1.9 22 Older than the post. Older than the pier. The notch sits exactly where the grey posts' notches sit.
+815 hatchet 5/0/0 43.3,-1.4 22 Maelin: Pulled out and snapped. Somebody wanted it gone, not moved. That one's finished.
+1220 stem 6/0/0 -33.3,-20.1 28 A straight marker stem, cut from a ribboned stool.
+1619 notch_cut 6/0/0 44.9,-0.9 34 The stone's notch is the guide.
+1749 seat 6/0/0 44.9,-0.9 37 Seat the post...
+1750 maelin_after 7/0/0 44.9,-0.9 37 Maelin: ...It's done that before. Never where anyone was looking.
+1896 proof_notches 7/0/0 1.7,-3.8 39 Hollis: That's... a hand. That's a whole hand.
+1897 proof_walk 7/0/0 1.7,-3.8 39 Hollis: The earth's fresh. No silt line. Fine. Fine.
+1898 close_crossing 8/0/0 1.7,-3.8 39 Hollis: Whisperflow crossing is shut. By the keepers, by the river. Until the true post reads clear.
+1933 lift1 8/0/0 -6.9,-8.9 40 Wynn: Mind that one, it's split. No, the other. Fine, it's both.
+2014 deliver1 8/0/0 -22.0,-26.4 40 Grain moved above the flood line.
+2090 lift2 8/0/0 -7.8,-10.8 40 Wynn: Mind that one, it's split. No, the other. Fine, it's both.
+2164 deliver2 8/0/0 -22.0,-26.4 40 Grain moved above the flood line.
+2240 lift3 8/0/0 -7.8,-10.8 40 Wynn: Boar! It's in the sacks!
+2314 deliver3 8/0/0 -22.0,-26.4 40 Grain moved above the flood line.
+2398 trunk_lift 8/0/0 -13.1,-6.4 40 Nan: Slowly. My mother's good plates are in there. Plate.
+2481 trunk_set 8/0/0 -22.0,-26.4 40 Nan and Duchess are above the flood line.
+2735 !boar 8/0/0 -18.5,-24.1 33 Furrow Boar defeated together.
+2750 uphill_done 9/0/0 -22.0,-26.4 33 Maelin: Nobody stays on the low bank tonight.
+2754 TL_EVIDENCE_PLAYER 9/0/0 -22.1,-27.1 33 Maelin: Then don't lose it.
+2755 TL_STONE_KEPT 10/0/0 -22.1,-27.1 33 Maelin: That's what my teacher said. I'll have the crews look under the other old posts. Quietly.
+2756 quest_finish 11/0/0 -22.1,-27.1 37 Maelin: River'll fall by morning. When the true post reads clear, I'll take you across. First, before the grain.
+4258 @fk_shelter 11/0/0 184.6,293.4 44 Nan: Oh good. Hands. Are those hands? Come here with them.
+4266 FK_start 11/1/0 184.5,291.4 44 Nan: Dry wood. The loft has old crates if you've none. Then fowl. The geese below the docks are fat and rude.
+4279 FK_lift1 11/1/0 181.9,289.1 44 Dry slats from the loft. Nan is waiting by the hearth.
+4301 FK_deposit1 11/1/0 185.7,294.1 44 Dry slats stacked at the hearth.
+4323 FK_lift2 11/1/0 181.7,289.3 44 Dry slats from the loft. Nan is waiting by the hearth.
+4345 FK_deposit2 11/1/0 185.7,294.1 44 Dry slats stacked at the hearth.
+4375 FK_light_fire 11/2/0 185.7,294.1 44 The kitchen hearth catches. Nan sets the pot over it.
+4681 FK_prepare 11/2/0 158.3,357.7 44 You settle into the reed cover and prepare a quiet approach.
+4700 FK_resolve 11/2/0 161.3,361.9 44 A fowl drops into the recovery shallows.
+4761 FK_recover1 11/2/0 161.2,365.1 44 A cleanly recovered fowl, fit for the pot.
+4790 FK_prepare 11/2/0 159.4,359.7 44 You settle into the reed cover and prepare a quiet approach.
+4801 FK_resolve 11/2/0 161.3,361.9 44 A fowl drops into the recovery shallows.
+4862 FK_recover2 11/3/0 161.2,365.1 44 Two fowl for Nan's kitchen.
+5229 FK_cook_batch 11/4/0 185.5,295.7 44 Four hot portions for the shelter.
+5259 FK_feed1 11/4/0 178.0,291.7 44 Dock family: Hot. Something hot. You've no idea.
+5264 FK_feed2 11/4/0 177.9,292.9 44 Old couple: He won't say thank you. Thank you.
+5288 FK_feed3 11/4/0 181.9,298.4 44 Carter: If you ever need anything carted. Anything. Not uphill.
+5300 FK_feed4 11/5/0 184.2,300.3 44 Mother: Say thank you.
+5322 FK_crew 11/6/0 184.0,294.3 44 Nan: Crew, then.
+5323 FK_tune 11/6/0 184.0,294.3 44 Nan: Same as at the crossing. The listeners' tune. Shelters always want it.
+5324 FK_finish_crew 11/7/0 184.0,294.3 44 Nan: Eat that. Not later. Now.
+8516 @bw_tamsin 11/7/0 871.8,313.8 44 Nan: Eat that. Not later. Now.
+8523 BW_start 11/7/1 873.2,313.0 44 Tamsin: Don't stand there. That's the bad bit. I measured.
+8573 BW_measure1 11/7/1 866.3,307.3 44 Tamsin: Flat to the bank. Flat. Now push. See?
+8642 BW_measure2 11/7/1 869.0,321.7 44 Tamsin: That's a forearm. Banks aren't supposed to have forearms in them.
+8714 BW_measure3 11/7/1 870.9,336.9 44 Tamsin: Arm. Whole arm. I didn't tell them it was a whole arm. They'd have said I made it up.
+8836 BW_wrack 11/7/2 870.2,300.7 44 Reed and flood trash in the branches, above head height.
+8989 @bw_jam 11/7/2 868.4,346.6 44 Reed and flood trash in the branches, above head height.
+9030 !BW_skitter1 11/7/2 868.4,346.6 42 River Skitter defeated together.
+9130 !BW_skitter2 11/7/2 868.4,346.6 37 River Skitter defeated together.
+9230 !BW_skitter3 11/7/2 868.4,346.6 33 River Skitter defeated together.
+9330 !BW_skitter4 11/7/2 868.4,346.6 32 River Skitter defeated together.
+9430 !BW_skitter5 11/7/2 868.4,346.6 30 River Skitter defeated together.
+9470 BW_cut_jam 11/7/2 868.4,346.6 30 The jam groans and shudders. Stand clear of its swing.
+9506 BW_cord 11/7/3 870.4,343.9 26 A measuring cord, green with age, tied off at the same marks as Tamsin's. Someone measured this bank the same way, a long time ago.
+9552 BW_repair 11/7/3 869.5,330.5 26 Weathered stakes, each with the same cut-mark. Wattle rotted between them. Somebody kept this bank once.
+9634 BW_leaner_read 11/7/3 872.3,354.5 28 Root plate cracked through. It's leaning further than it was.
+9660 BW_holder_read 11/7/3 870.7,361.7 28 Healthy. Its roots run straight across the hollow, like ribs.
+9692 BW_old_read 11/7/3 869.8,371.2 29 Hollow, full of nesting holes. Holding nothing up but birds.
+9772 BW_leaner_notch 11/7/3 872.4,356.8 30 A chalk line marks the fall.
+9812 BW_leaner_back 11/7/3 872.4,356.8 31 The crown sways. Stand clear of the chalked fall line.
+9993 BW_build 11/7/4 872.7,313.1 30 Lower household: A landing. Below the tree. That'd do. That would actually do.
+10145 BW_give_wood 11/7/4 878.8,357.7 33 The wood is set beside the holder.
+10175 BW_stage1 11/7/4 878.8,357.7 34 The downstream support is seated.
+10205 BW_stage2 11/7/5 878.8,357.7 34 The landing stage sits below the holder.
+10353 BW_finish 11/7/6 872.8,314.2 37 Upper household: Well. The cord was right.
+{"title":"The Bank Walk","page":"lowmark.side.bank_walk","done":["lowmark.main.01_true_line","lowmark.side.bank_walk","lowmark.side.flood_kitchen"],"here":"greyharrow","stage":6,"objective":"The Bank Walk complete","menu":[{"op":"act","key":"BW_built_bark","name":"Lower household","label":"How is the new stage?","target":"bw_lower"},{"op":"act","key":"BW_tamsin_bark","name":"Tamsin","label":"Have you measured anything else?","target":"bw_tamsin"}],"bag":[{"id":"weathered_marker_post","name":"Weathered marker post","heal":0,"count":1},{"id":"crew_hatchet","name":"Crew hatchet","heal":0,"count":1},{"id":"common_timber","name":"Coppice timber","heal":0,"count":1},{"id":"payment","name":"Payment","heal":0,"count":16},{"id":"tannin_rich_bark","name":"Tannin-rich bark","heal":0,"count":1},{"id":"fowl_stew","name":"Fowl stew","heal":8,"count":1}],"stages":[11,6,7],"flags":["FK_started","FK_fire_lit","FK_meal_cooked","FK_household1_fed","FK_household2_fed","FK_household3_fed","FK_household4_fed","FK_done","BW_started","BW_jam_cut","BW_JAM_SWUNG","BW_LEANER_FALLEN","BW_wood_given","BW_stage1_done","BW_LANDING_BUILT","quest_done","TL_STONE_KEPT"],"hp":37,"carry":"","text":"Checkpoint restored. Interrupted channels, combat and carries were cleared.","status":"Completed","activity":"","notice":"","saved":0}
+Restored Completed / Completed / Completed in 3.3 s wall, 10354 ticks; graph 422 nodes; collision tiles 9
+PASS hit roll 24 vs 10: 76.4% observed, 76.0% expected
+PASS hit roll 24 vs 20: 56.3% observed, 56.0% expected
+PASS hit roll 20 vs 24: 40.3% observed, 40.0% expected
+PASS hit roll 14 vs 20: 32.5% observed, 33.3% expected
+PASS ferry gate unchanged: far bank refused before The True Line (at -3.6,-2.0, 'The crossing is shut until the true post reads clear')
+PASS found a blocked click target near the arrival
+PASS blocked click -1.9,-0.9 walks to nearest walkable -2.0,-1.2 (stopped -2.0,-1.2, dst sent)
+PASS open land beside the far-bank road: 81/88 samples walkable, 6/6 reachable from the road (blocked by water 5, steep 0, keep-out 3 samples)
+PASS 4707 tree trunks solid (400/400 trunk centres blocked); none on 268 road, target and gate samples
+PASS run toggle accepted
+PASS running drains 4.44 over 40 running ticks (0.111/tick)
+PASS run switches off at zero energy and the player keeps walking
+PASS standing refills 10.00 in 6 s
+PASS walking refills energy and is never blocked
+PASS passive wild boar roams inside its 4 m box (moved 9.3 m, furthest 3.89 m from spawn) and never engages
+PASS attacked passive boar locks onto its attacker
+PASS boar pursues the walking player off its spawn (now 1.0 m behind, widest gap 1.2 m)
+PASS walking away does not escape: 2 strikes resolved during and after the walk
+PASS auto-retaliate: the idle attacked player fights back
+PASS auto-retaliate can be switched off
+PASS leash: boar gives up beyond 14 m, walks home and recovers (20/20) in 81 ticks
+PASS defensive enemies leash short
+PASS player miss rate 57% over 124 swings; enemy misses 46/88
+PASS worst path search 17.3 ms (budget 15 ms), timed out 1
+WS2 24/24 passed
+WS3 roaming people: 23 roam, 2 stay put
+  static dace: Seated at the crew fire: his scene is the bandaged deckhand by the fire, and his option is "Sit by the fire".
+  static dace_camp: Seated by the fire at the high landing camp, as at the crossing.
+WS3 wander: moves 15757, picks 896, refused 63, holds 161, returns to post 10, home resets 113
+PASS 5 roaming people near the Landing stay on walkable ground for 150 s 
+PASS roaming people stay inside their boxes 
+PASS every roaming step is a clear straight line on the collision grid (no walls, props or trunks)
+PASS 5/5 roaming people walked over 3 m in 150 s (maelin 34 m, hollis 28 m, nan 28 m, wynn 35 m, tovin 19 m)
+PASS walking to a roaming person reaches her (1.15 m after 41 ticks)
+PASS a person holds still while a player stands with them
+PASS she roams again once the player leaves (4.5 m)
+WS3 7/7 passed
+198791 !boar lost the fight; recovered and trying again
+PROGRESSION
+Melee, Focused (wields the crew hatchet) #0: 56.0 min of play, deaths 2, scripted retries 0, boar engagements skipped (held by others) 3
+  first fight            melee 2 defence 1 vitality 1
+  The True Line          woodcutting 2 melee 3 defence 1 vitality 2
+  The Flood Kitchen      woodcutting 2 hunting 2 cooking 2 melee 3 defence 1 vitality 2
+  The Bank Walk          woodcutting 3 hunting 2 cooking 2 melee 3 defence 1 vitality 2
+  after 20 wild boar     woodcutting 3 hunting 5 cooking 2 melee 4 defence 1 vitality 2
+  level-ups (min:skill level): 4.2:melee 2, 7.8:woodcutting 2, 7.8:melee 3, 7.8:vitality 2, 12.8:hunting 2, 12.8:cooking 2, 20.9:woodcutting 3, 33.2:hunting 3, 46.6:hunting 4, 47.5:melee 4, 54.9:hunting 5
+Melee, Focused (wields the crew hatchet) #1: 50.4 min of play, deaths 0, scripted retries 0, boar engagements skipped (held by others) 3
+  first fight            melee 2 defence 1 vitality 1
+  The True Line          woodcutting 2 melee 3 defence 1 vitality 2
+  The Flood Kitchen      woodcutting 2 hunting 2 cooking 2 melee 3 defence 1 vitality 2
+  The Bank Walk          woodcutting 3 hunting 2 cooking 2 melee 3 defence 1 vitality 2
+  after 20 wild boar     woodcutting 3 hunting 5 cooking 2 melee 4 defence 1 vitality 2
+  level-ups (min:skill level): 2.8:melee 2, 6.2:woodcutting 2, 6.2:melee 3, 6.2:vitality 2, 10.5:hunting 2, 10.5:cooking 2, 18.5:woodcutting 3, 31.3:hunting 3, 40.1:hunting 4, 44.4:melee 4, 48.3:hunting 5
+Melee, Guarded-heavy (hatchet) #0: 52.5 min of play, deaths 1, scripted retries 0, boar engagements skipped (held by others) 3
+  first fight            melee 2 defence 1 vitality 1
+  The True Line          woodcutting 2 melee 3 defence 1 vitality 2
+  The Flood Kitchen      woodcutting 2 hunting 2 cooking 2 melee 3 defence 1 vitality 2
+  The Bank Walk          woodcutting 3 hunting 2 cooking 2 melee 3 defence 1 vitality 2
+  after 20 wild boar     woodcutting 3 hunting 5 cooking 2 melee 3 defence 1 vitality 2
+  level-ups (min:skill level): 2.8:melee 2, 6.2:woodcutting 2, 6.2:melee 3, 6.2:vitality 2, 10.8:hunting 2, 10.8:cooking 2, 18.9:woodcutting 3, 31.1:hunting 3, 38.7:hunting 4, 46.0:hunting 5
+Melee, Guarded-heavy (hatchet) #1: 47.9 min of play, deaths 0, scripted retries 0, boar engagements skipped (held by others) 3
+  first fight            melee 2 defence 1 vitality 1
+  The True Line          woodcutting 2 melee 3 defence 1 vitality 2
+  The Flood Kitchen      woodcutting 2 hunting 2 cooking 2 melee 3 defence 1 vitality 2
+  The Bank Walk          woodcutting 3 hunting 2 cooking 2 melee 3 defence 1 vitality 2
+  after 20 wild boar     woodcutting 3 hunting 5 cooking 2 melee 3 defence 1 vitality 2
+  level-ups (min:skill level): 2.3:melee 2, 5.7:woodcutting 2, 5.7:melee 3, 5.7:vitality 2, 10.0:hunting 2, 10.0:cooking 2, 17.9:woodcutting 3, 29.5:hunting 3, 37.3:hunting 4, 45.5:hunting 5
+Unarmed novice, Focused (never wields) #0: 43.7 min of play, deaths 0, scripted retries 0, boar engagements skipped (held by others) 3
+  first fight            melee 2 defence 1 vitality 1
+  The True Line          woodcutting 2 melee 3 defence 1 vitality 2
+  The Flood Kitchen      woodcutting 2 hunting 2 cooking 2 melee 3 defence 1 vitality 2
+  The Bank Walk          woodcutting 3 hunting 2 cooking 2 melee 3 defence 1 vitality 2
+  after 12 wild boar     woodcutting 3 hunting 4 cooking 2 melee 3 defence 1 vitality 2
+  level-ups (min:skill level): 3.6:melee 2, 7.2:woodcutting 2, 7.2:melee 3, 7.2:vitality 2, 11.9:hunting 2, 11.9:cooking 2, 20.2:woodcutting 3, 32.9:hunting 3, 42.2:hunting 4
+Unarmed novice, Focused (never wields) #1: 40.6 min of play, deaths 0, scripted retries 0, boar engagements skipped (held by others) 3
+  first fight            melee 2 defence 1 vitality 1
+  The True Line          woodcutting 2 melee 3 defence 1 vitality 2
+  The Flood Kitchen      woodcutting 2 hunting 2 cooking 2 melee 3 defence 1 vitality 2
+  The Bank Walk          woodcutting 3 hunting 2 cooking 2 melee 3 defence 1 vitality 2
+  after 12 wild boar     woodcutting 3 hunting 4 cooking 2 melee 3 defence 1 vitality 2
+  level-ups (min:skill level): 2.4:melee 2, 5.8:woodcutting 2, 5.8:melee 3, 5.8:vitality 2, 10.1:hunting 2, 10.1:cooking 2, 18.2:woodcutting 3, 30.7:hunting 3, 39.4:hunting 4
+Mixed: hatchet, then iron axe + jerkin Guarded, then bow Focused #0: 61.3 min of play, deaths 2, scripted retries 1, boar engagements skipped (held by others) 3
+  first fight            melee 2 defence 1 vitality 1
+  The True Line          woodcutting 2 melee 3 defence 1 vitality 2
+  The Flood Kitchen      woodcutting 2 hunting 2 cooking 2 melee 3 defence 1 vitality 2
+  The Bank Walk          woodcutting 3 hunting 2 cooking 2 melee 3 defence 1 vitality 2
+  after 20 wild boar     woodcutting 3 hunting 5 cooking 2 melee 3 ranged 2 defence 1 vitality 2
+  level-ups (min:skill level): 3.4:melee 2, 11.6:woodcutting 2, 11.6:melee 3, 11.6:vitality 2, 17.5:hunting 2, 17.5:cooking 2, 25.6:woodcutting 3, 37.7:hunting 3, 46.2:hunting 4, 46.8:ranged 2, 54.2:hunting 5
+Mixed: hatchet, then iron axe + jerkin Guarded, then bow Focused #1: 51.3 min of play, deaths 0, scripted retries 0, boar engagements skipped (held by others) 3
+  first fight            melee 2 defence 1 vitality 1
+  The True Line          woodcutting 2 melee 3 defence 1 vitality 2
+  The Flood Kitchen      woodcutting 2 hunting 2 cooking 2 melee 3 defence 1 vitality 2
+  The Bank Walk          woodcutting 3 hunting 2 cooking 2 melee 3 defence 1 vitality 2
+  after 20 wild boar     woodcutting 3 hunting 5 cooking 2 melee 3 ranged 2 defence 1 vitality 2
+  level-ups (min:skill level): 2.5:melee 2, 6.2:woodcutting 2, 6.2:melee 3, 6.2:vitality 2, 10.5:hunting 2, 10.5:cooking 2, 18.9:woodcutting 3, 31.7:hunting 3, 39.8:hunting 4, 40.4:ranged 2, 48.4:hunting 5
+ENCOUNTERS (family | build | won/lost/leashed | time to kill s from first swing | damage taken (% of max HP) | worst damage | HP left %)
+Furrow Boar              all builds | 8/1/0 | 33.5 | 10.9 (27%) | 19 | 70
+                         Melee | 4/0/0 | 31.4 | 8.0 (20%) | 15 | 80
+                         Mixed | 2/1/0 | 34.1 | 13.0 (32%) | 19 | 68
+                         Unarmed | 2/0/0 | 37.0 | 14.5 (36%) | 15 | 51
+Marsh Fen Goose          all builds | 8/0/4 | 23.2 | 6.1 (15%) | 11 | 52
+                         Melee | 4/0/2 | 22.5 | 6.2 (16%) | 8 | 57
+                         Mixed | 2/0/1 | 20.0 | 3.5 (9%) | 5 | 39
+                         Unarmed | 2/0/1 | 28.0 | 8.5 (21%) | 11 | 56
+River Leech              all builds | 20/1/0 | 9.3 | 1.4 (3%) | 5 | 67
+                         Melee | 10/1/0 | 8.9 | 0.9 (2%) | 3 | 75
+                         Mixed | 5/0/0 | 8.9 | 2.4 (6%) | 5 | 54
+                         Unarmed | 5/0/0 | 10.4 | 1.4 (3%) | 2 | 65
+River Skitter            all builds | 40/0/0 | 3.5 | 1.8 (4%) | 6 | 86
+                         Melee | 20/0/0 | 2.4 | 1.8 (4%) | 4 | 86
+                         Mixed | 10/0/0 | 4.6 | 1.3 (3%) | 3 | 90
+                         Unarmed | 10/0/0 | 4.6 | 2.3 (5%) | 6 | 82
+Silt Swimmer             all builds | 40/0/0 | 14.4 | 4.0 (10%) | 10 | 58
+                         Melee | 20/0/0 | 14.6 | 4.0 (10%) | 10 | 61
+                         Mixed | 10/0/0 | 14.8 | 4.3 (11%) | 10 | 51
+                         Unarmed | 10/0/0 | 13.6 | 3.8 (10%) | 8 | 60
+Wild boar (repeatable)   all builds | 141/1/2 | 36.7 | 12.5 (28%) | 27 | 43
+                         Melee | 78/0/2 | 33.9 | 12.5 (28%) | 27 | 44
+                         Mixed | 39/1/0 | 39.0 | 11.0 (25%) | 27 | 44
+                         Unarmed | 24/0/0 | 41.7 | 14.8 (34%) | 26 | 39
+DEATH: kept after death 1: weathered_marker_postx1,tannin_rich_barkx2,worn crew_hatchetx1 | pack: common_timberx5,dried_game_stripsx3,hide_jerkinx1,hunting_bowx1,iron_arrowsx57,iron_axex1,paymentx8,steel_axex1
+PASS max health 40 at Vitality 1, 76 at 10, 432 at 99 (content healthBase/perLevel)
+PASS combat level reads like a skill level (1, 20, 99)
+PASS max hit: level 1 with the crew hatchet is 5; unarmed is at least 1
+PASS damage on a hit is uniform 1..max (seen 1..5); a miss is never a hit for 0
+PASS level-1 hatchet vs Silt Swimmer: 51.1% observed, 51.0% closed form (CPF table 51%)
+PASS soft triangle: hide jerkin (+12 vs magic) still lets an equal-level caster hit 38%
+PASS Melee, Focused (wields the crew hatchet) #0: tutorial first-fight level-up (melee 2, Vitality 1)
+PASS Melee, Focused (wields the crew hatchet) #0: completion level-ups (melee 3, Woodcutting 2, Vitality 2)
+PASS Melee, Focused (wields the crew hatchet) #0: level-up event for melee 2 reached the frames (melee 2, woodcutting 2, melee 3, vitality 2, hunting 2, cooking 2)
+PASS Melee, Focused (wields the crew hatchet) #1: tutorial first-fight level-up (melee 2, Vitality 1)
+PASS Melee, Focused (wields the crew hatchet) #1: completion level-ups (melee 3, Woodcutting 2, Vitality 2)
+PASS Melee, Focused (wields the crew hatchet) #1: level-up event for melee 2 reached the frames (melee 2, woodcutting 2, melee 3, vitality 2, hunting 2, cooking 2)
+PASS Melee, Guarded-heavy (hatchet) #0: tutorial first-fight level-up (melee 2, Vitality 1)
+PASS Melee, Guarded-heavy (hatchet) #0: completion level-ups (melee 3, Woodcutting 2, Vitality 2)
+PASS Melee, Guarded-heavy (hatchet) #0: level-up event for melee 2 reached the frames (melee 2, woodcutting 2, melee 3, vitality 2, hunting 2, cooking 2)
+PASS Melee, Guarded-heavy (hatchet) #1: tutorial first-fight level-up (melee 2, Vitality 1)
+PASS Melee, Guarded-heavy (hatchet) #1: completion level-ups (melee 3, Woodcutting 2, Vitality 2)
+PASS Melee, Guarded-heavy (hatchet) #1: level-up event for melee 2 reached the frames (melee 2, woodcutting 2, melee 3, vitality 2, hunting 2, cooking 2)
+PASS Unarmed novice, Focused (never wields) #0: tutorial first-fight level-up (melee 2, Vitality 1)
+PASS Unarmed novice, Focused (never wields) #0: completion level-ups (melee 3, Woodcutting 2, Vitality 2)
+PASS Unarmed novice, Focused (never wields) #0: level-up event for melee 2 reached the frames (melee 2, woodcutting 2, melee 3, vitality 2, hunting 2, cooking 2)
+PASS Unarmed novice, Focused (never wields) #1: tutorial first-fight level-up (melee 2, Vitality 1)
+PASS Unarmed novice, Focused (never wields) #1: completion level-ups (melee 3, Woodcutting 2, Vitality 2)
+PASS Unarmed novice, Focused (never wields) #1: level-up event for melee 2 reached the frames (melee 2, woodcutting 2, melee 3, vitality 2, hunting 2, cooking 2)
+PASS Mixed: hatchet, then iron axe + jerkin Guarded, then bow Focused #0: tutorial first-fight level-up (melee 2, Vitality 1)
+PASS Mixed: hatchet, then iron axe + jerkin Guarded, then bow Focused #0: completion level-ups (melee 3, Woodcutting 2, Vitality 2)
+PASS Mixed: hatchet, then iron axe + jerkin Guarded, then bow Focused #0: level-up event for melee 2 reached the frames (melee 2, woodcutting 2, melee 3, vitality 2, hunting 2, cooking 2)
+PASS Mixed: hatchet, then iron axe + jerkin Guarded, then bow Focused #1: tutorial first-fight level-up (melee 2, Vitality 1)
+PASS Mixed: hatchet, then iron axe + jerkin Guarded, then bow Focused #1: completion level-ups (melee 3, Woodcutting 2, Vitality 2)
+PASS Mixed: hatchet, then iron axe + jerkin Guarded, then bow Focused #1: level-up event for melee 2 reached the frames (melee 2, woodcutting 2, melee 3, vitality 2, hunting 2, cooking 2)
+PASS Melee, Focused (wields the crew hatchet) #0: Vitality keeps rising with single-discipline training (2 -> 2)
+PASS Melee, Focused (wields the crew hatchet) #1: Vitality keeps rising with single-discipline training (2 -> 2)
+PASS Melee, Guarded-heavy (hatchet) #0: Vitality keeps rising with single-discipline training (2 -> 2)
+PASS Melee, Guarded-heavy (hatchet) #1: Vitality keeps rising with single-discipline training (2 -> 2)
+PASS Unarmed novice, Focused (never wields) #0: Vitality keeps rising with single-discipline training (2 -> 2)
+PASS Unarmed novice, Focused (never wields) #1: Vitality keeps rising with single-discipline training (2 -> 2)
+PASS Mixed: hatchet, then iron axe + jerkin Guarded, then bow Focused #0: Vitality keeps rising with single-discipline training (2 -> 2)
+PASS Mixed: hatchet, then iron axe + jerkin Guarded, then bow Focused #1: Vitality keeps rising with single-discipline training (2 -> 2)
+PASS Furrow Boar: winnable solo at the expected level (8 won, 1 lost)
+PASS Furrow Boar: not trivial (on average 16.6 swings, 7.6 enemy strikes, 33.5 s to kill)
+PASS Marsh Fen Goose: winnable solo at the expected level (8 won, 0 lost)
+PASS Marsh Fen Goose: not trivial (on average 12.6 swings, 6.1 enemy strikes, 23.3 s to kill)
+PASS River Leech: winnable solo at the expected level (20 won, 1 lost)
+PASS River Leech: not trivial (on average 5.6 swings, 2.6 enemy strikes, 9.3 s to kill)
+PASS River Skitter: winnable solo at the expected level (40 won, 0 lost)
+PASS River Skitter: not trivial (on average 2.6 swings, 4.1 enemy strikes, 14.0 s to kill)
+PASS Silt Swimmer: winnable solo at the expected level (40 won, 0 lost)
+PASS Silt Swimmer: not trivial (on average 8.2 swings, 4.7 enemy strikes, 21.1 s to kill)
+PASS Wild boar (repeatable): winnable solo at the expected level (141 won, 1 lost)
+PASS Wild boar (repeatable): not trivial (on average 17.6 swings, 8.2 enemy strikes, 36.7 s to kill)
+PASS Brookhollow bank opens at its point (190.0,298.8)
+PASS bank and equipment: 825 moves and 2175 refusals over 6 reconnects; every unit accounted for (common_timberx5,crew_hatchetx1,dried_game_stripsx3,hide_jerkinx1,hunting_bowx1,iron_arrowsx57,iron_axex1,paymentx8,steel_axex1,tannin_rich_barkx2,weathered_marker_postx1)
+PASS deposit all and deposit worn: bag and gear empty, every item one stack in the bank (11 stacks)
+PASS withdraw all returns every unit
+PASS catalogue: combat.stances carry their fields (171 bytes)
+PASS catalogue: equipment bonuses and requirements are filled (hatchet acc {"melee":5,"ranged":0,"magic":0} pow {"melee":10,"ranged":0,"magic":0}; steel axe req [{"skill":"melee","level":10}])
+PASS view: bonus numbers on the wire (melee acc/pow 5/10); skills carry prev (melee {"id":"melee","level":3,"xp":5050,"prev":4779,"next":7670})
+PASS death: quest items and 3 most valuable units kept (weathered_marker_post,tannin_rich_bark,worn crew_hatchet), the rest in one owner-only pack; nothing lost
+PASS frame: one dd death event with kept, pack and wake ({"protected":false,"kept":[{"id":"weathered_marker_post","count":1,"worn":false},{"id":"tannin_rich_bark","count":2,"worn":false},{"id":"crew_hatchet","count":1,"worn":true}],"pack":{"id":1,"x":190,"z":298.8,"expires":900},"wake":"Brookhollow shelter, Brookhollow"})
+PASS repeated death: the earlier pack moves to the recovery keeper; nothing duplicated or lost (packs 1, keeper common_timberx5,dried_game_stripsx3,hide_jerkinx1,hunting_bowx1,iron_arrowsx57,iron_axex1,paymentx8,steel_axex1, owned common_timberx9,crew_hatchetx1,dried_game_stripsx3,hide_jerkinx1,hunting_bowx1,iron_arrowsx57,iron_axex1,paymentx17,steel_axex1,tannin_rich_barkx2,weathered_marker_postx1 vs common_timberx9,crew_hatchetx1,dried_game_stripsx3,hide_jerkinx1,hunting_bowx1,iron_arrowsx57,iron_axex1,paymentx17,steel_axex1,tannin_rich_barkx2,weathered_marker_postx1)
+PASS disconnect: pack and keeper persist; the pack timer paused offline (8998 play ticks left; packs 1 left 8997; owned common_timberx9,crew_hatchetx1,dried_game_stripsx3,hide_jerkinx1,hunting_bowx1,iron_arrowsx57,iron_axex1,paymentx17,steel_axex1,tannin_rich_barkx2,weathered_marker_postx1 vs common_timberx9,crew_hatchetx1,dried_game_stripsx3,hide_jerkinx1,hunting_bowx1,iron_arrowsx57,iron_axex1,paymentx17,steel_axex1,tannin_rich_barkx2,weathered_marker_postx1)
+PASS packs are owner-only: another player sees no pack
+PASS reclaim: everything from the pack returns to the bag
+PASS recovery keeper (keeper:brookhollow_shelter_recovery) returns everything held; nothing lost
+PASS expiry: after 15 minutes of play the pack moved to the keeper (packs 0, keeper stacks 8)
+PASS 12 deaths with stacks, gear and reconnects: every unit still accounted for (common_timberx9,crew_hatchetx1,dried_game_stripsx3,hide_jerkinx1,hunting_bowx1,iron_arrowsx57,iron_axex1,paymentx17,steel_axex1,tannin_rich_barkx2,weathered_marker_postx1)
+PASS tutorial protection: dying during The True Line keeps everything and recovers at the crew fire (2.0 m)
+PASS frame: protected death event ({"protected":true,"kept":[{"id":"weathered_marker_post","count":1,"worn":false}],"pack":null,"wake":"High landing fire, Whisperflow Landing"})
+PASS Landing deposit chest unavailable before The True Line is complete (availability afterTutorial)
+PASS found a stand past the wild boar's maximum range with bow reach to its edge
+PASS unreachable target: the boar leashed home after 30 ticks out of reach (lowest 15/20)
+PASS no damage lands while it walks home (30 shots refused)
+PASS it recovers full health at home (20/20): a safe spot cannot whittle it down
+FOUNDATION 73/73 passed

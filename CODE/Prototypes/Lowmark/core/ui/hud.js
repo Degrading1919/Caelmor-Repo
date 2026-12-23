@@ -1,10 +1,15 @@
 // The game interface: minimap with compass and orbs (top right), the tabbed
-// side panel (inventory, equipment, skills, quests, settings), the chatbox
-// (bottom left), hover text, the right-click menu, overhead health, the area
-// banner and the quest journal window. Presentation only: every action goes
-// to the host through `send`; every number comes from the host view.
-import {TAB, SKILL, ORB, SLOT, itemIcon} from './icons.js';
+// side panel (combat, skills, quests, inventory, worn equipment, settings), the
+// chatbox (bottom left), hover text, the right-click menu, overhead health, the
+// area banner and the quest journal window; the bank (bank.js), worn gear and
+// combat options (gear.js) and milestones (notify.js: level-ups, quest
+// complete, death). Presentation only: every action goes to the host through
+// `send`; every number comes from the host view.
+import {TAB, SKILL, ORB, itemIcon} from './icons.js';
 import {minimap, NORTH_YAW} from './minimap.js';
+import {gear as makeGear} from './gear.js';
+import {bank as makeBank} from './bank.js';
+import {notify as makeNotify} from './notify.js';
 
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'})[c]);
 const fmt = n => Number(n).toLocaleString('en-GB');
@@ -35,9 +40,9 @@ export function hud(o) {
   const b = document.createElement('button'); b.innerHTML = TAB[id]; b.title = label; b.setAttribute('role', 'tab'); b.setAttribute('aria-label', label); b.dataset.tab = id;
   b.onclick = () => {audio?.cue('click'); show(id)}; tabs.append(b);
  }
- function show(id) {tab = id; for (const b of tabs.children) b.setAttribute('aria-selected', b.dataset.tab === id); render(true)}
+ function show(id) {tab = id; for (const b of tabs.children) {b.setAttribute('aria-selected', b.dataset.tab === id); if (b.dataset.tab === id) b.classList.remove('flash')} render(true)}
  function render(force) {
-  if (tab === 'combat') combat(); else if (tab === 'inventory') inventory(force); else if (tab === 'equipment') equipment(); else if (tab === 'skills') skills(force); else if (tab === 'quests') quests(force); else settings();
+  if (tab === 'combat') G.combat(force, pane, retaliate, on => {api.setRetaliate(on); o.onRetaliate?.(on)}); else if (tab === 'inventory') inventory(force); else if (tab === 'equipment') G.equipment(force, pane); else if (tab === 'skills') skills(force); else if (tab === 'quests') quests(force); else settings();
  }
  const items = () => cat?.items || {};
  const itemName = id => items()[id]?.name || j?.bag?.find(b => b.id === id)?.name || id;
@@ -50,29 +55,43 @@ export function hud(o) {
  }
  function itemOpts(id) {
   const it = items()[id], heal = it?.heal ?? j?.bag?.find(b => b.id === id)?.heal;
-  const opts = it?.opts || (heal > 0 ? ['Eat', 'Examine'] : ['Examine']);
+  let opts = it?.opts || (heal > 0 ? ['Eat', 'Examine'] : ['Examine']);
+  // A host catalogue without Wield/Wear but with equipment data: offer it before Examine.
+  if (it?.eq && !opts.some(x => x === 'Wield' || x === 'Wear')) opts = [/hand/.test(it.eq.slot) ? 'Wield' : 'Wear', ...opts];
   return opts.map(x => ({o: x, run: () => itemOp(x, id)}));
  }
  function itemOp(x, id) {
   if (x === 'Eat') send('eat', id);
+  else if (x === 'Wield' || x === 'Wear') {send('equip', id); audio?.cue('equip')}
   else if (x === 'Examine') {if (cat) send('examine', id); else o.chat(itemName(id) + '.', 'ex')}
   else o.chat('Nothing interesting happens.', 'game');
  }
  function inventory(force) {
-  const slots = bagSlots(), key = JSON.stringify(slots);
+  const slots = bagSlots(), key = JSON.stringify([slots, B.open, view?.skills?.map(x => x.level)]);
   if (!force && key === lastBag) return; lastBag = key;
   const grid = document.createElement('div'); grid.className = 'slots';
+  const banking = B.open;
+  grid.classList.toggle('banking', banking);
   slots.forEach((s, i) => {
    const d = document.createElement('div'); d.className = 'slot' + (s ? ' full' : ''); d.dataset.i = i;
    if (s) {
     d.append(itemIcon(s.id, itemName(s.id)));
     if (s.count > 1) {const n = document.createElement('span'); n.className = 'n'; n.textContent = s.count > 99999 ? Math.floor(s.count / 1000) + 'K' : s.count; d.append(n)}
-    const name = itemName(s.id), opts = itemOpts(s.id);
-    d.onclick = () => {opts[0]?.run(); audio?.cue('click')};
-    d.oncontextmenu = e => {e.preventDefault(); menu(e.clientX, e.clientY, opts.map(p => ({html: esc(p.o) + ' <span class="c-item">' + esc(name) + '</span>', fn: p.run})))};
-    d.onpointerenter = e => tip(e, esc(opts[0].o) + ' <span class="c-item">' + esc(name) + '</span>' + (opts.length > 1 ? ' <span class="more">/ ' + (opts.length - 1) + ' more option' + (opts.length > 2 ? 's' : '') + '</span>' : ''));
+    const name = itemName(s.id), opts = itemOpts(s.id), eq = G.eqOf(s.id);
+    if (eq && !G.meets(eq)) d.classList.add('locked');
+    if (banking) {
+     // The bank is open: the pack deposits.
+     const b = B.slot(s.id, name);
+     d.onclick = () => {b.first(); tip(null)};
+     d.oncontextmenu = e => {e.preventDefault(); menu(e.clientX, e.clientY, b.menu)};
+     d.onpointerenter = e => tip(e, b.hover);
+    } else {
+     d.onclick = () => {opts[0]?.run(); audio?.cue('click')};
+     d.oncontextmenu = e => {e.preventDefault(); menu(e.clientX, e.clientY, opts.map(p => ({html: esc(p.o) + ' <span class="c-item">' + esc(name) + '</span>', fn: p.run})))};
+     d.onpointerenter = e => tip(e, esc(opts[0].o) + ' <span class="c-item">' + esc(name) + '</span>' + (opts.length > 1 ? ' <span class="more">/ ' + (opts.length - 1) + ' more option' + (opts.length > 2 ? 's' : '') + '</span>' : '') + G.detail(s.id));
+    }
     d.onpointermove = e => tipMove(e); d.onpointerleave = () => tip(null);
-    if (view?.bag) {
+    if (view?.bag && !banking) {
      d.draggable = true;
      d.ondragstart = e => {drag = i; d.classList.add('drag'); e.dataTransfer.effectAllowed = 'move'; tip(null)};
      d.ondragend = () => {drag = null; d.classList.remove('drag')};
@@ -85,31 +104,36 @@ export function hud(o) {
   });
   pane.replaceChildren(grid);
  }
- function equipment() {
-  const names = cat?.gear?.slots || ['head', 'neck', 'back', 'body', 'main hand', 'off hand', 'hands', 'legs', 'feet'];
-  const layout = ['', 'head', '', 'back', 'neck', '', 'main hand', 'body', 'off hand', '', 'legs', '', 'hands', 'feet', ''];
-  const g = document.createElement('div'); g.className = 'gear';
-  for (const s of layout) {
-   const d = document.createElement('div'); d.className = 'slot' + (s && names.includes(s) ? '' : ' blank');
-   if (s) {d.innerHTML = SLOT[s] || ''; d.title = s[0].toUpperCase() + s.slice(1) + ' (empty)'}
-   g.append(d);
-  }
-  const n = document.createElement('p'); n.className = 'note'; n.textContent = 'Nothing worn. Worn gear arrives with the equipment system.';
-  pane.replaceChildren(Object.assign(document.createElement('h3'), {textContent: 'Worn equipment'}), g, n);
+ // Skills: combat skills down the left (style skills, Defence, Vitality), the
+ // rest down the right, each with its level and a bar to the next; hover for
+ // the XP. Totals and the combat level below.
+ const pulse = new Map();
+ // XP at the start of a skill's current level: the host's `prev` when sent;
+ // else 0 at level 1, or the next-level XP of any skill one level lower (one
+ // approved threshold table for every skill).
+ function floorXp(v) {
+  if (v.prev != null) return v.prev;
+  if (v.level <= 1) return 0;
+  return view?.skills?.find(x => x.level === v.level - 1 && x.next != null)?.next ?? null;
  }
  function skills(force) {
-  const list = cat?.skills || [{id: 'woodcutting', name: 'Woodcutting'}, {id: 'hunting', name: 'Hunting'}, {id: 'cooking', name: 'Cooking'}, {id: 'melee', name: 'Melee'}];
-  const key = JSON.stringify(view?.skills || null);
+  const list = cat?.skills || [{id: 'woodcutting', name: 'Woodcutting'}, {id: 'hunting', name: 'Hunting'}, {id: 'cooking', name: 'Cooking'}, {id: 'melee', name: 'Melee', role: 'style'}];
+  const key = JSON.stringify([view?.skills || null, view?.me?.cb, [...pulse.keys()]]);
   if (!force && key === lastSkills) return; lastSkills = key;
-  const g = document.createElement('div'); g.className = 'skills'; let total = 0;
-  for (const s of list) {
+  const ROLE = {melee: 'style', ranged: 'style', magic: 'style', defence: 'defence', vitality: 'vitality'}, role = s => s.role || ROLE[s.id];
+  const combatSkills = list.filter(role), others = list.filter(s => !role(s)), rows = Math.max(combatSkills.length, others.length);
+  const g = document.createElement('div'); g.className = 'skills'; g.style.gridTemplateRows = 'repeat(' + rows + ',1fr)'; let total = 0;
+  const DOES = {style: s => 'Accuracy and power with ' + (s.style || s.id) + ((s.style || s.id) === 'magic' ? ' casting' : ' weapons'), defence: () => 'Turning aside every kind of attack', vitality: () => 'Your health: more with every level'};
+  for (const [col, group] of [[1, combatSkills], [2, others]]) group.forEach((s, i) => {
    const v = view?.skills?.find(x => x.id === s.id), lvl = v?.level; total += lvl || 0;
-   const d = document.createElement('div'); d.className = 'skill';
-   d.innerHTML = (SKILL[s.id] || SKILL._) + '<span>' + esc(s.name) + '</span><b>' + (lvl ?? '–') + '</b>';
-   const text = v ? '<b>' + esc(s.name) + '</b><br><span class="more">XP: ' + fmt(v.xp) + (v.next != null ? '<br>Next level at: ' + fmt(v.next) + '<br>Remaining: ' + fmt(v.next - v.xp) : '<br>Mastered') + '</span>' : esc(s.name);
+   const d = document.createElement('div'); d.className = 'skill' + (pulse.has(s.id) ? ' pulse' : ''); d.style.gridColumn = col; d.style.gridRow = i + 1;
+   const prev = v ? floorXp(v) : null, frac = v && v.next != null && prev != null ? (v.xp - prev) / Math.max(1, v.next - prev) : v?.next == null && v ? 1 : null;
+   d.innerHTML = (SKILL[s.id] || SKILL._) + '<span>' + esc(s.name) + (frac != null ? '<i><em style="width:' + (100 * Math.max(0, Math.min(1, frac))).toFixed(0) + '%"></em></i>' : '') + '</span><b>' + (lvl ?? '–') + '</b>';
+   const does = role(s) && DOES[role(s)] ? '<br><span class="more">' + esc(DOES[role(s)](s)) + '</span>' : '';
+   const text = v ? '<b>' + esc(s.name) + '</b> level ' + lvl + does + '<br><span class="more">XP: ' + fmt(v.xp) + (v.next != null ? '<br>Next level at: ' + fmt(v.next) + '<br>Remaining: ' + fmt(v.next - v.xp) : '<br>Mastered') + '</span>' : esc(s.name);
    d.onpointerenter = e => tip(e, text); d.onpointermove = tipMove; d.onpointerleave = () => tip(null);
    g.append(d);
-  }
+  });
   const t = document.createElement('div'); t.className = 'total'; t.innerHTML = view?.skills ? 'Total level: <b>' + total + '</b> &nbsp;·&nbsp; Combat level: <b>' + (view.me?.cb ?? '–') + '</b>' : 'Levels arrive from the host.';
   pane.replaceChildren(Object.assign(document.createElement('h3'), {textContent: 'Skills'}), g, t);
  }
@@ -122,8 +146,24 @@ export function hud(o) {
   return out;
  }
  const ST = {not_started: 0, in_progress: 1, complete: 2};
+ // Quest points: the host total, else the sum over completed quests from content.
+ function questPoints() {
+  if (view?.me?.qp != null) return view.me.qp;
+  if (!view?.quests || !cat?.quests?.some(c => c.qp != null)) return null;
+  return view.quests.filter(q => q.status === 'complete').reduce((n, q) => n + (cat.quests.find(c => c.id === q.id)?.qp || 0), 0);
+ }
+ // The reward section of a journal page: quest points, XP from content, then the content's reward lines.
+ function rewards(q) {
+  const out = [];
+  if (q.qp) out.push('<p class="qpt">' + q.qp + ' Quest Point' + (q.qp > 1 ? 's' : '') + '</p>');
+  const xp = new Map();
+  for (const x of q.xp || []) xp.set(x.skill, (xp.get(x.skill) || 0) + x.amount);
+  for (const [sk, n] of xp) out.push('<p>' + fmt(n) + ' ' + (sk === 'combat' ? 'combat XP <small>(to the skill you choose in Combat options)</small>' : esc(G.skillName(sk)) + ' XP') + '</p>');
+  for (const r of q.rewards || []) out.push('<p>' + esc(r) + '</p>');
+  return out.length ? '<h4>Rewards</h4>' + out.join('') : '';
+ }
  function quests(force) {
-  const list = questList(), key = JSON.stringify(list.map(q => [q.id, q.status, q.stage]));
+  const list = questList(), key = JSON.stringify([list.map(q => [q.id, q.status, q.stage]), view?.me?.qp]);
   if (!force && key === lastQuests) return; lastQuests = key;
   const box = document.createElement('div'); box.id = 'qlist';
   for (const [grp, test] of [['Main', id => /\.main\./.test(id)], ['Side', id => !/\.main\./.test(id)]]) {
@@ -133,7 +173,9 @@ export function hud(o) {
   }
   const done = list.filter(q => q.status === 'complete').length;
   const keyRow = document.createElement('div'); keyRow.className = 'qkey'; keyRow.innerHTML = '<i class="k0">Not started</i><i class="k1">Started</i><i class="k2">Complete</i>';
-  const total = document.createElement('div'); total.className = 'total'; total.innerHTML = 'Completed: <b>' + done + '</b> of ' + list.length;
+  const total = document.createElement('div'); total.className = 'total';
+  const qp = questPoints(), qpMax = (cat?.quests || []).reduce((n, c) => n + (c.qp || 0), 0);
+  total.innerHTML = (qp != null ? 'Quest points: <b>' + qp + '</b>' + (qpMax ? ' of ' + qpMax : '') + ' &nbsp;·&nbsp; ' : '') + 'Completed: <b>' + done + '</b> of ' + list.length;
   pane.replaceChildren(Object.assign(document.createElement('h3'), {textContent: 'Quest list'}), box, keyRow, total);
  }
  function journal(id) {
@@ -148,39 +190,24 @@ export function hud(o) {
    const rq = q.reqs || {}, reqs = [...(rq.quests || []).map(x => '<p class="' + (doneQ(x.id) ? 'ok' : 'no') + '">Complete ' + esc(x.name) + '</p>'), ...(rq.skills || []).map(x => '<p class="' + (skillLevel(x.id) >= x.level ? 'ok' : 'no') + '">Level ' + x.level + ' ' + esc(x.name) + '</p>')];
    h.push('<h4>Requirements</h4>' + (reqs.length ? reqs.join('') : '<p>None.</p>'));
    h.push('<h4>Items required</h4>' + (q.items?.length ? q.items.map(x => '<p>' + esc(x) + '</p>').join('') : '<p>None.</p>'));
-   if (q.rewards?.length) h.push('<h4>Rewards</h4>' + q.rewards.map(x => '<p>' + esc(x) + '</p>').join(''));
+   h.push(rewards(q));
   } else if (q.status === 'in_progress') {
    if (q.desc) h.push('<p><s>' + esc(q.desc) + '</s></p>');
    if (q.start) h.push('<p><s>' + esc(q.start) + '</s></p>');
    const of = q.of ?? cat?.quests?.find(c => c.id === q.id)?.of;
    if (of) h.push('<h4>Progress</h4><p>' + q.stage + ' of ' + of + ' steps done.</p>');
    if (q.objective) h.push('<h4>Now</h4><p>' + esc(q.objective) + '</p>');
+   h.push(rewards(q));
   } else {
    if (q.desc) h.push('<p><s>' + esc(q.desc) + '</s></p>');
    h.push('<p class="done">QUEST COMPLETE!</p>');
-   if (q.rewards?.length) h.push('<h4>Rewards</h4>' + q.rewards.map(x => '<p>' + esc(x) + '</p>').join(''));
+   h.push(rewards(q));
+   const qp = questPoints(); if (qp != null) h.push('<p class="qtot">Quest points: <b>' + qp + '</b></p>');
   }
   if (!h.length) h.push('<p>No journal entry yet.</p>');
   page.innerHTML = h.join(''); qwin.hidden = false; qwin.querySelector('header button').focus({preventScroll: true});
  }
  qwin.querySelector('header button').onclick = () => {qwin.hidden = true};
- // Combat options: weapon, combat level and the auto-retaliate toggle (the
- // pre-EoC combat tab; one unarmed style until weapons and styles exist).
- let lastCombat = '';
- function combat() {
-  const key = [retaliate, view?.me?.cb, view?.me?.fighting].join('|');
-  if (tab !== 'combat' || key === lastCombat && pane.querySelector('.combat')) return; lastCombat = key;
-  const c = document.createElement('div'); c.className = 'set combat';
-  const who = document.createElement('div'); who.className = 'row'; who.innerHTML = '<span>Unarmed</span><span>Combat level: <b>' + (view?.me?.cb ?? '–') + '</b></span>';
-  const style = document.createElement('p'); style.className = 'note'; style.textContent = 'Fists and whatever comes to hand. Weapons and fighting styles arrive with the equipment system.';
-  const ar = document.createElement('button'); ar.className = 'ui-btn retaliate' + (retaliate ? ' on' : ''); ar.setAttribute('aria-pressed', retaliate);
-  ar.innerHTML = 'Auto retaliate<br><small>' + (retaliate ? 'On' : 'Off') + '</small>';
-  ar.onclick = () => {audio?.cue('click'); api.setRetaliate(!retaliate); o.onRetaliate?.(retaliate)};
-  const help = document.createElement('p'); help.className = 'note'; help.textContent = retaliate ? 'When something attacks you, you turn and fight back.' : 'When something attacks you, you stand your ground and do not fight back.';
-  c.append(Object.assign(document.createElement('h3'), {textContent: 'Combat options'}), who, style, ar, help);
-  if (view?.me?.fighting) {const f = document.createElement('p'); f.className = 'note'; f.textContent = 'Fighting: ' + (cat?.targets?.[view.me.fighting]?.name || view.me.fighting) + '.'; c.append(f)}
-  pane.replaceChildren(c);
- }
  function settings() {
   const s = document.createElement('div'); s.className = 'set';
   const sound = document.createElement('button'); sound.className = 'ui-btn';
@@ -242,9 +269,35 @@ export function hud(o) {
  const map = minimap({renderer: o.renderer, scene: o.scene, world: o.world, places: o.places, clip: o.clip, hide: o.hideForMap, busy: o.busy,
   canvas: $('#minimap'), compass: $('#compass svg'), onWalk: (x, z) => o.go(x, z), onNorth: () => {o.setYaw(NORTH_YAW); audio?.cue('click')}});
  let areaTimer = 0;
+ // ---- Gear, bank and milestones ----
+ const K = {root, send, audio, esc, tip, tipMove, menu, cat: () => cat, view: () => view, itemName,
+  chat: (t, c) => api.chat(t, c), keptWindow: () => N.kept(protectedNow()), onChange: () => {lastBag = ''; if (tab === 'inventory') inventory(true)},
+  skillName: id => G.skillName(id), flash: id => flash(id), fireworks: () => o.fireworks?.(), talkOpen: () => o.talkOpen?.()};
+ const G = makeGear(K), B = makeBank(K), N = makeNotify(K);
+ // The Landing's protection: The True Line active, or in its location before it is done.
+ function protectedNow() {
+  const t = cat?.tutorial; if (!t) return false;
+  const st = view?.quests?.find(q => q.id === t.quest)?.status;
+  return st === 'in_progress' || st !== 'complete' && o.here?.() === t.location;
+ }
+ function flash(id) {
+  pulse.set(id, setTimeout(() => {pulse.delete(id); lastSkills = ''; if (tab === 'skills') skills(true)}, 6000));
+  lastSkills = '';
+  if (tab === 'skills') skills(true); else tabs.querySelector('[data-tab=skills]')?.classList.add('flash');
+ }
+ // Unlocks at a new level, read from content: wield requirements, quest requirements.
+ function unlocks(skill, level) {
+  const out = [];
+  for (const [id, it] of Object.entries(cat?.items || {})) for (const r of it.eq?.req || []) if (r?.skill === skill && r.level === level) out.push((/hand/.test(it.eq.slot) ? 'wield ' : 'wear ') + (it.name || id));
+  for (const q of cat?.quests || []) for (const r of q.reqs?.skills || []) if (r.id === skill && r.level === level) out.push('the quest ' + q.name);
+  return out;
+ }
+ const announced = new Map();
+ let cbSeen = null;
+ const doneQuests = new Set();
  const api = {
   map, menu, closeMenu, tip, tipMove, journal,
-  get menuOpen() {return !ctx.hidden}, get windowOpen() {return !qwin.hidden},
+  get menuOpen() {return !ctx.hidden}, get windowOpen() {return !qwin.hidden || N.open || B.open},
   get run() {return run},
   refresh() {render(true)},
   showTab: show,
@@ -252,8 +305,34 @@ export function hud(o) {
   // silent: the host reported the state; nothing to send back.
   setRun(on, silent) {run = on; runOrb.classList.toggle('on', on); runOrb.setAttribute('aria-pressed', on); runOrb.title = 'Run ' + (on ? 'on' : 'off') + ' (click to toggle)'; if (!silent) o.onRun?.(on)},
   get retaliate() {return retaliate},
-  setRetaliate(on) {retaliate = on; lastCombat = ''; if (tab === 'combat') combat()},
-  closeWindows() {const any = !qwin.hidden || !ctx.hidden; qwin.hidden = true; closeMenu(); return any},
+  setRetaliate(on) {retaliate = on; if (tab === 'combat') render(true)},
+  closeWindows() {const any = !qwin.hidden || !ctx.hidden; qwin.hidden = true; closeMenu(); const n = N.close(), b = B.close(); return any || n || b},
+  get bankOpen() {return B.open},
+  // Host events (.work/sys/contract.md §2): lv (levels this tick), cl (combat level), qc (quest complete).
+  event(name, d) {
+   if (name === 'lv') {for (const [id, level] of d) api.levelUp(id, level)}
+   else if (name === 'cl') {
+    // Folded into the level message showing (lv arrives before cl in a frame), and a chat line.
+    if (cbSeen != null && d > cbSeen) N.combat(d);
+    cbSeen = d;
+   } else if (name === 'qc') api.questComplete(d);
+  },
+  // The quest-complete scroll, once per quest (host `qc`, or content for a host without it).
+  questComplete(q) {
+   if (!q?.id || doneQuests.has(q.id)) return; doneQuests.add(q.id);
+   setTimeout(() => N.quest(q, questPoints()), 700);
+  },
+  protectedNow,
+  clock: t => N.clock(t),
+  // A level gained (host `lv`, or a view difference from a host without it). Announced once.
+  levelUp(id, level) {
+   if ((announced.get(id) || 0) >= level) return; announced.set(id, level);
+   const s = cat?.skills?.find(x => x.id === id), name = s?.name || id;
+   const health = s?.role === 'vitality' && cat?.combat?.healthBase != null ? cat.combat.healthBase + (cat.combat.healthPerVitalityLevel || 0) * (level - 1) : null;
+   N.level({id, name, level, unlocks: unlocks(id, level), health});
+  },
+  seenLevels(list) {for (const s of list || []) if (!announced.has(s.id)) announced.set(s.id, s.level)},
+  fallen: d => N.fallen(d),
   chat(text, cls = 'game') {
    if (!text) return;
    const p = document.createElement('p'); p.className = cls; p.textContent = text; log.append(p); lines.push(p);
@@ -269,6 +348,8 @@ export function hud(o) {
    if (j && j.hp > hpMax) hpMax = j.hp;
    if (view?.me?.hpMax) hpMax = view.me.hpMax;
    if (view?.me?.retaliate !== undefined && view.me.retaliate !== retaliate) api.setRetaliate(view.me.retaliate);
+   if (view?.me?.cb != null && cbSeen == null) cbSeen = view.me.cb;
+   B.update(view);
    render(false);
    if (!qwin.hidden) {const t = qwin.querySelector('header b').textContent, q = questList().find(x => x.name === t); if (q) journal(q.id)}
   },

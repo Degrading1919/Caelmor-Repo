@@ -191,7 +191,26 @@ sealed partial class Resident
     string? ProtectedRecoverAt()=>Data.death?.protections?.FirstOrDefault()?.recoverAt;
     // Units ranked by value (unvalued last), worn first among equals, then id: deterministic.
     public static int Value(string id)=>Find(id)?.value??-1;
+    // Frame event dd (contract §2): sent once on the frame after a death, then cleared.
+    public object? DeathEvent;
+    string Wake(bool prot){
+        var loc=World.At(X,Z);
+        if(prot&&ProtectedRecoverAt() is {} rt&&Index(rt)>=0)return $"{Data.targets[Index(rt)].name}, {loc?.Name??""}".TrimEnd(',',' ');
+        var near=Data.targets.Where(t=>World.At(t.x,t.z)==loc&&MathF.Abs(t.x-X)+MathF.Abs(t.z-Z)<10).OrderBy(t=>MathF.Abs(t.x-X)+MathF.Abs(t.z-Z)).FirstOrDefault();
+        return near!=null&&loc!=null?$"{near.name}, {loc.Name}":loc?.Name??"the riverbank";
+    }
+    object[] KeptList(){
+        var kept=Data.items.Where(m=>Game.Quantity(m.id)>0).Select(m=>(object)new{id=m.id,count=Game.Quantity(m.id),worn=false}).ToList();
+        foreach(var (slot,it) in Gear)kept.Add(new{id=it.id,count=it.count,worn=true});
+        return kept.ToArray();
+    }
     void Died(){
+        bool prot=Data.death!=null&&Protected();
+        Died0();
+        var pk=Packs.LastOrDefault();bool fresh=pk!=null&&pk.left==(Data.death?.packPlayTicks>0?Data.death.packPlayTicks:9000);
+        DeathEvent=new{@protected=prot,kept=KeptList(),pack=fresh&&!prot?new{id=pk!.id,x=MathF.Round(pk.x,2),z=MathF.Round(pk.z,2),expires=pk.left/10}:null,wake=Wake(prot)};
+    }
+    void Died0(){
         Deaths++;
         var rules=Data.death;
         if(rules==null)return;

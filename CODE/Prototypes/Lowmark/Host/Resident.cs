@@ -319,7 +319,7 @@ sealed partial class Resident
         v["me"]=new{name=Profile?.name??"",look=Profile?.look??Presentation.DefaultLook,create=Profile==null,cb=CombatLevel,
             run=Run,energy=(int)MathF.Floor(Energy),retaliate=Retaliate,fighting=Fighting>=0?D.enemies[Fighting].id:"",
             stance=StanceId,qskill=g.CombatQuestSkill,qp=g.QuestPoints,style=Style,reach=Reach>0?Reach:1.65f,speed=Speed,food=FoodWait};
-        v["skills"]=D.skills.Select((k,i)=>{int n=g.NextThreshold(i);return new{k.id,level=g.Level(i),xp=g.Xp(i),next=n<0?(int?)null:n};}).ToArray();
+        v["skills"]=D.skills.Select((k,i)=>{int n=g.NextThreshold(i);int lv=g.Level(i);var th=D.skills[i].thresholds;return new{k.id,level=lv,xp=g.Xp(i),prev=lv>=1&&lv<=th.Length?th[lv-1]:0,next=n<0?(int?)null:n};}).ToArray();
         v["bag"]=slots.Select(id=>id==null?null:(object)new{id,count=g.Quantity(id)}).ToArray();
         v["gear"]=Gear.ToDictionary(kv=>kv.Key,kv=>(object)new{kv.Value.id,kv.Value.count});
         string[] styles={"melee","ranged","magic"};

@@ -99,6 +99,17 @@ export function minimap({renderer: r, scene, world, places, canvas, compass, hid
     g.fillStyle = '#3f8fd0'; g.fill(); g.lineWidth = 1.4 * e; g.strokeStyle = '#06121c'; g.stroke();
     g.fillStyle = '#fff'; g.fillRect(-1 * e, -4.5 * e, 2 * e, 6 * e); g.restore();
    }
+   // Recovery packs (this player's own, after a death): a tied bundle, held to
+   // the rim when out of range so the way back always shows.
+   for (const q of s.packs || []) {
+    const u = (q.x - cx) * k, v = (q.z - cz) * k, m = size / 2 - 9 * size / 190, d = Math.hypot(u, v), f = d > m ? m / d : 1;
+    g.save(); g.translate(u * f, v * f); g.rotate(-yaw); const e = size / 190, pulse = 1 + .12 * Math.sin(t * 5);
+    g.scale(pulse, pulse);
+    g.beginPath(); g.moveTo(-6 * e, -2 * e); g.quadraticCurveTo(0, -9 * e, 6 * e, -2 * e); g.quadraticCurveTo(9 * e, 7 * e, 0, 7 * e); g.quadraticCurveTo(-9 * e, 7 * e, -6 * e, -2 * e);
+    g.fillStyle = '#d9a64e'; g.fill(); g.lineWidth = 1.5 * e; g.strokeStyle = '#1a0f05'; g.stroke();
+    g.beginPath(); g.moveTo(-5 * e, -2 * e); g.quadraticCurveTo(0, 1 * e, 5 * e, -2 * e); g.strokeStyle = '#5a3a1c'; g.stroke();
+    g.restore();
+   }
    // The player's arrow, pointing the way the figure faces.
    g.save(); g.rotate(-s.facing); const e = size / 190;
    g.beginPath(); g.moveTo(0, 7 * e); g.lineTo(5 * e, -5 * e); g.lineTo(0, -2.5 * e); g.lineTo(-5 * e, -5 * e); g.closePath();
