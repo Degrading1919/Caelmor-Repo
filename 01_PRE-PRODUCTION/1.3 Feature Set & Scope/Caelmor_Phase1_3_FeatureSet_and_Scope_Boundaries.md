@@ -26,8 +26,10 @@ Every RuneScape-inspired pattern must be independently justified for Caelmor and
 The movement system in Caelmor v1 prioritizes grounded medieval traversal and simplicity for both the  
 player and developer.
 
-Movement includes Walk and Sprint only, with Sprint using no stamina resource and imposing no  
-mechanical penalty.
+Movement includes Walk and Run. Run uses run energy (Creative Director amendment, 23 December 2026):  
+energy drains only while running, refills while walking or standing, and running switches off at zero.  
+Walking is never blocked, and the values are generous. Run is toggled from a button that shows the  
+energy. Stamina shapes pacing lightly and never punishes engagement or exploration (Phase 1.2).
 
 This ensures players always feel free to move without restriction and allows the world to be designed  
 without artificial gating.
@@ -39,9 +41,9 @@ or hopping across gaps. This maintains clarity and reduces bugs related to freef
 
 Movement State Machine:
 
-• Idle → Walk → Sprint (based on input)  
-• Walk/Sprint → AgilityTrigger (auto-animation)  
-• Sprint never canceled by stamina limitations  
+• Idle → Walk → Run (run toggle, while energy remains)  
+• Walk/Run → AgilityTrigger (auto-animation)  
+• Run switches to Walk at zero energy; walking is never canceled  
 • Player retains full camera control at all times  
 
 Environmental Constraints:
@@ -82,7 +84,7 @@ Auto-Attack Loop:
 Special Attacks:
 
 • Each weapon type may include one or more special attacks with cooldowns.  
-• Cooldowns operate independently of stamina (no visible stamina bar exists).  
+• Cooldowns operate independently of run energy.  
 • Specials create combat variety without overwhelming complexity.  
 
 Ranged Combat:
@@ -131,8 +133,7 @@ Stats in Caelmor v1 reinforce grounded progression:
 • Weapon Damage (WD)  
 • Skill Levels (9 total v1 skills)  
 
-No stamina bar is shown to the player. Although stamina may exist internally for future use,  
-it plays no mechanical role in v1. Attack pacing is driven solely by weapon speed and cooldowns.
+Run energy (Section 1) is the only stamina resource and plays no role in combat in v1. Attack pacing is driven solely by weapon speed and cooldowns.
 
 Armor:
 
