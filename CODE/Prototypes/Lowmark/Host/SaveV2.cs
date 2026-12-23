@@ -102,11 +102,17 @@ static class SaveV2
         }).ToArray();
         var counterIds=d.actions.SelectMany(a=>a.counterEffects).Select(c=>c.id).Concat(d.quests.SelectMany(q=>q.stages).SelectMany(st=>st.counterRequirements).Select(c=>c.id)).Distinct(StringComparer.Ordinal).OrderBy(c=>c,StringComparer.Ordinal);
         var counters=counterIds.Select(id=>new ItemAmount(id,Math.Max(0,By(s.counters,v=>v.id,id)?.count??0))).ToArray();
-        return new GameplaySave{version=1,contentId=identity,tick=Math.Max(0,s.tick),health=Math.Clamp(s.health,1,d.tuning.health),
+        return new GameplaySave{version=1,contentId=identity,tick=Math.Max(0,s.tick),health=Math.Clamp(s.health,1,MaxHealth(d,xp)),
             flags=flags,items=s.items.Where(i=>i!=null&&i.count>0).Select(i=>new ItemAmount(i.id,i.count)).ToArray(),xp=xp,quests=quests,
             enemies=enemies,actions=actions,hazards=hazards,flocks=flocks,presentations=presentations,counters=counters};
     }
 
+    // Max health under the foundation model (Vitality-scaled) or the legacy fixed value.
+    static int MaxHealth(GameplayContent d,ItemAmount[] xp){
+        int v=Array.FindIndex(d.skills,k=>k.combatRole=="vitality");
+        if(d.combat==null||v<0)return d.tuning.health;
+        return CombatStatResolver.MaxHealth(d.combat,d.skills[v].thresholds.Count(t=>t<=xp[v].count));
+    }
     // ---- Backup before migration -------------------------------------------
     // Copies every pre-v2 *.save (and its .previous) in dir to
     // <work>/save-backups/<UTC stamp>/<dir name>/. A marker in dir records what was

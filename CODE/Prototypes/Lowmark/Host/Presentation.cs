@@ -5,9 +5,10 @@ using static Content;
 
 // Presentation-only data for the client (WS1, .work/ws1/contract.md): character
 // looks, examine text, quest catalogue, interaction options and dialogue
-// speakers. Nothing here changes a gameplay rule; text comes from the content,
-// the approved quest documents (Host/presentation.json, embedded) or is marked
-// for review in .work/ws1/content-sources.md.
+// speakers. Nothing here changes a gameplay rule. Examine text and quest
+// descriptions come from the content (items[].examine, targets[].examine,
+// quests[].presentation; E1, 23 Dec 2026); Host/presentation.json keeps only
+// host presentation data (looks, bag size, examine fallbacks by kind).
 static class Presentation
 {
     public record Profile(string name,int[] look);
@@ -21,7 +22,7 @@ static class Presentation
     static readonly Dictionary<string,int> speakers=new(StringComparer.OrdinalIgnoreCase);
     static readonly Dictionary<string,int> textOwner=new();
     static readonly Dictionary<string,string> examine=new();
-    static readonly int melee;
+
     static Presentation(){
         using var s=typeof(Presentation).Assembly.GetManifestResourceStream("presentation.json")!;
         P=JsonDocument.Parse(s).RootElement.Clone();
@@ -29,23 +30,22 @@ static class Presentation
         LookSizes=new[]{"body","skin","hair","hairColour","cloth","cloth","cloth"}.Select(k=>look.GetProperty(k).GetArrayLength()).ToArray();
         DefaultLook=look.GetProperty("default").EnumerateArray().Select(v=>v.GetInt32()).ToArray();
         BagSize=P.GetProperty("bagSize").GetInt32();
-        var D=Data;melee=Array.FindIndex(D.skills,k=>k.id=="melee");
+        var D=Data;
         targetActions=D.targets.Select(_=>new List<int>()).ToArray();
         for(int i=0;i<D.actions.Length;i++){
             targetActions[Index(D.actions[i].target)].Add(i);
             if(!string.IsNullOrEmpty(D.actions[i].text))textOwner.TryAdd(D.actions[i].text,i);
         }
         for(int i=0;i<D.targets.Length;i++)if(D.targets[i].kind=="npc")speakers.TryAdd(D.targets[i].name.Split(' ')[0],i);
-        var kinds=P.GetProperty("kinds");var named=P.GetProperty("targets");var items=P.GetProperty("items");
-        foreach(var t in D.targets)examine[t.id]=named.TryGetProperty(t.id,out var e)?e.GetString()!:kinds.TryGetProperty(t.kind,out var k)?k.GetString()!:t.name+".";
-        foreach(var m in D.items)examine["item:"+m.id]=items.TryGetProperty(m.id,out var e)?e.GetString()!:m.name+".";
+        var kinds=P.GetProperty("kinds");
+        foreach(var t in D.targets)examine[t.id]=!string.IsNullOrEmpty(t.examine)?t.examine:kinds.TryGetProperty(t.kind,out var k)?k.GetString()!:t.name+".";
+        foreach(var m in D.items)examine["item:"+m.id]=!string.IsNullOrEmpty(m.examine)?m.examine:m.name+".";
+        foreach(var b in D.banks??Array.Empty<BankDefinition>())examine["bank:"+b.id]=b.kind=="deposit_chest"?b.name+". You can leave things here; collect them at a bank.":b.name+". Your belongings are kept safe here, the same at every bank.";
         Catalogue=JsonSerializer.SerializeToUtf8Bytes(new{cat=Build()});
     }
     // Display level for hover text and the right-click menu (RuneScape's
-    // "level-N"). Content has no combat level, so it is derived from the
-    // enemy's own health and damage. Presentation only; provisional.
-    public static int EnemyLevel(EnemyDefinition e)=>Math.Max(1,(int)MathF.Round(e.health/10f+e.damage));
-    public static int CombatLevel(GameplaySession g)=>melee<0?1:g.Level(melee);
+    // "level-N"): the enemy's content stats.level (CPF §1.5).
+    public static int EnemyLevel(EnemyDefinition e)=>Encounters.Level(e);
     public static string Examine(string key)=>examine.TryGetValue(key,out var t)?t:examine.TryGetValue("item:"+key,out t)?t:"";
     public static IReadOnlyList<int> Actions(int target)=>targetActions[target];
     public static bool Topic(ActionDefinition a)=>a.kind is "dialogue" or "inspect";
@@ -53,8 +53,7 @@ static class Presentation
         var D=Data;var look=P.GetProperty("look");
         string[] S(string k)=>look.GetProperty(k).EnumerateArray().Select(v=>v.GetString()!).ToArray();
         var quests=D.quests.Select((q,qi)=>{
-            var doc=P.GetProperty("quests").TryGetProperty(q.id,out var d)?d:default;
-            string Str(string k)=>doc.ValueKind==JsonValueKind.Object&&doc.TryGetProperty(k,out var v)?v.GetString()!:"";
+            var doc=q.presentation;
             // Prior quests: the quest whose actions set each prerequisite flag.
             var prior=q.all.Select(f=>D.actions.FirstOrDefault(a=>a.flags.Contains(f)&&!string.IsNullOrEmpty(a.quest))?.quest).Where(x=>x!=null&&x!=q.id).Distinct()
                 .Select(id=>new{id,name=D.quests[Quest(id!)].name}).ToArray();
@@ -62,23 +61,33 @@ static class Presentation
             var mine=D.actions.Where(a=>a.quest==q.id).ToArray();
             var given=new HashSet<string>(mine.SelectMany(a=>a.outputs.Select(o=>o.id).Concat(a.conditionalOutputs.Select(o=>o.id))));
             var needed=mine.Select(a=>a.tool).Where(t=>!string.IsNullOrEmpty(t)&&!given.Contains(t)).Distinct().Select(t=>D.items.First(m=>m.id==t).name).ToArray();
-            var rewards=doc.ValueKind==JsonValueKind.Object&&doc.TryGetProperty("rewards",out var r)?r.EnumerateArray().Select(v=>v.GetString()!).ToArray():Array.Empty<string>();
-            return new{q.id,q.name,desc=Str("desc"),start=Str("start"),reqs=new{quests=prior,skills=Array.Empty<object>(),items=Array.Empty<string>()},items=needed,rewards,src=Str("src"),of=q.stages.Length};
+            var rewards=doc?.rewards??Array.Empty<string>();
+            var xp=(q.xpRewards??Array.Empty<QuestXpReward>()).Select(r=>new{r.skill,r.amount,r.afterStage}).ToArray();
+            return new{q.id,q.name,desc=doc?.description??"",start=doc?.startHint??"",reqs=new{quests=prior,skills=Array.Empty<object>(),items=Array.Empty<string>()},items=needed,rewards,src=doc?.source??"",of=q.stages.Length,qp=q.questPoints,xp};
         }).ToArray();
         var targets=new Dictionary<string,object>();
         foreach(var t in D.targets){
             int ei=Array.FindIndex(D.enemies,e=>e.target==t.id);
             targets[t.id]=ei<0?new{t.name,t.kind,ex=examine[t.id]}:new{t.name,t.kind,ex=examine[t.id],lvl=(int?)EnemyLevel(D.enemies[ei])};
         }
-        var items=D.items.ToDictionary(m=>m.id,m=>(object)new{m.name,ex=examine["item:"+m.id],m.quest,m.heal,opts=ItemOptions(m)});
+        object? Eq(EquipmentDefinition? e)=>e==null?null:new{e.slot,e.style,ticks=e.attackTicks,e.reach,acc=e.accuracy,pow=e.power,def=e.defence,ammo=e.ammunition,family=e.ammunitionFamily,req=e.requirements??Array.Empty<SkillRequirement>()};
+        var items=D.items.ToDictionary(m=>m.id,m=>(object)new{m.name,ex=examine["item:"+m.id],m.quest,m.heal,opts=ItemOptions(m),stack=m.stackable,m.value,eq=Eq(m.equipment)});
+        var c=D.combat;
         return new{
             look=new{body=S("body"),skin=S("skin"),hair=S("hair"),hairColour=S("hairColour"),cloth=S("cloth"),sizes=LookSizes,@default=DefaultLook},
-            skills=D.skills.Select(k=>new{k.id,k.name}),bagSize=BagSize,
-            gear=new{provisional=true,slots=P.GetProperty("gearSlots").EnumerateArray().Select(v=>v.GetString())},
+            skills=D.skills.Select(k=>new{k.id,k.name,role=k.combatRole,k.style}),bagSize=BagSize,
+            gear=new{provisional=false,slots=GearSlots},
+            combat=c==null?null:new{stances=c.stances,cap=c.combatLevel?.cap??99,c.healthBase,c.healthPerVitalityLevel},
+            banks=(D.banks??Array.Empty<BankDefinition>()).Select(b=>new{b.id,b.name,b.kind,b.location}),
             items,targets,quests};
     }
-    // Only operations a reused system backs: eating (GameplaySession.Consume).
-    static string[] ItemOptions(ItemDefinition m)=>m.heal>0?new[]{"Eat","Examine"}:new[]{"Examine"};
+    public static readonly string[] GearSlots={"main_hand","off_hand","head","body","legs","hands","feet","ammunition"};
+    // Operations a system backs: eating (GameplaySession.Consume), wielding and wearing (Host/Progress.cs).
+    static string[] ItemOptions(ItemDefinition m){
+        var o=new List<string>();if(m.heal>0)o.Add("Eat");
+        if(m.equipment!=null)o.Add(m.equipment.slot is "main_hand" or "off_hand"?"Wield":"Wear");
+        o.Add("Examine");return o.ToArray();
+    }
     static readonly Regex name=new(@"^[A-Za-z][A-Za-z0-9 '\-]{0,11}$");
     public static Profile? Check(string? display,int[]? look){
         if(display==null||look==null||look.Length!=LookSizes.Length)return null;

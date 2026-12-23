@@ -24,7 +24,7 @@ sealed class Link(Guid id)
     string prior="";long viewTick=-1000;int sx=int.MinValue,sz=int.MinValue;long full=-1000;
     readonly Dictionary<int,(int x,int z)> sent=new();
     // WS2 replication state.
-    int lastE=-1,lastRn=-1,lastHp=-1;string lastDst="";
+    int lastE=-1,lastRn=-1,lastHp=-1,lastMax=-1,lastCl=-1;string lastDst="";
     readonly Dictionary<string,string> enemies=new();
     readonly Dictionary<string,(int x,int z)> walkers=new();   // WS3 roaming people sent
     public void Receive(Authority host,Input c){
@@ -38,6 +38,14 @@ sealed class Link(Guid id)
         bool InView(string target){var at=P.Game.CurrentTargetPosition(Index(target));return P.Dist(at.X,at.Z)<=24;}
         bool Refuse(string notice){P.Notice=notice;return false;}
         if(c.op!="sprint"&&c.op!="run"&&c.op!="retaliate"&&c.op!="examine"&&c.op!="save")P.Talking=-1;
+        string? Did(string? refusal){if(refusal!=null){P.Notice=refusal;return null;}P.SaveRequested=true;return "";}
+        int Count(float v)=>v>=1&&v<=int.MaxValue&&v==MathF.Floor(v)?(int)v:0;
+        // Walk to a point, then act on arrival (bank, pack, keeper): at once when already there.
+        bool Reach(int kind,string key,float x,float z){
+            P.ArriveAt(kind,key,x,z);
+            if(P.Dist(x,z)<=2.3f&&!P.Moving)return true;
+            return Send(11,(int)Math.Round(x*1000),(int)Math.Round(z*1000));
+        }
         bool accepted=c.op switch{
             "move"=>Move(c.x,c.z),
             "act" or "use"=>(i=Array.FindIndex(Data.actions,a=>a.id==c.key))>=0&&Data.actions[i].kind!="enter"&&P.Offered(i)&&InView(Data.actions[i].target)&&Send(c.op=="act"?2:7,i),
@@ -46,10 +54,20 @@ sealed class Link(Guid id)
             "examine"=>Presentation.Examine(c.key??"") is {Length:>0} ex&&(P.Notice=ex)!=null,
             "slot"=>c.x==MathF.Floor(c.x)&&c.z==MathF.Floor(c.z)&&P.Swap((int)c.x,(int)c.z),
             "profile"=>Presentation.Check(c.key,c.a) is {} pr&&P.SetProfile(pr),
-            // No equipment system and no ground items in the reused gameplay code.
-            "equip" or "unequip"=>Refuse("Nothing can be worn yet."),
+            // Foundation: equipment, stance, quest XP choice, banks, recovery packs (contract .work/sys/contract.md).
+            "equip"=>Did(P.Equip(c.key??""))!=null,
+            "unequip"=>Did(P.Unequip(c.key??""))!=null,
+            "stance"=>P.SetStance(c.key??""),
+            "questskill"=>P.SetQuestSkill(c.key??""),
+            "bank"=>Data.banks?.FirstOrDefault(b=>b.id==c.key) is {} bk&&(P.BankAvailable(bk)||Refuse("That is not open to you yet."))&&Resident.BankPoint(bk) is var bp&&P.Dist(bp.x,bp.z)<=24&&Reach(1,bk.id,bp.x,bp.z),
+            "deposit"=>Did(P.Deposit(c.key??"",Count(c.x)))!=null,
+            "withdraw"=>Did(P.Withdraw(c.key??"",Count(c.x)))!=null,
+            "closebank"=>(P.OpenBank=null)==null,
+            "pack"=>P.Packs.FirstOrDefault(pk=>"pack:"+pk.id==c.key) is {} pk&&P.Dist(pk.x,pk.z)<=24&&Reach(2,pk.id.ToString(),pk.x,pk.z),
+            "reclaim"=>P.Keeper.Count>0&&Resident.KeeperPoints().FirstOrDefault(k=>k.id==c.key) is {id:not null} kp&&P.Dist(kp.x,kp.z)<=24&&Reach(3,kp.id,kp.x,kp.z),
             "drop"=>Refuse("You keep hold of it."),
-            "eat"=>(i=Array.FindIndex(Data.items,m=>m.id==c.key&&m.heal>0))>=0&&Send(5,i),
+            // Food pacing (CPF §3.2): one item per 1.8 s; eating delays the next attack by 1.2 s.
+            "eat"=>(i=Array.FindIndex(Data.items,m=>m.id==c.key&&m.heal>0))>=0&&(P.FoodWait<=0||Refuse("You are still eating."))&&Send(5,i)&&Ate(),
             // WS2: run toggle (sprint kept as its name); refused at zero energy.
             "sprint" or "run"=>(c.x<=0||P.Energy>0)&&Send(8,c.x>0?1:0),
             "retaliate"=>Send(10,c.x>0?1:0),
@@ -58,6 +76,7 @@ sealed class Link(Guid id)
             _=>false
         };
         if(!accepted)Denied++;
+        bool Ate(){P.FoodWait=Resident.FoodTicks;P.AttackWait+=Resident.FoodAttackDelay;return true;}
         bool Talk(int t){
             var topics=P.Topics(t).ToArray();
             if(topics.Length==1)return Send(2,topics[0]);
@@ -106,7 +125,13 @@ sealed class Link(Guid id)
         // WS2 fields (.work/ws2/contract.md section 2).
         int en0=(int)MathF.Floor(p.Energy);if(en0!=lastE||refresh){lastE=en0;frame["e"]=en0;}
         int rn=p.Run?1:0;if(rn!=lastRn||refresh){lastRn=rn;frame["rn"]=rn;}
-        int hp=game.Health;if(hp!=lastHp||refresh){lastHp=hp;frame["hp"]=new[]{hp,Data.tuning.health};}
+        int hp=game.Health,hmax=game.MaxHealth;if(hp!=lastHp||hmax!=lastMax||refresh){lastHp=hp;lastMax=hmax;frame["hp"]=new[]{hp,hmax};}
+        // Foundation: level-ups, XP drops, combat level, quest-complete scroll (contract §2).
+        if(game.LevelUps.Count>0)frame["lv"]=game.LevelUps.Select(u=>new object[]{Data.skills[u.skill].id,u.level}).ToArray();
+        if(game.XpGains.Count>0)frame["xp"]=game.XpGains.Select(u=>new object[]{Data.skills[u.skill].id,u.amount}).ToArray();
+        int cl=p.CombatLevel;if(cl!=lastCl||refresh){lastCl=cl;frame["cl"]=cl;}
+        foreach(var q in game.QuestsCompleted){var qd=Data.quests[q];
+            frame["qc"]=new{qd.id,qd.name,qp=qd.questPoints,xp=game.QuestXpPaid.Where(x=>x.quest==q).GroupBy(x=>x.skill).Select(g=>new object[]{Data.skills[g.Key].id,g.Sum(x=>x.amount)}).ToArray(),rewards=qd.presentation?.rewards??Array.Empty<string>()};}
         var dst=p.Dst is {} dq?$"{(int)MathF.Round(dq.x*100)},{(int)MathF.Round(dq.z*100)}":"";
         if(dst!=lastDst||refresh&&dst!=""){lastDst=dst;frame["dst"]=p.Dst is {} d2?new[]{(int)MathF.Round(d2.x*100),(int)MathF.Round(d2.z*100)}:Array.Empty<int>();}
         List<object[]>? hits=null;

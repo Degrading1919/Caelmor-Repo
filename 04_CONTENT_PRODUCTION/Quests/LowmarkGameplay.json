@@ -80,7 +80,7 @@
     {
       "id": "dried_game_strips",
       "name": "Dried game strips",
-      "heal": 25,
+      "heal": 10,
       "quest": false,
       "tags": [
         "cooked_food"
@@ -124,7 +124,7 @@
     {
       "id": "fowl_stew",
       "name": "Fowl stew",
-      "heal": 20,
+      "heal": 8,
       "quest": false,
       "tags": [
         "cooked_food"
@@ -3065,7 +3065,7 @@
         "stem_cut"
       ],
       "skill": "woodcutting",
-      "xp": 22,
+      "xp": 260,
       "carry": "",
       "requiresCarry": "",
       "removeItems": [],
@@ -4174,7 +4174,7 @@
       ],
       "flags": [],
       "skill": "woodcutting",
-      "xp": 22,
+      "xp": 65,
       "carry": "",
       "requiresCarry": "",
       "removeItems": [],
@@ -4219,7 +4219,7 @@
       ],
       "flags": [],
       "skill": "cooking",
-      "xp": 28,
+      "xp": 90,
       "carry": "",
       "requiresCarry": "",
       "removeItems": [],
@@ -4297,7 +4297,7 @@
       ],
       "flags": [],
       "skill": "hunting",
-      "xp": 28,
+      "xp": 450,
       "carry": "",
       "requiresCarry": "",
       "removeItems": [],
@@ -4335,7 +4335,7 @@
       ],
       "flags": [],
       "skill": "hunting",
-      "xp": 28,
+      "xp": 450,
       "carry": "",
       "requiresCarry": "",
       "removeItems": [],
@@ -5277,7 +5277,7 @@
         "BW_jam_cut"
       ],
       "skill": "woodcutting",
-      "xp": 22,
+      "xp": 300,
       "carry": "",
       "requiresCarry": "",
       "removeItems": [],
@@ -5492,7 +5492,7 @@
         "BW_leaner_backcut"
       ],
       "skill": "woodcutting",
-      "xp": 22,
+      "xp": 300,
       "carry": "",
       "requiresCarry": "",
       "removeItems": [],
@@ -5681,7 +5681,7 @@
         "BW_choice_done"
       ],
       "skill": "woodcutting",
-      "xp": 22,
+      "xp": 300,
       "carry": "",
       "requiresCarry": "",
       "removeItems": [],
@@ -5719,7 +5719,7 @@
       ],
       "flags": [],
       "skill": "woodcutting",
-      "xp": 22,
+      "xp": 300,
       "carry": "",
       "requiresCarry": "",
       "removeItems": [],
@@ -6611,7 +6611,7 @@
         "FK_fowl1_recovered"
       ],
       "skill": "hunting",
-      "xp": 28,
+      "xp": 450,
       "carry": "",
       "requiresCarry": "",
       "removeItems": [],
@@ -6651,7 +6651,7 @@
         "FK_fowl2_recovered"
       ],
       "skill": "hunting",
-      "xp": 28,
+      "xp": 450,
       "carry": "",
       "requiresCarry": "",
       "removeItems": [],
@@ -6690,7 +6690,7 @@
       ],
       "flags": [],
       "skill": "hunting",
-      "xp": 28,
+      "xp": 450,
       "carry": "",
       "requiresCarry": "",
       "removeItems": [],
@@ -6734,7 +6734,7 @@
         "FK_HUSH_SEEN"
       ],
       "skill": "cooking",
-      "xp": 28,
+      "xp": 300,
       "carry": "",
       "requiresCarry": "",
       "removeItems": [],
@@ -6788,7 +6788,7 @@
         "FK_HUSH_SEEN"
       ],
       "skill": "cooking",
-      "xp": 28,
+      "xp": 90,
       "carry": "",
       "requiresCarry": "",
       "removeItems": [],

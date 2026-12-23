@@ -53,7 +53,7 @@ namespace Caelmor.Runtime.Gameplay
         }
         State NewState()
         {
-            var save=new GameplaySave { version=1,contentId=identity,tick=0,health=content.tuning.health,flags=Array.Empty<string>(),items=Array.Empty<ItemAmount>(),
+            var save=new GameplaySave { version=1,contentId=identity,tick=0,health=MaxHealthOf(null),flags=Array.Empty<string>(),items=Array.Empty<ItemAmount>(),
                 xp=content.skills.Select(s=>new ItemAmount(s.id,0)).ToArray(),quests=content.quests.Select(q=>new QuestProgress{id=q.id,stage=0}).ToArray(),
                 enemies=content.enemies.Select(e=>new EnemyProgress{id=e.id,health=e.health}).ToArray(),actions=content.actions.Select(a=>new ActionProgress{id=a.id}).ToArray(),hazards=content.hazards.Select(h=>new HazardProgress{id=h.id}).ToArray(),
                 flocks=content.flocks.Select(f=>new FlockProgress{id=f.id}).ToArray(),presentations=content.presentationEvents.Select(p=>new PresentationProgress{id=p.id}).ToArray(),counters=counterIds.Select(id=>new ItemAmount(id,0)).ToArray() };
@@ -70,7 +70,7 @@ namespace Caelmor.Runtime.Gameplay
         }
         public void ValidateSave(GameplaySave s)
         {
-            GameplayContent.Need(s!=null && s.version==1 && s.contentId==identity && s.tick>=0 && s.health>0 && s.health<=content.tuning.health,"save_header");
+            GameplayContent.Need(s!=null && s.version==1 && s.contentId==identity && s.tick>=0 && s.health>0 && s.xp!=null && s.health<=MaxHealthOf(s.xp),"save_header");
             GameplayContent.Need(s.items!=null && s.xp!=null && s.flags!=null && s.quests!=null && s.enemies!=null && s.actions!=null && s.hazards!=null && s.flocks!=null && s.presentations!=null && s.counters!=null,"save_arrays");
             GameplayContent.Need(s.counters.Length==counterIds.Length,"save_counter_shape");
             for(int i=0;i<s.counters.Length;i++) GameplayContent.Need(s.counters[i]!=null && s.counters[i].id==counterIds[i] && s.counters[i].count>=0,"save_counter");
@@ -98,7 +98,7 @@ namespace Caelmor.Runtime.Gameplay
             GameplayContent.Need(draft==null && tick>lastHostTick && GameplayContent.Finite(x) && GameplayContent.Finite(z),"tick_boundary");
             GameplayContent.Need(participating(),"not_participating");
             draft=new State(Copy(current)){carry=current.carry,channel=current.channel,remaining=current.remaining,attack=current.attack,attackWait=current.attackWait,originX=current.originX,originZ=current.originZ};
-            preparedTick=tick; draft.data.tick=tick; draftFeedback=Feedback; PendingRespawn=false;PendingPushX=PendingPushZ=0;
+            preparedTick=tick; draft.data.tick=tick; draftFeedback=Feedback; PendingRespawn=false;PendingPushX=PendingPushZ=0; BeginProgressTick();
             PendingRespawnX=content.tuning.respawnX;PendingRespawnZ=content.tuning.respawnZ;
             foreach(var a in draft.data.actions) if(a.cooldown>0)a.cooldown--;
             for(int i=0;i<draft.data.enemies.Length;i++)
@@ -130,7 +130,7 @@ namespace Caelmor.Runtime.Gameplay
             if(draft.channel<0) for(int i=0;i<content.actions.Length;i++) if(content.actions[i].kind=="enter" && CanUse(draft,i,x,z,visible)) { StartAction(i,x,z,visible); break; }
             if(draft.data.health<=0)
             {
-                draft.data.health=content.tuning.health;draft.channel=-1;draft.attack=-1;draft.carry="";PendingRespawn=true;
+                draft.data.health=MaxHealthOf(draft.data.xp);draft.channel=-1;draft.attack=-1;draft.carry="";PendingRespawn=true;
                 foreach(var e in draft.data.enemies){e.windup=0;e.cooldown=0;}
                 Say("You recovered at the crew fire. Quest progress and inventory retained.");
                 foreach(var region in content.respawnRegions)
@@ -151,7 +151,7 @@ namespace Caelmor.Runtime.Gameplay
         public void CommitTick(long tick)
         {
             GameplayContent.Need(draft!=null && preparedTick==tick && participating(),"commit_boundary");
-            current=draft;draft=null;lastHostTick=tick;Feedback=draftFeedback;SynchronizeQuests();
+            CommitProgress(current,draft);current=draft;draft=null;lastHostTick=tick;Feedback=draftFeedback;SynchronizeQuests();
         }
         public void AbortTick(){draft=null;PendingRespawn=false;PendingPushX=PendingPushZ=0;}
         public void ClearTransient(){ GameplayContent.Need(draft==null,"clear_mid_tick"); current.channel=-1;current.attack=-1; }
@@ -182,7 +182,7 @@ namespace Caelmor.Runtime.Gameplay
             if(i<0||i>=content.actions.Length||!Enabled(s,i))return false;
             var a=content.actions[i]; int ti=Array.FindIndex(content.targets,t=>t.id==a.target); var t=content.targets[ti];var point=TargetPoint(s,ti);
             return Meets(s.flags,t.all,t.none,Array.Empty<string>(),0) && OpportunityTargetVisible(s,ti) && Distance(x,z,point.X,point.Z)<=2.3f && (visible==null||visible(ti)) &&
-                (string.IsNullOrEmpty(a.tool)||Count(s,a.tool)>0) && TryInputs(s,a,out _) && OpportunityCanUse(s,a,x,z);
+                (string.IsNullOrEmpty(a.tool)||Count(s,a.tool)>0||Worn!=null&&Worn(a.tool)) && TryInputs(s,a,out _) && OpportunityCanUse(s,a,x,z);
         }
         void StartAction(int i,float x,float z,Func<int,bool> visible)
         {
@@ -210,7 +210,7 @@ namespace Caelmor.Runtime.Gameplay
             if(a.kind=="gather")
             {
                 int node=content.targets.First(t=>t.id==a.target).nodeInstanceId;
-                if(!GameplayEconomyAdapter.TryGather(a,content,draft.inventory,node,true,out reason)){Say("Gather rejected: "+reason);return;}
+                if(!GameplayEconomyAdapter.TryGather(a,content,draft.inventory,node,true,out reason,!string.IsNullOrEmpty(a.tool)&&Worn!=null&&Worn(a.tool))){Say("Gather rejected: "+reason);return;}
             }
             bool changed=a.kind=="craft" ? GameplayEconomyAdapter.TryCraft(a,content,draft.inventory,outputs,true,out reason,inputs) : draft.inventory.TryApplyDeltasAtomic(1,deltas,out reason);
             if(!changed) {Say("Action rejected: "+reason);return;}
@@ -220,14 +220,14 @@ namespace Caelmor.Runtime.Gameplay
             if(!string.IsNullOrEmpty(a.carry))draft.carry=a.carry=="-"?"":a.carry;
             if(a.xp>0){var xp=draft.data.xp.First(v=>v.id==a.skill);xp.count=(int)Math.Min(5000000L,(long)xp.count+a.xp);}
             int ei=Array.FindIndex(content.enemies,e=>e.lootAction==a.id);if(ei>=0)draft.data.enemies[ei].loot=false;
-            if(a.kind=="consume") foreach(var v in a.inputs) draft.data.health=Math.Min(content.tuning.health,draft.data.health+content.items.First(d=>d.id==v.id).heal);
+            if(a.kind=="consume") foreach(var v in a.inputs) draft.data.health=Math.Min(MaxHealthOf(draft.data.xp),draft.data.health+content.items.First(d=>d.id==v.id).heal);
             draft.data.actions[i].cooldown=a.cooldown; if(!string.IsNullOrEmpty(a.text))Say(a.text);
         }
         void Consume(int i)
         {
             if(i<0||i>=content.items.Length)return;var item=content.items[i];
-            if(item.heal<=0||draft.data.health>=content.tuning.health||Count(draft,item.id)<=0) {Say("No healing food needed or available.");return;}
-            if(draft.inventory.TryApplyDeltasAtomic(1,new[]{(item.id,-1)},out _)) {draft.data.health=Math.Min(content.tuning.health,draft.data.health+item.heal);Say("Ate "+item.name+".");}
+            if(item.heal<=0||draft.data.health>=MaxHealthOf(draft.data.xp)||Count(draft,item.id)<=0) {Say("No healing food needed or available.");return;}
+            if(draft.inventory.TryApplyDeltasAtomic(1,new[]{(item.id,-1)},out _)) {draft.data.health=Math.Min(MaxHealthOf(draft.data.xp),draft.data.health+item.heal);Say("Ate "+item.name+".");}
         }
         void Combat(float x,float z,Func<int,bool> visible)
         {

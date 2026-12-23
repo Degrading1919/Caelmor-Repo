@@ -116,7 +116,8 @@ static class Wander
                 if(routed++>=2)continue;
                 var route=Nav.Local(w.X,w.Z,gx,gz,900,1.5);
                 float len=0,x=w.X,z=w.Z;foreach(var q in route){len+=MathF.Sqrt((q.x-x)*(q.x-x)+(q.z-z)*(q.z-z));(x,z)=q;}
-                if(route.Count==0||len>w.Half*3+2)continue;
+                // The route must stay inside the box too (a detour round an obstacle can leave it).
+                if(route.Count==0||len>w.Half*3+2||route.Any(q=>MathF.Abs(q.x-w.HomeX)>w.Half||MathF.Abs(q.z-w.HomeZ)>w.Half))continue;
                 foreach(var q in route)w.Path.Enqueue(q);
             }
             else w.Path.Enqueue((gx,gz));

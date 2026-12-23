@@ -85,3 +85,21 @@ People who stay put on purpose:
 | Greyharrow ice poler | Works a pole from the deck in place |
 | Greyharrow sitter, and Brookhollow households that queue, sit, kneel, wait at doors or work the slip | Posed and baked, for draw-call cost. They have varied postures (`kit/crowd.js pose`) and their own clothes |
 | Brookhollow skiff polers | Row their loop on the water, not on foot |
+
+## Combat and progression foundation (23 December 2026)
+
+Model, formulas and XP rules are the Director's CPF Section 10 rulings, read from `combat`, `skills`, `items[].equipment`, `enemies[].stats` and `.behaviour`, `banks`, `bankRules` and `death` in `LowmarkGameplay.json`. The values below are host choices that the content does not set yet. RuneScape reference (pre-EoC): accuracy roll against defence roll, equipment bonuses per style, hitpoint regeneration over time, the bank and deposit box, and the item-retention rule on death (keep the 3 most valuable, the rest on a grave/pile for a limited time). These are translated into Caelmor's values and are not copied.
+
+| Choice | Where | Note |
+| --- | --- | --- |
+| Bank points: Brookhollow bank at `fk_stores` +1.2, +1.2 m; Landing deposit chest at the crew fire +1.6, -1.2 m; any other bank at its location anchor (Greyharrow) | `Host/Progress.cs BankPoint` | Placeholders until the bank props are placed in the world |
+| Health regeneration: starts 8 s after the last combat; full health in 4 minutes of rest | `Host/Progress.cs RegenDelay, RegenFullTicks` | Resting by the fire is not implemented |
+| Eating: 1.8 s between bites; eating delays your next swing by 1.2 s | `Host/Progress.cs FoodTicks, FoodAttackDelay`, `Host/Host.cs Ate` | Food heal values were rescaled to the 40-HP base (see content changes) |
+| Ammunition: one arrow per shot, and only arrows that match the bow | `Host/Progress.cs SpendAmmunition, Bonus` | No arrow recovery yet |
+| Death ranking: each unit of a stack counts separately; worn items rank ahead of the bag at equal value; unvalued items rank last | `Host/Progress.cs Died` | `death.stackCountsAsOne` is not set in content. The crew hatchet has no value, so it goes to the pack |
+| A character has one live recovery pack. Dying again before reclaiming moves the earlier pack to the recovery keeper | `Host/Progress.cs Died` | Nothing is ever dropped. Proven by the 12-death proof |
+| The pack's 15 minutes count play time only (paused offline). It then moves to the keeper | `Host/Progress.cs AfterCommit` | `death.recoveryPackMinutes` |
+| Keeper reclaim is free at any respawn point (default respawn and `respawnRegions`) | `Host/Progress.cs ClaimKeeper, KeeperPoints` | No fee is set in content |
+| Quest combat XP goes to the equipped weapon's style unless the player picks a skill (`questskill`) | `GameplayProgression.cs CombatQuestSkill`, `Host/Progress.cs SyncQuestSkill` | |
+| An enemy that cannot reach its attacker for `behaviour.unreachableTicks` (default 30) walks home, cannot be damaged on the way and heals in full | `Host/Encounters.cs` | Anti safe-spot. The maximum-range leash is unchanged |
+| Bank: 400 distinct stacks; everything stacks in the bank; a deposit chest refuses withdrawals | `Host/Progress.cs Deposit, Withdraw` | |

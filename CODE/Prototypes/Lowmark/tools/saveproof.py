@@ -80,8 +80,26 @@ g = fresh('action'); step('save survives a new action at the front (positional s
 for name in ('stage_gone', 'other_game', 'item_gone'):
     g = fresh(name); step(f'incompatible content ({name}) refused cleanly', 'refuse', g, content_file=files[name])
     step(f'same save still restores under the original content ({name})', 'read', g)
+def snapshot(d):
+    # Copy the saves to a scratch folder first, so a host using .work/<d> (another
+    # engineer's, or the Director's) never collides with the read-only restore.
+    import shutil, time
+    src, dst = here / '.work' / d, here / '.work' / 'saveproof-snapshot' / d
+    shutil.rmtree(dst, ignore_errors=True); dst.mkdir(parents=True)
+    skipped = 0
+    for f in (src.rglob('*') if src.exists() else []):
+        if not f.is_file(): continue
+        t = dst / f.relative_to(src); t.parent.mkdir(parents=True, exist_ok=True)
+        for attempt in range(5):
+            try: shutil.copy2(f, t); break
+            except OSError: time.sleep(0.2)
+        else: skipped += 1
+    if skipped: print(f'(snapshot of .work/{d}: {skipped} files locked by a running host were skipped)')
+    return dst
 for d in ('local', 'test'):
-    step(f'real pre-v2 saves in .work/{d} (read-only)', 'legacy', str(here / '.work' / d))
+    snap = snapshot(d)
+    step(f'real pre-v2 saves in .work/{d} (read-only, from a snapshot)', 'legacy', str(snap))
+import shutil; shutil.rmtree(here / '.work' / 'saveproof-snapshot', ignore_errors=True)
 print('\nSUMMARY')
 for ok, t in results: print(('PASS ' if ok else 'FAIL ') + t)
 sys.exit(0 if all(ok for ok, _ in results) else 1)

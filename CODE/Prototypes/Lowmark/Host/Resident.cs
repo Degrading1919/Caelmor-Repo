@@ -6,7 +6,7 @@ using PlayerHandle=Caelmor.Runtime.Players.PlayerHandle;
 using System.Text.Json;
 using static Content;
 
-sealed class Resident
+sealed partial class Resident
 {
     static GameplayContent D=>Data;
     public readonly Guid Id;
@@ -37,6 +37,8 @@ sealed class Resident
         public int? v{get;init;}
         public string? content{get;init;}
         public Dictionary<string,string>? stageIds{get;init;}
+        // Foundation (additive within v2): worn gear, bank, recovery packs, keeper, stance.
+        public Extras? extras{get;init;}
     }
     // ---- WS2 run energy and combat state ----------------------------------
     // Run energy 0-100 (Phase 1.3 §1, amended 23 Dec 2026): drains only on ticks
@@ -81,6 +83,7 @@ sealed class Resident
     public Resident(Guid id,EntityHandle key,SessionId session,PlayerHandle handle,Func<bool> active,string path){
         Id=id;Key=key;Session=session;Handle=handle;
         Game=new GameplaySession(D,Identity,handle,active);
+        Game.Worn=id=>Gear.Values.Any(g=>g.id==id);
         File=Path.Combine(path,id.ToString("N")+".save");
     }
     // Parsing happens on the loader thread; validation that touches the session
@@ -91,7 +94,7 @@ sealed class Resident
         if(s.owner!=Id)throw new InvalidDataException("checkpoint");
         // Save v2: re-key by stable ids (refusing truly incompatible content), then
         // the session's own validation stays authoritative.
-        try{s=SaveV2.Migrate(s,D,Identity);Game.ValidateSave(s.state);}
+        try{s=SaveV2.Migrate(s,D,Identity);Game.ValidateSave(s.state);CheckExtras(s.extras);}
         catch(InvalidOperationException ex){SaveV2.Refused++;throw new SaveIncompatible(ex.Message);}
         catch(SaveIncompatible){SaveV2.Refused++;throw;}
         // A layout edit (moved prop, retuned route) never locks a player out: their
@@ -108,7 +111,7 @@ sealed class Resident
         initial=s;
     }
     public void Activate(){
-        if(initial==null)return;
+        if(initial==null){RestoreExtras(null);return;}
         Game.Restore(initial.state);X=initial.x;Z=initial.z;
         if(Presentation.Valid(initial.profile)){Profile=initial.profile;ProfileVersion++;}
         if(initial.slots!=null){
@@ -122,11 +125,12 @@ sealed class Resident
         if(initial.energy is float en&&float.IsFinite(en))Energy=Math.Clamp(en,0,EnergyMax);
         if(initial.run is bool rn)Run=rn&&Energy>0;
         if(initial.retaliate is bool rt)Retaliate=rt;
+        RestoreExtras(initial.extras);
         initial=null;SyncSlots();
     }
     // Serialise on the world thread; the writer publishes and validates off it.
     public string Capture(long tick){Saved=tick;SaveRequested=false;SyncSlots();return JsonSerializer.Serialize(new Checkpoint(Id,Layout,X,Z,Game.Capture()){profile=Profile,slots=(string?[])slots.Clone(),energy=MathF.Round(Energy,2),run=Run,retaliate=Retaliate,
-        v=SaveV2.Format,content=SaveV2.ContentKey(D),stageIds=SaveV2.StageIds(D,Game)},Json);}
+        v=SaveV2.Format,content=SaveV2.ContentKey(D),stageIds=SaveV2.StageIds(D,Game),extras=CaptureExtras()},Json);}
     public void Validate(string text){var s=Parse(text)!;if(s.owner!=Id||s.layout!=Layout||s.v!=SaveV2.Format||s.content!=SaveV2.ContentKey(D))throw new InvalidDataException();Game.ValidateSave(s.state);}
 
     Queue<(float x,float z)> path=new();
@@ -165,6 +169,9 @@ sealed class Resident
         if(type==8){Run=a==1&&Energy>0;return;}
         if(type==10){Retaliate=a==1;return;}
         Notice="";
+        // 11: walk to a point for an arrival action (bank, pack, keeper); everything else cancels it.
+        if(type!=11)ClearArrival();
+        if(type==11){pending=null;approach=-1;path.Clear();Dst=null;Fighting=-1;retries=0;plan=(a/1000f,b/1000f);return;}
         if(type==6){SaveRequested=true;return;}
         pending=null;approach=-1;path.Clear();
         plan=null;Dst=null;Fighting=-1;retries=0;
@@ -223,7 +230,7 @@ sealed class Resident
         while(remaining>.00001f&&path.TryPeek(out var p)){
             if(approach>=0){
                 var point=Game.CurrentTargetPosition(approach);
-                float reach=Fighting>=0?Encounters.PlayerStop(Fighting):1.15f;
+                float reach=Fighting>=0?Encounters.PlayerStop(this,Fighting):1.15f;
                 var gap=Dist(point.X,point.Z);
                 if(gap<=reach+remaining+.001f&&Visible(approach)){
                     if(gap<=reach+.001f){path.Clear();break;}
@@ -251,7 +258,7 @@ sealed class Resident
         if(Game.PendingRespawn){Fighting=-1;Dst=null;}
         else Encounters.Strike(this,tick,Visible);
 
-        if(Game.PendingRespawn){X=Game.PendingRespawnX;Z=Game.PendingRespawnZ;path.Clear();pending=null;}
+        if(Game.PendingRespawn){deathAt=(X,Z);X=Game.PendingRespawnX;Z=Game.PendingRespawnZ;path.Clear();pending=null;}
         else if(Nav.Sight(X,Z,X+Game.PendingPushX,Z+Game.PendingPushZ)){X+=Game.PendingPushX;Z+=Game.PendingPushZ;}
         if(!Nav.Legal(X,Z))throw new InvalidOperationException($"illegal position {X:F2},{Z:F2} from {x0:F2},{z0:F2} respawn={Game.PendingRespawn} push={Game.PendingPushX:F2},{Game.PendingPushZ:F2} path={path.Count}");
     }
@@ -262,7 +269,7 @@ sealed class Resident
         if(!CanFight(Fighting)){Fighting=-1;if(pending==null){approach=-1;path.Clear();plan=null;Dst=null;}return;}
         int ti=Index(D.enemies[Fighting].target);approach=ti;
         var at=Game.CurrentTargetPosition(ti);
-        if(Dist(at.X,at.Z)<=Encounters.PlayerStop(Fighting)+.001f&&Visible(ti)){path.Clear();plan=null;Dst=null;return;}
+        if(Dist(at.X,at.Z)<=Encounters.PlayerStop(this,Fighting)+.001f&&Visible(ti)){path.Clear();plan=null;Dst=null;return;}
         float moved=MathF.Sqrt((at.X-fightGoal.x)*(at.X-fightGoal.x)+(at.Z-fightGoal.z)*(at.Z-fightGoal.z));
         if(!plan.HasValue&&(path.Count==0||moved>1f)&&tick>=replanAt){plan=(at.X,at.Z);fightGoal=plan.Value;replanAt=tick+3;}
     }
@@ -309,11 +316,17 @@ sealed class Resident
     // WS1 view additions (.work/ws1/contract.md section 4).
     public void Extra(Dictionary<string,object?> v){
         var g=Game;SyncSlots();Speech();
-        v["me"]=new{name=Profile?.name??"",look=Profile?.look??Presentation.DefaultLook,create=Profile==null,cb=Presentation.CombatLevel(g),
-            run=Run,energy=(int)MathF.Floor(Energy),retaliate=Retaliate,fighting=Fighting>=0?D.enemies[Fighting].id:""};
+        v["me"]=new{name=Profile?.name??"",look=Profile?.look??Presentation.DefaultLook,create=Profile==null,cb=CombatLevel,
+            run=Run,energy=(int)MathF.Floor(Energy),retaliate=Retaliate,fighting=Fighting>=0?D.enemies[Fighting].id:"",
+            stance=StanceId,qskill=g.CombatQuestSkill,qp=g.QuestPoints,style=Style,reach=Reach>0?Reach:1.65f,speed=Speed,food=FoodWait};
         v["skills"]=D.skills.Select((k,i)=>{int n=g.NextThreshold(i);return new{k.id,level=g.Level(i),xp=g.Xp(i),next=n<0?(int?)null:n};}).ToArray();
         v["bag"]=slots.Select(id=>id==null?null:(object)new{id,count=g.Quantity(id)}).ToArray();
-        v["gear"]=new Dictionary<string,string>();
+        v["gear"]=Gear.ToDictionary(kv=>kv.Key,kv=>(object)new{kv.Value.id,kv.Value.count});
+        string[] styles={"melee","ranged","magic"};
+        v["bonus"]=new{accuracy=styles.ToDictionary(s=>s,s=>Bonus("accuracy",s)),power=styles.ToDictionary(s=>s,s=>Bonus("power",s)),defence=styles.ToDictionary(s=>s,s=>Bonus("defence",s))};
+        if(OpenBankDef is {} bk)v["bank"]=new{bk.id,bk.name,bk.kind,items=Bank.OrderBy(kv=>Array.FindIndex(D.items,m=>m.id==kv.Key)).Select(kv=>new{id=kv.Key,count=kv.Value}).ToArray(),used=Bank.Count,capacity=D.bankRules?.capacity??400,withdraw=bk.kind!="deposit_chest"};
+        v["packs"]=Packs.Select(pk=>new{id="pack:"+pk.id,x=MathF.Round(pk.x,2),z=MathF.Round(pk.z,2),pk.left,items=pk.items.Select(kv=>new{id=kv.Key,count=kv.Value}).ToArray()}).ToArray();
+        v["keeper"]=Keeper.Select(kv=>new{id=kv.Key,count=kv.Value}).ToArray();
         v["quests"]=D.quests.Select((q,i)=>{
             int st=g.Stage(i);bool open=g.QuestAvailable(i);
             string status=st>=q.stages.Length?"complete":open&&st>0?"in_progress":"not_started";
@@ -363,7 +376,20 @@ sealed class Resident
             int i=Array.FindIndex(D.enemies,e=>e.target==t.id);
             if(i>=0&&!CanFight(i))continue;
             var e=i<0?null:Encounters.View(this,i);
-            yield return new{t.id,t.name,t.kind,x=MathF.Round(pos.X,2),z=MathF.Round(pos.Z,2),hp=e?.health,max=i<0?(int?)null:D.enemies[i].health,wind=e?.windup,lvl=i<0?(int?)null:Presentation.EnemyLevel(D.enemies[i]),opts=Options(ti)};
+            yield return new{t.id,t.name,t.kind,x=MathF.Round(pos.X,2),z=MathF.Round(pos.Z,2),hp=e?.health,max=i<0?(int?)null:Encounters.MaxHealth(D.enemies[i]),wind=e?.windup,lvl=i<0?(int?)null:Presentation.EnemyLevel(D.enemies[i]),opts=Options(ti)};
+        }
+        // Foundation pseudo-entities: banks, your own recovery packs, the recovery keeper.
+        foreach(var b in D.banks??Array.Empty<BankDefinition>()){
+            var at=BankPoint(b);if(Dist(at.x,at.z)>24||!BankAvailable(b))continue;
+            yield return new{id="bank:"+b.id,b.name,kind="bank",x=MathF.Round(at.x,2),z=MathF.Round(at.z,2),opts=new object[]{new{o=b.kind=="deposit_chest"?"Deposit":"Bank",op="bank",key=b.id},new{o="Examine",op="examine",key="bank:"+b.id}}};
+        }
+        foreach(var pk in Packs){
+            if(Dist(pk.x,pk.z)>24)continue;
+            yield return new{id="pack:"+pk.id,name="Your pack",kind="pack",x=MathF.Round(pk.x,2),z=MathF.Round(pk.z,2),opts=new object[]{new{o="Take-all",op="pack",key="pack:"+pk.id}}};
+        }
+        if(Keeper.Count>0)foreach(var (id,kx,kz) in KeeperPoints()){
+            if(Dist(kx,kz)>24)continue;
+            yield return new{id,name="Recovery keeper",kind="keeper",x=MathF.Round(kx,2),z=MathF.Round(kz,2),opts=new object[]{new{o="Reclaim",op="reclaim",key=id}}};
         }
     }
 }

@@ -26,13 +26,24 @@ using static Content;
 //     weapon damage, then armour mitigation (no armour can be worn yet).
 //   * The session's own anchored melee is kept dormant; the host resolves combat
 //     and writes results through the prototype seam below.
+// Foundation (CPF §10, Director rulings D2, D5; 23 Dec 2026):
+//   * Hit, max hit and damage come from the production stat resolver
+//     (CODE/Systems/Gameplay/CombatStatResolver.cs) on the existing combat pipeline:
+//     level x gear per style, armour as defence bonuses, minimum hit 1, weapon intervals.
+//   * Enemies fight from their content stat block (stats) and behaviour (role, roam box,
+//     threat radius, maximum range, unreachable-target ticks). Legacy health/damage
+//     only bound the session's dormant copy.
+//   * Anti safe-spot: a target the enemy cannot reach for behaviour.unreachableTicks
+//     (an obstacle, or the player standing past its maximum range) sends it home; it
+//     cannot be damaged while it walks home and recovers full health there. Legitimate
+//     environmental leashes (maximum range, authored territories) are unchanged.
 static class Encounters
 {
     public enum Role{Passive,Aggressive,Defensive}
     public enum Mode{Idle,Chase,Return}
     sealed class Shared
     {
-        public int Health,Windup,Cooldown,Respawn,Damage,Lost,RoamWait;public long Replan;
+        public int Health,Windup,Cooldown,Respawn,Damage,Lost,RoamWait,LostLimit;public long Replan;public bool Unreachable;
         public Resident? Target;public readonly HashSet<Resident> Contributors=new();
         public float X,Z,SX,SZ,Threat,Max,RoamHalf;public Role Role;public Mode Mode;public bool Placed;
         public (float x,float z)? Roam;public Queue<(float x,float z)> Path=new();
@@ -45,13 +56,15 @@ static class Encounters
     public const int QuestReturn=60;
     // PROVISIONAL tuning (PROVISIONAL.md, WS2). Ticks are 100 ms.
     public const float ChaseStep=.32f,ReturnStep=.30f,RoamStep=.12f,Grace=.8f;
-    public const int LostLimit=30,Replan=10;
+    public const int Replan=10;
+    public static int LostLimit(int i)=>S(i).LostLimit;
     static Shared S(int i){
         if(state.Length==0){
             state=Data.enemies.Select(e=>{
-                var t=Data.targets[Index(e.target)];var role=RoleOf(e);
-                var s=new Shared{Health=e.health,X=t.x,Z=t.z,SX=t.x,SZ=t.z,Role=role,Placed=Placed(e.target)};
-                switch(role){
+                var t=Data.targets[Index(e.target)];var role=RoleOf(e);var b=e.behaviour;
+                var s=new Shared{Health=MaxHealth(e),X=t.x,Z=t.z,SX=t.x,SZ=t.z,Role=role,Placed=Placed(e.target),LostLimit=b!=null&&b.unreachableTicks>0?b.unreachableTicks:30};
+                if(b!=null){s.Threat=b.threatRadius;s.Max=b.maxRange;s.RoamHalf=b.roamHalfSize;}
+                else switch(role){
                     case Role.Aggressive:s.Threat=e.leash;s.Max=e.leash+8;s.RoamHalf=2.5f;break;
                     case Role.Defensive:s.Threat=e.range+.5f;s.Max=e.leash+1;s.RoamHalf=1.5f;break;
                     default:s.Threat=0;s.Max=e.leash+10;s.RoamHalf=4f;break;
@@ -61,29 +74,28 @@ static class Encounters
         }
         return state[i];
     }
-    // Roles from the Lowmark encounter requirements (§6 shallows vermin Aggressive;
-    // Marsh Fen Goose Defensive; Furrow Boar Passive, crop-aggressive toward props,
-    // never toward players). Keyed by the family name; unknown families default to Aggressive.
-    public static Role RoleOf(EnemyDefinition e)=>Data.targets[Index(e.target)].name switch{
-        "Marsh Fen Goose"=>Role.Defensive,"Furrow Boar"=>Role.Passive,_=>Role.Aggressive};
-    // ---- Hit chance: accuracy roll against defence roll (Caelmor values) ----
-    // Ratings come from existing stats only: the player's Melee level, the enemy's
-    // authored damage. PROVISIONAL; see PROVISIONAL.md.
-    public static int PlayerAccuracy(Resident p)=>20+4*Presentation.CombatLevel(p.Game);
-    public static int PlayerDefence(Resident p)=>16+4*Presentation.CombatLevel(p.Game);
-    public static int EnemyAccuracy(EnemyDefinition e)=>8+2*e.damage;
-    public static int EnemyDefence(EnemyDefinition e)=>8+2*e.damage;
-    public static int Armour(Resident p)=>0;   // no equipment system yet
-    public static int Mitigate(int damage,int armour)=>armour<=0?damage:Math.Max(1,(int)MathF.Round(damage*100f/(100+armour)));
-    public static double HitChance(int a,int d)=>a>d?1-(d+2.0)/(2.0*(a+1)):a/(2.0*(d+1));
-    static ulong Mix(ulong z){z+=0x9E3779B97F4A7C15UL;z=(z^(z>>30))*0xBF58476D1CE4E5B9UL;z=(z^(z>>27))*0x94D049BB133111EBUL;return z^(z>>31);}
-    // Deterministic per tick, attacker and defender: uniform 0..a against 0..d.
-    public static bool Roll(long tick,long attacker,long defender,int a,int d){
-        ulong h=Mix((ulong)tick*0x100000001B3UL^(ulong)attacker<<24^(ulong)defender);
-        return (int)(h%(ulong)(a+1))>(int)(Mix(h)%(ulong)(d+1));
-    }
-    public static float PlayerReach(int i)=>MathF.Min(1.65f,Data.enemies[i].range);
-    public static float PlayerStop(int i)=>MathF.Min(1.48f,PlayerReach(i)-.1f);
+    // Role from content behaviour.role (encounter requirements: shallows vermin Aggressive,
+    // Marsh Fen Goose Defensive, Furrow Boar Passive). Content without behaviour falls back
+    // to the WS2 family table.
+    public static Role RoleOf(EnemyDefinition e)=>e.behaviour?.role switch{
+        "passive"=>Role.Passive,"defensive"=>Role.Defensive,"aggressive"=>Role.Aggressive,
+        _=>Data.targets[Index(e.target)].name switch{"Marsh Fen Goose"=>Role.Defensive,"Furrow Boar"=>Role.Passive,_=>Role.Aggressive}};
+    // ---- Stat model (production resolver; content stat blocks) ----
+    public static int MaxHealth(EnemyDefinition e)=>e.stats?.vitality>0?e.stats.vitality:e.health;
+    public static int Level(EnemyDefinition e)=>e.stats?.level>0?e.stats.level:Math.Max(1,(int)MathF.Round(e.health/10f+e.damage));
+    public static string Style(EnemyDefinition e)=>e.stats?.style??"melee";
+    public static CombatAttack EnemyAttack(EnemyDefinition e)=>new(Style(e),e.stats?.attackLevel??Level(e),e.stats?.accuracy?.Of(Style(e))??0,0);
+    public static CombatDefence EnemyDefence(EnemyDefinition e,string style)=>new(e.stats?.defenceLevel??Level(e),e.stats?.defence?.Of(style)??0);
+    public static int EnemyMaxHit(EnemyDefinition e)=>e.stats?.maxHit>0?e.stats.maxHit:e.damage;
+    public static int Interval(EnemyDefinition e)=>e.stats?.attackTicks>0?e.stats.attackTicks:e.windup+e.cooldown;
+    // Recovery after a strike: the interval minus the readable windup (the tell).
+    static int Recover(EnemyDefinition e)=>Math.Max(1,Interval(e)-e.windup);
+    public static CombatRules Rules=>Data.combat;
+    public static double HitChance(int a,int d)=>CombatStatResolver.HitChance(a,d);
+    static ulong Mix(ulong z)=>CombatStatResolver.Mix(z);
+    public static bool Roll(long tick,long attacker,long defender,int a,int d)=>CombatStatResolver.Roll(CombatStatResolver.Seed(tick,attacker,defender),a,d);
+    public static float PlayerReach(Resident p,int i)=>p.Reach>2?p.Reach:MathF.Min(1.65f,Data.enemies[i].range);
+    public static float PlayerStop(Resident p,int i)=>p.Reach>2?p.Reach-.3f:MathF.Min(1.48f,PlayerReach(p,i)-.1f);
     // CDR-6 §3.7 item 2a eligibility: the encounter is on this player's active step.
     // A one-time quest kill (no authored respawn) the player already holds is not:
     // a returned enemy is for players who still need it, never a second reward.
@@ -111,13 +123,28 @@ static class Encounters
     public static float MaxRange(int i)=>S(i).Max;
     public static float Threat(int i)=>S(i).Threat;
     public static int Shown(int i)=>S(i).Health;
+    public static bool Immune(int i)=>S(i).Mode==Mode.Return;
+    public static int Unreachables,ImmuneSwings;
+    // Proof instrumentation (ProofFoundation.cs): one record per player and enemy engagement.
+    public sealed class FightRecord{public string Enemy="";public long Start,End,FirstSwing=-1;public int Taken,Dealt,Swings,Misses,Strikes,HpStart,HpEnd,MaxHp;public bool Won,Reset;}
+    public static bool Log;
+    static readonly Dictionary<(Resident,int),FightRecord> open=new();
+    public static readonly List<(Resident p,FightRecord r)> Fights=new();
+    static FightRecord Rec(Resident p,int i,long tick){
+        if(!open.TryGetValue((p,i),out var r)){r=new FightRecord{Enemy=Data.enemies[i].id,Start=tick,HpStart=p.Game.Health,MaxHp=p.Game.MaxHealth};open[(p,i)]=r;}
+        return r;
+    }
+    static void Close(Func<(Resident p,int i),bool> which,long tick,bool won,bool reset=false){
+        foreach(var k in open.Keys.Where(which).ToList()){var r=open[k];r.End=tick;r.Won=won;r.Reset=reset;r.HpEnd=k.Item1.Game.Health;Fights.Add((k.Item1,r));open.Remove(k);}
+    }
+    public static void PlayerDied(Resident p,long tick){if(Log)Close(k=>k.p==p,tick,false);}
     public static void BeginTick(){Hits.Clear();}
     // Visible to this player: active for them, alive, within 24 m.
     public static IEnumerable<object[]> Seen(Resident p){
         for(int i=0;i<Data.enemies.Length;i++){
             if(!Active(p,i))continue;var s=S(i);
             if(s.Health<=0||p.Dist(s.X,s.Z)>24)continue;
-            yield return new object[]{Data.enemies[i].id,(int)MathF.Round(s.X*100),(int)MathF.Round(s.Z*100),s.Health,Data.enemies[i].health,(int)s.Mode,s.Target?.Key.Value??0};
+            yield return new object[]{Data.enemies[i].id,(int)MathF.Round(s.X*100),(int)MathF.Round(s.Z*100),s.Health,MaxHealth(Data.enemies[i]),(int)s.Mode,s.Target?.Key.Value??0};
         }
     }
     public static void Before(Resident p){
@@ -137,15 +164,22 @@ static class Encounters
         if(p.AttackWait>0)p.AttackWait--;
         int i=p.Fighting;if(i<0||p.AttackWait>0||!Enabled||!Active(p,i))return;
         var s=S(i);var def=Data.enemies[i];int ti=Index(def.target);
-        if(s.Health-s.Damage<=0||!Territory(def,p.X,p.Z)||p.Dist(s.X,s.Z)>PlayerReach(i)+.001f||!visible(ti))return;
-        if(!GameplayCombatAdapter.ResolveAttack(tick,1,i+2))return;   // existing combat legality gate
-        p.AttackWait=Data.tuning.attackTicks;PlayerSwings++;
-        bool hit=Roll(tick,p.Key.Value,1000+i,PlayerAccuracy(p),EnemyDefence(def));
-        int dmg=hit?Math.Min(Mitigate(Data.tuning.damage,0),s.Health-s.Damage):0;
+        // An enemy walking home after a leash cannot be damaged (anti safe-spot).
+        if(s.Health-s.Damage<=0||!Territory(def,p.X,p.Z)||p.Dist(s.X,s.Z)>PlayerReach(p,i)+.001f||!visible(ti))return;
+        if(s.Mode==Mode.Return){ImmuneSwings++;return;}
+        var name=Data.targets[ti].name;
+        if(!p.HasAmmunition()){p.Game.HostSay("You have no ammunition for that weapon.");p.Fighting=-1;return;}
+        var atk=p.Attack();
+        // Existing pipeline (intent → gate → resolve) then the stat resolver stage.
+        var r=CombatStatResolver.ResolveStrike(Rules,tick,1,i+2,CombatStatResolver.Seed(tick,p.Key.Value,1000+i),atk,EnemyDefence(def,atk.Style));
+        if(!r.Legal)return;
+        p.AttackWait=p.Speed;PlayerSwings++;p.SpendAmmunition();p.MarkCombat(tick);
+        bool hit=r.Hit;
+        int dmg=hit?Math.Min(r.Damage,s.Health-s.Damage):0;
         if(!hit)PlayerMisses++;
         s.Damage+=dmg;s.Contributors.Add(p);
-        if(dmg>0)p.Game.HostMeleeXp(dmg);
-        var name=Data.targets[ti].name;
+        if(dmg>0)p.CombatXp(dmg);
+        if(Log){var fr=Rec(p,i,tick);if(fr.FirstSwing<0)fr.FirstSwing=tick;fr.Swings++;if(!hit)fr.Misses++;fr.Dealt+=dmg;}
         p.Game.HostSay(hit?name+" takes "+dmg+" damage.":"You miss the "+name+".");
         Hits.Add(new object[]{p.Key.Value,def.id,dmg,hit?"hit":"miss",s.X,s.Z});
     }
@@ -170,7 +204,7 @@ static class Encounters
         return moved;
     }
     static void Home(Shared s){if(s.Mode!=Mode.Return)Leashes++;s.Mode=Mode.Return;s.Target=null;s.Windup=0;s.Lost=0;s.Path.Clear();}
-    static void Reset(Shared s,EnemyDefinition def){s.Health=def.health;s.Windup=s.Cooldown=0;s.Contributors.Clear();s.Target=null;s.Mode=Mode.Idle;s.X=s.SX;s.Z=s.SZ;s.Path.Clear();s.Roam=null;s.Lost=0;}
+    static void Reset(Shared s,EnemyDefinition def){s.Health=MaxHealth(def);s.Unreachable=false;s.Windup=s.Cooldown=0;s.Contributors.Clear();s.Target=null;s.Mode=Mode.Idle;s.X=s.SX;s.Z=s.SZ;s.Path.Clear();s.Roam=null;s.Lost=0;}
     // After every resident prepared and before any commit.
     public static void Resolve(IEnumerable<Resident> residents,long tick){
         if(!Enabled)return;
@@ -189,7 +223,7 @@ static class Encounters
             if(s.Damage>0){
                 s.Health=Math.Max(0,s.Health-s.Damage);s.Damage=0;
                 if(s.Health==0){
-                    Kills++;
+                    Kills++;if(Log)Close(k=>k.i==i,tick,true);
                     foreach(var p in all)if(Active(p,i)&&(s.Contributors.Contains(p)&&p.Dist(s.X,s.Z)<=s.Max+12||p.Dist(s.SX,s.SZ)<=s.Max||p.Dist(s.X,s.Z)<=def.leash+1)){if(p.Game.SharedKill(i))SharedCredits++;}
                     s.Respawn=def.respawn>0?def.respawn:QuestReturn;s.Target=null;s.Windup=0;s.Contributors.Clear();s.Mode=Mode.Idle;s.Path.Clear();
                     Publish(i,ti);continue;
@@ -200,7 +234,7 @@ static class Encounters
             if(T!=null&&(!all.Contains(T)||!Active(T,i)||!Territory(def,T.X,T.Z)||T.Game.PendingRespawn)){s.Target=T=null;if(s.Mode==Mode.Chase)Home(s);}
             if(s.Mode==Mode.Chase&&T!=null){
                 if(D(s.X,s.Z,s.SX,s.SZ)>s.Max)Home(s);
-                else if(s.Lost>LostLimit)Home(s);
+                else if(s.Lost>s.LostLimit){Home(s);s.Unreachable=true;Unreachables++;}
             }
             if(s.Target==null&&s.Mode!=Mode.Return){
                 // Attackers first (any role), then the role's own engagement rule.
@@ -214,7 +248,7 @@ static class Encounters
                     if(d<best){best=d;pick=p;}
                 }
                 if(pick!=null){s.Target=pick;s.Mode=Mode.Chase;s.Lost=0;s.Windup=0;s.Roam=null;s.Contributors.Add(pick);}
-                else if(s.Mode==Mode.Chase||s.Health<def.health)Home(s);
+                else if(s.Mode==Mode.Chase||s.Health<MaxHealth(def))Home(s);
             }
             T=s.Target;
             switch(s.Mode){
@@ -232,14 +266,23 @@ static class Encounters
                     if(s.Windup>0){
                         if(--s.Windup==0){
                             bool reach=d<=def.range+Grace&&sight;
-                            bool hit=reach&&GameplayCombatAdapter.ResolveAttack(tick,i+2,1)&&Roll(tick,1000+i,T.Key.Value,EnemyAccuracy(def),PlayerDefence(T));
-                            int dmg=hit?Mitigate(def.damage,Armour(T)):0;
+                            StatResolution? r=null;
+                            if(reach){
+                                ulong seed=CombatStatResolver.Seed(tick,1000+i,T.Key.Value);
+                                r=CombatStatResolver.ResolveStrike(Rules,tick,i+2,1,seed,EnemyAttack(def),T.DefenceAgainst(Style(def)));
+                                // Enemies hit uniform 1..their authored max hit (CPF §1.5).
+                                if(r.Hit)r.Damage=1+(int)(Mix(seed^0xA5A5A5A5UL)%(ulong)EnemyMaxHit(def));
+                                T.MarkCombat(tick);
+                            }
+                            bool hit=r!=null&&r.Legal&&r.Hit;
+                            int dmg=hit?r!.Damage:0;
+                            if(Log&&reach){var fr=Rec(T,i,tick);fr.Strikes++;fr.Taken+=dmg;}
                             Strikes++;if(!hit)Misses++;
                             if(dmg>0)incoming[T]=(incoming.TryGetValue(T,out var have)?have:0)+dmg;
                             var name=Data.targets[ti].name;
                             T.Game.HostSay(hit?name+" hits for "+dmg+".":reach?name+" misses.":name+" strikes at empty ground.");
                             Hits.Add(new object[]{def.id,T.Key.Value,dmg,hit?"hit":"miss",T.X,T.Z});
-                            s.Cooldown=def.cooldown;
+                            s.Cooldown=Recover(def);
                             T.Attacked(i);
                         }
                     }
@@ -250,7 +293,8 @@ static class Encounters
                     Move(s,s.SX,s.SZ,ReturnStep,tick);
                     if(D(s.X,s.Z,s.SX,s.SZ)<.35f||s.Path.Count==0&&!Nav.Sight(s.X,s.Z,s.SX,s.SZ)&&tick>=s.Replan){
                         // Home (or stuck: snap home) and recover.
-                        s.X=s.SX;s.Z=s.SZ;s.Health=def.health;s.Contributors.Clear();s.Mode=Mode.Idle;s.Windup=s.Cooldown=0;s.Path.Clear();s.RoamWait=20;
+                        if(Log)Close(k=>k.i==i,tick,false,true);
+                        s.X=s.SX;s.Z=s.SZ;s.Health=MaxHealth(def);s.Contributors.Clear();s.Mode=Mode.Idle;s.Windup=s.Cooldown=0;s.Path.Clear();s.RoamWait=20;s.Unreachable=false;
                     }
                     break;
                 }
@@ -275,6 +319,7 @@ static class Encounters
     public static void Forget(Resident p){
         foreach(var s in state){s.Contributors.Remove(p);if(s.Target==p){s.Target=null;Home(s);}}
         incoming.Remove(p);
+        foreach(var k in open.Keys.Where(k=>k.Item1==p).ToList())open.Remove(k);
     }
 }
 
@@ -290,13 +335,9 @@ namespace Caelmor.Runtime.Gameplay
             GameplayContent.Need(draft==null&&damage>0,"host_hit_mid_tick");
             current.data.health-=damage;current.channel=-1;   // PrepareTick handles defeat and recovery
         }
-        public void HostMeleeXp(int amount){
-            GameplayContent.Need(draft!=null,"host_xp_outside_tick");
-            var xp=draft.data.xp.FirstOrDefault(v=>v.id=="melee");if(xp!=null)xp.count=Math.Min(5000000,xp.count+amount);
-        }
         public void HostSay(string text){if(draft!=null)draftFeedback=text;}
         // Proof helper only (headless checks): full health between ticks.
-        public void HostProofHeal(){GameplayContent.Need(draft==null,"heal_mid_tick");current.data.health=content.tuning.health;}
+        public void HostProofHeal(){GameplayContent.Need(draft==null,"heal_mid_tick");current.data.health=MaxHealth;}
         public void SharedEnemyIn(int i,int health,int windup,int cooldown,float aimX,float aimZ){
             GameplayContent.Need(draft==null,"shared_enemy_mid_tick");
             var e=current.data.enemies[i];

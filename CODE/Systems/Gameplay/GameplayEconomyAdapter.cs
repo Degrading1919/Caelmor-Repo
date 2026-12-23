@@ -34,14 +34,14 @@ namespace Caelmor.Runtime.Gameplay
         // nodeInstanceId must be supplied by authored placement data. An action index
         // is deliberately not converted into a ResourceNodeRuntimeSystem identifier.
         public static bool TryGather(ActionDefinition action, GameplayContent content,
-            SimplePlayerInventoryStore inventory, int nodeInstanceId, bool available, out string failureReason)
+            SimplePlayerInventoryStore inventory, int nodeInstanceId, bool available, out string failureReason, bool toolWorn=false)
         {
             failureReason=null;
             if(!IsDefined(action,content,"gather") || inventory==null || nodeInstanceId<=0)
             { failureReason="invalid_gather_projection";return false; }
             var context=new GatherContext(action,content,nodeInstanceId,available);
             var resolver=new GatheringResolutionSystem(context,context,context);
-            var tool=string.IsNullOrEmpty(action.tool)?null:inventory.DebugEnumerate(LocalPlayer).FirstOrDefault(v=>v.Key==action.tool).Value>0?action.tool:null;
+            var tool=string.IsNullOrEmpty(action.tool)?null:toolWorn||inventory.DebugEnumerate(LocalPlayer).FirstOrDefault(v=>v.Key==action.tool).Value>0?action.tool:null;
             var result=resolver.ResolveAttempt(LocalPlayer,nodeInstanceId,action.skill,new ToolContext(true,tool));
             failureReason=result.FailureReason;
             return result.Outcome==GatheringOutcome.Success && result.ResourceGrantAllowed;

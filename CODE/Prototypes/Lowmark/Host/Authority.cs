@@ -51,7 +51,7 @@ sealed class Authority : Caelmor.Systems.IServerAuthority,
         simulation=new(entities);
         simulation.RegisterEligibilityGate(this);
         var handlers=new CommandHandlerRegistry();
-        for(int i=1;i<=10;i++)handlers.Register(i,this);   // 8: run toggle, 9: approach a target (Talk-to), 10: auto-retaliate (WS2)
+        for(int i=1;i<=11;i++)handlers.Register(i,this);   // 8: run toggle, 9: approach a target (Talk-to), 10: auto-retaliate (WS2), 11: walk to a point for an arrival action (foundation)
         simulation.RegisterPhaseHook(this,-100);
         simulation.RegisterPhaseHook(new AuthoritativeCommandFreezeHook(commands,sessions),-90);
         simulation.RegisterPhaseHook(new AuthoritativeCommandConsumeTickHook(commands,handlers,sessions),-80);
@@ -126,6 +126,8 @@ sealed class Authority : Caelmor.Systems.IServerAuthority,
         Encounters.Resolve(eligible.Select(e=>World[e]),tick.TickIndex);
         SharedWork.Resolve(eligible.Select(e=>World[e]));
         foreach(var e in eligible)World[e].Game.CommitTick(tick.TickIndex);
+        // Foundation: death packs, regeneration, pack timers, arrivals (between ticks).
+        foreach(var e in eligible)World[e].AfterCommit(tick.TickIndex);
     }
     public bool IsRestoreCompleted(SaveId id)=>restores.TryGetValue(id,out var r)&&r.IsRestoreCompleted(id);
     public SaveId AllocateForPlayer(PlayerId id)=>new(id.Value);

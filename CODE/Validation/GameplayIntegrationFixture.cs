@@ -51,7 +51,7 @@ internal sealed class GameplayIntegrationFixture
         Move("footing");Step();
         foreach(var id in new[]{"silt1","silt2","silt3","leech"})Fight(id);
         Act("clear");Act("hatchet");Act("stem");
-        Check(session.Quantity("marker_stem")==1 && session.Capture().xp.Single(v=>v.id=="woodcutting").count==22,"Gather uses real inventory and action XP.");
+        Check(session.Quantity("marker_stem")==1 && session.Capture().xp.Single(v=>v.id=="woodcutting").count==ActionXp("stem"),"Gather uses real inventory and action XP.");
         Act("notch_cut");Act("seat");
         Move("footing");for(int i=0;i<105;i++)Step();Act("maelin_after");
         Check(session.Stage(0)==7,"Discovery and repair advance, stem consumed.");
@@ -64,7 +64,9 @@ internal sealed class GameplayIntegrationFixture
         Check(!session.Available(Index("TL_EVIDENCE_RIVERFOLK")),"Alternate evidence choice cannot execute twice.");
         Act(optional?"TL_STONE_PUBLIC":"TL_STONE_KEPT");Act("quest_finish");
         Check(session.CoarseState(0)==QuestState.Completed && session.Stage(0)==11,"Full quest mirrors existing coarse completed lifecycle.");
-        Check(session.Quantity("payment")==8,"One payment, no lump quest XP.");
+        Check(session.Quantity("payment")==8,"One payment.");
+        // Quest XP (D6): paid once on completion; woodcutting = stem action XP + the authored reward.
+        Check(session.Capture().xp.Single(v=>v.id=="woodcutting").count==ActionXp("stem")+QuestXp(0,"woodcutting") && session.QuestPoints==content.quests[0].questPoints,"Quest XP and quest points paid once on completion.");
         Check(session.Quantity("weathered_marker_post")== (optional?0:1),"Evidence transfer respects player choice.");
         Check(session.Quantity("dispatch_order")==0,"Optional order transferred with evidence.");
         Check(!session.Available(Index("quest_finish")),"Completed dialogue/reward cannot repeat.");
@@ -81,11 +83,11 @@ internal sealed class GameplayIntegrationFixture
         // Stand in a live boar tell, then eat from anywhere through a numeric command.
         Move("wild_boar");for(int i=0;i<335;i++)Step();
         for(int i=0;i<17;i++)Step();
-        Check(session.Health<content.tuning.health,"Authoritative enemy windup damages player.");
+        Check(session.Health<session.MaxHealth,"Authoritative enemy windup damages player.");
         int before=session.Health;
         Step(new(GameplayRequestKind.Consume,Array.FindIndex(content.items,i=>i.id=="dried_game_strips")));
         Check(session.Health>before && session.Quantity("dried_game_strips")==original-1,"Food heals and consumes once.");
-        Check(session.Capture().xp.Single(v=>v.id=="cooking").count==28,"Fixed base cooking XP.");
+        Check(session.Capture().xp.Single(v=>v.id=="cooking").count==ActionXp("cook_meat"),"Fixed base cooking XP.");
         var save=session.Capture();var clone=JsonSerializer.Deserialize<GameplaySave>(JsonSerializer.Serialize(save,Json),Json)!;
         var restored=New();restored.Restore(clone);Check(restored.Stage(0)==11 && restored.Quantity("payment")==8 && restored.CoarseState(0)==QuestState.Completed,"Complete durable DTO rehydrates quest and inventory.");
         Throws(()=>restored.Restore(New().Capture()),"Second hydration cannot desynchronize coarse and objective state.");
@@ -210,7 +212,7 @@ internal sealed class GameplayIntegrationFixture
         Check(session.Flock(0).warning==0,"Pending recovery cannot create a hidden warning/scatter cycle.");
         var save=session.Capture();session=New();session.Restore(save);tick=0;
         Check(session.Flock(0).recoveryPending && !session.Available(Index("FK_resolve")),"Pending corpse survives reload and blocks a second take.");
-        Act("FK_recover1");Check(session.Quantity("raw_fowl")==items+1 && session.Capture().xp.Single(v=>v.id=="hunting").count==xp+28,"Recovery grants one fowl and fixed action XP.");
+        Act("FK_recover1");Check(session.Quantity("raw_fowl")==items+1 && session.Capture().xp.Single(v=>v.id=="hunting").count==xp+ActionXp("FK_recover1"),"Recovery grants one fowl and fixed action XP.");
         Check(!session.Available(Index("FK_recover2")),"A different recovery action cannot reuse the same consumed corpse.");
         Move(definition.closedTarget);Step();int goose=Array.FindIndex(content.enemies,e=>!string.IsNullOrEmpty(e.boundaryTarget));var enemy=content.enemies[goose];var t=content.targets.Single(v=>v.id==enemy.target);var center=content.targets.Single(v=>v.id==enemy.boundaryTarget);
         float dx=t.x-center.x,dz=t.z-center.z;float length=MathF.Sqrt(dx*dx+dz*dz);if(length<.001f){dx=1;dz=0;length=1;}
@@ -335,6 +337,8 @@ internal sealed class GameplayIntegrationFixture
         for(int n=0;n<1000 && session.ChannelAction>=0;n++)Step();
     }
     int Index(string id)=>Array.FindIndex(content.actions,a=>a.id==id);
+    int ActionXp(string id)=>content.actions[Index(id)].xp;
+    int QuestXp(int quest,string skill)=>(content.quests[quest].xpRewards??Array.Empty<QuestXpReward>()).Where(r=>r.skill==skill).Sum(r=>r.amount);
     void Step(GameplayRequest? request=null,bool sight=true,bool rushing=false)
     {
         session.PrepareTick(++tick,x,z,request.HasValue?new[]{request.Value}:Array.Empty<GameplayRequest>(),_=>sight,rushing);

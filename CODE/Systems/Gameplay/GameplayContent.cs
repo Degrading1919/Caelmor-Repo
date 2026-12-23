@@ -16,6 +16,10 @@ namespace Caelmor.Runtime.Gameplay
         public PresentationDefinition[] presentationEvents;
         public RespawnRegion[] respawnRegions;
         public FlagGroup[] exclusiveFlags;
+        // Combat and progression foundation (CPF §10; schema_foundation.md). All optional:
+        // absent blocks leave the legacy behaviour (fixed tuning.health) in place.
+        public CombatRules combat; public TutorialDefinition tutorial;
+        public BankDefinition[] banks; public BankRules bankRules; public DeathRules death;
         public void Validate()
         {
             Need(version == 1 && !string.IsNullOrWhiteSpace(id) && tuning != null, "content_header");
@@ -61,6 +65,14 @@ namespace Caelmor.Runtime.Gameplay
             foreach(var f in flocks) Need(new[]{f.target,f.alternateTarget,f.coverTarget,f.recoveryTarget,f.closedTarget}.All(targetIds.Contains) && f.all!=null && f.none!=null && f.alertRadius>0 && f.coverRadius>0 && f.closedRadius>0 && f.warningTicks>0,"flock_contract");
             foreach(var p in presentationEvents) Need(targetIds.Contains(p.target) && !string.IsNullOrEmpty(p.triggerFlag) && p.kind=="waterRise" && p.ticks>0 && Finite(p.rise) && p.rise>0,"presentation_contract");
             foreach(var r in respawnRegions) Need(targetIds.Contains(r.target) && Finite(r.x) && Finite(r.z) && r.radius>0 && r.all!=null && r.none!=null,"respawn_region");
+            if(combat!=null)
+            {
+                Need(combat.healthBase>0 && combat.healthPerVitalityLevel>=0 && combat.maxHitDivisor>0 && combat.minimumHit>=1 && combat.stances!=null && combat.stances.Length>0,"combat_rules");
+                Need(skills.Count(k=>k.combatRole=="vitality")==1 && skills.Count(k=>k.combatRole=="defence")==1 && skills.Any(k=>k.combatRole=="style"&&k.style=="melee"),"combat_skills");
+                foreach(var st in combat.stances) Need(st!=null && !string.IsNullOrEmpty(st.id) && Math.Abs(st.styleShare+st.defenceShare-1)<1e-4,"combat_stance");
+            }
+            foreach(var item in items) if(item.equipment!=null) Need(new[]{"main_hand","off_hand","head","body","legs","hands","feet","ammunition"}.Contains(item.equipment.slot) && item.equipment.attackTicks>=0 && (item.equipment.requirements??Array.Empty<SkillRequirement>()).All(r=>r!=null&&skillIds.Contains(r.skill)&&r.level>=1&&r.level<=99),"item_equipment");
+            foreach (var e in enemies) if(e.stats!=null) Need(e.stats.level>=1 && e.stats.vitality>0 && e.stats.vitality<=e.health && e.stats.maxHit>=1 && e.stats.attackTicks>e.windup,"enemy_stats");
         }
         static HashSet<string> Ids<T>(T[] values, Func<T,string> key) { Need(values != null, "missing_array"); var ids=new HashSet<string>(StringComparer.Ordinal); foreach(var v in values) Need(v != null && !string.IsNullOrWhiteSpace(key(v)) && ids.Add(key(v)), "duplicate_or_empty_id"); return ids; }
         static void Conditions(string[] all, string[] none, string[] any, int count) { Need(all != null && none != null && any != null && count >= 0 && count <= any.Distinct().Count(), "conditions"); }
@@ -69,10 +81,10 @@ namespace Caelmor.Runtime.Gameplay
     }
     [Serializable] public sealed class GameplayTuning { public int health, damage, attackTicks; public float respawnX, respawnZ; }
     [Serializable] public sealed class FlagGroup { public string[] flags; }
-    [Serializable] public sealed class ItemDefinition { public string id, name; public int heal; public bool quest; public string[] tags; }
-    [Serializable] public sealed class SkillDefinition { public string id, name; public int[] thresholds; }
+    [Serializable] public sealed class ItemDefinition { public string id, name, examine; public int heal; public bool quest, stackable; public int? value; public string[] tags; public EquipmentDefinition equipment; }
+    [Serializable] public sealed class SkillDefinition { public string id, name, combatRole, style; public int[] thresholds; }
     [Serializable] public sealed class ItemAmount { public string id; public int count; public ItemAmount(){} public ItemAmount(string id,int count){this.id=id;this.count=count;} }
-    [Serializable] public sealed class TargetDefinition { public string id, name, kind; public float x,z; public int nodeInstanceId; public string[] all,none; }
+    [Serializable] public sealed class TargetDefinition { public string id, name, kind, examine; public float x,z; public int nodeInstanceId; public string[] all,none; }
     [Serializable] public sealed class ConditionalAmount { public string id; public int count; public string[] all,none; }
     [Serializable] public sealed class ActionDefinition
     {
@@ -86,8 +98,23 @@ namespace Caelmor.Runtime.Gameplay
     [Serializable] public sealed class StageDefinition { public string id,objective; public string[] all,any; public int anyCount; public CounterRequirement[] counterRequirements; }
     [Serializable] public sealed class CounterEffect { public string id; public int amount; }
     [Serializable] public sealed class CounterRequirement { public string id; public int min; }
-    [Serializable] public sealed class QuestDefinition { public string id,name; public string[] all; public StageDefinition[] stages; }
-    [Serializable] public sealed class EnemyDefinition { public string id,target,killFlag,lootAction,boundaryTarget; public string[] all,none; public int health,damage,windup,cooldown,respawn; public float range,leash,boundaryRadius; }
+    [Serializable] public sealed class QuestDefinition { public string id,name; public string[] all; public StageDefinition[] stages; public int questPoints; public QuestXpReward[] xpRewards; public QuestPresentation presentation; }
+    [Serializable] public sealed class EnemyDefinition { public string id,target,killFlag,lootAction,boundaryTarget; public string[] all,none; public int health,damage,windup,cooldown,respawn; public float range,leash,boundaryRadius; public EnemyStats stats; public EnemyBehaviour behaviour; }
+    [Serializable] public sealed class StyleBonus { public int melee, ranged, magic; public int Of(string style)=>style=="ranged"?ranged:style=="magic"?magic:melee; }
+    [Serializable] public sealed class SkillRequirement { public string skill; public int level; }
+    [Serializable] public sealed class EquipmentDefinition { public string slot, style, ammunition, ammunitionFamily; public int attackTicks; public float reach; public StyleBonus accuracy, power, defence; public SkillRequirement[] requirements; }
+    [Serializable] public sealed class StanceDefinition { public string id, name; public float styleShare, defenceShare; public int defenceBonus; }
+    [Serializable] public sealed class CombatLevelRule { public int defenceVitalityDivisor, styleDivisor, cap; }
+    [Serializable] public sealed class CombatRules { public int healthBase, healthPerVitalityLevel, levelOffset, bonusOffset, maxHitDivisor, minimumHit; public float xpPerDamage, vitalityXpPerDamage, questVitalityShare; public CombatLevelRule combatLevel; public StanceDefinition[] stances; }
+    [Serializable] public sealed class EnemyStats { public int level, vitality, maxHit, attackTicks; public string style; public int? attackLevel, defenceLevel; public StyleBonus accuracy, defence; }
+    [Serializable] public sealed class EnemyBehaviour { public string role; public float roamHalfSize, threatRadius, maxRange; public int unreachableTicks; }
+    [Serializable] public sealed class QuestXpReward { public string skill, afterStage; public int amount; }
+    [Serializable] public sealed class QuestPresentation { public string description, startHint, source; public string[] rewards; }
+    [Serializable] public sealed class TutorialDefinition { public string quest, location, completeFlag; }
+    [Serializable] public sealed class BankDefinition { public string id, location, kind, name, target, availability; public string[] all, none; }
+    [Serializable] public sealed class BankRules { public int capacity; public bool allItemsStack, sharedInCoop, fees; public int[] withdrawAmounts; }
+    [Serializable] public sealed class DeathProtection { public string id, when, recoverAt; }
+    [Serializable] public sealed class DeathRules { public int keepMostValuable, packPlayTicks; public bool questItemsAlwaysKept, keepEquipped, packOwnerOnly, packAtEncounterEntrance; public bool? stackCountsAsOne; public string unclaimed; public int? recoveryFeeFreeBelowValue, recoveryFeePercent; public DeathProtection[] protections; }
     [Serializable] public sealed class TagAmount { public string tag; public int count; }
     [Serializable] public sealed class FlockDefinition { public string id,target,alternateTarget,coverTarget,recoveryTarget,closedTarget; public string[] all,none; public float alertRadius,coverRadius,closedRadius; public int warningTicks; }
     [Serializable] public sealed class PresentationDefinition { public string id,target,triggerFlag,kind; public int ticks; public float rise; public bool persistRise; }

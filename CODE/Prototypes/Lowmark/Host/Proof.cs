@@ -68,6 +68,7 @@ static partial class Host
             case "coop":Coop(int.Parse(args[1]));return;
             case "cdr6":Cdr6();return;
             case "savev2":SaveProof(args);return;
+            case "foundation":FoundationChecks(args.Length<2||args[1]!="custody");return;
             case "relayout":{
                 // A checkpoint written under an older layout (moved geography) restores progress at legal ground.
                 var rid=Guid.NewGuid();var l=Connect(rid);Drive(l,TrueLine,false);var stage=l.P.Game.Stage(0);Close(l);Saves.Flush();
@@ -108,7 +109,7 @@ static partial class Host
             Console.WriteLine($"Restored {g.CoarseState(0)} / {g.CoarseState(2)} / {g.CoarseState(1)} in {sw.Elapsed.TotalSeconds:F1} s wall, {world.Tick} ticks; graph {Nav.GraphNodes} nodes; collision tiles {Nav.Resident}");
         }else Console.WriteLine("Seeded "+id.ToString("N")+" at "+again.P.X.ToString("F1")+","+again.P.Z.ToString("F1"));
         Close(again);Saves.Flush();
-        if(!seed){Ws2Checks();Ws3Checks();}
+        if(!seed){Ws2Checks();Ws3Checks();FoundationChecks();}
     }
     // WS2 checks on the real loop: nearest-walkable snapping, open land and the
     // unchanged ferry gate, run energy, roaming bounds, pursuit, auto-retaliate,
@@ -189,7 +190,7 @@ static partial class Host
         // 7. Pursuit: attack, then walk away; the boar follows and keeps striking.
         q.Game.HostProofHeal();
         Q.Receive(world,new(++seq+Q.Ack,"attack","wild_boar",0,0));
-        int w2=0;while(Encounters.Shown(wb)==Data.enemies[wb].health&&w2++<600)Frame(true);
+        int w2=0;while(Encounters.Shown(wb)==Encounters.MaxHealth(Data.enemies[wb])&&w2++<600)Frame(true);
         Ok(Encounters.TargetOf(wb)==q&&Encounters.ModeOf(wb)==Encounters.Mode.Chase,"attacked passive boar locks onto its attacker");
         var bp=Encounters.Pos(wb);float ang=MathF.Atan2(q.Z-bp.z,q.X-bp.x);
         (float x,float z) away=(sp.x+MathF.Cos(ang)*(Encounters.MaxRange(wb)-3),sp.z+MathF.Sin(ang)*(Encounters.MaxRange(wb)-3));
@@ -211,7 +212,7 @@ static partial class Host
         bool returned=false;int tl=0;
         for(;tl<900&&!(returned&&Encounters.ModeOf(wb)==Encounters.Mode.Idle);tl++){Frame(true);if(Encounters.ModeOf(wb)==Encounters.Mode.Return)returned=true;}
         var hp=Encounters.Shown(wb);var hb=Encounters.Pos(wb);
-        Ok(returned&&Encounters.ModeOf(wb)==Encounters.Mode.Idle&&hp==Data.enemies[wb].health&&MathF.Abs(hb.x-sp.x)+MathF.Abs(hb.z-sp.z)<.5f,$"leash: boar gives up beyond {Encounters.MaxRange(wb)} m, walks home and recovers ({hp}/{Data.enemies[wb].health}) in {tl} ticks");
+        Ok(returned&&Encounters.ModeOf(wb)==Encounters.Mode.Idle&&hp==Encounters.MaxHealth(Data.enemies[wb])&&MathF.Abs(hb.x-sp.x)+MathF.Abs(hb.z-sp.z)<.5f,$"leash: boar gives up beyond {Encounters.MaxRange(wb)} m, walks home and recovers ({hp}/{Encounters.MaxHealth(Data.enemies[wb])}) in {tl} ticks");
         Ok(Data.enemies.Select((e,i)=>(e,i)).Where(t=>Encounters.RoleOf(t.e)==Encounters.Role.Defensive).All(t=>Encounters.MaxRange(t.i)<=t.e.leash+1),"defensive enemies leash short");
         // 9. Combat sanity over the whole proof: misses happen, hits dominate at these levels.
         double miss=Encounters.PlayerSwings==0?0:Encounters.PlayerMisses/(double)Encounters.PlayerSwings;
