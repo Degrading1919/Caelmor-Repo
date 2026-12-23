@@ -441,3 +441,16 @@ Steps 1–9 deliver the tutorial-critical foundation in **about 3–4 weeks**; R
 | D14 | The name "Vitality" | Your choice; "Vitality" is recommended |
 
 *RuneScape sources consulted on 23 December 2026: oldschool.runescape.wiki pages Combat_level, Hitpoints, Combat_triangle, Combat_Options, Maximum_melee_hit, Attack_speed, Runes, Grave, Bank; plus the audit's sources (Items_Kept_on_Death, Quest_points, Quest_experience_rewards) and the workstream 2 research (`CODE/Prototypes/Lowmark/Evidence/ws2/research.md`). The worked-example numbers were computed from the formulas in §1.4.*
+
+## 10. Director rulings (23 December 2026, 20:16 UTC)
+
+Approved as proposed: **D1–D4, D6–D8 and D14** ("Vitality"). Combat formula constants and individual rewards remain subject to playtesting and calibration.
+
+- **D5** — combat XP and stance architecture approved. Validate progression under realistic training choices: Defence will not necessarily equal the offensive skill, and Vitality must remain fully trainable by a player specialising in one discipline. Correct the tutorial XP ledger, particularly the first-fight level-up calculation.
+- **D9** — bounded player magic and the introductory Emberholt-trained practitioner approved in principle. Casting materials must be reasonably accessible and Magic economically viable alongside Melee and Ranged.
+- **D10** — staged Magic implementation approved. Water is **not** permanently restricted to support and earth magic is **not** excluded; those need a dedicated elemental magic design review.
+- **D11** — amend canon only to reflect the decisions approved here; preserve established regional histories, cultural attitudes and restrictions.
+- **D12** — recoverable item loss, private recovery packs, retention of three valuable items and tutorial protection approved. Repeated deaths, disconnections, equipment, stacked items and recovery transactions must not cause duplication or permanent loss.
+- **D13** — the necessary save-schema changes approved. Back up existing saves before incompatible changes, and resolve the content-identity problem so ordinary content and dialogue edits no longer invalidate saves.
+
+General: preserve legitimate environmental leashes without letting players exploit unreachable enemies; combat stays solo-completable; the triangle gives soft advantages, not hard counters; schema-first development, reuse established systems, and validate balance through actual gameplay, not only worked examples.
