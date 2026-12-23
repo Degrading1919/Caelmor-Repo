@@ -270,3 +270,116 @@ export function trough(k, x, y, z, a = 0, len = 2.2) {
  k.quad('plain', [-len / 2 + .12, .5, -.3], [len / 2 - .12, .5, -.3], [len / 2 - .12, .5, .3], [-len / 2 + .12, .5, .3], col(0x3e5550), col(0x4a6260));
  k.pop();
 }
+
+// ---- Household goods and flood furniture (2026-12 consolidation of the
+// Brookhollow prop kit). Same conventions: local (x, y, z), yaw a, metres.
+export const woods = [0x6f5139, 0x8a6a48, 0x5b4330, 0x9d7a52];
+export const cloths = [0xb7a585, 0x8f4d3a, 0x5d6d73, 0xd8cdb2, 0x7b6b49, 0x6c5a7a, 0x9a7b4f];
+// Barrel on its side, rolling axis along local X.
+export function barrelLying(k, x, y, z, s = 1, a = 0, tone = 0x7a5a3e) {
+ at(k, x, y + .3 * s, z, a, () => {k.push(-.43 * s, 0, 0, 0, 0, -PI / 2); barrel(k, 0, 0, 0, s, 0, tone); k.pop()});
+}
+// Ladder-back chair; fallen lays it on its back.
+export function chair(k, x, y, z, a = 0, {tone = 0x7b5a3a, fallen = false} = {}) {
+ at(k, x, y, z, a, () => {
+  if (fallen) k.push(0, .24, 0, 0, -PI / 2 + .1);
+  const t = k.tone(tone, .1);
+  for (const px of [-.2, .2]) for (const pz of [-.2, .2]) k.span('oak', [px, 0, pz], [px, .45, pz], .024, .022, t, 5);
+  k.box('oak', 0, .46, 0, .48, .05, .48, t);
+  for (const px of [-.2, .2]) k.span('oak', [px, .46, -.22], [px * .95, .98, -.25], .024, .02, t, 5);
+  for (const h of [.66, .8, .92]) k.box('oak', 0, h, -.24, .4, .06, .03, t);
+  if (fallen) k.pop();
+ });
+}
+// Kitchen table, or set upside down on a heap.
+export function table(k, x, y, z, a = 0, {upside = false, tone = 0x6f5139, len = 1.5} = {}) {
+ at(k, x, y, z, a, () => {
+  const t = k.tone(tone, .08), top = upside ? .03 : .72;
+  k.box('oak', 0, top + .03, 0, len, .06, .85, t);
+  for (const px of [-len / 2 + .1, len / 2 - .1]) for (const pz of [-.35, .35]) k.span('oak', [px, upside ? .06 : 0, pz], [px, upside ? .78 : .72, pz], .035, .032, t, 5);
+ });
+}
+// Iron-bound clothes chest.
+export function chest(k, x, y, z, a = 0, tone = 0x84482e) {
+ at(k, x, y, z, a, () => {
+  k.box('oak', 0, .25, 0, .95, .5, .56, k.tone(tone, .06)); k.box('oak', 0, .57, 0, .97, .14, .58, col(tone, 1.1));
+  for (const px of [-.32, .32]) k.box('iron', px, .32, 0, .05, .66, .6, col(C.iron));
+ });
+}
+// Rolled bedding tied with cord, axis along local X.
+export function bedroll(k, x, y, z, a = 0, {tone = 0xb7a585, len = .9, r = .17} = {}) {
+ at(k, x, y, z, a, () => {
+  k.span('plain', [-len / 2, r, 0], [len / 2, r, 0], r, r, col(tone), 9);
+  for (const s of [-.3, .3]) k.span('plain', [s * len - .012, r, 0], [s * len + .012, r, 0], r + .012, r + .012, col(0x5a4632), 9);
+ });
+}
+// A cloth bundle knotted at the top.
+export function bundle(k, x, y, z, a = 0, {tone = 0x8f4d3a, s = 1} = {}) {
+ at(k, x, y, z, a, () => {
+  k.lathe('plain', 0, 0, 0, [[0, .26 * s], [.12 * s, .31 * s], [.26 * s, .25 * s], [.34 * s, .1 * s], [.4 * s, .06 * s], [.46 * s, .09 * s], [.5 * s, 0]], 9, col(tone), .1);
+ });
+}
+// Sandbag wall: n bags in the bottom row, stepping in by one each row.
+export function sandbags(k, x, y, z, a = 0, n = 5, rows = 2) {
+ at(k, x, y, z, a, () => {
+  for (let row = 0; row < rows; row++) for (let i = 0; i < n - row; i++) {
+   const px = (i - (n - row - 1) / 2) * .52 + k.j(.03);
+   k.lathe('straw', px, row * .19, k.j(.03), [[0, .14], [.05, .2], [.15, .2], [.2, .12], [.21, 0]], 8, k.tone(0x9d8a62, .1), .1);
+  }
+ });
+}
+// Three-legged fire basket; returns the flame foot [x, y, z] in the Mesher's frame.
+export function brazier(k, x, y, z, a = 0) {
+ let out;
+ at(k, x, y, z, a, () => {
+  for (let i = 0; i < 3; i++) {const t = tau * i / 3; k.span('iron', [.42 * cos(t), 0, .42 * sin(t)], [.3 * cos(t), .62, .3 * sin(t)], .025, .022, col(0x2e2a28), 4)}
+  k.lathe('iron', 0, .56, 0, [[0, .24], [.28, .38], [.3, .4], [.3, .36]], 10, col(0x3a3330), .12);
+  k.lathe('fire', 0, .78, 0, [[0, .3], [.06, .26], [.09, 0]], 10, col(0xff7a2a));
+  for (let i = 0; i < 5; i++) {const t = k.r() * tau; k.span('oak', [.2 * cos(t), .82, .2 * sin(t)], [-.15 * cos(t), .95, -.15 * sin(t)], .035, .03, col(0x2a201a), 4)}
+  out = k.P(0, .84, 0);
+ });
+ return out;
+}
+// Flat-bottomed skiff, bow along local +X, waterline at y.
+export function skiff(k, x, y, z, a = 0, {len = 3.6, beam = .62, tone = 0x6b5640} = {}) {
+ at(k, x, y, z, a, () => {
+  const pt = (i, s, t) => {const u = (i / 8 - .5) * len, taper = 1 - abs(i / 8 - .5) ** 2.2 * 1.6, e = beam * taper * (.82 + .18 * t); return [u, -.14 + t * .42 + .1 * (i / 8 - .5) ** 2 * 4, s * e]};
+  for (let i = 0; i < 8; i++) {
+   for (const s of sides) {const c = col(i % 2 ? tone : 0x5d4a37, .9 + k.r() * .2); k.quad('oak', pt(i, s, 0), pt(i + 1, s, 0), pt(i + 1, s, 1), pt(i, s, 1), c, c); k.span('oak', pt(i, s, 1), pt(i + 1, s, 1), .035, .035, col(0x8a6a48), 4)}
+   k.quad('oak', pt(i, -1, .05), pt(i, 1, .05), pt(i + 1, 1, .05), pt(i + 1, -1, .05), col(0x4b3a2a), col(0x4b3a2a));
+   if (i === 2 || i === 5) k.span('oak', pt(i, -1, .7), pt(i, 1, .7), .05, .05, col(0x8a6a48), 4);
+  }
+ });
+}
+// Lantern on a post with an arm toward local +X; returns the lamp [x, y, z].
+export function lanternPost(k, x, y, z, a = 0, {h = 2.6, arm = .55} = {}) {
+ let out;
+ at(k, x, y, z, a, () => {
+  k.span('oak', [0, -.1, 0], [0, h, 0], .07, .06, col(0x4b3a2a), 6);
+  k.span('iron', [0, h - .08, 0], [arm, h - .08, 0], .03, .03, col(0x2e2a28), 4);
+  k.span('iron', [0, h - .5, 0], [arm * .7, h - .1, 0], .018, .018, col(0x2e2a28), 3);
+  k.lathe('iron', arm, h - .3, 0, [[0, .1], [.05, .1], [.08, .06]], 6, col(C.iron));
+  k.lathe('glow', arm, h - .52, 0, [[0, .075], [.22, .08]], 6, col(0xffc070));
+  k.lathe('iron', arm, h - .56, 0, [[0, .09], [.04, .09], [.05, 0]], 6, col(C.iron));
+  out = k.P(arm, h - .42, 0);
+ });
+ return out;
+}
+// Flood boards slotted across a doorway (local X across the door, Z out of the wall).
+export function floodBoards(k, x, y, z, a = 0, {w = 1.1, n = 3, tone = 0x5b4330} = {}) {
+ at(k, x, y, z, a, () => {
+  for (const s of sides) k.box('oak', s * (w / 2 + .05), n * .1 + .05, 0, .08, n * .2 + .2, .14, col(0x3b2a20));
+  for (let i = 0; i < n; i++) k.box('oak', k.j(.02), .1 + i * .2, .03, w, .19, .05, k.tone(tone, .12));
+  k.box('plain', 0, n * .2 + .02, .06, w * .9, .03, .02, col(0xe8e0cc, .9));
+ });
+}
+// Washing line between two local points on forked props, with hung cloths.
+export function washingLine(k, a, b, {n = 5, tones = cloths, sag = .25} = {}) {
+ for (const p of [a, b]) {k.span('oak', [p[0], 0, p[2]], [p[0], p[1] + .1, p[2]], .04, .035, col(0x6f5338), 5); k.span('oak', [p[0], p[1], p[2]], [p[0] + .12, p[1] + .22, p[2]], .02, .02, col(0x6f5338), 3)}
+ k.rope('plain', a, b, sag, .01, col(0xd8c9a2), 10, 3);
+ for (let i = 0; i < n; i++) {
+  const t = (i + .5) / n, p = [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t - sag * 4 * t * (1 - t), a[2] + (b[2] - a[2]) * t];
+  const L = Math.hypot(b[0] - a[0], b[2] - a[2]) || 1, dx = (b[0] - a[0]) / L, dz = (b[2] - a[2]) / L, w = .22 + k.r() * .18, h = .45 + k.r() * .4, c = col(tones[(i * 3 + floor(k.r() * 7)) % tones.length]);
+  k.quad('plain', [p[0] - dx * w, p[1], p[2] - dz * w], [p[0] + dx * w, p[1], p[2] + dz * w], [p[0] + dx * w * .95, p[1] - h, p[2] + dz * w * .95 + .02], [p[0] - dx * w * .95, p[1] - h * 1.04, p[2] - dz * w * .95 + .02], c, col(tones[i % tones.length], .8));
+ }
+}

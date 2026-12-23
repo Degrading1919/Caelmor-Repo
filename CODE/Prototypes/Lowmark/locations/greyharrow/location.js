@@ -3,18 +3,21 @@
 // south) from layout.py's buildings and the plan in plan.js, with the shared
 // architecture and props kits. build() is a generator; residency slices it.
 import * as T from 'three';
-import {STREETS, SQUARE, QUAY, BASIN, JETTIES, BRIDGE, streetDist, squareDist, segDist, polyDist, inPoly, smooth, mix, noise, deckY} from './plan.js';
+import {STREETS, SQUARE, QUAY, BASIN, JETTIES, BRIDGE, plateauAt, rampart, lowDist, streetDist, squareDist, segDist, polyDist, inPoly, smooth, mix, noise, deckY} from './plan.js';
 import {lamps} from '../../kit/finishes.js';
 import {townBuildings, footprints} from './town.js';
 import {waterworks} from './water.js';
 import {bankWalk} from './bank.js';
 import {residents} from './people.js';
 import {square} from './square.js';
+import {shore} from '../../kit/shore.js';
+import {night as glassNight} from '../../kit/glass.js';
 
 const {abs, max, min, hypot, sin, cos, PI, floor} = Math;
 const C = k => new T.Color(k);
-const trodden = C(0x86704f), lane = C(0x7a6a52), yard = C(0x6f6c45), mud = C(0x5a4b3a), wetMud = C(0x3f3a31), plough = C(0x6b5440), turf = C(0x617236);
+const trodden = C(0x86704f), lane = C(0x7a6a52), yard = C(0x6f6c45), mud = C(0x5a4b3a), wetMud = C(0x3f3a31), plough = C(0x6b5440), turf = C(0x617236), bankTurf = C(0x5d6c34), earth = C(0x6a5440), bed = C(0x2c2a22);
 
+const DESIRE = [[[-17, 24.5], [-6, 22], [2, 23.5], [5.4, 12.5]], [[-6, 22], [-1, 29], [0, 36]], [[5.4, 12.5], [-2, 10.5], [-10.5, 11]], [[2, 23.5], [9, 24]]];
 export default function greyharrow(ctx) {
  const {frame: F, def, world, rng, atmosphere} = ctx;
  const {plateau, quay} = def.client;
@@ -30,6 +33,20 @@ export default function greyharrow(ctx) {
  const floors = [], ticks = [], lights = [], own = [];
  let group = null, present = () => {}, flags = new Set(), boxes = [];
  const feet = footprints(def.client.buildings);
+ // Fine bank skin and depth-edged water along the branch and in the dock basin.
+ const banks = shore(ctx, {area: def.area, band: 8, silt: .62, tone: .64, hue: [.92, 1, .96], inset: 4, extraBox: [5, 33, 59, 76], extra: (u, v) => polyDist(u, v, BASIN) < 1.2 || (abs(lowDist(u, v)) < 2.4 && v < 63), tint: bankTint});
+ // Banks: turf held by roots down to a dark wet line; raw earth only where the
+ // face is steep (the scoured Bank Walk face, the cut under the plateau).
+ function bankTint(x, z, h, c, k, ny) {
+  const [u, v] = L(x, z), n = noise(u * .9, v * .9);
+  const up = 1 - smooth(2.5, 5, k);
+  if (up <= 0) return;
+  c.lerp(bankTurf, up * smooth(-.2, 1.4, k) * (.72 + .2 * n));
+  c.lerp(earth, up * smooth(.86, .5, ny) * .85);
+  c.lerp(wetMud, (1 - smooth(-.2, .7, k + .25 * n)) * .8);
+  if (k < -.2) c.lerp(bed, min(1, -k * .5) * .7);
+ }
+ const shoreObjs = [];
 
  // ---- Terrain ---------------------------------------------------------------
  function townGrade(u, v, base, x, z) {
@@ -37,15 +54,25 @@ export default function greyharrow(ctx) {
   const r = world.river(x, z), k = r.d - r.half, town = r.side === townSide;
   let h = base;
   // Plateau, cut back steeply where it meets the river.
-  const e = max(abs(u + 5) - 62, abs(v - 5) - 52) + 1.6 * noise(u * .25, v * .25);
+  let e = max(abs(u + 5) - 62, abs(v - 5) - 52) + 1.2 * noise(u * .25, v * .25);
+  // The north gate's causeway: the scarp is drawn out into a ramp to the fields.
+  if (v < -44 && abs(u) < 8) e *= mix(.2, 1, smooth(4.5, 8, abs(u)));
   // Under the revetment (south face, west of the slip) the plateau stops at a wall.
   const walled = u > -66 && u < 7.5 && v > 30;
-  const wP = (1 - smooth(0, 5, e)) * (walled ? smooth(1.75, 2.2, k) : smooth(.3, 3.8, k));
+  const wP = (1 - smooth(0, 2.8, e)) * (walled ? smooth(1.75, 2.2, k) : smooth(.3, 3.8, k));
   if (wP > 0) {
-   let top = plateau + .04 * noise(u * .6, v * .6);
+   let top = plateauAt(u, v, plateau) + .04 * noise(u * .6, v * .6);
    const sd = streetDist(u, v);
    if (sd.d < 1.5) top -= .05 * smooth(-1.4, -.2, sd.d) * (1 - smooth(.2, 1.2, sd.d)) + .025 * (1 - smooth(-.5, .5, sd.d));
    h = mix(h, top, wP);
+  }
+  // Earthen rampart under the palisade, the ditch outside it.
+  {
+   const rp = rampart(u, v);
+   if (rp.f > 0 && abs(rp.d) < 9) {
+    const d = rp.d, crest = (1 - smooth(.9, 4.6, d)) * smooth(-1.4, -.2, d), ditch = 1 - smooth(.4, 2.1, abs(d + 3.8));
+    h += rp.f * (.95 * crest - 1.15 * ditch * (1 - smooth(0, 1, -rp.d - 7)));
+   }
   }
   // The Bank Walk stretch: a turf bank top with a steep scoured face, falling to
   // the lower household's mud landing behind the holder.
@@ -55,7 +82,10 @@ export default function greyharrow(ctx) {
    if (w > 0) {
     const low = smooth(54, 60, t) * (1 - smooth(70, 79, t)), lvl = r.level;
     const top = mix(mix(3.95, 4.3, smooth(10, 28, t)), 3.28, low) + .1 * noise(u * .4, v * .4) + .25 * smooth(14, 30, k);
-    const face = mix(smooth(.1, 2.2, k), smooth(-.4, 8, k), low);
+    // Beside the jam the scour has slumped the face into a long slope, so the
+    // crest sits back below the line from the bank path down to the water.
+    const slump = smooth(38, 46, t) * (1 - smooth(56, 62, t));
+    const face = mix(mix(smooth(.1, 2.2, k), smooth(.2, 7.5, k) ** 1.4, slump), smooth(-.4, 8, k), low);
     // Scour hollow under the jam and the undercut bank beside it.
     const scour = smooth(44, 50, t) * (1 - smooth(55, 60, t)) * (1 - smooth(0, 2.2, k));
     const hb = lvl - .2 - .45 * scour + (top - lvl + .2) * face;
@@ -91,7 +121,7 @@ export default function greyharrow(ctx) {
   const frame = F.group('Greyharrow frame'); group.add(frame);
   const env = {ctx, F, frame, Hg, P, floors, ticks, lights, r, own, world, W, L, def, feet, boxes, plateau, quay, s0, townSide};
   env.add = (o, name) => {if (name) o.name = name; frame.add(o); own.push(o); return o};
-  yield;
+  yield* banks.build(o => {ctx.root.add(o); shoreObjs.push(o)}, floors);
   yield* streetsOverlay(env);
   yield* waterworks(env);
   yield* townBuildings(env);
@@ -132,7 +162,9 @@ export default function greyharrow(ctx) {
   const nu = Math.round((u1 - u0) / step), nv = Math.round((v1 - v0) / step);
   const pos = [], col = [], uv = [], idx = [];
   const mask = (u, v) => {
-   let d = squareDist(u, v);
+   // The setts stop 3.5 m short of the frontages: a trodden earth margin
+   // under the eaves, so the paved square reads smaller and lived on.
+   let d = squareDist(u, v) + 3.5;
    for (const st of STREETS) if (st.surface === 'setts') d = min(d, segDist(u, v, st.pts).d - st.half);
    d += .35 * noise(u * 1.7, v * 1.7);
    return 1 - smooth(-.9, .25, d);
@@ -140,7 +172,11 @@ export default function greyharrow(ctx) {
   for (let b = 0; b <= nv; b++) for (let a = 0; a <= nu; a++) {
    const u = u0 + a * step, v = v0 + b * step, m = mask(u, v);
    pos.push(u, Hg(u, v) + .03, v); uv.push(u / 3.4, v / 3.4);
-   const wear = .86 + .14 * noise(u * .5, v * .5);
+   // Desire lines worn darker and smoother: gate to well, gate to the
+   // roster, well to the stalls, round the market cross.
+   let wp = 9;
+   for (const pth of DESIRE) wp = min(wp, segDist(u, v, pth).d);
+   const wear = (.86 + .14 * noise(u * .5, v * .5)) * (1 - .2 * (1 - smooth(.3, 2.2, wp + .6 * noise(u * 1.3, v * 1.3))));
    col.push(wear, wear, wear * .98, m);
   }
   for (let b = 0; b < nv; b++) for (let a = 0; a < nu; a++) {
@@ -158,13 +194,14 @@ export default function greyharrow(ctx) {
 
  // ---- Hooks ---------------------------------------------------------------
  const lensPoint = new T.Vector3();
+
  return {
   floors, lights, build,
   spots: SPOTS.map(([label, u, v, text, plate]) => [label, ...W(u, v), text, plate]),
   overview: (() => {const [x, z] = W(-6, 22); return [x, 4.5, z, 92, .8 - F.a, 40, 45]})(),
   // Clear, cool plateau air above the river haze. Location climate.
   climate: 'plateau', reach: 110,
-  update(t, dt, focus, cam) {for (const f of ticks) f(t, dt, focus, cam); lamps(atmosphere.night)},
+  update(t, dt, focus, cam) {for (const f of ticks) f(t, dt, focus, cam); lamps(atmosphere.night); glassNight(atmosphere.night)},
   lens(focus, cam) {
    if (!group) return;
    const [fu, fv] = L(focus.x, focus.z), [cu, cv] = L(cam.position.x, cam.position.z);
@@ -174,12 +211,15 @@ export default function greyharrow(ctx) {
     for (let n = 1; n <= 25; n++) {
      const k = n * .04, x = fu + (cu - fu) * k, z = fv + (cv - fv) * k, y = focus.y + (cam.position.y - focus.y) * k;
      const du = x - u, dv = z - v, lx = du * c - dv * s, lz = du * s + dv * c;
-     if (abs(lx) < hw + .6 && abs(lz) < hd + .6 && y < top) {limit = min(limit, max(.2, k - .08)); break}
+     // Keep the camera clear of walls: the margin grows to 2 m at the camera end.
+     const pad = .6 + 1.4 * k;
+     if (abs(lx) < hw + pad && abs(lz) < hd + pad && y < top) {limit = min(limit, max(.2, k - .08)); break}
     }
    }
    if (limit < 1) {lensPoint.copy(focus); cam.position.lerp(lensPoint, 1 - limit)}
   },
-  dispose() {for (const o of own) o.traverse(m => m.geometry?.dispose()); own.length = 0; ticks.length = 0; floors.length = 0; boxes.length = 0; lights.length = 0; group = null},
+  surface: banks.surface, ownsWater: banks.ownsWater,
+  dispose() {for (const o of shoreObjs) {o.removeFromParent(); o.geometry.dispose()} shoreObjs.length = 0; for (const o of own) o.traverse(m => m.geometry?.dispose()); own.length = 0; ticks.length = 0; floors.length = 0; boxes.length = 0; lights.length = 0; group = null},
   grade(x, z, base) {const [u, v] = L(x, z); return townGrade(u, v, base, x, z)},
   seat(x, z) {
    const [u, v] = L(x, z);
@@ -192,11 +232,12 @@ export default function greyharrow(ctx) {
    if (abs(u) > 140 || v < -110 || v > 165) return;
    bankFrame();
    const n = noise(u * .7, v * .7);
-   const onPlateau = h > plateau - .25 && abs(u + 5) < 66 && v < 58;
+   const onPlateau = h > plateau - .25 && abs(u + 5) < 66 && v < 58 && v > -45;
    if (onPlateau) {
     const sd = streetDist(u, v);
     out.lerp(yard, .42 + .18 * n);
     if (sd.d < 2.5) out.lerp(sd.surface === 'setts' ? lane : trodden, (1 - smooth(-1.2, 2.5, sd.d + .7 * n)) * .92);
+    {const qd = squareDist(u, v); if (qd < 1) out.lerp(trodden, .75 * (1 - smooth(-1, 1, qd + .8 * n)))}
     const f = inBuilding(u, v, 1.4);
     if (f) out.lerp(lane, .45).multiplyScalar(.82);
     // Paths worn to doors and wells, trodden ground round the gate.

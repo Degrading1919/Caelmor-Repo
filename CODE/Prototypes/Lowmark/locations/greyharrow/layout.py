@@ -70,6 +70,66 @@ def bank(t, h):
     raise ValueError(t)
 
 
+def _branch_dist(u, v):
+    best = 1e9
+    for (a, b), (c, d) in zip(_BANK, _BANK[1:]):
+        x, y = c - a, d - b
+        L2 = x * x + y * y
+        t = max(0.0, min(1.0, ((u - a) * x + (v - b) * y) / L2)) if L2 else 0.0
+        best = min(best, math.hypot(u - a - x * t, v - b - y * t))
+    return best
+
+
+def _chain(pts, gap=None, step=1.6, half=.35):
+    out = []
+    for (a, b), (c, d) in zip(pts, pts[1:]):
+        L = math.hypot(c - a, d - b)
+        n = max(1, math.ceil(L / step))
+        for i in range(n):
+            t = (i + .5) / n
+            u, v = a + (c - a) * t, b + (d - b) * t
+            if gap and math.hypot(u - gap[0][0], v - gap[0][1]) < gap[1] + .6:
+                continue
+            hu = abs(c - a) / n / 2 + half
+            hv = abs(d - b) / n / 2 + half
+            out.append([round(u, 2), round(v, 2), round(hu, 2), round(hv, 2)])
+    return out
+
+
+def _revetment_blocks(half=7.2, k=2.15):
+    pts = []
+    u = -66.0
+    while u <= 7.5:
+        hi = None
+        if abs(u + 50) >= 2.7 and abs(u + 5.2) >= 1.3:
+            for vv in range(30, 92):
+                if _branch_dist(u, vv) - half < k:
+                    hi = float(vv)
+                    break
+        if hi is None:
+            pts.append(None)
+        else:
+            lo = hi - 1
+            for _ in range(22):
+                m = (lo + hi) / 2
+                if _branch_dist(u, m) - half > k:
+                    lo = m
+                else:
+                    hi = m
+            pts.append((u, lo))
+        u += .8
+    out, run = [], []
+    for p in pts + [None]:
+        if p is not None and len(run) < 3:
+            run.append(p)
+            continue
+        if run:
+            (u0, v0), (u1, v1) = run[0], run[-1]
+            out.append([round((u0 + u1) / 2 + .4, 2), round((v0 + v1) / 2 - .35, 2), round((u1 - u0) / 2 + .55, 2), round(abs(v1 - v0) / 2 + .35, 2)])
+        run = [p] if p is not None else []
+    return out
+
+
 def layout(L):
     frame = L.settlement_frame(3134, 751)
     _BANK[:] = [frame.uv(*p) for p in L.branch_line()]
@@ -99,6 +159,20 @@ def layout(L):
         blocks.append([(a + b) / 2, -46, (b - a) / 2, .3])
     blocks.append([-55.6, 43.5, 1.6, 2.6]); blocks.append([-44.4, 43.5, 1.6, 2.6])   # gatehouse piers
     blocks.append([0, 45, 3.1, 3.1])                                                # tower
+    # West and east flank palisades on the rampart (the north front is above).
+    blocks.append([-65, -9.5, .35, 36.5]); blocks.append([57.5, -5, .8, 41.5])
+    blocks.append([3, 25.5, 1.5, 1.5])                                               # market cross
+    blocks.append([-65.25, 37.5, .45, 10.6])                                        # west flank to the revetment
+    # South-east run from the east flank round the dock quarter to the basin,
+    # open at the bank postern (44, 52.6) where the bank path leaves the town.
+    blocks += _chain([[57, 36.5], [50, 47], [42, 54.5], [38.6, 55.4]], gap=([44, 52.6], 1.7))
+    # Retaining wall between the upper town and the low dock quarter, open at
+    # the dock lane's cutting (u 22.4-29.6 on the v = 39 run).
+    blocks += [[8.0, 50, .45, 11], [15.0, 39.45, 7.5, .45], [31.3, 39.45, 1.75, .45], [34, 37.8, 1.05, 1.2], [46, 36.95, 11, .45]]
+    # Crenellated breastwork on the river face, along the revetment line (the
+    # client finds the same line: 2.15 m back from the branch's water edge),
+    # open at the bridge and the water stair below the tower.
+    blocks += _revetment_blocks()
     jam = bank(52, 6.8)
     return dict(
         id='greyharrow', name='Greyharrow', frame=L.settlement_frame(3134, 751).json(),
@@ -123,6 +197,6 @@ def layout(L):
         shared=['BW_cut_jam', 'BW_leaner_notch', 'BW_leaner_back'],
         waypoints=[[[-50, 77], [-50, 61], [-50, 46], [-50, 39], [-40, 35], [-28, 29.5], [-16, 24], [0, 22]],
                    [[0, 22], [2, 8], [2, -4], [2, -14], [1, -30], [0, -44], [0, -52]],
-                   [[0, 22], [14, 34], [30, 37], bank(20, 20), bank(40, 17), bank(60, 15), bank(74, 18)]],
+                   [[0, 22], [10, 34], [18, 36.5], [26, 39], [31, 44], [40, 49.5], [44, 52.6], [47, 55], bank(20, 20), bank(40, 17), bank(60, 15), bank(74, 18)]],
         gates={'road': [-50, 77]},
         client=dict(buildings=BUILDINGS, bank=dict(origin=[19, 76], dir=[60, 55]), plateau=4.45, quay=3.75))

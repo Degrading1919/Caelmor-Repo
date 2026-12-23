@@ -2,10 +2,13 @@
 // revetment under the town, the quay, the dock basin with its two jetties and
 // slip, and the winter boom across the dock mouth holding rotten ice.
 import * as T from 'three';
-import {Mesher, col} from '../../kit/mesher.js';
+import {col} from '../../kit/mesher.js';
+import {mesher} from '../../kit/glass.js';
 import {C} from '../../kit/masonry.js';
-import {barrel, crate, sack, boat, floe, poleRack, ladder, netRack, lantern, stake} from '../../kit/props.js';
-import {BRIDGE, QUAY, BASIN, JETTIES, deckY, polyDist, inPoly, segDist, smooth, noise} from './plan.js';
+import {barrel, crate, sack, boat, poleRack, ladder, netRack, lantern, stake} from '../../kit/props.js';
+import {toned} from '../../kit/shore.js';
+import {contactFoam, wrack} from '../../kit/water.js';
+import {BRIDGE, QUAY, BASIN, JETTIES, RISE, deckY, polyDist, inPoly, segDist, smooth, noise} from './plan.js';
 
 const {sin, cos, PI, abs, max, min, hypot, floor, atan2} = Math, sides = [-1, 1];
 export const REVET = {u0: -66, u1: 7.5, k: 2.15};
@@ -17,7 +20,7 @@ export function* waterworks(env) {
 
  // ---- Bridge ---------------------------------------------------------------
  {
-  const k = new Mesher(71), {u, v0, v1, half} = BRIDGE, wood = 0x6d5440, dark = 0x45362a;
+  const k = mesher(71), {u, v0, v1, half} = BRIDGE, wood = 0x6d5440, dark = 0x45362a;
   const bed = vv => min(Hg(u, vv), level - .5);
   // Stone abutments with wing walls.
   for (const [a, b, end] of [[v0 - .2, 53, 'n'], [71.5, v1 + .4, 's']]) {
@@ -89,11 +92,14 @@ export function* waterworks(env) {
 
  // ---- Revetment under the town's south face ------------------------------------
  {
-  const k = new Mesher(72), pts = [];
+  const k = mesher(72), pts = [];
   for (let u = REVET.u0; u <= REVET.u1; u += .8) {
    if (abs(u - BRIDGE.u) < BRIDGE.half + 1.2) {pts.push(null); continue}
-   let lo = 30, hi = 82;
-   if (riverK(u, hi).k > REVET.k) {pts.push(null); continue}
+   // Walk south from the town until the bank is within REVET.k of the water.
+   let hi = null;
+   for (let vv = 30; vv < 92; vv += 1) if (riverK(u, vv).k < REVET.k) {hi = vv; break}
+   if (hi === null) {pts.push(null); continue}
+   let lo = hi - 1;
    for (let i = 0; i < 22; i++) {const m = (lo + hi) / 2; if (riverK(u, m).k > REVET.k) lo = m; else hi = m}
    pts.push([u, lo]);
   }
@@ -105,19 +111,32 @@ export function* waterworks(env) {
    k.push(a[0], 0, a[1], -ang);
    k.plane('stone', 0, foot, L + .02, top, 0, col(0x56514a), col(0xaaa293), 2.4, ou);
    k.box('ashlar', L / 2, top + .1, -.25, L + .04, .2, .6, col(0xb1a999, 1 + k.j(.05)), {uv: 'unit'});
+   // Crenellated breastwork on the river face: the town's wall where the
+   // plateau meets the branch. Merlons every other 0.8 m bay, an ashlar cap.
+   const merlon = floor(ou / .8 + .5) % 3 !== 2, pt = top + .2, ph = .78 + (merlon ? .62 : 0), stairGap = abs(a[0] + L / 2 + 5.2) < 1.3;
+   if (!stairGap) k.box('stone', L / 2, pt + ph / 2, -.32, L + .03, ph, .46, col(0xaea697, 1 + k.j(.05)), {uv: 2.4});
+   if (!stairGap) k.box('ashlar', L / 2, pt + ph + .05, -.32, L + .05, .1, .54, col(0xbcb4a4, 1 + k.j(.04)), {uv: 'unit'});
    k.quad('plain', [0, level - .02, .01], [L + .02, level - .02, .01], [L + .02, level + .55, .01], [0, level + .55, .01], col(0x231f19), col(0x3a352d));
    k.pop(); ou += L;
    if (i % 11 === 0) {const [x, z] = b; k.span('iron', [x, top - .5, z + .05], [x, top - .2, z + .25], .03, .03, col(C.iron), 4); k.lathe('iron', x, top - .62, z + .3, [[0, .09], [.03, .1], [.05, .08], [.06, 0]], 8, col(C.iron))}
   }
-  // Water stair down from the tower terrace.
-  for (let i = 0; i < 9; i++) {const v = 58.6 + i * .42, y = plateau - .2 - i * .2; k.box('ashlar', -5.2, y, v, 1.6, .2, .44, col(0xb2aa9a, 1 + k.j(.05)), {uv: 'unit'})}
+  // Water stair: from a landing in the breastwork's gap below the tower, down
+  // the face of the revetment to the water, one flight along the wall.
+  {
+   const topY = Hg(-4.8, 57.2), n = Math.max(4, Math.ceil((topY - level - .15) / .2));
+   for (let i = 0; i < n; i++) {
+    const u = -4.8 - i * .34, v = 59.75 + (u + 4.8) * .165, y = topY - .1 - i * (topY - level - .1) / n;
+    k.box('ashlar', u, y - .3, v, .36, .6, 1.3, col(0xb2aa9a, 1 + k.j(.05)), {uv: 'unit'});
+   }
+   k.box('ashlar', -4.8, topY - .12, 58.9, 1.8, .24, 1.6, col(0xb7af9f), {uv: 'unit'});
+  }
   add(k.build('Greyharrow revetment'));
  }
  yield;
 
  // ---- Quay, basin walls, slip and steps ---------------------------------------
  {
-  const k = new Mesher(73);
+  const k = mesher(73);
   // Flagstones.
   for (let v = QUAY.v0 + 1.25; v < QUAY.v1 - .05; v += .74) for (let u = QUAY.u0; u < QUAY.u1; u += 1.02) {
    const o = floor((v - QUAY.v0 - 1.2) / .74) % 2 ? .5 : 0, a = u + o * .9, w = min(.98, QUAY.u1 - a), d = min(.7, QUAY.v1 - v);
@@ -132,7 +151,7 @@ export function* waterworks(env) {
   let u = QUAY.u0;
   const cut = steps.map(([w, c]) => [c - w / 2, c + w / 2]).sort((a, b) => a[0] - b[0]);
   for (const [a, b] of [...cut, [QUAY.u1, QUAY.u1]]) {
-   if (a > u) {k.push(u, 0, back, 0); k.plane('stone', 0, quay - .05, a - u, plateau + .3, 0, col(0x8f877a), col(0xb0a899), 2.4, u); k.pop(); k.box('ashlar', (u + a) / 2, plateau + .28, back - .2, a - u, .16, .44, col(0xb7af9f), {uv: 'unit'})}
+   if (a > u) {k.push(u, 0, back, 0); k.plane('stone', 0, quay - .05, a - u, Hg((u + a) / 2, back - 1.4) + .3, 0, col(0x8f877a), col(0xb0a899), 2.4, u); k.pop(); k.box('ashlar', (u + a) / 2, Hg((u + a) / 2, back - 1.4) + .28, back - .2, a - u, .16, .44, col(0xb7af9f), {uv: 'unit'})}
    u = b;
   }
   for (const [w, c] of steps) for (let i = 0; i < 4; i++) k.box('ashlar', c, quay + (i + 1) * .175 - .09, back - .2 - i * .32, w, .18, .36 + i * 0, col(0xb3ab9b, 1 + k.j(.05)), {uv: 'unit'});
@@ -173,29 +192,31 @@ export function* waterworks(env) {
 
  // ---- Basin water ------------------------------------------------------------
  {
-  const pos = [], uv = [], idx = [], step = .8;
+  const pos = [], uv = [], idx = [], step = .5;
   const [u0, u1, v0, v1] = [10, 40, 54, 77];
   const nu = Math.ceil((u1 - u0) / step), nv = Math.ceil((v1 - v0) / step), id = new Map();
   const vert = (a, b) => {
    const key = a + ',' + b; if (id.has(key)) return id.get(key);
-   const u = u0 + a * step, v = v0 + b * step, bd = polyDist(u, v, BASIN), rk = riverK(u, v).k;
-   pos.push(u, level, v); uv.push(rk < 3 ? 3 : max(0, min(3, -bd * 1.6 + .25)), 0);
+   // Edge from real depth, as along the branch, so the basin's shore is soft.
+   const u = u0 + a * step, v = v0 + b * step;
+   pos.push(u, level, v); uv.push(max(0, min(3, (level - Hg(u, v)) * 2.4)), 0);
    id.set(key, pos.length / 3 - 1); return pos.length / 3 - 1;
   };
   for (let b = 0; b < nv; b++) for (let a = 0; a < nu; a++) {
    const u = u0 + (a + .5) * step, v = v0 + (b + .5) * step;
-   if (polyDist(u, v, BASIN) > .5 || riverK(u, v).k < .4) continue;
+   if (polyDist(u, v, BASIN) > .5 || riverK(u, v).k < 3.3) continue;
    const p = vert(a, b), q = vert(a + 1, b), r = vert(a + 1, b + 1), s = vert(a, b + 1);
    idx.push(p, s, q, q, s, r);
   }
   const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(pos, 3)); g.setAttribute('uv', new T.Float32BufferAttribute(uv, 2)); g.setIndex(idx); g.computeBoundingSphere();
-  const o = new T.Mesh(g, env.ctx.water(.5)); o.renderOrder = 1; add(o, 'Greyharrow dock basin water');
+  const o = new T.Mesh(g, toned(env.ctx.water(.62), .64, [.92, 1, .96])); o.renderOrder = 1; add(o, 'Greyharrow dock basin water');
  }
  yield;
 
- // ---- Jetties, boats, boom and ice ---------------------------------------------
+ // ---- Jetties, boats, boom and foam --------------------------------------------
  {
-  const k = new Mesher(74), dark = 0x4a3a2c;
+  const foamAt = [];
+  const k = mesher(74), dark = 0x4a3a2c;
   for (const [n, j] of JETTIES.entries()) {
    const {u, v0, v1, half} = j, y = quay + .06;
    for (let v = v0 + 1.5; v <= v1; v += 2.1) for (const s of sides) {
@@ -219,7 +240,7 @@ export function* waterworks(env) {
   lights.push({position: new T.Vector3(lx, quay + 1.6, lz), color: 0xffa04c, intensity: 1.5, distance: 8, night: true});
   // Boats: two moored in the basin, one drawn up on the slip, a punt at the Coombe jetty.
   const bob = [];
-  const moor = (u, v, a, opts) => {const b = new Mesher(Math.round(u * 13 + v)); boat(b, 0, 0, 0, 0, opts); const g = b.build('Greyharrow boat'); g.position.set(u, level - .32, v); g.rotation.y = a; add(g); bob.push([g, u + v]); return g};
+  const moor = (u, v, a, opts) => {const b = mesher(Math.round(u * 13 + v)); boat(b, 0, 0, 0, 0, opts); const g = b.build('Greyharrow boat'); g.position.set(u, level - .32, v); g.rotation.y = a; add(g); bob.push([g, u + v]); return g};
   moor(23.4, 60.2, .06, {len: 4.4, cargo: kk => {barrel(kk, 0, .15, .6, .8); crate(kk, 0, .15, -.6, .6, .4, .45)}});
   moor(28.7, 61.5, -.08, {len: 3.9, tone: 0x5d6a6a});
   moor(33.4, 58.4, .02, {len: 3.2, beam: 1.05, tone: 0x5a4a3c, oars: false});
@@ -248,17 +269,21 @@ export function* waterworks(env) {
   for (let i = 1; i < logs.length; i++) k.rope('iron', [logs[i - 1][1][0], level + .12, logs[i - 1][1][1]], [logs[i][0][0], level + .12, logs[i][0][1]], .06, .025, col(C.iron), 3, 4);
   k.rope('iron', [A[0], Hg(...A) + .9, A[1]], [logs[0][0][0], level + .12, logs[0][0][1]], .1, .03, col(C.iron), 4, 4);
   k.rope('iron', [B[0], Hg(...B) + .9, B[1]], [logs[n - 1][1][0], level + .12, logs[n - 1][1][1]], .1, .03, col(C.iron), 4, 4);
-  // Rotten ice packed against the boom on the basin side; a few floes loose.
-  const ice = new Mesher(75);
-  for (let i = 0; i < 46; i++) {
-   const t = (i + ice.r()) / 46, back = ice.r() ** 1.6 * 5.5;
-   const bx = A[0] + (B[0] - A[0]) * t, bz = A[1] + (B[1] - A[1]) * t - .9 * sin(PI * t) * .9 - .6 - back;
-   if (polyDist(bx, bz, BASIN) > -.4) continue;
-   floe(ice, bx + ice.j(.4), level - .02, bz, .55 + ice.r() * .7 - back * .05, ice.r() * 6);
+  // Contact foam only where water meets something: boom logs, wrack caught on
+  // the basin side of the boom, jetty piles, moored hulls, the quay toe and the
+  // bridge bents (kit/water.js contactFoam; soft shader noise, no sheets).
+  const wr = mesher(75);
+  for (const [t, sd] of [[.22, 3], [.5, 7], [.78, 11]]) {
+   const bx = A[0] + (B[0] - A[0]) * t, bz = A[1] + (B[1] - A[1]) * t - .9 * .9 * sin(PI * t) - .55;
+   foamAt.push(wrack(wr, bx, level, bz, Math.atan2(B[1] - A[1], B[0] - A[0]) * -1 + PI, {r: .8 + .3 * (sd % 3) / 2, seed: sd, basket: sd === 7}));
   }
-  for (const [x, z] of [[18, 66.5], [25.5, 65.6], [36, 60.5], [21, 57.5]]) floe(ice, x, level - .03, z, .5, ice.r() * 6);
-  const iceG = ice.build('Greyharrow rotten ice'); add(iceG);
-  ticks.push(t => {iceG.position.y = .015 * sin(t * .8)});
+  for (const [p0, p1] of logs) {const dx = p1[0] - p0[0], dz = p1[1] - p0[1]; foamAt.push([(p0[0] + p1[0]) / 2, (p0[1] + p1[1]) / 2, hypot(dx, dz) / 2, .24, Math.atan2(-dz, dx), level, .85])}
+  for (const j of JETTIES) for (let v = j.v0 + 1.5; v <= j.v1; v += 2.1) for (const s2 of sides) if (polyDist(j.u, v, BASIN) < -.3) foamAt.push([j.u + s2 * (j.half - .05), v, .14, .14, 0, level, 1]);
+  for (const [u, v, a, len] of [[23.4, 60.2, .06, 4.4], [28.7, 61.5, -.08, 3.9], [33.4, 58.4, .02, 3.2]]) foamAt.push([u, v, .55, len * .46, -a, level, 1]);
+  foamAt.push([26.15, QUAY.v1 + .02, 12.1, .02, 0, level, 0]);
+  for (const bv of [55.5, 59.8, 64.1, 68.4]) foamAt.push([BRIDGE.u - .6, bv, 2.2, .2, 0, level, .3]);
+  const wrG = wr.build('Greyharrow boom wrack'); add(wrG);
+  add(contactFoam(foamAt, {width: .38, opacity: .36, time: env.ctx.time, name: 'Greyharrow contact foam'}));
   // Pole rack for the boom pins by the west pin-post, net rack on the quay.
   poleRack(k, 9.2, quay, 57.2, PI * .5, 5, 4.6);
   netRack(k, 39.6, quay, 52.3, PI / 2, 3);

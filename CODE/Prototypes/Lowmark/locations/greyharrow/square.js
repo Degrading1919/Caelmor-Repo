@@ -3,9 +3,10 @@
 // whitewash bucket with its brush standing in it), the public well and the
 // day-to-day clutter of a market square between market days.
 import * as T from 'three';
-import {Mesher, col} from '../../kit/mesher.js';
+import {col} from '../../kit/mesher.js';
+import {mesher} from '../../kit/glass.js';
 import {riverTree} from '../../kit/trees.js';
-import {bake} from '../../kit/crowd.js';
+import {bake, pose, dress} from '../../kit/crowd.js';
 import {plantKit} from '../../core/verge.js';
 import {canvasTexture, seeded} from '../../kit/finishes.js';
 import {trestle, basket, buntingHeap, bucket, barrel, crate, sack, well, bench, wheelbarrow, ladder, board, stall, cart, trough, lantern, firewood} from '../../kit/props.js';
@@ -58,7 +59,7 @@ function rosterTexture() {
 export function* square(env) {
  const {add, Hg} = env;
  const rosterM = new T.MeshStandardMaterial({vertexColors: true, map: rosterTexture(), roughness: .9, side: T.DoubleSide}); rosterM.name = 'Greyharrow roster';
- const k = new Mesher(808, {roster: rosterM});
+ const k = mesher(808, {roster: rosterM});
  const y = u => Hg(u, 41);
  // The roster board on the tower's north face, facing the square.
  const tv = 45 - 2.7 - .08;
@@ -87,12 +88,12 @@ export function* square(env) {
  for (const [u, v, s] of [[-14.6, 4.3, 1], [-14.1, 5.1, .9], [11.4, 6.8, .95]]) barrel(k, u, Hg(u, v), v, s, k.r());
  for (const [u, v] of [[13.2, 30.2], [13.9, 30.8]]) crate(k, u, Hg(u, v), v, .7, .5, .5, k.r());
  bench(k, -6.5, Hg(-6.5, 41.3), 41.3, 1.8, PI);
- bench(k, 9, Hg(9, 18), 18, 1.6, PI / 2);
+ bench(k, 14.6, Hg(14.6, 17), 17, 1.6, PI / 2);
  // Carriage-stone posts at the gate street mouth.
  for (const [u, v] of [[-19.2, 21.2], [-15.6, 28.5]]) k.lathe('ashlar', u, Hg(u, v), v, [[0, .2], [.6, .17], [.7, .19], [.78, 0]], 8, col(0xb2aa9a));
  // The square's old lime tree with a stone ring seat round its foot.
  {
-  const pk = plantKit(env.ctx.time, env.ctx.clip, env.ctx.rng), t = new Mesher(4402, {leaf: pk.leaf, bark: pk.bark}), tu = -5, tv2 = 17.5, ty = Hg(tu, tv2);
+  const pk = plantKit(env.ctx.time, env.ctx.clip, env.ctx.rng), t = mesher(4402, {leaf: pk.leaf, bark: pk.bark}), tu = -5, tv2 = 17.5, ty = Hg(tu, tv2);
   riverTree(t, tu, ty, tv2, {h: 10.5, r0: .5, hue: 0x6f8a3e, lean: .04, dir: 1, boughs: 8});
   for (let i = 0; i < 14; i++) {const b = i / 14 * PI * 2; t.box('ashlar', tu + cos(b) * 1.75, ty + .22, tv2 + sin(b) * 1.75, .82, .44, .5, col(0xa8a090, .9 + t.r() * .15), {ry: -b + PI / 2})}
   add(t.build('Square lime tree'));
@@ -110,6 +111,29 @@ export function* square(env) {
  stall(k, -12.2, Hg(-12.2, 9.2), 9.2, 0, {goods: goods(0)});
  stall(k, -8.6, Hg(-8.6, 9.2), 9.2, 0, {cloth: [0x3c5f74, 0xd9ccaa], goods: goods(1)});
  stall(k, -16.4, Hg(-16.4, 15.5), 15.5, PI / 2, {cloth: [0x7d8a3c, 0xe0d2ae], goods: goods(2)});
+ // The market cross in the middle of the square: three octagonal steps, a
+ // tapered shaft and a small gabled head, the steps worn where people sit.
+ {
+  const cu = 3, cv = 25.5, cy = Hg(cu, cv) - .05;
+  [[1.55, .3], [1.15, .3], [.78, .3]].forEach(([r, h], i) => k.lathe('ashlar', cu, cy + i * h, cv, [[0, r], [h, r], [h + .001, 0]], 8, col(0xb4ac9c, .94 + .05 * i)));
+  k.span('ashlar', [cu, cy + .9, cv], [cu, cy + 4.1, cv], .2, .13, col(0xbab2a2), 8);
+  k.box('ashlar', cu, cy + 4.25, cv, .5, .34, .5, col(0xb7af9f));
+  for (const s2 of [-1, 1]) k.quad('slate', [cu - .34, cy + 4.42, cv + s2 * .34], [cu + .34, cy + 4.42, cv + s2 * .34], [cu + .34, cy + 4.68, cv], [cu - .34, cy + 4.68, cv], col(0x6a6e70), col(0x7a7e80));
+  k.box('ashlar', cu, cy + 4.78, cv, .08, .2, .08, col(0xb7af9f));
+  // A notice nailed to the shaft and a basket left on the steps.
+  k.box('plain', cu, cy + 1.9, cv + .17, .34, .46, .01, col(0xe2d8bd));
+  basket(k, cu + .9, cy + .6, cv - .5, .24, .24, .3);
+ }
+ // Two stalls brought into the middle of the square between the tree and the well.
+ stall(k, -1.4, Hg(-1.4, 20.6), 20.6, .3, {w: 2.4, cloth: [0x8f4d3a, 0xe2d4b0], goods: goods(1)});
+ stall(k, 9, Hg(9, 21.2), 21.2, -PI / 2 + .15, {w: 2.4, cloth: [0x4f6f78, 0xd9ccaa], goods: goods(0)});
+ // The lower square: a cart rank by the gate street mouth (two carts in,
+ // shafts down, a tethering rail) and the ice house's fish stall.
+ cart(k, -10.4, Hg(-10.4, 31.6), 31.6, .45, {fill: kk => {for (let i = 0; i < 3; i++) barrel(kk, kk.j(.2), .1, -.5 + i * .5, .8, kk.r())}});
+ cart(k, -13.2, Hg(-13.2, 33.4), 33.4, .35, {tone: 0x6f5139});
+ {const y0 = Hg(-12, 36.6); for (const du of [-1.6, 1.6]) k.span('oak', [-12 + du, y0 - .2, 36.6], [-12 + du, y0 + 1.05, 36.6], .07, .06, col(0x4b3a2a), 5); k.span('oak', [-13.8, y0 + 1, 36.6], [-10.2, y0 + 1, 36.6], .06, .06, col(0x5b4535), 5)}
+ for (let i = 0; i < 40; i++) {const u = -13 + k.r() * 5, v = 30.5 + k.r() * 5, b = k.r() * PI, l = .1 + k.r() * .3, y2 = Hg(u, v) + .035; k.quad('plain', [u, y2, v], [u + cos(b) * l, y2, v + sin(b) * l], [u + cos(b) * l, y2, v + sin(b) * l + .025], [u, y2, v + .025], col(0xc8b070, .8 + k.r() * .3))}
+ stall(k, 6.6, Hg(6.6, 29.4), 29.4, -PI / 2 - .1, {w: 2.4, cloth: [0x5d6d73, 0xd8cdb2], goods: goods(2)});
  cart(k, 12.4, Hg(12.4, 24.5), 24.5, 2.3, {fill: kk => {for (let i = 0; i < 5; i++) sack(kk, kk.j(.35), .05, -.6 + i * .3, .75, kk.r())}});
  trough(k, 8.4, Hg(8.4, 13.4), 13.4, .4);
  // Straw and dung trodden into the setts where carts stand, and a central gutter.
@@ -145,9 +169,33 @@ export function* square(env) {
  // Market traffic at the stalls: keepers behind counters, buyers in front.
  fig('person', 61, -12.2, 8.7, 0); fig('person', 62, -8.6, 8.7, 0); fig('person', 63, -16.9, 15.5, PI / 2);
  for (const [u, v, a, sd] of [[-12.5, 11.2, PI, 64], [-11.4, 11.4, PI + .5, 65], [-8.2, 11.6, PI - .4, 66], [-14.6, 15.8, -PI / 2, 67], [-14.2, 14.6, -PI / 2 - .5, 68]]) fig('person', sd, u, v, a);
+ // At the market cross: two sitting on the steps, one reading the notice, a child.
+ dress(pose(fig('person', 71, 4.3, 26.4, 2.2), 'sit', {seat: .62}), 71, 171);
+ dress(pose(fig('person', 72, 1.8, 26.6, -2.4), 'sit', {seat: .32}), 72, 172);
+ dress(pose(fig('person', 73, 3, 27.3, PI), 'fold'), 73, 173);
+ dress(pose(fig('person', 74, 1.4, 24.3, -.8), 'child'), 74, 174);
+ // Keepers and buyers at the two middle stalls.
+ dress(fig('person', 75, -1.6, 20.1, .3), 75, 175);
+ dress(pose(fig('person', 76, -.8, 22.1, PI + .3), 'hold'), 76, 176);
+ dress(pose(fig('person', 77, -2.4, 22, PI + .6), 'reach'), 77, 177);
+ dress(fig('person', 78, 8.5, 21.2, -PI / 2 + .15), 78, 178);
+ dress(pose(fig('person', 79, 10.6, 21.8, PI / 2), 'fold'), 79, 179);
+ dress(pose(fig('person', 80, 10.4, 20.3, PI / 2 + .5), 'shoulder'), 80, 180);
+ // Two talking by the tree's ring seat, one sat on it.
+ dress(pose(fig('person', 81, -6.9, 18.6, -2.1), 'sit', {seat: .44}), 81, 181);
+ dress(fig('person', 82, -7.6, 20.2, -2.9), 82, 182);
+ // The carters at the rank, and a buyer at the fish stall.
+ dress(pose(fig('person', 83, -9.2, 33.2, 2.6), 'lean'), 83, 183);
+ dress(pose(fig('person', 84, -11.6, 35.6, .2), 'hold'), 84, 184);
+ dress(fig('person', 85, 6.2, 29.4, -PI / 2 - .1), 85, 185);
+ dress(pose(fig('person', 86, 4.6, 29.9, PI / 2), 'reach'), 86, 186);
  // Carter resting by his handcart.
  fig('sit', 69, 11.2, 23.2, 1.6);
- add(bake(people, 'Square gatherings'));
+ const crowd = add(bake(people, 'Square gatherings'));
+ // Presentation LOD: the baked crowd (about 3k triangles a figure) is not
+ // drawn once the camera is far above or beyond the square (overview shots);
+ // the gameplay camera never gets that far. No camera change.
+ {const [cx, cz] = env.F.world(0, 24), far2 = 85 * 85; env.ticks.push((t, dt, focus, cam) => {if (!cam) return; const dx = cam.position.x - cx, dz = cam.position.z - cz; crowd.visible = dx * dx + dz * dz + (cam.position.y - Hg(0, 24)) ** 2 < far2})}
  // Square lanterns on posts (lit at dusk), each asking the pool for a light.
  for (const [u, v] of [[-16.5, 22], [14.8, 9], [14.8, 36], [-9, 40.4], [-3.5, 8]]) {
   const y0 = Hg(u, v);

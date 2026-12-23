@@ -67,7 +67,7 @@ export function house(kind,seed=1,opts={}){
  // Variation (2026-12 pass): storeys, jetty depth, eaves height, masonry or
  // weatherboarded storeys, dormers and lean-tos come from the seed, so the street
  // reads as houses built by different hands rather than one module repeated.
- const a=w*.5,b=d*.5;
+ const a=w*.5,b=d*.5,flood=!!opts.flood,lift=opts.lift||0;
  const narrow=kind==='narrow',wide=kind==='wide',special=barn||inn||glass||mend;
  const levels=special?(inn||glass?2:1):narrow?(seed%3===1?3:2):wide?(seed%2?2:1):kind==='trade'?(seed%4===1?3:2):(seed%5<2?2:1);
  const two=levels>1;
@@ -141,6 +141,9 @@ export function house(kind,seed=1,opts={}){
   spar(newOak,x-.91,2.52,.15,x+.91,2.53,.19,.22);
   bar(ochre,x+.45,1.14,.221,.128,.15,.08);
   for(let i=0;i<2;i++)bar(stone,x,.05+.091*i,.39-.24*i,2.1-i*.21,.167,.81,0,'stone');
+  // Raised threshold: the floor stands lift metres above the lane; steps come down to it.
+  for(let i=1,n=Math.ceil(lift/.19);i<=n;i++)bar(i%2?stone:0x7d756a,x+j(.04),.05-i*.19,.39+i*.31,1.9-i*.06,.2,.34+i*.01,0,'stone');
+  if(lift>.3)for(let s of sides)bar(0x6f685e,x+s*1.02,(.15-lift)/2,.39+lift*.8,.22,lift+.15,lift*1.6+.3,0,'stone');
   // Painted search ring on the low-lane doors.
   if(home&&seed%2)for(let i=0;i<13;i++){
    let t=tau*i/13;
@@ -160,6 +163,9 @@ export function house(kind,seed=1,opts={}){
    if(boards)for(let y=base+.18;y<base+height-.1;y+=.2)bar(pick([heart,0x7a5a3e,0x6c4d35,timber]),(u+v)*.5,y,.03+((y*7)%1)*.015,v-u,.21,.05,.02);
    if(!base){
     bar(0x605750,(u+v)*.5,.1,-.14,v-u,.81,.4,0,'stone');
+    // Flood-town plinth: dressed courses carried higher, a tarred sill board above them.
+    if(flood)for(let row=3;row<5;row++){let x=u;while(x<v-.01){let w=Math.min(v-x,.45+r()*.6);bar(pick([0x7f786c,0x948a78,0x6f695f,stone]),x+w*.5,row*.237-.07,-.07+j(.02),w-.016,.211+j(.02),.36,j(.02),'stone');x+=w}}
+    if(flood)bar(tar,(u+v)*.5,1.12,.01,v-u,.16,.1);
     for(let row=0;row<3;row++){
      let x=u;
      while(x<v-.01){
@@ -285,13 +291,13 @@ export function house(kind,seed=1,opts={}){
   for(let x of [-1.68,-.96])spar(newOak,x,0,-1.73,x,4.16,.154);
   for(let i=0;i<11;i++)bar(heart,-1.32,.48+i*.306,-1.69,.858,.084,.13);
   for(let i=0;i<17;i++)bar(newOak,(i-8)*.189,.093,.632,.182,.22,1.33);
-  sign(3,-5.33,1.94,.264,2.2,1.13);
+  // The flood marks are chalked straight onto the bay door (location.js), not on a board.
   for(let i=0;i<7;i++)turn(0xcdb17b,-1.48+j(.7),.17,-.45+j(.41),[[0,.173],[.21,.247],[.502,.218],[.595,.079],[.68,.168],[.71,0]],8,'stone');
   // Shelter field kitchen, soot above a pot hung clear of red coals.
   for(let i=0;i<13;i++){
    let t=i*tau/13;
    bar(0x6a5b52,2.4+.53*cos(t),.115,.786+.455*sin(t),.24,.18+j(.05),.238,j(.3),'stone');
-   turn(0xf17d26,2.4+j(.29),.12,.786+j(.196),[[0,.144],[.22+j(.12),.07],[.32+j(.127),0]],5,'fire')
+   turn(0xf17d26,2.4+j(.29),.12,.786+j(.196),[[0,.15],[.035+j(.01),.11],[.06,0]],6,'fire')   // embers; the flame itself is the kit's animated fire
   }
   for(let x of [1.71,3.11])bar(tar,x,.71,.79,.091,1.54,.108,j(.09));
   bar(lead,2.4,1.411,.79,1.72,.092,.106);

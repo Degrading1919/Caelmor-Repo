@@ -50,9 +50,30 @@ Every hook is optional.
 | `climate`, `reach`, `haze(x,z)`, `shadowAnchor` | Location atmosphere: a preset name from `core/atmosphere.js` `CLIMATES` or a full preset object, blended by distance from the area over `reach` metres (default 90) with the open vale between towns; `haze` raises density toward the preset's `near` value; fixed shadow frustum. Light never follows quests, progression or a clock. |
 | `show()`, `hide()`, `dispose()` | Residency transitions. |
 
-Shared libraries: `kit/` (geometry accumulators, creatures, architecture and
-props kits), `core/terrain.js` (materials, tiles, tracks, ribbons),
-`core/verge.js` (hedgerows and verges along every road).
+Shared libraries: `kit/` (below), `core/terrain.js` (materials, tiles, tracks,
+ribbons), `core/verge.js` (hedgerows and verges along every road).
+
+## Libraries (`kit/`)
+
+Procedural, location-neutral building blocks. A location keeps its own
+construction idiom (Brookhollow's timber frames in `buildings.js`, Greyharrow's
+stone in its own modules) and composes these. New exports are added beside old
+ones; existing signatures do not change.
+
+| Module | Provides |
+|---|---|
+| `geometry.js` | `Acc` vertex-colour triangle accumulator. |
+| `finishes.js` | Shared surface materials (`finishes().M`), `seeded`, `canvasTexture`, `atlas`, and `lamps(night)` for lamplit glass. |
+| `shore.js` | Curvilinear shore skin along rivers through the `surface` hook, plus depth-edged river water for segments a location claims with `ownsWater`. |
+| `glass.js` | Window glass that follows `atmosphere.night` (dark by day, lamplit at night), handed to a location's Meshers. |
+| `mesher.js` | `Mesher` transform-stack builder (box, span, lathe, quad, rope) merged per finish; `Clusters` merges many built groups per material per key (one mesh per material per district). |
+| `masonry.js` | Stone and timber architecture parts: `wall`, `quoins`, `windowFill`, `doorFill`, `frame`, `gable`, `roof`, `chimney`, `stair`, and the spec-driven `building()`. |
+| `props.js` | Barrels, crates, sacks, baskets, carts, benches, ladders, lanterns; household goods (chairs, tables, chests, bedrolls, bundles), sandbags, flood boards, braziers (return the flame foot), skiffs, lantern posts (return the lamp), washing lines; `woods`/`cloths` palettes. |
+| `lights.js` | `flicker()` for LightPool requests; `glowPoints()` lamp halos that follow `atmosphere.night`; `flames()` instanced camera-facing animated flames; `Smoke` billboard columns; `contactShade()` ground darkening under buildings. Real lights still go only through LightPool requests. |
+| `water.js` | `stillWater()` flood/pond shader registered with `atmosphere.waters`; `WaterFeed` lamp mirrors and ripple rings; `wetness()` wet-margin weight for `shade()`; `tideBand()`/`tideMesh()` tide marks on walls; `hullRings()` waterlines on boats; `contactFoam()` shader foam only along contact edges (posts, hulls, walls, debris); `wrack()` caught flood debris (split planks, staves, straw) that returns its foam footprint. Lamp mirrors are thin wave-broken streaks, clamped and faded from the lamp foot. |
+| `crowd.js` | `bake()` / `bakeZones()` merge posed figures; `dress()` per-figure clothing palettes; `pose()` (sit, ground, kneel, crouch, warm, fold, hold, shoulder, reach, lean, slump, child); `route()` waypoint walkers. |
+| `trees.js` | `crown`, `roots`, `riverTree`, `log`, `stump`. |
+| `creatures.js` | `creature(id)` small animals (geese and the like). |
 
 ## Host contract
 
@@ -68,3 +89,54 @@ production quest JSON. Shared encounters are in `Host/Encounters.cs`.
   and restores them from checkpoint.
 * `./tools/host.ps1 -Run bench coop 4|churn 120|spread 300|graph`.
 * `node tools/look.mjs <dir> [views]` against a running host for review stills.
+
+## Presentation pipelines
+
+Client-only layers over the existing gameplay. The host frames and journal
+(`core/net.js`) are the only source: none of these modules decides an outcome,
+moves an actor on the server or adds a gameplay rule. Each is one core file;
+nothing in them names a location.
+
+* **Residency upload (`core/residency.js`).** Programs are compiled against a
+  render target, as the finishing pass draws. A streamed location is staged
+  before it is shown: its meshes are drawn a batch per frame (3 MB, 32 meshes,
+  2 new textures) into a 1×1 target on a private layer, then the group's
+  visibility flips. Parking and dropping queue their buffers, and on drop the
+  materials and textures no longer drawn elsewhere, for disposal at 120 per
+  frame. Figures for people and travellers are built one per frame.
+* **Animation (`core/anim.js`).** `figure(o, t, dt, cues)` drives a
+  `make()` figure's authored tick from its measured speed (gait clock
+  `speed / 3.7`, so feet stay planted at walk 3 m/s and sprint 5.5 m/s) and adds
+  breathing, sprint lean, work (channelled action), guard (enemy in reach),
+  strike and recoil. `creature(o, t, dt, cues)` gives breathing, trot, windup
+  crouch, lunge, hit recoil and flash, and the defeat fall. Cues come from
+  `net.js` view differences: enemy health drop (hit), player health change
+  (hurt), windup start, an engaged enemy leaving the view (defeat), `w` ticks
+  (channel). Location-owned actors (`userData.owned`) keep their own animation.
+* **Audio (`core/audio.js`).** WebAudio synthesis, no recorded assets; starts on
+  the first click or key, quiet by default, M or the Sound button mutes and the
+  choice persists. Footsteps fire on the figure's footfalls and are voiced by
+  footing: a location may answer `footing(x, z)` with `road`, `stone`,
+  `boards`, `grass` or `water`; otherwise water, decks, own terrain, paving,
+  road or grass is inferred. The river bed follows the distance to water. Beds
+  are keyed by the climate preset name the location already uses for light
+  (`vale`, `landing`, `floodcloud`, `plateau`; a climate object may name one
+  with `sound`), blended by the same weights; a murmur rises with the people in
+  view. Cues: action start and finish, strike, hit, hurt, heal, windup,
+  defeat, journal progress, notice, click.
+* **Interaction feedback (`core/feedback.js`).** One fixed set of meshes and a
+  pool of DOM elements: walk-destination ring (cleared on arrival), hover ring
+  and pointer cursor for anything the journal offers or any enemy (clicking it
+  chooses it like its tag), enemy reach ring within 8 m, windup telegraph (a
+  red fill growing to the strike reach as the windup runs out), channel
+  progress ring above the player, floating numbers for server health changes,
+  a hurt vignette and the sprint indicator.
+* **HUD (`index.html`).** One stylesheet; a rem scale that follows the window
+  height (720p–1440p); shared panel frame; journal, bar, speech and action list
+  are buttons with visible focus (Tab, arrow keys, Enter). Escape stops and
+  toggles the controls panel, which lists the approved controls. Explore,
+  Overview, F3 (WASD), I and O exist only with `?debug`.
+* **Probes.** `tools/hitch.mjs` moves a camera ghost along the journey to time
+  every frame (phases and residency events around long frames);
+  `tools/smoke.mjs --towns` visits every location; `bench.mjs journey` records
+  long frames with their phases.

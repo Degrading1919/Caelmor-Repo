@@ -2,7 +2,8 @@
 // routines (walk a route and pause, stand a post, work at a spot). Quest NPCs
 // stay with the host; these only give the town its life.
 import * as T from 'three';
-import {Mesher, col} from '../../kit/mesher.js';
+import {col} from '../../kit/mesher.js';
+import {mesher} from '../../kit/glass.js';
 
 const {sin, cos, PI, abs, max, min, hypot, atan2, floor} = Math;
 
@@ -22,7 +23,14 @@ const PEOPLE = [
  ['villager', 12, [[2, -3], [2.2, -14], [1.2, -30], [0, -43]], .95, 6],
  ['villager', 13, [[16, 23.6], [30, 23.2], [30.5, 8], [27, 1]], .9, 7],
  ['bank walker', 14, [[31, 44], [40, 49.5], [47, 55], [52, 62]], .8, 10],
- ['sitter', 8, [[-11.1, 5.4]], 0, 0]
+ ['sitter', 8, [[-11.1, 5.4]], 0, 0],
+ // The watch walks the rampart behind the palisade, in pairs, a little apart.
+ ['militia', 15, [[-58, -40.8], [-36, -41], [-15, -41.4]], .7, 12],
+ ['militia', 16, [[15, -41.4], [34, -41], [51, -40.7]], .7, 12],
+ // A buyer between the stalls and the well with her basket; a porter to the docks.
+ ['villager', 17, [[-11.6, 11.6], [-6, 13.4], [3.2, 12.6]], .8, 8],
+ ['porter', 18, [[-4, 24], [10, 34], [18, 36.5], [26, 39], [31, 44], [30.5, 49.8]], .95, 9],
+ ['villager', 19, [[-17, 24.5], [-29, 29.6], [-29.8, 18], [-30.5, 6]], .85, 10]
 ];
 
 export function* residents(env) {
@@ -33,7 +41,7 @@ export function* residents(env) {
   o.traverse(m => {if (m.isMesh) {m.castShadow = true; m.receiveShadow = true}});
   if (role === 'child') o.scale.setScalar(.72);
   if (pole) {
-   const k = new Mesher(seed * 7);
+   const k = mesher(seed * 7);
    k.span('oak', [0, 0, 0], [0, 0, 4.2], .028, .024, col(0x9b7c56), 5);
    k.span('iron', [0, 0, 4.2], [0, .12, 4.45], .02, .012, col(0x3a3836), 4);
    const p = k.build('Ice pole'); p.position.set(.22, 1.05, .15); o.add(p); o.userData.pole = p;

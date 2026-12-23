@@ -2,6 +2,7 @@
 // UV-mapped buffer per material, merged into one mesh per material on build().
 // Local axes: X along a wall, Y up, Z out of the face. Any location can use it.
 import * as T from 'three';
+import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
 import {finishes, seeded} from './finishes.js';
 
 const {sin, cos, PI, abs, hypot, max, min, atan2} = Math, tau = PI * 2;
@@ -116,5 +117,33 @@ export class Mesher {
   }
   this.f = {};
   return g;
+ }
+}
+
+// Merge many separately built groups (one house each) into one mesh per
+// material per cluster key, so a street of forty houses costs tens of draw
+// calls. add() consumes the group's geometry (transforms it in place).
+export class Clusters {
+ constructor() {this.b = new Map()}
+ add(group, key) {
+  group.updateMatrixWorld(true);
+  group.traverse(m => {
+   if (!m.isMesh) return;
+   const g = m.geometry.index ? m.geometry.toNonIndexed() : m.geometry.clone(); g.applyMatrix4(m.matrixWorld);
+   const k = key + '|' + m.material.uuid;
+   let e = this.b.get(k); if (!e) this.b.set(k, e = {mat: m.material, list: [], key}); e.list.push(g);
+  });
+ }
+ // Returns meshes; noShadow: material-name test for finishes that must not cast.
+ build(name, {noShadow = /glass|firelight|glow|fire|paint/} = {}) {
+  const out = [];
+  for (const {mat, list, key} of this.b.values()) {
+   const keys = Object.keys(list[0].attributes).filter(a => list.every(g => g.attributes[a]));
+   for (const g of list) for (const a of Object.keys(g.attributes)) if (!keys.includes(a)) g.deleteAttribute(a);
+   const geo = mergeGeometries(list); list.forEach(x => x.dispose()); if (!geo) continue; geo.computeBoundingSphere();
+   const o = new T.Mesh(geo, mat); o.receiveShadow = true; o.castShadow = !noShadow.test(mat.name); o.name = name + ' ' + key + ' / ' + mat.name; out.push(o);
+  }
+  this.b.clear();
+  return out;
  }
 }
