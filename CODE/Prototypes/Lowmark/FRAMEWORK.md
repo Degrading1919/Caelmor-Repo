@@ -46,7 +46,7 @@ Every hook is optional.
 | `update(t,dt,focus,cam)`, `lens(focus,cam,still)`, `beforeRender(r,cam,t,still)` | Per-frame work while resident. |
 | `present(flags)` | Show quest consequences. `flags` is the set of presented flags. |
 | `actor(a)` | Visual for a server actor: an object, `null` to hide, `undefined` for the default. |
-| `spots`, `overview` | Debug inspection only (`?debug`): landmark list `[label, x, z, text, plate?]` and the overview camera. Players use the approved controls: left-click walk, Shift sprint, right-drag camera, wheel zoom, E, Escape. |
+| `spots`, `overview` | Debug inspection only (`?debug`): landmark list `[label, x, z, text, plate?]` and the overview camera. Players use the approved controls: left-click walk or first option, right-click options, Shift or the run orb to run, right-drag camera, wheel zoom, E, Escape. |
 | `climate`, `reach`, `haze(x,z)`, `shadowAnchor` | Location atmosphere: a preset name from `core/atmosphere.js` `CLIMATES` or a full preset object, blended by distance from the area over `reach` metres (default 90) with the open vale between towns; `haze` raises density toward the preset's `near` value; fixed shadow frustum. Light never follows quests, progression or a clock. |
 | `show()`, `hide()`, `dispose()` | Residency transitions. |
 
@@ -137,12 +137,26 @@ nothing in them names a location.
   chooses it like its tag), enemy reach ring within 8 m, windup telegraph (a
   red fill growing to the strike reach as the windup runs out), channel
   progress ring above the player, floating numbers for server health changes,
-  a hurt vignette and the sprint indicator.
-* **HUD (`index.html`).** One stylesheet; a rem scale that follows the window
-  height (720p–1440p); shared panel frame; journal, bar, speech and action list
-  are buttons with visible focus (Tab, arrow keys, Enter). Escape stops and
-  toggles the controls panel, which lists the approved controls. Explore,
-  Overview, F3 (WASD), I and O exist only with `?debug`.
+  and a hurt vignette.
+* **Front screens (`core/ui/front.js`).** Title with a display-name login (no
+  password or account; the host cookie is the identity), a loading screen with
+  progress and tips while locations build and the land streams, and character
+  creation once for a new character (host `me.create`) over a live close view of
+  the player's figure. Automated runs skip them unless `?ui`.
+* **Appearance (`core/ui/look.js`).** Dresses the existing traveller rig from the
+  host look array (frame, skin, hair style and colour, mantle, breeches, boots)
+  by repainting its vertex colours; hair styles add pieces on the rig's own
+  material, so no shader program is added. Peers are dressed from `pl`.
+* **Interface (`core/ui/hud.js`, `minimap.js`, `dialogue.js`, `icons.js`,
+  `style.js`).** Minimap (the world rendered from above once per 48 m square on
+  a quiet frame, with dots, quest starts, click to walk and a compass that faces
+  north), health and run orbs, a tabbed side panel (inventory slots with drawn
+  icons and drag to swap, worn equipment, skills, quest list with a journal
+  window, settings with sound, controls and log out), the chatbox for game
+  messages, hover text with the first option, the right-click menu (options,
+  Walk here, Examine, Cancel) and the dialogue box with the speaker's own head
+  drawn live into its window. No floating labels. Explore, Overview, F3 (WASD),
+  I, O and the debug action list exist only with `?debug`.
 * **Probes.** `tools/hitch.mjs` moves a camera ghost along the journey to time
   every frame (phases and residency events around long frames);
   `tools/smoke.mjs --towns` visits every location; `bench.mjs journey` records

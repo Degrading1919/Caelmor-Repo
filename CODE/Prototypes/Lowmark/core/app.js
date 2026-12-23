@@ -2,7 +2,13 @@
 // module it lists, and runs renderer, camera, input, residency, atmosphere and
 // the authoritative connection. Nothing here names a location: locations join
 // by adding a folder with layout.py and location.js.
+//
+// Order: title and name (core/ui/front.js) while the world file and location
+// modules load; the loading screen while the locations build and the land
+// streams; character creation once for a new character; then the game with the
+// interface in core/ui (minimap, side panel, chatbox, dialogue, menus).
 import * as T from 'three';
+import './ui/style.js';
 import {finish} from '../whisperflow/finish.js';
 import {make} from '../whisperflow/caravan.js';
 import {loadWorld, compose, Frame, rng, smooth} from './world.js';
@@ -15,14 +21,23 @@ import {feedback} from './feedback.js';
 import {sound} from './audio.js';
 import {footfalls, speed} from './anim.js';
 import {creature} from '../kit/creatures.js';
+import {front as frontScreens} from './ui/front.js';
+import {hud as makeHud} from './ui/hud.js';
+import {dialogue as makeDialogue} from './ui/dialogue.js';
+import {dress, catalogue, valid} from './ui/look.js';
 
 const {sin, cos, abs, min, max, hypot, floor, PI} = Math;
 const $ = s => document.getElementById(s), q = new URLSearchParams(location.search), review = q.has('review'), debug = q.has('debug');
+// Automated runs (the tools in tools/) skip the front screens unless ?ui.
+const auto = review || navigator.webdriver && !q.has('ui');
+const frontUi = frontScreens({auto});
+if (auto) frontUi.el.hidden = true;
+const nextPaint = () => new Promise(r => requestAnimationFrame(() => r()));
 
 // ---- Renderer, scene, camera and lights (Whisperflow's look) -------------------
 const r = new T.WebGLRenderer({antialias: true, preserveDrawingBuffer: review, powerPreference: q.has('eco') ? 'low-power' : 'high-performance'});
 r.setPixelRatio(Math.min(1.35, devicePixelRatio)); r.setSize(innerWidth, innerHeight);
-document.body.appendChild(r.domElement); r.shadowMap.enabled = true; r.shadowMap.type = T.PCFShadowMap; r.shadowMap.autoUpdate = false;
+document.body.prepend(r.domElement); r.shadowMap.enabled = true; r.shadowMap.type = T.PCFShadowMap; r.shadowMap.autoUpdate = false;
 const scene = new T.Scene(), cam = new T.PerspectiveCamera(58, innerWidth / innerHeight, .082, 288);
 scene.background = new T.Color(0xc7d4ce); scene.fog = new T.FogExp2(0xadc4ce, .0108);
 const sun = new T.DirectionalLight(0xffe2b3, 2.85); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048);
@@ -50,10 +65,14 @@ for (const def of W.defs) {
  loc.def = def; loc.frame = ctx.frame;
  world.locations.push(loc);
 }
+// The title waits for a name; the world file and modules are already loaded.
+const profile = await frontUi.login();
+frontUi.loading(); frontUi.progress(.08, 'Reading the vale…'); await nextPaint();
 for (const loc of world.locations) places.register(loc);
 // Panel locations build now, before the player exists, so their authored
 // random sequences are exactly as they were.
-for (const p of places.list) if (p.panel) places.boot(p);
+for (const p of places.list) if (p.panel) {frontUi.progress(.14, 'Building ' + p.loc.def.name + '…'); await nextPaint(); places.boot(p)}
+frontUi.progress(.3, 'Laying the roads…'); await nextPaint();
 player = make('player', 3); player.traverse(o => {if (o.isMesh) o.castShadow = o.receiveShadow = true}); scene.add(player);
 
 // Static spine: road ribbons, puddles and river water. Cheap and always resident.
@@ -108,9 +127,9 @@ function stream(px, pz) {
 const knownPrograms = {n: 0, seen: new WeakSet()};
 const stats = {frames: 0, tiles: 0, plants: 0, places: {}, streamMs: 0};
 
-// ---- Camera, input and HUD ---------------------------------------------------
+// ---- Camera, input and interface ---------------------------------------------
 const focus = new T.Vector3(), ray = new T.Raycaster(), cursor = new T.Vector2();
-let yaw = .3, pitch = 32, zoom = 7.5, plate = null, keys = {}, drag, still = 0, sim = 0, inspecting = false, wasd = false, sprint = false;
+let yaw = .3, pitch = 32, zoom = 7.5, plate = null, keys = {}, drag, still = 0, sim = 0, inspecting = false, wasd = false, sprint = false, making = null, playing = false;
 const seat = (x, z) => world.seat(x, z);
 const residents = () => places.list.filter(p => p.state === 'resident').map(p => p.loc);
 
@@ -136,9 +155,11 @@ function cue(name, d = {}) {
 }
 let steps = 0, envAt = -1;
 const env = {water: 99, town: 0, beds: []};
+const pv = new T.Vector3();
+const project = (x, y, z) => {pv.set(x, y, z).project(cam); return pv.z < 1 && pv.z > -1 ? [(pv.x + 1) * innerWidth / 2, (1 - pv.y) * innerHeight / 2] : null};
 function present(t, dt, weights) {
  const me = live?.me, p = player.position;
- hoverStep(t);
+ if (playing) hoverStep(t);
  fx.update(t, dt, {me: me?.ready ? me : p, moving: !!me?.moving, sprint, speed: speed(player), channel: live?.channel, threat: live?.threat});
  const n = footfalls(player);
  if (n !== steps) {steps = n; audio.step(footing(p.x, p.z))}
@@ -153,9 +174,32 @@ function present(t, dt, weights) {
   if (used < 1) env.beds.push({name: 'vale', w: 1 - used});
  }
  audio.update(dt, env);
+ if (ui && playing) {
+  const s = live?.state, j = s?.j, danger = live?.threat;
+  const enemies = (s?.near || []).filter(a => a.kind === 'enemy' && hypot(a.x - p.x, a.z - p.z) < 14).map(a => {const o = live.figure(a.id); return {id: a.id, hp: a.hp, x: o?.position.x ?? a.x, y: seat(a.x, a.z) + 1.25, z: o?.position.z ?? a.z, engaged: danger?.a.id === a.id && danger.close}});
+  const dots = [];
+  for (const a of s?.near || []) if (a.kind === 'npc') dots.push({x: a.x, z: a.z, c: '#f2dc6a'}); else if (a.kind === 'enemy') dots.push({x: a.x, z: a.z, c: '#e8492f'});
+  for (const pr of s?.peers || []) dots.push({x: pr.x, z: pr.z, c: '#ffffff'});
+  ui.frame(t, dt, {x: p.x, z: p.z, yaw, facing: player.rotation.y, dots, quests: questStarts(), enemies, project, energy: live?.me.energy ?? live?.view?.me?.energy,
+   status: me?.wait && j ? j.activity : danger?.close ? 'In combat' : ''});
+ }
 }
-function follow() {plate = null; inspecting = false; $('info').hidden = true}
-function go(x, z) {if (live?.send('move', '', x, z)) fx.destination(x, z)}
+// Quest starts on the minimap: each location's unstarted quests whose
+// requirements are met, at the location's anchor.
+function questStarts() {
+ const v = live?.view, cat = live?.cat; if (!v?.quests || !cat?.quests) return [];
+ const out = [];
+ for (const def of W.defs) for (const id of def.quests || []) {
+  const s = v.quests.find(x => x.id === id), c = cat.quests.find(x => x.id === id);
+  if (s?.status !== 'not_started' || !c) continue;
+  if ((c.reqs?.quests || []).some(rq => v.quests.find(x => x.id === rq.id)?.status !== 'complete')) continue;
+  if ((c.reqs?.skills || []).some(rq => (v.skills?.find(x => x.id === rq.id)?.level ?? 0) < rq.level)) continue;
+  if (def.anchor) out.push({x: def.anchor[0], z: def.anchor[1]});
+ }
+ return out;
+}
+function follow() {plate = making ? plate : null; inspecting = false; $('info').hidden = true}
+function go(x, z) {if (live?.send('move', '', x, z)) {fx.destination(x, z); talk?.hide()}}
 const spots = world.locations.flatMap(loc => (loc.spots || []).map(s => ({loc, label: s[0], x: s[1], z: s[2], text: s[3], plate: s[4]})));
 function nearestSpot() {
  const p = player.position, here = world.at(p.x, p.z);
@@ -171,11 +215,6 @@ function info() {
  $('info').innerHTML = '<small>' + (s?.label || '') + '</small>' + (s?.text || '');
  $('info').hidden = !$('info').hidden;
 }
-// The controls panel (Escape, ?).
-function help(open = $('help-panel').hidden) {
- $('help-panel').hidden = !open; $('help').setAttribute('aria-expanded', open);
- if (open) $('help-panel').querySelector('.debug').hidden = !debug;
-}
 function overview() {
  inspecting = false;
  const p = player.position, here = world.at(p.x, p.z);
@@ -183,26 +222,31 @@ function overview() {
  still = 0;
 }
 const c = r.domElement; c.oncontextmenu = e => e.preventDefault();
-// Approved model (UNITY/README.md, Phase 1.3 §1): left-click walks, right-drag
-// orbits, the wheel zooms; the camera is never moved for the player.
+// Approved model (UNITY/README.md, Phase 1.3 §1): left-click walks or takes the
+// first option, right-click lists every option, right-drag orbits, the wheel
+// zooms; the camera is never moved for the player.
 c.onpointerdown = e => {audio.start(); drag = [e.clientX, e.clientY, yaw, pitch, false, e.button]; c.setPointerCapture(e.pointerId)};
 const pointer = {x: -1, y: -1, at: 0};
-c.onpointerleave = () => {pointer.x = -1};
-c.onpointermove = e => {pointer.x = e.clientX; pointer.y = e.clientY; if (!drag || drag[5] !== 2) return; const [x, y, a, b] = drag; if (hypot(x - e.clientX, y - e.clientY) < 4) return; drag[4] = true; plate = null; yaw = a - (e.clientX - x) * .007; pitch = max(12, min(68, b + (e.clientY - y) * .32))};
+c.onpointerleave = () => {pointer.x = -1; ui?.tip(null)};
+c.onpointermove = e => {pointer.x = e.clientX; pointer.y = e.clientY; if (ui && hoverHtml) ui.tipMove(e); if (!drag || drag[5] !== 2 || making) return; const [x, y, a, b] = drag; if (hypot(x - e.clientX, y - e.clientY) < 4) return; drag[4] = true; plate = null; yaw = a - (e.clientX - x) * .007; pitch = max(12, min(68, b + (e.clientY - y) * .32))};
+function ground(px, py) {
+ const rc = c.getBoundingClientRect(); cursor.set(2 * (px - rc.left) / rc.width - 1, 1 - 2 * (py - rc.top) / rc.height); ray.setFromCamera(cursor, cam);
+ return ray.intersectObjects(floors, false)[0]?.point;
+}
 c.onpointerup = e => {
- if (!drag) return; const moved = drag[4], button = drag[5]; drag = null; if (moved || button !== 0) return;
- const rc = c.getBoundingClientRect(); cursor.set(2 * (e.clientX - rc.left) / rc.width - 1, 1 - 2 * (e.clientY - rc.top) / rc.height); ray.setFromCamera(cursor, cam);
- // A person, object or enemy under the cursor is chosen like its name tag.
- const h = pick(e.clientX, e.clientY);
- if (h && live?.choose(h.a)) {audio.cue('click'); return}
- const point = ray.intersectObjects(floors, false)[0]?.point;
+ if (!drag) return; const moved = drag[4], button = drag[5]; drag = null; if (moved || !playing) return;
+ if (button === 2) {contextMenu(e.clientX, e.clientY); return}
+ if (button !== 0) return;
+ // The first option of the nearest thing under the cursor; examine-only things walk.
+ const h = pickAll(e.clientX, e.clientY).find(h => h.opts[0] && !/^examine/.test(h.opts[0].op));
+ if (h) {perform(h.opts[0], h); return}
+ const point = ground(e.clientX, e.clientY);
  if (point) {go(point.x, point.z); plate = null}
 };
-// Screen-space pick against the offered people, props and enemies: a box from
-// the feet to the head, at least 18 px wide.
-const pv = new T.Vector3();
-function pick(px, py) {
- let best = null, bd = Infinity;
+// Screen-space pick against the things in view: a box from the feet to the
+// head, at least 18 px wide; nearest to the cursor first.
+function pickAll(px, py) {
+ const out = [];
  for (const h of live?.pickables() || []) {
   const y0 = seat(h.x, h.z);
   pv.set(h.x, y0, h.z).project(cam); if (pv.z > 1) continue;
@@ -210,30 +254,115 @@ function pick(px, py) {
   pv.set(h.x, y0 + h.height, h.z).project(cam);
   const hy = (1 - pv.y) * innerHeight / 2, w = max(18, (fy0 - hy) * .42);
   if (px < fx0 - w || px > fx0 + w || py < hy - 6 || py > fy0 + 6) continue;
-  const d = hypot(px - fx0, py - (fy0 + hy) / 2);
-  if (d < bd) {bd = d; best = h}
+  out.push({...h, d: hypot(px - fx0, py - (fy0 + hy) / 2)});
  }
- return best;
+ return out.sort((a, b) => a.d - b.d);
 }
-let hoverTag = null;
+// Names are coloured by kind, enemies' levels by the difference from the player's.
+const esc = s => String(s ?? '').replace(/[&<>"]/g, ch => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'})[ch]);
+function label(h) {
+ if (h.enemy) {
+  const cb = live?.view?.me?.cb, lv = h.lvl, k = lv == null || cb == null ? 1 : lv < cb ? 0 : lv > cb ? 2 : 1;
+  return '<span class="c-npc">' + esc(h.name) + '</span>' + (lv != null ? '<span class="c-lv' + k + '">  (level ' + lv + ')</span>' : '');
+ }
+ return '<span class="' + (h.kind === 'npc' ? 'c-npc' : h.peer ? 'c-peer' : 'c-obj') + '">' + esc(h.name) + '</span>';
+}
+let hoverHtml = '', hovered = null;
 function hoverStep(t) {
  if (t - pointer.at < .08) return; pointer.at = t;
- const h = pointer.x >= 0 && !drag ? pick(pointer.x, pointer.y) : null;
- if (h?.a.id !== fx.hovered?.a.id) fx.hover(h);
- else if (h) fx.hover(h);
+ const h = pointer.x >= 0 && !drag && !ui.menuOpen ? pickAll(pointer.x, pointer.y).find(h => h.opts[0] && !/^examine/.test(h.opts[0].op)) || null : null;
+ if (h?.id !== hovered?.id || h) fx.hover(h);
+ hovered = h;
  c.style.cursor = h ? 'pointer' : '';
- const tag = h?.tag || null;
- if (tag !== hoverTag) {hoverTag?.classList.remove('hover'); tag?.classList.add('hover'); hoverTag = tag}
+ const n = h ? h.opts.length - 1 : 0;
+ const html = h ? esc(h.opts[0].o) + ' ' + label(h) + (n > 1 ? ' <span class="more">/ ' + (n - 1) + ' more option' + (n > 2 ? 's' : '') + '</span>' : '') : '';
+ if (html !== hoverHtml) {hoverHtml = html; ui.tip(html ? {clientX: pointer.x, clientY: pointer.y} : null, html)}
 }
-c.onwheel = e => {plate = null; zoom = max(3.3, min(12, zoom + e.deltaY * .006))};
+function contextMenu(px, py) {
+ const hits = pickAll(px, py), point = ground(px, py), list = [];
+ for (const h of hits) for (const o of h.opts) if (!/^examine/.test(o.op)) list.push({html: esc(o.o) + ' ' + label(h), fn: () => perform(o, h)});
+ if (point) list.push({html: 'Walk here', fn: () => go(point.x, point.z)});
+ for (const h of hits) for (const o of h.opts) if (/^examine/.test(o.op)) list.push({html: 'Examine ' + label(h), fn: () => perform(o, h)});
+ ui.menu(px, py, list);
+}
+// ---- Doing things: options, talk and dialogue --------------------------------
+let pendingSpeaker = null, lastText = null, lastNotice = null, lastSay = null, examined = 0, talkShown = null, sayQueue = null;
+function perform(o, h) {
+ audio.cue('click');
+ if (o.op === 'examine-local') {ui.chat(live.cat?.targets?.[h.id]?.ex || (h.peer ? h.name + ', a fellow traveller.' : 'It is ' + h.name + '.'), 'ex'); return}
+ if (o.op === 'examine') {examined = performance.now(); live.send('examine', o.key); return}
+ if (o.op === 'talk-local') {
+  const topics = (live.journal?.menu || []).filter(m => m.target === h.id);
+  if (!topics.length) {ui.chat(h.name + ' has nothing to say to you right now.', 'game'); return}
+  if (topics.length === 1) {pendingSpeaker = {h, at: performance.now()}; live.send(topics[0].op, topics[0].key); return}
+  talk.show({name: h.name, object: live.figure(h.id), choices: topics.map(tp => ({label: tp.label, fn: () => {pendingSpeaker = {h, at: performance.now()}; talk.show({name: profile.name, object: player, text: tp.label}); live.send(tp.op, tp.key)}}))});
+  return;
+ }
+ if (o.op === 'talk') {talkShown = null; live.send('talk', o.key); return}
+ if (o.op === 'act' && h.kind === 'npc' && !live.cat) pendingSpeaker = {h, at: performance.now()};
+ live.send(o.op, o.key);
+}
+// A dialogue (view.say): its lines in turn, then the topics if the person has more.
+function showSay(lines, i = 0) {
+ const ln = lines[i]; if (!ln) {return afterSay()}
+ const who = ln.who === 'player' || ln.who === 'me' ? 'me' : ln.who;
+ const obj = who ? live.figure(who) || headFigure(ln.head) : null;
+ talk.show({name: ln.name || '', object: obj, text: ln.text, next: () => (i + 1 < lines.length ? showSay(lines, i + 1) : afterSay())});
+}
+function headFigure(head) {
+ if (!head) return null;
+ for (const a of live.state.near) if ((a.id === head || a.id.startsWith(head + '_') || a.name.toLowerCase().startsWith(head)) && live.figure(a.id)) return live.figure(a.id);
+ return null;
+}
+function afterSay() {const t = live.view?.talk; if (t) showTopics(t); else talk.hide()}
+function showTopics(t) {
+ talkShown = t.id;
+ const obj = live.figure(t.id);
+ talk.show({name: t.name, object: obj, choices: t.topics.map(tp => ({label: tp.label, fn: () => {talk.show({name: live.view?.me?.name || profile.name, object: player, text: tp.label}); talkShown = null; live.send('act', tp.key)}}))});
+}
+function onView(j, near, v, closed) {
+ if (closed) {ui?.chat('The connection closed. Close duplicate tabs and reload to return to your last checkpoint.', 'warn'); return}
+ if (!ui) return;
+ ui.data({cat: live.cat, view: v, j});
+ // Dialogue lines (host `say`), then topics (`talk`).
+ const say = v?.say;
+ const fresh = say && lastSay !== null && say.n !== lastSay;
+ if (say) {if (lastSay === null) lastSay = say.n; else if (fresh) {lastSay = say.n; showSay(say.lines || [{who: say.who, name: say.name, head: say.head, text: j.text}])}}
+ else if (lastSay === null) lastSay = -1;
+ if (v?.talk && !fresh && talkShown !== v.talk.id && (!talk.open || !talk.state?.text || talk.state?.object === player)) showTopics(v.talk);
+ if (!v?.talk && talkShown && talk.open && talk.state?.choices) {talk.hide(); talkShown = null}
+ if (!v?.talk) talkShown = null;
+ // Feedback text: the speaker's line in the dialogue box (journal-only host), or the chatbox.
+ if (j.text !== lastText) {
+  if (lastText !== null && j.text) {
+   const sayText = say?.lines?.map(l => l.text).join(' ') || '';
+   if (fresh || (say && (sayText.includes(j.text) || j.text.includes(say.lines?.[0]?.text || '\u0000')))) {}
+   else if (pendingSpeaker && performance.now() - pendingSpeaker.at < 20000) {talk.show({name: pendingSpeaker.h.name, object: live.figure(pendingSpeaker.h.id), text: j.text}); pendingSpeaker = null}
+   else ui.chat(j.text, 'game');
+  }
+  lastText = j.text;
+ }
+ if (j.notice !== lastNotice) {if (j.notice && lastNotice !== null) ui.chat(j.notice, performance.now() - examined < 3000 ? 'ex' : 'game'); lastNotice = j.notice}
+ // Levels and quest states, announced once.
+ for (const s of v?.skills || []) {
+  const was = levels.get(s.id); levels.set(s.id, s.level);
+  if (was != null && s.level > was) {ui.chat('Your ' + (live.cat?.skills?.find(k => k.id === s.id)?.name || s.id) + ' level is now ' + s.level + '.', 'lvl'); audio.cue('progress')}
+ }
+ for (const qs of v?.quests || []) {
+  const was = questState.get(qs.id); questState.set(qs.id, qs.status + '|' + qs.stage);
+  if (!was) continue;
+  const name = live.cat?.quests?.find(k => k.id === qs.id)?.name || qs.id, [ws] = was.split('|');
+  if (qs.status === 'complete' && ws !== 'complete') ui.chat('Quest complete: ' + name + '!', 'quest');
+  else if (qs.status === 'in_progress' && ws === 'not_started') ui.chat('Quest started: ' + name + '.', 'quest');
+  else if (was !== qs.status + '|' + qs.stage && qs.status === 'in_progress') ui.chat('Your journal is updated: ' + name + '.', 'quest');
+ }
+}
+const levels = new Map(), questState = new Map();
+c.onwheel = e => {if (making) return; plate = null; zoom = max(3.3, min(12, zoom + e.deltaY * .006))};
 // Landmark travel, the overview and clue framing are inspection tools: debug only.
-$('map').hidden = $('tour').hidden = !debug;
+$('dbg').hidden = !debug;
 $('map').onclick = () => {$('list').hidden = !$('list').hidden};
 $('tour').onclick = () => {if (plate) follow(); else overview()};
-$('help').onclick = () => help();
-$('sound').onclick = () => {audio.start(); soundLabel(audio.toggle())};
-const soundLabel = on => {$('sound').textContent = on ? 'Sound' : 'Muted'; $('sound').setAttribute('aria-pressed', on)};
-soundLabel(localStorage.getItem('lowmark.sound') !== 'off');
 {
  let group = null;
  for (const s of spots) {
@@ -241,28 +370,32 @@ soundLabel(localStorage.getItem('lowmark.sound') !== 'off');
   const b = document.createElement('button'); b.textContent = s.label; b.onclick = () => {$('list').hidden = true; go(s.x, s.z)}; $('list').append(b);
  }
 }
-function setSprint(on) {if (on !== sprint) {sprint = on; live?.send('sprint', '', on ? 1 : 0)}}
+let shift = false;
+function setSprint() {const on = shift || !!ui?.run; if (on !== sprint) {sprint = on; live?.send('sprint', '', on ? 1 : 0)}}
+// E: the first option on the nearest thing within 6 m.
+function interactNearest() {
+ const p = player.position;
+ const h = (live?.pickables() || []).filter(h => h.opts[0] && !/^examine/.test(h.opts[0].op) && hypot(h.x - p.x, h.z - p.z) < 6).sort((a, b) => hypot(a.x - p.x, a.z - p.z) - hypot(b.x - p.x, b.z - p.z))[0];
+ if (h) perform(h.opts[0], h);
+}
 onkeydown = e => {
- const k = e.key.toLowerCase(); keys[k] = true; setSprint(e.shiftKey);
+ const k = e.key.toLowerCase(); keys[k] = true; shift = e.shiftKey; setSprint();
  audio.start();
- // Arrow keys move through the journal's actions while one has focus.
- const inBook = document.activeElement?.closest?.('#choices');
- if (inBook && (k === 'arrowdown' || k === 'arrowup')) {
-  e.preventDefault();
-  const list = [...$('choices').querySelectorAll('button')].filter(b => b.offsetParent), i = list.indexOf(document.activeElement);
-  list[(i + (k === 'arrowdown' ? 1 : -1) + list.length) % list.length]?.focus();
-  return;
- }
- if (e.repeat) return;
+ if (e.target?.tagName === 'INPUT') return;
+ if (e.repeat || !playing) return;
  if (k === 'h') $('hud').hidden = !$('hud').hidden;
- if (k === 'e') live?.interactNearest();
- if (k === 'm') soundLabel(audio.toggle());
- if (k === 'escape') {const open = $('help-panel').hidden; live?.send('cancel'); inspecting = false; $('list').hidden = true; plate = null; help(open)}
+ if (k === 'e' && !talk.open) interactNearest();
+ if (k === 'm') {audio.toggle(); ui?.refresh()}
+ if (k === 'escape') {
+  const closed = talk.open || ui.windowOpen || ui.menuOpen;
+  talk.hide(); ui.closeWindows(); live?.send('cancel'); inspecting = false; $('list').hidden = true; plate = null;
+  if (!closed) ui.toggleSettings();
+ }
  if (debug && k === 'f3') {e.preventDefault(); wasd = !wasd}
  if (debug && k === 'i') info();
  if (debug && k === 'o') $('tour').click();
 };
-onkeyup = e => {keys[e.key.toLowerCase()] = false; setSprint(e.shiftKey)}; onblur = () => {keys = {}; drag = null; setSprint(false)};
+onkeyup = e => {keys[e.key.toLowerCase()] = false; shift = e.shiftKey; setSprint()}; onblur = () => {keys = {}; drag = null; shift = false; setSprint()};
 onresize = () => {cam.aspect = innerWidth / innerHeight; r.setSize(innerWidth, innerHeight); cam.updateProjectionMatrix()};
 
 let lastPlace = '', lastStream = -1;
@@ -279,6 +412,13 @@ function frame(t, dt) {
  if (U || V) {if (inspecting) {$('info').hidden = true; inspecting = false} plate = null}
  const dx = U * cos(yaw) + V * sin(yaw), dz = V * cos(yaw) - U * sin(yaw);
  live?.animate(t, dt, dx, dz);
+ if (making) {
+  // Character creation: a close, slowly turning view of the player's own figure.
+  making.spin += dt * .22; player.rotation.y = making.spin;
+  const pp = player.position, rx = cos(making.yaw), rz = -sin(making.yaw);
+  plate = [pp.x - rx * .78, pp.y + .92, pp.z - rz * .78, 5.4, making.yaw, 9, 34];
+ }
+ talk?.update(t);
  const [a, b, e, d, y, h, l] = plate || [p.x, p.y + 1.17, p.z, zoom, yaw, pitch, 58];
  focus.set(a, b, e);
  const s0 = performance.now();
@@ -293,11 +433,11 @@ function frame(t, dt) {
  for (const loc of here) loc.update?.(t, dt, focus, cam);
  const v = h * PI / 180; cam.position.set(d * sin(y) * cos(v), d * sin(v), d * cos(y) * cos(v)).add(focus);
  // Collision-correcting camera (Phase 1.3 §1): never below the ground under it.
- if (!plate) {const g = seat(cam.position.x, cam.position.z) + .45; if (cam.position.y < g) cam.position.y = g}
+ if (!plate || making) {const g = seat(cam.position.x, cam.position.z) + .45; if (cam.position.y < g) cam.position.y = g}
  if (!plate) for (const loc of here) loc.lens?.(focus, cam);
  else for (const loc of here) loc.lens?.(focus, cam, true);
  mat.clip.value = plate ? 0 : cam.position.distanceTo(focus);
- cam.fov = l; cam.updateProjectionMatrix(); cam.lookAt(focus); cam.updateMatrixWorld(); live?.labels();
+ cam.fov = l; cam.updateProjectionMatrix(); cam.lookAt(focus); cam.updateMatrixWorld();
  // Light: each location's climate by distance from its area (transition over
  // its `reach`, default 90 m of road), and a shadow frustum that follows the
  // walker unless the location anchors it (the Landing keeps its authored sun).
@@ -311,12 +451,13 @@ function frame(t, dt) {
  pool.update(focus, atmosphere.night);
  present(t, dt, weights);
  const name = placeName(p.x, p.z);
- if (name !== lastPlace) {lastPlace = name; $('place').textContent = name}
+ if (name !== lastPlace) {lastPlace = name; if (playing) ui.area(name)}
  r.shadowMap.needsUpdate = still % 3 === 0 || places.shadowDirty; places.shadowDirty = false;
  r.info.reset();
  for (const loc of here) loc.beforeRender?.(r, cam, t, still);
  const s4 = performance.now();
  if (q.has('simple')) r.render(scene, cam); else draw(scene, cam);
+ talk?.render();
  still++;
  // Shader programs created during play (each one is a compile on some frame).
  const progs = r.info.programs;
@@ -332,18 +473,86 @@ live = connect({scene, player, seat, make, cam, follow, cue, actorFor: a => {con
  for (const id of ['boar', 'goose', 'leech']) {const o = creature(id); o.traverse(m => {if (m.isMesh) m.castShadow = m.receiveShadow = true}); specimens.add(o)}
  scene.add(specimens); places.compile(scene);
 }
+const ui = makeHud({root: $('ui'), send: (op, ...a) => {if (op === 'examine') examined = performance.now(); return live.send(op, ...a)}, audio, debug, renderer: r, scene, world, places, clip: mat.clip, go,
+ hideForMap: () => [player, fx.group], busy: () => res.queue.length + places.pending.length + (lab.ghost || lab.focus || inspecting ? 1 : 0), setYaw: v => {yaw = v; plate = null},
+ onRun: on => {localStorage.setItem('lowmark.run', on ? 'on' : 'off'); setSprint()}, onLogout: logout, chat: (t, k) => ui.chat(t, k)});
+const talk = makeDialogue({renderer: r, scene, clip: mat.clip, root: $('ui')});
+ui.setRun(localStorage.getItem('lowmark.run') === 'on');
+live.onView(onView);
 live.onView(j => {
- for (const loc of world.locations) loc.present?.(new Set(j.flags || []));
+ for (const loc of world.locations) loc.present?.(new Set(j?.flags || []));
 });
+// Creation view: the first turn of the camera around the player with nothing
+// standing between the lens and the figure.
+const shown = o => {for (; o; o = o.parent) if (!o.visible) return false; return true};
+function clearView(y0) {
+ const pp = player.position, at = new T.Vector3(), to = new T.Vector3(), dir = new T.Vector3(), caster = new T.Raycaster(); caster.camera = cam;
+ const targets = scene.children.filter(o => o !== player && o !== fx.group && o.visible);
+ let best = y0, score = -1;
+ for (let k = 0; k < 12; k++) {
+  const y = y0 + k * PI / 6, rx = cos(y), rz = -sin(y), v = 9 * PI / 180;
+  at.set(pp.x - rx * .78, pp.y + .92, pp.z - rz * .78);
+  to.set(5.4 * sin(y) * cos(v), 5.4 * sin(v), 5.4 * cos(y) * cos(v)).add(at);
+  // Sight lines from the lens to the figure and the ground beside it: fewer blocked is better.
+  let s = 0;
+  const side = new T.Vector3(rx, 0, rz);
+  for (const [h, k2] of [[.1, 0], [.9, 0], [1.6, 0], [.1, 1.3], [.1, -1.3], [.6, 2.2], [.6, -2.2]]) {
+   const goal = new T.Vector3(pp.x, pp.y + h, pp.z).addScaledVector(side, k2); dir.subVectors(goal, to); const L = dir.length(); dir.normalize();
+   caster.set(to, dir); caster.far = L - .25;
+   if (!caster.intersectObjects(targets, true).some(i => shown(i.object) && !floors.includes(i.object) && !i.object.isInstancedMesh && !i.object.isSprite)) s++;
+  }
+  if (s > score + .01) {score = s; best = y}
+ }
+ return best;
+}
+async function logout() {
+ live.send('save'); await new Promise(r => setTimeout(r, 400));
+ location.reload();
+}
 const spawn = W.defs.find(d => d.spawn)?.spawn || [0, 0];
 player.position.set(spawn[0], seat(spawn[0], spawn[1]), spawn[1]);
 let last = performance.now();
 const samples = [];
-window.lab = {r, cam, scene, world, places, res, stats, pool, atmosphere, player, go, frame, live, fx, audio, floors, tiles, plants, samples, sun, hemi, freeze: false, streamBudget: 5,
- shot: v => {plate = v; still = 0}, follow, get yaw() {return yaw}, set yaw(v) {yaw = v}, overview, get plate() {return plate}, set focus(v) {this._f = v}, get focus() {return this._f}};
+window.lab = {r, cam, scene, world, places, res, stats, pool, atmosphere, player, go, frame, live, fx, audio, floors, tiles, plants, samples, sun, hemi, ui, talk, freeze: false, streamBudget: 5,
+ shot: v => {plate = v; still = 0}, follow, get yaw() {return yaw}, set yaw(v) {yaw = v}, overview, get plate() {return plate}, set focus(v) {this._f = v}, get focus() {return this._f}, pickAll, contextMenu, perform};
 function loop(now) {
  const dt = min(.067, (now - last) / 1000); last = now; sim += dt;
  if (!lab.freeze) {frame(sim, dt); samples.push(now); if (samples.length > 3600) samples.shift()}
  requestAnimationFrame(loop);
 }
-frame(0, 0); $('loading').hidden = true; $('hud').hidden = review; window.ready = true; requestAnimationFrame(loop);
+frame(0, 0); window.ready = true; requestAnimationFrame(loop);
+
+// ---- Loading, then creation, then play ----------------------------------------
+{
+ const t0 = performance.now(); let peak = 1;
+ while (performance.now() - t0 < 45000) {
+  await new Promise(r => setTimeout(r, 120));
+  const left = res.queue.length + places.pending.length; peak = max(peak, left);
+  const ready = live.me.ready && live.journal;
+  frontUi.progress(.35 + .6 * (ready ? 1 - left / peak : 0) * min(1, (performance.now() - t0) / 1500), !ready ? 'Finding your place…' : left ? 'Streaming the land… ' : 'Settling…');
+  if (ready && !left && performance.now() - t0 > 1500) break;
+ }
+ ui.map.prime(player.position.x, player.position.z);
+ frontUi.progress(1, 'Ready');
+ const L = catalogue(live.cat), v = live.view, host = !!v?.me;
+ const stored = (() => {try {return JSON.parse(localStorage.getItem('lowmark.look'))} catch {return null}})();
+ let look = host ? v.me.look : stored;
+ const needs = host ? v.me.create : !valid(stored, L);
+ if (valid(look, L)) dress(player, look, L);
+ await frontUi.done();
+ if (needs && !auto) {
+  look = valid(look, L) ? look : [...L.default];
+  dress(player, look, L);
+  let y0 = yaw; try {y0 = clearView(yaw)} catch (e) {console.warn(e)}
+  making = {spin: PI * .1, yaw: y0};
+  const out = await frontUi.create({L, look, name: v?.me?.name || profile.name, apply: lk => dress(player, lk, L), spin: d => {making.spin += d}});
+  making = null; plate = null; player.rotation.y = 0;
+  dress(player, out.look, L); localStorage.setItem('lowmark.look', JSON.stringify(out.look)); profile.name = out.name;
+  if (live.cat) live.send('profile', out.name, 0, 0, out.look);
+ }
+ $('hud').hidden = review; playing = true;
+ ui.chat('Welcome to Caelmor, ' + (live.view?.me?.name || profile.name) + '.', 'quest');
+ ui.area(placeName(player.position.x, player.position.z));
+ // Peers' and this player's looks follow the host from here on.
+ live.onView((j, n, vv) => {const lk = vv?.me?.look; if (valid(lk, catalogue(live.cat)) && player.userData.look !== lk.join(',') && !vv.me.create) dress(player, lk, catalogue(live.cat))});
+}

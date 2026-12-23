@@ -16,9 +16,6 @@ css.textContent = `
 #fxring circle{fill:none;stroke-width:5}#fxring .bg{stroke:#11181599}#fxring .fg{stroke:#f2c77a;stroke-linecap:round;transition:stroke-dashoffset .1s linear}
 #fxlabel{position:absolute;transform:translate(-50%,0);font:clamp(12px,1.25vh,15px) Georgia,serif;color:#f6e3bb;text-shadow:0 1px 3px #000;display:none;white-space:nowrap}
 #fxhurt{position:absolute;inset:0;box-shadow:inset 0 0 14vh 2vh #a3221ccc;opacity:0}
-#sprint{position:absolute;right:22px;bottom:19px;padding:7px 12px;font:12px system-ui;letter-spacing:.14em;text-transform:uppercase;color:#d8c39a;background:#181f1de0;border:1px solid #ad906888;opacity:.45;z-index:2}
-#sprint.on{opacity:1;color:#ffe2a8;border-color:#e2b56a}#sprint.on::before{content:'» '}
-.tag.hover{outline:2px solid #f3cf86;outline-offset:1px;background:#2a2a1ef2}.tag.enemy.hover{outline-color:#ff8a66}
 `;
 document.head.append(css);
 
@@ -30,7 +27,6 @@ function ringMesh(inner, outer, color, opacity, order) {
 export function feedback({scene, cam, seat, hud}) {
  const layer = document.createElement('div'); layer.id = 'fx'; hud.prepend(layer);
  layer.insertAdjacentHTML('beforeend', '<div id="fxhurt"></div><svg id="fxring" viewBox="0 0 60 60"><circle class="bg" cx="30" cy="30" r="24"/><circle class="fg" cx="30" cy="30" r="24" transform="rotate(-90 30 30)" stroke-dasharray="150.8" stroke-dashoffset="150.8"/></svg><div id="fxlabel"></div>');
- const sprintTag = document.createElement('div'); sprintTag.id = 'sprint'; sprintTag.textContent = 'Sprint'; sprintTag.title = 'Hold Shift to sprint'; hud.append(sprintTag);
  const ringSvg = layer.querySelector('#fxring'), ringFg = layer.querySelector('.fg'), label = layer.querySelector('#fxlabel'), hurtVeil = layer.querySelector('#fxhurt');
  // World markers: walk destination, hover highlight, enemy reach and windup.
  const dest = ringMesh(.32, .4, 0xf5d79a, .9, 21), destDot = ringMesh(0, .09, 0xf5d79a, .9, 21);
@@ -94,8 +90,6 @@ export function feedback({scene, cam, seat, hud}) {
     p.e.style.left = at[0] + p.dx * a + 'px'; p.e.style.top = at[1] + 'px'; p.e.style.opacity = (a < .15 ? a / .15 : 1 - (a - .15) / .85).toFixed(2);
    }
    hurtVeil.style.opacity = max(0, 1 - (t - hurtAt) / .5).toFixed(2);
-   sprintTag.classList.toggle('on', !!s.sprint);
-   sprintTag.textContent = s.sprint ? (s.speed > 4.2 ? 'Sprinting' : 'Sprint') : 'Sprint';
   }
  };
  return api;

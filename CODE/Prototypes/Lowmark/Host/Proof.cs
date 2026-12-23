@@ -16,7 +16,15 @@ static partial class Host
             if(key[0]=='~'){for(int i=int.Parse(key[1..]);i>0;i--)Frame(true);continue;}
             bool attack=key.StartsWith('!');
             if(attack){int ei=Array.FindIndex(Data.enemies,e=>e.id==key[1..]);for(int w=0;w<200&&!p.CanFight(ei);w++)Frame(true);}
-            lnk.Receive(world,new(++seq+lnk.Ack,attack?"attack":key.StartsWith('@')?"visit":"act",key.TrimStart('!','@'),0,0));
+            var id=key.TrimStart('!','@');
+            // Journal travel is gone (WS1): a scripted player walks into view of a
+            // far target first, as a real player would, then interacts.
+            if(key[0]=='@'){lnk.Receive(world,Visit(lnk,id));}
+            else{
+                var tgt=attack?Data.enemies[Array.FindIndex(Data.enemies,e=>e.id==id)].target:Data.actions[Array.FindIndex(Data.actions,a=>a.id==id)].target;
+                Near(lnk,tgt);
+                lnk.Receive(world,new(++seq+lnk.Ack,attack?"attack":"act",id,0,0));
+            }
             int end=(int)world.Tick+3000;
             do{Frame(true);}
             while(world.Tick<end&&(p.Moving||p.Game.ChannelRemaining>0||attack&&p.CanFight(Array.FindIndex(Data.enemies,e=>e.id==key[1..]))));
@@ -24,6 +32,15 @@ static partial class Host
             if(lnk.Denied>0||world.Tick>=end)throw new Exception(key+" "+JsonSerializer.Serialize(p.State()));
         }
     }
+    // Walk into view (interaction needs the target within 24 m), stopping 12 m short.
+    static void Near(Link l,string target){
+        var p=l.P;var at=p.Game.CurrentTargetPosition(Index(target));
+        if(p.Dist(at.X,at.Z)<=20)return;
+        l.Receive(world,new(++seq+l.Ack,"move","",at.X,at.Z));int w=(int)world.Tick+6000;do{Frame(true);}while(world.Tick<w&&p.Moving&&p.Dist(at.X,at.Z)>12);
+    }
+    static List<Link> Near(IEnumerable<Link> ls,string target){var list=ls.ToList();foreach(var l in list){var p=l.P;var at=p.Game.CurrentTargetPosition(Index(target));if(p.Dist(at.X,at.Z)>20)l.Receive(world,new(++seq+l.Ack,"move","",at.X,at.Z));}
+        int w=(int)world.Tick+6000;do Frame(true);while(world.Tick<w&&list.Any(l=>{var at=l.P.Game.CurrentTargetPosition(Index(target));return l.P.Moving&&l.P.Dist(at.X,at.Z)>12;}));return list;}
+    static Input Visit(Link l,string target){var at=l.P.Game.CurrentTargetPosition(Index(target));return new(++seq+l.Ack,"move","",at.X,at.Z);}
     static void Walk(Link lnk,float x,float z){
         var p=lnk.P;lnk.Receive(world,new(++seq+lnk.Ack,"move","",x,z));
         int end=(int)world.Tick+6000;do{Frame(true);}while(world.Tick<end&&p.Moving);
@@ -95,13 +112,13 @@ static partial class Host
         foreach(var l in links)Walk(l,road.x,road.z);
         foreach(var l in links)Drive(l,"@bw_tamsin BW_start BW_measure1 BW_measure2 BW_measure3 BW_wrack",false);
         // The party wades in together.
-        foreach(var l in links)l.Receive(world,new(++seq+l.Ack,"visit","bw_jam",0,0));
+        foreach(var l in links)l.Receive(world,Visit(l,"bw_jam"));
         for(int w=0;w<400&&(w<3||links.Any(l=>l.P.Moving||l.P.Game.ChannelRemaining>0));w++)Frame(true);
         var history=new List<string>();int kills0=Encounters.Kills,credits0=Encounters.SharedCredits;
         int ticks=0;var hits=new Dictionary<string,int>();
         for(int k=1;k<=5;k++){
             int ei=Array.FindIndex(Data.enemies,e=>e.id=="BW_skitter"+k);
-            foreach(var l in links)l.Receive(world,new(++seq+l.Ack,"attack","BW_skitter"+k,0,0));
+            foreach(var l in Near(links,"BW_skitter"+k))l.Receive(world,new(++seq+l.Ack,"attack","BW_skitter"+k,0,0));
             int end=(int)world.Tick+800;
             while(world.Tick<end&&links.Any(l=>l.P.CanFight(ei))){
                 Frame(true);ticks++;
@@ -143,13 +160,13 @@ static partial class Host
         var road=Gate("greyharrow","road");
         foreach(var l in new[]{A,B,D})Walk(l,road.x,road.z);
         foreach(var l in new[]{A,B})Drive(l,"@bw_tamsin BW_start BW_measure1 BW_measure2 BW_measure3 BW_wrack",false);
-        foreach(var l in new[]{A,B,D})l.Receive(world,new(++seq+l.Ack,"visit","bw_jam",0,0));
+        foreach(var l in new[]{A,B,D})l.Receive(world,Visit(l,"bw_jam"));
         for(int w=0;w<600&&(w<3||new[]{A,B,D}.Any(l=>l.P.Moving));w++)Frame(true);
         int kills0=Encounters.Kills;
         for(int k=1;k<=5;k++){
             int ei=Array.FindIndex(Data.enemies,e=>e.id=="BW_skitter"+k);
             Ok(!D.P.CanFight(ei),$"skitter {k}: not offered to a partner who has not started The Bank Walk");
-            foreach(var l in new[]{A,B})l.Receive(world,new(++seq+l.Ack,"attack","BW_skitter"+k,0,0));
+            foreach(var l in Near(new[]{A,B},"BW_skitter"+k))l.Receive(world,new(++seq+l.Ack,"attack","BW_skitter"+k,0,0));
             int end=(int)world.Tick+800;while(world.Tick<end&&(A.P.CanFight(ei)||B.P.CanFight(ei)))Frame(true);
         }
         Ok(Encounters.Kills-kills0==5,"five shared kills, not ten");
@@ -164,7 +181,7 @@ static partial class Host
         foreach(var l in new[]{A,B})Drive(l,"BW_cord BW_repair BW_leaner_read BW_holder_read BW_old_read",false);
         // Both start the same shared action together: one credit each, never two.
         shared0=SharedWork.Credits;int ax=Xp(A),bx=Xp(B);
-        foreach(var l in new[]{A,B})l.Receive(world,new(++seq+l.Ack,"act","BW_leaner_notch",0,0));
+        foreach(var l in Near(new[]{A,B},"bw_leaner"))l.Receive(world,new(++seq+l.Ack,"act","BW_leaner_notch",0,0));
         for(int w=0;w<400&&(w<3||new[]{A,B}.Any(l=>l.P.Moving||l.P.Game.ChannelRemaining>0));w++)Frame(true);
         Ok(A.P.Game.Has("BW_leaner_notch")&&B.P.Game.Has("BW_leaner_notch"),"simultaneous shared action completes for both");
         Ok(Xp(A)-ax==Xp(B)-bx,"simultaneous shared action rewards both exactly once");

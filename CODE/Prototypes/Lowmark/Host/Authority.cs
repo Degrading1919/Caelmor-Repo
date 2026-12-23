@@ -51,7 +51,7 @@ sealed class Authority : Caelmor.Systems.IServerAuthority,
         simulation=new(entities);
         simulation.RegisterEligibilityGate(this);
         var handlers=new CommandHandlerRegistry();
-        for(int i=1;i<=8;i++)handlers.Register(i,this);   // 8: held sprint
+        for(int i=1;i<=9;i++)handlers.Register(i,this);   // 8: held sprint, 9: approach a target (Talk-to)
         simulation.RegisterPhaseHook(this,-100);
         simulation.RegisterPhaseHook(new AuthoritativeCommandFreezeHook(commands,sessions),-90);
         simulation.RegisterPhaseHook(new AuthoritativeCommandConsumeTickHook(commands,handlers,sessions),-80);

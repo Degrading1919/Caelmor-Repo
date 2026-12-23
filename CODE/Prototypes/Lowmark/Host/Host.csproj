@@ -14,5 +14,6 @@
     <Compile Include="../../../Systems/**/*.cs" />
     <Compile Include="../../../../DESIGNS/Networking &amp; Persistence/*.cs" Exclude="../../../../DESIGNS/Networking &amp; Persistence/ResourceNodeRuntimeSystem.cs" />
     <Compile Include="../.work/ResourceNodeRuntimeSystem.cs" />
+    <EmbeddedResource Include="presentation.json" LogicalName="presentation.json" />
   </ItemGroup>
 </Project>

@@ -9,7 +9,7 @@ using Caelmor.Runtime.InterestManagement;
 using Caelmor.Runtime.Tick;
 using static Content;
 
-record Input(int n,string op,string key,float x,float z);
+record Input(int n,string op,string key,float x,float z,int[]? a=null);   // a: WS1 profile look
 sealed class Link(Guid id)
 {
     public readonly Guid Id=id;
@@ -18,6 +18,8 @@ sealed class Link(Guid id)
     public readonly Channel<Input> Inbox=Channel.CreateBounded<Input>(12);
     public readonly Channel<byte[]> Outbox=Channel.CreateBounded<byte[]>(new BoundedChannelOptions(5){FullMode=BoundedChannelFullMode.Wait});
     public volatile bool Closed;
+    public bool Catalogued;
+    readonly Dictionary<int,int> looks=new();
     public int Ack,Denied;
     string prior="";long viewTick=-1000;int sx=int.MinValue,sz=int.MinValue;long full=-1000;
     readonly Dictionary<int,(int x,int z)> sent=new();
@@ -27,11 +29,22 @@ sealed class Link(Guid id)
         bool Send(int type,int a=0,int b=0)=>host.Submit(P,type,a,b);
         bool Move(float x,float z)=>float.IsFinite(x)&&float.IsFinite(z)&&Math.Abs(x)<=2900&&Math.Abs(z)<=2900&&Send(1,(int)Math.Round(x*1000),(int)Math.Round(z*1000));
         int i;
+        // Interactions need the target in view (24 m, the interest radius): an
+        // entity is clicked in the world, never travelled to from the journal.
+        bool InView(string target){var at=P.Game.CurrentTargetPosition(Index(target));return P.Dist(at.X,at.Z)<=24;}
+        bool Refuse(string notice){P.Notice=notice;return false;}
+        if(c.op!="sprint"&&c.op!="examine"&&c.op!="save")P.Talking=-1;
         bool accepted=c.op switch{
             "move"=>Move(c.x,c.z),
-            "visit"=>Placed(c.key??"")&&P.Game.TargetVisible(i=Index(c.key))&&Move(Data.targets[i].x,Data.targets[i].z),
-            "act" or "use"=>(i=Array.FindIndex(Data.actions,a=>a.id==c.key))>=0&&Data.actions[i].kind!="enter"&&P.Offered(i)&&Send(c.op=="act"?2:7,i),
-            "attack"=>(i=Array.FindIndex(Data.enemies,e=>e.id==c.key))>=0&&P.CanFight(i)&&Send(3,i),
+            "act" or "use"=>(i=Array.FindIndex(Data.actions,a=>a.id==c.key))>=0&&Data.actions[i].kind!="enter"&&P.Offered(i)&&InView(Data.actions[i].target)&&Send(c.op=="act"?2:7,i),
+            "attack"=>(i=Array.FindIndex(Data.enemies,e=>e.id==c.key))>=0&&P.CanFight(i)&&InView(Data.enemies[i].target)&&Send(3,i),
+            "talk"=>Placed(c.key??"")&&(i=Index(c.key))>=0&&Data.targets[i].kind=="npc"&&P.Game.TargetVisible(i)&&InView(c.key)&&Talk(i),
+            "examine"=>Presentation.Examine(c.key??"") is {Length:>0} ex&&(P.Notice=ex)!=null,
+            "slot"=>c.x==MathF.Floor(c.x)&&c.z==MathF.Floor(c.z)&&P.Swap((int)c.x,(int)c.z),
+            "profile"=>Presentation.Check(c.key,c.a) is {} pr&&P.SetProfile(pr),
+            // No equipment system and no ground items in the reused gameplay code.
+            "equip" or "unequip"=>Refuse("Nothing can be worn yet."),
+            "drop"=>Refuse("You keep hold of it."),
             "eat"=>(i=Array.FindIndex(Data.items,m=>m.id==c.key&&m.heal>0))>=0&&Send(5,i),
             "sprint"=>Send(8,c.x>0?1:0),
             "cancel"=>Send(4),
@@ -39,6 +52,11 @@ sealed class Link(Guid id)
             _=>false
         };
         if(!accepted)Denied++;
+        bool Talk(int t){
+            var topics=P.Topics(t).ToArray();
+            if(topics.Length==1)return Send(2,topics[0]);
+            P.Talking=t;return Send(9,t,topics.Length==0?1:0);
+        }
     }
     // Delta replication: centimetre integers, peers only when they enter, move or
     // leave the 24 m interest radius, a full refresh every 5 s, and the journal
@@ -48,18 +66,21 @@ sealed class Link(Guid id)
         bool refresh=tick-full>=50;if(refresh){full=tick;sent.Clear();}
         found.Clear();
         index.Query(new ZoneInterestQuery(Authority.Zone,Host.Cell(p),25),found);
-        List<int[]>? moved=null;List<int>? gone=null;
+        List<int[]>? moved=null;List<int>? gone=null;List<object[]>? people=null;
         var seen=new HashSet<int>();
         foreach(var e in found){
             if(e.Equals(p.Key))continue;var o=host.World[e];
             if(p.Dist(o.X,o.Z)>24)continue;
             int k=o.Key.Value,x=(int)MathF.Round(o.X*100),z=(int)MathF.Round(o.Z*100);seen.Add(k);
+            if(!looks.TryGetValue(k,out var lv)||lv!=o.ProfileVersion||refresh){looks[k]=o.ProfileVersion;(people??=new()).Add(new object[]{k,o.Profile?.name??"",o.Profile?.look??Presentation.DefaultLook});}
             if(sent.TryGetValue(k,out var q)&&q.x==x&&q.z==z)continue;
             sent[k]=(x,z);(moved??=new()).Add(new[]{k,x,z});
         }
         foreach(var k in sent.Keys)if(!seen.Contains(k))(gone??=new()).Add(k);
-        if(gone!=null)foreach(var k in gone)sent.Remove(k);
-        var view=JsonSerializer.Serialize(new{journal=p.State(),near=p.Nearby()});
+        if(gone!=null)foreach(var k in gone){sent.Remove(k);looks.Remove(k);}
+        var v=new Dictionary<string,object?>{["journal"]=p.State(),["near"]=p.Nearby()};
+        p.Extra(v);
+        var view=JsonSerializer.Serialize(v);
         bool update=view!=prior||tick-viewTick>=100;
         if(update){prior=view;viewTick=tick;}
         int mx=(int)MathF.Round(p.X*100),mz=(int)MathF.Round(p.Z*100);
@@ -74,6 +95,7 @@ sealed class Link(Guid id)
         if(refresh)frame["f"]=1;
         if(moved!=null)frame["p"]=moved;
         if(gone!=null)frame["g"]=gone;
+        if(people!=null)frame["pl"]=people;
         if(update)frame["v"]=view;
         return JsonSerializer.SerializeToUtf8Bytes(frame);
     }
@@ -151,6 +173,8 @@ static partial class Host
         }
         var fstart=Resident.Budget.Elapsed.TotalMilliseconds;
         foreach(var l in all){
+            // WS1: the static catalogue goes once, ahead of the first frame.
+            if(!l.Catalogued){l.Catalogued=true;if(bench)outbound+=Presentation.Catalogue.Length;else if(!l.Outbox.Writer.TryWrite(Presentation.Catalogue))l.Closed=true;}
             var bytes=l.Frame(world,grid,scratch);
             if(bench)outbound+=bytes.Length;
             else if(!l.Outbox.Writer.TryWrite(bytes))l.Closed=true;

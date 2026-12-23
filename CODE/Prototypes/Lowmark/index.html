@@ -1,61 +1,20 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><link rel="icon" href="data:,"><title>Lowmark Vale · Caelmor</title>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><link rel="icon" href="data:,"><title>Caelmor · Lowmark Vale</title>
 <meta name="viewport" content="width=device-width, initial-scale=1"><style>
-/* HUD layer. One type scale (rem) that follows the window height, so 720p to
-   1440p read alike; panels share one frame style; every control is a button
-   with a visible keyboard focus. */
+/* Page shell. The interface itself is styled in core/ui/style.js. One type
+   scale (rem) follows the window height, so 720p to 1440p read alike. */
 html{font-size:clamp(13px,calc(.62vh + 9.5px),19px)}
-*{box-sizing:border-box}body{margin:0;overflow:hidden;color:#f5e5c3;background:#1b231e;font:1rem Georgia,serif;user-select:none}
-canvas{display:block;touch-action:none}#hud{position:absolute;inset:0;pointer-events:none;text-shadow:0 2px 4px #0e1210}
-.panel,header,nav,#info,#book,#speech,#bar,#help-panel,#list{position:absolute;background:linear-gradient(120deg,#1a201ef5,#252921e2);border:1px solid #a58a5f;box-shadow:0 4px 18px #12161245}
-header{top:1.3rem;left:1.4rem;padding:.7rem 1.5rem .8rem 1.1rem;border-radius:2px 1rem 2px 2px;outline:2px solid #26241caa;z-index:2}
-small{display:block;font:600 .64rem system-ui;letter-spacing:.21em;color:#d7b87e;text-transform:uppercase}
-#place{font-size:1.3rem;line-height:1.5}
-nav{right:1.4rem;top:1.3rem;pointer-events:auto;display:flex;z-index:3;outline:2px solid #26241caa}
-button{font:.94rem Georgia;color:inherit;cursor:pointer;background:transparent;border:0;padding:.75rem 1rem}
-button:hover{background:#7d694c}button:focus-visible{outline:2px solid #f0cd88;outline-offset:-2px;background:#5d4f3a}
-nav button{padding:.7rem .9rem}
-#loading{position:absolute;top:47%;width:100%;text-align:center;letter-spacing:.1em}
-#tips{display:none}
-/* Journal and action list */
-#book{left:1.4rem;top:6.3rem;width:clamp(15rem,23vw,20rem);max-height:calc(100% - 11.5rem);overflow:auto;scrollbar-width:thin;scrollbar-color:#977c53 transparent;pointer-events:auto;z-index:2}
-#book[hidden]{display:none}
-#quest{line-height:1.26;padding:.75rem .9rem}#quest small{margin-bottom:.45rem}
-#book button{display:block;text-align:left;width:100%;border-top:1px solid #ac976444;padding:.5rem .9rem;font-size:.88rem}
-#book button span{display:block;color:#d3b886;font:.7rem system-ui;margin-bottom:2px}
-#book:not(.expanded) #choices button:not(.local){display:none}
-#book:not(.expanded) #choices button.local:nth-child(n+4 of .local){display:none}
-#book:not(.expanded){max-height:47vh}#book:not(.expanded)::after{content:'Journal  ·  All actions & travel';display:block;padding:.55rem .9rem;font:.7rem system-ui;color:#bca87c}
-#pack{padding:.75rem .9rem;background:#20241d}
-/* Status bar, speech, tags */
-#bar{top:4.45rem;right:1.4rem;pointer-events:auto;color:#ebd4a6;padding:.45rem .7rem;font:.76rem system-ui;z-index:2}
-#speech{bottom:1.2rem;left:56%;transform:translateX(-50%);padding:.75rem 1.2rem;max-height:32vh;overflow:auto;line-height:1.38;font-size:.94rem;white-space:pre-line;width:min(40rem,57%);text-align:center;pointer-events:auto;z-index:2}
-.tag{position:absolute;transform:translate(-50%,-100%);white-space:nowrap;background:#141d1ccf;color:#f9e4b0;padding:.25rem .55rem;border-radius:2px;font:.82rem Georgia;pointer-events:auto;border-bottom:1px solid #b29b6a}
-.tag.peer{color:#bcf5e0;border-color:#6bb89b;pointer-events:none}.tag.enemy{color:#ffcfb0;border-color:#cc7356}
-/* Help and debug panels */
-#help-panel{left:50%;top:50%;transform:translate(-50%,-50%);width:min(34rem,92%);padding:1.1rem 1.5rem 1.2rem;pointer-events:auto;z-index:6;line-height:1.4}
-#help-panel[hidden],#help-panel [hidden]{display:none}#help-panel h2{font:600 .7rem system-ui;letter-spacing:.21em;text-transform:uppercase;color:#d7b87e;margin:0 0 .7rem}
-#help-panel dl{display:grid;grid-template-columns:max-content 1fr;gap:.35rem 1.1rem;margin:0;font-size:.9rem}#help-panel dt{color:#f0cd88;font:600 .8rem system-ui;padding-top:.12rem}#help-panel dd{margin:0}
-#help-panel .debug{margin-top:.9rem;padding-top:.7rem;border-top:1px solid #ac976444}#help-panel p{margin:.9rem 0 0;font:.72rem system-ui;color:#bca87c}
-#info{bottom:33%;left:50%;transform:translateX(-50%);padding:1rem 1.45rem;text-align:center;width:min(28rem,90%);line-height:1.45;z-index:4}#info small{margin-bottom:.5rem}
-#list{right:1.4rem;top:4.3rem;pointer-events:auto;z-index:5;max-height:76vh;overflow:auto}#list button{display:block;width:100%;text-align:left}#list small{padding:.5rem 1rem 2px}
-@media(max-width:850px){#book{left:7px;top:4.9rem;max-height:56vh}nav button{padding:.5rem .4rem}#bar{right:8px;top:3rem}#speech{bottom:8px}header{left:7px;top:8px;padding:.45rem}nav{right:7px;top:8px}#place{font-size:1rem}}
+*{box-sizing:border-box}body{margin:0;overflow:hidden;color:#f5e5c3;background:#14130f;font:1rem Georgia,serif;user-select:none}
+canvas{display:block;touch-action:none}#hud{position:absolute;inset:0;pointer-events:none}
+/* Debug-only inspection tools (?debug): landmark list, overview, clue framing. */
+#dbg{position:absolute;left:.6rem;top:.6rem;display:flex;gap:2px;pointer-events:auto;z-index:4}
+#dbg button,#list button{font:.8rem system-ui;color:#f5e5c3;background:#1d1a15e8;border:1px solid #8c7047;padding:.35rem .6rem;cursor:pointer}
+#list{position:absolute;left:.6rem;top:2.6rem;max-height:70vh;overflow:auto;pointer-events:auto;z-index:5;background:#1d1a15f0;border:1px solid #8c7047}
+#list button{display:block;width:100%;text-align:left;border:0}#list small{display:block;font:600 .64rem system-ui;letter-spacing:.2em;color:#d7b87e;padding:.4rem .6rem 0;text-transform:uppercase}
+#info{position:absolute;bottom:33%;left:50%;transform:translateX(-50%);padding:1rem 1.45rem;text-align:center;width:min(28rem,90%);line-height:1.45;z-index:4;background:#1d1a15f0;border:1px solid #8c7047}
+[hidden]{display:none!important}
 </style>
 <script type=importmap>{"imports":{"three":"./node_modules/three/build/three.module.js","three/addons/":"./node_modules/three/examples/jsm/"}}</script></head>
-<body><div id="loading">Lowmark Vale</div>
-<div id="hud" hidden><header><small>Caelmor &nbsp; ✦ &nbsp; Lowmark Vale</small><div id="place">Whisperflow Landing</div></header>
-<nav aria-label="Interface"><button id="map" hidden>Explore ▾</button><button id="tour" hidden>Overview</button><button id="sound" title="Sound on or off (M)">Sound</button><button id="help" title="Controls (Escape)" aria-controls="help-panel">?</button></nav>
-<div id="list" hidden></div><div id="info" hidden></div>
-<section id="help-panel" role="dialog" aria-label="Controls" hidden><h2>Controls</h2><dl>
-<dt>Left-click</dt><dd>Walk to the ground you click</dd>
-<dt>Left-click a person, object or enemy</dt><dd>Choose it (or its name tag); enemies are attacked</dd>
-<dt>Shift (hold)</dt><dd>Sprint</dd>
-<dt>Right-drag</dt><dd>Turn the camera</dd>
-<dt>Wheel</dt><dd>Zoom</dd>
-<dt>E</dt><dd>Use the nearest offered action</dd>
-<dt>Escape</dt><dd>Stop, and show or hide this help</dd>
-<dt>Tab, ↑ ↓, Enter</dt><dd>Move through the journal's actions and choose one</dd>
-<dt>H · M</dt><dd>Hide the interface · Sound on or off</dd>
-</dl><dl class="debug" hidden><dt>F3</dt><dd>WASD walking (debug)</dd><dt>I · O</dt><dd>Frame the nearest clue · Overview (debug)</dd><dt>Explore</dt><dd>Walk to a listed landmark (debug)</dd></dl>
-<p>Press Escape to close.</p></section>
-<aside id="tips">Click to walk &nbsp; · &nbsp; Shift to sprint &nbsp; · &nbsp; Right-drag to turn &nbsp; · &nbsp; Scroll to zoom &nbsp; · &nbsp; E to act</aside></div>
+<body>
+<div id="hud" hidden><div id="ui"></div>
+<div id="dbg" hidden><button id="map">Explore ▾</button><button id="tour">Overview</button></div><div id="list" hidden></div><div id="info" hidden></div></div>
 <script type=module src="./core/app.js"></script></body></html>

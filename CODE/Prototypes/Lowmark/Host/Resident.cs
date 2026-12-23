@@ -23,8 +23,35 @@ sealed class Resident
     public float Dist(float x,float z)=>MathF.Sqrt((x-X)*(x-X)+(z-Z)*(z-Z));
     public readonly string File;
     public static int Relocated;
-    public record Checkpoint(Guid owner,string layout,float x,float z,GameplaySave state);
+    // profile and slots are additive (WS1): absent in older saves, which load
+    // as a character that still has to be created, with slots in content order.
+    public record Checkpoint(Guid owner,string layout,float x,float z,GameplaySave state){
+        public Presentation.Profile? profile{get;init;}
+        public string?[]? slots{get;init;}
+    }
     Checkpoint? initial;
+    public Presentation.Profile? Profile;
+    public int ProfileVersion;
+    string?[] slots=new string?[Presentation.BagSize];
+    public int Talking=-1;
+    public int Asked=-1;
+    string lastFeedback="";int sayN;object? say;
+    public bool SetProfile(Presentation.Profile p){if(Profile!=null)return false;Profile=p;ProfileVersion++;SaveRequested=true;return true;}
+    public bool Swap(int a,int b){
+        if(a<0||b<0||a>=slots.Length||b>=slots.Length||a==b)return false;
+        (slots[a],slots[b])=(slots[b],slots[a]);return true;
+    }
+    // Slots follow the bag: an item keeps its slot while held; a new item takes
+    // the first free slot. The bag itself (GameplaySession inventory) is unchanged.
+    void SyncSlots(){
+        for(int i=0;i<slots.Length;i++)if(slots[i]!=null&&Game.Quantity(slots[i]!)<=0)slots[i]=null;
+        foreach(var m in D.items){
+            if(Game.Quantity(m.id)<=0||Array.IndexOf(slots,m.id)>=0)continue;
+            int free=Array.IndexOf(slots,null);
+            if(free<0){Array.Resize(ref slots,slots.Length+1);free=slots.Length-1;}
+            slots[free]=m.id;
+        }
+    }
     public Resident(Guid id,EntityHandle key,SessionId session,PlayerHandle handle,Func<bool> active,string path){
         Id=id;Key=key;Session=session;Handle=handle;
         Game=new GameplaySession(D,Identity,handle,active);
@@ -52,10 +79,20 @@ sealed class Resident
     }
     public void Activate(){
         if(initial==null)return;
-        Game.Restore(initial.state);X=initial.x;Z=initial.z;initial=null;
+        Game.Restore(initial.state);X=initial.x;Z=initial.z;
+        if(Presentation.Valid(initial.profile)){Profile=initial.profile;ProfileVersion++;}
+        if(initial.slots!=null){
+            var known=new HashSet<string>(D.items.Select(m=>m.id));
+            var s=initial.slots.Select(v=>v!=null&&known.Contains(v)?v:null).Take(Math.Max(Presentation.BagSize,D.items.Length)).ToArray();
+            if(s.Length<Presentation.BagSize)Array.Resize(ref s,Presentation.BagSize);
+            // A duplicated id keeps its first slot only.
+            for(int i=0;i<s.Length;i++)if(s[i]!=null&&Array.IndexOf(s,s[i])<i)s[i]=null;
+            slots=s;
+        }
+        initial=null;SyncSlots();
     }
     // Serialise on the world thread; the writer publishes and validates off it.
-    public string Capture(long tick){Saved=tick;SaveRequested=false;return JsonSerializer.Serialize(new Checkpoint(Id,Layout,X,Z,Game.Capture()),Json);}
+    public string Capture(long tick){Saved=tick;SaveRequested=false;SyncSlots();return JsonSerializer.Serialize(new Checkpoint(Id,Layout,X,Z,Game.Capture()){profile=Profile,slots=(string?[])slots.Clone()},Json);}
     public void Validate(string text){var s=Parse(text)!;if(s.owner!=Id||s.layout!=Layout)throw new InvalidDataException();Game.ValidateSave(s.state);}
 
     Queue<(float x,float z)> path=new();
@@ -91,6 +128,8 @@ sealed class Resident
         pending=null;approach=-1;path.Clear();
         plan=null;
         if(type==1){plan=(a/1000f,b/1000f);return;}
+        // 9: walk to a target and stop at reach (Talk-to), with no action.
+        if(type==9){approach=a;var at=Game.CurrentTargetPosition(a);plan=(at.X,at.Z);if(b==1)Notice=D.targets[a].name+" has nothing to say right now.";return;}
         var kind=type switch{3=>GameplayRequestKind.Attack,4=>GameplayRequestKind.Cancel,5=>GameplayRequestKind.Consume,_=>GameplayRequestKind.Action};
         pending=new GameplayRequest(kind,a);
         if(type!=2&&type!=3)return;
@@ -128,7 +167,7 @@ sealed class Resident
             else{X+=(p.x-X)*remaining/distance;Z+=(p.z-Z)*remaining/distance;remaining=0;}
         }
         GameplayRequest[]? requests=null;
-        if(!Moving&&pending.HasValue&&!plan.HasValue){requests=new[]{pending.Value};pending=null;approach=-1;}
+        if(!Moving&&pending.HasValue&&!plan.HasValue){requests=new[]{pending.Value};if(pending.Value.Kind==GameplayRequestKind.Action)Asked=pending.Value.Index;pending=null;approach=-1;}
         Encounters.Before(this);
         Game.PrepareTick(tick,X,Z,requests,Visible,Sprinting&&remaining<stride);
         Encounters.After(this);
@@ -160,8 +199,9 @@ sealed class Resident
         for(int i=0;i<D.actions.Length;i++)if(Offered(i)){
             var a=D.actions[i];var t=D.targets[Index(a.target)];
             if(Owner[t.id]!=Here)continue;
-            if(a.kind=="enter"&&g.ChannelAction==i)continue;
-            menu.Add(new{op=a.kind=="enter"?"visit":"act",key=a.kind=="enter"?t.id:a.id,t.name,label=a.kind=="enter"?"Approach":a.label,target=t.id});
+            // Enter volumes fire on arrival; the journal no longer offers travel to them (WS1).
+            if(a.kind=="enter")continue;
+            menu.Add(new{op="act",key=a.id,t.name,label=a.label,target=t.id});
         }
         for(int i=0;i<D.enemies.Length;i++)if(CanFight(i)&&Owner[D.enemies[i].target]==Here){
             var e=D.enemies[i];var t=D.targets[Index(e.target)];
@@ -175,6 +215,51 @@ sealed class Resident
         return new{title=quest.name,page,done,here=Here?.Id,stage,objective,menu,bag,stages,flags,hp=g.Health,carry=g.Carry,text=g.Feedback,status=g.CoarseState(Page).ToString(),
             activity=g.ChannelAction<0?"":D.actions[g.ChannelAction].label,notice=Notice,saved=Saved};
     }
+    // WS1 view additions (.work/ws1/contract.md section 4).
+    public void Extra(Dictionary<string,object?> v){
+        var g=Game;SyncSlots();Speech();
+        v["me"]=new{name=Profile?.name??"",look=Profile?.look??Presentation.DefaultLook,create=Profile==null,cb=Presentation.CombatLevel(g)};
+        v["skills"]=D.skills.Select((k,i)=>{int n=g.NextThreshold(i);return new{k.id,level=g.Level(i),xp=g.Xp(i),next=n<0?(int?)null:n};}).ToArray();
+        v["bag"]=slots.Select(id=>id==null?null:(object)new{id,count=g.Quantity(id)}).ToArray();
+        v["gear"]=new Dictionary<string,string>();
+        v["quests"]=D.quests.Select((q,i)=>{
+            int st=g.Stage(i);bool open=g.QuestAvailable(i);
+            string status=st>=q.stages.Length?"complete":open&&st>0?"in_progress":"not_started";
+            return new{q.id,status,stage=st,of=q.stages.Length,objective=status=="in_progress"?q.stages[st].objective:""};
+        }).ToArray();
+        if(Talking>=0&&!Moving){
+            var at=g.CurrentTargetPosition(Talking);
+            var topics=Topics(Talking).Select(i=>new{key=D.actions[i].id,label=D.actions[i].label}).ToArray();
+            if(Dist(at.X,at.Z)<=2.3f&&topics.Length>0)v["talk"]=new{id=D.targets[Talking].id,name=D.targets[Talking].name,topics};
+        }
+        if(say!=null)v["say"]=say;
+    }
+    public IEnumerable<int> Topics(int target)=>Presentation.Actions(target).Where(i=>Presentation.Topic(D.actions[i])&&Offered(i));
+    // Latest dialogue, split by speaker: from the action this player chose, or
+    // any new feedback that is authored dialogue (shared work, enter scenes).
+    void Speech(){
+        var f=Game.Feedback;int a=Asked;Asked=-1;
+        bool fresh=f!=lastFeedback;lastFeedback=f;
+        if(!fresh&&(a<0||D.actions[a].text!=f))return;
+        int owner=a>=0&&D.actions[a].text==f?a:Presentation.Owner(f);
+        if(owner<0)return;
+        var lines=Presentation.Lines(f,owner);if(lines==null)return;
+        var first=lines.FirstOrDefault(l=>l.who!="")??lines[0];
+        say=new{n=++sayN,first.who,first.name,first.head,lines};
+    }
+    public List<object> Options(int ti){
+        var t=D.targets[ti];var o=new List<object>();
+        int ei=Array.FindIndex(D.enemies,e=>e.target==t.id);
+        if(ei>=0&&CanFight(ei))o.Add(new{o="Attack",op="attack",key=D.enemies[ei].id});
+        if(t.kind=="npc")o.Add(new{o="Talk-to",op="talk",key=t.id});
+        foreach(var i in Presentation.Actions(ti)){
+            var a=D.actions[i];
+            if(a.kind=="enter"||t.kind=="npc"&&Presentation.Topic(a)||!Offered(i))continue;
+            o.Add(new{o=a.label,op="act",key=a.id});
+        }
+        o.Add(new{o="Examine",op="examine",key=t.id});
+        return o;
+    }
     public IEnumerable<object> Nearby(){
         foreach(var t in D.targets){
             if(!Placed(t.id))continue;
@@ -183,7 +268,7 @@ sealed class Resident
             int i=Array.FindIndex(D.enemies,e=>e.target==t.id);
             if(i>=0&&!CanFight(i))continue;
             var e=i<0?null:Encounters.View(this,i);
-            yield return new{t.id,t.name,t.kind,x=MathF.Round(pos.X,2),z=MathF.Round(pos.Z,2),hp=e?.health,wind=e?.windup};
+            yield return new{t.id,t.name,t.kind,x=MathF.Round(pos.X,2),z=MathF.Round(pos.Z,2),hp=e?.health,wind=e?.windup,lvl=i<0?(int?)null:Presentation.EnemyLevel(D.enemies[i]),opts=Options(ti)};
         }
     }
 }
