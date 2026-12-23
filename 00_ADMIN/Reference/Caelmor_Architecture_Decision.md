@@ -2,9 +2,71 @@
 
 Milestone record, 23 December 2026. This is experimental evidence for a Director decision. It does not migrate anything. Code: [CODE/Prototypes/Lowmark](../../CODE/Prototypes/Lowmark) ([framework contract](../../CODE/Prototypes/Lowmark/FRAMEWORK.md)). It follows [Brookhollow connected world](Caelmor_Brookhollow_Connected_World.md), [Landing integration](Caelmor_Landing_Integration.md) and [Whisperflow Three world](Caelmor_Whisperflow_Three_World.md).
 
-## Recommendation
+## Milestone 2 update (23 December 2026): reconciled internal milestone
 
-**Adopt Three.js with the standalone .NET host as Caelmor's production architecture. Retire Unity as the production runtime once the readiness criteria below are met, and keep it as an archived reference. Do not open new Unity production work in the meantime.**
+Under the Director's direction of 23 December 2026, Three.js with standalone .NET is the preferred production candidate and **Unity remains the production baseline until the Director approves its retirement**. This milestone reconciled the prototype with the governing documents before any world expansion. It then raised the two newer towns and added the presentation pipelines. Commits: 8a07dcb (reconciliation), 0869c99 (towns and kit), f41989e (engine and presentation). Evidence: [Lowmark/Evidence/milestone2](../../CODE/Prototypes/Lowmark/Evidence/milestone2). Provisional geography and calibration values: [PROVISIONAL.md](../../CODE/Prototypes/Lowmark/PROVISIONAL.md).
+
+### Verified (executed, with logs)
+
+| Area | Result | Evidence |
+| --- | --- | --- |
+| Full quest runs | The True Line, The Flood Kitchen and The Bank Walk complete through the authoritative C# host at walk speed (10,052 ticks at 10 Hz), and the checkpoint restores as Completed / Completed / Completed | `proof.txt` |
+| CDR-6 and its 15 November clarification | 25/25 contract checks: active-step eligibility, shared kill credit only for eligible players, shared work credit (jam cut, leaner notch and back cut within 6 m), shared flock scatter, late arrival completing through own play, independent choices and flags, no duplicate rewards or re-credit after completion. No party, leader, matchmaking or multiplayer-only progression exists | `cdr6.txt` |
+| Persistence across layout edits | A save made before a layout change restores at its stage (11/11) and is moved to legal ground (relocated 1) instead of being rejected | `relayout.txt` |
+| Reconnects | 4 players sharing the jam fight: 5 kills, 20 credits, persisted after reconnect, 0 save failures | `coop_4.txt` |
+| Join and leave churn | 120 players: max tick 18.1 ms, 0 missed deadlines, 240 saves, 0 failures | `churn_120.txt` |
+| Different progression states | Test identities at Brookhollow, at the Landing after The True Line, and at two Bank Walk stages; each sees its own step's props and encounters | artist and engine captures |
+| Approved controls | Left-click to walk, Shift to sprint (measured 5.53 m/s, host 5.5), right mouse orbit and wheel zoom, E to interact, Escape to stop and show help. No automatic camera move. Free camera, WASD and overview only with `?debug` | `present` captures |
+| Location-driven light | Each location supplies its own climate (Landing haze, Brookhollow flood storm cloud with lamps lit early, Greyharrow plateau daylight) and the vale fills between, blended by distance. Nothing depends on quest state, progression or a clock | stills |
+| Schema | `LowmarkGameplay.json` validates against `GameplayContent.schema.json` on every build (0 errors) | `tools/validate.py` |
+| Resource growth | Textures and shader programs return to identical counts at each end of three round trips (47 and 53 textures; 49 and 58 programs). Heap stayed between 456 and 630 MB with no trend | engine `h4.log`, soak |
+| Presentation pipelines | `core/anim.js`, `core/audio.js`, `core/feedback.js` and the HUD run on existing approved gameplay only; no new gameplay systems | FRAMEWORK.md "Presentation pipelines" |
+| Shared libraries | `kit/` now holds water (contact foam, caught debris, wave-broken lamp reflections, tide bands), lights and smoke, crowd poses and dress, cluster merging, flood and household props, shore skin and day/night glass. Each location keeps its own construction idiom | FRAMEWORK.md "Libraries" |
+
+### Art: independent review
+
+Two rounds per town, each followed by an independent critic who had not made the work (`critic3.md`, `critic4.md`). Scores against the Landing (about 8):
+
+| Town | Before | After round 1 | After round 2 |
+| --- | --- | --- | --- |
+| Brookhollow (review stills / gameplay camera) | 5.5 | 6.0 / 5.5 | 6.0 / 5.5 |
+| Greyharrow | 5.5–6 | 5.5 / 4.5 | 6.0 / 5.0 |
+
+What now works: Brookhollow's shelter with its chalked flood lines ending at TONIGHT and the displaced households' belongings, the flooded lanes with guide ropes and sunk carts, and soft storm light; Greyharrow's plateau scarp and stone curtain, the gatehouse on the bridge, four house types, dark daylight glass and readable Bank Walk states including the cleared jam. What still holds both towns below 7: houses placed by scatter or banded rows rather than laid along authored streets around a landmark; large, uniform paved areas that leave gameplay frames 50–70 % empty; some water contact and reflection artefacts. The critic estimates three focused passes per town to reach 7 (street lots around one landmark, ground surfaces, gameplay-frame composition) and two more for 8.
+
+### Remaining limitations (not verified or not met)
+
+- **Transition hitches.** RTX 5070: 2 frames over 100 ms per cross-world journey (max 219 ms; target none). Radeon 780M: 3–5 frames over 250 ms (max about 430 ms; target none), and the minimum per-leg fps at 1080p is 50–68. The light-count recompile and compile bursts are fixed; the rest comes from single large build steps in the Greyharrow and Brookhollow generators and from first-batch staging on the 780M.
+- **Crowd spread.** 60 residents spread over all three locations gave p99 63 ms and one missed deadline, caused by a failed path search that took 230 ms. The path search needs a node budget.
+- **Draw calls.** Some town gameplay frames reach 280–380 calls (target 250); 780M views stay above 76 fps.
+- **Geometry stability** over long soaks is not proven: a 20-minute soak gave only two laps in opposite directions.
+- **Not yet seen on screen:** hover ring, channel progress ring and the enemy defeat fall.
+- **Host build** still uses the .NET SDK bundled with Unity; no standalone SDK is installed on this machine.
+- **Real players** have not played this build; all play evidence is from bots and scripted clients.
+- **Deployment** (accounts, TLS, persistent storage on a public host) has not started.
+
+### Development economics (milestone 2)
+
+| Work | Wall time | Agent tokens |
+| --- | --- | --- |
+| Reconciliation, CDR-6, controls, lighting, saves (lead) | about 1 h | in lead session |
+| Brookhollow and kit, two rounds | about 62 min | about 470k |
+| Greyharrow, two rounds | about 70 min | about 540k |
+| Engine: hitch, resources, four pipelines | about 3 h 7 min | about 190k |
+| Two independent critics | about 3 min | about 230k |
+
+The specialists ran in parallel. No paid infrastructure was used.
+
+### Decisions that need the Director
+
+1. **L-1: how a time-sensitive quest event shows its time** now that light is set by location. Recommended: A, props and NPC behaviour only (lamps, fires, people), so each location keeps its own atmosphere. Alternatives: B, a per-player light overlay only during that step; C, match each location's fixed atmosphere to its key event.
+2. **Greyharrow geography** (bridge, tower, docks, boom, building count, recovery point) stays provisional in PROVISIONAL.md and the terrain conflict register (TC-13, TC-19) until you rule on it. Nothing has been promoted.
+
+Already settled and no longer open: shared credit, late arrivals and partners on other steps follow CDR-6 §3.7 exactly (a partner not on a consuming step shares the place but is not eligible); lighting is location-driven.
+
+## Recommendation (milestone 1)
+
+**Adopt Three.js with the standalone .NET host as Caelmor's production architecture. Retire Unity as the production runtime once the readiness criteria below are met, and keep it as an archived reference. Do not open new Unity production work in the meantime.** (Superseded in part by the Director's direction of 23 December 2026: Three.js + .NET is the preferred candidate and Unity stays the production baseline until the Director approves its retirement.)
 
 The decision rests on what this milestone measured, not on novelty:
 
@@ -26,12 +88,12 @@ So the recommendation is conditional on art. It is definitive on direction: buil
 
 | # | Criterion | Status now |
 | --- | --- | --- |
-| 1 | One town-scale location scores ≥ 7/10 with an independent critic at its story time of day, including the gameplay camera | **Not met** (5.5–6). Shared dusk lighting and water passes first. |
-| 2 | Weakest supported GPU (Radeon 780M) ≥ 60 fps median at 1080p in every review view and through a full cross-world journey, with no frame over 250 ms | **Partly met.** Views 83–166 fps; journey legs ≥ 92 fps; 0.25–0.75 s transition hitches remain |
+| 1 | One town-scale location scores ≥ 7/10 with an independent critic in its location atmosphere, including the gameplay camera | **Not met** (6.0 / 5.5 best after milestone 2). Street lots, ground surfaces and frame composition next. |
+| 2 | Weakest supported GPU (Radeon 780M) ≥ 60 fps median at 1080p in every review view and through a full cross-world journey, with no frame over 250 ms | **Partly met.** Views 76–99 fps; 3–5 journey frames over 250 ms remain (max about 430 ms) |
 | 3 | Host: 150+ players for 30 min on real sockets with no lost saves and bounded memory | **Met** |
 | 4 | Accounts, TLS and persistent storage (managed DB or replicated volume) deployed to one public host | **Not started** (bundle, Dockerfile and TLS proxy config only) |
-| 5 | Animation, audio and UI pipelines chosen and one location using them | **Not started**: characters are static rigs; there is no audio |
-| 6 | Co-op credit follows CDR-6 §3.7; the remaining presentation questions (time of day per player, encounter visibility for a partner on another step) are ruled | **Credit ruled and implemented**; two presentation questions open |
+| 5 | Animation, audio and UI pipelines chosen and one location using them | **Met at prototype level**: procedural animation, audio, feedback and HUD on all three locations; no authored animation or recorded audio yet |
+| 6 | Co-op credit follows CDR-6 §3.7 exactly | **Met**: 25/25 contract checks; lighting is location-driven, so the time-of-day question is replaced by decision L-1 |
 | 7 | A licensed Unity control measured on the same exported geometry | **Blocked** (Hub sign-in). Not required for the direction; it confirms the performance margin. |
 
 ## What was built
@@ -155,7 +217,9 @@ The [recorded co-op session](../../CODE/Prototypes/Lowmark/Evidence/Bank_Walk_co
 - **Presentation from the player's own quest state (§3.7 items 2a and 3).** Each player sees the encounter and the props as their own flags present them. Players at different stages share the place, but each sees the fight and the props as their own step has them.
 - **Leaving and solo completion (§3.7 items 1 and 4)** hold in the proof. Each player completes and restores from their own checkpoint.
 
-**Still open for the Director:**
+**Status after milestone 2:** items 1 and 2 below are settled (light is location-driven; CDR-6 governs partners on other steps). Item 3 stays provisional. Decision L-1 replaces item 1.
+
+**Open for the Director at milestone 1:**
 
 1. **Story-driven time of day.** Should the light follow each player's story (afternoon, then dusk after The True Line, then morning after The Flood Kitchen)? Partners at different stages would then see different light in the same town. §3.7 item 6 files shared-world presentation conflicts as presentation questions, so this is open but does not block solo play.
 2. **A partner on a different step during a quest encounter.** CDR-6 says partners may fight together. In the prototype, a partner whose quest state does not activate the encounter cannot see the enemies or help.

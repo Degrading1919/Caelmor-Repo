@@ -1,0 +1,83 @@
+﻿lowmark_playable:4E421480AE9BF208C3E89BA5BA20F0FF2552A9DAFF1952635255FA7251394ED8 D01512A0028D49A2A5C7DC61982F450B97435F724C95BD030068F365E21108D4 graph 422
+18 hear_order 1/0/0 -0.1,-4.9 100 Hollis: Grain for the far-bank households, sent under emergency provision. They were promised it three days ago.
+23 hear_river 1/0/0 -1.0,-5.4 100 Maelin: See the posts down the bank? Grey ones. Same notch, same height on every one.
+27 settle 2/0/0 -0.3,-5.5 100 Hollis: If the marker's false, prove it. Show me, and I'll write it down and shut the crossing myself.
+40 notch 2/0/0 -1.3,-2.3 100 The notch is cut a hand higher than on the grey posts. The water sits just under it.
+41 earth 2/0/0 -1.3,-2.3 100 The earth at the base is fresh and boot-tamped. No silt line on the wood. This went in overnight.
+42 drag 3/0/0 -1.3,-2.3 100 Two furrows run upstream into the reeds. Something heavy was dragged.
+151 post_found 4/0/0 30.9,-2.0 100 A grey marker post, snapped at the base. Its notch matches the others on the bank.
+202 @footing 4/0/0 46.0,-0.8 100 A grey marker post, snapped at the base. Its notch matches the others on the bank.
+269 !silt1 4/0/0 44.5,-0.9 97 Silt Swimmer defeated.
+349 !silt2 4/0/0 47.5,-0.3 91 Silt Swimmer defeated.
+429 !silt3 4/0/0 45.7,-3.7 85 Silt Swimmer defeated.
+489 !leech 4/0/0 48.6,-4.6 83 River Leech defeated.
+531 clear 5/0/0 46.7,-1.7 83 Older than the post. Older than the pier. The notch sits exactly where the grey posts' notches sit.
+541 hatchet 5/0/0 44.1,-1.9 83 Maelin: Pulled out and snapped. Somebody wanted it gone, not moved. That one's finished.
+963 stem 6/0/0 -33.3,-20.1 83 A straight marker stem, cut from a ribboned stool.
+1362 notch_cut 6/0/0 44.9,-0.9 83 The stone's notch is the guide.
+1492 seat 6/0/0 44.9,-0.9 83 Seat the post...
+1497 maelin_after 7/0/0 44.0,-1.4 83 Maelin: ...It's done that before. Never where anyone was looking.
+1639 proof_notches 7/0/0 1.9,-5.4 83 Hollis: That's... a hand. That's a whole hand.
+1640 proof_walk 7/0/0 1.9,-5.4 83 Hollis: The earth's fresh. No silt line. Fine. Fine.
+1641 close_crossing 8/0/0 1.9,-5.4 83 Hollis: Whisperflow crossing is shut. By the keepers, by the river. Until the true post reads clear.
+1675 lift1 8/0/0 -6.9,-8.9 83 Wynn: Mind that one, it's split. No, the other. Fine, it's both.
+1756 deliver1 8/0/0 -22.0,-26.4 83 Grain moved above the flood line.
+1832 lift2 8/0/0 -7.8,-10.8 83 Wynn: Mind that one, it's split. No, the other. Fine, it's both.
+1906 deliver2 8/0/0 -22.0,-26.4 83 Grain moved above the flood line.
+1982 lift3 8/0/0 -7.8,-10.8 83 Wynn: Boar! It's in the sacks!
+2056 deliver3 8/0/0 -22.0,-26.4 83 Grain moved above the flood line.
+2140 trunk_lift 8/0/0 -13.1,-6.4 83 Nan: Slowly. My mother's good plates are in there. Plate.
+2223 trunk_set 8/0/0 -22.0,-26.4 83 Nan and Duchess are above the flood line.
+2730 !boar 8/0/0 -15.5,-23.0 17 Furrow Boar defeated.
+2756 uphill_done 9/0/0 -22.0,-26.4 17 Maelin: Nobody stays on the low bank tonight.
+2759 TL_EVIDENCE_PLAYER 9/0/0 -22.0,-26.9 17 Maelin: Then don't lose it.
+2760 TL_STONE_KEPT 10/0/0 -22.0,-26.9 17 Maelin: That's what my teacher said. I'll have the crews look under the other old posts. Quietly.
+2761 quest_finish 11/0/0 -22.0,-26.9 17 Maelin: River'll fall by morning. When the true post reads clear, I'll take you across. First, before the grain.
+4262 @fk_shelter 11/0/0 184.6,293.4 17 Nan: Oh good. Hands. Are those hands? Come here with them.
+4265 FK_start 11/1/0 184.7,292.9 17 Nan: Dry wood. The loft has old crates if you've none. Then fowl. The geese below the docks are fat and rude.
+4282 FK_lift1 11/1/0 181.7,289.3 17 Dry slats from the loft. Nan is waiting by the hearth.
+4304 FK_deposit1 11/1/0 185.7,294.1 17 Dry slats stacked at the hearth.
+4326 FK_lift2 11/1/0 181.7,289.3 17 Dry slats from the loft. Nan is waiting by the hearth.
+4348 FK_deposit2 11/1/0 185.7,294.1 17 Dry slats stacked at the hearth.
+4378 FK_light_fire 11/2/0 185.7,294.1 17 The kitchen hearth catches. Nan sets the pot over it.
+4637 FK_prepare 11/2/0 159.0,357.5 17 You settle into the reed cover and prepare a quiet approach.
+4655 FK_resolve 11/2/0 161.4,361.8 17 A fowl drops into the recovery shallows.
+4716 FK_recover1 11/2/0 161.3,365.1 17 A cleanly recovered fowl, fit for the pot.
+4745 FK_prepare 11/2/0 159.4,359.7 17 You settle into the reed cover and prepare a quiet approach.
+4756 FK_resolve 11/2/0 161.3,361.9 17 A fowl drops into the recovery shallows.
+4817 FK_recover2 11/3/0 161.2,365.1 17 Two fowl for Nan's kitchen.
+5184 FK_cook_batch 11/4/0 185.7,295.9 17 Four hot portions for the shelter.
+5215 FK_feed1 11/4/0 177.8,291.9 17 Dock family: Hot. Something hot. You've no idea.
+5222 FK_feed2 11/4/0 177.6,293.7 17 Old couple: He won't say thank you. Thank you.
+5246 FK_feed3 11/4/0 181.7,298.9 17 Carter: If you ever need anything carted. Anything. Not uphill.
+5258 FK_feed4 11/5/0 184.2,300.6 17 Mother: Say thank you.
+5285 FK_crew 11/6/0 184.7,292.9 17 Nan: Crew, then.
+5286 FK_tune 11/6/0 184.7,292.9 17 Nan: Same as at the crossing. The listeners' tune. Shelters always want it.
+5287 FK_finish_crew 11/7/0 184.7,292.9 17 Nan: Eat that. Not later. Now.
+8487 @bw_tamsin 11/7/0 871.8,313.8 17 Nan: Eat that. Not later. Now.
+8488 BW_start 11/7/1 871.8,313.8 17 Tamsin: Don't stand there. That's the bad bit. I measured.
+8537 BW_measure1 11/7/1 866.2,307.5 17 Tamsin: Flat to the bank. Flat. Now push. See?
+8606 BW_measure2 11/7/1 869.0,321.7 17 Tamsin: That's a forearm. Banks aren't supposed to have forearms in them.
+8678 BW_measure3 11/7/1 870.9,336.9 17 Tamsin: Arm. Whole arm. I didn't tell them it was a whole arm. They'd have said I made it up.
+8800 BW_wrack 11/7/2 870.2,300.7 17 Reed and flood trash in the branches, above head height.
+8953 @bw_jam 11/7/2 868.4,346.6 17 Reed and flood trash in the branches, above head height.
+8975 !BW_skitter1 11/7/2 868.3,346.4 16 River Skitter defeated.
+9015 !BW_skitter2 11/7/2 868.1,347.2 14 River Skitter defeated.
+9055 !BW_skitter3 11/7/2 868.5,346.8 12 River Skitter defeated.
+9095 !BW_skitter4 11/7/2 868.9,348.0 11 River Skitter defeated.
+9135 !BW_skitter5 11/7/2 868.4,347.9 10 River Skitter defeated.
+9176 BW_cut_jam 11/7/2 868.4,347.7 10 The jam groans and shudders. Stand clear of its swing.
+9220 BW_cord 11/7/3 870.4,343.9 6 A measuring cord, green with age, tied off at the same marks as Tamsin's. Someone measured this bank the same way, a long time ago.
+9266 BW_repair 11/7/3 869.5,330.5 6 Weathered stakes, each with the same cut-mark. Wattle rotted between them. Somebody kept this bank once.
+9348 BW_leaner_read 11/7/3 872.3,354.5 6 Root plate cracked through. It's leaning further than it was.
+9374 BW_holder_read 11/7/3 870.7,361.7 6 Healthy. Its roots run straight across the hollow, like ribs.
+9406 BW_old_read 11/7/3 869.8,371.2 6 Hollow, full of nesting holes. Holding nothing up but birds.
+9486 BW_leaner_notch 11/7/3 872.4,356.8 6 A chalk line marks the fall.
+9526 BW_leaner_back 11/7/3 872.4,356.8 6 The crown sways. Stand clear of the chalked fall line.
+9700 BW_build 11/7/4 871.8,314.9 2 Lower household: A landing. Below the tree. That'd do. That would actually do.
+9846 BW_give_wood 11/7/4 878.8,357.7 2 The wood is set beside the holder.
+9876 BW_stage1 11/7/4 878.8,357.7 2 The downstream support is seated.
+9906 BW_stage2 11/7/5 878.8,357.7 2 The landing stage sits below the holder.
+10052 BW_finish 11/7/6 872.0,314.9 2 Upper household: Well. The cord was right.
+{"title":"The Bank Walk","page":"lowmark.side.bank_walk","done":["lowmark.main.01_true_line","lowmark.side.bank_walk","lowmark.side.flood_kitchen"],"here":"greyharrow","stage":6,"objective":"The Bank Walk complete","menu":[{"op":"act","key":"BW_built_bark","name":"Lower household","label":"How is the new stage?","target":"bw_lower"},{"op":"act","key":"BW_tamsin_bark","name":"Tamsin","label":"Have you measured anything else?","target":"bw_tamsin"}],"bag":[{"id":"weathered_marker_post","name":"Weathered marker post","heal":0,"count":1},{"id":"crew_hatchet","name":"Crew hatchet","heal":0,"count":1},{"id":"common_timber","name":"Coppice timber","heal":0,"count":1},{"id":"payment","name":"Payment","heal":0,"count":16},{"id":"tannin_rich_bark","name":"Tannin-rich bark","heal":0,"count":1},{"id":"fowl_stew","name":"Fowl stew","heal":20,"count":1}],"stages":[11,6,7],"flags":["FK_started","FK_fire_lit","FK_meal_cooked","FK_household1_fed","FK_household2_fed","FK_household3_fed","FK_household4_fed","FK_done","BW_started","BW_jam_cut","BW_JAM_SWUNG","BW_LEANER_FALLEN","BW_wood_given","BW_stage1_done","BW_LANDING_BUILT","quest_done","TL_STONE_KEPT"],"hp":2,"carry":"","text":"Checkpoint restored. Interrupted channels, combat and carries were cleared.","status":"Completed","activity":"","notice":"","saved":0}
+Restored Completed / Completed / Completed in 3.1 s wall, 10053 ticks; graph 422 nodes; collision tiles 9

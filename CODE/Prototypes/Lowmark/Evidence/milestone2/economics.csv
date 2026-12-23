@@ -1,0 +1,33 @@
+﻿t,event,detail
+2026-12-23T03:20:28Z,assignment received,
+2026-12-23T03:27Z,canon research agent start,parallel Explore agent
+2026-12-23T03:31Z,canon research agent done,207 s agent wall; 218k subagent tokens; 34 tool uses; recommends Greyharrow + Bank Walk
+2026-12-23T03:49Z,host modular done,world/nav/graph/content/resident/encounters/host/proof; corrections: river-aligned bank (1), graph legs (1), asymmetric sight (1), credit rule (2), planner budget (2), PS encoding damage (1)
+2026-12-23T04:05Z,modular client first light,app shell + whisperflow + brookhollow modules; corrections: verge name clash (1); 0 visual regressions at landing
+2026-12-23T04:06Z,checkpoint commit,032517f pushed
+2026-12-23T04:09Z,specialists start,greyharrow-builder and brookhollow-artist in parallel background agents
+2026-12-23T04:12Z,socket soak start,150 bots 30 min 80+-30 ms stalls every 45 s
+2026-12-23T04:16Z,deployment dry run,linux-x64 publish 0.9 MB fd / 95.7 MB self-contained; staged bundle 46 files 3.3 MB ran standalone; corrections: missing nav mask (1)
+2026-12-23T04:18Z,unity matched build blocked,batchmode licence: Hub access token unavailable (code 198); Director sign-in requested
+2026-12-23T04:20Z,plan usage,Pro plan 5-hour window 87% used at 04:20 (reset 04:40); context 62%
+2026-12-23T04:43Z,socket soak done,30 min 150 bots: 19050 ticks p50 12.4 ms p95 ~17-18 ms 5 deadlines (0.03%); 845 rejoins p95 218 ms, 837 at saved position (8 >2 m: last frame stale behind link stalls); 9983 saves 0 failures; working set flat 292-297 MB; ~3 KB/s per player down; RTT p50 155 ms (80 ms link + tick)
+2026-12-23T04:48Z,greyharrow-builder done,39.7 min agent wall; 176k subagent tokens; 109 tool uses; 5 capture/fix rounds; 1323 location lines + 1052 reusable kit lines; 1 core fix (river ribbon winding, all rivers were culled)
+2026-12-23T04:56Z,brookhollow-artist done,47.3 min agent wall; 352k subagent tokens; 128 tool uses; 6 rounds; proof re-run after nav change; core request: fog density override (added by lead, 4 lines)
+2026-12-23T05:16Z,independent critic round 1,88 s agent wall; 134k tokens; Landing 8/10 no regression; Brookhollow ~5.2 (lighting/fog/streets resolved; flood material and grid not); Greyharrow ~5.8 afternoon / 4.3 dusk (architecture+materials strong; square empty, not fortified, bank story hidden, dusk murky)
+2026-12-23T05:07Z,greyharrow round 2 done,~6 min agent wall after brief (04:01-05:07 clock skew aside); 2 rounds; tint+lights, crowd kit, bank story camera and state variants, ice, palisade
+2026-12-23T05:36Z,brookhollow round 2 done,34 min agent wall; 5 rounds; flood water shader with reflections/rings, rotated layout + bent lane, quay crowd, bay fill light
+2026-12-23T05:50Z,independent critic round 2,fresh reviewer; Brookhollow 5.5 (flood now reads as water; grid persists; black crush); Greyharrow 5.5-6 (afternoon approaches bar; dusk grade, water facets, square, fortification, gameplay-camera readability poor); estimate 4-6 focused passes per town
+2026-12-23T05:55Z,view benchmarks done,RTX 5070 and Radeon 780M x 720p/1080p/1440p x 3 views; 0 errors
+2026-12-23T06:00Z,journeys done,both GPUs completed; 0.6-0.75 s hitch at town arrival; client 30-min soak failed to start (page load timeout); corrections: upload pacing (1), harness load timeout (1)
+2026-12-23T06:52Z,client soak done,6 laps all ok; GPU geometry grew ~600 per lap (peer rigs rebuilt on re-entry); correction: rig reuse (1)
+2026-12-23T12:46Z,milestone 2 received,Director: Three.js+.NET preferred candidate; reconcile first; location lighting; approved controls; CDR-6 exact
+2026-12-23T13:00Z,reconciliation agent,502 s agent wall; 231k tokens; 52 tool uses; 5 gameplay-contract findings (G-1..G-5), 1 Director conflict (L-1)
+2026-12-23T13:03Z,reconciliation fixes committed,8a07dcb; CDR-6 proof 25/25; controls, climates, relayout; corrections: MathF.Hypot (1), Nav.Nearest throw (1), PATH dotnet without SDK (1)
+2026-12-23T13:03Z,specialists start,brookhollow+kit artist, greyharrow artist, client engine engineer in parallel
+2026-12-23T13:41Z,greyharrow artist done,~40 min wall; 5 rounds + shore test; +335/-70 location lines + shore.js 159 + glass.js 27 (kit candidates); water facets/acne fixed; daylight windows fixed; rampart/ditch/raised plateau; bank story legibility; proof + cdr6 pass after nav change
+2026-12-23T13:44Z,brookhollow+kit artist done,~40 min wall after reading; 5 rounds; kit +510 reusable lines (water, lights, crowd poses, Clusters, props); curved high street/market/44 yards; flood construction + Flood Kitchen story; proof+cdr6 pass; draw calls 170-440 open
+2026-12-23T13:46Z,critic round 3 (milestone 2 r1),84 s; 112k tokens; Brookhollow 6.0 plates / 5.5 gameplay; Greyharrow 5.5 / 4.5; round 2 briefs sent to both artists
+2026-12-23T14:03Z,brookhollow round 2 done,~22 min wall; 5 rounds (r6-r10); kit/water.js 143->219 (contactFoam, wrack, clamped streaks); location 800 lines; storm shadows off, sun 26%; hoist gable landmark; calls 155-327; proof+cdr6 pass
+2026-12-23T14:15Z,greyharrow round 2 done,~30 min; 5 rounds (r5-r9); +661/-120 location lines; kit/shore.js 159 + kit/glass.js 27; plateau +3.5 m, full palisade, market cross, 4 house types, contact foam, cleared-jam set; 780M 77-99 fps; proof+cdr6 pass
+2026-12-23T14:17Z,critic round 4 (milestone 2 r2),88 s; 120k tokens; Brookhollow 6.0/5.5 (unchanged); Greyharrow 6.0/5.0 (+0.5); est. 3 focused passes per town to 7, 2 more to 8; Pro 5-hour window at 78%
+2026-12-23T16:10Z,engine engineer done,~5 h wall; hitch RTX 2 frames>100 (max 219 ms), 780M 3-5 >250 (max ~430-450); textures/programs flat; anim/audio/feedback/HUD pipelines; proof pass
