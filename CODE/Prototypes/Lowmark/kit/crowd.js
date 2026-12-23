@@ -1,9 +1,18 @@
 // Crowd kit for presentation-only townsfolk built from the shared character
-// kit (ctx.make). bake() merges idle figures into one mesh per material so a
+// kit (ctx.make, kit/figure.js). bake() merges idle figures into one mesh per material so a
 // crowd costs a handful of draw calls; baked figures do not animate, so use them
 // for people standing, sitting, queueing or working in place and keep walkers
 // live. pose() and dress() give each baked figure its own posture and clothes
-// so a crowd does not read as clones; route() drives a live walker.
+// so a crowd does not read as clones; route() drives a simple ping-pong walker.
+//
+// WS3: walkable(def) answers the location's own navigation record (walk
+// rectangles minus blocks) in the location frame, and Walker moves a live
+// person smoothly on that ground: it wanders a hidden box or walks a route,
+// only along straight segments it has checked clear (a blocked route segment
+// is rerouted round the obstacle or skipped), eases in and out, turns before
+// it sets off, and pauses with varied idles. It never jumps: a walker is only
+// ever placed by walking. Drive the legs with core/anim.js figure(), whose gait
+// follows the measured speed.
 import * as T from 'three';
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
 
@@ -52,6 +61,13 @@ export const WEAR = {
 // Applied when baked (bake() and bakeZones() read userData.recolor).
 export function dress(fig, s, n = s) {
  const h = i => ((n * 2654435761 + i * 40503) >>> 0) % 997;
+ const pal = fig.userData.palette;
+ if (pal) {
+  // kit/figure.js figures carry their own palette: top, layer, legs, skin, hair.
+  fig.userData.recolor = [['top', 'smock'], ['alt', 'collar'], ['legs', 'collar'], ['skin', 'flesh'], ['hair', 'hair']]
+   .map(([k, w], j) => [new T.Color(pal[k]), new T.Color(WEAR[w][h(j) % WEAR[w].length])]);
+  return fig;
+ }
  fig.userData.recolor = [['smock', s % 8], ['collar', s % 7], ['flesh', s % 7], ['hair', s % 6]]
   .map(([k, i], j) => [new T.Color(KIT[k][i]), new T.Color(WEAR[k][h(j) % WEAR[k].length])]);
  return fig;
@@ -114,6 +130,8 @@ export function pose(fig, name, {seat = .42, t = 0, side = 1} = {}) {
   case 'child': fig.scale.multiplyScalar(.66); break;
  }
  fig.updateMatrixWorld(true);
+ // Cloth (capes, skirts, aprons) settles over the new posture.
+ fig.userData.settle?.(40);
  return fig;
 }
 
@@ -139,4 +157,100 @@ export function route(points, speed = .9, pause = 4, phase = 0) {
   const [u, v, a] = where(max(0, min(total - 1e-3, d)));
   return [u, v, back ? a + PI : a, walking];
  };
+}
+
+// ---- WS3: walkable ground and smooth walkers ---------------------------------
+// The location's own navigation record (FRAMEWORK.md: `areas` with walk
+// rectangles [u, v, half u, half v] and blocks), in the location frame. A mask
+// location answers true (it supplies its own test).
+export function walkable(def, margin = .3) {
+ const n = def?.nav; if (!n || n.kind !== 'areas') return () => true;
+ const walk = n.walk || [], blocks = n.blocks || [], C = 4, grid = new Map();
+ for (const b of blocks) {
+  for (let i = Math.floor((b[0] - b[2] - margin) / C); i <= Math.floor((b[0] + b[2] + margin) / C); i++)
+   for (let j = Math.floor((b[1] - b[3] - margin) / C); j <= Math.floor((b[1] + b[3] + margin) / C); j++) {const k = i + ',' + j; if (!grid.has(k)) grid.set(k, []); grid.get(k).push(b)}
+ }
+ return (u, v) => {
+  let ok = false; for (const r of walk) if (abs(u - r[0]) <= r[2] - margin && abs(v - r[1]) <= r[3] - margin) {ok = true; break}
+  if (!ok) return false;
+  const l = grid.get(Math.floor(u / C) + ',' + Math.floor(v / C));
+  if (l) for (const b of l) if (abs(u - b[0]) <= b[2] + margin && abs(v - b[1]) <= b[3] + margin) return false;
+  return true;
+ };
+}
+// A straight segment is clear when every sample on it (every `step` metres) is walkable.
+export function clearLine(ok, u0, v0, u1, v1, step = .2) {
+ const n = Math.max(1, Math.ceil(hypot(u1 - u0, v1 - v0) / step));
+ for (let i = 0; i <= n; i++) if (!ok(u0 + (u1 - u0) * i / n, v0 + (v1 - v0) * i / n)) return false;
+ return true;
+}
+// Make a route walkable: keep its walkable points; a blocked segment gets a
+// detour point beside its middle, or the route ends before it.
+export function cleanRoute(ok, pts) {
+ const out = [];
+ for (const p of pts) {
+  if (!ok(p[0], p[1])) continue;
+  const a = out[out.length - 1];
+  if (!a || clearLine(ok, a[0], a[1], p[0], p[1])) {out.push(p); continue}
+  const mu = (a[0] + p[0]) / 2, mv = (a[1] + p[1]) / 2, L = hypot(p[0] - a[0], p[1] - a[1]) || 1, nu = -(p[1] - a[1]) / L, nv = (p[0] - a[0]) / L;
+  let fixed = false;
+  for (const d of [.6, -.6, 1.2, -1.2, 2, -2, 3, -3]) {
+   const m = [mu + nu * d, mv + nv * d];
+   if (ok(m[0], m[1]) && clearLine(ok, a[0], a[1], m[0], m[1]) && clearLine(ok, m[0], m[1], p[0], p[1])) {out.push(m, p); fixed = true; break}
+  }
+  if (!fixed) break;
+ }
+ return out;
+}
+const rnd = seed => () => ((seed = Math.imul(1664525, seed) + 1013904223 >>> 0) / 4294967296);
+// A live person: wanders a box (home [u, v], half [hu, hv]) or walks a route
+// (ping-pong) on walkable ground `ok`. step(dt) -> {u, v, yaw, moving}.
+export class Walker {
+ constructor({home, half = [2, 2], route = null, ok = () => true, speed = 1.1, pause = [3, 9], seed = 1, yaw = 0}) {
+  this.ok = ok; this.r = rnd(seed * 977 + 3); this.speed = speed * (.9 + .2 * this.r()); this.pause = pause;
+  this.route = route ? cleanRoute(ok, route) : null; this.home = home || this.route?.[0] || [0, 0]; this.half = half;
+  this.u = this.home[0]; this.v = this.home[1]; this.yaw = yaw; this.v0 = 0; this.goal = null; this.wait = this.r() * pause[1]; this.leg = 0; this.dirn = 1;
+  if (!ok(this.u, this.v)) {const f = this.find(6); if (f) [this.u, this.v] = f}
+ }
+ find(tries = 10) {
+  const [hu, hv] = this.half;
+  for (let i = 0; i < tries; i++) {
+   const u = this.home[0] + (this.r() * 2 - 1) * hu, v = this.home[1] + (this.r() * 2 - 1) * hv;
+   if (hypot(u - this.u, v - this.v) < .8) continue;
+   if (this.ok(u, v) && clearLine(this.ok, this.u, this.v, u, v)) return [u, v];
+  }
+  return null;
+ }
+ next() {
+  if (this.route && this.route.length > 1) {
+   const n = this.route.length;
+   if (this.leg + this.dirn < 0 || this.leg + this.dirn >= n) {this.dirn = -this.dirn; this.wait = this.pause[0] + this.r() * (this.pause[1] - this.pause[0])}
+   this.leg += this.dirn; return this.route[this.leg];
+  }
+  return this.find();
+ }
+ step(dt) {
+  dt = Math.min(dt, .1);
+  if (!this.goal) {
+   this.wait -= dt;
+   if (this.wait <= 0) {this.goal = this.next(); if (!this.goal) this.wait = 1 + this.r() * 2}
+   this.v0 = Math.max(0, this.v0 - dt * 2.5);
+  }
+  if (this.goal) {
+   const du = this.goal[0] - this.u, dv = this.goal[1] - this.v, d = hypot(du, dv);
+   const want = Math.atan2(du, dv); let turn = want - this.yaw; turn = Math.atan2(Math.sin(turn), Math.cos(turn));
+   this.yaw += turn * Math.min(1, dt * 5);
+   // Set off once roughly facing the way; slow into the stop.
+   const facing = Math.abs(turn) < 1, top = this.speed * Math.min(1, d / .7 + .25);
+   this.v0 += ((facing ? top : 0) - this.v0) * Math.min(1, dt * 3);
+   const s = Math.min(d, this.v0 * dt);
+   if (d > 1e-4) {this.u += du / d * s; this.v += dv / d * s}
+   if (d < .03) {
+    const route = this.route && this.route.length > 1;
+    this.goal = null; if (!route || this.wait <= 0) this.wait = route ? (this.r() < .3 ? 1 + this.r() * 2 : 0) : this.pause[0] + this.r() * (this.pause[1] - this.pause[0]);
+    if (route) {const g = this.next(); if (g && this.wait <= 0) this.goal = g}
+   }
+  }
+  return {u: this.u, v: this.v, yaw: this.yaw, moving: this.v0 > .15};
+ }
 }

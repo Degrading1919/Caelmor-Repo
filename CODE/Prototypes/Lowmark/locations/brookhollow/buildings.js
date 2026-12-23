@@ -292,7 +292,8 @@ export function house(kind,seed=1,opts={}){
   for(let i=0;i<11;i++)bar(heart,-1.32,.48+i*.306,-1.69,.858,.084,.13);
   for(let i=0;i<17;i++)bar(newOak,(i-8)*.189,.093,.632,.182,.22,1.33);
   // The flood marks are chalked straight onto the bay door (location.js), not on a board.
-  for(let i=0;i<7;i++)turn(0xcdb17b,-1.48+j(.7),.17,-.45+j(.41),[[0,.173],[.21,.247],[.502,.218],[.595,.079],[.68,.168],[.71,0]],8,'stone');
+  // The bay's grain sacks are kit hero sacks now (location.js, WS3); the draws are kept so the shelter's seeded detail is unchanged.
+  for(let i=0;i<7;i++){j(.7);j(.41)}
   // Shelter field kitchen, soot above a pot hung clear of red coals.
   for(let i=0;i<13;i++){
    let t=i*tau/13;
@@ -305,7 +306,7 @@ export function house(kind,seed=1,opts={}){
   for(let s of sides)spar(lead,2.4,1.09,.79,2.4+s*.35,.75,.042);
   turn(lead,2.4,.286,.79,[[0,.215],[.186,.4],[.38,.378],[.466,.322],[.521,.37],[.521,.29],[.42,.28]],14);
   turn(0xbc6633,2.4,.772,.79,[[0,.293],[.001,0]],14);
-  for(let i=0;i<3;i++)for(let j=0;j<5-i;j++)bar(heart,3.78+i*.11+j*.22,.153+i*.18,.69,.186,.179,1.2,.36);
+  // The soaked woodpile beside the kitchen is the kit logPile (location.js, WS3).
   bar(newOak,5.8,.92,.68,1.93,.117,.88);
   for(let x of [5.11,6.49])for(let z of [.4,.94])bar(timber,x,.457,z,.09,.93,.09);
   for(let i=0;i<4;i++)bowl(5.15+i*.43,.98,.68,0xb97644);

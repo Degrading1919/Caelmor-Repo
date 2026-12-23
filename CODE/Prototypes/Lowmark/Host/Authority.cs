@@ -120,7 +120,7 @@ sealed class Authority : Caelmor.Systems.IServerAuthority,
         }
     }
     public void Execute(EntityHandle e,SimulationTickContext tick)=> World[e].Prepare(tick.TickIndex);
-    public void OnPreTick(SimulationTickContext tick,IReadOnlyList<EntityHandle> eligible){Encounters.BeginTick();}
+    public void OnPreTick(SimulationTickContext tick,IReadOnlyList<EntityHandle> eligible){Encounters.BeginTick();Wander.Tick(eligible.Select(e=>World[e]).ToList(),tick.TickIndex);}
     public void OnPostTick(SimulationTickContext tick,IReadOnlyList<EntityHandle> eligible)
     {
         Encounters.Resolve(eligible.Select(e=>World[e]),tick.TickIndex);

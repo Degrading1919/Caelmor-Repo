@@ -56,3 +56,32 @@ Calibration for the Director's playtest fixes (pursuit, leash, roaming, hit chan
 | Path search wall-clock budget 15 ms per search; timed-out searches retried up to 8 ticks; enemy local routes 2,500 nodes / 4 ms | `Host/Nav.cs`, `Host/Resident.cs` | Engineering limits (spread 60 worst path was 230 ms) |
 | Nearest-walkable snap radius 16 m; up to 3 fallback points back along the click line | `Host/Nav.cs`, `Host/Resident.cs` | |
 | Open land: 34 m each side of both far-bank roads; water + 1.2 m dry margin, regional slope over 0.7 and the Landing river keep-out refused | `layout/routes.py`, `Host/World.cs` | Verge tree trunks are solid: `layout/verge_trunks.json` (client export), +0.25 m clearance, trunks within 1.5 m of a quest point, gate, spawn or waypoint, or near a route, dropped |
+
+## WS3 people and NPC life (provisional, 23 Dec 2026)
+
+Calibration for the Director's notes on people: NPCs were static, figures needed refinement, the cape was rigid, and Brookhollow walkers teleported, slid and stuck. Every value here is a prototype value, and none changes a quest rule, a saved field or a schema.
+
+Reference, read first: on the OSRS wiki, each NPC has an invisible square round its spawn (its wander radius). It picks a tile inside, walks there and repeats. It stops walking in combat or while interacting, and constantly faces the player during dialogue. Stationary NPCs have a radius of 0. Caelmor follows that structure with its own values and art.
+
+| Value | Where | Note |
+| --- | --- | --- |
+| Hidden roaming box per placed quest/resident NPC: half-size 2.5 m by default; camp epilogue people 1.6 m, Ansel 1.8 m, Maelin at the footing and Brookhollow Nan 2 m, Tamsin 3 m, the bank households 1.2 m, the kitchen households, crew and family 0.9-1 m | `Host/Wander.cs` `Boxes` | Host ticks; the live position is the target's position for every reader (reach, sight, views), as with enemies |
+| Walk 1.1 m/s (0.11/tick); stand 4-13 s between walks; goals must be walkable with 0.35 m clearance, and a clear straight line on the 20 cm collision grid, or a bounded local route (at most 3 × box + 2 m) for posts in narrow places | `Host/Wander.cs` | Never through walls, props or trunks (proof: every step is a clear straight line) |
+| Hold: stop where they stand while any player is within 3 m, walking to them, in their dialogue, or channelling an action at them | `Host/Wander.cs` | Clients turn a stopped person to face a player within 3.6 m (`core/net.js`) |
+| Return to post: while a player within 30 m has a non-dialogue action at the person on offer (inspect, channel), they walk home and stay | `Host/Wander.cs` | Checked every 10 ticks |
+| Simulated only while a player is within 40 m; otherwise back at the post | `Host/Wander.cs` | |
+| A player walking to a person who has moved re-plans up to 4 times before the action fires | `Host/Resident.cs` | Reach rule (2.3 m, `GameplaySession.CanUse`) unchanged |
+| View lists a roaming person at their post; live positions go in the frame's additive `np` [id, x cm, z cm] within 24 m (on change), `ng` for those who left | `Host/Host.cs`, `core/net.js` | Keeps the view from being resent every tick; additive, old clients ignore it |
+| Client walkers: Brookhollow street, back-lane, wader and dock people and Greyharrow routed residents walk the location's own walkable record (walk rects minus nav blocks, 0.3-0.35 m margin); blocked route segments get a detour point or the route ends | `kit/crowd.js` `walkable`, `Walker`, `cleanRoute` | Speeds 0.7 (waders) to 1.25 m/s; legs follow measured speed (`core/anim.js figure`) |
+| Brookhollow walker culling: up to 9 within 44 m (hysteresis 11 / 50 m); a walker appears or disappears only outside the camera frustum or beyond 46 m; hidden walkers keep walking | `locations/brookhollow/location.js` | Fixes the pop and teleport |
+| Cloth: verlet cape, hood, dress skirt, coat tails and apron; stepped within 28 m of the player, every other frame beyond 12 m; settled once for posed and baked figures | `kit/figure.js` | About 0.35 ms per frame at the Landing on the review machine |
+
+People who stay put on purpose:
+
+| Who | Why |
+| --- | --- |
+| Dace (crossing) and Dace (high landing camp) | Seated at the crew fire. His scene is the bandaged deckhand by the fire, and his option is "Sit by the fire". He keeps his authored facing |
+| Greyharrow gate watch (post at the gate) | A sentry at his post; his partner patrols the gate line |
+| Greyharrow ice poler | Works a pole from the deck in place |
+| Greyharrow sitter, and Brookhollow households that queue, sit, kneel, wait at doors or work the slip | Posed and baked, for draw-call cost. They have varied postures (`kit/crowd.js pose`) and their own clothes |
+| Brookhollow skiff polers | Row their loop on the water, not on foot |

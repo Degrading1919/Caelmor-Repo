@@ -10,7 +10,7 @@
 import * as T from 'three';
 import './ui/style.js';
 import {finish} from '../whisperflow/finish.js';
-import {make} from '../whisperflow/caravan.js';
+import {make} from '../kit/figure.js';
 import {loadWorld, compose, Frame, rng, smooth} from './world.js';
 import {materials, waterMaterial, makeShade, buildTile, track, puddles, ribbon, TILE, X0, Z0} from './terrain.js';
 import {verge} from './verge.js';

@@ -1,9 +1,17 @@
 // Greyharrow's residents: presentation-only townsfolk with roles and simple
 // routines (walk a route and pause, stand a post, work at a spot). Quest NPCs
 // stay with the host; these only give the town its life.
+//
+// WS3: walkers follow their route on the town's walkable ground (kit/crowd.js
+// Walker: blocked segments are rerouted round the obstacle or dropped), ease in
+// and out of each stop and pause with varied idles; the legs follow the
+// measured speed (core/anim.js figure). Three stay put on purpose: the gate
+// watch at his post, the ice poler on his deck and the sitter on her bench.
 import * as T from 'three';
 import {col} from '../../kit/mesher.js';
 import {mesher} from '../../kit/glass.js';
+import {walkable, Walker} from '../../kit/crowd.js';
+import {figure as stride} from '../../core/anim.js';
 
 const {sin, cos, PI, abs, max, min, hypot, atan2, floor} = Math;
 
@@ -35,7 +43,7 @@ const PEOPLE = [
 
 export function* residents(env) {
  const {add, ticks, ctx, world, W} = env, list = [];
- const Hg = (u, v) => world.seat(...W(u, v));
+ const Hg = (u, v) => world.seat(...W(u, v)), ok = walkable(ctx.def, .3);
  for (const [role, seed, route, speed, pause, pole] of PEOPLE) {
   const o = ctx.make(role === 'sitter' ? 'sit' : 'person', seed);
   o.traverse(m => {if (m.isMesh) {m.castShadow = true; m.receiveShadow = true}});
@@ -49,7 +57,8 @@ export function* residents(env) {
   // Route lengths for ping-pong travel.
   const seg = []; let total = 0;
   for (let i = 1; i < route.length; i++) {const l = hypot(route[i][0] - route[i - 1][0], route[i][1] - route[i - 1][1]); seg.push(l); total += l}
-  list.push({o, role, route, speed, pause, seg, total, phase: (seed * 1.37) % 1});
+  const w = total && speed ? new Walker({route, ok, speed: role === 'child' ? 1.1 : max(.9, min(1.25, speed * 1.15)), pause: [pause * .7, pause * 1.3], seed: seed * 53 + list.length}) : null;
+  list.push({o, role, route, speed, pause, seg, total, w, phase: (seed * 1.37) % 1});
   add(o, 'Resident ' + role);
   if (list.length % 4 === 0) yield;
  }
@@ -64,6 +73,12 @@ export function* residents(env) {
   for (const p of list) {
    const {o} = p;
    // Residents far from the camera are not drawn (saves a dozen draw calls each).
+   if (p.w) {
+    const st = p.w.step(dt); o.position.set(st.u, Hg(st.u, st.v), st.v); o.rotation.y = st.yaw;
+    if (cam) {o.getWorldPosition(near); o.visible = near.distanceToSquared(eye) < 75 * 75}
+    if (o.visible) stride(o, t, dt);
+    continue;
+   }
    if (cam) {o.getWorldPosition(near); o.visible = near.distanceToSquared(eye) < 75 * 75; if (!o.visible && p.total) continue}
    if (!p.total || !p.speed) {
     const [u, v] = p.route[0]; o.position.set(u, Hg(u, v), v);

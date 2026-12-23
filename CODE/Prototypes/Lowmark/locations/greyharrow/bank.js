@@ -6,7 +6,8 @@ import * as T from 'three';
 import {col} from '../../kit/mesher.js';
 import {mesher} from '../../kit/glass.js';
 import {building} from '../../kit/masonry.js';
-import {stake, cord, chalkCross, wheelbarrow, hurdle, boat, basket, bucket, firewood, sack, barrel, waterButt} from '../../kit/props.js';
+import {stake, cord, chalkCross, wheelbarrow, hurdle, boat, basket, bucket, firewood, sack, barrel, waterButt, markerPost, markingStone, ragStake} from '../../kit/props.js';
+import {emit} from '../../core/audio.js';
 import {riverTree, roots, stump, crown} from '../../kit/trees.js';
 import {contactFoam} from '../../kit/water.js';
 import {plantKit} from '../../core/verge.js';
@@ -64,8 +65,9 @@ export function* bankWalk(env) {
   const k = mesher(1201, leafy);
   // Tamsin's stake: chalk cross, knotted cord tied off and coiled on the turf.
   place(k, 24, 10.6, () => {
-   stake(k, 0, 0, 0, 1.7, 0, .05, 0xd8b884);
-   chalkCross(k, 0, 1.1, .07, .26);
+   // WS3: a stout pale stake that reads from the gameplay camera, pointed, chalk-crossed.
+   markerPost(k, 0, 0, 0, 0, {h: 1.55, r: .075, tone: 0xd8b884, band: false, cap: true, notches: [], sunk: .3});
+   chalkCross(k, 0, 1.1, .08, .26);
    k.quad('plain', [0, 1.66, .05], [.8, 1.56, .32], [.74, 1.04, .38], [0, 1.18, .05], col(0xf6f2e8), col(0xe2dccd));
    cord(k, [0, .95, .04], [.7, .02, .6], .2, 4);
    for (let i = 0; i < 4; i++) k.lathe('plain', .9, .02 + i * .018, .7, [[0, .22 - i * .03], [.018, .23 - i * .03], [.02, 0]], 10, col(0xd2c093));
@@ -74,10 +76,11 @@ export function* bankWalk(env) {
   place(k, 26.4, 13.4, () => wheelbarrow(k, 0, 0, 0, 1.9, kk => {for (let i = 0; i < 11; i++) kk.span('oak', [-.22 + (i % 4) * .14, .55 + (i >> 2) * .08, -.45], [-.22 + (i % 4) * .14 + kk.j(.05), .62 + (i >> 2) * .08, .62], .035, .025, col(0xb58e5e), 5)}));
   // Measuring marks: a chalked stone and a peg with a rag at each knot point.
   for (const t of [14, 30, 44]) place(k, t, 10.1, () => {
-   k.lathe('ashlar', 0, -.05, 0, [[0, .2], [.12, .18], [.18, .1], [.2, 0]], 7, col(0x9e968a));
-   chalkCross(k, 0, .14, .19, .07);
-   stake(k, .35, 0, -.1, 1.6, 0, .06, 0xd2b07c);
-   k.quad('plain', [.35, 1.56, -.1], [1.05, 1.44, .08], [.98, 1.02, .14], [.35, 1.12, -.1], col(0xc0462c), col(0x962f1e));
+   // WS3: a chalked marking stone and a rag stake at each knot point.
+   markingStone(k, 0, 0, 0, k.r() * 3, {r: .42, h: .22, sunk: .04, groove: false, mark: false, tone: 0xaaa294});
+   k.box('plain', 0, .2, 0, .44, .012, .06, col(0xf2efe6), {ry: .78}); k.box('plain', 0, .2, 0, .44, .012, .06, col(0xf2efe6), {ry: -.78});
+   ragStake(k, .45, 0, -.1, .2, {h: 1.55, rag: 0xc0462c, tone: 0xd2b07c});
+   k.quad('plain', [.45, 1.5, -.1], [1.05, 1.4, .08], [.98, 1.02, .14], [.45, 1.1, -.1], col(0xc0462c), col(0x962f1e));
   });
   // Tamsin's knotted cord laid out along the bank top from mark to mark: one
   // pale line that says "this bank has been measured".
@@ -94,20 +97,24 @@ export function* bankWalk(env) {
   }
   // The old repair face: weathered stakes with a crew cut-mark on each, rotted wattle.
   for (let t = 31; t <= 41.5; t += .85) place(k, t, 8.4, () => {
-   const h = .9 + k.j(.2);
-   k.span('oak', [0, -.9, 0], [k.j(.04), h - .5, .12], .07, .055, col(0x5a4c3e, .8 + k.r() * .2), 6);
-   k.box('plain', 0, h - .8, .17, .08, .025, .03, col(0x2a1f16), {a: .6});
-   k.box('plain', 0, h - .76, .17, .08, .025, .03, col(0x2a1f16), {a: -.6});
-  }, -.5);
-  place(k, 36.2, 8.55, () => hurdle(k, 0, -.6, 0, 9.6, .75, 0, {rot: .55}));
+   // WS3: raised so the weathered stakes stand a forearm proud of the turf, each with its crew cut-mark.
+   const h = .95 + k.j(.2);
+   k.span('oak', [0, -.9, 0], [k.j(.04), h - .25, .08], .08, .065, col(0x5a4c3e, .8 + k.r() * .2), 6);
+   k.lathe('oak', k.j(.02), h - .25, .08, [[0, .066], [.03, .04], [.05, 0]], 6, col(0x4a3e32));
+   k.box('plain', 0, h - .5, .15, .1, .03, .03, col(0x221810), {a: .6});
+   k.box('plain', 0, h - .46, .15, .1, .03, .03, col(0x221810), {a: -.6});
+  }, -.05);
+  place(k, 36.2, 8.55, () => hurdle(k, 0, -.3, 0, 9.6, .8, 0, {rot: .55}));
   // Wrack tree: an alder with reed and flood trash in its branches above head height.
   {
    const [u, v] = at(9, 16.5), y = Hg(u, v);
    const tree = riverTree(k, u, y, v, {h: 8.5, r0: .3, hue: 0x6f7f40, lean: .08, dir: ang(9) + PI / 2, boughs: 6});
    for (let i = 0; i < 22; i++) {
     const p = tree.tips[i % tree.tips.length], q = [u + (p[0] - u) * .45 + k.j(.6), y + 2.6 + k.r() * .8, v + (p[2] - v) * .45 + k.j(.6)];
-    const a = k.r() * PI, l = .4 + k.r() * .7;
-    k.quad('plain', [q[0] - cos(a) * l, q[1], q[2] - sin(a) * l], [q[0] + cos(a) * l, q[1] + k.j(.1), q[2] + sin(a) * l], [q[0] + cos(a) * l, q[1] - .25 - k.r() * .3, q[2] + sin(a) * l], [q[0] - cos(a) * l, q[1] - .3, q[2] - sin(a) * l], col(k.r() < .6 ? 0x8f7e55 : 0x4c4030), col(0x6e6044));
+    // WS3: hanks of reed straw draped over the branch, strands hanging (were flat boards).
+    const a = k.r() * PI, l = .25 + k.r() * .35, tone = k.r() < .65 ? 0x9a8a5a : 0x5a4c36;
+    k.span('plain', [q[0] - cos(a) * l, q[1], q[2] - sin(a) * l], [q[0] + cos(a) * l, q[1] + k.j(.08), q[2] + sin(a) * l], .06, .05, col(tone, .9), 5);
+    for (let j = 0; j < 7; j++) {const f = j / 6 * 2 - 1, x0 = q[0] + cos(a) * l * f, z0 = q[2] + sin(a) * l * f, d = .35 + k.r() * .55, w = .025; k.quad('plain', [x0 - w * sin(a), q[1], z0 + w * cos(a)], [x0 + w * sin(a), q[1], z0 - w * cos(a)], [x0 + w * sin(a) + k.j(.08), q[1] - d, z0 - w * cos(a) + k.j(.08)], [x0 - w * sin(a) + k.j(.08), q[1] - d, z0 + w * cos(a) + k.j(.08)], col(tone, 1 + k.j(.15)), col(tone, .75))}
    }
   }
   // Wrack line along the bank top: reed straw, sticks and a lost oar blade.
@@ -136,10 +143,13 @@ export function* bankWalk(env) {
    // Their wood pile and a hurdle pen (the drying screens read as laundry).
    place(k, 67.5, 14.2, () => {firewood(k, 0, 0, 0, 2.2, 1, .1); hurdle(k, -1.6, 0, 1.4, 1.8, .9, PI / 2)});
    place(k, 64.4, 15.2, () => {barrel(k, 0, 0, 0, .9); basket(k, .7, 0, .3, .28, .3)});
-   place(k, 60.2, 17.4, () => {basket(k, 0, 0, 0, .3, .3); bucket(k, .6, 0, .2); sack(k, -.6, 0, .1)});
+   place(k, 60.2, 17.4, () => {basket(k, 0, 0, 0, .3, .3); bucket(k, .6, 0, .2); sack(k, -.6, 0, .1); sack(k, -.95, 0, -.3, .85, 1.2)});
   }
   part('base', k);
  }
+ // Positional sound (WS3): water boiling under the jam, the upper household's chopping block.
+ {const [u, v] = at(52, 6.9), [x, z] = W(u, v); emit('greyharrow.jam', {x, z, kind: 'water', r: 22})}
+ {const [u, v] = at(35.6, 25.6), [x, z] = W(u, v); emit('greyharrow.upper', {x, z, kind: 'work', r: 18, level: .6})}
  yield;
 
  // ---- The jam, the key limb, the scour pool -----------------------------------
@@ -201,10 +211,10 @@ export function* bankWalk(env) {
   // Old repair stake and the rotten knotted cord, uncovered when the jam goes.
   const old = mesher(1206, leafy);
   place(old, 48.5, 9.6, () => {
-   old.span('oak', [0, -1.2, 0], [.05, .45, .1], .08, .06, col(0x3f3a2f), 6);
-   old.box('plain', 0, .2, .17, .09, .025, .03, col(0x1f1812), {a: .6});
-   cord(old, [.05, .32, .14], [.5, -.35, .7], .1, 4, 0x6f7a4e);
-  }, -.6);
+   old.span('oak', [0, -1.2, 0], [.05, .65, .1], .09, .07, col(0x3f3a2f), 6);
+   old.box('plain', 0, .42, .18, .1, .03, .03, col(0x1f1812), {a: .6});
+   cord(old, [.05, .5, .14], [.5, -.1, .7], .1, 4, 0x6f7a4e);
+  }, -.15);
   {const [a1, b1] = at(53, 8.6), [a2, b2] = at(61, 9.4); driftLog(old, [a1, level + .25, b1], [a2, level + .35, b2], .6, {tone: 0xa49a88, cut: 0xe8cf9c, plate: false}); cord(old, [a2, level + .6, b2], [...(([p, q]) => [p, Hg(p, q) + .4, q])(at(61, 12.5))], .3, 3, 0xd9c79a)}
   part('oldCord', old);
   void jam; void limbG; void limbCutG;
@@ -259,7 +269,7 @@ export function* bankWalk(env) {
   part('stage1', p1); part('stage', p2);
   // Re-staked repair face (the households keep the holder and re-stake the bank).
   const re = mesher(1215);
-  for (let t = 31.4; t <= 41.5; t += .85) place(re, t, 8.9, () => re.span('oak', [0, -.6, 0], [0, .55, .05], .06, .05, col(0xc29a66), 6), -.3);
+  for (let t = 31.4; t <= 41.5; t += .85) place(re, t, 8.9, () => {re.span('oak', [0, -.6, 0], [0, .85, .05], .07, .06, col(0xc29a66), 6); re.lathe('oak', 0, .85, .05, [[0, .06], [.07, 0]], 6, col(0xd8b07c))}, -.05);
   part('restaked', re);
  }
  yield;

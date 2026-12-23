@@ -9,7 +9,7 @@ static partial class Host
     const string TrueLine="hear_order hear_river settle notch earth drag post_found @footing !silt1 !silt2 !silt3 !leech clear hatchet stem notch_cut seat maelin_after proof_notches proof_walk close_crossing lift1 deliver1 lift2 deliver2 lift3 deliver3 trunk_lift trunk_set !boar uphill_done TL_EVIDENCE_PLAYER TL_STONE_KEPT quest_finish";
     const string Kitchen="@fk_shelter FK_start FK_lift1 FK_deposit1 FK_lift2 FK_deposit2 FK_light_fire FK_prepare FK_resolve FK_recover1 FK_prepare FK_resolve FK_recover2 FK_cook_batch FK_feed1 FK_feed2 FK_feed3 FK_feed4 FK_crew FK_tune FK_finish_crew";
     const string BankWalk="@bw_tamsin BW_start BW_measure1 BW_measure2 BW_measure3 BW_wrack @bw_jam !BW_skitter1 !BW_skitter2 !BW_skitter3 !BW_skitter4 !BW_skitter5 BW_cut_jam ~25 BW_cord BW_repair BW_leaner_read BW_holder_read BW_old_read BW_leaner_notch BW_leaner_back ~30 BW_build BW_give_wood BW_stage1 BW_stage2 BW_finish";
-    static int seq;
+    static int seq,Retries;
     static void Drive(Link lnk,string script,bool log=true,int[]? questsToShow=null){
         var p=lnk.P;
         foreach(var key in script.Split(' ',StringSplitOptions.RemoveEmptyEntries)){
@@ -18,6 +18,8 @@ static partial class Host
             if(attack){int ei=Array.FindIndex(Data.enemies,e=>e.id==key[1..]);for(int w=0;w<200&&!p.CanFight(ei)&&!p.Game.Has(Data.enemies[ei].killFlag);w++)Frame(true);
                 // WS2: aggressive enemies engage on sight and auto-retaliate may already have won this fight.
                 if(!p.CanFight(ei)&&p.Game.Has(Data.enemies[ei].killFlag)){if(log)Console.WriteLine($"{world.Tick} {key} already defeated (aggression and auto-retaliate)");continue;}}
+            int retries=0;
+            again:
             var id=key.TrimStart('!','@');
             // Journal travel is gone (WS1): a scripted player walks into view of a
             // far target first, as a real player would, then interacts.
@@ -30,6 +32,9 @@ static partial class Host
             int end=(int)world.Tick+3000;
             do{Frame(true);}
             while(world.Tick<end&&(p.Moving||p.Game.ChannelRemaining>0||attack&&p.CanFight(Array.FindIndex(Data.enemies,e=>e.id==key[1..]))));
+            // A scripted player who loses a fight does what a player would: recovers at
+            // the fire, walks back and tries again (hit chance makes a fight's outcome a roll).
+            if(attack&&p.Game.Feedback.StartsWith("You recovered")&&!p.Game.Has(Data.enemies[Array.FindIndex(Data.enemies,e=>e.id==key[1..])].killFlag)&&retries<2){retries++;Retries++;Console.WriteLine($"{world.Tick} {key} lost the fight; recovered and trying again");goto again;}
             if(log)Console.WriteLine($"{world.Tick} {key} {p.Game.Stage(0)}/{p.Game.Stage(2)}/{p.Game.Stage(1)} {p.X:F1},{p.Z:F1} {p.Game.Health} {p.Game.Feedback.Split('\n')[0]}");
             if(lnk.Denied>0||world.Tick>=end)throw new Exception(key+" "+JsonSerializer.Serialize(p.State()));
         }
@@ -102,7 +107,7 @@ static partial class Host
             Console.WriteLine($"Restored {g.CoarseState(0)} / {g.CoarseState(2)} / {g.CoarseState(1)} in {sw.Elapsed.TotalSeconds:F1} s wall, {world.Tick} ticks; graph {Nav.GraphNodes} nodes; collision tiles {Nav.Resident}");
         }else Console.WriteLine("Seeded "+id.ToString("N")+" at "+again.P.X.ToString("F1")+","+again.P.Z.ToString("F1"));
         Close(again);Saves.Flush();
-        if(!seed)Ws2Checks();
+        if(!seed){Ws2Checks();Ws3Checks();}
     }
     // WS2 checks on the real loop: nearest-walkable snapping, open land and the
     // unchanged ferry gate, run energy, roaming bounds, pursuit, auto-retaliate,
@@ -189,7 +194,7 @@ static partial class Host
         (float x,float z) away=(sp.x+MathF.Cos(ang)*(Encounters.MaxRange(wb)-3),sp.z+MathF.Sin(ang)*(Encounters.MaxRange(wb)-3));
         away=Nav.Snap(away.x,away.z)??away;
         int strikes0=Encounters.Strikes;float maxGap=0;
-        Go2(Q,away);int tw=0;
+        Go2(Q,away);Frame(true);int tw=0;   // the move is applied on the next tick
         while(q.Moving&&tw++<300){Frame(true);var e=Encounters.Pos(wb);if(Encounters.ModeOf(wb)==Encounters.Mode.Chase)maxGap=MathF.Max(maxGap,q.Dist(e.x,e.z));}
         var ep=Encounters.Pos(wb);
         Ok(Encounters.ModeOf(wb)==Encounters.Mode.Chase&&MathF.Sqrt((ep.x-sp.x)*(ep.x-sp.x)+(ep.z-sp.z)*(ep.z-sp.z))>3,$"boar pursues the walking player off its spawn (now {q.Dist(ep.x,ep.z):F1} m behind, widest gap {maxGap:F1} m)");

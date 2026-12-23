@@ -13,10 +13,13 @@ import {house, lamplight} from './buildings.js';
 import {waterfront} from './quay.js';
 import {Acc} from '../../kit/geometry.js';
 import {Mesher, col, Clusters} from '../../kit/mesher.js';
+import {slatCrate, logPile, ragStake, sackPile, lyingSack} from '../../kit/props.js';
+import {emit} from '../../core/audio.js';
 import {barrel, barrelLying, crate, sack, basket, chair, table, chest, bedroll, bundle, sandbags, brazier, skiff, lanternPost, floodBoards, bench, firewood, bucket, hurdle, waterButt, washingLine, woods, cloths} from '../../kit/props.js';
 import {glowPoints, flames, Smoke, contactShade, flicker} from '../../kit/lights.js';
 import {stillWater, WaterFeed, tideBand, tideMesh, hullRings, wetness, contactFoam, wrack} from '../../kit/water.js';
-import {pose, dress, bakeZones} from '../../kit/crowd.js';
+import {pose, dress, bakeZones, walkable, Walker} from '../../kit/crowd.js';
+import {figure as stride} from '../../core/anim.js';
 import {lamps} from '../../kit/finishes.js';
 import {creature} from '../../kit/creatures.js';
 import {smooth, mix} from '../../core/world.js';
@@ -35,7 +38,14 @@ const STATIC = new Set(['queue', 'door', 'sit', 'ground', 'stand', 'kneel', 'chi
 // cloud the sun is a weak copper glow (about a quarter of the old value) and the
 // sky carries the fill; town geometry casts no sun shadows (contact shade and the
 // lamp pools carry the contrast instead).
-export const CLIMATE = {bg: 0x46505f, fog: 0x4a5565, density: .0037, sun: 0xffb27c, sunI: .36, sky: 0xa9b6cc, ground: 0x786a58, hemiI: 1.95, dir: [-62, 24, 30], night: .82, water: .34};
+// WS3 (Director, 23 Dec 2026: 'Brookhollow being dark was definitely not
+// ideal'): same storm-cloud flood evening, lifted for comfortable reading at
+// the gameplay camera. More sky fill and a brighter cloud underside, a warmer
+// ground bounce, the copper sun doubled (still shadowless in town), a lighter
+// sky and fog so the far street is not a wall of slate; lamps stay lit
+// (night .8), so the lamp pools still carry the evening. sound names the
+// ambience bed (rain, drips, gusts) in core/audio.js.
+export const CLIMATE = {bg: 0x66707f, fog: 0x667181, density: .0033, sun: 0xffbb88, sunI: .75, sky: 0xc3cddc, ground: 0x8f7f69, hemiI: 2.55, dir: [-62, 24, 30], night: .8, water: .3, sound: 'floodcloud'};
 
 function paint(n, fn, repeat = true) {
  const c = document.createElement('canvas'); c.width = c.height = n; fn(c.getContext('2d'), n);
@@ -356,7 +366,16 @@ export default function brookhollow(ctx) {
    crate(k, u, y, v, .9, .7, .7, .2); sack(k, u - .15, y + .7, v - .1, .8, 0, 0xb39a6c); sack(k, u + .22, y + .7, v + .12, .7, 1, 0xa48c62);
    basket(k, u + .85, y, v + .3, .3, .3, 0, kk => {for (let i = 0; i < 7; i++) kk.box('plain', r(-.12, .12), .3, r(-.12, .12), .12, .1, .1, col(0x8a5a3a))});
    barrel(k, u - .75, y, v + .45, .55);
+   // WS3: a spare sack lying against the crate, tie toward the lane.
+   kp(u + .1, y, v - .62, .15, () => lyingSack(k, {len: .7, w: .27, t: .22, tone: 0xb39a6c}));
   }
+  // WS3 hero props at the Flood Kitchen targets. Loft crates (dry slat crates
+  // of kindling, brought down from the loft) and the soaked woodpile by the hearth.
+  slatCrate(k, -6.35, Hg(-6.35, -3.7), -3.7, .12); slatCrate(k, -5.7, Hg(-5.7, -3.55), -3.55, -.25, {fill: 0xcdb472});
+  slatCrate(k, -6.05, Hg(-6.35, -3.7) + .45, -3.65, .5);
+  logPile(k, 4.25, Hg(4.25, -4.25), -4.25, 0, {w: 1.05, h: .55, len: 1.1, wet: true});
+  // Rag stakes closing the nesting ground at its north and south marks (the rag line in quay.js runs east-west).
+  for (const [u, v, t] of [[48, 61, 0xb4533b], [48, 67, 0xe8dcc0]]) ragStake(k, u, max(Hg(u, v), FLOOD - .25), v, r(0, 3), {h: 1.45, rag: t});
   // Carried up from the lanes and stacked against the shelter wall: chairs on a
   // table, bedding, a dresser, a cradle, a roll of sacking, the families' chests.
   {
@@ -383,7 +402,20 @@ export default function brookhollow(ctx) {
   // Pump with its trough, the wayside post at the west gate, the tan-yard notice post.
   k.span('oak', [2.5, Hg(2.5, -4), -4], [2.5, Hg(2.5, -4) + 1.5, -4], .16, .13, col(0x5b4b3c), 7);
   k.span('iron', [2.5, Hg(2.5, -4) + 1.3, -4], [3.2, Hg(2.5, -4) + 1.55, -4], .04, .04, col(0x3a3634), 5);
-  k.box('stone', 2.5, Hg(2.5, -4) + .15, -4, 1.9, .5, 1.9, col(0x8f877a));
+  // WS3: the raised hearth as coursed fieldstones with a sooted flag top (was one textured box).
+  {
+   const y0 = Hg(2.5, -4);
+   k.box('stone', 2.5, y0 + .2, -4, 1.72, .4, 1.72, col(0x6f685e));
+   for (let side = 0; side < 4; side++) for (let i = 0; i < 5; i++) {
+    const t = -.76 + i * .38 + k.j(.03), [dx, dz] = side < 2 ? [t, (side ? 1 : -1) * .9] : [(side === 2 ? 1 : -1) * .9, t];
+    for (const c of [0, 1]) k.box('stone', 2.5 + dx, y0 + .1 + c * .22, -4 + dz, side < 2 ? .34 : .2, .2, side < 2 ? .2 : .34, col(0x958d80, .75 + k.r() * .35), {ry: k.j(.12)});
+   }
+   k.box('stone', 2.5, y0 + .43, -4, 1.86, .07, 1.86, col(0x7c766c), {ry: .02});
+   k.box('plain', 2.45, y0 + .47, -4.2, 1.2, .01, 1, col(0x2a2622));
+  }
+  // The shelter bay's grain sacks: tied, slumped, leaning on one another (WS3; were lathe blobs in buildings.js).
+  for (const [u, v, s, a, t] of [[-1.95, -5.25, 1, .3, 0xcdb17b], [-1.4, -5.5, 1.05, 1.8, 0xc4a874], [-.95, -5.15, .95, 3, 0xcdb17b], [-1.7, -5.85, .9, .9, 0xb9a06e], [-2.2, -5.75, 1, 2.2, 0xcdb17b], [-1.05, -5.8, 1, 4.1, 0xc4a874]]) sack(k, u, Hg(0, -7) + .17, v, s, a, t);
+  kp(-1.5, Hg(0, -7) + .17 + .62, -5.5, .2, () => lyingSack(k, {len: .7, w: .26, t: .22, tone: 0xcdb17b}));
   {const u = -87.5, v = S(-87.5) - 3.6; k.span('oak', [u, Hg(u, v), v], [u, Hg(u, v) + 1.55, v], .11, .1, col(0x8f7f68), 6); for (let i = 0; i < 5; i++) k.box('plain', u, Hg(u, v) + .5 + i * .18, v + .1, .2, .02, .05, col(0xeae4d2))}
   const notice = [68, S(68) + 3.2];
   k.span('oak', [notice[0], Hg(...notice), notice[1]], [notice[0], Hg(...notice) + 2.2, notice[1]], .07, .07, col(0x5b4330), 5);
@@ -594,6 +626,15 @@ export default function brookhollow(ctx) {
   {const [x, z] = fromTown(0, -7.3); inside.position.set(x, Hg(0, -7.3) + 2.6, z)}
   {const [x, z] = fromTown(-.6, -3.2); doorway.position.set(x, Hg(-.6, -3.2) + 2.3, z)}
   braziers.forEach((b, i) => {const [u, v] = brz[i], [x, z] = fromTown(u, v); b.position.set(x, Hg(u, v) + 1.4, z)});
+  // Positional sound (WS3): the hearth, each brazier, the shelter crowd, the slip and quay water, work on the slip.
+  {
+   const E = (id, u, v, o) => {const [x, z] = fromTown(u, v); emit('brookhollow.' + id, {x, z, ...o})};
+   E('hearth', 2.4, -4.2, {kind: 'fire', r: 14});
+   brz.forEach(([u, v], i) => E('brazier' + i, u, v, {kind: 'fire', r: 12, level: .8}));
+   E('crowd', 0, 2, {kind: 'crowd', r: 22});
+   E('slip', 0, 17, {kind: 'water', r: 18, level: .8}); E('quay', 0, 58, {kind: 'water', r: 22}); E('lanes', -12, 36, {kind: 'water', r: 18, level: .7});
+   const sd = (cl.slip_dress || [])[0]; if (sd) E('work', sd[1], sd[2], {kind: 'work', r: 18, level: .7});
+  }
   yield;
 
   // ---- Residents. Households that wait, sit, kneel or queue are posed,
@@ -601,6 +642,7 @@ export default function brookhollow(ctx) {
   const statics = [], seats = new Mesher(9);
   const near = (u, v) => brz.reduce((b, p) => hypot(p[0] - u, p[1] - v) < hypot(b[0] - u, b[1] - v) ? p : b, brz[0] || [u, v + 1]);
   const carry = cl.carry || [];
+  const okWalk = walkable(def, .35);
   let seed = 41, ci = 0, idx = 0;
   const queuePose = ['hold', 'fold', null, 'hold', 'slump', 'hold', 'fold', null];
   for (const [role, u, v, rad] of plan.people) {
@@ -635,7 +677,12 @@ export default function brookhollow(ctx) {
     frame.add(o); own.push(o);
     const meshes = [], arms = []; o.traverse(m => {if (m.isMesh) {meshes.push(m); m.castShadow = false; m.receiveShadow = true} if (m.name === 'Sleeve' || m.name === 'Cuff') arms.push(m)});
     if (role === 'wader' || role === 'pole') ripple(u, v, role === 'pole' ? 1.1 : .55, role === 'pole' ? .7 : .8, o);
-    live.push({o, role, u, v, rad, meshes, arms, path: role === 'carry' ? carry[ci++ % max(1, carry.length)] : null, phase: r(0, tau), speed: role === 'wader' ? .35 : role === 'street' ? .55 : role === 'carry' ? .8 : role === 'pole' ? .45 : .25, shown: true, shadow: true});
+    // WS3: walkers wander a hidden box (or walk their carry route) on the
+    // town's walkable ground, never through a house, stall or crate stack.
+    const path = role === 'carry' ? carry[ci++ % max(1, carry.length)] : null;
+    const half = {street: [rad, max(1.4, rad * .3)], wader: [rad, max(1.2, rad * .4)], back: [rad, rad * .5], dock: [rad, max(1, rad * .5)]}[role] || [1.5, 1.5];
+    const w = role === 'pole' ? null : new Walker({home: [u, v], half, route: path, ok: okWalk, speed: role === 'wader' ? .7 : role === 'carry' ? 1.15 : 1.05, pause: role === 'wader' ? [4, 12] : role === 'dock' ? [5, 14] : [2.5, 9], seed: s * 131 + idx, yaw: r(0, tau)});
+    live.push({o, role, u, v, rad, meshes, arms, w, phase: r(0, tau), speed: role === 'pole' ? .45 : 1, shown: true, shadow: true});
     people.push(o);
    }
    if ((statics.length + live.length) % 6 === 5) yield;
@@ -644,34 +691,26 @@ export default function brookhollow(ctx) {
   // Bake the posed households, one mesh per material per quarter.
   households = bakeZones(statics, o => o.position.x < -14 ? 'west' : o.position.x > 14 ? 'east' : o.position.z > 30 ? 'quay' : 'shelter', 'Households');
   for (const o of households) {frame.add(o); own.push(o)}
-  const pathLen = p => p.reduce((s, q, i) => i ? s + hypot(q[0] - p[i - 1][0], q[1] - p[i - 1][1]) : 0, 0);
-  for (const p of live) if (p.path) p.len = pathLen(p.path);
   ticks.push((t, dt) => {
    for (const p of live) {
+    let u = p.u, v = p.v;
+    if (p.w) {
+     // Walkers keep walking while hidden (cheap) so they never jump when shown;
+     // the legs follow the measured speed (core/anim.js).
+     const st = p.w.step(dt); u = st.u; v = st.v;
+     p.o.position.set(u, Hg(u, v), v); p.o.rotation.y = st.yaw;
+     if (!p.shown) continue;
+     stride(p.o, t, dt);
+     if (p.o.userData.load && p.arms.length >= 4) {p.arms[2].rotation.x = -2.55; p.arms[2].rotation.z = .15; p.arms[3].rotation.x = -.6}
+     continue;
+    }
     if (!p.shown) continue;
-    let u = p.u, v = p.v, walk = false;
-    if (p.path) {
-     // Ping-pong along the carry path, resting a moment at each end.
-     const cyc = p.len * 2 / p.speed + 8, kk = ((t + p.phase * 20) % cyc), out = kk < cyc / 2;
-     let d = min(p.len, max(0, ((out ? kk : kk - cyc / 2) - 2) * p.speed)); if (!out) d = p.len - d;
-     walk = d > 0 && d < p.len; let du = 0, dv = 1;
-     for (let i = 1; i < p.path.length; i++) {const [a0, b0] = p.path[i - 1], [a1, b1] = p.path[i], l = hypot(a1 - a0, b1 - b0); if (d <= l || i === p.path.length - 1) {const f = min(1, d / l); u = a0 + (a1 - a0) * f; v = b0 + (b1 - b0) * f; du = (a1 - a0) * (out ? 1 : -1); dv = (b1 - b0) * (out ? 1 : -1); break} d -= l}
-     p.o.rotation.y = atan2(du, dv);
-    } else if (p.role === 'pole') {
+    if (p.role === 'pole') {
      const a = t * p.speed / p.rad + p.phase; u = p.u + cos(a) * p.rad; v = p.v + sin(a) * 2;
      p.o.position.set(u, FLOOD + .02 * sin(t * 1.4), v); p.o.rotation.y = atan2(-cos(a) * 2, -sin(a) * p.rad); p.o.rotation.z = .02 * sin(t * 1.1);
      p.o.userData.man.userData.tick?.(t, false);
      continue;
-    } else if (p.role === 'street' || p.role === 'wader' || p.role === 'back') {
-     const a = t * p.speed / max(1, p.rad) + p.phase, w = (sin(t * .21 + p.phase) + 1) * .5 > .3;
-     u = p.u + cos(a) * p.rad; v = p.v + sin(a * .7) * p.rad * .35; walk = w;
-     if (!w) {u = p.u + cos(p.phase) * p.rad; v = p.v}
-     p.o.rotation.y = atan2(-p.rad * sin(a), p.rad * .35 * .7 * cos(a * .7));
-    } else p.o.rotation.y = p.phase + .3 * sin(t * .3 + p.phase);
-    p.o.position.set(u, Hg(u, v), v);
-    p.o.userData.tick?.(t, walk);
-    // A load on the shoulder: the near arm stays up holding it.
-    if (p.o.userData.load && p.arms.length >= 4) {p.arms[2].rotation.x = -2.55; p.arms[2].rotation.z = .15; p.arms[3].rotation.x = -.6}
+    }
    }
   });
   // Under the storm cloud nothing in the town casts a sun shadow (location climate).
@@ -680,15 +719,22 @@ export default function brookhollow(ctx) {
  }
 
  const lensPoint = new T.Vector3();
+ const view = new T.Matrix4(), frus = new T.Frustum(), ball = new T.Sphere();
  let tickN = 0;
  // Show the nearest walkers; shadows only close to the camera.
  function cull(cam) {
   const [cu, cv] = toTown(cam.position.x, cam.position.z);
+  cam.updateMatrixWorld();
   const order = live.map(p => [hypot(p.o.position.x - cu, p.o.position.z - cv), p]).sort((a, b) => a[0] - b[0]);
   // Seated and queuing households drop out only from far overview distances.
   for (const o of households) {const c = o.geometry.boundingSphere.center; o.visible = hypot(c.x - cu, c.z - cv) < 88 + o.geometry.boundingSphere.radius * .5}
+  // WS3: up to nine walkers within 44 m; a walker appears or goes only where
+  // the camera cannot see it (or far off), with hysteresis, so nobody pops.
+  view.multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse); frus.setFromProjectionMatrix(view);
   order.forEach(([d, p], i) => {
-   const show = i < 5 && d < 45, shadow = false;
+   const want = p.shown ? i < 11 && d < 50 : i < 9 && d < 44, shadow = false;
+   let show = p.shown;
+   if (want !== p.shown) {p.o.getWorldPosition(ball.center); ball.radius = 1.3; if (!frus.intersectsSphere(ball) || d > 46) show = want}
    if (show !== p.shown) {p.shown = show; p.o.visible = show}
    if (shadow !== p.shadow) {p.shadow = shadow; for (const m of p.meshes) m.castShadow = shadow}
   });
@@ -697,7 +743,7 @@ export default function brookhollow(ctx) {
  // gameplay camera against the crowd (presentation only; the host owns them).
  let poolTex = null;
  function questActor(a) {
-  const o = make('person', a.name.charCodeAt(0) % 11 + 1);
+  const o = make('person', a.name.charCodeAt(0) % 11 + 1, a.name);
   poolTex ??= paint(64, c => {const g = c.createRadialGradient(32, 32, 0, 32, 32, 32); g.addColorStop(0, 'rgba(255,196,120,.26)'); g.addColorStop(.6, 'rgba(255,170,90,.08)'); g.addColorStop(1, 'rgba(255,160,80,0)'); c.fillStyle = g; c.fillRect(0, 0, 64, 64)}, false);
   const d = new T.Mesh(new T.CircleGeometry(.8, 20).rotateX(-PI / 2), new T.MeshBasicMaterial({map: poolTex, transparent: true, depthWrite: false, blending: T.AdditiveBlending, fog: true}));
   d.position.y = .04; d.renderOrder = 4; d.name = 'Quest pool'; o.add(d);

@@ -21,10 +21,11 @@ export function crate(k, x, y, z, w = .6, h = .45, d = .45, a = 0, tone = 0x9a7a
   for (const s of sides) {k.box('oak', 0, h / 2, s * (d / 2 + .01), w + .02, .07, .02, k.tone(tone, .1).multiplyScalar(.85)); k.box('oak', s * (w / 2 - .04), h / 2, d / 2 + .012, .06, h, .02, k.tone(tone, .1).multiplyScalar(.8))}
  });
 }
+// Grain sack, upright: a slumped, oval body with a stitched side seam and
+// folded creases, a gathered neck tied with cord and a ruffled ear of cloth
+// above the tie (WS3 hero treatment; same signature as before).
 export function sack(k, x, y, z, s = 1, a = 0, tone = 0xb8a27a) {
- at(k, x, y, z, a, () => {
-  k.lathe('straw', 0, 0, 0, [[0, .2 * s], [.08 * s, .27 * s], [.3 * s, .26 * s], [.46 * s, .17 * s], [.54 * s, .07 * s], [.62 * s, .05 * s], [.64 * s, 0]], 9, col(tone), .08);
- });
+ at(k, x, y, z, a, () => grainSack(k, {s, tone, lean: k.j(.06), mark: k.r() < .35}));
 }
 // Woven basket; contents(k) may fill it.
 export function basket(k, x, y, z, r = .32, h = .32, a = 0, fill = null) {
@@ -315,16 +316,14 @@ export function bedroll(k, x, y, z, a = 0, {tone = 0xb7a585, len = .9, r = .17} 
 }
 // A cloth bundle knotted at the top.
 export function bundle(k, x, y, z, a = 0, {tone = 0x8f4d3a, s = 1} = {}) {
- at(k, x, y, z, a, () => {
-  k.lathe('plain', 0, 0, 0, [[0, .26 * s], [.12 * s, .31 * s], [.26 * s, .25 * s], [.34 * s, .1 * s], [.4 * s, .06 * s], [.46 * s, .09 * s], [.5 * s, 0]], 9, col(tone), .1);
- });
+ at(k, x, y, z, a, () => grainSack(k, {s: s * .82, tone, h: .58, cloth: true, lean: k.j(.08)}));
 }
 // Sandbag wall: n bags in the bottom row, stepping in by one each row.
 export function sandbags(k, x, y, z, a = 0, n = 5, rows = 2) {
  at(k, x, y, z, a, () => {
   for (let row = 0; row < rows; row++) for (let i = 0; i < n - row; i++) {
    const px = (i - (n - row - 1) / 2) * .52 + k.j(.03);
-   k.lathe('straw', px, row * .19, k.j(.03), [[0, .14], [.05, .2], [.15, .2], [.2, .12], [.21, 0]], 8, k.tone(0x9d8a62, .1), .1);
+   k.push(px, row * .19, k.j(.03), PI / 2 + k.j(.1)); lyingSack(k, {len: .5, w: .26, t: .2, tone: k.tone(0x9d8a62, .1).getHex()}); k.pop();
   }
  });
 }
@@ -382,4 +381,200 @@ export function washingLine(k, a, b, {n = 5, tones = cloths, sag = .25} = {}) {
   const L = Math.hypot(b[0] - a[0], b[2] - a[2]) || 1, dx = (b[0] - a[0]) / L, dz = (b[2] - a[2]) / L, w = .22 + k.r() * .18, h = .45 + k.r() * .4, c = col(tones[(i * 3 + floor(k.r() * 7)) % tones.length]);
   k.quad('plain', [p[0] - dx * w, p[1], p[2] - dz * w], [p[0] + dx * w, p[1], p[2] + dz * w], [p[0] + dx * w * .95, p[1] - h, p[2] + dz * w * .95 + .02], [p[0] - dx * w * .95, p[1] - h * 1.04, p[2] - dz * w * .95 + .02], c, col(tones[i % tones.length], .8));
  }
+}
+
+// ---- Hero pieces for interactive targets (WS3, 2026-12-23). Anything a
+// character walks up to and uses gets a readable silhouette from the gameplay
+// camera (7.5 m back, 32 degrees down): chunky profile, two or three tones, a
+// detail that says what it is (the tie on a sack, the cut on a post, the rag
+// on a stake). Same conventions: local (x, y, z), yaw a, metres.
+
+// Grain sack body at the current frame's origin (upright). Rows run from the
+// slumped base up to a gathered neck, the cord tie and a ruffled ear.
+export function grainSack(k, {s = 1, tone = 0xb8a27a, h = .66, lean = 0, mark = false, cloth = false, cord = 0x5a4632} = {}) {
+ const T = [0, .04, .14, .3, .48, .62, .72, .8, .845, .88, .93, 1];
+ const R = cloth ? [.19, .26, .3, .3, .28, .23, .15, .08, .055, .07, .13, .09] : [.17, .245, .285, .29, .275, .235, .17, .095, .062, .066, .105, .075];
+ const M = 14, sx = 1.12, sz = .9, ph = k.r() * tau, H = h * s, mat = 'plain';
+ const P = (i, j) => {
+  const t = T[i], th = j / M * tau, ear = t > .89 ? 1 + (cloth ? .4 : .28) * sin(6 * th + ph) : 1;
+  const r = R[i] * s * ear * (1 + .03 * sin(3 * th + t * 5 + ph));
+  return [cos(th) * r * sx + lean * t * t * H, t * H + (t > .89 ? .012 * sin(5 * th + ph) : 0), sin(th) * r * sz];
+ };
+ const shade = (i, j) => {const t = T[i], th = j / M * tau; return col(tone, (.7 + .36 * min(1, t / .55)) * (1 - .14 * max(0, sin(4 * th + 1.3 + t * 3)) ** 6) * (t > .8 && t < .9 ? .86 : 1))};
+ for (let i = 1; i < T.length; i++) for (let j = 0; j < M; j++) k.quad(mat, P(i - 1, j), P(i - 1, j + 1), P(i, j + 1), P(i, j), shade(i - 1, j), shade(i, j), [j / M, T[i - 1], (j + 1) / M, T[i - 1], (j + 1) / M, T[i], j / M, T[i]]);
+ // Flat base (closes the slumped foot against the ground).
+ for (let j = 0; j < M; j++) k.tri(mat, [0, .005, 0], P(0, j + 1), P(0, j), col(tone, .55));
+ // Stitched side seam.
+ if (!cloth) for (let i = 1; i < 8; i++) {
+  const a0 = P(i - 1, 3), a1 = P(i, 3), e = .012, dz = [0, 0, e];
+  const o0 = [a0[0] * 1.015, a0[1], a0[2] * 1.015], o1 = [a1[0] * 1.015, a1[1], a1[2] * 1.015];
+  k.quad('plain', [o0[0] - e, o0[1], o0[2] + dz[2] * .2], [o0[0] + e, o0[1], o0[2]], [o1[0] + e, o1[1], o1[2]], [o1[0] - e, o1[1], o1[2] + dz[2] * .2], col(tone, .5));
+ }
+ // Cord tie round the neck, with a hanging end.
+ const ny = .865 * H, nx = lean * .75 * H, nr = R[9] * s;
+ k.lathe('plain', nx, ny - .022 * s, 0, [[0, nr * 1.08 * sx], [.022 * s, nr * 1.22 * sx], [.044 * s, nr * 1.08 * sx]], 10, col(cord), .05);
+ k.span('plain', [nx + nr * sx, ny, .01], [nx + nr * sx + .05 * s, ny - .16 * s, .05 * s], .012 * s, .01 * s, col(cord), 4);
+ k.lathe('plain', nx + nr * sx + .05 * s, ny - .19 * s, .05 * s, [[0, .016 * s], [.03 * s, .02 * s], [.05 * s, 0]], 5, col(cord, .85));
+ // Merchant's mark stencilled on the front.
+ if (mark) {
+  const fx = R[4] * s * sx * 1.01 + lean * .2 * H, c = col(0x7a2a1e);
+  for (const dz of [-.045, 0, .045]) k.box('plain', fx, .4 * H, dz * s, .006, .13 * s, .018 * s, c);
+  k.box('plain', fx, .44 * H, 0, .006, .02 * s, .13 * s, c);
+ }
+}
+// Grain sack lying on its side, along local X, sitting on y = 0; tied end at +X.
+export function lyingSack(k, {len = .74, w = .3, t = .24, tone = 0xb8a27a, tie = true, cord = 0x5a4632} = {}) {
+ const U = [0, .04, .14, .5, .84, .93, .97, 1], F = [.55, .84, 1, 1.04, .96, .7, .38, .3], M = 12, ph = k.r() * tau;
+ const P = (i, j) => {const th = j / M * tau, f = F[i] * (1 + .04 * sin(3 * th + ph + i)), sy = sin(th); return [(U[i] - .5) * len, t / 2 + (sy < 0 ? sy * .82 : sy) * t / 2 * f, cos(th) * w * f]};
+ const shade = (i, j) => col(tone, .74 + .3 * (sin(j / M * tau) * .5 + .5) * (1 - .1 * (i === 5)));
+ for (let i = 1; i < U.length; i++) for (let j = 0; j < M; j++) k.quad('plain', P(i - 1, j), P(i - 1, j + 1), P(i, j + 1), P(i, j), shade(i - 1, j), shade(i, j), [U[i - 1], j / M, U[i - 1], (j + 1) / M, U[i], (j + 1) / M, U[i], j / M]);
+ for (let j = 0; j < M; j++) k.tri('plain', [-len / 2, t / 2, 0], P(0, j + 1), P(0, j), col(tone, .7));
+ if (!tie) return;
+ // Ruffled ear beyond the tie.
+ const ex = len / 2, ec = [ex, t / 2, 0];
+ for (let j = 0; j < 8; j++) {const a0 = j / 8 * tau, a1 = (j + 1) / 8 * tau, r0 = t * .3, r1 = t * .42 * (1 + .3 * sin(5 * a0 + ph)); k.quad('plain', [ex, ec[1] + sin(a0) * r0 * .6, cos(a0) * r0], [ex, ec[1] + sin(a1) * r0 * .6, cos(a1) * r0], [ex + .09, ec[1] + sin(a1) * r1 * .7, cos(a1) * r1], [ex + .09, ec[1] + sin(a0) * r1 * .7, cos(a0) * r1], col(tone, .82), col(tone, 1.05))}
+ k.span('plain', [ex - .035, t / 2, 0], [ex + .005, t / 2, 0], t * .22, t * .22, col(cord), 8);
+}
+// Stack of lying sacks in brick bond with an upright pair on top (shed, cart, quay).
+export function sackPile(k, x, y, z, a = 0, {n = 4, rows = 3, tone = 0xb8a27a, len = .74, w = .3, t = .24, top = 2} = {}) {
+ at(k, x, y, z, a, () => {
+  let yy = 0;
+  for (let r = 0; r < rows; r++) {
+   const m = n - r;
+   for (let i = 0; i < m; i++) {k.push((i - (m - 1) / 2) * w * 2.02 + k.j(.03), yy, k.j(.04), PI / 2 + (i % 2 ? PI : 0) + k.j(.08)); lyingSack(k, {len, w, t, tone: k.tone(tone, .1).getHex()}); k.pop()}
+   yy += t * .82;
+  }
+  for (let i = 0; i < top; i++) {k.push((i - (top - 1) / 2) * .5, yy, k.j(.05), k.r() * tau); grainSack(k, {s: .85, tone: k.tone(tone, .1).getHex(), lean: k.j(.08), mark: i === 0}); k.pop()}
+ });
+}
+// Hewn marker post: eight-sided, notched for reading water, iron-banded.
+// lying lays it on its side along local X; snapped tears the foot off ragged.
+export function markerPost(k, x, y, z, a = 0, {h = 1.6, r = .11, tone = 0x9a8f7c, notches = [], cut = 0x2a1f16, band = true, lying = false, snapped = false, cap = true, sunk = .35} = {}) {
+ at(k, x, y + (lying ? r * .92 : 0), z, a, () => {
+  if (lying) k.push(0, 0, 0, 0, 0, -PI / 2 + .04);
+  const y0 = snapped ? 0 : -sunk;
+  k.span('oak', [0, y0, 0], [0, h, 0], r, r * .9, col(tone), 8, false);
+  if (cap) {k.lathe('oak', 0, h, 0, [[0, r * .9], [.05, r * .7], [.09, 0]], 8, col(tone, 1.08)); }
+  if (snapped) for (let i = 0; i < 8; i++) {const t0 = i / 8 * tau, t1 = (i + 1) / 8 * tau, d = .06 + .16 * ((i * 7) % 5) / 5; k.tri('oak', [cos(t0) * r, 0, sin(t0) * r], [cos(t1) * r, 0, sin(t1) * r], [cos((t0 + t1) / 2) * r * .4, -d, sin((t0 + t1) / 2) * r * .4], col(0xc9b48e), col(0xc9b48e), col(0x8a7a62))}
+  for (const ny of notches) {k.box('plain', 0, ny, r * .93, r * 1.25, .035, .03, col(cut), {a: .0}); k.box('plain', 0, ny - .02, r * .9, r * 1.2, .012, .02, col(0xe9e0c8, .8))}
+  if (band) for (const by of [h * .18, h * .8]) k.lathe('iron', 0, by, 0, [[0, r * 1.03], [.05, r * 1.03]], 8, col(C.iron));
+  // Weathering: pale streaks down the grain.
+  for (let i = 0; i < 5; i++) {const t = k.r() * tau, l = .3 + k.r() * h * .5, b = k.r() * (h - l); k.box('plain', cos(t) * r * 1.0, b + l / 2, sin(t) * r * 1.0, .012, l, .012, col(tone, 1.25), {ry: -t})}
+  if (lying) k.pop();
+ });
+}
+// Flat marking stone: irregular bevelled slab, an optional groove and cut
+// mark on top, and a chalk ring drawn on the ground round it.
+export function markingStone(k, x, y, z, a = 0, {r = .7, h = .22, tone = 0x9a958a, groove = true, mark = true, chalk = false, sunk = .08} = {}) {
+ at(k, x, y - sunk, z, a, () => {
+  const n = 10, rad = []; for (let i = 0; i < n; i++) rad.push(r * (.78 + .3 * ((i * 37) % 11) / 11));
+  const ring = (i, f, yy) => {const t = i / n * tau; return [cos(t) * rad[i % n] * f * 1.15, yy, sin(t) * rad[i % n] * f * .85]};
+  const top = col(tone, 1.08), side = col(tone, .82), foot = col(tone, .6);
+  for (let i = 0; i < n; i++) {
+   k.tri('stone', [0, h + .02, 0], ring(i + 1, .82, h), ring(i, .82, h), top, top, top);
+   k.quad('stone', ring(i, .82, h), ring(i + 1, .82, h), ring(i + 1, 1, h * .62), ring(i, 1, h * .62), top, side);
+   k.quad('stone', ring(i, 1, h * .62), ring(i + 1, 1, h * .62), ring(i + 1, .97, -.12), ring(i, .97, -.12), side, foot);
+  }
+  if (groove) {k.box('plain', 0, h + .012, 0, r * 1.6, .01, .05, col(0x2c2822)); k.box('plain', 0, h + .014, .03, r * 1.6, .006, .012, col(tone, 1.3))}
+  if (mark) for (const [dx, aa] of [[-.12, .7], [-.06, -.7], [.1, .7]]) k.box('plain', r * .3 + dx, h + .016, -r * .3, .02, .008, .16, col(0x241f1a), {ry: aa});
+  if (chalk) for (let i = 0; i < 26; i++) {if (i % 9 === 4) continue; const t = (i + .5) / 26 * tau, R2 = r * 1.35 + .06 * sin(i * 2.3); k.box('plain', cos(t) * R2 * 1.1, sunk + .025, sin(t) * R2 * .95, .22, .012, .06, col(0xf2efe6, .92 + .08 * sin(i)), {ry: -t + PI / 2})}
+ });
+}
+// Cooking fire: a kerb of sooted fieldstones, an ash bed, charred logs laid
+// in a star, embers; optionally a drying rack of meat strips on forked
+// uprights or a pot on a tripod. Returns the flame foot [x, y, z].
+export function cookFire(k, x, y, z, a = 0, {r = .55, rack = true, pot = false, meat = 0x8a3a2a} = {}) {
+ let out;
+ at(k, x, y, z, a, () => {
+  // Kerb: squat six-sided fieldstones in a close ring (the Landing's own fire-ring idiom), sooted on the inner face.
+  const n = max(10, Math.round(r * 20));
+  for (let i = 0; i < n; i++) {const t = i / n * tau + k.j(.05), s = .15 + k.r() * .05, X = cos(t) * r, Z = sin(t) * r; k.span('plain', [X, -.06, Z], [X + k.j(.03), .16 + k.r() * .12, Z + k.j(.03)], s * 1.35, s, col(0xaaa294, .78 + k.r() * .3), 6); if (i % 2) k.box('plain', cos(t) * (r - .17), .17, sin(t) * (r - .17), .12, .015, .1, col(0x2a2420), {ry: -t})}
+  k.lathe('plain', 0, .01, 0, [[0, r * .92], [.04, r * .7], [.06, 0]], 12, col(0x3b3632));
+  for (let i = 0; i < 5; i++) {const t = i / 5 * tau + .3; k.span('oak', [cos(t) * r * .95, .06, sin(t) * r * .95], [cos(t) * .05, .2, sin(t) * .05], .06, .05, col(0x2a201a), 6); k.span('oak', [cos(t) * r * 1.25, .05, sin(t) * r * 1.25], [cos(t) * r * .95, .06, sin(t) * r * .95], .062, .06, col(0x6b4e36), 6)}
+  for (let i = 0; i < 9; i++) {const t = k.r() * tau, d = k.r() * r * .5; k.box('fire', cos(t) * d, .07, sin(t) * d, .07, .04, .06, col(0xff7a2a), {ry: k.r() * 3})}
+  if (rack) {
+   for (const s of sides) {const px = s * (r + .3); k.span('oak', [px, -.2, 0], [px, 1.2, 0], .04, .032, col(0x6e5641), 5); for (const f of sides) k.span('oak', [px, 1.08, 0], [px + f * .09, 1.28, 0], .026, .018, col(0x6e5641), 4)}
+   k.span('oak', [-r - .45, 1.16, 0], [r + .45, 1.16, 0], .028, .028, col(0x8a6a48), 5);
+   for (let i = 0; i < 6; i++) {const px = -r * .75 + i * r * .3, l = .3 + k.r() * .14, w = .05; for (const zz of [-.012, .012]) k.quad('plain', [px - w, 1.15, zz], [px + w, 1.15, zz], [px + w * .8, 1.15 - l, zz * 2], [px - w * .8, 1.15 - l * 1.05, zz * 2], col(meat, 1.15), col(meat, .75))}
+  }
+  if (pot) {
+   for (let i = 0; i < 3; i++) {const t = i / 3 * tau; k.span('oak', [cos(t) * (r + .25), -.1, sin(t) * (r + .25)], [0, 1.35, 0], .03, .025, col(0x5b4330), 5)}
+   k.span('iron', [0, 1.33, 0], [0, .62, 0], .01, .01, col(C.iron), 3);
+   k.lathe('iron', 0, .3, 0, [[0, .16], [.1, .24], [.26, .23], [.33, .18], [.34, .2]], 12, col(0x2c2826));
+  }
+  out = k.P(0, .1, 0);
+ });
+ return out;
+}
+// Coppice stool: a low gnarled stool with old cut stubs (pale faces) and a
+// sheaf of straight new rods in leaf; ribbon ties a band round them.
+export function coppiceStool(k, x, y, z, a = 0, {rods = 9, cut = 4, ribbon = 0xb4533b, bark = 0x5e4a38, leaf = 0x6f8a3a, h = 2.6} = {}) {
+ at(k, x, y, z, a, () => {
+  k.lathe('oak', 0, -.12, 0, [[0, .62], [.1, .6], [.2, .5], [.28, .36], [.32, 0]], 10, col(bark), .14);
+  for (let i = 0; i < 5; i++) {const t = i / 5 * tau + .4; k.lathe('oak', cos(t) * .42, -.05, sin(t) * .42, [[0, .14], [.12, .13], [.2, 0]], 6, col(bark, .9))}
+  for (let i = 0; i < cut; i++) {const t = i / cut * tau + 1.1, px = cos(t) * .24, pz = sin(t) * .24, top = .42 + k.r() * .1; k.span('oak', [px, .2, pz], [px * 1.1, top, pz * 1.1], .055, .05, col(bark, 1.1), 6, false); k.lathe('plain', px * 1.1, top, pz * 1.1, [[0, .05], [.01, 0]], 6, col(0xd8c08e))}
+  const tips = [];
+  for (let i = 0; i < rods; i++) {
+   const t = i / rods * tau, b = [cos(t) * .14, .22, sin(t) * .14], L = h * (.75 + k.r() * .35), out2 = .12 + k.r() * .12;
+   const e = [cos(t) * (.14 + L * out2 * .5), .22 + L, sin(t) * (.14 + L * out2 * .5)];
+   k.span('oak', b, e, .028, .012, col(0x7a6a4c, .9 + k.r() * .25), 5); tips.push([b, e]);
+   for (let j = 0; j < 6; j++) {const f = .45 + j * .1, p = [b[0] + (e[0] - b[0]) * f, b[1] + (e[1] - b[1]) * f, b[2] + (e[2] - b[2]) * f], q = k.r() * tau, s = .12 + k.r() * .06; k.tri('plain', p, [p[0] + cos(q) * s, p[1] + .04, p[2] + sin(q) * s], [p[0] + cos(q + .6) * s * .7, p[1] - .05, p[2] + sin(q + .6) * s * .7], col(leaf, .8 + k.r() * .4), col(leaf, 1.15), col(leaf, .9))}
+  }
+  if (ribbon) {
+   const yb = 1.0, rr = .2;
+   for (let i = 0; i < 10; i++) {const t0 = i / 10 * tau, t1 = (i + 1) / 10 * tau; k.quad('plain', [cos(t0) * rr, yb, sin(t0) * rr], [cos(t1) * rr, yb, sin(t1) * rr], [cos(t1) * rr, yb + .07, sin(t1) * rr], [cos(t0) * rr, yb + .07, sin(t0) * rr], col(ribbon), col(ribbon, 1.1))}
+   for (const s of [-1, 1]) {const p0 = [rr, yb + .04, 0]; k.quad('plain', p0, [p0[0] + .02, p0[1] + .03, .02 * s], [p0[0] + .32, p0[1] - .3, .12 * s], [p0[0] + .26, p0[1] - .34, .08 * s], col(ribbon, 1.05), col(ribbon, .85))}
+  }
+ });
+}
+// Cut coppice poles stacked on two bearers, pale cut ends out.
+export function timberStack(k, x, y, z, a = 0, {n = 8, len = 2.6, r = .055, bark = 0x6a5640} = {}) {
+ at(k, x, y, z, a, () => {
+  for (const s of sides) k.span('oak', [-.3, .06, s * len * .32], [.3 + n * .02, .06, s * len * .32], .06, .06, col(0x4e3d2e), 6);
+  let row = 0, left = n;
+  while (left > 0) {
+   const m = max(1, min(left, 4 - row)); left -= m;
+   for (let i = 0; i < m; i++) {
+    const px = (i - (m - 1) / 2) * r * 2.1, py = .12 + r + row * r * 1.8, tw = k.j(.03);
+    k.span('oak', [px, py, -len / 2], [px + tw, py, len / 2], r, r * .9, col(bark, .9 + k.r() * .2), 7, false);
+    for (const zz of [-len / 2, len / 2]) {k.push(px + (zz > 0 ? tw : 0), py, zz, 0, PI / 2); k.lathe('plain', 0, 0, 0, [[-.002, r * .92], [0, r * .92], [.002, 0]], 7, col(0xd9c08c)); k.pop()}
+   }
+   row++;
+  }
+ });
+}
+// A stake with a rag knotted near the top, tails stirring.
+export function ragStake(k, x, y, z, a = 0, {h = 1.25, rag = 0xb4533b, tone = 0x8a6a48} = {}) {
+ at(k, x, y, z, a, () => {
+  k.span('oak', [0, -.3, 0], [0, h, 0], .045, .035, col(tone), 6);
+  k.lathe('oak', 0, h, 0, [[0, .036], [.07, 0]], 6, col(tone, .9));
+  k.lathe('plain', 0, h - .2, 0, [[-.03, .05], [0, .07], [.04, .05]], 7, col(rag));
+  for (const [s, l] of [[1, .42], [-1, .3]]) k.quad('plain', [0, h - .17, .04], [0, h - .23, .05], [.3 * s * .3 + .28, h - .2 - l * .6, .05 + s * .06], [.3 * s * .3 + .3, h - .12 - l * .5, .04 + s * .05], col(rag, 1.05), col(rag, .8));
+ });
+}
+// Open slatted crate with straw showing (dry loft crates, kindling).
+export function slatCrate(k, x, y, z, a = 0, {w = .62, h = .44, d = .44, tone = 0xb59a6a, fill = 0xd6c17a} = {}) {
+ at(k, x, y, z, a, () => {
+  const t = k.tone(tone, .08);
+  for (const sx of sides) for (const sz of sides) k.box('oak', sx * (w / 2 - .025), h / 2, sz * (d / 2 - .025), .05, h, .05, col(tone, .8));
+  for (let r = 0; r < 3; r++) {const yy = .07 + r * (h - .1) / 2.2; for (const sz of sides) k.box('oak', 0, yy, sz * d / 2, w, .07, .018, t); for (const sx of sides) k.box('oak', sx * w / 2, yy, 0, .018, .07, d, t)}
+  k.box('oak', 0, .02, 0, w, .02, d, col(tone, .7));
+  for (let i = 0; i < 14; i++) {const px = k.j(w * .4), pz = k.j(d * .4), q = k.r() * PI; k.box('straw', px, h - .03 + k.r() * .06, pz, .22, .015, .03, col(fill, .85 + k.r() * .3), {ry: q, a: k.j(.3)})}
+ });
+}
+// Split-log pile with ringed ends; wet darkens it and adds a puddle sheen.
+export function logPile(k, x, y, z, a = 0, {w = 1.4, h = .7, len = .5, wet = false} = {}) {
+ at(k, x, y, z, a, () => {
+  const bark = wet ? 0x3e3026 : 0x6b4e36, face = wet ? 0x8c7458 : 0xcfae7c, rows = max(1, Math.round(h / .17));
+  for (let r = 0; r < rows; r++) {
+   const m = max(1, Math.round(w / .17) - r);
+   for (let i = 0; i < m; i++) {
+    const px = (i - (m - 1) / 2) * .17 + k.j(.015), py = .085 + r * .15, rr = .07 + k.r() * .02;
+    k.span('oak', [px, py, -len / 2], [px + k.j(.02), py + k.j(.02), len / 2], rr, rr, col(bark, .85 + k.r() * .3), 6, false);
+    k.push(px, py, len / 2 + .001, 0, PI / 2); k.lathe('plain', 0, 0, 0, [[0, rr], [.001, rr * .55], [.002, 0]], 6, col(face, .9 + k.r() * .2)); k.pop();
+   }
+  }
+  // Wet: a cold sheen along the top logs where the rain sits.
+  if (wet) for (let i = 0; i < 4; i++) k.box('plain', (i - 1.5) * .2 + k.j(.03), .085 + (rows - 1) * .15 + .068, k.j(.05), .03, .006, len * .8, col(0x8e959a));
+ });
 }

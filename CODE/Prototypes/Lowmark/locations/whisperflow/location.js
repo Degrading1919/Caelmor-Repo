@@ -10,6 +10,9 @@ import {H, lots, terrain, bank, smooth} from '../../whisperflow/land.js';
 import {grove, breeze} from './grove.js';
 import {run} from '../../whisperflow/river.js';
 import {fill} from '../../whisperflow/yard.js';
+import {landingProps, heroPost} from './props.js';
+import {Walker} from '../../kit/crowd.js';
+import {figure as stride} from '../../core/anim.js';
 
 const {abs, max, min, hypot, sin, PI} = Math;
 const PANEL = {x: 123, z0: -98, z1: 98, blend: 24};
@@ -32,12 +35,18 @@ const SPOTS = [
  ['Renewal coppice', -33, -19.1, 'Last year’s stools are throwing up new rods beside the cut ones.'],
  ['Ferry slip', 4.6, 26.4, 'Maelin\'s rope ferry lands here when the true post reads clear.']
 ];
-// Landing NPCs are authored poses in the yard; the host decides when each is present.
+// Landing NPCs were authored poses in the yard. WS3: the quest people are now
+// their own kit/figure.js figures, placed and roamed by the host (Host/Wander.cs);
+// the yard's poses for them are hidden. The yard's other people are client
+// walkers (BYSTANDERS) that wander a box round their spot on open ground.
 const DISTRICT = {9: 'maelin', 10: 'hollis', 11: 'wynn', 12: 'nan', 13: 'tovin', 16: 'dace'};
+const BYSTANDERS = [14, 15, 17, 18, 19, 20];
 
 export default function whisperflow(ctx) {
  const {world, clip, make} = ctx;
- let panel = null, plants, district, reflect, floor, ticks = [], flats = [], marker, rise;
+ let panel = null, plants, district, reflect, floor, ticks = [], flats = [], marker, rise, props = null;
+ const walkers = [];
+ const lights = [];
  const floors = [];
  // The far-bank road and slip sink only the plants that would stand on them.
  const sink = (x, z, w) => z > 18 && (abs(x - 4) < 2.4 && z < 30 || world.nearRoad(x, z, w + 1).d < w);
@@ -72,8 +81,18 @@ export default function whisperflow(ctx) {
     if(clipDistance>0. && (vViewPosition.z<clipDistance*.61 || (length(vViewPosition.xy)<1.65 && vViewPosition.z<clipDistance-.42)))discard;`);
    };
   }
-  for (const id of Object.values(DISTRICT)) void id;
-  for (const [i] of Object.entries(DISTRICT)) district.actors[i].userData.owned = true;
+  for (const i of [...Object.keys(DISTRICT), ...BYSTANDERS]) district.actors[i].visible = false;
+  // Open ground for the yard walkers: inside the panel, back from the bank,
+  // clear of every lot, cart, crate stack and trunk the build blocked.
+  const hit = (x, z, m) => {for (const [a, b, w, d] of blocks) if (abs(x - a) < w + m && abs(z - b) < d + m) return true; return false};
+  const ok = (x, z) => abs(x) < PANEL.x - 3 && z > PANEL.z0 + 3 && z < PANEL.z1 - 3 && z < bank(x) - 2 && !hit(x, z, .4);
+  BYSTANDERS.forEach(i => {
+   const src = district.actors[i], o = make('person', i + 1);
+   o.traverse(m => {if (m.isMesh) m.castShadow = m.receiveShadow = true});
+   panel.add(o);
+   const w = new Walker({home: [src.position.x, src.position.z], half: [3.2, 3.2], ok, speed: 1.05, pause: [3, 11], seed: 300 + i * 17, yaw: src.rotation.y});
+   walkers.push({o, w});
+  });
   yield;
   // Maelin's ferry across to the far-bank slip, its guide rope and landing boards.
   flats = [ferryFlat(), ferryFlat()]; for (const f of flats) {f.visible = false; panel.add(f)}
@@ -87,13 +106,18 @@ export default function whisperflow(ctx) {
   }
   // True post marker and the rising water ring used by The True Line.
   marker = new T.Group();
-  for (const [y, h, color] of [[.66, 1.32, 0x986137], [1.04, .069, 0xe1cd91], [.23, .46, 0x594330]]) {const m = new T.Mesh(new T.CylinderGeometry(.085, .107, h, 8), new T.MeshStandardMaterial({color})); m.position.y = y; marker.add(m)}
+  // Hero true post (WS3): kit marker post seated on the stone.
+  marker.add(...heroPost().children);
   marker.visible = false; panel.add(marker);
   rise = new T.Mesh(new T.CylinderGeometry(1.35, 1.48, .07, 32), new T.MeshStandardMaterial({transparent: true, opacity: .6, color: 0x89c4c0}));
   rise.visible = false; panel.add(rise);
   // Floors the pointer can land on: the panel terrain plus a plane over the ferry steps.
   const steps = new T.Mesh(new T.PlaneGeometry(3.4, 9).rotateX(-PI / 2), new T.MeshBasicMaterial({visible: false}));
   steps.position.set(4, .54, 4.5); panel.add(steps); floors.push(steps);
+  // WS3 hero props at the quest targets (after the panel, so its random draws are unchanged).
+  props = landingProps(panel, ctx.time); lights.push(props.light);
+  // Keep the yard walkers out of the new props (client-only list; host nav is the mask).
+  for (const [x, z, w, d] of [[-24, -26, 1.1, 1.1], [-22, -25, .8, .8], [-33, -19, .8, .8], [-35.4, -21.6, 1.4, 1.4], [-35.6, -19.6, 1.3, 1], [-22, -27.45, .8, .3]]) block(x, z, w, d);
   return panel;
  }
  function seat(x, z) {
@@ -108,7 +132,7 @@ export default function whisperflow(ctx) {
   return undefined;
  }
  return {
-  floors, build, seat, spots: SPOTS,
+  floors, build, seat, lights, spots: SPOTS,
   overview: [2, 2, -6, 31, -.24, 20, 41],
   shadowAnchor: [0, 0],
   surface(x, z) {const o = outside(x, z); if (o >= PANEL.blend) return null; return {h: H(x, z), w: o <= 0 ? 1 : 1 - smooth(0, PANEL.blend, o)}},
@@ -119,12 +143,17 @@ export default function whisperflow(ctx) {
   haze: (x, z) => 1 - smooth(0, 70, outside(x, z) + max(0, z - 22)),
   actor(a) {
    const i = Object.entries(DISTRICT).find(([, id]) => id === a.id || id === 'maelin' && a.id === 'maelin_return')?.[0];
-   if (i !== undefined) return district.actors[i];
+   if (i !== undefined) {
+    // Dace stays seated at the crew fire, facing it as the yard pose did.
+    if (DISTRICT[i] === 'dace') {const o = make('sit', 7, a.name); o.userData.face = district.actors[i].rotation.y; return o}
+    return undefined;
+   }
    if (a.kind === 'npc' && !(a.id.endsWith('_camp') || ['ansel', 'maelin_footing'].includes(a.id))) return null;
    return undefined;
   },
   update(t, dt, focus) {
-   ticks.forEach(fn => fn(t)); breeze.value = t;
+   ticks.forEach(fn => fn(t)); breeze.value = t; props?.update(t, ctx.cam);
+   for (const p of walkers) {const st = p.w.step(dt); p.o.position.set(st.u, H(st.u, st.v), st.v); p.o.rotation.y = st.yaw; stride(p.o, t, dt)}
    const live = ctx.live, st = live?.state, p = ctx.player.position;
    // Ferry: rides under whoever is on the lane, otherwise waits at the nearer slip.
    const riders = [p, ...(st?.peers || [])].filter(q => onFerry(q.x, q.z) && q.z > 7.6 && q.z < 24.4);

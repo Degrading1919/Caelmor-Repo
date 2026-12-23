@@ -122,6 +122,11 @@ sealed class Resident
     Queue<(float x,float z)> path=new();
     GameplayRequest? pending;
     int approach=-1;
+    // WS3: where an approached target was when the walk was planned; a roaming
+    // person who moved since is walked to again (bounded) before the action fires.
+    (float x,float z) approachAt;int approachReplans;
+    public int Approach=>approach;
+    public int Working=>Game.ChannelAction<0?-1:Index(D.actions[Game.ChannelAction].target);
     // Path planning is deferred to Prepare and shares a per-tick budget, so a crowd
     // that clicks at once spreads its A* over a few ticks instead of one.
     (float x,float z)? plan;int retries;
@@ -155,7 +160,8 @@ sealed class Resident
         plan=null;Dst=null;Fighting=-1;retries=0;
         if(type==1){plan=(a/1000f,b/1000f);return;}
         // 9: walk to a target and stop at reach (Talk-to), with no action.
-        if(type==9){approach=a;var at=Game.CurrentTargetPosition(a);plan=(at.X,at.Z);if(b==1)Notice=D.targets[a].name+" has nothing to say right now.";return;}
+        approachReplans=0;
+        if(type==9){approach=a;var at=Game.CurrentTargetPosition(a);plan=(at.X,at.Z);approachAt=plan.Value;if(b==1)Notice=D.targets[a].name+" has nothing to say right now.";return;}
         // WS2: attacking locks on in the host (Encounters); the session's own
         // anchored melee is never asked to attack.
         if(type==3){Game.ClearTransient();Fighting=a;AttackWait=Math.Max(0,AttackWait);approach=Index(D.enemies[a].target);var at=Game.CurrentTargetPosition(approach);plan=(at.X,at.Z);fightGoal=plan.Value;return;}
@@ -164,7 +170,7 @@ sealed class Resident
         if(type!=2&&type!=3)return;
         approach=Index(type==3?D.enemies[a].target:D.actions[a].target);
         var point=Game.CurrentTargetPosition(approach);
-        plan=(point.X,point.Z);
+        plan=(point.X,point.Z);approachAt=plan.Value;
     }
     void Plan(){
         if(plan is not {} goal)return;
@@ -223,6 +229,11 @@ sealed class Resident
         if(running&&moved){Energy-=DrainPerTick*(Game.Carry.Length>0?LoadDrain:1);if(Energy<=0){Energy=0;Run=false;}}
         else Energy=MathF.Min(EnergyMax,Energy+RegenPerTick);
         if(!Moving&&Dst.HasValue&&approach<0)Dst=null;
+        if(!Moving&&approach>=0&&Fighting<0&&approachReplans<4){
+            var now=Game.CurrentTargetPosition(approach);
+            float drift=MathF.Sqrt((now.X-approachAt.x)*(now.X-approachAt.x)+(now.Z-approachAt.z)*(now.Z-approachAt.z));
+            if(drift>.25f&&Dist(now.X,now.Z)>1.2f){plan=(now.X,now.Z);approachAt=plan.Value;approachReplans++;}
+        }
         GameplayRequest[]? requests=null;
         if(!Moving&&pending.HasValue&&!plan.HasValue){requests=new[]{pending.Value};if(pending.Value.Kind==GameplayRequestKind.Action)Asked=pending.Value.Index;pending=null;approach=-1;}
         Encounters.Before(this);
@@ -336,6 +347,9 @@ sealed class Resident
             if(!Placed(t.id))continue;
             int ti=Index(t.id);var pos=Game.CurrentTargetPosition(ti);
             if(Dist(pos.X,pos.Z)>24||!Game.TargetVisible(ti))continue;
+            // WS3: a roaming person is listed at their post (the view stays still);
+            // the live position goes in the frame's fast path (`np`).
+            if(Wander.Roams(ti)){var h=Wander.Home(ti);pos=new GameplayPoint(h.x,h.z);}
             int i=Array.FindIndex(D.enemies,e=>e.target==t.id);
             if(i>=0&&!CanFight(i))continue;
             var e=i<0?null:Encounters.View(this,i);

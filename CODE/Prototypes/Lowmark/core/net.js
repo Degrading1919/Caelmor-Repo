@@ -5,7 +5,9 @@
 // catalogue (`cat`); `pl` carries peers' names and looks (.work/ws1 contract).
 // WS2 adds run energy and the run toggle (`e`, `rn`), the player's health
 // (`hp`), resolved hits (`hits`), moving enemies (`en`, `eg`) and the snapped
-// walk destination (`dst`, when the host sends it).
+// walk destination (`dst`, when the host sends it). WS3 adds roaming people
+// (`np`: [[id, x, z], ...] in centimetres, on change and on a full refresh;
+// `ng`: ids that left), so a walking NPC never resends the whole view.
 //
 // Motion: every presented position (this player, peers, people, enemies) is
 // drawn on a short, fixed delay behind the host and interpolated between host
@@ -24,6 +26,7 @@ import * as T from 'three';
 import {creature} from '../kit/creatures.js';
 import * as anim from './anim.js';
 import {figure, dress, catalogue} from './ui/look.js';
+import {setFocus} from '../kit/figure.js';
 
 const max = Math.max, TICK = .1, DELAY = .14;
 const clock = () => performance.now() / 1000;
@@ -84,6 +87,8 @@ export function connect(ctx) {
  let offset = null, hostTime = 0;
  // Enemies from the fast path (`en`): id -> {x, z, hp, max, state, tgt}.
  const live = new Map();
+ // Roaming people from the fast path (`np`): id -> {x, z}.
+ const walkers = new Map();
  // Combat presentation: last time each combatant ('me', 'peer k', enemy id) took part in a hit.
  const fought = new Map();
  let ws2 = false;               // the host sends hit events and health (WS2)
@@ -125,7 +130,7 @@ export function connect(ctx) {
    if (!actors.has(a.id) && !builds.some(b => b.a.id === a.id)) {
     let made = ctx.actorFor?.(a);
     if (made === undefined) made = figureFor(a, enemy);
-    if (made === 'person') builds.push({a, fn: () => make('person', a.name.charCodeAt(0) % 11 + 1)});
+    if (made === 'person') builds.push({a, fn: () => make('person', a.name.charCodeAt(0) % 11 + 1, a.name)});
     else place(a, made);
    }
    o = actors.get(a.id);
@@ -140,6 +145,7 @@ export function connect(ctx) {
  function pos(id, a) {
   if (id === 'me') return me;
   const e = live.get(id); if (e) return e;
+  const w = walkers.get(id); if (w) return w;
   const l = tracks.get(id)?.last; if (l) return {x: l[1], z: l[2]};
   return a || {x: 0, z: 0};
  }
@@ -257,11 +263,14 @@ export function connect(ctx) {
    if (state === 1) fought.set(id, max(fought.get(id) ?? -9, now - 5));
   }
   for (const id of f.eg || []) live.delete(id);
+  // A roaming person's first live point replaces the post the view listed (no glide from the post).
+  for (const [id, x, z] of f.np || []) {const w = {x: x / 100, z: z / 100}; if (!walkers.has(id)) tr(id).s.length = 0; walkers.set(id, w); tr(id).push(hostTime, w.x, w.z)}
+  for (const id of f.ng || []) walkers.delete(id);
   if (f.v) {
    view = JSON.parse(f.v); j = view.journal; near = view.near;
    if (view.me?.energy !== undefined && me.energy === undefined) me.energy = view.me.energy;
    if (view.me?.run !== undefined && me.run === undefined) me.run = !!view.me.run;
-   for (const a of near) if (a.kind !== 'area' && a.kind !== 'recovery' && !(a.kind === 'enemy' && live.has(a.id))) tr(a.id).push(hostTime, a.x, a.z);
+   for (const a of near) if (a.kind !== 'area' && a.kind !== 'recovery' && !(a.kind === 'enemy' && live.has(a.id)) && !walkers.has(a.id)) tr(a.id).push(hostTime, a.x, a.z);
   }
   if (!j) return;
   if (f.hits?.length) {ws2 = true; hitEvents(f.hits)}
@@ -365,6 +374,7 @@ export function connect(ctx) {
     cue('splat', data);
    }
    if (!me.ready) return;
+   setFocus(player.position);
    if ((dx || dz) && t - lastMove > .16) {lastMove = t; send('move', '', me.x + dx * 1.35, me.z + dz * 1.35)}
    const rt = renderTime();
    const danger = threat(), drawnMoving = speedOf(player) > .35;
@@ -383,7 +393,10 @@ export function connect(ctx) {
      }
      anim.creature(o, t, dt, {wind: a.wind, facing: o.rotation.y, events: ws2});
     } else if (!o.userData.owned && o.visible) {
-     pose(o, a.id, rt, dt);
+     // A person who has stopped beside this player turns to face them (talking, trading, passing).
+     const dpx = player.position.x - o.position.x, dpz = player.position.z - o.position.z, close = dpx * dpx + dpz * dpz < 3.6 * 3.6;
+     // A seated person keeps their authored facing (userData.face), e.g. Dace at the fire.
+     pose(o, a.id, rt, dt, o.userData.face !== undefined ? o.userData.face : close && speedOf(o) < .3 ? Math.atan2(dpx, dpz) : undefined);
      if (o.userData.tick) anim.figure(o, t, dt);
     }
    }

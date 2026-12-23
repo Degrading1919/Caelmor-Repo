@@ -26,6 +26,7 @@ sealed class Link(Guid id)
     // WS2 replication state.
     int lastE=-1,lastRn=-1,lastHp=-1;string lastDst="";
     readonly Dictionary<string,string> enemies=new();
+    readonly Dictionary<string,(int x,int z)> walkers=new();   // WS3 roaming people sent
     public void Receive(Authority host,Input c){
         if(c.n<=Ack||c.op==null){Denied++;return;}
         Ack=c.n;
@@ -123,6 +124,19 @@ sealed class Link(Guid id)
         if(eg!=null)foreach(var id in eg)enemies.Remove(id);
         if(en!=null)frame["en"]=en;
         if(eg!=null)frame["eg"]=eg;
+        // WS3 roaming people: [id, x, z] on change and on a full refresh; ids that left.
+        if(refresh)walkers.Clear();
+        List<object[]>? np=null;var seenW=new HashSet<string>();
+        foreach(var row in Wander.Seen(p)){
+            var id=(string)row[0];seenW.Add(id);var at=((int)row[1],(int)row[2]);
+            if(walkers.TryGetValue(id,out var old)&&old==at)continue;
+            walkers[id]=at;(np??=new()).Add(row);
+        }
+        List<string>? ng=null;
+        foreach(var id in walkers.Keys)if(!seenW.Contains(id))(ng??=new()).Add(id);
+        if(ng!=null)foreach(var id in ng)walkers.Remove(id);
+        if(np!=null)frame["np"]=np;
+        if(ng!=null)frame["ng"]=ng;
         return JsonSerializer.SerializeToUtf8Bytes(frame);
     }
 }

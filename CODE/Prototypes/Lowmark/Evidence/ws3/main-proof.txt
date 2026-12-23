@@ -1,0 +1,120 @@
+﻿lowmark_playable:4E421480AE9BF208C3E89BA5BA20F0FF2552A9DAFF1952635255FA7251394ED8 D01512A0028D49A2A5C7DC61982F450B97435F724C95BD030068F365E21108D4 graph 422
+18 hear_order 1/0/0 -0.1,-4.9 100 Hollis: Grain for the far-bank households, sent under emergency provision. They were promised it three days ago.
+23 hear_river 1/0/0 -1.0,-5.4 100 Maelin: See the posts down the bank? Grey ones. Same notch, same height on every one.
+27 settle 2/0/0 -0.3,-5.5 100 Hollis: If the marker's false, prove it. Show me, and I'll write it down and shut the crossing myself.
+40 notch 2/0/0 -1.3,-2.3 100 The notch is cut a hand higher than on the grey posts. The water sits just under it.
+41 earth 2/0/0 -1.3,-2.3 100 The earth at the base is fresh and boot-tamped. No silt line on the wood. This went in overnight.
+42 drag 3/0/0 -1.3,-2.3 100 Two furrows run upstream into the reeds. Something heavy was dragged.
+151 post_found 4/0/0 30.9,-2.0 100 Marsh Fen Goose misses.
+202 @footing 4/0/0 46.0,-0.8 100 Marsh Fen Goose misses.
+283 !silt1 4/0/0 45.9,-0.8 91 Silt Swimmer defeated together.
+443 !silt2 4/0/0 45.9,-0.8 85 Silt Swimmer defeated together.
+563 !silt3 4/0/0 46.2,-2.0 85 Silt Swimmer defeated together.
+643 !leech 4/0/0 47.4,-4.1 85 River Leech defeated together.
+682 clear 5/0/0 46.5,-1.9 85 Older than the post. Older than the pier. The notch sits exactly where the grey posts' notches sit.
+693 hatchet 5/0/0 43.8,-1.4 85 Maelin: Pulled out and snapped. Somebody wanted it gone, not moved. That one's finished.
+1100 stem 6/0/0 -33.3,-20.1 85 A straight marker stem, cut from a ribboned stool.
+1499 notch_cut 6/0/0 44.9,-0.9 85 The stone's notch is the guide.
+1629 seat 6/0/0 44.9,-0.9 85 Seat the post...
+1634 maelin_after 7/0/0 43.7,-1.0 85 Maelin: ...It's done that before. Never where anyone was looking.
+1776 proof_notches 7/0/0 1.7,-3.8 85 Hollis: That's... a hand. That's a whole hand.
+1777 proof_walk 7/0/0 1.7,-3.8 85 Hollis: The earth's fresh. No silt line. Fine. Fine.
+1778 close_crossing 8/0/0 1.7,-3.8 85 Hollis: Whisperflow crossing is shut. By the keepers, by the river. Until the true post reads clear.
+1813 lift1 8/0/0 -6.9,-8.9 85 Wynn: Mind that one, it's split. No, the other. Fine, it's both.
+1894 deliver1 8/0/0 -22.0,-26.4 85 Grain moved above the flood line.
+1970 lift2 8/0/0 -7.8,-10.8 85 Wynn: Mind that one, it's split. No, the other. Fine, it's both.
+2044 deliver2 8/0/0 -22.0,-26.4 85 Grain moved above the flood line.
+2120 lift3 8/0/0 -7.8,-10.8 85 Wynn: Boar! It's in the sacks!
+2194 deliver3 8/0/0 -22.0,-26.4 85 Grain moved above the flood line.
+2278 trunk_lift 8/0/0 -13.1,-6.4 85 Nan: Slowly. My mother's good plates are in there. Plate.
+2361 trunk_set 8/0/0 -22.0,-26.4 85 Nan and Duchess are above the flood line.
+3174 !boar 8/0/0 -18.2,-27.0 31 Furrow Boar defeated together.
+3188 uphill_done 9/0/0 -21.9,-27.0 31 Maelin: Nobody stays on the low bank tonight.
+3189 TL_EVIDENCE_PLAYER 9/0/0 -21.9,-27.0 31 Maelin: Then don't lose it.
+3190 TL_STONE_KEPT 10/0/0 -21.9,-27.0 31 Maelin: That's what my teacher said. I'll have the crews look under the other old posts. Quietly.
+3191 quest_finish 11/0/0 -21.9,-27.0 31 Maelin: River'll fall by morning. When the true post reads clear, I'll take you across. First, before the grain.
+4693 @fk_shelter 11/0/0 184.6,293.4 31 Nan: Oh good. Hands. Are those hands? Come here with them.
+4701 FK_start 11/1/0 184.5,291.4 31 Nan: Dry wood. The loft has old crates if you've none. Then fowl. The geese below the docks are fat and rude.
+4714 FK_lift1 11/1/0 181.9,289.1 31 Dry slats from the loft. Nan is waiting by the hearth.
+4736 FK_deposit1 11/1/0 185.7,294.1 31 Dry slats stacked at the hearth.
+4758 FK_lift2 11/1/0 181.7,289.3 31 Dry slats from the loft. Nan is waiting by the hearth.
+4780 FK_deposit2 11/1/0 185.7,294.1 31 Dry slats stacked at the hearth.
+4810 FK_light_fire 11/2/0 185.7,294.1 31 The kitchen hearth catches. Nan sets the pot over it.
+5116 FK_prepare 11/2/0 158.3,357.7 31 You settle into the reed cover and prepare a quiet approach.
+5135 FK_resolve 11/2/0 161.3,361.9 31 A fowl drops into the recovery shallows.
+5196 FK_recover1 11/2/0 161.2,365.1 31 A cleanly recovered fowl, fit for the pot.
+5225 FK_prepare 11/2/0 159.4,359.7 31 You settle into the reed cover and prepare a quiet approach.
+5236 FK_resolve 11/2/0 161.3,361.9 31 A fowl drops into the recovery shallows.
+5297 FK_recover2 11/3/0 161.2,365.1 31 Two fowl for Nan's kitchen.
+5664 FK_cook_batch 11/4/0 185.5,295.7 31 Four hot portions for the shelter.
+5694 FK_feed1 11/4/0 178.0,291.7 31 Dock family: Hot. Something hot. You've no idea.
+5699 FK_feed2 11/4/0 177.9,292.9 31 Old couple: He won't say thank you. Thank you.
+5723 FK_feed3 11/4/0 181.9,298.4 31 Carter: If you ever need anything carted. Anything. Not uphill.
+5735 FK_feed4 11/5/0 184.2,300.3 31 Mother: Say thank you.
+5758 FK_crew 11/6/0 185.8,294.3 31 Nan: Crew, then.
+5759 FK_tune 11/6/0 185.8,294.3 31 Nan: Same as at the crossing. The listeners' tune. Shelters always want it.
+5760 FK_finish_crew 11/7/0 185.8,294.3 31 Nan: Eat that. Not later. Now.
+8949 @bw_tamsin 11/7/0 871.8,313.8 31 Nan: Eat that. Not later. Now.
+8956 BW_start 11/7/1 873.2,313.0 31 Tamsin: Don't stand there. That's the bad bit. I measured.
+9006 BW_measure1 11/7/1 866.3,307.3 31 Tamsin: Flat to the bank. Flat. Now push. See?
+9075 BW_measure2 11/7/1 869.0,321.7 31 Tamsin: That's a forearm. Banks aren't supposed to have forearms in them.
+9147 BW_measure3 11/7/1 870.9,336.9 31 Tamsin: Arm. Whole arm. I didn't tell them it was a whole arm. They'd have said I made it up.
+9269 BW_wrack 11/7/2 870.2,300.7 31 Reed and flood trash in the branches, above head height.
+9422 @bw_jam 11/7/2 868.4,346.6 31 Reed and flood trash in the branches, above head height.
+9443 !BW_skitter1 11/7/2 868.4,346.6 29 River Skitter defeated together.
+9483 !BW_skitter2 11/7/2 868.4,346.6 27 River Skitter defeated together.
+9543 !BW_skitter3 11/7/2 868.4,346.6 27 River Skitter defeated together.
+9583 !BW_skitter4 11/7/2 868.4,346.6 27 River Skitter defeated together.
+9663 !BW_skitter5 11/7/2 868.4,346.6 27 River Skitter defeated together.
+9703 BW_cut_jam 11/7/2 868.4,346.6 27 The jam groans and shudders. Stand clear of its swing.
+9739 BW_cord 11/7/3 870.4,343.9 23 A measuring cord, green with age, tied off at the same marks as Tamsin's. Someone measured this bank the same way, a long time ago.
+9785 BW_repair 11/7/3 869.5,330.5 23 Weathered stakes, each with the same cut-mark. Wattle rotted between them. Somebody kept this bank once.
+9867 BW_leaner_read 11/7/3 872.3,354.5 23 Root plate cracked through. It's leaning further than it was.
+9893 BW_holder_read 11/7/3 870.7,361.7 23 Healthy. Its roots run straight across the hollow, like ribs.
+9925 BW_old_read 11/7/3 869.8,371.2 23 Hollow, full of nesting holes. Holding nothing up but birds.
+10005 BW_leaner_notch 11/7/3 872.4,356.8 23 A chalk line marks the fall.
+10045 BW_leaner_back 11/7/3 872.4,356.8 23 The crown sways. Stand clear of the chalked fall line.
+10224 BW_build 11/7/4 869.9,313.7 19 Lower household: A landing. Below the tree. That'd do. That would actually do.
+10375 BW_give_wood 11/7/4 878.8,357.7 19 The wood is set beside the holder.
+10405 BW_stage1 11/7/4 878.8,357.7 19 The downstream support is seated.
+10435 BW_stage2 11/7/5 878.8,357.7 19 The landing stage sits below the holder.
+10587 BW_finish 11/7/6 872.9,313.1 19 Upper household: Well. The cord was right.
+{"title":"The Bank Walk","page":"lowmark.side.bank_walk","done":["lowmark.main.01_true_line","lowmark.side.bank_walk","lowmark.side.flood_kitchen"],"here":"greyharrow","stage":6,"objective":"The Bank Walk complete","menu":[{"op":"act","key":"BW_built_bark","name":"Lower household","label":"How is the new stage?","target":"bw_lower"},{"op":"act","key":"BW_tamsin_bark","name":"Tamsin","label":"Have you measured anything else?","target":"bw_tamsin"}],"bag":[{"id":"weathered_marker_post","name":"Weathered marker post","heal":0,"count":1},{"id":"crew_hatchet","name":"Crew hatchet","heal":0,"count":1},{"id":"common_timber","name":"Coppice timber","heal":0,"count":1},{"id":"payment","name":"Payment","heal":0,"count":16},{"id":"tannin_rich_bark","name":"Tannin-rich bark","heal":0,"count":1},{"id":"fowl_stew","name":"Fowl stew","heal":20,"count":1}],"stages":[11,6,7],"flags":["FK_started","FK_fire_lit","FK_meal_cooked","FK_household1_fed","FK_household2_fed","FK_household3_fed","FK_household4_fed","FK_done","BW_started","BW_jam_cut","BW_JAM_SWUNG","BW_LEANER_FALLEN","BW_wood_given","BW_stage1_done","BW_LANDING_BUILT","quest_done","TL_STONE_KEPT"],"hp":19,"carry":"","text":"Checkpoint restored. Interrupted channels, combat and carries were cleared.","status":"Completed","activity":"","notice":"","saved":0}
+Restored Completed / Completed / Completed in 3.0 s wall, 10588 ticks; graph 422 nodes; collision tiles 9
+PASS hit roll 24 vs 10: 76.4% observed, 76.0% expected
+PASS hit roll 24 vs 20: 56.3% observed, 56.0% expected
+PASS hit roll 20 vs 24: 40.3% observed, 40.0% expected
+PASS hit roll 14 vs 20: 32.5% observed, 33.3% expected
+PASS ferry gate unchanged: far bank refused before The True Line (at -3.6,-2.0, 'The crossing is shut until the true post reads clear')
+PASS found a blocked click target near the arrival
+PASS blocked click -1.9,-0.9 walks to nearest walkable -2.0,-1.2 (stopped -2.0,-1.2, dst sent)
+PASS open land beside the far-bank road: 81/88 samples walkable, 6/6 reachable from the road (blocked by water 5, steep 0, keep-out 3 samples)
+PASS 4707 tree trunks solid (400/400 trunk centres blocked); none on 268 road, target and gate samples
+PASS run toggle accepted
+PASS running drains 4.44 over 40 running ticks (0.111/tick)
+PASS run switches off at zero energy and the player keeps walking
+PASS standing refills 10.00 in 6 s
+PASS walking refills energy and is never blocked
+PASS passive wild boar roams inside its 4 m box (moved 11.7 m, furthest 3.86 m from spawn) and never engages
+PASS attacked passive boar locks onto its attacker
+PASS boar pursues the walking player off its spawn (now 1.2 m behind, widest gap 1.3 m)
+PASS walking away does not escape: 2 strikes resolved during and after the walk
+PASS auto-retaliate: the idle attacked player fights back
+PASS auto-retaliate can be switched off
+PASS leash: boar gives up beyond 14 m, walks home and recovers (150/150) in 81 ticks
+PASS defensive enemies leash short
+PASS player miss rate 36% over 144 swings; enemy misses 60/91
+PASS worst path search 17.6 ms (budget 15 ms), timed out 1
+WS2 24/24 passed
+WS3 roaming people: 23 roam, 2 stay put
+  static dace: Seated at the crew fire: his scene is the bandaged deckhand by the fire, and his option is "Sit by the fire".
+  static dace_camp: Seated by the fire at the high landing camp, as at the crossing.
+WS3 wander: moves 18454, picks 1016, refused 71, holds 165, returns to post 9, home resets 101
+PASS 5 roaming people near the Landing stay on walkable ground for 150 s 
+PASS roaming people stay inside their boxes 
+PASS every roaming step is a clear straight line on the collision grid (no walls, props or trunks)
+PASS 5/5 roaming people walked over 3 m in 150 s (maelin 30 m, hollis 31 m, nan 29 m, wynn 30 m, tovin 30 m)
+PASS walking to a roaming person reaches her (1.15 m after 52 ticks)
+PASS a person holds still while a player stands with them
+PASS she roams again once the player leaves (4.6 m)
+WS3 7/7 passed

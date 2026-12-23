@@ -2,29 +2,43 @@
 // starts until the player's first click or key press. Quiet by default; M or
 // the Sound button mutes, and the choice is remembered on this browser.
 //
-//   footsteps  sparse: on a change of footing, then only now and then (never
-//              every step at run), varied in pitch and level, voiced by surface:
-//              road (grit), stone (town paving), boards (decks, jetties), grass,
-//              water (shallows)
+//   footsteps  rare: one step on a change of footing, then only an occasional
+//              step (at most one in ~2.6 s walking, ~5 s running), so a long
+//              walk is not a metronome; varied in pitch and level, voiced by
+//              surface: road, stone, boards, grass, water
 //   river      a low running-water bed whose level follows the distance to water
 //   beds       ambience keyed by the location's climate preset (the same data
-//              that drives its light): open vale, river landing, flood cloud,
-//              plateau; a town murmur rises inside an inhabited area
+//              that drives its light): open vale (wind, birds), river landing
+//              (water, birds, plover), flood cloud (rain, drips, gusts),
+//              plateau (wind, gulls); a crowd murmur rises among people. Beds
+//              crossfade over seconds as the climate weights change by distance.
+//   sources    positional emitters a location registers with emit(): fires
+//              (crackle and pops), water (weir, lapping), work (taps, chops,
+//              saw), crowd (murmur). The four nearest within reach play through
+//              a fixed voice pool, panned by the camera and faded by distance.
 //   cues       action start and finish, strike, hit, hurt, enemy windup,
 //              defeat, journal progress, notices, interface clicks
-const {min, max, random, exp} = Math;
+// Presentation only: none of this decides anything. Procedural WebAudio, no
+// recorded or third-party audio.
+const {min, max, random, exp, hypot, sqrt} = Math;
+
+// Positional sources, registered by locations in world metres. Keyed, so a
+// rebuilt location replaces its own entries. kind: fire | water | work | crowd.
+const SOURCES = new Map();
+export function emit(id, {x, y = 0, z, kind = 'fire', r = 16, level = 1}) {SOURCES.set(id, {id, x, y, z, kind, r, level})}
+export const sources = SOURCES;
 
 // Bed recipes per climate preset name. wind/murmur/water are levels (0..1);
 // calls are occasional voices: [kind, mean seconds between].
 const BEDS = {
- vale: {wind: .5, calls: [['bird', 7]]},
+ vale: {wind: .5, calls: [['bird', 7], ['lark', 19]]},
  landing: {wind: .3, water: .25, calls: [['bird', 9], ['plover', 16]]},
- floodcloud: {wind: .55, water: .2, calls: [['drip', 1.1], ['gust', 14]]},
+ floodcloud: {wind: .45, water: .2, rain: 1, calls: [['drip', .9], ['gust', 16], ['patter', 2.2]]},
  plateau: {wind: .85, calls: [['gull', 11], ['gust', 9]]}
 };
 
 export function sound() {
- let ctx = null, master = null, noise = null, beds = null, enabled = localStorage.getItem('lowmark.sound') !== 'off', level = .35;
+ let ctx = null, master = null, noise = null, beds = null, enabled = localStorage.getItem('lowmark.sound') !== 'off', level = .3;
  const timers = {};
  const api = {
   get on() {return enabled && !!ctx}, get started() {return !!ctx},
@@ -43,31 +57,42 @@ export function sound() {
   }
  };
  function src(loop = true) {const s = ctx.createBufferSource(); s.buffer = noise; s.loop = loop; s.loopStart = random(); return s}
- function bed(type, freq, q = .7) {
+ function bed(type, freq, q = .7, out = master) {
   const s = src(), f = ctx.createBiquadFilter(), g = ctx.createGain();
   f.type = type; f.frequency.value = freq; f.Q.value = q; g.gain.value = 0;
-  s.connect(f).connect(g).connect(master); s.start(0, random() * 1.5);
+  s.connect(f).connect(g).connect(out); s.start(0, random() * 1.5);
   return {f, g};
  }
+ // Slow random wobble on a gain (crowd syllables, wind gusting): an LFO pair.
+ function wobble(param, depth, rate) {
+  for (const r of [rate, rate * 1.73]) {const o = ctx.createOscillator(), g = ctx.createGain(); o.frequency.value = r * (.8 + random() * .4); g.gain.value = depth / 2; o.connect(g).connect(param); o.start()}
+ }
  function makeBeds() {
-  return {wind: bed('lowpass', 380, .4), river: bed('bandpass', 520, .5), riverLow: bed('lowpass', 180, .6), murmur: bed('bandpass', 620, 1.4)};
+  const b = {wind: bed('lowpass', 380, .4), river: bed('bandpass', 520, .5), riverLow: bed('lowpass', 180, .6),
+   // Crowd: two voice bands whose level wobbles at speech rate, under one gain.
+   crowd: ctx.createGain(), rain: bed('highpass', 3600, .3), rainBody: bed('bandpass', 1300, .6)};
+  b.crowd.gain.value = 0; b.crowd.connect(master);
+  for (const [f, q] of [[480, 1.6], [1050, 2.2]]) {const v = bed('bandpass', f, q, b.crowd); v.g.gain.value = .5; wobble(v.g.gain, .35, 2.6)}
+  wobble(b.wind.g.gain, .012, .07);
+  voices = [0, 1, 2, 3].map(makeVoice);
+  return b;
  }
  const set = (p, v, tc = .4) => p.setTargetAtTime(v, ctx.currentTime, tc);
  // A short filtered noise burst.
- function burst({type = 'bandpass', freq = 1000, q = 1, gain = .3, attack = .004, decay = .08, at = 0, sweep = 0}) {
+ function burst({type = 'bandpass', freq = 1000, q = 1, gain = .3, attack = .004, decay = .08, at = 0, sweep = 0, out = master}) {
   freq *= vary.f; gain *= vary.g; decay *= vary.d;
   const t = ctx.currentTime + at, s = src(false), f = ctx.createBiquadFilter(), g = ctx.createGain();
   f.type = type; f.frequency.setValueAtTime(freq, t); if (sweep) f.frequency.exponentialRampToValueAtTime(max(40, freq * sweep), t + attack + decay);
   f.Q.value = q; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(gain, t + attack); g.gain.exponentialRampToValueAtTime(.0008, t + attack + decay);
-  s.connect(f).connect(g).connect(master); s.start(t, random() * 1.6); s.stop(t + attack + decay + .05);
+  s.connect(f).connect(g).connect(out); s.start(t, random() * 1.6); s.stop(t + attack + decay + .05);
  }
- function tone({freq = 440, to = 0, type = 'sine', gain = .15, attack = .01, decay = .3, at = 0, vibrato = 0}) {
+ function tone({freq = 440, to = 0, type = 'sine', gain = .15, attack = .01, decay = .3, at = 0, vibrato = 0, out = master}) {
   freq *= vary.f; if (to) to *= vary.f; gain *= vary.g; decay *= vary.d;
   const t = ctx.currentTime + at, o = ctx.createOscillator(), g = ctx.createGain();
   o.type = type; o.frequency.setValueAtTime(freq, t); if (to) o.frequency.exponentialRampToValueAtTime(to, t + attack + decay);
   if (vibrato) {const l = ctx.createOscillator(), lg = ctx.createGain(); l.frequency.value = vibrato; lg.gain.value = freq * .03; l.connect(lg).connect(o.frequency); l.start(t); l.stop(t + attack + decay + .05)}
   g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(gain, t + attack); g.gain.exponentialRampToValueAtTime(.0008, t + attack + decay);
-  o.connect(g).connect(master); o.start(t); o.stop(t + attack + decay + .05);
+  o.connect(g).connect(out); o.start(t); o.stop(t + attack + decay + .05);
  }
  const STEPS = {
   road: () => {burst({freq: 2600, q: .9, gain: .11, decay: .07}); burst({freq: 900, q: .6, gain: .06, decay: .05, at: .012})},
@@ -81,8 +106,66 @@ export function sound() {
   plover: () => {tone({freq: 2100, to: 1500, gain: .02, decay: .25}); tone({freq: 2100, to: 1400, gain: .016, decay: .3, at: .35})},
   gull: () => {for (let i = 0; i < 3; i++) tone({freq: 1300, to: 850, type: 'sawtooth', gain: .008, attack: .03, decay: .22, at: i * .3, vibrato: 18})},
   drip: () => tone({freq: 1500 + random() * 1300, to: 900, gain: .02, attack: .002, decay: .06}),
-  gust: () => burst({type: 'lowpass', freq: 520, q: .5, gain: .07, attack: .9, decay: 1.6, sweep: .6})
+  gust: () => burst({type: 'lowpass', freq: 520, q: .5, gain: .07, attack: .9, decay: 1.6, sweep: .6}),
+  lark: () => {const f = 3400 + random() * 900; for (let i = 0; i < 6; i++) tone({freq: f * (1 + .12 * Math.sin(i * 2.1)), to: f * 1.1, gain: .009, attack: .004, decay: .05, at: i * .075})},
+  // Rain on boards and roofs nearby: a few soft ticks.
+  patter: () => {for (let i = 0; i < 3 + (random() * 4 | 0); i++) burst({type: 'bandpass', freq: 2200 + random() * 1800, q: 2, gain: .025, attack: .001, decay: .025, at: random() * .5})}
  };
+ // ---- Positional voices: a fixed pool; each frame the nearest sources take
+ // them. A voice is a looped noise bed through a filter, a gain and a panner;
+ // events (pops, taps) are routed through the same panner.
+ let voices = [];
+ const VOICE = {
+  fire: {type: 'lowpass', freq: 900, q: .5, gain: .05, every: .45},
+  water: {type: 'bandpass', freq: 640, q: .45, gain: .07, every: 0},
+  work: {type: 'bandpass', freq: 800, q: .7, gain: 0, every: 2.2},
+  crowd: {type: 'bandpass', freq: 560, q: 1.4, gain: .03, every: 3.5}
+ };
+ function makeVoice() {
+  const pan = ctx.createStereoPanner ? ctx.createStereoPanner() : ctx.createGain(), g = ctx.createGain();
+  g.gain.value = 0; g.connect(pan).connect(master);
+  const b = bed('lowpass', 900, .5, g);
+  return {src: null, g, pan, f: b.f, bedG: b.g, t: random() * 2, near: 0};
+ }
+ const EVENTS = {
+  // Fire: crackle pops, now and then a soft log shift.
+  fire: out => {burst({freq: 1800 + random() * 2600, q: 3, gain: .05, attack: .001, decay: .02, out}); if (random() < .12) burst({type: 'lowpass', freq: 260, q: 1, gain: .06, decay: .2, out})},
+  // Work: a mallet on a stake, a hatchet bite or a few saw strokes.
+  work: out => {const k = random(); if (k < .45) {for (let i = 0; i < 2; i++) {burst({type: 'lowpass', freq: 420, q: 2.4, gain: .14, decay: .08, at: i * .55, out}); tone({freq: 190 + random() * 40, gain: .03, decay: .07, at: i * .55, out})}} else if (k < .8) burst({freq: 1500, q: 1.2, gain: .1, attack: .002, decay: .07, out}); else for (let i = 0; i < 4; i++) burst({freq: 2400, q: .9, gain: .045, attack: .12, decay: .16, at: i * .36, sweep: i % 2 ? 1.3 : .75, out})},
+  // Crowd: a word or a laugh standing out of the murmur (vowel-ish formant).
+  crowd: out => {const f = 140 + random() * 90; tone({freq: f, to: f * (.85 + random() * .3), type: 'sawtooth', gain: .006, attack: .04, decay: .25, out})}
+ };
+ const lp = {x: 0, z: 0}, rt = {x: 1, z: 0};
+ function placeVoices(dt) {
+  const L = globalThis.lab, p = L?.ghost || L?.player?.position, cam = L?.cam;
+  if (!p) return;
+  lp.x = p.x; lp.z = p.z;
+  if (cam) {const e = cam.matrixWorld.elements; rt.x = e[0]; rt.z = e[2]; const l = hypot(rt.x, rt.z) || 1; rt.x /= l; rt.z /= l}
+  const near = [];
+  for (const q of SOURCES.values()) {const d = hypot(q.x - lp.x, q.z - lp.z); if (d < q.r) near.push([d, q])}
+  near.sort((a, b) => a[0] - b[0]);
+  // Sticky assignment: a voice keeps its source while it stays among the
+  // nearest; free voices take the newcomers, so nothing retunes mid-sound.
+  const top = near.slice(0, voices.length), want = new Map(top.map(e => [e[1], e])), slot = new Array(voices.length);
+  voices.forEach((v, i) => {if (v.src && want.has(v.src)) {slot[i] = want.get(v.src); want.delete(v.src)}});
+  const rest = [...want.values()];
+  voices.forEach((v, i) => {if (!slot[i] && rest.length) slot[i] = rest.shift()});
+  voices.forEach((v, i) => {
+   const e = slot[i];
+   if (!e) {set(v.g.gain, 0, .8); v.src = null; return}
+   const [d, q] = e, k = VOICE[q.kind] || VOICE.fire;
+   if (v.src !== q) {v.src = q; v.f.type = k.type; set(v.f.frequency, k.freq, .2); set(v.f.Q, k.q, .2)}
+   // Distance falloff: full inside 2 m, inverse-square-ish to silence at reach.
+   const fall = 1 / (1 + (max(0, d - 2) / 4) ** 2) * (1 - smooth01(q.r * .6, q.r, d));
+   v.near = fall * q.level;
+   set(v.bedG.gain, k.gain, .3);
+   set(v.g.gain, v.near, .6);
+   if (v.pan.pan) set(v.pan.pan, max(-.85, min(.85, ((q.x - lp.x) * rt.x + (q.z - lp.z) * rt.z) / max(2, d) * .9)), .2);
+   if (k.every && api.on) {v.t -= dt; if (v.t <= 0) {v.t = k.every * (.4 + random() * 1.4); if (v.near > .02) EVENTS[q.kind]?.(v.g)}}
+  });
+ }
+ const smooth01 = (a, b, x) => {const t = max(0, min(1, (x - a) / (b - a))); return t * t * (3 - 2 * t)};
+
  const CUES = {
   start: () => tone({freq: 520, gain: .04, decay: .09}),
   done: () => {tone({freq: 660, gain: .05, decay: .3}); tone({freq: 990, gain: .035, decay: .45, at: .09})},
@@ -97,11 +180,10 @@ export function sound() {
   click: () => tone({freq: 880, gain: .02, attack: .002, decay: .04}),
   heal: () => {tone({freq: 587, gain: .035, decay: .25}); tone({freq: 880, gain: .025, decay: .3, at: .07})}
  };
- // Footsteps are sparse: the Director found one per footfall repetitive. A
- // change of footing is always heard (two steps on the new surface); after
- // that only an occasional step, at most one every ~1.1 s at walk and every
- // ~2.4 s at run, never two alike: each is re-pitched, re-timed and quietened
- // at random through `vary`.
+ // Footsteps are rare (Director, 23 Dec 2026: hearing every step is annoying
+ // on a large map). A change of footing is heard once; after that only an
+ // occasional step, no closer than ~2.6 s at walk and ~5 s at run, each
+ // re-pitched, re-timed and quietened at random through `vary`.
  let lastSurface = '', fresh = 0, lastStep = -9;
  let vary = {f: 1, g: 1, d: 1};
  api.footsteps = {falls: 0, heard: 0};
@@ -109,32 +191,37 @@ export function sound() {
   if (!api.on) return;
   api.footsteps.falls++;
   const t = ctx.currentTime, running = v > 4.2;
-  if (surface !== lastSurface) {lastSurface = surface; fresh = 2}
+  if (surface !== lastSurface) {lastSurface = surface; fresh = 1}
   const gap = t - lastStep;
   let play = false;
-  if (fresh > 0 && gap > .28) {fresh--; play = true}
-  else if (gap > (running ? 2.4 : 1.1)) play = random() < (running ? .18 : .32);
+  if (fresh > 0 && gap > .5) {fresh--; play = true}
+  else if (gap > (running ? 5 : 2.6)) play = random() < (running ? .1 : .2);
   if (!play) return;
   lastStep = t; api.footsteps.heard++;
-  vary = {f: .82 + random() * .36, g: (running ? .5 : .62) * (.7 + random() * .45), d: .8 + random() * .45};
+  vary = {f: .82 + random() * .36, g: (running ? .42 : .52) * (.7 + random() * .45), d: .8 + random() * .45};
   (STEPS[surface] || STEPS.grass)();
   vary = {f: 1, g: 1, d: 1};
  };
  api.cue = name => {if (api.on) CUES[name]?.()};
+ // Inspection: which sources hold the voices, and how loud.
+ api.voices = () => voices.map(v => ({id: v.src?.id, kind: v.src?.kind, near: +v.near.toFixed(3)}));
  // Per frame: {water: metres to the nearest water, beds: [{name, w}], town: 0..1}
  api.update = (dt, s) => {
   if (!ctx || !beds) return;
-  const mix = {wind: 0, water: 0};
+  const mix = {wind: 0, water: 0, rain: 0};
   const calls = new Map();
   for (const {name, w} of s.beds) {
    const b = BEDS[name] || BEDS.vale;
-   mix.wind += (b.wind || 0) * w; mix.water += (b.water || 0) * w;
+   mix.wind += (b.wind || 0) * w; mix.water += (b.water || 0) * w; mix.rain += (b.rain || 0) * w;
    for (const [k, every] of b.calls || []) calls.set(k, (calls.get(k) || 0) + w / every);
   }
   const river = max(mix.water * .5, exp(-max(0, s.water) / 14));
-  set(beds.wind.g.gain, .05 * mix.wind, .8); set(beds.wind.f.frequency, 300 + 260 * mix.wind, 1.5);
-  set(beds.river.g.gain, .075 * river, .6); set(beds.riverLow.g.gain, .11 * river, .6);
-  set(beds.murmur.g.gain, .018 * s.town, 1.2);
+  // Long time constants: locations crossfade over a few seconds of walking.
+  set(beds.wind.g.gain, .045 * mix.wind, 2); set(beds.wind.f.frequency, 300 + 260 * mix.wind, 2.5);
+  set(beds.river.g.gain, .07 * river, 1); set(beds.riverLow.g.gain, .1 * river, 1);
+  set(beds.rain.g.gain, .022 * mix.rain, 2.5); set(beds.rainBody.g.gain, .02 * mix.rain, 2.5);
+  set(beds.crowd.gain, .03 * s.town, 1.8);
+  placeVoices(dt);
   if (!api.on) return;
   for (const [k, rate] of calls) {timers[k] = (timers[k] ?? random() * 4) - dt; if (timers[k] <= 0) {timers[k] = -Math.log(1 - random() * .95) / max(.02, rate); CALLS[k]()}}
  };

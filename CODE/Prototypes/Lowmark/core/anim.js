@@ -4,8 +4,8 @@
 // windup. Nothing here moves an actor's position on the server or decides an
 // outcome.
 //
-// Figures from ../Whisperflow/caravan.js make() keep their authored tick (idle
-// sway, NPC occupations, upper-body motion); this module drives the gait from
+// Figures from kit/figure.js (and the older Whisperflow caravan.js make())
+// keep their authored tick (idle poses, occupations, upper-body sway); this module drives the gait from
 // the measured ground speed: step length grows with speed, cadence follows
 // speed / step length, a foot in stance moves back at exactly the ground speed
 // (no foot sliding at any speed), legs blend to standing when the figure stops.
@@ -110,7 +110,7 @@ export function figure(o, t, dt, cues = {}) {
  o.userData.tick?.(m.clock, walking);
  const R0 = m.rig;
  if (R0 && !o.name.startsWith('sit') && R0.sides.every(s => s.thigh && s.shin && s.foot)) legs(R0, G, cyc, m.g, walking);
- const R = m.rig; if (!R) return m;
+ const R = m.rig; if (!R) {o.userData.cloth?.(t, dt); return m}
  const {body, head, cape, sides} = R;
  const sprint = ease((v - 3.9) / 1.4), rest = 1 - ease(v / 1.2);
  // Breathing at rest: chest rise and a slow settle.
@@ -148,6 +148,8 @@ export function figure(o, t, dt, cues = {}) {
  // Recoil when struck.
  const h = t - m.hurt;
  if (h >= 0 && h < .6) {const k = exp(-h * 7) * sin(min(PI, h * 14)); body.rotation.x -= .32 * k; head && (head.rotation.x -= .25 * k)}
+ // Cloth (capes, coat tails, skirts, aprons) hangs from the posed body.
+ o.userData.cloth?.(t, dt);
  return m;
 }
 

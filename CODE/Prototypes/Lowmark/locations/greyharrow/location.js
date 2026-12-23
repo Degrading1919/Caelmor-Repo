@@ -11,6 +11,7 @@ import {bankWalk} from './bank.js';
 import {residents} from './people.js';
 import {square} from './square.js';
 import {shore} from '../../kit/shore.js';
+import {emit} from '../../core/audio.js';
 import {night as glassNight} from '../../kit/glass.js';
 
 const {abs, max, min, hypot, sin, cos, PI, floor} = Math;
@@ -128,6 +129,8 @@ export default function greyharrow(ctx) {
   yield* square(env);
   const bank = yield* bankWalk(env);
   present = bank.present; present(flags);
+  // Positional sound (WS3): the market crowd, the quay water and work at the docks and the gate.
+  for (const [id, u, v, o] of [['square', 0, 22, {kind: 'crowd', r: 26}], ['quay', 26, 56, {kind: 'water', r: 22}], ['docks', 24, 52, {kind: 'work', r: 20, level: .8}], ['gate', -50, 52, {kind: 'work', r: 16, level: .5}]]) {const [x, z] = W(u, v); emit('greyharrow.' + id, {x, z, ...o})}
   yield* residents(env);
   return group;
  }
