@@ -31,7 +31,7 @@ So the recommendation is conditional on art. It is definitive on direction: buil
 | 3 | Host: 150+ players for 30 min on real sockets with no lost saves and bounded memory | **Met** |
 | 4 | Accounts, TLS and persistent storage (managed DB or replicated volume) deployed to one public host | **Not started** (bundle, Dockerfile and TLS proxy config only) |
 | 5 | Animation, audio and UI pipelines chosen and one location using them | **Not started**: characters are static rigs; there is no audio |
-| 6 | Director rulings on the co-op semantics below, recorded in canon | **Pending** |
+| 6 | Co-op credit follows CDR-6 §3.7; the remaining presentation questions (time of day per player, encounter visibility for a partner on another step) are ruled | **Credit ruled and implemented**; two presentation questions open |
 | 7 | A licensed Unity control measured on the same exported geometry | **Blocked** (Hub sign-in). Not required for the direction; it confirms the performance margin. |
 
 ## What was built
@@ -146,18 +146,26 @@ The [recorded co-op session](../../CODE/Prototypes/Lowmark/Evidence/Bank_Walk_co
 - Shared things: enemy health and position, and visible world state. Each player sees the presented flags from their own progress.
 - Rewards are per player and never contested.
 
-### Director decisions (not canon until ruled)
+### Co-op rules already ruled, and what is still open
 
-1. **Shared credit.** Every eligible player who damaged the enemy, was its target, or stood inside its leash at the defeat gets the kill. Eight players can earn 40 credits from 5 kills.
-2. **Late arrival.** A quest enemy with no authored respawn returns 6 s after its defeat if a player who still needs it is nearby.
-3. **Visibility by quest state.** Only players whose flags activate an encounter see it, fight it or are credited. Players at different stages share the place but not the fight.
-4. **Story-driven time of day.** Afternoon, then dusk after The True Line, then morning after The Flood Kitchen. This is per player, so two players in one town can see different light. This needs a ruling.
-5. **Greyharrow placement.**
+**Already ruled.** The Director settled co-op credit in CDR-6 (14 November 2026) and its clarification §3.7 item 2a (15 November 2026), in [Caelmor_Director_Rulings_Combat_Ranged_Release.md](../../04_CONTENT_PRODUCTION/Quests/Caelmor_Director_Rulings_Combat_Ranged_Release.md). The prototype implements those rulings. It does not propose new ones:
+
+- **Shared credit (§3.7 items 2 and 2a).** Every eligible participant whose own active step consumes the kill is credited. Eligible means present for the event and on a step that consumes it. The prototype's test of presence is damaging the enemy, being its target, or standing inside its leash at the defeat. Eight eligible players at the jam each receive credit for the 5 shared kills (40 credits in total). That is the ruled behaviour, not an open question.
+- **Late arrival (§3.7 item 2a).** A player who was not eligible completes the step through their own play. The prototype makes this possible by returning a quest enemy that has no authored respawn 6 s after its defeat, if a nearby player still needs it. The 6 s is a delegated tuning value.
+- **Presentation from the player's own quest state (§3.7 items 2a and 3).** Each player sees the encounter and the props as their own flags present them. Players at different stages share the place, but each sees the fight and the props as their own step has them.
+- **Leaving and solo completion (§3.7 items 1 and 4)** hold in the proof. Each player completes and restores from their own checkpoint.
+
+**Still open for the Director:**
+
+1. **Story-driven time of day.** Should the light follow each player's story (afternoon, then dusk after The True Line, then morning after The Flood Kitchen)? Partners at different stages would then see different light in the same town. §3.7 item 6 files shared-world presentation conflicts as presentation questions, so this is open but does not block solo play.
+2. **A partner on a different step during a quest encounter.** CDR-6 says partners may fight together. In the prototype, a partner whose quest state does not activate the encounter cannot see the enemies or help.
+3. **Greyharrow placement.**
    - The timber town bridge stands 28 m east of the flagged crossing.
    - Tower, docks and boom have no approved XY.
    - TC-19 scope is held at 30 roofs.
    - A bank-top recovery point is proposed for The Bank Walk.
-6. **Presentation choices.** Roster position and illegible names, rope and bunting dyes, stalls, well, crane, militia props; Brookhollow's sandbags, skiffs and handcarts; the hen (a scaled goose).
+
+**Delegated presentation choices, recorded only:** roster position and illegible names, rope and bunting dyes, stalls, well, crane and militia props; Brookhollow's sandbags, skiffs and handcarts; the hen (a scaled goose).
 
 ### Checkpoint stalls, joins and reconnects
 
@@ -291,7 +299,7 @@ The [Landing integration](Caelmor_Landing_Integration.md) range of 60–145 rema
 | Animation, audio and UI pipelines with one location using them | 15–35 |
 | Art lift to ≥ 7 for town scale: shared lighting and water passes, then organic layout | 10–25, mostly agent time |
 | Navigation and interaction parity: interiors, doors, ramps | 8–15 |
-| Co-op rulings implemented as canon, plus test coverage | 4–10 |
+| Remaining co-op presentation rulings implemented, plus test coverage | 3–8 |
 
 - **Maintenance burden:** the stack is plain JS modules, one .NET project and a Python layout tool, with no engine upgrades, editor licences or binary scene files. Three.js releases monthly with occasional breaking changes; it is pinned at 0.187.0 here. Browser GPU variance is the main ongoing risk, and the 780M numbers are the guard.
 
