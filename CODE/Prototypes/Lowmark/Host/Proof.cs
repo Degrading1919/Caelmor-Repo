@@ -15,7 +15,9 @@ static partial class Host
         foreach(var key in script.Split(' ',StringSplitOptions.RemoveEmptyEntries)){
             if(key[0]=='~'){for(int i=int.Parse(key[1..]);i>0;i--)Frame(true);continue;}
             bool attack=key.StartsWith('!');
-            if(attack){int ei=Array.FindIndex(Data.enemies,e=>e.id==key[1..]);for(int w=0;w<200&&!p.CanFight(ei);w++)Frame(true);}
+            if(attack){int ei=Array.FindIndex(Data.enemies,e=>e.id==key[1..]);for(int w=0;w<200&&!p.CanFight(ei)&&!p.Game.Has(Data.enemies[ei].killFlag);w++)Frame(true);
+                // WS2: aggressive enemies engage on sight and auto-retaliate may already have won this fight.
+                if(!p.CanFight(ei)&&p.Game.Has(Data.enemies[ei].killFlag)){if(log)Console.WriteLine($"{world.Tick} {key} already defeated (aggression and auto-retaliate)");continue;}}
             var id=key.TrimStart('!','@');
             // Journal travel is gone (WS1): a scripted player walks into view of a
             // far target first, as a real player would, then interacts.
@@ -100,7 +102,121 @@ static partial class Host
             Console.WriteLine($"Restored {g.CoarseState(0)} / {g.CoarseState(2)} / {g.CoarseState(1)} in {sw.Elapsed.TotalSeconds:F1} s wall, {world.Tick} ticks; graph {Nav.GraphNodes} nodes; collision tiles {Nav.Resident}");
         }else Console.WriteLine("Seeded "+id.ToString("N")+" at "+again.P.X.ToString("F1")+","+again.P.Z.ToString("F1"));
         Close(again);Saves.Flush();
+        if(!seed)Ws2Checks();
     }
+    // WS2 checks on the real loop: nearest-walkable snapping, open land and the
+    // unchanged ferry gate, run energy, roaming bounds, pursuit, auto-retaliate,
+    // leash and return, hit-chance sanity.
+    static void Ws2Checks(){
+        var results=new List<string>();
+        void Ok(bool c,string name){results.Add((c?"PASS ":"FAIL ")+name);if(!c)Console.WriteLine("FAIL "+name);}
+        void Run(int n){for(int i=0;i<n;i++)Frame(true);}
+        // 1. Hit chance: the accuracy/defence roll matches its closed form.
+        foreach(var (a,d) in new[]{(24,10),(24,20),(20,24),(14,20)}){
+            int hits=0,n=20000;for(int t=0;t<n;t++)if(Encounters.Roll(t,7,1000+a,a,d))hits++;
+            double want=Encounters.HitChance(a,d),got=hits/(double)n;
+            Ok(Math.Abs(got-want)<.015,$"hit roll {a} vs {d}: {got:P1} observed, {want:P1} expected");
+        }
+        // 2. A fresh character: the ferry gate still holds with open land beside the far-bank road.
+        var L=Connect(Guid.NewGuid());var p=L.P;
+        L.Receive(world,new(++seq+L.Ack,"move","",4,34));Run(30);
+        Ok(p.Z<6.5f&&p.Notice.Contains("crossing is shut"),$"ferry gate unchanged: far bank refused before The True Line (at {p.X:F1},{p.Z:F1}, '{p.Notice}')");
+        // 3. Nearest-walkable snapping: a blocked click near the player walks to the closest open point.
+        (float x,float z)? blocked=null;
+        for(float r=2;r<10&&blocked==null;r+=.5f)for(int k=0;k<32&&blocked==null;k++){
+            float bx=p.X+MathF.Cos(k*MathF.PI/16)*r,bz=p.Z+MathF.Sin(k*MathF.PI/16)*r;
+            if(!Nav.Legal(bx,bz)&&Nav.Snap(bx,bz) is {} sn&&Nav.Path(p.X,p.Z,sn.x,sn.z).Count>0)blocked=(bx,bz);
+        }
+        Ok(blocked!=null,"found a blocked click target near the arrival");
+        if(blocked is {} b){
+            var want=Nav.Snap(b.x,b.z)!.Value;
+            L.Receive(world,new(++seq+L.Ack,"move","",b.x,b.z));Frame(true);Frame(true);
+            var dst=p.Dst;
+            int w=0;while(p.Moving&&w++<400)Frame(true);
+            Ok(dst.HasValue&&p.Dist(want.x,want.z)<.35f&&p.Notice=="",$"blocked click {b.x:F1},{b.z:F1} walks to nearest walkable {want.x:F1},{want.z:F1} (stopped {p.X:F1},{p.Z:F1}, dst {(dst.HasValue?"sent":"none")})");
+        }
+        // 4. Open land: ground 8-30 m off the post-ferry road is walkable unless water or steep.
+        var road=World.Routes.First(r=>r.Id=="brookhollow_to_landing");int open=0,samples=0,reached=0,tried=0;
+        for(int i=10;i<road.Line.Length-1;i+=12){
+            var (ax,az)=road.Line[i];var (cx,cz)=road.Line[i+1];float dx=cx-ax,dz=cz-az,len=MathF.Sqrt(dx*dx+dz*dz);
+            foreach(var side in new[]{-1f,1f})foreach(var off in new[]{8f,16f,24f,30f}){
+                float ox=ax-dz/len*side*off,oz=az+dx/len*side*off;samples++;
+                if(!Nav.Legal(ox,oz))continue;open++;
+                if(off==16f&&tried<6){tried++;if(Nav.Path(ax,az,ox,oz).Count>0)reached++;}
+            }
+        }
+        Ok(open>samples/2&&reached==tried&&tried>0,$"open land beside the far-bank road: {open}/{samples} samples walkable, {reached}/{tried} reachable from the road (blocked by water {World.OpenWater}, steep {World.OpenSteep}, keep-out {World.OpenKept} samples)");
+        // 4b. Tree trunks are solid, and never block a placed target, gate, spawn or route.
+        int solid=0,checkedT=0;
+        foreach(var r in World.Routes)for(int i=0;i<r.Line.Length;i+=3){checkedT++;if(!Nav.Legal(r.Line[i].x,r.Line[i].z)&&World.Trunk(r.Line[i].x,r.Line[i].z))solid++;}
+        foreach(var t in Data.targets.Where(t=>Placed(t.id))){checkedT++;if(World.Trunk(t.x,t.z))solid++;}
+        foreach(var l2 in World.Locations)foreach(var (_,gt) in l2.Gates){checkedT++;if(World.Trunk(gt.x,gt.z))solid++;}
+        var wj=System.Text.Json.JsonDocument.Parse(File.ReadAllText(Path.Combine(World.Work,"world.json")));
+        int inside=0,tn=0;foreach(var t in wj.RootElement.GetProperty("open").GetProperty("trunks").EnumerateArray()){if(tn++>=400)break;if(!Nav.Legal(t[0].GetSingle(),t[1].GetSingle()))inside++;}
+        Ok(World.Trunks>1000&&solid==0&&inside==Math.Min(400,tn),$"{World.Trunks} tree trunks solid ({inside}/{Math.Min(400,tn)} trunk centres blocked); none on {checkedT} road, target and gate samples");
+        // 5. Run energy: drains only while running, refills walking or standing, switches off at zero.
+        L.Receive(world,new(++seq+L.Ack,"run","",1,0));Frame(true);
+        Ok(p.Run,"run toggle accepted");
+        var camp=Data.targets[Index("camp")];var home=Spawn;
+        void Go((float x,float z) to)=>L.Receive(world,new(++seq+L.Ack,"move","",to.x,to.z));
+        float e0=p.Energy;int moving=0;Go((camp.x,camp.z));
+        for(int t=0;t<40;t++){float x0=p.X,z0=p.Z;Frame(true);if(p.Dist(x0,z0)>.4f)moving++;}
+        Ok(moving>20&&MathF.Abs(e0-p.Energy-moving*Resident.DrainPerTick)<2*Resident.DrainPerTick+.01f,$"running drains {e0-p.Energy:F2} over {moving} running ticks ({Resident.DrainPerTick:F3}/tick)");
+        p.Energy=Resident.DrainPerTick*3;bool switched=false,walking=false;
+        Go((home.x,home.z));
+        for(int t=0;t<40;t++){Frame(true);if(!p.Run&&!switched){switched=true;}if(switched&&p.Moving)walking=true;}
+        Ok(switched&&!p.Run&&walking,"run switches off at zero energy and the player keeps walking");
+        while(p.Moving)Frame(true);
+        float e1=p.Energy;Run(60);
+        Ok(MathF.Abs(p.Energy-e1-60*Resident.RegenPerTick)<.05f,$"standing refills {p.Energy-e1:F2} in 6 s");
+        float e2=p.Energy;Go((camp.x,camp.z));int walked=0;for(int t=0;t<30;t++){float x0=p.X,z0=p.Z;Frame(true);if(p.Dist(x0,z0)>.2f)walked++;}
+        Ok(walked>20&&p.Energy>e2,"walking refills energy and is never blocked");
+        L.Receive(world,new(++seq+L.Ack,"cancel","",0,0));Frame(true);
+        // 6. A player on The True Line's last steps meets the roaming wild boar after the quest.
+        Close(L);
+        var Q=Connect(Guid.NewGuid());var q=Q.P;Drive(Q,TrueLine,false);
+        int wb=Array.FindIndex(Data.enemies,e=>e.id=="wild_boar");var sp=Encounters.Spawn(wb);float half=Encounters.RoamHalf(wb);
+        Walk(Q,camp.x,camp.z);
+        float far=0,spread=0;var first=Encounters.Pos(wb);
+        for(int t=0;t<900;t++){Frame(true);var at=Encounters.Pos(wb);far=MathF.Max(far,MathF.Max(MathF.Abs(at.x-sp.x),MathF.Abs(at.z-sp.z)));spread=MathF.Max(spread,MathF.Abs(at.x-first.x)+MathF.Abs(at.z-first.z));}
+        Ok(spread>.5f&&far<=half+.01f&&Encounters.ModeOf(wb)==Encounters.Mode.Idle,$"passive wild boar roams inside its {half} m box (moved {spread:F1} m, furthest {far:F2} m from spawn) and never engages");
+        // 7. Pursuit: attack, then walk away; the boar follows and keeps striking.
+        q.Game.HostProofHeal();
+        Q.Receive(world,new(++seq+Q.Ack,"attack","wild_boar",0,0));
+        int w2=0;while(Encounters.Shown(wb)==Data.enemies[wb].health&&w2++<600)Frame(true);
+        Ok(Encounters.TargetOf(wb)==q&&Encounters.ModeOf(wb)==Encounters.Mode.Chase,"attacked passive boar locks onto its attacker");
+        var bp=Encounters.Pos(wb);float ang=MathF.Atan2(q.Z-bp.z,q.X-bp.x);
+        (float x,float z) away=(sp.x+MathF.Cos(ang)*(Encounters.MaxRange(wb)-3),sp.z+MathF.Sin(ang)*(Encounters.MaxRange(wb)-3));
+        away=Nav.Snap(away.x,away.z)??away;
+        int strikes0=Encounters.Strikes;float maxGap=0;
+        Go2(Q,away);int tw=0;
+        while(q.Moving&&tw++<300){Frame(true);var e=Encounters.Pos(wb);if(Encounters.ModeOf(wb)==Encounters.Mode.Chase)maxGap=MathF.Max(maxGap,q.Dist(e.x,e.z));}
+        var ep=Encounters.Pos(wb);
+        Ok(Encounters.ModeOf(wb)==Encounters.Mode.Chase&&MathF.Sqrt((ep.x-sp.x)*(ep.x-sp.x)+(ep.z-sp.z)*(ep.z-sp.z))>3,$"boar pursues the walking player off its spawn (now {q.Dist(ep.x,ep.z):F1} m behind, widest gap {maxGap:F1} m)");
+        Run(60);
+        Ok(Encounters.Strikes>strikes0,$"walking away does not escape: {Encounters.Strikes-strikes0} strikes resolved during and after the walk");
+        Ok(q.Fighting==wb,"auto-retaliate: the idle attacked player fights back");
+        // 8. Leash: retaliate off, run far beyond the maximum range; the boar returns home and recovers.
+        Q.Receive(world,new(++seq+Q.Ack,"retaliate","",0,0));Frame(true);
+        Ok(!q.Retaliate,"auto-retaliate can be switched off");
+        q.Game.HostProofHeal();q.Energy=Resident.EnergyMax;
+        Q.Receive(world,new(++seq+Q.Ack,"run","",1,0));
+        Go2(Q,(home.x,home.z));
+        bool returned=false;int tl=0;
+        for(;tl<900&&!(returned&&Encounters.ModeOf(wb)==Encounters.Mode.Idle);tl++){Frame(true);if(Encounters.ModeOf(wb)==Encounters.Mode.Return)returned=true;}
+        var hp=Encounters.Shown(wb);var hb=Encounters.Pos(wb);
+        Ok(returned&&Encounters.ModeOf(wb)==Encounters.Mode.Idle&&hp==Data.enemies[wb].health&&MathF.Abs(hb.x-sp.x)+MathF.Abs(hb.z-sp.z)<.5f,$"leash: boar gives up beyond {Encounters.MaxRange(wb)} m, walks home and recovers ({hp}/{Data.enemies[wb].health}) in {tl} ticks");
+        Ok(Data.enemies.Select((e,i)=>(e,i)).Where(t=>Encounters.RoleOf(t.e)==Encounters.Role.Defensive).All(t=>Encounters.MaxRange(t.i)<=t.e.leash+1),"defensive enemies leash short");
+        // 9. Combat sanity over the whole proof: misses happen, hits dominate at these levels.
+        double miss=Encounters.PlayerSwings==0?0:Encounters.PlayerMisses/(double)Encounters.PlayerSwings;
+        Ok(Encounters.PlayerSwings>50&&miss>.1&&miss<.6,$"player miss rate {miss:P0} over {Encounters.PlayerSwings} swings; enemy misses {Encounters.Misses}/{Encounters.Strikes}");
+        Ok(Nav.WorstPathMs<25,$"worst path search {Nav.WorstPathMs:F1} ms (budget {Nav.SearchMs} ms), timed out {Nav.TimedOut}");
+        Close(Q);Saves.Flush();
+        foreach(var r in results)Console.WriteLine(r);
+        Console.WriteLine($"WS2 {results.Count(r=>r.StartsWith("PASS"))}/{results.Count} passed");
+        if(results.Any(r=>r.StartsWith("FAIL")))throw new Exception("WS2 checks failed");
+    }
+    static void Go2(Link l,(float x,float z) to)=>l.Receive(world,new(++seq+l.Ack,"move","",to.x,to.z));
     // N players reach the jam together; they share one health history for the
     // five skitters and every engaged player is credited exactly once.
     static void Coop(int count){
@@ -112,13 +228,13 @@ static partial class Host
         foreach(var l in links)Walk(l,road.x,road.z);
         foreach(var l in links)Drive(l,"@bw_tamsin BW_start BW_measure1 BW_measure2 BW_measure3 BW_wrack",false);
         // The party wades in together.
+        var history=new List<string>();int kills0=Encounters.Kills,credits0=Encounters.SharedCredits;
         foreach(var l in links)l.Receive(world,Visit(l,"bw_jam"));
         for(int w=0;w<400&&(w<3||links.Any(l=>l.P.Moving||l.P.Game.ChannelRemaining>0));w++)Frame(true);
-        var history=new List<string>();int kills0=Encounters.Kills,credits0=Encounters.SharedCredits;
         int ticks=0;var hits=new Dictionary<string,int>();
         for(int k=1;k<=5;k++){
             int ei=Array.FindIndex(Data.enemies,e=>e.id=="BW_skitter"+k);
-            foreach(var l in Near(links,"BW_skitter"+k))l.Receive(world,new(++seq+l.Ack,"attack","BW_skitter"+k,0,0));
+            foreach(var l in Near(links,"BW_skitter"+k))if(l.P.CanFight(ei))l.Receive(world,new(++seq+l.Ack,"attack","BW_skitter"+k,0,0));
             int end=(int)world.Tick+800;
             while(world.Tick<end&&links.Any(l=>l.P.CanFight(ei))){
                 Frame(true);ticks++;
@@ -160,13 +276,13 @@ static partial class Host
         var road=Gate("greyharrow","road");
         foreach(var l in new[]{A,B,D})Walk(l,road.x,road.z);
         foreach(var l in new[]{A,B})Drive(l,"@bw_tamsin BW_start BW_measure1 BW_measure2 BW_measure3 BW_wrack",false);
+        int kills0=Encounters.Kills;
         foreach(var l in new[]{A,B,D})l.Receive(world,Visit(l,"bw_jam"));
         for(int w=0;w<600&&(w<3||new[]{A,B,D}.Any(l=>l.P.Moving));w++)Frame(true);
-        int kills0=Encounters.Kills;
         for(int k=1;k<=5;k++){
             int ei=Array.FindIndex(Data.enemies,e=>e.id=="BW_skitter"+k);
             Ok(!D.P.CanFight(ei),$"skitter {k}: not offered to a partner who has not started The Bank Walk");
-            foreach(var l in Near(new[]{A,B},"BW_skitter"+k))l.Receive(world,new(++seq+l.Ack,"attack","BW_skitter"+k,0,0));
+            foreach(var l in Near(new[]{A,B},"BW_skitter"+k))if(l.P.CanFight(ei))l.Receive(world,new(++seq+l.Ack,"attack","BW_skitter"+k,0,0));
             int end=(int)world.Tick+800;while(world.Tick<end&&(A.P.CanFight(ei)||B.P.CanFight(ei)))Frame(true);
         }
         Ok(Encounters.Kills-kills0==5,"five shared kills, not ten");

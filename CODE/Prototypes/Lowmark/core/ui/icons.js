@@ -120,6 +120,7 @@ export function itemIcon(id, name) {
 const svg = (body, vb = '0 0 32 32') => `<svg viewBox="${vb}" aria-hidden="true">${body}</svg>`;
 const st = 'fill="none" stroke="#f0d9a6" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"';
 export const TAB = {
+ combat: svg(`<path ${st} d="M7 25L22 10l2-4-4 2L5 23"/><path ${st} d="M9 19l4 4M5 27l3-3"/><path ${st} d="M25 25L15 15M27 27l-3-3M23 19l-4 4"/>`),
  skills: svg(`<path ${st} d="M6 26V17M12 26V11M18 26V14M24 26V6"/><path ${st} d="M4 27h24"/>`),
  quests: svg(`<path ${st} d="M9 6h13a3 3 0 0 1 3 3v15a3 3 0 0 1-3 3H10a3 3 0 0 1-3-3V9"/><path ${st} d="M9 6a2 2 0 0 0-2 2v2h5V8a2 2 0 0 0-2-2"/><path ${st} d="M12 14h9M12 18h9M12 22h6"/>`),
  inventory: svg(`<path ${st} d="M9 12c0-4 3-6 7-6s7 2 7 6"/><path ${st} d="M7 12h18l-1.5 13a2 2 0 0 1-2 2h-11a2 2 0 0 1-2-2z"/><path ${st} d="M12 18h8"/>`),

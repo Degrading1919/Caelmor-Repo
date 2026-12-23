@@ -1,35 +1,57 @@
 // Procedural animation for presented actors. Presentation only: every cue comes
 // from the authoritative frames and journal (core/net.js) — displacement speed,
-// the channelled action, combat reach, health changes and enemy windup. Nothing
-// here moves an actor's position on the server or decides an outcome.
+// the channelled action, combat reach, hit events, health changes and enemy
+// windup. Nothing here moves an actor's position on the server or decides an
+// outcome.
 //
-// Figures from ../Whisperflow/caravan.js make() keep their authored tick (gait,
-// idle sway, NPC occupations); this module drives its clock from the measured
-// speed, so the feet stay planted at walk (3 m/s) and sprint (5.5 m/s), and
-// layers posture on top: sprint lean, breathing, work, guard, strike and
-// recoil. Creatures (kit/creatures.js groups) get breathing, trot, windup
-// crouch, lunge, hit recoil and a defeat fall.
+// Figures from ../Whisperflow/caravan.js make() keep their authored tick (idle
+// sway, NPC occupations, upper-body motion); this module drives the gait from
+// the measured ground speed: step length grows with speed, cadence follows
+// speed / step length, a foot in stance moves back at exactly the ground speed
+// (no foot sliding at any speed), legs blend to standing when the figure stops.
+// It layers posture on top: run lean, breathing, work, guard, strike and
+// recoil. Creatures (kit/creatures.js groups) get breathing, a trot whose
+// cadence follows speed, windup crouch, lunge, hit recoil and a defeat fall.
 import * as T from 'three';
 
 const {sin, cos, exp, min, max, abs, PI, hypot} = Math;
 const ease = x => x <= 0 ? 0 : x >= 1 ? 1 : x * x * (3 - 2 * x);
-const GAIT = 3.7;            // metres per second the authored gait cycle is drawn for
 
 function parts(o) {
  const by = n => {const out = []; o.traverse(c => {if (c.name === n) out.push(c)}); return out};
  const body = by('Doublet')[0], head = by('Head')[0], cape = by('Mantle')[0];
  if (!body) return null;
- const sleeves = by('Sleeve'), sides = sleeves.map(upper => ({upper, arm: upper.children.find(c => c.name === 'Cuff'), k: Math.sign(upper.position.x) || 1}));
+ const sleeves = by('Sleeve'), thighs = by('Breeches');
+ const sides = sleeves.map(upper => {
+  const k = Math.sign(upper.position.x) || 1, thigh = thighs.find(t => (Math.sign(t.position.x) || 1) === k);
+  const shin = thigh?.children.find(c => c.name === 'Gaiter'), foot = shin?.children.find(c => c.name === 'Boot');
+  return {upper, arm: upper.children.find(c => c.name === 'Cuff'), k, thigh, shin, foot};
+ });
  return {body, head, cape, sides};
 }
 
+// Gait from measured ground speed. A full cycle (two steps) covers 2 x step
+// metres; a foot in stance moves backwards at exactly the ground speed, so it
+// stays planted on the ground at any speed. Faster gaits take longer steps and
+// a shorter stance (a flight phase at run), so cadence rises far less than
+// speed: about 2.8 steps/s at walk (3 m/s) and 3.7 steps/s at run (5.5 m/s).
+const THIGH = .408, SHIN = .378, SOLE = .099;
+export const stepLength = v => min(1.5, .5 + .18 * v);
+function gait(v) {
+ const L = stepLength(v), S = 2 * L, run = ease((v - 3.6) / 1.6);
+ const sweep = min(.7 + .12 * run, .62 * S);         // stance travel, within the leg's reach
+ return {S, duty: sweep / S, sweep, run, lift: .11 + .06 * run, drop: .035 * run};
+}
 // Per-object motion state, created on first use.
 function state(o) {
  let m = o.userData.motion;
  if (!m) {
   m = o.userData.motion = {clock: Math.random() * 9, v: 0, last: o.position.clone(), first: true, strike: -9, hurt: -9, lunge: -9, defeat: -1, base: null, flash: 0, step: 0, steps: 0};
-  m.rig = parts(o);
+  m.rig = parts(o); m.rigFor = o.userData.tick;
  }
+ // Re-dressing (core/ui/look.js dress) replaces the rig's parts and its tick:
+ // find the new parts, or the old, detached ones would be animated instead.
+ if (m.rigFor !== o.userData.tick) {m.rig = parts(o); m.rigFor = o.userData.tick}
  return m;
 }
 // Measured ground speed from the presented position (smoothed over ~0.2 s).
@@ -41,24 +63,62 @@ function measure(o, m, dt) {
  return m.v;
 }
 
+// Two-bone leg placement for the current gait phase; g blends from standing.
+function legs(R, G, cyc, g, walking) {
+ const {body, sides} = R, TAU = 2 * PI;
+ const stand = .861, stride = .788 + .032 * cos(cyc * 2 * TAU) - G.drop;
+ const hip = stand + (stride - stand) * g;
+ body.position.y += hip - (walking ? .788 + .032 * cos(cyc * 2 * TAU) : .861);
+ for (const s of sides) {
+  let ph = (cyc + (s.k > 0 ? 0 : .5)) % 1; if (ph < 0) ph += 1;
+  const q = ph > .5 ? ph - 1 : ph, half = G.duty / 2;
+  let toe, lift;
+  if (abs(q) <= half) {toe = -q * G.S; lift = 0}                 // stance: planted
+  else {
+   const a = ((q > 0 ? q - half : q + 1 - half)) / (1 - G.duty); // swing 0..1
+   toe = -G.sweep / 2 * cos(PI * a); lift = G.lift * sin(PI * a);
+  }
+  toe = s.k * .104 * (1 - g) + toe * g; lift *= g;
+  const h = hip - SOLE - lift, dx = Math.sqrt(h * h + toe * toe);
+  const bend = Math.acos(T.MathUtils.clamp((dx * dx - THIGH * THIGH - SHIN * SHIN) / (2 * THIGH * SHIN), -1, 1));
+  const swing = -Math.atan2(toe, h) - Math.atan2(SHIN * sin(bend), THIGH + SHIN * cos(bend));
+  s.thigh.position.y = hip; s.thigh.position.x = s.k * .109 + body.position.x * (1 - g); s.thigh.rotation.x = swing; s.shin.rotation.x = bend; s.foot.rotation.x = -swing - bend;
+  if (g > .01) {
+   const swingArm = (toe / max(.2, G.sweep / 2)) * (.46 + .3 * G.run);
+   s.upper.rotation.x = s.upper.rotation.x * (1 - g) + (swingArm + .1) * g;
+   if (s.arm) s.arm.rotation.x = s.arm.rotation.x * (1 - g) + (-.42 - .55 * G.run) * g;
+  }
+ }
+}
+
 // cues: {channel: bool, guard: bool, ...}; events via strike(o), hurt(o).
 export function figure(o, t, dt, cues = {}) {
- const m = state(o), v = measure(o, m, dt), walking = v > .45;
- const rate = walking ? v / GAIT : 1;
- m.clock += dt * rate;
- // Footfalls: two per authored cycle (0.557 s of gait clock).
- if (walking) {m.step += dt * rate * 2 / .557; if (m.step >= 1) {m.step -= 1; m.steps++}} else m.step = .5;
+ const m = state(o), v = measure(o, m, dt), moving = v > .35;
+ const G = gait(max(v, .8));
+ // Gait blend: legs ease between standing and striding instead of snapping.
+ m.g = (m.g ?? 0) + ((moving ? 1 : 0) - (m.g ?? 0)) * min(1, dt * 7);
+ const walking = m.g > .5;
+ if (moving) m.cycles = (m.cycles || 0) + dt * v / G.S;
+ const cyc = m.cycles || 0;
+ // Footfalls: one per half cycle while moving.
+ const fall = Math.floor(cyc * 2 + .25);
+ if (moving && fall !== m.fall) {m.steps++}
+ m.fall = fall;
+ // The authored tick keeps its idle, occupations and upper-body sway; its
+ // clock is the gait phase while walking, so the hip bob and twist match the feet.
+ m.clock = walking ? cyc * .557 : m.clock + dt;
  o.userData.tick?.(m.clock, walking);
+ const R0 = m.rig;
+ if (R0 && !o.name.startsWith('sit') && R0.sides.every(s => s.thigh && s.shin && s.foot)) legs(R0, G, cyc, m.g, walking);
  const R = m.rig; if (!R) return m;
  const {body, head, cape, sides} = R;
- const sprint = ease((v - 3.7) / 1.4), rest = 1 - ease(v / 1.2);
+ const sprint = ease((v - 3.9) / 1.4), rest = 1 - ease(v / 1.2);
  // Breathing at rest: chest rise and a slow settle.
  body.position.y += .006 * sin(t * 2.2 + m.clock * .1) * rest;
  body.scale.set(1, 1 + .012 * sin(t * 2.2) * rest, 1 + .008 * sin(t * 2.2) * rest);
  if (sprint > 0) {
-  body.rotation.x += .2 * sprint; head && (head.rotation.x -= .12 * sprint);
+  body.rotation.x += .16 * sprint; head && (head.rotation.x -= .1 * sprint);
   if (cape) cape.rotation.x += .3 * sprint;
-  for (const s of sides) {s.upper.rotation.x *= 1 + .6 * sprint; if (s.arm) s.arm.rotation.x -= .6 * sprint}
  }
  const work = cues.channel && !walking ? 1 : 0;
  m.work = (m.work || 0) + (work - (m.work || 0)) * min(1, dt * 6);
@@ -105,12 +165,15 @@ export function creature(o, t, dt, cues = {}) {
  }
  const wind = cues.wind > 0 ? 1 : 0;
  m.wind = (m.wind || 0) + (wind - (m.wind || 0)) * min(1, dt * 10);
- if (m.windWas && !wind) m.lunge = t;
+ if (m.windWas && !wind && !cues.events) m.lunge = t;     // hosts without hit events
  m.windWas = wind;
+ // Trot cadence follows ground speed (about 0.55 m per bound), so a creature
+ // drifting slowly does not bob at full rate and a charge bounds faster.
  const trot = ease(v / 1.5);
+ m.bound = (m.bound || 0) + dt * v / .55 * PI;
  o.rotation.x = -.2 * m.wind + sin(t * 3) * .026 * (1 - trot) - .06 * trot;
- o.rotation.z = m.base.rz + .05 * trot * sin(t * 11);
- o.position.y += .05 * trot * abs(sin(t * 11)) + .01 * sin(t * 2.4);
+ o.rotation.z = m.base.rz + .05 * trot * sin(m.bound);
+ o.position.y += .05 * trot * abs(sin(m.bound)) + .01 * sin(t * 2.4);
  const q = 1 + .025 * sin(t * 2.4) * (1 - m.wind) + .05 * m.wind * sin(t * 22);
  const b = m.base.scale; o.scale.set(b.x * (1 + .04 * m.wind), b.y * (q - .07 * m.wind), b.z * (1 + .04 * m.wind));
  // Lunge after the windup releases, recoil when hit (towards / away from facing).
@@ -129,6 +192,7 @@ export function creature(o, t, dt, cues = {}) {
 }
 export const strike = (o, t) => {state(o).strike = t};
 export const hurt = (o, t) => {state(o).hurt = t};
+export const lunge = (o, t) => {state(o).lunge = t};
 export const defeat = (o, t) => {const m = state(o); if (m.defeat < 0) m.defeat = t};
 export const revive = o => {const m = state(o); m.defeat = -1; m.fallY = undefined; o.rotation.z = m.base?.rz ?? 0; o.visible = true};
 export const footfalls = o => o.userData.motion?.steps || 0;

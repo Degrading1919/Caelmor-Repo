@@ -152,6 +152,39 @@ def shim():
     (W / path.name).write_text(src.replace('using UnityEngine;', 'using Vector3 = System.Numerics.Vector3;'), encoding='utf8')
 
 
+def trunks(locations, routes, clear=.25):
+    """WS2: solid verge tree trunks for host collision, exported from core/verge.js
+    into layout/verge_trunks.json (see FRAMEWORK.md). Trunks that would crowd a
+    quest point, gate, spawn, waypoint or route are dropped, so nothing authored
+    is ever blocked. Each kept trunk is [x, z, blocking radius]."""
+    path = HERE / 'verge_trunks.json'
+    if not path.exists():
+        return []
+    raw = json.loads(path.read_text(encoding='utf8'))['trunks']
+    keep_pts = []
+    for l in locations:
+        keep_pts += list(l['points'].values()) + list(l['gates'].values()) + list(l['respawn'].values())
+        keep_pts += [p for line in l['waypoints'] for p in line]
+        if 'spawn' in l:
+            keep_pts.append(l['spawn'])
+    segs = [(a, b, r['half']) for r in routes for a, b in zip(r['line'], r['line'][1:])]
+
+    def seg_d(p, a, b):
+        ux, uz = b[0] - a[0], b[1] - a[1]
+        L = ux * ux + uz * uz or 1e-6
+        t = max(0.0, min(1.0, ((p[0] - a[0]) * ux + (p[1] - a[1]) * uz) / L))
+        return math.dist(p, (a[0] + ux * t, a[1] + uz * t))
+    out = []
+    for x, z, r in raw:
+        R = r + clear
+        if any(math.dist((x, z), q) < R + 1.5 for q in keep_pts):
+            continue
+        if any(abs(x - a[0]) < 60 and abs(z - a[1]) < 60 and seg_d((x, z), a, b) < half + R + .3 for a, b, half in segs):
+            continue
+        out.append([round(x, 2), round(z, 2), round(R, 2)])
+    return out
+
+
 def write():
     import routes
     shim()
@@ -163,6 +196,9 @@ def write():
         locations.append(convert(loc))
     net = routes.network(ctx, {l['id']: l for l in locations})
     world = dict(frame=dict(K=K, datum=DATUM), grid=heights(), routes=net['routes'], rivers=net['rivers'], locations=locations)
+    if net.get('open'):
+        world['open'] = net['open']
+        world['open']['trunks'] = trunks(locations, net['routes'])
     text = json.dumps(world, separators=(',', ':'))
     (W / 'world.json').write_text(text, encoding='utf8')
     print('World: ' + '; '.join(f"{r['id']} {length(r['line']):.0f} m" for r in net['routes'])

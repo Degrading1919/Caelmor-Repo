@@ -42,3 +42,7 @@ Sources: runescape.wiki Transcript:Tutorial_Island (rev. 37328871, read in full)
 3. Characters (cloth cape, better grain sacks, NPC models), animation (gait matched to speed, no teleporting or sticking), NPC roaming boxes, refinement of interactive props, Brookhollow brightness, audio (sparser footsteps, less repetition).
 4. Whisperflow Landing and The True Line as onboarding at Tutorial Island depth through the Landing's own people: a reusable instruction system (titled hint panel, tracker, hint arrow, progressive tab reveal, conditional dialogue, failure recovery, skip with confirmation), ending in Maelin's crossing cutscene.
 5. Fresh blind playtests by reviewers who have not seen the implementation, with iterative fixes.
+
+## 4. Checks before building the Landing closure (from the RuneScape gap audit, 23 Dec 2026; not ruled)
+
+The project's RuneScape gap audit (`reports/Caelmor_RuneScape_Gap_Audit.md` in project files) reports two discovery moments and some Act I and MQ2 scenes set at Whisperflow Landing after The True Line. The closure in workstream 4 must reopen the Landing for each of them, not only for MQ12, or bring the conflict to the Director. It also notes fixed 100 health, flat player damage of 6, level 2 at 2,224 XP against 654 XP available in the three towns, regional enemy documents that let stepping away end contact, and 19 quest triggers that need dusk, dawn or night. None is ruled; prototype values that depend on them stay provisional and easy to change.

@@ -141,6 +141,7 @@ static class World
             if(r.TryGetProperty("gate",out var g))route.Gate=new Gate{Flag=g.GetProperty("flag").GetString()!,Notice=g.GetProperty("notice").GetString()!,Box=F(g.GetProperty("box"))};
             route.Index();Routes.Add(route);
         }
+        LoadOpen(w);
         foreach(var l in w.GetProperty("locations").EnumerateArray()){
             var f=l.GetProperty("frame");float a=f.GetProperty("angle").GetSingle();
             var loc=new Location{Id=l.GetProperty("id").GetString()!,Name=l.GetProperty("name").GetString()!,Ox=f.GetProperty("origin")[0].GetSingle(),Oz=f.GetProperty("origin")[1].GetSingle(),
@@ -167,6 +168,73 @@ static class World
             }
             Locations.Add(loc);
         }
+    }
+    // ---- WS2 open land ---------------------------------------------------
+    // Corridors beside the roads where the ground itself is walkable, except
+    // water (with a dry margin), keep-out polygons (the Landing's river reach and
+    // near bank, so the ferry stays the only crossing) and steep slopes.
+    public static readonly List<Route> OpenCorridors=new();
+    public static readonly List<(float x,float z)[]> KeepOut=new();
+    public static float OpenWaterMargin=1.2f,OpenMaxSlope=.7f;
+    static float[]? heights;static int hRows,hCols,hRow0,hCol0;static float hStep=8,K=MathF.Sqrt(.5f);
+    public static int OpenSamples,OpenWater,OpenSteep,OpenKept;
+    static float H(int c,int r){c=Math.Clamp(c,0,hCols-1);r=Math.Clamp(r,0,hRows-1);return heights![c+r*hCols];}
+    // Regional height gradient magnitude (metres per metre) from world.bin, bilinear.
+    public static float Slope(float x,float z){
+        if(heights==null)return 0;
+        float e=2342+(x+z)*K,n=282+(x-z)*K;
+        float c=e/hStep-hCol0,r=n/hStep-hRow0;
+        if(c<0||r<0||c>hCols-1||r>hRows-1)return 0;
+        int i=(int)c,j=(int)r;float s=c-i,t=r-j;
+        float h00=H(i,j),h10=H(i+1,j),h01=H(i,j+1),h11=H(i+1,j+1);
+        float de=((h10-h00)*(1-t)+(h11-h01)*t)/hStep,dn=((h01-h00)*(1-s)+(h11-h10)*s)/hStep;
+        return MathF.Sqrt(de*de+dn*dn);
+    }
+    static bool InPoly((float x,float z)[] poly,float x,float z){
+        bool inside=false;
+        for(int i=0,j=poly.Length-1;i<poly.Length;j=i++){
+            var (xi,zi)=poly[i];var (xj,zj)=poly[j];
+            if((zi>z)!=(zj>z)&&x<(xj-xi)*(z-zi)/(zj-zi)+xi)inside=!inside;
+        }
+        return inside;
+    }
+    // WS2: solid verge tree trunks (radius already includes clearance), 2 m hash.
+    const float TrunkCell=2;public static int Trunks;
+    static readonly Dictionary<long,List<(float x,float z,float r)>> trunkHash=new();
+    public static bool Trunk(float x,float z){
+        if(!trunkHash.TryGetValue(((long)(int)MathF.Floor(x/TrunkCell)<<32)^(uint)(int)MathF.Floor(z/TrunkCell),out var l))return false;
+        foreach(var (a,b,r) in l)if((x-a)*(x-a)+(z-b)*(z-b)<=r*r)return true;
+        return false;
+    }
+    public static bool Open(float x,float z){
+        bool any=false;foreach(var c in OpenCorridors)if(c.Contains(x,z)){any=true;break;}
+        if(!any)return false;
+        OpenSamples++;
+        foreach(var k in KeepOut)if(InPoly(k,x,z)){OpenKept++;return false;}
+        foreach(var r in Rivers)if(r.Clearance(x,z)<OpenWaterMargin){OpenWater++;return false;}
+        if(Slope(x,z)>OpenMaxSlope){OpenSteep++;return false;}
+        return true;
+    }
+    static void LoadOpen(JsonElement w){
+        if(!w.TryGetProperty("open",out var o))return;
+        foreach(var c in o.GetProperty("corridors").EnumerateArray()){
+            var r=new Route{Id=c.GetProperty("id").GetString()!,Kind="open",Line=c.GetProperty("line").EnumerateArray().Select(P).ToArray(),Half=c.GetProperty("half").GetSingle()};
+            r.Index();OpenCorridors.Add(r);
+        }
+        foreach(var k in o.GetProperty("keepout").EnumerateArray())KeepOut.Add(k.EnumerateArray().Select(P).ToArray());
+        if(o.TryGetProperty("trunks",out var tr))foreach(var t in tr.EnumerateArray()){
+            float x=t[0].GetSingle(),z=t[1].GetSingle(),r=t[2].GetSingle();
+            for(int i=(int)MathF.Floor((x-r)/TrunkCell);i<=(int)MathF.Floor((x+r)/TrunkCell);i++)
+            for(int j=(int)MathF.Floor((z-r)/TrunkCell);j<=(int)MathF.Floor((z+r)/TrunkCell);j++){
+                long k=((long)i<<32)^(uint)j;if(!trunkHash.TryGetValue(k,out var l))trunkHash[k]=l=new();l.Add((x,z,r));
+            }
+            Trunks++;
+        }
+        if(o.TryGetProperty("waterMargin",out var wm))OpenWaterMargin=wm.GetSingle();
+        if(o.TryGetProperty("maxSlope",out var ms))OpenMaxSlope=ms.GetSingle();
+        var g=w.GetProperty("grid");hRows=g.GetProperty("rows").GetInt32();hCols=g.GetProperty("cols").GetInt32();hRow0=g.GetProperty("row0").GetInt32();hCol0=g.GetProperty("col0").GetInt32();hStep=g.GetProperty("step").GetSingle();
+        var bin=Path.Combine(Work,"world.bin");
+        if(File.Exists(bin)){var b=File.ReadAllBytes(bin);if(b.Length==hRows*hCols*4){heights=new float[hRows*hCols];Buffer.BlockCopy(b,0,heights,0,b.Length);}}
     }
     public static Location? At(float x,float z){foreach(var l in Locations)if(l.Contains(x,z))return l;return null;}
 }

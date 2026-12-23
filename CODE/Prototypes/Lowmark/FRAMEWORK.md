@@ -21,6 +21,17 @@ or `layout/` names a location.
    host and the client both read that file. `./tools/build.ps1` also compiles
    the host.
 
+**Open land and solid trees (WS2).** `world.json` `open` makes the land beside
+the far-bank roads walkable for the host (minus water, steep ground and the
+Landing river keep-out) and lists solid tree trunks. The trunks come from
+`layout/verge_trunks.json`, an export of the client's `core/verge.js`
+placements. `layout/build.py` drops any trunk near a quest point, gate, spawn,
+waypoint or route, and adds 0.25 m of clearance. Regenerate the export whenever
+`core/verge.js`, the roads or the rivers change. With a host running, run
+`TRIAL_RUN=test LOWMARK_PORT=<port> ID=<guid> node tools/trunks.mjs` (writes
+`layout/verge_trunks.json`; it runs `core/verge.js` in its trunks-only mode,
+the same draws the client makes, so the same trees) and then `py layout/build.py`.
+
 ## Client contract (`location.js`)
 
 `ctx` gives: `def` (the layout record), `frame` (`world(u,v)`, `local(x,z)`,

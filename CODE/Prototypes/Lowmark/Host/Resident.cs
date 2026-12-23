@@ -28,6 +28,27 @@ sealed class Resident
     public record Checkpoint(Guid owner,string layout,float x,float z,GameplaySave state){
         public Presentation.Profile? profile{get;init;}
         public string?[]? slots{get;init;}
+        // WS2 (additive): run energy and the two movement/combat settings.
+        public float? energy{get;init;}
+        public bool? run{get;init;}
+        public bool? retaliate{get;init;}
+    }
+    // ---- WS2 run energy and combat state ----------------------------------
+    // Run energy 0-100 (Phase 1.3 §1, amended 23 Dec 2026): drains only on ticks
+    // the player moves while running, refills while walking or standing, run
+    // switches off at zero, walking is never blocked. PROVISIONAL values.
+    public const float EnergyMax=100,DrainPerTick=100f/900,RegenPerTick=100f/600,LoadDrain=1.5f;
+    public float Energy=EnergyMax;
+    public bool Run,Retaliate=true;
+    public int Fighting=-1;
+    public int AttackWait;
+    (float x,float z) fightGoal;long replanAt;
+    public (float x,float z)? Dst;
+    public bool Idle=>Fighting<0&&!Moving&&!pending.HasValue&&Game.ChannelRemaining==0&&Talking<0;
+    // Auto-retaliate: an attacked idle player fights back (setting on by default).
+    public void Attacked(int enemy){
+        if(!Retaliate||!Idle||!CanFight(enemy))return;
+        Fighting=enemy;approach=Index(D.enemies[enemy].target);AttackWait=0;
     }
     Checkpoint? initial;
     public Presentation.Profile? Profile;
@@ -89,10 +110,13 @@ sealed class Resident
             for(int i=0;i<s.Length;i++)if(s[i]!=null&&Array.IndexOf(s,s[i])<i)s[i]=null;
             slots=s;
         }
+        if(initial.energy is float en&&float.IsFinite(en))Energy=Math.Clamp(en,0,EnergyMax);
+        if(initial.run is bool rn)Run=rn&&Energy>0;
+        if(initial.retaliate is bool rt)Retaliate=rt;
         initial=null;SyncSlots();
     }
     // Serialise on the world thread; the writer publishes and validates off it.
-    public string Capture(long tick){Saved=tick;SaveRequested=false;SyncSlots();return JsonSerializer.Serialize(new Checkpoint(Id,Layout,X,Z,Game.Capture()){profile=Profile,slots=(string?[])slots.Clone()},Json);}
+    public string Capture(long tick){Saved=tick;SaveRequested=false;SyncSlots();return JsonSerializer.Serialize(new Checkpoint(Id,Layout,X,Z,Game.Capture()){profile=Profile,slots=(string?[])slots.Clone(),energy=MathF.Round(Energy,2),run=Run,retaliate=Retaliate},Json);}
     public void Validate(string text){var s=Parse(text)!;if(s.owner!=Id||s.layout!=Layout)throw new InvalidDataException();Game.ValidateSave(s.state);}
 
     Queue<(float x,float z)> path=new();
@@ -100,12 +124,12 @@ sealed class Resident
     int approach=-1;
     // Path planning is deferred to Prepare and shares a per-tick budget, so a crowd
     // that clicks at once spreads its A* over a few ticks instead of one.
-    (float x,float z)? plan;
+    (float x,float z)? plan;int retries;
     public static readonly System.Diagnostics.Stopwatch Budget=new();
     public const double BudgetMs=12;
     public static int Deferred;
     public bool Moving=>path.Count!=0||plan.HasValue;
-    public bool Sprinting;
+    public bool Running=>Run&&Energy>0;
     bool Visible(int i){var p=Game.CurrentTargetPosition(i);return Nav.Sight(X,Z,p.X,p.Z);}
     Gate? Shut(Queue<(float x,float z)> route){
         foreach(var r in World.Routes){
@@ -122,14 +146,19 @@ sealed class Resident
     public void Intent(int type,int a,int b){
         // Sprint is a held state (production SprintCommand): it changes speed and
         // never clears the current route or action.
-        if(type==8){Sprinting=a==1;return;}
+        // WS2: 8 is now the run toggle (persisted); 10 the auto-retaliate setting.
+        if(type==8){Run=a==1&&Energy>0;return;}
+        if(type==10){Retaliate=a==1;return;}
         Notice="";
         if(type==6){SaveRequested=true;return;}
         pending=null;approach=-1;path.Clear();
-        plan=null;
+        plan=null;Dst=null;Fighting=-1;retries=0;
         if(type==1){plan=(a/1000f,b/1000f);return;}
         // 9: walk to a target and stop at reach (Talk-to), with no action.
         if(type==9){approach=a;var at=Game.CurrentTargetPosition(a);plan=(at.X,at.Z);if(b==1)Notice=D.targets[a].name+" has nothing to say right now.";return;}
+        // WS2: attacking locks on in the host (Encounters); the session's own
+        // anchored melee is never asked to attack.
+        if(type==3){Game.ClearTransient();Fighting=a;AttackWait=Math.Max(0,AttackWait);approach=Index(D.enemies[a].target);var at=Game.CurrentTargetPosition(approach);plan=(at.X,at.Z);fightGoal=plan.Value;return;}
         var kind=type switch{3=>GameplayRequestKind.Attack,4=>GameplayRequestKind.Cancel,5=>GameplayRequestKind.Consume,_=>GameplayRequestKind.Action};
         pending=new GameplayRequest(kind,a);
         if(type!=2&&type!=3)return;
@@ -141,21 +170,44 @@ sealed class Resident
         if(plan is not {} goal)return;
         if(Budget.Elapsed.TotalMilliseconds>BudgetMs){Deferred++;return;}
         plan=null;
-        path=Nav.Path(X,Z,goal.x,goal.z);
-        if(Shut(path) is {} gate){path.Clear();pending=null;approach=-1;Notice=gate.Notice;return;}
-        if(path.Count==0&&approach<0&&Dist(goal.x,goal.z)>.3f)Notice="Blocked · choose open ground";
+        var g=goal;
+        // WS2: a click on blocked ground walks to the nearest walkable point.
+        if(approach<0){
+            if(Nav.Snap(g.x,g.z) is not {} snapped){Dst=null;Notice="Nothing walkable there";return;}
+            g=snapped;
+        }
+        path=Nav.Path(X,Z,g.x,g.z);
+        // A search cut by the time budget (cold collision tiles) is retried on later
+        // ticks: the tiles it loaded stay cached, so each retry gets further.
+        if(path.Count==0&&Nav.LastTimedOut&&retries<8){retries++;plan=goal;Deferred++;return;}
+        retries=0;
+        if(path.Count==0&&approach<0&&Dist(g.x,g.z)>.3f){
+            // Nearest point unreachable (e.g. across water): fall back along the
+            // click line towards the player, a bounded number of tries.
+            float L=Dist(goal.x,goal.z);int tries=0;
+            for(float d=1;d<L&&tries<3&&path.Count==0&&Budget.Elapsed.TotalMilliseconds<BudgetMs;d+=MathF.Max(1,L/6)){
+                float t=d/L,cx=goal.x+(X-goal.x)*t,cz=goal.z+(Z-goal.z)*t;
+                if(!Nav.Legal(cx,cz))continue;
+                tries++;path=Nav.Path(X,Z,cx,cz);if(path.Count>0)g=(cx,cz);
+            }
+        }
+        if(Shut(path) is {} gate){path.Clear();pending=null;approach=-1;Fighting=-1;Dst=null;Notice=gate.Notice;return;}
+        if(path.Count==0&&approach<0&&Dist(g.x,g.z)>.3f)Notice="Cannot reach there";
+        Dst=path.Count>0?path.Last():null;
     }
     public void Prepare(long tick){
         // Production PlayableHost speeds: walk 3 m/s, sprint 5.5 m/s while the
         // player holds sprint. The flock warns only on a sprinting approach, so
         // sprint is reported exactly as the player chose it.
         float x0=X,z0=Z;
+        Pursue(tick);
         Plan();
-        float stride=Sprinting?.55f:.3f,remaining=stride;
+        bool running=Running;
+        float stride=running?.55f:.3f,remaining=stride;
         while(remaining>.00001f&&path.TryPeek(out var p)){
             if(approach>=0){
                 var point=Game.CurrentTargetPosition(approach);
-                float reach=pending?.Kind==GameplayRequestKind.Attack?1.48f:1.15f;
+                float reach=Fighting>=0?Encounters.PlayerStop(Fighting):1.15f;
                 var gap=Dist(point.X,point.Z);
                 if(gap<=reach+remaining+.001f&&Visible(approach)){
                     if(gap<=reach+.001f){path.Clear();break;}
@@ -166,14 +218,32 @@ sealed class Resident
             if(distance<=remaining){X=p.x;Z=p.z;path.Dequeue();remaining-=distance;}
             else{X+=(p.x-X)*remaining/distance;Z+=(p.z-Z)*remaining/distance;remaining=0;}
         }
+        bool moved=remaining<stride-.00001f;
+        // Run energy: drain while actually running (more with a carried load), refill otherwise.
+        if(running&&moved){Energy-=DrainPerTick*(Game.Carry.Length>0?LoadDrain:1);if(Energy<=0){Energy=0;Run=false;}}
+        else Energy=MathF.Min(EnergyMax,Energy+RegenPerTick);
+        if(!Moving&&Dst.HasValue&&approach<0)Dst=null;
         GameplayRequest[]? requests=null;
         if(!Moving&&pending.HasValue&&!plan.HasValue){requests=new[]{pending.Value};if(pending.Value.Kind==GameplayRequestKind.Action)Asked=pending.Value.Index;pending=null;approach=-1;}
         Encounters.Before(this);
-        Game.PrepareTick(tick,X,Z,requests,Visible,Sprinting&&remaining<stride);
-        Encounters.After(this);
+        Game.PrepareTick(tick,X,Z,requests,Visible,running&&moved);
+        if(Game.PendingRespawn){Fighting=-1;Dst=null;}
+        else Encounters.Strike(this,tick,Visible);
+
         if(Game.PendingRespawn){X=Game.PendingRespawnX;Z=Game.PendingRespawnZ;path.Clear();pending=null;}
         else if(Nav.Sight(X,Z,X+Game.PendingPushX,Z+Game.PendingPushZ)){X+=Game.PendingPushX;Z+=Game.PendingPushZ;}
         if(!Nav.Legal(X,Z))throw new InvalidOperationException($"illegal position {X:F2},{Z:F2} from {x0:F2},{z0:F2} respawn={Game.PendingRespawn} push={Game.PendingPushX:F2},{Game.PendingPushZ:F2} path={path.Count}");
+    }
+    // WS2 lock-on: follow the enemy as it moves; stop inside reach; re-plan when
+    // it has moved more than a metre from the last goal (at most every 3 ticks).
+    void Pursue(long tick){
+        if(Fighting<0)return;
+        if(!CanFight(Fighting)){Fighting=-1;if(pending==null){approach=-1;path.Clear();plan=null;Dst=null;}return;}
+        int ti=Index(D.enemies[Fighting].target);approach=ti;
+        var at=Game.CurrentTargetPosition(ti);
+        if(Dist(at.X,at.Z)<=Encounters.PlayerStop(Fighting)+.001f&&Visible(ti)){path.Clear();plan=null;Dst=null;return;}
+        float moved=MathF.Sqrt((at.X-fightGoal.x)*(at.X-fightGoal.x)+(at.Z-fightGoal.z)*(at.Z-fightGoal.z));
+        if(!plan.HasValue&&(path.Count==0||moved>1f)&&tick>=replanAt){plan=(at.X,at.Z);fightGoal=plan.Value;replanAt=tick+3;}
     }
     public bool CanFight(int i){
         var e=D.enemies[i];
@@ -218,7 +288,8 @@ sealed class Resident
     // WS1 view additions (.work/ws1/contract.md section 4).
     public void Extra(Dictionary<string,object?> v){
         var g=Game;SyncSlots();Speech();
-        v["me"]=new{name=Profile?.name??"",look=Profile?.look??Presentation.DefaultLook,create=Profile==null,cb=Presentation.CombatLevel(g)};
+        v["me"]=new{name=Profile?.name??"",look=Profile?.look??Presentation.DefaultLook,create=Profile==null,cb=Presentation.CombatLevel(g),
+            run=Run,energy=(int)MathF.Floor(Energy),retaliate=Retaliate,fighting=Fighting>=0?D.enemies[Fighting].id:""};
         v["skills"]=D.skills.Select((k,i)=>{int n=g.NextThreshold(i);return new{k.id,level=g.Level(i),xp=g.Xp(i),next=n<0?(int?)null:n};}).ToArray();
         v["bag"]=slots.Select(id=>id==null?null:(object)new{id,count=g.Quantity(id)}).ToArray();
         v["gear"]=new Dictionary<string,string>();
@@ -268,7 +339,7 @@ sealed class Resident
             int i=Array.FindIndex(D.enemies,e=>e.target==t.id);
             if(i>=0&&!CanFight(i))continue;
             var e=i<0?null:Encounters.View(this,i);
-            yield return new{t.id,t.name,t.kind,x=MathF.Round(pos.X,2),z=MathF.Round(pos.Z,2),hp=e?.health,wind=e?.windup,lvl=i<0?(int?)null:Presentation.EnemyLevel(D.enemies[i]),opts=Options(ti)};
+            yield return new{t.id,t.name,t.kind,x=MathF.Round(pos.X,2),z=MathF.Round(pos.Z,2),hp=e?.health,max=i<0?(int?)null:D.enemies[i].health,wind=e?.windup,lvl=i<0?(int?)null:Presentation.EnemyLevel(D.enemies[i]),opts=Options(ti)};
         }
     }
 }

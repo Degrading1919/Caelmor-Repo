@@ -9,7 +9,7 @@ import {minimap, NORTH_YAW} from './minimap.js';
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'})[c]);
 const fmt = n => Number(n).toLocaleString('en-GB');
 const CONTROLS = [['Left-click', 'Walk, or the first option on a person, object or enemy'], ['Right-click', 'All options: Walk here, Examine, Cancel'], ['Right-drag', 'Turn the camera'],
- ['Wheel', 'Zoom'], ['Shift (hold)', 'Run while held'], ['Run orb', 'Run on or off'], ['Compass', 'Face north'], ['E', 'First option on the nearest thing'], ['Escape', 'Stop, or close a window'], ['Space · 1-9', 'Continue · choose in dialogue'], ['H · M', 'Hide the interface · sound']];
+ ['Wheel', 'Zoom'], ['Shift (hold)', 'Run while held'], ['Run orb', 'Run on or off (shows run energy)'], ['Compass', 'Face north'], ['E', 'First option on the nearest thing'], ['Escape', 'Stop, or close a window'], ['Space · 1-9', 'Continue · choose in dialogue'], ['H · M', 'Hide the interface · sound']];
 
 export function hud(o) {
  const {root, send, audio, debug} = o;
@@ -28,16 +28,16 @@ export function hud(o) {
  const $ = s => root.querySelector(s);
  const pane = $('#pane'), tabs = $('#tabs'), log = $('#chat .log'), hover = $('#hovertext'), ctx = $('#ctx'), qwin = $('#qwin');
  const hpOrb = $('.orb.hp'), runOrb = $('.orb.run');
- let prevTab = null, cat = null, view = null, j = null, tab = 'inventory', hpMax = 0, run = false, lastBag = '', lastSkills = '', lastQuests = '', drag = null;
+ let prevTab = null, cat = null, view = null, j = null, tab = 'inventory', hpMax = 0, run = false, retaliate = true, hpNow = null, lastBag = '', lastSkills = '', lastQuests = '', drag = null;
  // ---- Tabs ----
- const TABS = [['skills', 'Skills'], ['quests', 'Quests'], ['inventory', 'Inventory'], ['equipment', 'Worn equipment'], ['settings', 'Settings']];
+ const TABS = [['combat', 'Combat options'], ['skills', 'Skills'], ['quests', 'Quests'], ['inventory', 'Inventory'], ['equipment', 'Worn equipment'], ['settings', 'Settings']];
  for (const [id, label] of TABS) {
   const b = document.createElement('button'); b.innerHTML = TAB[id]; b.title = label; b.setAttribute('role', 'tab'); b.setAttribute('aria-label', label); b.dataset.tab = id;
   b.onclick = () => {audio?.cue('click'); show(id)}; tabs.append(b);
  }
  function show(id) {tab = id; for (const b of tabs.children) b.setAttribute('aria-selected', b.dataset.tab === id); render(true)}
  function render(force) {
-  if (tab === 'inventory') inventory(force); else if (tab === 'equipment') equipment(); else if (tab === 'skills') skills(force); else if (tab === 'quests') quests(force); else settings();
+  if (tab === 'combat') combat(); else if (tab === 'inventory') inventory(force); else if (tab === 'equipment') equipment(); else if (tab === 'skills') skills(force); else if (tab === 'quests') quests(force); else settings();
  }
  const items = () => cat?.items || {};
  const itemName = id => items()[id]?.name || j?.bag?.find(b => b.id === id)?.name || id;
@@ -164,6 +164,23 @@ export function hud(o) {
   page.innerHTML = h.join(''); qwin.hidden = false; qwin.querySelector('header button').focus({preventScroll: true});
  }
  qwin.querySelector('header button').onclick = () => {qwin.hidden = true};
+ // Combat options: weapon, combat level and the auto-retaliate toggle (the
+ // pre-EoC combat tab; one unarmed style until weapons and styles exist).
+ let lastCombat = '';
+ function combat() {
+  const key = [retaliate, view?.me?.cb, view?.me?.fighting].join('|');
+  if (tab !== 'combat' || key === lastCombat && pane.querySelector('.combat')) return; lastCombat = key;
+  const c = document.createElement('div'); c.className = 'set combat';
+  const who = document.createElement('div'); who.className = 'row'; who.innerHTML = '<span>Unarmed</span><span>Combat level: <b>' + (view?.me?.cb ?? '–') + '</b></span>';
+  const style = document.createElement('p'); style.className = 'note'; style.textContent = 'Fists and whatever comes to hand. Weapons and fighting styles arrive with the equipment system.';
+  const ar = document.createElement('button'); ar.className = 'ui-btn retaliate' + (retaliate ? ' on' : ''); ar.setAttribute('aria-pressed', retaliate);
+  ar.innerHTML = 'Auto retaliate<br><small>' + (retaliate ? 'On' : 'Off') + '</small>';
+  ar.onclick = () => {audio?.cue('click'); api.setRetaliate(!retaliate); o.onRetaliate?.(retaliate)};
+  const help = document.createElement('p'); help.className = 'note'; help.textContent = retaliate ? 'When something attacks you, you turn and fight back.' : 'When something attacks you, you stand your ground and do not fight back.';
+  c.append(Object.assign(document.createElement('h3'), {textContent: 'Combat options'}), who, style, ar, help);
+  if (view?.me?.fighting) {const f = document.createElement('p'); f.className = 'note'; f.textContent = 'Fighting: ' + (cat?.targets?.[view.me.fighting]?.name || view.me.fighting) + '.'; c.append(f)}
+  pane.replaceChildren(c);
+ }
  function settings() {
   const s = document.createElement('div'); s.className = 'set';
   const sound = document.createElement('button'); sound.className = 'ui-btn';
@@ -171,10 +188,11 @@ export function hud(o) {
   sound.onclick = () => {audio?.start(); audio?.toggle(); label(); o.onSound?.()}; label();
   const row = document.createElement('div'); row.className = 'row'; row.append('Sound', sound);
   const runRow = document.createElement('div'); runRow.className = 'row'; const rb = document.createElement('button'); rb.className = 'ui-btn'; rb.textContent = run ? 'Run' : 'Walk'; rb.onclick = () => {api.setRun(!run); rb.textContent = run ? 'Run' : 'Walk'}; runRow.append('Movement', rb);
+  const arRow = document.createElement('div'); arRow.className = 'row'; const arb = document.createElement('button'); arb.className = 'ui-btn'; arb.textContent = retaliate ? 'On' : 'Off'; arb.onclick = () => {api.setRetaliate(!retaliate); o.onRetaliate?.(retaliate); arb.textContent = retaliate ? 'On' : 'Off'}; arRow.append('Auto retaliate', arb);
   const dl = document.createElement('dl'); dl.innerHTML = CONTROLS.map(([k, v]) => '<dt>' + esc(k) + '</dt><dd>' + esc(v) + '</dd>').join('');
   const out = document.createElement('button'); out.className = 'ui-btn'; out.textContent = 'Log out'; out.onclick = () => o.onLogout?.();
   const outRow = document.createElement('div'); outRow.className = 'row'; outRow.append('Leave the vale', out);
-  s.append(Object.assign(document.createElement('h3'), {textContent: 'Settings'}), row, runRow, outRow, Object.assign(document.createElement('h3'), {textContent: 'Controls'}), dl);
+  s.append(Object.assign(document.createElement('h3'), {textContent: 'Settings'}), row, runRow, arRow, outRow, Object.assign(document.createElement('h3'), {textContent: 'Controls'}), dl);
   if (debug && j) {
    const d = document.createElement('div'); d.className = 'dbg';
    d.append('Debug actions:');
@@ -217,8 +235,8 @@ export function hud(o) {
  const lines = [];
  // ---- Orbs ----
  runOrb.onclick = () => {audio?.start(); api.setRun(!run); audio?.cue('click')};
- // ---- Overhead health: up to four engaged enemies ----
- const bars = Array.from({length: 4}, () => {const d = document.createElement('div'); d.className = 'ohp'; d.innerHTML = '<i></i>'; root.prepend(d); return d});
+ // ---- Overhead health: every combatant hurt or fighting (up to eight) ----
+ const bars = Array.from({length: 8}, () => {const d = document.createElement('div'); d.className = 'ohp'; d.innerHTML = '<i></i>'; root.prepend(d); return d});
  const maxHp = new Map();
  // ---- Minimap ----
  const map = minimap({renderer: o.renderer, scene: o.scene, world: o.world, places: o.places, clip: o.clip, hide: o.hideForMap, busy: o.busy,
@@ -231,7 +249,10 @@ export function hud(o) {
   refresh() {render(true)},
   showTab: show,
   toggleSettings() {if (tab === 'settings') show(prevTab || 'inventory'); else {prevTab = tab; show('settings')}},
-  setRun(on) {run = on; runOrb.classList.toggle('on', on); runOrb.setAttribute('aria-pressed', on); o.onRun?.(on)},
+  // silent: the host reported the state; nothing to send back.
+  setRun(on, silent) {run = on; runOrb.classList.toggle('on', on); runOrb.setAttribute('aria-pressed', on); runOrb.title = 'Run ' + (on ? 'on' : 'off') + ' (click to toggle)'; if (!silent) o.onRun?.(on)},
+  get retaliate() {return retaliate},
+  setRetaliate(on) {retaliate = on; lastCombat = ''; if (tab === 'combat') combat()},
   closeWindows() {const any = !qwin.hidden || !ctx.hidden; qwin.hidden = true; closeMenu(); return any},
   chat(text, cls = 'game') {
    if (!text) return;
@@ -247,13 +268,15 @@ export function hud(o) {
    cat = d.cat; view = d.view; j = d.j;
    if (j && j.hp > hpMax) hpMax = j.hp;
    if (view?.me?.hpMax) hpMax = view.me.hpMax;
+   if (view?.me?.retaliate !== undefined && view.me.retaliate !== retaliate) api.setRetaliate(view.me.retaliate);
    render(false);
    if (!qwin.hidden) {const t = qwin.querySelector('header b').textContent, q = questList().find(x => x.name === t); if (q) journal(q.id)}
   },
   // Per frame: orbs, overheads and the minimap.
   frame(t, dt, s) {
-   if (j) {
-    const n = j.hp, f = hpMax ? n / hpMax : 1;
+   if (s.hp) {hpNow = s.hp[0]; if (s.hp[1]) hpMax = s.hp[1]}
+   if (j || hpNow != null) {
+    const n = hpNow ?? j.hp, f = hpMax ? n / hpMax : 1;
     hpOrb.querySelector('.num').textContent = n; hpOrb.querySelector('.num').style.color = f > .6 ? '#9ee07a' : f > .3 ? '#f2d64b' : '#ff6a4a';
     hpOrb.querySelector('.fill').style.height = (100 * f).toFixed(0) + '%';
    }
@@ -262,12 +285,11 @@ export function hud(o) {
    runOrb.querySelector('.fill').style.height = (energy == null ? 100 : energy) + '%';
    $('#chat .bar em').textContent = s.status || '';
    let used = 0;
-   for (const e of s.enemies || []) {
+   for (const e of s.bars || []) {
     if (used >= bars.length) break;
-    const m = Math.max(maxHp.get(e.id) || 0, e.hp); maxHp.set(e.id, m);
-    if (!(e.hp < m) && !e.engaged) continue;
+    const m = Math.max(e.max || 0, maxHp.get(e.id) || 0, e.hp); maxHp.set(e.id, m);
     const p = s.project(e.x, e.y, e.z); if (!p) continue;
-    const b = bars[used++]; b.style.display = 'block'; b.style.left = p[0] + 'px'; b.style.top = p[1] + 'px'; b.firstChild.style.width = (100 * e.hp / m).toFixed(0) + '%';
+    const b = bars[used++]; b.style.display = 'block'; b.style.left = p[0] + 'px'; b.style.top = p[1] + 'px'; b.firstChild.style.width = (100 * Math.max(0, e.hp) / (m || 1)).toFixed(0) + '%';
    }
    for (let i = used; i < bars.length; i++) bars[i].style.display = 'none';
    map.update(t, dt, s);

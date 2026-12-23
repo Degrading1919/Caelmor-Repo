@@ -20,8 +20,12 @@ static class Nav
     static bool Sample(float x,float z){
         foreach(var l in World.Locations){var s=l.Sample(x,z);if(s.HasValue&&(s.Value||l.Mask!=null))return s.Value;}
         foreach(var l in World.Locations)if(l.Mask==null){var s=l.Sample(x,z);if(s.HasValue)return s.Value;}
+        // WS2: solid tree trunks outside locations (layout keeps them clear of roads and quest points).
+        if(World.Trunk(x,z))return false;
         foreach(var r in World.Routes)if(r.Contains(x,z))return true;
-        return false;
+        // WS2: open land beside the roads (fields and woods), minus water, steep
+        // ground and keep-out areas. Locations and routes above still decide first.
+        return World.Open(x,z);
     }
     static ulong[] Load(int id){
         if(tiles.TryGetValue(id,out var rows))return rows;
@@ -64,6 +68,19 @@ static class Nav
             if(distance<(r+.5f)*(r+.5f)*.04f)return Point(best);
         }
         throw new InvalidDataException($"No walkable sample near {x}, {z}");
+    }
+    // WS2: the walkable point nearest a click, within about 16 m; null if none.
+    public static (float x,float z)? Snap(float x,float z){
+        if(Legal(x,z))return (x,z);
+        try{return Nearest(x,z);}catch(InvalidDataException){return null;}
+    }
+    // WS2: a short local route for enemies (no road graph), node and time bounded.
+    public static Queue<(float x,float z)> Local(float x,float z,float a,float b,int budget=2500,double ms=4){
+        var q=new Queue<(float x,float z)>();
+        if(!Legal(x,z)||!Legal(a,b))return q;
+        deadline=System.Diagnostics.Stopwatch.GetTimestamp()+(long)(ms*System.Diagnostics.Stopwatch.Frequency/1000);
+        try{if(!Leg(x,z,a,b,q,budget))q.Clear();}finally{deadline=long.MaxValue;}
+        return q;
     }
     static bool Corner(int a,int b)=>a/Stride==b/Stride||a%Stride==b%Stride||Free(a/Stride*Stride+b%Stride)&&Free(b/Stride*Stride+a%Stride);
     public static bool Sight(float x,float z,float a,float b){
@@ -153,9 +170,19 @@ static class Nav
         return -1;
     }    public static string LastBranch="",WorstPath="";
     public static int Paths;public static double PathMs,WorstPathMs;
-    public static Queue<(float x,float z)> Path(float x,float z,float a,float b){
+    // WS2: every search started by Path stops at a wall-clock budget, so a failed
+    // search (unreachable goal) can never stall the tick. Graph building is exempt.
+    public const double SearchMs=15;
+    static long deadline=long.MaxValue;
+    public static int TimedOut;public static bool LastTimedOut;
+    static bool Late()=>System.Diagnostics.Stopwatch.GetTimestamp()>deadline;
+    public static Queue<(float x,float z)> Path(float x,float z,float a,float b,double budgetMs=SearchMs){
         long t0=System.Diagnostics.Stopwatch.GetTimestamp();
-        var r=PathRaw(x,z,a,b);
+        if(!graphReady)Graph();
+        LastTimedOut=false;
+        deadline=t0+(long)(budgetMs*System.Diagnostics.Stopwatch.Frequency/1000);
+        Queue<(float x,float z)> r;
+        try{r=PathRaw(x,z,a,b);}finally{deadline=long.MaxValue;}
         double ms=System.Diagnostics.Stopwatch.GetElapsedTime(t0).TotalMilliseconds;Paths++;PathMs+=ms;if(ms>WorstPathMs){WorstPathMs=ms;WorstPath=$"{LastBranch} {x:F0},{z:F0}->{a:F0},{b:F0} n={r.Count}";}
         float u=x,v=z;int k=0;
         foreach(var p in r){if(!Sight(u,v,p.x,p.z))Console.Error.WriteLine($"BAD segment {k} via {LastBranch}: {u:F2},{v:F2} -> {p.x:F2},{p.z:F2} (of {r.Count}) from {x:F1},{z:F1} to {a:F1},{b:F1}");(u,v)=p;k++;}
@@ -213,6 +240,7 @@ static class Nav
             int g=explored[i].g;
             if(priority!=Score(i,g))continue;
             if(explored.Count>budget)return false;
+            if((explored.Count&127)==0&&Late()){TimedOut++;LastTimedOut=true;return false;}
             if(i==goal){
                 line.Clear();
                 for(int k=i;k!=start;k=explored[k].parent)line.Push(k);

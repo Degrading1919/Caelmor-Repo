@@ -23,6 +23,9 @@ sealed class Link(Guid id)
     public int Ack,Denied;
     string prior="";long viewTick=-1000;int sx=int.MinValue,sz=int.MinValue;long full=-1000;
     readonly Dictionary<int,(int x,int z)> sent=new();
+    // WS2 replication state.
+    int lastE=-1,lastRn=-1,lastHp=-1;string lastDst="";
+    readonly Dictionary<string,string> enemies=new();
     public void Receive(Authority host,Input c){
         if(c.n<=Ack||c.op==null){Denied++;return;}
         Ack=c.n;
@@ -33,7 +36,7 @@ sealed class Link(Guid id)
         // entity is clicked in the world, never travelled to from the journal.
         bool InView(string target){var at=P.Game.CurrentTargetPosition(Index(target));return P.Dist(at.X,at.Z)<=24;}
         bool Refuse(string notice){P.Notice=notice;return false;}
-        if(c.op!="sprint"&&c.op!="examine"&&c.op!="save")P.Talking=-1;
+        if(c.op!="sprint"&&c.op!="run"&&c.op!="retaliate"&&c.op!="examine"&&c.op!="save")P.Talking=-1;
         bool accepted=c.op switch{
             "move"=>Move(c.x,c.z),
             "act" or "use"=>(i=Array.FindIndex(Data.actions,a=>a.id==c.key))>=0&&Data.actions[i].kind!="enter"&&P.Offered(i)&&InView(Data.actions[i].target)&&Send(c.op=="act"?2:7,i),
@@ -46,7 +49,9 @@ sealed class Link(Guid id)
             "equip" or "unequip"=>Refuse("Nothing can be worn yet."),
             "drop"=>Refuse("You keep hold of it."),
             "eat"=>(i=Array.FindIndex(Data.items,m=>m.id==c.key&&m.heal>0))>=0&&Send(5,i),
-            "sprint"=>Send(8,c.x>0?1:0),
+            // WS2: run toggle (sprint kept as its name); refused at zero energy.
+            "sprint" or "run"=>(c.x<=0||P.Energy>0)&&Send(8,c.x>0?1:0),
+            "retaliate"=>Send(10,c.x>0?1:0),
             "cancel"=>Send(4),
             "save"=>Send(6),
             _=>false
@@ -97,6 +102,27 @@ sealed class Link(Guid id)
         if(gone!=null)frame["g"]=gone;
         if(people!=null)frame["pl"]=people;
         if(update)frame["v"]=view;
+        // WS2 fields (.work/ws2/contract.md section 2).
+        int en0=(int)MathF.Floor(p.Energy);if(en0!=lastE||refresh){lastE=en0;frame["e"]=en0;}
+        int rn=p.Run?1:0;if(rn!=lastRn||refresh){lastRn=rn;frame["rn"]=rn;}
+        int hp=game.Health;if(hp!=lastHp||refresh){lastHp=hp;frame["hp"]=new[]{hp,Data.tuning.health};}
+        var dst=p.Dst is {} dq?$"{(int)MathF.Round(dq.x*100)},{(int)MathF.Round(dq.z*100)}":"";
+        if(dst!=lastDst||refresh&&dst!=""){lastDst=dst;frame["dst"]=p.Dst is {} d2?new[]{(int)MathF.Round(d2.x*100),(int)MathF.Round(d2.z*100)}:Array.Empty<int>();}
+        List<object[]>? hits=null;
+        foreach(var h in Encounters.Hits)if(p.Dist((float)h[4],(float)h[5])<=24)(hits??=new()).Add(new[]{h[0],h[1],h[2],h[3]});
+        if(hits!=null)frame["hits"]=hits;
+        if(refresh)enemies.Clear();
+        List<object[]>? en=null;var seenE=new HashSet<string>();
+        foreach(var row in Encounters.Seen(p)){
+            var id=(string)row[0];seenE.Add(id);var sig=string.Join(",",row.Skip(1));
+            if(enemies.TryGetValue(id,out var old)&&old==sig)continue;
+            enemies[id]=sig;(en??=new()).Add(row);
+        }
+        List<string>? eg=null;
+        foreach(var id in enemies.Keys)if(!seenE.Contains(id))(eg??=new()).Add(id);
+        if(eg!=null)foreach(var id in eg)enemies.Remove(id);
+        if(en!=null)frame["en"]=en;
+        if(eg!=null)frame["eg"]=eg;
         return JsonSerializer.SerializeToUtf8Bytes(frame);
     }
 }

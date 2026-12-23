@@ -2,6 +2,11 @@
 // streamed 41 m tile, along every road and river in the world description.
 // Deterministic from the tile index; a generator so residency can slice it.
 // Locations keep their own ground clear through world.wild().
+//
+// Tree trunks are recorded as they are placed ([x, z, radius], metres) on the
+// tile group's userData.trunks, and verge({..., trunksOnly: true}) stops after
+// the trees, so a tool can list every trunk for the host's collision without
+// building leaves or grass (the same draws, so the same trees).
 import * as T from 'three';
 import {Acc} from '../kit/geometry.js';
 import {smooth, rng} from './world.js';
@@ -70,6 +75,7 @@ export function plantKit(time, clip, rng) {
 // ---- Plant builders -------------------------------------------------------
 function broadTree(A, x, y, z, h, r, hue) {
  const {wood, crown} = A, s = h / 9, rad = .315 * s, at = (u, v, w) => [x + u * s, y + v * s, z + w * s];
+ A.trunks.push([x, z, rad * 1.35]);
  const brown = C(r() > .5 ? 0x69523d : 0x594736);
  function cloud(p, w) {
   for (let i = 0; i < 12; i++) {
@@ -94,6 +100,7 @@ function broadTree(A, x, y, z, h, r, hue) {
 // Pollard willow: squat trunk, swollen head, a fan of straight rods and narrow leaves.
 function willow(A, x, y, z, h, r) {
  const {wood, soft} = A, lean = r(-.25, .25), head = [x + lean, y + h * .32, z + lean * .4], bark = C(0x6a5d4c), hue = r() < .5 ? 0x8f9c6a : 0x7d8e5c;
+ A.trunks.push([x, z, .42 * h / 6]);
  wood.span([x, y - .1, z], head, .36 * h / 6, .42 * h / 6, bark, 9);
  wood.span(head, [head[0], head[1] + .35, head[2]], .45 * h / 6, .3 * h / 6, bark, 9);
  for (let i = 0; i < 22; i++) {
@@ -139,7 +146,7 @@ export function* verge(t) {
  const {ground, water, river} = world;
  const r = rng(9001 + i * 7919 + j * 104729);
  const kitM = plantKit(time, clip, rng);
- const A = {r, wood: new (Acc)(r), crown: new Acc(r), soft: new Acc(r), floor: new Acc(r), stems: new Acc(r), flower: new Acc(r)};
+ const A = {r, trunks: [], wood: new (Acc)(r), crown: new Acc(r), soft: new Acc(r), floor: new Acc(r), stems: new Acc(r), flower: new Acc(r)};
  const blocked = (x, z) => !world.wild(x, z);
  const nearest = (x, z, reach) => world.nearRoad(x, z, reach);
  const meadow = (x, z) => .5 + .25 * sin(x * .7 + sin(z * 1.1)) + .25 * sin(z * 1.45 - x * .34);
@@ -184,6 +191,7 @@ export function* verge(t) {
   broadTree(A, x, ground(x, z) - .1, z, r(7, 13), r, r() > .8 ? 0xb29839 : r() > .4 ? 0x868637 : 0x617134);
   yield;
  }
+ if (t.trunksOnly) return A.trunks;
  // Fences and a gate post where the hedge breaks.
  for (let s = 0; s < 3; s++) {
   const x = x0 + r(0, size), z = z0 + r(0, size), rd = nearest(x, z, 10);
@@ -217,5 +225,6 @@ export function* verge(t) {
  const add = (acc, m, name, shadow = true) => {if (acc.empty) return; const o = acc.mesh(m, name); o.castShadow = shadow; g.add(o)};
  add(A.wood, kitM.bark, 'trunks'); add(A.crown, kitM.leaf, 'crowns'); add(A.soft, kitM.willow, 'willow leaves');
  add(A.floor, kitM.grass, 'grass', false); add(A.stems, kitM.plain, 'reeds'); add(A.flower, kitM.plain, 'flowers', false);
+ g.userData.trunks = A.trunks;
  return g.children.length ? g : null;
 }

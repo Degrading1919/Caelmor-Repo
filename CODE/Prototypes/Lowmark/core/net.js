@@ -3,20 +3,56 @@
 // positions, peers only when they enter, move or leave, a full refresh every
 // 5 s, and the view only when it changes. The first frame is the static
 // catalogue (`cat`); `pl` carries peers' names and looks (.work/ws1 contract).
+// WS2 adds run energy and the run toggle (`e`, `rn`), the player's health
+// (`hp`), resolved hits (`hits`), moving enemies (`en`, `eg`) and the snapped
+// walk destination (`dst`, when the host sends it).
 //
-// Presentation cues are derived here from consecutive server views only: enemy
-// health drops (hit), player health changes (hurt, heal), windup starts, enemies
-// leaving the view after a fight (defeat), channel start and end, journal stage
-// changes. They drive core/anim.js, core/feedback.js and core/audio.js through
-// ctx.cue(name, data); none of them feeds back into gameplay. The interface
-// (core/ui) reads the view and the options of each thing in view from here;
-// nothing here draws interface elements.
+// Motion: every presented position (this player, peers, people, enemies) is
+// drawn on a short, fixed delay behind the host and interpolated between host
+// ticks at constant velocity, so a walker moves evenly between 10 Hz samples
+// and its measured speed (core/anim.js) matches the feet. Nothing is predicted.
+//
+// Presentation cues come from host events (`hits`) or, for a host without
+// them, from consecutive views: enemy health drops (hit), player health
+// changes (hurt, heal), windup starts, enemies leaving the view after a fight
+// (defeat), channel start and end, journal stage changes. They drive
+// core/anim.js, core/feedback.js and core/audio.js through ctx.cue(name, data);
+// none of them feeds back into gameplay. The interface (core/ui) reads the view
+// and the options of each thing in view from here; nothing here draws
+// interface elements.
 import * as T from 'three';
 import {creature} from '../kit/creatures.js';
 import * as anim from './anim.js';
 import {figure, dress, catalogue} from './ui/look.js';
 
-const max = Math.max;
+const max = Math.max, TICK = .1, DELAY = .14;
+const clock = () => performance.now() / 1000;
+
+// Host-tick samples of one presented position, read back at a delayed time.
+function track() {
+ const s = [];
+ return {
+  s,
+  push(t, x, z) {
+   const last = s[s.length - 1];
+   if (last && t <= last[0]) {last[1] = x; last[2] = z; return}
+   if (last && Math.hypot(x - last[1], z - last[2]) > 4) s.length = 0;      // a teleport: no glide
+   else if (last && t - last[0] > TICK * 1.5) s.push([t - TICK, last[1], last[2]]);  // was standing: start moving one tick ago
+   s.push([t, x, z]);
+   if (s.length > 12) s.splice(0, s.length - 12);
+  },
+  at(t, out) {
+   if (!s.length) return false;
+   if (t <= s[0][0] || s.length === 1) {out.x = s[0][1]; out.z = s[0][2]; return true}
+   for (let i = s.length - 1; i > 0; i--) if (t >= s[i - 1][0]) {
+    const a = s[i - 1], b = s[i], k = Math.min(1, (t - a[0]) / (b[0] - a[0]));
+    out.x = a[1] + (b[1] - a[1]) * k; out.z = a[2] + (b[2] - a[2]) * k; return true;
+   }
+   return false;
+  },
+  get last() {return s[s.length - 1]}
+ };
+}
 
 // ctx: {scene, player, seat, make, cam, follow, actorFor(a) -> Object3D|null|undefined, cue(name, data)}
 export function connect(ctx) {
@@ -40,15 +76,24 @@ export function connect(ctx) {
   return o;
  };
  let seq = 0, j = null, near = [], lastMove = 0, sent = 0, received = 0, frames = 0, fulls = 0, open = false;
- const me = {x: 0, z: 0, key: -1, moving: false, wait: 0, rise: 0, ready: false};
+ const me = {x: 0, z: 0, key: -1, moving: false, wait: 0, rise: 0, ready: false, energy: undefined, run: undefined, hp: null, hpMax: null, dst: null};
  const peers = new Map(), actors = new Map();
- const listeners = new Set(), catListeners = new Set();
+ const listeners = new Set(), catListeners = new Set(), hitListeners = new Set();
+ // Interpolation: one track per presented id ('me', 'peer k', target id).
+ const tracks = new Map(), tr = id => {let t = tracks.get(id); if (!t) tracks.set(id, t = track()); return t};
+ let offset = null, hostTime = 0;
+ // Enemies from the fast path (`en`): id -> {x, z, hp, max, state, tgt}.
+ const live = new Map();
+ // Combat presentation: last time each combatant ('me', 'peer k', enemy id) took part in a hit.
+ const fought = new Map();
+ let ws2 = false;               // the host sends hit events and health (WS2)
+ const blows = [];               // hits waiting for the swing to land
  // Previous view, for cues.
  const seen = new Map();          // enemy id -> {hp, wind, max, a, at}
  let prevHp = null, prevStage = null, prevDone = 0, waitMax = 0, now = 0;
  function send(op, key = '', x = 0, z = 0, a) {
   if (socket.readyState !== 1) return;
-  if (op !== 'save' && op !== 'sprint' && op !== 'examine' && op !== 'slot' && op !== 'profile') follow();
+  if (op !== 'save' && op !== 'sprint' && op !== 'run' && op !== 'retaliate' && op !== 'examine' && op !== 'slot' && op !== 'profile') follow();
   const m = {n: ++seq, op, key, x, z}; if (a) m.a = a;
   const msg = JSON.stringify(m); socket.send(msg); sent += msg.length; return seq;
  }
@@ -66,8 +111,9 @@ export function connect(ctx) {
  function place(a, o) {
   if (o && !o.parent) {o.traverse(m => {if (m.isMesh) m.castShadow = m.receiveShadow = true}); scene.add(o)}
   actors.set(a.id, o);
-  if (o && !o.userData.owned) o.position.set(a.x, seat(a.x, a.z), a.z);
+  if (o && !o.userData.owned) {const p = pos(a.id, a); o.position.set(p.x, seat(p.x, p.z), p.z)}
  }
+ const enemyOf = id => near.find(a => a.id === id && a.kind === 'enemy');
  function update() {
   cargo.visible = !!j.carry;
   // Owned actors (a location's authored poses) only hide when their target is near but absent.
@@ -85,10 +131,39 @@ export function connect(ctx) {
    o = actors.get(a.id);
    if (o) {
     if (o.userData.motion?.defeat >= 0) anim.revive(o);
-    o.visible = true; if (!enemy && !o.userData.owned) o.position.set(a.x, seat(a.x, a.z), a.z);
+    o.visible = true;
    }
   }
   for (const fn of listeners) fn(j, near, view);
+ }
+ // Where an id is now on the host (latest sample), for logic rather than drawing.
+ function pos(id, a) {
+  if (id === 'me') return me;
+  const e = live.get(id); if (e) return e;
+  const l = tracks.get(id)?.last; if (l) return {x: l[1], z: l[2]};
+  return a || {x: 0, z: 0};
+ }
+ // The 3D object standing for a combatant reference from `hits` (target id or player key).
+ function holder(ref) {
+  if (ref === me.key || ref === 'me') return {o: player, id: 'me', mine: true};
+  if (typeof ref === 'number') {const p = peers.get(ref); return p?.o ? {o: p.o, id: 'peer ' + ref} : null}
+  const o = actors.get(ref); return o ? {o, id: ref, enemy: true} : null;
+ }
+ function hitEvents(list) {
+  for (const [src, dst, amount, kind] of list) {
+   const S = holder(src), D = holder(dst);
+   if (S) fought.set(S.id, now);
+   if (D) fought.set(D.id, now);
+   // The attacker's swing starts as the host resolves the hit; the splat,
+   // recoil and sound land on the blow (0.18 s into a swing, 0.15 s into a lunge).
+   let land = .18;
+   if (S?.mine) anim.strike(player, now);
+   else if (S?.enemy) {anim.lunge(S.o, now); land = .15}
+   else if (S) anim.strike(S.o, now);
+   const data = {src, dst, amount, miss: kind === 'miss' || !amount, o: D?.o, id: D?.id, me: !!D?.mine, mine: !!S?.mine, a: D?.enemy ? enemyOf(D.id) : null};
+   blows.push({at: now + land, data, D});
+   for (const fn of hitListeners) fn(data);
+  }
  }
  // Cues from the difference between this view and the last.
  function diff() {
@@ -96,27 +171,30 @@ export function connect(ctx) {
   for (const a of near) {
    if (a.kind !== 'enemy') continue;
    ids.add(a.id);
-   const was = seen.get(a.id), o = actors.get(a.id);
+   const was = seen.get(a.id), o = actors.get(a.id), p = pos(a.id, a);
+   const close = Math.hypot(p.x - me.x, p.z - me.z) < 2.4;
    if (was) {
-    if (a.hp < was.hp) {
-     cue('hit', {a, amount: was.hp - a.hp, o, mine: Math.hypot(a.x - me.x, a.z - me.z) < 2.4});
+    if (!ws2 && a.hp < was.hp) {
+     cue('hit', {a, amount: was.hp - a.hp, o, mine: close});
      if (o) anim.hurt(o, now);
-     if (Math.hypot(a.x - me.x, a.z - me.z) < 2.4) anim.strike(player, now - .2);
+     if (close) anim.strike(player, now - .2);
     }
     if (a.wind > 0 && !(was.wind > 0)) {was.max = a.wind; cue('windup', {a, o})}
    }
-   seen.set(a.id, {hp: a.hp, wind: a.wind, max: a.wind > 0 ? max(was?.max || 0, a.wind) : 0, a, fought: (was?.fought || a.hp < (was?.hp ?? a.hp)) || Math.hypot(a.x - me.x, a.z - me.z) < 2.4});
+   seen.set(a.id, {hp: a.hp, top: max(was?.top || 0, a.hp, a.max || 0), wind: a.wind, max: a.wind > 0 ? max(was?.max || 0, a.wind) : 0, a, fought: (was?.fought || a.hp < (was?.hp ?? a.hp)) || close || fought.has(a.id)});
   }
   for (const [id, was] of seen) if (!ids.has(id)) {
    seen.delete(id);
-   const o = actors.get(id);
-   if (was.fought && o && Math.hypot(was.a.x - me.x, was.a.z - me.z) < 14) {anim.defeat(o, now); o.visible = true; cue('defeat', {a: was.a, o})}
+   const o = actors.get(id), p = pos(id, was.a);
+   // Out of view after a fight at hand: defeated (an enemy walking home stays in `en`).
+   if (was.fought && o && (!ws2 || now - (fought.get(id) ?? -99) < 4) && Math.hypot(p.x - me.x, p.z - me.z) < 14) {anim.defeat(o, now); o.visible = true; cue('defeat', {a: was.a, o})}
   }
-  if (prevHp !== null && j.hp !== prevHp) {
-   if (j.hp < prevHp) {anim.hurt(player, now); cue('hurt', {amount: prevHp - j.hp})}
-   else cue('heal', {amount: j.hp - prevHp});
+  const hp = me.hp ?? j.hp;
+  if (prevHp !== null && hp !== prevHp) {
+   if (hp < prevHp) {if (!ws2) {anim.hurt(player, now); cue('hurt', {amount: prevHp - hp})}}
+   else cue('heal', {amount: hp - prevHp});
   }
-  prevHp = j.hp;
+  prevHp = hp;
   const stage = j.title + '|' + j.stage, done = (j.done || []).length;
   if (prevStage !== null && (stage !== prevStage || done > prevDone)) cue('progress', {title: j.title, stage: j.stage});
   prevStage = stage; prevDone = done;
@@ -133,10 +211,25 @@ export function connect(ctx) {
   received += e.data.length; frames++;
   const f = JSON.parse(e.data);
   if (f.cat) {cat = f.cat; for (const fn of catListeners) fn(cat); return}
-  if (f.me !== undefined) {me.x = f.x / 100; me.z = f.z / 100; me.key = f.me; me.ready = true}
+  // Host time of this frame, and the receive offset (lower envelope, slowly
+  // relaxing) that maps it onto this client's clock.
+  if (f.t !== undefined) {
+   hostTime = f.t * TICK;
+   const est = clock() - hostTime;
+   offset = offset === null || est < offset || est - offset > 1 ? est : offset + (est - offset) * .01;
+  }
+  if (f.me !== undefined) {
+   me.x = f.x / 100; me.z = f.z / 100; me.key = f.me;
+   if (!me.ready) tr('me').push(hostTime, me.x, me.z);
+   me.ready = true;
+  }
   const wasWait = me.wait;
   me.moving = !!f.m; me.wait = f.w || 0; me.rise = f.r || 0; me.tick = f.t;
   if (f.e !== undefined) me.energy = f.e;
+  if (f.rn !== undefined) {me.run = !!f.rn; ws2 = true}
+  if (f.hp !== undefined) {me.hp = f.hp[0]; me.hpMax = f.hp[1]; ws2 = true}
+  if (f.dst !== undefined) me.dst = f.dst && f.dst.length ? {x: f.dst[0] / 100, z: f.dst[1] / 100} : null;
+  if (me.ready) tr('me').push(hostTime, me.x, me.z);
   if (me.wait > 0 && !(wasWait > 0)) {waitMax = me.wait; cue('start', {label: j?.activity})}
   if (me.wait > waitMax) waitMax = me.wait;
   if (!me.wait && wasWait > 0) cue(wasWait <= 2 ? 'done' : 'stopped', {});
@@ -145,7 +238,7 @@ export function connect(ctx) {
   if (f.f) {
    fulls++;
    const keep = new Set((f.p || []).map(q => q[0]));
-   for (const [k, p] of peers) if (!keep.has(k)) {if (p.o) {p.o.visible = false; scene.remove(p.o)} peers.delete(k); changed = true}
+   for (const [k, p] of peers) if (!keep.has(k)) {if (p.o) {p.o.visible = false; scene.remove(p.o)} peers.delete(k); tracks.delete('peer ' + k); changed = true}
   }
   for (const [k, x, z] of f.p || []) {
    let p = peers.get(k);
@@ -155,10 +248,23 @@ export function connect(ctx) {
     else builds.push({peer: p, a: {id: 'peer ' + k}, fn: () => rig(k)});
    }
    p.x = x / 100; p.z = z / 100; if (p.o) p.o.visible = true;
+   tr('peer ' + k).push(hostTime, p.x, p.z);
   }
-  for (const k of f.g || []) {const p = peers.get(k); if (p) {if (p.o) scene.remove(p.o); peers.delete(k); changed = true}}
-  if (f.v) {view = JSON.parse(f.v); j = view.journal; near = view.near}
+  for (const k of f.g || []) {const p = peers.get(k); if (p) {if (p.o) scene.remove(p.o); peers.delete(k); tracks.delete('peer ' + k); changed = true}}
+  for (const [id, x, z, hp, mx, state, tgt] of f.en || []) {
+   ws2 = true;
+   const e = {x: x / 100, z: z / 100, hp, max: mx, state, tgt}; live.set(id, e); tr(id).push(hostTime, e.x, e.z);
+   if (state === 1) fought.set(id, max(fought.get(id) ?? -9, now - 5));
+  }
+  for (const id of f.eg || []) live.delete(id);
+  if (f.v) {
+   view = JSON.parse(f.v); j = view.journal; near = view.near;
+   if (view.me?.energy !== undefined && me.energy === undefined) me.energy = view.me.energy;
+   if (view.me?.run !== undefined && me.run === undefined) me.run = !!view.me.run;
+   for (const a of near) if (a.kind !== 'area' && a.kind !== 'recovery' && !(a.kind === 'enemy' && live.has(a.id))) tr(a.id).push(hostTime, a.x, a.z);
+  }
   if (!j) return;
+  if (f.hits?.length) {ws2 = true; hitEvents(f.hits)}
   if (f.v) diff();
   if (f.v || changed) update();
  };
@@ -166,16 +272,30 @@ export function connect(ctx) {
  // telegraph whenever it is winding up on this player.
  function threat() {
   let best = null, bd = 8;
-  for (const a of near) if (a.kind === 'enemy') {const d = Math.hypot(a.x - me.x, a.z - me.z); if (d < bd || a.wind > 0 && d < 12) {bd = d; best = a}}
+  for (const a of near) if (a.kind === 'enemy') {
+   const p = pos(a.id, a), d = Math.hypot(p.x - me.x, p.z - me.z), mine = live.get(a.id)?.tgt === me.key;
+   if (live.get(a.id)?.state === 2) continue;      // walking home
+   if (d < bd || a.wind > 0 && d < 12 && (mine || !ws2)) {bd = d; best = a}
+  }
   if (!best) return null;
-  const s = seen.get(best.id), o = actors.get(best.id), d = Math.hypot(best.x - me.x, best.z - me.z);
-  return {a: best, x: o?.position.x ?? best.x, z: o?.position.z ?? best.z, wind: best.wind || 0, frac: best.wind > 0 && s?.max ? 1 - (best.wind - 1) / s.max : 0, close: d <= 1.85, radius: 1.48};
+  const s = seen.get(best.id), o = actors.get(best.id), p = pos(best.id, best), d = Math.hypot(p.x - me.x, p.z - me.z);
+  return {a: best, x: o?.position.x ?? p.x, z: o?.position.z ?? p.z, wind: best.wind || 0, frac: best.wind > 0 && s?.max ? 1 - (best.wind - 1) / s.max : 0, close: d <= 1.85, radius: 1.48};
  }
  socket.onclose = () => {open = false; for (const fn of listeners) fn(j, near, view, 'closed')};
- function pose(o, a, t, dt) {
-  const p = o.position, dx = a.x - p.x, dz = a.z - p.z, d = Math.hypot(dx, dz), k = d > 3 ? 1 : 1 - Math.exp(-dt * 17);
-  p.x += k * dx; p.z += k * dz; p.y = seat(p.x, p.z);
-  if (d > .04) o.rotation.y = Math.atan2(dx, dz);
+ // Presented position: the track at the delayed host time; heading follows
+ // motion and turns at a bounded rate.
+ const at = {x: 0, z: 0};
+ function pose(o, id, t, dt, face) {
+  const p = o.position;
+  if (!tracks.get(id)?.at(t, at)) return false;
+  const dx = at.x - p.x, dz = at.z - p.z, d = Math.hypot(dx, dz);
+  p.x = at.x; p.z = at.z; p.y = seat(p.x, p.z);
+  let want = d > .004 && d < 3 ? Math.atan2(dx, dz) : face;
+  if (want !== undefined) {
+   let delta = want - o.rotation.y; delta = Math.atan2(Math.sin(delta), Math.cos(delta));
+   o.rotation.y += delta * Math.min(1, dt * 12);
+  }
+  return true;
  }
  // Options for a thing in view, default first, Examine last (host `opts`), or
  // built from the journal menu for a host without them.
@@ -188,15 +308,31 @@ export function connect(ctx) {
   out.push({o: 'Examine', op: 'examine-local', key: a.id});
   return out;
  }
+ const renderTime = () => offset === null ? hostTime : clock() - offset - DELAY;
  return {
   get combat() {return !!threat()?.close}, get threat() {return j ? threat() : null},
   get state() {return {me, j, near, sent, received, frames, fulls, peers: [...peers.values()].map(p => ({key: p.key, x: p.x, z: p.z}))}},
   get journal() {return j}, get view() {return view}, get cat() {return cat}, get open() {return open},
-  me, send, options, onView: fn => listeners.add(fn), onCatalogue: fn => {catListeners.add(fn); if (cat) fn(cat)},
+  get ws2() {return ws2},
+  me, send, options, onView: fn => listeners.add(fn), onCatalogue: fn => {catListeners.add(fn); if (cat) fn(cat)}, onHit: fn => hitListeners.add(fn),
   get channel() {return me.wait > 0 && j ? {label: j.activity, frac: waitMax ? 1 - (me.wait - 1) / waitMax : 0} : null},
   // The figure that stands for a target id (dialogue heads), or for this player.
   figure(id) {if (id === 'me' || id === 'player') return player; const o = actors.get(id); return o && o.visible && attached(o) ? o : null},
   peerName: k => names.get(k) || '',
+  // Combatants to mark with a health bar: enemies hurt or fighting, and
+  // players within six seconds of a hit. [{id, o, hp, max, height}]
+  combatants() {
+   const out = [], recent = id => now - (fought.get(id) ?? -99) < 6;
+   for (const a of near) if (a.kind === 'enemy') {
+    const o = actors.get(a.id), e = live.get(a.id), hp = e?.hp ?? a.hp, mx = e?.max ?? a.max ?? seen.get(a.id)?.top;
+    if (!o?.visible || o.userData.motion?.defeat >= 0) continue;
+    if ((mx && hp < mx) || e?.state === 1 || recent(a.id)) out.push({id: a.id, o, hp, max: mx, height: 1.25});
+   }
+   const fighting = !!view?.me?.fighting;
+   const hp = me.hp ?? j?.hp;
+   if (hp != null && (recent('me') || fighting)) out.push({id: 'me', o: player, hp, max: me.hpMax ?? max(hp, view?.me?.hpMax || 0), height: 2.02});
+   return out;
+  },
   // Things under the cursor: everything in view with an option, and other players.
   pickables() {
    const out = [];
@@ -223,22 +359,37 @@ export function connect(ctx) {
     if (job.peer) {if (peers.get(job.peer.key) === job.peer) {job.peer.o = o; scene.add(o); o.position.set(job.peer.x, seat(job.peer.x, job.peer.z), job.peer.z)}}
     else {place(job.a, o); o.visible = near.some(a => a.id === job.a.id)}
    }
+   for (let i = blows.length - 1; i >= 0; i--) if (t >= blows[i].at) {
+    const {data, D} = blows[i]; blows.splice(i, 1);
+    if (D && !data.miss) anim.hurt(D.o, t);
+    cue('splat', data);
+   }
    if (!me.ready) return;
    if ((dx || dz) && t - lastMove > .16) {lastMove = t; send('move', '', me.x + dx * 1.35, me.z + dz * 1.35)}
-   pose(player, me, t, dt);
-   const danger = threat();
-   if (danger?.close && !me.moving) player.rotation.y = Math.atan2(danger.x - player.position.x, danger.z - player.position.z);
-   anim.figure(player, t, dt, {channel: me.wait > 0, guard: !!danger?.close && !me.moving});
-   for (const p of peers.values()) if (p.o) {pose(p.o, p, t, dt); anim.figure(p.o, t, dt)}
+   const rt = renderTime();
+   const danger = threat(), drawnMoving = speedOf(player) > .35;
+   const face = danger?.close && !drawnMoving ? Math.atan2(danger.x - player.position.x, danger.z - player.position.z) : undefined;
+   pose(player, 'me', rt, dt, face);
+   anim.figure(player, t, dt, {channel: me.wait > 0, guard: !!danger?.close && !drawnMoving});
+   for (const p of peers.values()) if (p.o) {pose(p.o, 'peer ' + p.key, rt, dt); anim.figure(p.o, t, dt)}
    for (const a of near) {
     const o = actors.get(a.id); if (!o) continue;
     if (a.kind === 'enemy') {
-     if (!(o.userData.motion?.defeat >= 0)) {o.position.set(a.x, seat(a.x, a.z), a.z); o.rotation.y = Math.atan2(me.x - a.x, me.z - a.z)}
-     anim.creature(o, t, dt, {wind: a.wind, facing: o.rotation.y});
-    } else if (!o.userData.owned && o.visible && o.userData.tick) anim.figure(o, t, dt);
+     if (!(o.userData.motion?.defeat >= 0)) {
+      // Face the fight when standing; face the way it walks when roaming, chasing or going home.
+      const e = live.get(a.id), tgt = e?.tgt === me.key ? player.position : e?.tgt ? peers.get(e.tgt)?.o?.position : !ws2 ? player.position : null;
+      const still = speedOf(o) < .3, f = still && tgt ? Math.atan2(tgt.x - o.position.x, tgt.z - o.position.z) : undefined;
+      pose(o, a.id, rt, dt, f);
+     }
+     anim.creature(o, t, dt, {wind: a.wind, facing: o.rotation.y, events: ws2});
+    } else if (!o.userData.owned && o.visible) {
+     pose(o, a.id, rt, dt);
+     if (o.userData.tick) anim.figure(o, t, dt);
+    }
    }
    // Defeat falls continue after the enemy has left the view.
    for (const [id, o] of actors) if (o?.userData.motion?.defeat >= 0 && o.visible && !near.some(a => a.id === id)) anim.creature(o, t, dt);
   }
  };
 }
+const speedOf = o => anim.speed(o);

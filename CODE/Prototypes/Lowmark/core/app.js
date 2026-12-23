@@ -148,12 +148,22 @@ function footing(x, z) {
 }
 function cue(name, d = {}) {
  const o = d.o?.position, a = d.a, at = o ? {x: o.x, y: o.y, z: o.z} : a ? {x: a.x, y: seat(a.x, a.z), z: a.z} : null, me = player.position;
+ // Host hit events (WS2): a splat on whoever was struck, the swing and the blow.
+ if (name === 'splat') {
+  fx.splat(d.o, d.amount, d.miss, d.me ? 1.25 : d.id?.startsWith?.('peer') ? 1.25 : .75);
+  if (d.mine || d.me || hypot((d.o?.position.x ?? 1e9) - me.x, (d.o?.position.z ?? 1e9) - me.z) < 16) {
+   if (d.mine) audio.cue('swing');
+   audio.cue(d.miss ? 'miss' : d.me ? 'hurt' : 'hit');
+  }
+  if (d.me && !d.miss) fx.hurt();
+  return;
+ }
  if (name === 'hit') {if (d.mine) audio.cue('swing'); audio.cue('hit'); if (at) fx.number('−' + d.amount, at.x, at.y + 1.3, at.z, 'enemy')}
  else if (name === 'hurt') {audio.cue('hurt'); fx.hurt(); fx.number('−' + d.amount, me.x, me.y + 2.1, me.z, 'me')}
  else if (name === 'heal') {audio.cue('heal'); fx.number('+' + d.amount, me.x, me.y + 2.1, me.z, 'heal')}
  else audio.cue(name);
 }
-let steps = 0, envAt = -1;
+let steps = 0, envAt = -1, lastDst = null, hostRun = undefined, walkOrder = false;
 const env = {water: 99, town: 0, beds: []};
 const pv = new T.Vector3();
 const project = (x, y, z) => {pv.set(x, y, z).project(cam); return pv.z < 1 && pv.z > -1 ? [(pv.x + 1) * innerWidth / 2, (1 - pv.y) * innerHeight / 2] : null};
@@ -162,7 +172,12 @@ function present(t, dt, weights) {
  if (playing) hoverStep(t);
  fx.update(t, dt, {me: me?.ready ? me : p, moving: !!me?.moving, sprint, speed: speed(player), channel: live?.channel, threat: live?.threat});
  const n = footfalls(player);
- if (n !== steps) {steps = n; audio.step(footing(p.x, p.z))}
+ if (n !== steps) {steps = n; audio.step(footing(p.x, p.z), speed(player))}
+ // The host's snapped destination (nearest walkable point to the click).
+ const dst = live?.me.dst;
+ if (dst !== lastDst) {lastDst = dst; if (dst && walkOrder) fx.destination(dst.x, dst.z); else if (!dst && live.ws2) fx.clearDestination()}
+ // Run state as the host holds it (it switches run off at 0 energy).
+ if (live?.me.run !== undefined && live.me.run !== hostRun) {hostRun = live.me.run; if (ui && !shift && ui.run !== hostRun) ui.setRun(hostRun, true); if (!hostRun && ui?.run) ui.setRun(false, true); sprint = hostRun}
  if (t - envAt > .25) {
   envAt = t;
   const rv = world.river(p.x, p.z);
@@ -176,11 +191,12 @@ function present(t, dt, weights) {
  audio.update(dt, env);
  if (ui && playing) {
   const s = live?.state, j = s?.j, danger = live?.threat;
-  const enemies = (s?.near || []).filter(a => a.kind === 'enemy' && hypot(a.x - p.x, a.z - p.z) < 14).map(a => {const o = live.figure(a.id); return {id: a.id, hp: a.hp, x: o?.position.x ?? a.x, y: seat(a.x, a.z) + 1.25, z: o?.position.z ?? a.z, engaged: danger?.a.id === a.id && danger.close}});
+  // Health bars over every combatant that is hurt or fighting (host health and max).
+  const bars = live.combatants().map(c => ({id: c.id, hp: c.hp, max: c.max, x: c.o.position.x, y: c.o.position.y + c.height, z: c.o.position.z}));
   const dots = [];
   for (const a of s?.near || []) if (a.kind === 'npc') dots.push({x: a.x, z: a.z, c: '#f2dc6a'}); else if (a.kind === 'enemy') dots.push({x: a.x, z: a.z, c: '#e8492f'});
   for (const pr of s?.peers || []) dots.push({x: pr.x, z: pr.z, c: '#ffffff'});
-  ui.frame(t, dt, {x: p.x, z: p.z, yaw, facing: player.rotation.y, dots, quests: questStarts(), enemies, project, energy: live?.me.energy ?? live?.view?.me?.energy,
+  ui.frame(t, dt, {x: p.x, z: p.z, yaw, facing: player.rotation.y, dots, quests: questStarts(), bars, project, energy: live?.me.energy ?? live?.view?.me?.energy, hp: live?.me.hp != null ? [live.me.hp, live.me.hpMax] : null,
    status: me?.wait && j ? j.activity : danger?.close ? 'In combat' : ''});
  }
 }
@@ -199,7 +215,7 @@ function questStarts() {
  return out;
 }
 function follow() {plate = making ? plate : null; inspecting = false; $('info').hidden = true}
-function go(x, z) {if (live?.send('move', '', x, z)) {fx.destination(x, z); talk?.hide()}}
+function go(x, z) {if (live?.send('move', '', x, z)) {walkOrder = true; fx.destination(x, z); lastDst = live.me.dst; talk?.hide()}}
 const spots = world.locations.flatMap(loc => (loc.spots || []).map(s => ({loc, label: s[0], x: s[1], z: s[2], text: s[3], plate: s[4]})));
 function nearestSpot() {
  const p = player.position, here = world.at(p.x, p.z);
@@ -263,7 +279,7 @@ const esc = s => String(s ?? '').replace(/[&<>"]/g, ch => ({'&': '&amp;', '<': '
 function label(h) {
  if (h.enemy) {
   const cb = live?.view?.me?.cb, lv = h.lvl, k = lv == null || cb == null ? 1 : lv < cb ? 0 : lv > cb ? 2 : 1;
-  return '<span class="c-npc">' + esc(h.name) + '</span>' + (lv != null ? '<span class="c-lv' + k + '">  (level ' + lv + ')</span>' : '');
+  return '<span class="c-npc">' + esc(h.name) + '</span>' + (lv != null ? ' <span class="c-lv' + k + '">(level ' + lv + ')</span>' : '');
  }
  return '<span class="' + (h.kind === 'npc' ? 'c-npc' : h.peer ? 'c-peer' : 'c-obj') + '">' + esc(h.name) + '</span>';
 }
@@ -289,6 +305,7 @@ function contextMenu(px, py) {
 let pendingSpeaker = null, lastText = null, lastNotice = null, lastSay = null, examined = 0, talkShown = null, sayQueue = null;
 function perform(o, h) {
  audio.cue('click');
+ if (!/^examine/.test(o.op)) {walkOrder = false; fx.clearDestination()}
  if (o.op === 'examine-local') {ui.chat(live.cat?.targets?.[h.id]?.ex || (h.peer ? h.name + ', a fellow traveller.' : 'It is ' + h.name + '.'), 'ex'); return}
  if (o.op === 'examine') {examined = performance.now(); live.send('examine', o.key); return}
  if (o.op === 'talk-local') {
@@ -342,7 +359,8 @@ function onView(j, near, v, closed) {
   }
   lastText = j.text;
  }
- if (j.notice !== lastNotice) {if (j.notice && lastNotice !== null) ui.chat(j.notice, performance.now() - examined < 3000 ? 'ex' : 'game'); lastNotice = j.notice}
+ // A blocked click walks to the nearest open ground (host); never a blocked message.
+ if (j.notice !== lastNotice) {if (j.notice && lastNotice !== null && !/^blocked/i.test(j.notice)) ui.chat(j.notice, performance.now() - examined < 3000 ? 'ex' : 'game'); lastNotice = j.notice}
  // Levels and quest states, announced once.
  for (const s of v?.skills || []) {
   const was = levels.get(s.id); levels.set(s.id, s.level);
@@ -371,7 +389,8 @@ $('tour').onclick = () => {if (plate) follow(); else overview()};
  }
 }
 let shift = false;
-function setSprint() {const on = shift || !!ui?.run; if (on !== sprint) {sprint = on; live?.send('sprint', '', on ? 1 : 0)}}
+// Shift is a hold-to-run over the run toggle; no run at zero energy.
+function setSprint() {const on = shift && (live?.me.energy ?? 100) > 0 || !!ui?.run; if (on !== sprint) {sprint = on; live?.send('sprint', '', on ? 1 : 0)}}
 // E: the first option on the nearest thing within 6 m.
 function interactNearest() {
  const p = player.position;
@@ -475,9 +494,10 @@ live = connect({scene, player, seat, make, cam, follow, cue, actorFor: a => {con
 }
 const ui = makeHud({root: $('ui'), send: (op, ...a) => {if (op === 'examine') examined = performance.now(); return live.send(op, ...a)}, audio, debug, renderer: r, scene, world, places, clip: mat.clip, go,
  hideForMap: () => [player, fx.group], busy: () => res.queue.length + places.pending.length + (lab.ghost || lab.focus || inspecting ? 1 : 0), setYaw: v => {yaw = v; plate = null},
- onRun: on => {localStorage.setItem('lowmark.run', on ? 'on' : 'off'); setSprint()}, onLogout: logout, chat: (t, k) => ui.chat(t, k)});
+ onRun: on => {localStorage.setItem('lowmark.run', on ? 'on' : 'off'); setSprint()}, onRetaliate: on => live.send('retaliate', '', on ? 1 : 0), onLogout: logout, chat: (t, k) => ui.chat(t, k)});
 const talk = makeDialogue({renderer: r, scene, clip: mat.clip, root: $('ui')});
-ui.setRun(localStorage.getItem('lowmark.run') === 'on');
+// The host keeps the run toggle in the save (WS2); an older host uses this browser's choice.
+setTimeout(() => {if (!live.ws2) ui.setRun(localStorage.getItem('lowmark.run') === 'on')}, 4000);
 live.onView(onView);
 live.onView(j => {
  for (const loc of world.locations) loc.present?.(new Set(j?.flags || []));

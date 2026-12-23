@@ -74,6 +74,8 @@ const css = `
 .set{display:flex;flex-direction:column;gap:.4rem;height:100%;overflow:auto;scrollbar-width:thin;scrollbar-color:#8c7047 #0000}
 .set .row{display:flex;justify-content:space-between;align-items:center;font-size:.86rem}
 .set .ui-btn{padding:.35rem .8rem;font-size:.82rem}
+.set .ui-btn.retaliate{align-self:center;margin-top:.6rem;padding:.55rem 1.4rem;line-height:1.15}.set .ui-btn.retaliate small{font:600 .7rem system-ui;letter-spacing:.12em;text-transform:uppercase;color:#c9b48a}
+.set .ui-btn.retaliate.on{border-color:var(--hi);box-shadow:0 0 8px #f3d17f55}.set .ui-btn.retaliate.on small{color:#9ee07a}
 .set dl{display:grid;grid-template-columns:max-content 1fr;gap:.18rem .6rem;margin:.1rem 0 0;font-size:.72rem;line-height:1.25}
 .set dt{color:var(--hi);font:600 .68rem system-ui}.set dd{margin:0;color:#e9dcc0}
 .set .logout{margin-top:auto}

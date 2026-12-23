@@ -64,4 +64,36 @@ def network(ctx, loc):
         p, lv = hydro(nid)
         levels.append([round(nearest_station(branch, p), 1), round(lv, 3)])
     rivers.append(dict(id='greyharrow_branch', line=branch, half=[[0, 7.2]], level=levels, silt=.45))
-    return dict(routes=routes, rivers=rivers)
+    return dict(routes=routes, rivers=rivers, open=open_land(routes))
+
+
+# WS2 (host navigation only; the client ignores this key): the land beside each
+# road is walkable, so players can leave the road for the fields and woods.
+# The host still refuses water (plus a dry margin) and steep regional slopes,
+# and locations keep deciding their own ground. The keep-out polygon covers the
+# Whisperflow Landing's art river and its near bank, so Maelin's ferry stays the
+# only crossing and its quest gate is unchanged. Banks follow
+# CODE/Prototypes/Whisperflow/land.js bank()/far(). Values are PROVISIONAL.
+OPEN_HALF = 34.0
+
+
+def _smooth(a, b, x):
+    k = max(0.0, min(1.0, (x - a) / (b - a)))
+    return k * k * (3 - 2 * k)
+
+
+def _bank(x):
+    return .72 * math.sin(x * .26) + .68 * math.sin(x * .11) + .13 * math.sin(x * .92) + .003 * x * x * _smooth(23, 75, abs(x))
+
+
+def _far(x):
+    return 21 + math.sin(x * .177) * 2.2 + math.sin(x * .06) * 3.7 + _bank(x) * .72
+
+
+def open_land(routes):
+    corridors = [dict(id=r['id'] + '_open', line=r['line'], half=OPEN_HALF) for r in routes if r['kind'] == 'road']
+    # Landing side of the river: everything south of the far bank (+1.5 m) across the panel.
+    xs = [x for x in range(-140, 141, 2)]
+    top = [[x, round(_far(x) + 1.5, 2)] for x in xs]
+    keep = top + [[140, -200], [-140, -200]]
+    return dict(corridors=corridors, keepout=[keep], waterMargin=1.2, maxSlope=.7)

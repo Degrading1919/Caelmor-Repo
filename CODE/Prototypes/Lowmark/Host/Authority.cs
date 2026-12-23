@@ -51,7 +51,7 @@ sealed class Authority : Caelmor.Systems.IServerAuthority,
         simulation=new(entities);
         simulation.RegisterEligibilityGate(this);
         var handlers=new CommandHandlerRegistry();
-        for(int i=1;i<=9;i++)handlers.Register(i,this);   // 8: held sprint, 9: approach a target (Talk-to)
+        for(int i=1;i<=10;i++)handlers.Register(i,this);   // 8: run toggle, 9: approach a target (Talk-to), 10: auto-retaliate (WS2)
         simulation.RegisterPhaseHook(this,-100);
         simulation.RegisterPhaseHook(new AuthoritativeCommandFreezeHook(commands,sessions),-90);
         simulation.RegisterPhaseHook(new AuthoritativeCommandConsumeTickHook(commands,handlers,sessions),-80);
@@ -120,10 +120,10 @@ sealed class Authority : Caelmor.Systems.IServerAuthority,
         }
     }
     public void Execute(EntityHandle e,SimulationTickContext tick)=> World[e].Prepare(tick.TickIndex);
-    public void OnPreTick(SimulationTickContext tick,IReadOnlyList<EntityHandle> eligible){}
+    public void OnPreTick(SimulationTickContext tick,IReadOnlyList<EntityHandle> eligible){Encounters.BeginTick();}
     public void OnPostTick(SimulationTickContext tick,IReadOnlyList<EntityHandle> eligible)
     {
-        Encounters.Resolve(eligible.Select(e=>World[e]));
+        Encounters.Resolve(eligible.Select(e=>World[e]),tick.TickIndex);
         SharedWork.Resolve(eligible.Select(e=>World[e]));
         foreach(var e in eligible)World[e].Game.CommitTick(tick.TickIndex);
     }
