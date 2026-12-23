@@ -22,6 +22,7 @@ sealed class Resident
     public Location? Here;
     public float Dist(float x,float z)=>MathF.Sqrt((x-X)*(x-X)+(z-Z)*(z-Z));
     public readonly string File;
+    public static int Relocated;
     public record Checkpoint(Guid owner,string layout,float x,float z,GameplaySave state);
     Checkpoint? initial;
     public Resident(Guid id,EntityHandle key,SessionId session,PlayerHandle handle,Func<bool> active,string path){
@@ -34,8 +35,19 @@ sealed class Resident
     public static Checkpoint? Parse(string? text)=>text==null?null:JsonSerializer.Deserialize<Checkpoint>(text,Json);
     public void Read(Checkpoint? s){
         if(s==null)return;
-        if(s.owner!=Id||s.layout!=Layout||!Nav.Legal(s.x,s.z))throw new InvalidDataException("checkpoint");
-        Game.ValidateSave(s.state);
+        if(s.owner!=Id)throw new InvalidDataException("checkpoint");
+        Game.ValidateSave(s.state);   // content identity and progress are authoritative
+        // A layout edit (moved prop, retuned route) never locks a player out: their
+        // progress stands and they resume at the nearest legal ground, or at the
+        // location's anchor when that ground is gone.
+        if(s.layout!=Layout||!Nav.Legal(s.x,s.z)){
+            var loc=World.At(s.x,s.z)??World.Locations.OrderBy(l=>MathF.Sqrt((l.Anchor.x-s.x)*(l.Anchor.x-s.x)+(l.Anchor.z-s.z)*(l.Anchor.z-s.z))).First();
+            (float,float) p;
+            if(Nav.Legal(s.x,s.z))p=(s.x,s.z);
+            else{try{p=Nav.Nearest(s.x,s.z);}catch(InvalidDataException){p=(float.NaN,float.NaN);}}
+            if(float.IsNaN(p.Item1)||!Nav.Legal(p.Item1,p.Item2)||MathF.Abs(p.Item1-s.x)+MathF.Abs(p.Item2-s.z)>11)p=Nav.Nearest(loc.Anchor.x,loc.Anchor.z);
+            s=s with{layout=Layout,x=p.Item1,z=p.Item2};Relocated++;
+        }
         initial=s;
     }
     public void Activate(){
@@ -56,6 +68,7 @@ sealed class Resident
     public const double BudgetMs=12;
     public static int Deferred;
     public bool Moving=>path.Count!=0||plan.HasValue;
+    public bool Sprinting;
     bool Visible(int i){var p=Game.CurrentTargetPosition(i);return Nav.Sight(X,Z,p.X,p.Z);}
     Gate? Shut(Queue<(float x,float z)> route){
         foreach(var r in World.Routes){
@@ -70,6 +83,9 @@ sealed class Resident
         return null;
     }
     public void Intent(int type,int a,int b){
+        // Sprint is a held state (production SprintCommand): it changes speed and
+        // never clears the current route or action.
+        if(type==8){Sprinting=a==1;return;}
         Notice="";
         if(type==6){SaveRequested=true;return;}
         pending=null;approach=-1;path.Clear();
@@ -91,12 +107,12 @@ sealed class Resident
         if(path.Count==0&&approach<0&&Dist(goal.x,goal.z)>.3f)Notice="Blocked · choose open ground";
     }
     public void Prepare(long tick){
-        // Walk, rather than sprint, when approaching a flock action: PlayableHost
-        // reports rushing only while sprinting.
+        // Production PlayableHost speeds: walk 3 m/s, sprint 5.5 m/s while the
+        // player holds sprint. The flock warns only on a sprinting approach, so
+        // sprint is reported exactly as the player chose it.
         float x0=X,z0=Z;
         Plan();
-        bool careful=pending is {} q&&q.Kind==GameplayRequestKind.Action&&!string.IsNullOrEmpty(D.actions[q.Index].flock);
-        float stride=careful?.3f:.55f,remaining=stride;
+        float stride=Sprinting?.55f:.3f,remaining=stride;
         while(remaining>.00001f&&path.TryPeek(out var p)){
             if(approach>=0){
                 var point=Game.CurrentTargetPosition(approach);
@@ -114,7 +130,7 @@ sealed class Resident
         GameplayRequest[]? requests=null;
         if(!Moving&&pending.HasValue&&!plan.HasValue){requests=new[]{pending.Value};pending=null;approach=-1;}
         Encounters.Before(this);
-        Game.PrepareTick(tick,X,Z,requests,Visible,!careful&&remaining<stride);
+        Game.PrepareTick(tick,X,Z,requests,Visible,Sprinting&&remaining<stride);
         Encounters.After(this);
         if(Game.PendingRespawn){X=Game.PendingRespawnX;Z=Game.PendingRespawnZ;path.Clear();pending=null;}
         else if(Nav.Sight(X,Z,X+Game.PendingPushX,Z+Game.PendingPushZ)){X+=Game.PendingPushX;Z+=Game.PendingPushZ;}

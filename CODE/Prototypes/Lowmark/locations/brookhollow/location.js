@@ -603,9 +603,9 @@ export default function brookhollow(ctx) {
   },
   dispose() {for (const o of own) o.traverse(m => {m.geometry?.dispose()}); own = []; boxes.length = 0; ticks.length = 0; people.length = 0; live = []; households = []; casters = []; flames = []; smoke.mesh = null; smoke.cols = []; smoke.n = 0; group = null},
   lights: [fire, inside, doorway, ...braziers], spots: SPOTS.map(([label, u, v, text]) => [label, ...(u === null ? v : fromTown(u, v)), text]),
-  // Tonight's air: a deeper, darker blue over the town so the lamps carry and
-  // distant roofs stay legible instead of greying out.
-  tint(phase) {return phase === 'dusk' ? {color: 0x263040, amount: .62, density: .0042} : {density: .0045}},
+  // The flood's storm cloud sits low over the town: dark blue air so the lamps
+  // carry and distant roofs stay legible. Location climate, not a quest phase.
+  climate: 'floodcloud', reach: 80,
   grade(x, z, base) {const [u, v] = toTown(x, z); return townGrade(u, v, base)},
   water(x, z) {const [u, v] = toTown(x, z); return abs(u) < 100 && v > 20 && v < 110 ? FLOOD : -Infinity},
   wild(x, z) {const [u, v] = toTown(x, z); return !(u > -100 && u < 100 && v > -80 && v < 100)},

@@ -162,8 +162,8 @@ export default function greyharrow(ctx) {
   floors, lights, build,
   spots: SPOTS.map(([label, u, v, text, plate]) => [label, ...W(u, v), text, plate]),
   overview: (() => {const [x, z] = W(-6, 22); return [x, 4.5, z, 92, .8 - F.a, 40, 45]})(),
-  // Clear lamplit air over the plateau at dusk instead of the river haze.
-  tint(phase) {return phase === 'dusk' ? {color: 0x2a3446, amount: .6, density: .0038} : phase === 'night' ? {color: 0x1c2433, amount: .5, density: .004} : {density: .0042}},
+  // Clear, cool plateau air above the river haze. Location climate.
+  climate: 'plateau', reach: 110,
   update(t, dt, focus, cam) {for (const f of ticks) f(t, dt, focus, cam); lamps(atmosphere.night)},
   lens(focus, cam) {
    if (!group) return;

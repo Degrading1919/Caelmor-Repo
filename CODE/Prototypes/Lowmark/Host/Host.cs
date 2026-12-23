@@ -33,6 +33,7 @@ sealed class Link(Guid id)
             "act" or "use"=>(i=Array.FindIndex(Data.actions,a=>a.id==c.key))>=0&&Data.actions[i].kind!="enter"&&P.Offered(i)&&Send(c.op=="act"?2:7,i),
             "attack"=>(i=Array.FindIndex(Data.enemies,e=>e.id==c.key))>=0&&P.CanFight(i)&&Send(3,i),
             "eat"=>(i=Array.FindIndex(Data.items,m=>m.id==c.key&&m.heal>0))>=0&&Send(5,i),
+            "sprint"=>Send(8,c.x>0?1:0),
             "cancel"=>Send(4),
             "save"=>Send(6),
             _=>false

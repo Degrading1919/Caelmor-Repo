@@ -115,6 +115,7 @@ export default function whisperflow(ctx) {
   distance: outside,
   ownsWater: (x, z) => outside(x, z) <= 0,
   wild: (x, z) => outside(x, z) > 0,
+  climate: 'landing', reach: 70,
   haze: (x, z) => 1 - smooth(0, 70, outside(x, z) + max(0, z - 22)),
   actor(a) {
    const i = Object.entries(DISTRICT).find(([, id]) => id === a.id || id === 'maelin' && a.id === 'maelin_return')?.[0];

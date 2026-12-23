@@ -115,7 +115,12 @@ def layout(L):
         respawn={},
         # Prototype proposal, not production data: The Bank Walk's bank-top recovery
         # point "awaits zone composition" (LowmarkGameplay_Integration.md).
-        recovery=[dict(id='greyharrow_bank_recovery', target='bw_tamsin', at=bank(26, 22), radius=160, all=['BW_started'])],
+        # Radius covers the bank itself only (was 160 m, most of the town).
+        recovery=[dict(id='greyharrow_bank_recovery', target='bw_tamsin', at=bank(26, 22), radius=40, all=['BW_started'])],
+        # Shared work (CDR-6 §3.7 item 2a; Work_and_Skills BW.8): one cut credits
+        # every present partner whose own step offers it. Prototype list: this
+        # belongs as an additive content-schema field owned by Schema & Content.
+        shared=['BW_cut_jam', 'BW_leaner_notch', 'BW_leaner_back'],
         waypoints=[[[-50, 77], [-50, 61], [-50, 46], [-50, 39], [-40, 35], [-28, 29.5], [-16, 24], [0, 22]],
                    [[0, 22], [2, 8], [2, -4], [2, -14], [1, -30], [0, -44], [0, -52]],
                    [[0, 22], [14, 34], [30, 37], bank(20, 20), bank(40, 17), bank(60, 15), bank(74, 18)]],

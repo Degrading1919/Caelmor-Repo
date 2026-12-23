@@ -162,11 +162,7 @@ def write():
         loc.setdefault('module', f'locations/{path.parent.name}/location.js')
         locations.append(convert(loc))
     net = routes.network(ctx, {l['id']: l for l in locations})
-    # Story-driven light: the last phase whose quest a player has completed wins.
-    story = [dict(phase='afternoon'),
-             dict(after='lowmark.main.01_true_line', phase='dusk'),        # The Flood Kitchen is "tonight"
-             dict(after='lowmark.side.flood_kitchen', phase='morning')]    # "River'll fall by morning"
-    world = dict(frame=dict(K=K, datum=DATUM), grid=heights(), routes=net['routes'], rivers=net['rivers'], locations=locations, story=story)
+    world = dict(frame=dict(K=K, datum=DATUM), grid=heights(), routes=net['routes'], rivers=net['rivers'], locations=locations)
     text = json.dumps(world, separators=(',', ':'))
     (W / 'world.json').write_text(text, encoding='utf8')
     print('World: ' + '; '.join(f"{r['id']} {length(r['line']):.0f} m" for r in net['routes'])

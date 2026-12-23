@@ -57,7 +57,7 @@ function finishes(){
  });
  palette.letter=make('paint and chalk',signs);return palette
 }
-// Lamplit window glass: its emissive intensity follows the story's light.
+// Lamplit window glass: its emissive intensity follows the location's climate.
 export const lamplight=()=>finishes().glow;
 export function house(kind,seed=1,opts={}){
  const materials=finishes(), fields=Object.fromEntries(Object.keys(materials).map(k=>[k,new Field()]));

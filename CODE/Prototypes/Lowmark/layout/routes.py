@@ -1,9 +1,12 @@
 """Roads and river connectors between locations.
 
 Roads follow the mapped controls routes. Only location gate points are added
-where a mapped trace would run through a house row, and declared presentation
-structures (Maelin's ferry, the Greyharrow bridge) stand where the controls
-file flags a water crossing but builds none. No mapped point is moved.
+where a mapped trace would run through a house row. The controls file flags
+water crossings but invents none ("no bridge, ford or runtime navigation
+invented"); the presentation structures here are PROVISIONAL prototype
+placements, not approved geography: Maelin's ferry and the far-bank start of
+the Brookhollow road (open under TC-13) and the Greyharrow town bridge, 28 m
+east of the flagged crossing. No mapped point is moved. See PROVISIONAL.md.
 """
 import math
 from build import branch_line, catmull, chaikin, route_points, reach, hydro, length

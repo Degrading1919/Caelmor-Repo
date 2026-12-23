@@ -9,11 +9,11 @@ import {loadWorld, compose, Frame, rng, smooth} from './world.js';
 import {materials, waterMaterial, makeShade, buildTile, track, puddles, ribbon, TILE, X0, Z0} from './terrain.js';
 import {verge} from './verge.js';
 import {Residency, LightPool, Places} from './residency.js';
-import {Atmosphere, phaseOf} from './atmosphere.js';
+import {Atmosphere, CLIMATES} from './atmosphere.js';
 import {connect} from './net.js';
 
 const {sin, cos, abs, min, max, hypot, floor, PI} = Math;
-const $ = s => document.getElementById(s), q = new URLSearchParams(location.search), review = q.has('review');
+const $ = s => document.getElementById(s), q = new URLSearchParams(location.search), review = q.has('review'), debug = q.has('debug');
 
 // ---- Renderer, scene, camera and lights (Whisperflow's look) -------------------
 const r = new T.WebGLRenderer({antialias: true, preserveDrawingBuffer: review, powerPreference: q.has('eco') ? 'low-power' : 'high-performance'});
@@ -105,7 +105,7 @@ const stats = {frames: 0, tiles: 0, plants: 0, places: {}, streamMs: 0};
 
 // ---- Camera, input and HUD ---------------------------------------------------
 const focus = new T.Vector3(), ray = new T.Raycaster(), cursor = new T.Vector2();
-let yaw = .3, pitch = 32, zoom = 7.5, plate = null, keys = {}, drag, still = 0, sim = 0, inspecting = false;
+let yaw = .3, pitch = 32, zoom = 7.5, plate = null, keys = {}, drag, still = 0, sim = 0, inspecting = false, wasd = false, sprint = false;
 const seat = (x, z) => world.seat(x, z);
 const residents = () => places.list.filter(p => p.state === 'resident').map(p => p.loc);
 function follow() {plate = null; inspecting = false; $('info').hidden = true}
@@ -121,7 +121,7 @@ function info(help) {
  const s = nearestSpot();
  if (inspecting) {plate = null; inspecting = false}
  if (!help && $('info').hidden && s?.plate && hypot(s.x - player.position.x, s.z - player.position.z) < 14) {plate = s.plate; inspecting = true; still = 0}
- $('info').innerHTML = help ? '<small>Travel</small>WASD or click the ground to walk. Drag to turn. Q and R rotate. Scroll to zoom. Explore routes to a landmark. E reads the nearest clue. H hides the interface.' : '<small>' + (s?.label || '') + '</small>' + (s?.text || '');
+ $('info').innerHTML = help ? '<small>Controls</small>Left-click the ground to walk; click a person or object to choose it. Hold Shift to sprint. Right-drag to turn the camera, scroll to zoom. E uses the nearest action. Escape stops and shows this help. H hides the interface.' + (debug ? '<br><small>Debug</small>F3 toggles WASD. I frames the nearest clue. O toggles the overview. Explore jumps to landmarks.' : '') : '<small>' + (s?.label || '') + '</small>' + (s?.text || '');
  $('info').hidden = !$('info').hidden;
 }
 function overview() {
@@ -131,15 +131,19 @@ function overview() {
  still = 0;
 }
 const c = r.domElement; c.oncontextmenu = e => e.preventDefault();
-c.onpointerdown = e => {drag = [e.clientX, e.clientY, yaw, pitch]; c.setPointerCapture(e.pointerId)};
-c.onpointermove = e => {if (!drag) return; const [x, y, a, b] = drag; if (hypot(x - e.clientX, y - e.clientY) < 4) return; drag[4] = true; plate = null; yaw = a - (e.clientX - x) * .007; pitch = max(12, min(68, b + (e.clientY - y) * .32))};
+// Approved model (UNITY/README.md, Phase 1.3 §1): left-click walks, right-drag
+// orbits, the wheel zooms; the camera is never moved for the player.
+c.onpointerdown = e => {drag = [e.clientX, e.clientY, yaw, pitch, false, e.button]; c.setPointerCapture(e.pointerId)};
+c.onpointermove = e => {if (!drag || drag[5] !== 2) return; const [x, y, a, b] = drag; if (hypot(x - e.clientX, y - e.clientY) < 4) return; drag[4] = true; plate = null; yaw = a - (e.clientX - x) * .007; pitch = max(12, min(68, b + (e.clientY - y) * .32))};
 c.onpointerup = e => {
- if (!drag) return; const moved = drag[4]; drag = null; if (moved) return;
+ if (!drag) return; const moved = drag[4], button = drag[5]; drag = null; if (moved || button !== 0) return;
  const rc = c.getBoundingClientRect(); cursor.set(2 * (e.clientX - rc.left) / rc.width - 1, 1 - 2 * (e.clientY - rc.top) / rc.height); ray.setFromCamera(cursor, cam);
  const point = ray.intersectObjects(floors, false)[0]?.point;
  if (point) {go(point.x, point.z); plate = null}
 };
 c.onwheel = e => {plate = null; zoom = max(3.3, min(12, zoom + e.deltaY * .006))};
+// Landmark travel, the overview and clue framing are inspection tools: debug only.
+$('map').hidden = $('tour').hidden = !debug;
 $('map').onclick = () => {$('list').hidden = !$('list').hidden};
 $('tour').onclick = () => {if (plate) follow(); else overview()};
 $('help').onclick = () => info(true);
@@ -150,8 +154,18 @@ $('help').onclick = () => info(true);
   const b = document.createElement('button'); b.textContent = s.label; b.onclick = () => {$('list').hidden = true; go(s.x, s.z)}; $('list').append(b);
  }
 }
-onkeydown = e => {const k = e.key.toLowerCase(); keys[k] = true; if (e.repeat) return; if (k === 'h') $('hud').hidden = !$('hud').hidden; if (k === 'e') info(false); if (k === 'o') $('tour').click(); if (k === 'escape') {inspecting = false; $('list').hidden = $('info').hidden = true; plate = null}};
-onkeyup = e => keys[e.key.toLowerCase()] = false; onblur = () => {keys = {}; drag = null};
+function setSprint(on) {if (on !== sprint) {sprint = on; live?.send('sprint', '', on ? 1 : 0)}}
+onkeydown = e => {
+ const k = e.key.toLowerCase(); keys[k] = true; setSprint(e.shiftKey);
+ if (e.repeat) return;
+ if (k === 'h') $('hud').hidden = !$('hud').hidden;
+ if (k === 'e') live?.interactNearest();
+ if (k === 'escape') {live?.send('cancel'); inspecting = false; $('list').hidden = true; plate = null; info(true)}
+ if (debug && k === 'f3') {e.preventDefault(); wasd = !wasd}
+ if (debug && k === 'i') info(false);
+ if (debug && k === 'o') $('tour').click();
+};
+onkeyup = e => {keys[e.key.toLowerCase()] = false; setSprint(e.shiftKey)}; onblur = () => {keys = {}; drag = null; setSprint(false)};
 onresize = () => {cam.aspect = innerWidth / innerHeight; r.setSize(innerWidth, innerHeight); cam.updateProjectionMatrix()};
 
 let lastPlace = '', lastStream = -1;
@@ -164,11 +178,11 @@ function placeName(x, z) {
 }
 function frame(t, dt) {
  time.value = t; stats.frames++;
- const p = player.position, U = (+!!keys.d) - (+!!keys.a), V = (+!!keys.s) - (+!!keys.w), da = (+!!keys.r) - (+!!keys.q);
- if (U || V || da) {if (inspecting) {$('info').hidden = true; inspecting = false} plate = null; yaw += da * dt * 1.7}
+ const p = player.position, U = wasd ? (+!!keys.d) - (+!!keys.a) : 0, V = wasd ? (+!!keys.s) - (+!!keys.w) : 0;
+ if (U || V) {if (inspecting) {$('info').hidden = true; inspecting = false} plate = null}
  const dx = U * cos(yaw) + V * sin(yaw), dz = V * cos(yaw) - U * sin(yaw);
  live?.animate(t, dt, dx, dz);
- const [a, b, e, d, y, h, l] = plate || [p.x, p.y + 1.17, p.z, zoom, yaw, live?.combat ? max(53, pitch) : pitch, 58];
+ const [a, b, e, d, y, h, l] = plate || [p.x, p.y + 1.17, p.z, zoom, yaw, pitch, 58];
  focus.set(a, b, e);
  const s0 = performance.now();
  if (t - lastStream > .25) {lastStream = t; stream(lab.focus?.x ?? focus.x, lab.focus?.z ?? focus.z)}
@@ -178,15 +192,20 @@ function frame(t, dt) {
  const here = residents();
  for (const loc of here) loc.update?.(t, dt, focus, cam);
  const v = h * PI / 180; cam.position.set(d * sin(y) * cos(v), d * sin(v), d * cos(y) * cos(v)).add(focus);
+ // Collision-correcting camera (Phase 1.3 §1): never below the ground under it.
+ if (!plate) {const g = seat(cam.position.x, cam.position.z) + .45; if (cam.position.y < g) cam.position.y = g}
  if (!plate) for (const loc of here) loc.lens?.(focus, cam);
  else for (const loc of here) loc.lens?.(focus, cam, true);
  mat.clip.value = plate ? 0 : cam.position.distanceTo(focus);
  cam.fov = l; cam.updateProjectionMatrix(); cam.lookAt(focus); cam.updateMatrixWorld(); live?.labels();
- // Light: story phase, local haze, and a shadow frustum that follows the walker
- // unless the location anchors it (the Landing keeps its authored sun).
- const home = max(0, ...world.locations.map(l2 => l2.haze?.(focus.x, focus.z) ?? 0));
- const tint = world.at(focus.x, focus.z)?.tint?.(atmosphere.current()) || null;
- atmosphere.update(dt, home, tint);
+ // Light: each location's climate by distance from its area (transition over
+ // its `reach`, default 90 m of road), and a shadow frustum that follows the
+ // walker unless the location anchors it (the Landing keeps its authored sun).
+ const weights = places.list.map(P => {
+  const loc = P.loc, cl = loc.climate || 'vale', climate = typeof cl === 'string' ? CLIMATES[cl] : cl;
+  return {climate, w: 1 - smooth(0, loc.reach ?? 90, places.distance(P, focus.x, focus.z)), home: loc.haze?.(focus.x, focus.z) ?? 0};
+ });
+ atmosphere.update(dt, weights);
  const anchor = world.at(focus.x, focus.z)?.shadowAnchor;
  if (anchor) atmosphere.place(anchor[0], anchor[1]); else atmosphere.place(Math.round(focus.x / 6) * 6, Math.round(focus.z / 6) * 6);
  pool.update(focus, atmosphere.night);
@@ -200,7 +219,6 @@ function frame(t, dt) {
 }
 live = connect({scene, player, seat, make, cam, follow, actorFor: a => {const id = world.owner.get(a.id); return world.locations.find(l => l.def.id === id)?.actor?.(a)}});
 live.onView(j => {
- atmosphere.set(phaseOf(W.json.story, j.done));
  for (const loc of world.locations) loc.present?.(new Set(j.flags || []));
 });
 const spawn = W.defs.find(d => d.spawn)?.spawn || [0, 0];

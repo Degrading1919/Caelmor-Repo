@@ -52,7 +52,7 @@ export function connect(ctx) {
  const listeners = new Set();
  function send(op, key = '', x = 0, z = 0) {
   if (socket.readyState !== 1) return;
-  if (op !== 'save') follow();
+  if (op !== 'save' && op !== 'sprint') follow();
   const msg = JSON.stringify({n: ++seq, op, key, x, z}); socket.send(msg); sent += msg.length; return seq;
  }
  const journal = button(nav, 'Journal', () => {const open = $('book').classList.toggle('expanded'); journal.textContent = open ? 'Nearby' : 'Journal'; $('book').scrollTop = 0});
@@ -139,6 +139,8 @@ export function connect(ctx) {
  return {
   get combat() {return target.visible}, get state() {return {me, j, near, sent, received, frames, fulls, peers: [...peers.values()].map(p => ({key: p.key, x: p.x, z: p.z}))}},
   get journal() {return j}, me, send, onView: fn => listeners.add(fn),
+  // E: the first offered action near the player (production InteractNearest).
+  interactNearest() {$('choices').querySelector('button.local')?.click()},
   animate(t, dt, dx, dz) {
    if (!me.ready) return;
    if ((dx || dz) && t - lastMove > .16) {lastMove = t; send('move', '', me.x + dx * 1.35, me.z + dz * 1.35)}

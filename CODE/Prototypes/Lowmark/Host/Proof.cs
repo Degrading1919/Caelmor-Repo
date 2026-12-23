@@ -42,6 +42,16 @@ static partial class Host
         switch(args[0]){
             case "spread":Spread(int.Parse(args[1]));return;
             case "coop":Coop(int.Parse(args[1]));return;
+            case "cdr6":Cdr6();return;
+            case "relayout":{
+                // A checkpoint written under an older layout (moved geography) restores progress at legal ground.
+                var rid=Guid.NewGuid();var l=Connect(rid);Drive(l,TrueLine,false);var stage=l.P.Game.Stage(0);Close(l);Saves.Flush();
+                var file=Path.Combine(root,rid.ToString("N")+".save");var text=File.ReadAllText(file);
+                var doc=System.Text.Json.Nodes.JsonNode.Parse(text)!;doc["layout"]="older-layout";doc["x"]=-2000f;doc["z"]=-2000f;File.WriteAllText(file,doc.ToJsonString());
+                var back=Connect(rid);
+                bool ok=back.P!=null&&back.P.Game.Stage(0)==stage&&Nav.Legal(back.P.X,back.P.Z)&&Resident.Relocated==1;
+                Console.WriteLine($"relayout restored={back.P!=null} stage={back.P?.Game.Stage(0)}/{stage} at {back.P?.X:F1},{back.P?.Z:F1} relocated={Resident.Relocated} {(ok?"PASS":"FAIL")}");
+                if(!ok)throw new Exception("relayout failed");return;}
             case "churn":Churn(int.Parse(args[1]));return;
             // Many test characters for the socket soak: True Line done, waiting at the Landing,
             // so they can cross the ferry and walk the roads. Ids 00..0c000+i.
@@ -112,6 +122,91 @@ static partial class Host
         Console.WriteLine(JsonSerializer.Serialize(new{players=count,fightTicks=ticks,kills=Encounters.Kills-kills0,sharedCredits=Encounters.SharedCredits-credits0,
             soloEquivalentKills=5*count,stages,health,persistedAfterReconnect=kept,metrics=Metrics()}));
         if(Encounters.Kills-kills0!=5||!kept)throw new Exception("shared encounter contract failed");
+    }
+    // CDR-6 §3.7 checks with real residents: active-step eligibility, shared kill
+    // and task credit, late arrival, a partner on another step, independent
+    // choices, no duplicate rewards, persistence after reconnect.
+    static void Cdr6(){
+        var results=new List<string>();
+        void Ok(bool c,string name){results.Add((c?"PASS ":"FAIL ")+name);if(!c)Console.WriteLine("FAIL "+name);}
+        int Xp(Link l)=>l.P.Game.Capture().xp.Sum(v=>v.count);
+        int Items(Link l,string id)=>l.P.Game.Quantity(id);
+        var A=Connect(Guid.NewGuid());var B=Connect(Guid.NewGuid());var D=Connect(Guid.NewGuid());
+        Drive(A,TrueLine,false);
+        int axp=Xp(A),aboar=Items(A,"boar_meat")+Items(A,"raw_boar");
+        int boar=Array.FindIndex(Data.enemies,e=>e.id=="boar");
+        Drive(B,TrueLine,false);   // the boar returns for B, who still needs it
+        Ok(!A.P.CanFight(boar),"returned one-time quest enemy cannot be fought by a player who already holds its kill");
+        Ok(Xp(A)==axp,"no XP for a player who already killed the returned enemy");
+        Ok(B.P.Game.Has("lowmark.main.01_true_line")||B.P.Game.Stage(0)>=A.P.Game.Stage(0),"late arrival completes the step through their own play");
+        Drive(D,TrueLine,false);
+        var road=Gate("greyharrow","road");
+        foreach(var l in new[]{A,B,D})Walk(l,road.x,road.z);
+        foreach(var l in new[]{A,B})Drive(l,"@bw_tamsin BW_start BW_measure1 BW_measure2 BW_measure3 BW_wrack",false);
+        foreach(var l in new[]{A,B,D})l.Receive(world,new(++seq+l.Ack,"visit","bw_jam",0,0));
+        for(int w=0;w<600&&(w<3||new[]{A,B,D}.Any(l=>l.P.Moving));w++)Frame(true);
+        int kills0=Encounters.Kills;
+        for(int k=1;k<=5;k++){
+            int ei=Array.FindIndex(Data.enemies,e=>e.id=="BW_skitter"+k);
+            Ok(!D.P.CanFight(ei),$"skitter {k}: not offered to a partner who has not started The Bank Walk");
+            foreach(var l in new[]{A,B})l.Receive(world,new(++seq+l.Ack,"attack","BW_skitter"+k,0,0));
+            int end=(int)world.Tick+800;while(world.Tick<end&&(A.P.CanFight(ei)||B.P.CanFight(ei)))Frame(true);
+        }
+        Ok(Encounters.Kills-kills0==5,"five shared kills, not ten");
+        Ok(Enumerable.Range(1,5).All(k=>A.P.Game.Has($"BW_skitter{k}_dead")&&B.P.Game.Has($"BW_skitter{k}_dead")),"both eligible partners credited for every kill");
+        Ok(Enumerable.Range(1,5).All(k=>!D.P.Game.Has($"BW_skitter{k}_dead")),"partner on another step receives no credit");
+        // Shared task: A cuts the jam; B, present on the same step, is credited and never channels.
+        int shared0=SharedWork.Credits;int bxp=Xp(B);
+        Drive(A,"BW_cut_jam ~25",false);
+        Ok(B.P.Game.Has("BW_cut_jam")&&SharedWork.Credits==shared0+1,"shared jam cut credits the present partner once");
+        Ok(Xp(B)>=bxp,"partner's credited work follows the action's ordinary effects");
+        Ok(!D.P.Game.Has("BW_cut_jam"),"jam cut not credited to a partner who is not on that step");
+        foreach(var l in new[]{A,B})Drive(l,"BW_cord BW_repair BW_leaner_read BW_holder_read BW_old_read",false);
+        // Both start the same shared action together: one credit each, never two.
+        shared0=SharedWork.Credits;int ax=Xp(A),bx=Xp(B);
+        foreach(var l in new[]{A,B})l.Receive(world,new(++seq+l.Ack,"act","BW_leaner_notch",0,0));
+        for(int w=0;w<400&&(w<3||new[]{A,B}.Any(l=>l.P.Moving||l.P.Game.ChannelRemaining>0));w++)Frame(true);
+        Ok(A.P.Game.Has("BW_leaner_notch")&&B.P.Game.Has("BW_leaner_notch"),"simultaneous shared action completes for both");
+        Ok(Xp(A)-ax==Xp(B)-bx,"simultaneous shared action rewards both exactly once");
+        Drive(A,"BW_leaner_back ~30",false);
+        Ok(B.P.Game.Has("BW_leaner_back"),"leaner felling credits the present partner");
+        // Independent choices: A keeps the bank, B builds the landing stage.
+        Drive(A,"BW_keep",false);
+        Drive(B,"BW_build BW_give_wood BW_stage1 BW_stage2",false);
+        Ok(A.P.Game.Has("BW_BANK_KEPT")&&!A.P.Game.Has("BW_LANDING_BUILT"),"A's choice is A's own");
+        Ok(B.P.Game.Has("BW_LANDING_BUILT")&&!B.P.Game.Has("BW_BANK_KEPT"),"B's choice is B's own");
+        // Late arrival on The Bank Walk: C fights the returned skitters alone; A gets nothing more.
+        var C=Connect(Guid.NewGuid());Drive(C,TrueLine,false);Walk(C,road.x,road.z);
+        Drive(C,"@bw_tamsin BW_start BW_measure1 BW_measure2 BW_measure3 BW_wrack @bw_jam",false);
+        ax=Xp(A);kills0=Encounters.Kills;
+        Drive(C,"!BW_skitter1 !BW_skitter2 !BW_skitter3 !BW_skitter4 !BW_skitter5 BW_cut_jam ~25",false);
+        Ok(Enumerable.Range(1,5).All(k=>C.P.Game.Has($"BW_skitter{k}_dead"))&&C.P.Game.Has("BW_cut_jam"),"late arrival completes the jam alone after partners finished");
+        Ok(Xp(A)==ax,"earlier partner gains nothing from the late arrival's fight");
+        // Leaving: B disconnects; A finishes alone from their own step.
+        Close(B);
+        Drive(A,"BW_finish",false);
+        Ok(A.P.Game.Has("BW_choice_done"),"remaining player finishes after a partner leaves");
+        var ids=new[]{A.Id,C.Id,D.Id};foreach(var l in new[]{A,C,D})Close(l);Saves.Flush();
+        var back=new[]{B.Id}.Concat(ids).Select(Connect).ToArray();
+        Ok(back[0].P.Game.Has("BW_LANDING_BUILT")&&back[1].P.Game.Has("BW_BANK_KEPT")&&back[2].P.Game.Has("BW_cut_jam")&&!back[3].P.Game.Has("BW_cut_jam"),"choices and credits persist per player after reconnect");
+        // Shared flock: E rushes the flock while F waits at the margin on the same step.
+        var E=Connect(Guid.NewGuid());var Fp=Connect(Guid.NewGuid());
+        foreach(var l in new[]{E,Fp})Drive(l,TrueLine+" @fk_shelter FK_start FK_lift1 FK_deposit1 FK_lift2 FK_deposit2 FK_light_fire",false);
+        int fi=0;var fd=Data.flocks[fi];var ft=Data.targets[Index(fd.target)];
+        int before0=Fp.P.Game.Flock(fi).positionIndex;
+        float ang=MathF.Atan2(Fp.P.Z-ft.z,Fp.P.X-ft.x);
+        var (wx,wz)=(ft.x+MathF.Cos(ang)*fd.alertRadius*1.5f,ft.z+MathF.Sin(ang)*fd.alertRadius*1.5f);
+        if(Nav.Legal(wx,wz))Walk(Fp,wx,wz);
+        int sc0=SharedWork.Scatters;
+        E.Receive(world,new(++seq+E.Ack,"sprint","",1,0));
+        E.Receive(world,new(++seq+E.Ack,"move","",ft.x,ft.z));
+        for(int w=0;w<400&&E.P.Game.Flock(fi).positionIndex==before0;w++)Frame(true);
+        Ok(E.P.Game.Flock(fi).positionIndex!=before0,"sprinting approach scatters the flock (production rushing rule)");
+        Ok(Fp.P.Game.Flock(fi).positionIndex!=before0&&SharedWork.Scatters>sc0,"one player scattering the flock scatters it for a present partner (FK.9)");
+        foreach(var l in new[]{E,Fp})Close(l);
+        foreach(var r in results)Console.WriteLine(r);
+        Console.WriteLine($"CDR-6 {results.Count(r=>r.StartsWith("PASS"))}/{results.Count} passed; shared kills {Encounters.SharedCredits}, shared work {SharedWork.Credits}, flock scatters {SharedWork.Scatters}");
+        if(results.Any(r=>r.StartsWith("FAIL")))throw new Exception("CDR-6 contract failed");
     }
     // Join/leave churn with real checkpoints: K saved characters reconnect at once.
     static void Churn(int count){

@@ -46,8 +46,8 @@ Every hook is optional.
 | `update(t,dt,focus,cam)`, `lens(focus,cam,still)`, `beforeRender(r,cam,t,still)` | Per-frame work while resident. |
 | `present(flags)` | Show quest consequences. `flags` is the set of presented flags. |
 | `actor(a)` | Visual for a server actor: an object, `null` to hide, `undefined` for the default. |
-| `spots`, `overview` | Explore list entries `[label, x, z, text, plate?]` and the overview camera. |
-| `haze(x,z)`, `tint(phase)`, `shadowAnchor` | Atmosphere: local fog weight, `{color, amount, density}` colour blend and fog-density cap, fixed shadow frustum. |
+| `spots`, `overview` | Debug inspection only (`?debug`): landmark list `[label, x, z, text, plate?]` and the overview camera. Players use the approved controls: left-click walk, Shift sprint, right-drag camera, wheel zoom, E, Escape. |
+| `climate`, `reach`, `haze(x,z)`, `shadowAnchor` | Location atmosphere: a preset name from `core/atmosphere.js` `CLIMATES` or a full preset object, blended by distance from the area over `reach` metres (default 90) with the open vale between towns; `haze` raises density toward the preset's `near` value; fixed shadow frustum. Light never follows quests, progression or a clock. |
 | `show()`, `hide()`, `dispose()` | Residency transitions. |
 
 Shared libraries: `kit/` (geometry accumulators, creatures, architecture and

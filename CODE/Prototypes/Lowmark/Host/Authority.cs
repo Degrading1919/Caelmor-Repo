@@ -51,7 +51,7 @@ sealed class Authority : Caelmor.Systems.IServerAuthority,
         simulation=new(entities);
         simulation.RegisterEligibilityGate(this);
         var handlers=new CommandHandlerRegistry();
-        for(int i=1;i<=7;i++)handlers.Register(i,this);
+        for(int i=1;i<=8;i++)handlers.Register(i,this);   // 8: held sprint
         simulation.RegisterPhaseHook(this,-100);
         simulation.RegisterPhaseHook(new AuthoritativeCommandFreezeHook(commands,sessions),-90);
         simulation.RegisterPhaseHook(new AuthoritativeCommandConsumeTickHook(commands,handlers,sessions),-80);
@@ -124,6 +124,7 @@ sealed class Authority : Caelmor.Systems.IServerAuthority,
     public void OnPostTick(SimulationTickContext tick,IReadOnlyList<EntityHandle> eligible)
     {
         Encounters.Resolve(eligible.Select(e=>World[e]));
+        SharedWork.Resolve(eligible.Select(e=>World[e]));
         foreach(var e in eligible)World[e].Game.CommitTick(tick.TickIndex);
     }
     public bool IsRestoreCompleted(SaveId id)=>restores.TryGetValue(id,out var r)&&r.IsRestoreCompleted(id);

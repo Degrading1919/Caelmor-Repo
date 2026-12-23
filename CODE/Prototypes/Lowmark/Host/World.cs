@@ -42,6 +42,7 @@ sealed class Location
     public float Ox,Oz,C=1,S;
     public float[] Area=new float[4];
     public string[] Quests=Array.Empty<string>(),Present=Array.Empty<string>();
+    public string[] Shared=Array.Empty<string>();
     public Dictionary<string,(float x,float z)> Points=new(),Respawn=new(),Gates=new();
     public List<(float x,float z)[]> Waypoints=new();
     public (float x,float z) Anchor,Spawn;
@@ -143,7 +144,7 @@ static class World
         foreach(var l in w.GetProperty("locations").EnumerateArray()){
             var f=l.GetProperty("frame");float a=f.GetProperty("angle").GetSingle();
             var loc=new Location{Id=l.GetProperty("id").GetString()!,Name=l.GetProperty("name").GetString()!,Ox=f.GetProperty("origin")[0].GetSingle(),Oz=f.GetProperty("origin")[1].GetSingle(),
-                C=MathF.Cos(a),S=MathF.Sin(a),Area=F(l.GetProperty("area")),Quests=Strings(l,"quests"),Present=Strings(l,"present"),
+                C=MathF.Cos(a),S=MathF.Sin(a),Area=F(l.GetProperty("area")),Quests=Strings(l,"quests"),Present=Strings(l,"present"),Shared=Strings(l,"shared"),
                 Points=Map(l,"points"),Respawn=Map(l,"respawn"),Gates=Map(l,"gates"),Anchor=P(l.GetProperty("anchor"))};
             if(l.TryGetProperty("spawn",out var sp)){loc.Spawn=P(sp);loc.HasSpawn=true;}
             foreach(var line in l.GetProperty("waypoints").EnumerateArray())loc.Waypoints.Add(line.EnumerateArray().Select(P).ToArray());

@@ -20,7 +20,7 @@ static class Encounters
     sealed class Shared
     {
         public int Health,Windup,Cooldown,Respawn,Damage;public float AimX,AimZ;
-        public Resident? Target;public readonly HashSet<Resident> Party=new();
+        public Resident? Target;public readonly HashSet<Resident> Contributors=new();
     }
     static Shared[] state=Array.Empty<Shared>();
     static readonly Dictionary<Resident,int[]> before=new();
@@ -31,14 +31,17 @@ static class Encounters
         if(state.Length==0){state=Data.enemies.Select(e=>new Shared{Health=e.health}).ToArray();}
         return state[i];
     }
-    static bool Active(Resident p,int i){var e=Data.enemies[i];return Placed(e.target)&&e.all.All(p.Game.Has)&&!e.none.Any(p.Game.Has);}
+    // CDR-6 §3.7 item 2a eligibility: the encounter is on this player's active step.
+    // A one-time quest kill (no authored respawn) the player already holds is not:
+    // a returned enemy is for players who still need it, never a second reward.
+    static bool Active(Resident p,int i){var e=Data.enemies[i];return Placed(e.target)&&e.all.All(p.Game.Has)&&!e.none.Any(p.Game.Has)&&(e.respawn>0||!p.Game.Has(e.killFlag));}
     static (float x,float z) Anchor(int i){var t=Data.targets[Index(Data.enemies[i].target)];return (t.x,t.z);}
     public static int Health(Resident p,int i){
-        if(!Enabled)return p.Game.Enemy(i).health;
+        if(!Enabled||!Active(p,i))return p.Game.Enemy(i).health;
         var s=S(i);return s.Health;
     }
     public static EnemyProgress View(Resident p,int i){
-        if(!Enabled)return p.Game.Enemy(i);
+        if(!Enabled||!Active(p,i))return p.Game.Enemy(i);
         var s=S(i);return new EnemyProgress{id=Data.enemies[i].id,health=s.Health,windup=s.Target==p?s.Windup:0};
     }
     public static void Before(Resident p){
@@ -60,7 +63,7 @@ static class Encounters
             if(hp[i]<=0)continue;
             var s=S(i);var d=p.Game.DraftEnemy(i);
             int dealt=hp[i]-d.health;
-            if(dealt>0){s.Damage+=dealt;s.Party.Add(p);}
+            if(dealt>0){s.Damage+=dealt;s.Contributors.Add(p);}
             if(s.Target==p){s.Windup=d.windup;s.Cooldown=d.cooldown;s.AimX=d.aimX;s.AimZ=d.aimZ;}
         }
     }
@@ -75,30 +78,30 @@ static class Encounters
                 // Quest enemies with no authored respawn return for a player who still needs
                 // the kill once nobody is fighting there (DIRECTOR DECISION: re-run vs. shared credit).
                 bool needed=def.respawn>0||all.Any(p=>Active(p,i)&&!p.Game.Has(def.killFlag)&&p.Dist(ax,az)<=def.leash+12);
-                if(needed&&--s.Respawn<=0){s.Health=def.health;s.Windup=s.Cooldown=0;s.Party.Clear();s.Target=null;}
+                if(needed&&--s.Respawn<=0){s.Health=def.health;s.Windup=s.Cooldown=0;s.Contributors.Clear();s.Target=null;}
                 continue;
             }
-            s.Party.RemoveWhere(p=>!all.Contains(p));
+            s.Contributors.RemoveWhere(p=>!all.Contains(p));
             if(s.Target!=null&&(!all.Contains(s.Target)||!Engaged(s.Target)))s.Target=null;
             if(s.Target==null){
                 s.Target=all.Where(p=>Engaged(p)&&p.Dist(ax,az)<=def.range).OrderBy(p=>p.Dist(ax,az)).FirstOrDefault();
                 s.Windup=0;
             }
-            if(s.Target!=null)s.Party.Add(s.Target);
+            if(s.Target!=null)s.Contributors.Add(s.Target);
             if(s.Damage>0){
                 s.Health=Math.Max(0,s.Health-s.Damage);s.Damage=0;
                 if(s.Health==0){
                     Kills++;
-                    foreach(var p in all)if(Active(p,i)&&(s.Party.Contains(p)&&p.Dist(ax,az)<=def.leash+2||p.Dist(ax,az)<=def.leash+1)){if(p.Game.SharedKill(i))SharedCredits++;}
-                    s.Respawn=def.respawn>0?def.respawn:QuestReturn;s.Target=null;s.Windup=0;s.Party.Clear();
+                    foreach(var p in all)if(Active(p,i)&&(s.Contributors.Contains(p)&&p.Dist(ax,az)<=def.leash+2||p.Dist(ax,az)<=def.leash+1)){if(p.Game.SharedKill(i))SharedCredits++;}
+                    s.Respawn=def.respawn>0?def.respawn:QuestReturn;s.Target=null;s.Windup=0;s.Contributors.Clear();
                 }
             }
-            else if(!all.Any(Engaged)&&s.Health<def.health){s.Health=def.health;s.Party.Clear();}
+            else if(!all.Any(Engaged)&&s.Health<def.health){s.Health=def.health;s.Contributors.Clear();}
         }
         before.Clear();
     }
     public static void Forget(Resident p){
-        foreach(var s in state){s.Party.Remove(p);if(s.Target==p)s.Target=null;}
+        foreach(var s in state){s.Contributors.Remove(p);if(s.Target==p)s.Target=null;}
         before.Remove(p);
     }
 }
@@ -114,9 +117,43 @@ namespace Caelmor.Runtime.Gameplay
             GameplayContent.Need(draft==null,"shared_enemy_mid_tick");
             var e=current.data.enemies[i];
             e.health=health;e.windup=windup;e.cooldown=cooldown;e.aimX=aimX;e.aimZ=aimZ;
-            if(health>0){e.loot=false;e.respawn=0;}
+            // A player's own uncollected harvest is never cleared by a shared copy.
+            if(health>0&&!(e.health==0&&e.loot)){e.loot=false;e.respawn=0;}
         }
         public EnemyProgress DraftEnemy(int i)=>CloneEnemy(draft.data.enemies[i]);
+        public bool DraftHas(string flag)=>draft!=null&&draft.flags.Contains(flag);
+        // Shared flock (Work_and_Skills FK.9): one player scattering it scatters it
+        // for every present partner on that step. Presentation and position only;
+        // preparation, takes and recovery stay each player's own.
+        public bool FlockActive(int i)=>Meets(current.flags,content.flocks[i].all,content.flocks[i].none,Array.Empty<string>(),0)&&!current.data.flocks[i].recoveryPending;
+        public int FlockBefore(int i)=>current.data.flocks[i].positionIndex;
+        public int FlockDraft(int i)=>draft.data.flocks[i].positionIndex;
+        public bool ScatterFlock(int i,int to){
+            GameplayContent.Need(draft!=null,"shared_flock_outside_tick");
+            var p=draft.data.flocks[i];if(p.recoveryPending||p.positionIndex==to)return false;
+            p.positionIndex=to;p.prepared=false;p.warning=0;
+            draftFeedback="The flock lifts and resettles at the other end of the open margin.";
+            return true;
+        }
+        public GameplayPoint FlockPoint(int i)=>TargetPoint(current,Array.FindIndex(content.targets,t=>t.id==content.flocks[i].target));
+        // Credit shared work a present partner completed this tick (CDR-6 §3.7
+        // item 2a). Runs the action's ordinary effects through Apply, so inputs,
+        // tools, outputs and XP follow production rules; never twice.
+        public bool SharedAction(int i){
+            GameplayContent.Need(draft!=null,"shared_action_outside_tick");
+            var a=content.actions[i];
+            if(string.IsNullOrEmpty(a.once)||draft.flags.Contains(a.once)||!Enabled(draft,i))return false;
+            if(draft.channel==i)draft.channel=-1;
+            Apply(i);
+            if(!draft.flags.Contains(a.once))return false;
+            draftFeedback=a.label+" done together.";
+            for(int q=0;q<content.quests.Length;q++){
+                var qd=content.quests[q];var qp=draft.data.quests[q];
+                if(!qd.all.All(draft.flags.Contains))continue;
+                while(qp.stage<qd.stages.Length&&StageSatisfied(draft.flags,draft.data.counters,qd.stages[qp.stage]))qp.stage++;
+            }
+            return true;
+        }
         // Credit a shared defeat this player helped with. Returns true when the
         // player had not already registered the kill themselves this tick.
         public bool SharedKill(int i){
