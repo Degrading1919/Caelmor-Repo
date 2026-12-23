@@ -1,0 +1,159 @@
+// Whisperflow Landing as a location module. The authored Whisperflow renderer
+// modules build the panel in their original order, so the Landing's random
+// sequence, art and lighting are exactly the reviewed study's. This module
+// supplies the location contract around them: own terrain, floors, camera
+// cutaways, reflections, actors, the ferry and the places to explore.
+import * as T from 'three';
+import {traces} from '../../whisperflow/traces.js';
+import {soil, details} from '../../whisperflow/surface.js';
+import {H, lots, terrain, bank, smooth} from '../../whisperflow/land.js';
+import {grove, breeze} from './grove.js';
+import {run} from '../../whisperflow/river.js';
+import {fill} from '../../whisperflow/yard.js';
+
+const {abs, max, min, hypot, sin, PI} = Math;
+const PANEL = {x: 123, z0: -98, z1: 98, blend: 24};
+const outside = (x, z) => {const dx = abs(x) - PANEL.x, dz = max(PANEL.z0 - z, z - PANEL.z1); return dx <= 0 && dz <= 0 ? 0 : hypot(max(0, dx), max(0, dz))};
+const onFerry = (x, z) => abs(x - 4) < 1.5 && z > 5.7 && z < 24.8;
+
+// [label, x, z, text, inspect plate]
+const SPOTS = [
+ ['The crossing', -3.7, -2, 'A pin cuts through the chalk. The clean paper claims the crossing is open.', [1.35, 2, -7.2, 3.7, .26, 7, 36]],
+ ['The waiting carts', -9.92, -3.94, 'Crestbridge grain. A long wait in the mud.', [-8, 1.7, -8, 8, -.57, 14, 42]],
+ ['Crew fire', 11.9, -7.5, 'A broken oar, a wet sounding line and one man with a fresh bandage.', [12.62, 1.95, -11.4, 8, -.21, 14, 42]],
+ ['The marker bank', -2.64, bank(-2.64) - 2.6, 'Water over the notch means shut. Five submerged cuts. One clean cut a hand higher.', [-2.8, .53, -.48, 4.8, 2.18, 14, 36]],
+ ['Ferry steps', 4, 3.4, 'The loading rope hangs idle.', [5, .71, 4, 10, .86, 26, 40]],
+ ['The drowned pier', -15.4, bank(-15.4) - 2.05, 'A skiff lies against the stumps of the old crossing.', [-18.8, .15, 4.4, 7.8, 2.78, 19, 33]],
+ ['Grain holding shed', -20, -11.86, 'Dry straw above the flood soil.'],
+ ['High landing', -24, -26, 'Old fire rings mark a refuge above the river.'],
+ ['Reed walk', 31.35, bank(31.35) - 3.08, 'Follow the disturbed mud towards the old footing.', [33, .65, bank(33) - 1, 4.4, 2.75, 17, 39]],
+ ['The old footing', 46.4, bank(46.4) - 2.4, 'A torn post hole. Pale stone under the silt.', [47, .05, bank(47), 3, 2.1, 35, 39]],
+ ['Brookhollow road', -12.8, -34, 'The line of carts has stopped. Smoke drifts up through the trees.'],
+ ['Renewal coppice', -33, -19.1, 'Last year’s stools are throwing up new rods beside the cut ones.'],
+ ['Ferry slip', 4.6, 26.4, 'Maelin\'s rope ferry lands here when the true post reads clear.']
+];
+// Landing NPCs are authored poses in the yard; the host decides when each is present.
+const DISTRICT = {9: 'maelin', 10: 'hollis', 11: 'wynn', 12: 'nan', 13: 'tovin', 16: 'dace'};
+
+export default function whisperflow(ctx) {
+ const {world, clip, make} = ctx;
+ let panel = null, plants, district, reflect, floor, ticks = [], flats = [], marker, rise;
+ const floors = [];
+ // The far-bank road and slip sink only the plants that would stand on them.
+ const sink = (x, z, w) => z > 18 && (abs(x - 4) < 2.4 && z < 30 || world.nearRoad(x, z, w + 1).d < w);
+
+ function ferryFlat() {
+  const g = new T.Group(), wood = new T.MeshLambertMaterial({color: 0x7a5a3d}), dark = new T.MeshLambertMaterial({color: 0x3d2e22}), rope = new T.MeshLambertMaterial({color: 0xbfa070});
+  const deck = new T.Mesh(new T.BoxGeometry(2.7, .16, 5.6), wood); deck.position.y = .46; g.add(deck);
+  for (let i = -6; i <= 6; i++) {const b = new T.Mesh(new T.BoxGeometry(2.72, .025, .05), dark); b.position.set(0, .545, i * .43); g.add(b)}
+  for (const s of [-1, 1]) {
+   const side = new T.Mesh(new T.BoxGeometry(.18, .38, 5.8), dark); side.position.set(s * 1.36, .38, 0); g.add(side);
+   for (const z of [-2.4, 0, 2.4]) {const p = new T.Mesh(new T.CylinderGeometry(.05, .05, .9, 6), wood); p.position.set(s * 1.28, .95, z); g.add(p)}
+   const rail = new T.Mesh(new T.CylinderGeometry(.035, .035, 5, 6), rope); rail.rotation.x = PI / 2; rail.position.set(s * 1.28, 1.32, 0); g.add(rail);
+  }
+  const sheave = new T.Mesh(new T.CylinderGeometry(.22, .22, .12, 12), dark); sheave.rotation.z = PI / 2; sheave.position.set(1.36, 1.62, 0); g.add(sheave);
+  g.traverse(o => {if (o.isMesh) {o.castShadow = true; o.receiveShadow = true}});
+  g.name = "Maelin's ferry"; return g;
+ }
+
+ function* build() {
+  panel = new T.Group(); panel.name = 'Whisperflow panel';
+  const blocks = [], block = (x, z, w, d) => blocks.push([x, z, w, d]);
+  // Original Whisperflow build order (world.js): terrain, soil, grove, fill, run, details, traces.
+  floor = terrain(); soil(floor.material); panel.add(floor); floors.push(floor);
+  plants = grove(panel, block, sink); district = fill(panel, block, ticks); reflect = run(panel);
+  details(panel); district.posts = traces(panel, block);
+  // Clear only sightline vegetation between the camera and the walker.
+  for (const tree of [plants.canopy, plants.root]) {
+   const m = tree.material, prepare = m.onBeforeCompile, oldKey = m.customProgramCacheKey(); m.customProgramCacheKey = () => oldKey + '-clear';
+   m.onBeforeCompile = (s, rr) => {
+    prepare.call(m, s, rr); s.uniforms.clipDistance = clip;
+    s.fragmentShader = 'uniform float clipDistance;\n' + s.fragmentShader.replace('#include <clipping_planes_fragment>', `#include <clipping_planes_fragment>
+    if(clipDistance>0. && (vViewPosition.z<clipDistance*.61 || (length(vViewPosition.xy)<1.65 && vViewPosition.z<clipDistance-.42)))discard;`);
+   };
+  }
+  for (const id of Object.values(DISTRICT)) void id;
+  for (const [i] of Object.entries(DISTRICT)) district.actors[i].userData.owned = true;
+  yield;
+  // Maelin's ferry across to the far-bank slip, its guide rope and landing boards.
+  flats = [ferryFlat(), ferryFlat()]; for (const f of flats) {f.visible = false; panel.add(f)}
+  flats[0].visible = true; flats[0].position.set(4, 0, 22.6);
+  const ropeMat = new T.MeshLambertMaterial({color: 0xb39463});
+  const guide = new T.Mesh(new T.CylinderGeometry(.028, .028, 21.5, 5), ropeMat); guide.rotation.x = PI / 2; guide.position.set(5.36, 1.62, 15.85); panel.add(guide);
+  for (const z of [5.4, 26.3]) {const post = new T.Mesh(new T.CylinderGeometry(.13, .16, 2.4, 7), new T.MeshLambertMaterial({color: 0x5b4330})); post.position.set(5.4, world.ground(5.4, z) + .7, z); post.castShadow = true; panel.add(post)}
+  for (let i = 0; i < 9; i++) {
+   const b = new T.Mesh(new T.BoxGeometry(2.6, .09, .32), new T.MeshLambertMaterial({color: i % 3 ? 0x6f5139 : 0x8a6a48}));
+   const z = 23.9 + i * .34; b.position.set(4, max(.42, world.ground(4, z)) + .05 - i * .004, z); b.receiveShadow = true; panel.add(b);
+  }
+  // True post marker and the rising water ring used by The True Line.
+  marker = new T.Group();
+  for (const [y, h, color] of [[.66, 1.32, 0x986137], [1.04, .069, 0xe1cd91], [.23, .46, 0x594330]]) {const m = new T.Mesh(new T.CylinderGeometry(.085, .107, h, 8), new T.MeshStandardMaterial({color})); m.position.y = y; marker.add(m)}
+  marker.visible = false; panel.add(marker);
+  rise = new T.Mesh(new T.CylinderGeometry(1.35, 1.48, .07, 32), new T.MeshStandardMaterial({transparent: true, opacity: .6, color: 0x89c4c0}));
+  rise.visible = false; panel.add(rise);
+  // Floors the pointer can land on: the panel terrain plus a plane over the ferry steps.
+  const steps = new T.Mesh(new T.PlaneGeometry(3.4, 9).rotateX(-PI / 2), new T.MeshBasicMaterial({visible: false}));
+  steps.position.set(4, .54, 4.5); panel.add(steps); floors.push(steps);
+  return panel;
+ }
+ function seat(x, z) {
+  if (outside(x, z) > 0) return undefined;
+  if (onFerry(x, z) && z > 7.1 && z < 24.6) return .545;
+  if (abs(x - 4) < 1 && z >= -1.72 && z < 7.26) return .542;
+  for (const [k, a, c, w] of lots) if (k === 'crew' || k === 'grain') {
+   const b = k === 'grain' ? 3.3 : 2.85;
+   if (abs(x - a) < w - .58 && abs(z - c) < b) return H(a, c) + .18;
+   if (abs(x - a + (k === 'crew' ? 1.48 : 0)) < 1.19 && z - c >= b && z - c < b + 1.4) return H(a, c) + .18 * (1 - (z - c - b) / 1.4);
+  }
+  return undefined;
+ }
+ return {
+  floors, build, seat, spots: SPOTS,
+  overview: [2, 2, -6, 31, -.24, 20, 41],
+  shadowAnchor: [0, 0],
+  surface(x, z) {const o = outside(x, z); if (o >= PANEL.blend) return null; return {h: H(x, z), w: o <= 0 ? 1 : 1 - smooth(0, PANEL.blend, o)}},
+  distance: outside,
+  wild: (x, z) => outside(x, z) > 0,
+  haze: (x, z) => 1 - smooth(0, 70, outside(x, z) + max(0, z - 22)),
+  actor(a) {
+   const i = Object.entries(DISTRICT).find(([, id]) => id === a.id || id === 'maelin' && a.id === 'maelin_return')?.[0];
+   if (i !== undefined) return district.actors[i];
+   if (a.kind === 'npc' && !(a.id.endsWith('_camp') || ['ansel', 'maelin_footing'].includes(a.id))) return null;
+   return undefined;
+  },
+  update(t, dt, focus) {
+   ticks.forEach(fn => fn(t)); breeze.value = t;
+   const live = ctx.live, st = live?.state, p = ctx.player.position;
+   // Ferry: rides under whoever is on the lane, otherwise waits at the nearer slip.
+   const riders = [p, ...(st?.peers || [])].filter(q => onFerry(q.x, q.z) && q.z > 7.6 && q.z < 24.4);
+   flats.forEach((f, i) => {
+    const q = riders[i];
+    if (q) {f.visible = true; f.position.set(4, .02 * sin(t * 1.3), max(9.6, min(22.4, q.z)))}
+    else if (i === 0) {f.visible = true; f.position.set(4, .02 * sin(t * 1.3), p.z > 15 ? 22.4 : 9.6)}
+    else f.visible = false;
+   });
+   const post = st?.near?.find(a => a.id === 'true_post');
+   marker.visible = !!post; if (post) marker.position.set(post.x, world.seat(post.x, post.z), post.z);
+   rise.visible = (st?.me?.rise || 0) > 0;
+   if (rise.visible) rise.position.set(46, world.seat(46, -.8) + sin(PI * st.me.rise / 100), -.8);
+   void focus; void dt;
+  },
+  // Pull the lens in at exterior walls and cut away the roof when walking inside.
+  lens(focus, cam, still) {
+   const p = ctx.player.position, [a, b, e] = [focus.x, focus.y, focus.z];
+   for (let i = 0; i < district.houses.length; i++) {
+    const house = district.houses[i], [k, X, Z, w, L] = lots[i];
+    for (const part of house.children) part.visible = true;
+    if (still) continue;
+    if ((k === 'crew' || k === 'grain') && abs(p.x - X) < w - .45 && abs(p.z - Z) < L - .45) {for (const part of house.children) if (part.userData.high) part.visible = false; continue}
+    let limit = 1;
+    for (let n = 1; n <= 25; n++) {
+     const u = n * .04, x = a + (cam.position.x - a) * u, z = e + (cam.position.z - e) * u;
+     if (abs(x - X) < w - .12 && abs(z - Z) < L - .15 && b + (cam.position.y - b) * u < house.position.y + 5.45) {limit = max(.23, u - .046); break}
+    }
+    if (limit < 1) cam.position.lerp(focus, 1 - limit);
+   }
+  },
+  beforeRender(r, cam, t, still) {if (panel.visible && !window.lab?.noReflect) reflect(r, cam, t, still % 2 === 0)}
+ };
+}

@@ -1,0 +1,272 @@
+using System.Collections.Concurrent;
+using System.Diagnostics;
+using System.Net.WebSockets;
+using System.Text.Json;
+using System.Threading.Channels;
+using System.Security.Cryptography;
+using Caelmor.Runtime.Gameplay;
+using Caelmor.Runtime.InterestManagement;
+using Caelmor.Runtime.Tick;
+using static Content;
+
+record Input(int n,string op,string key,float x,float z);
+sealed class Link(Guid id)
+{
+    public readonly Guid Id=id;
+    public Resident P;
+    public Resident.Checkpoint? Saved;
+    public readonly Channel<Input> Inbox=Channel.CreateBounded<Input>(12);
+    public readonly Channel<byte[]> Outbox=Channel.CreateBounded<byte[]>(new BoundedChannelOptions(5){FullMode=BoundedChannelFullMode.Wait});
+    public volatile bool Closed;
+    public int Ack,Denied;
+    string prior="";long viewTick=-1000;int sx=int.MinValue,sz=int.MinValue;long full=-1000;
+    readonly Dictionary<int,(int x,int z)> sent=new();
+    public void Receive(Authority host,Input c){
+        if(c.n<=Ack||c.op==null){Denied++;return;}
+        Ack=c.n;
+        bool Send(int type,int a=0,int b=0)=>host.Submit(P,type,a,b);
+        bool Move(float x,float z)=>float.IsFinite(x)&&float.IsFinite(z)&&Math.Abs(x)<=2900&&Math.Abs(z)<=2900&&Send(1,(int)Math.Round(x*1000),(int)Math.Round(z*1000));
+        int i;
+        bool accepted=c.op switch{
+            "move"=>Move(c.x,c.z),
+            "visit"=>Placed(c.key??"")&&P.Game.TargetVisible(i=Index(c.key))&&Move(Data.targets[i].x,Data.targets[i].z),
+            "act" or "use"=>(i=Array.FindIndex(Data.actions,a=>a.id==c.key))>=0&&Data.actions[i].kind!="enter"&&P.Offered(i)&&Send(c.op=="act"?2:7,i),
+            "attack"=>(i=Array.FindIndex(Data.enemies,e=>e.id==c.key))>=0&&P.CanFight(i)&&Send(3,i),
+            "eat"=>(i=Array.FindIndex(Data.items,m=>m.id==c.key&&m.heal>0))>=0&&Send(5,i),
+            "cancel"=>Send(4),
+            "save"=>Send(6),
+            _=>false
+        };
+        if(!accepted)Denied++;
+    }
+    // Delta replication: centimetre integers, peers only when they enter, move or
+    // leave the 24 m interest radius, a full refresh every 5 s, and the journal
+    // only when it changes.
+    public byte[] Frame(Authority host,ZoneSpatialIndex index,List<EntityHandle> found){
+        var p=P;long tick=host.Tick;
+        bool refresh=tick-full>=50;if(refresh){full=tick;sent.Clear();}
+        found.Clear();
+        index.Query(new ZoneInterestQuery(Authority.Zone,Host.Cell(p),25),found);
+        List<int[]>? moved=null;List<int>? gone=null;
+        var seen=new HashSet<int>();
+        foreach(var e in found){
+            if(e.Equals(p.Key))continue;var o=host.World[e];
+            if(p.Dist(o.X,o.Z)>24)continue;
+            int k=o.Key.Value,x=(int)MathF.Round(o.X*100),z=(int)MathF.Round(o.Z*100);seen.Add(k);
+            if(sent.TryGetValue(k,out var q)&&q.x==x&&q.z==z)continue;
+            sent[k]=(x,z);(moved??=new()).Add(new[]{k,x,z});
+        }
+        foreach(var k in sent.Keys)if(!seen.Contains(k))(gone??=new()).Add(k);
+        if(gone!=null)foreach(var k in gone)sent.Remove(k);
+        var view=JsonSerializer.Serialize(new{journal=p.State(),near=p.Nearby()});
+        bool update=view!=prior||tick-viewTick>=100;
+        if(update){prior=view;viewTick=tick;}
+        int mx=(int)MathF.Round(p.X*100),mz=(int)MathF.Round(p.Z*100);
+        bool self=mx!=sx||mz!=sz||refresh;sx=mx;sz=mz;
+        var game=p.Game;
+        var frame=new Dictionary<string,object>{["t"]=tick,["a"]=Ack};
+        if(Denied>0)frame["d"]=Denied;
+        if(self){frame["me"]=p.Key.Value;frame["x"]=mx;frame["z"]=mz;}
+        if(p.Moving)frame["m"]=1;
+        if(game.ChannelRemaining>0)frame["w"]=game.ChannelRemaining;
+        int rise=game.Presentation(0).remaining;if(rise>0)frame["r"]=rise;
+        if(refresh)frame["f"]=1;
+        if(moved!=null)frame["p"]=moved;
+        if(gone!=null)frame["g"]=gone;
+        if(update)frame["v"]=view;
+        return JsonSerializer.SerializeToUtf8Bytes(frame);
+    }
+}
+// Checkpoint publication off the world thread, one ordered queue. A rejoin
+// waits for its own pending write before its checkpoint is read.
+static class Saves
+{
+    static readonly BlockingCollection<(Guid id,string file,string text,Action<string> validate)> queue=new();
+    static readonly ConcurrentDictionary<Guid,int> pending=new();
+    public static long Written,Failed;public static double WorstMs;
+    static Saves(){new Thread(()=>{
+        foreach(var (id,file,text,validate) in queue.GetConsumingEnumerable()){
+            var t=Stopwatch.GetTimestamp();
+            try{new AtomicTextCheckpoint(file).Write(text,validate);Interlocked.Increment(ref Written);}
+            catch(Exception ex){Interlocked.Increment(ref Failed);Console.Error.WriteLine("Save failed "+ex.Message);}
+            WorstMs=Math.Max(WorstMs,Stopwatch.GetElapsedTime(t).TotalMilliseconds);
+            pending.AddOrUpdate(id,0,(_,n)=>n-1);
+        }}){IsBackground=true,Name="checkpoint writer"}.Start();}
+    public static int Depth=>queue.Count;
+    public static void Put(Resident p,long tick){
+        var text=p.Capture(tick);var r=p;
+        pending.AddOrUpdate(p.Id,1,(_,n)=>n+1);
+        queue.Add((p.Id,p.File,text,r.Validate));
+    }
+    public static async Task<Resident.Checkpoint?> Load(Guid id,string root){
+        while(pending.TryGetValue(id,out var n)&&n>0)await Task.Delay(5);
+        var file=new AtomicTextCheckpoint(Path.Combine(root,id.ToString("N")+".save"));
+        return file.Exists?Resident.Parse(file.Read(_=>{})):null;
+    }
+    public static void Flush(){while(queue.Count>0||pending.Values.Any(n=>n>0))Thread.Sleep(5);}
+}
+static partial class Host
+{
+    static readonly ConcurrentQueue<Link> waiting=new();
+    static readonly List<Link> all=new();
+    static readonly ZoneSpatialIndex grid=new(12);
+    static readonly string run=Environment.GetEnvironmentVariable("TRIAL_RUN") switch{"test"=>"test","bench"=>"bench",_=>"local"};
+    static readonly string root=Path.Combine(World.Work,run);
+    static long inbound,outbound;
+    static readonly List<double> ms=new();
+    static int deadlines,joinsThisRun;static double worstJoinMs;
+    static Authority world;
+    const int MaxJoinsPerTick=6;
+    static readonly JsonSerializerOptions wire=new(){UnmappedMemberHandling=System.Text.Json.Serialization.JsonUnmappedMemberHandling.Disallow};
+    static readonly List<EntityHandle> scratch=new();
+    public static ZonePosition Cell(Resident p)=>new((int)Math.Floor(p.X),(int)Math.Floor(p.Z));
+    static void Close(Link l,bool save=true){
+        if(save)try{Saves.Put(l.P,world.Tick);}catch(Exception ex){Console.Error.WriteLine("Disconnect save failed "+ex.Message);}
+        grid.Remove(l.P.Key);world.Leave(l.P);l.Outbox.Writer.TryComplete();all.Remove(l);
+    }
+    static void Frame(bool bench=false){
+        foreach(var l in all.ToArray()){
+            if(l.Closed){Close(l,!bench);continue;}
+            if(l.Inbox.Reader.TryRead(out var c))l.Receive(world,c);
+        }
+        int joins=0;
+        while(joins<MaxJoinsPerTick&&waiting.TryDequeue(out var link)){
+            if(link.Closed||all.Any(l=>l.Id==link.Id)){link.Outbox.Writer.TryComplete();continue;}
+            var t=Stopwatch.GetTimestamp();
+            try{link.P=world.Join(link.Id,root,link.Saved);all.Add(link);joins++;joinsThisRun++;}
+            catch(Exception ex){Console.Error.WriteLine("Join failed "+ex.Message);link.Outbox.Writer.TryComplete();}
+            worstJoinMs=Math.Max(worstJoinMs,Stopwatch.GetElapsedTime(t).TotalMilliseconds);
+        }
+        Resident.Budget.Restart();
+        world.Step();
+        Phase[0]=Math.Max(Phase[0],Resident.Budget.Elapsed.TotalMilliseconds);
+        Nav.Stream(all.Select(l=>(l.P.X,l.P.Z)));
+        Phase[1]=Math.Max(Phase[1],Resident.Budget.Elapsed.TotalMilliseconds);
+        foreach(var l in all){
+            grid.Upsert(l.P.Key,Authority.Zone,Cell(l.P));
+            // Periodic checkpoints are staggered by entity so they never arrive together.
+            if(!bench&&(l.P.SaveRequested||world.Tick%300==l.P.Key.Value%300))
+                try{Saves.Put(l.P,world.Tick);}catch(Exception ex){l.P.SaveRequested=false;l.P.Notice="Save failed";Console.Error.WriteLine(ex.Message);}
+        }
+        var fstart=Resident.Budget.Elapsed.TotalMilliseconds;
+        foreach(var l in all){
+            var bytes=l.Frame(world,grid,scratch);
+            if(bench)outbound+=bytes.Length;
+            else if(!l.Outbox.Writer.TryWrite(bytes))l.Closed=true;
+        }
+        Phase[2]=Math.Max(Phase[2],Resident.Budget.Elapsed.TotalMilliseconds-fstart);
+    }
+    public static readonly double[] Phase=new double[3];
+    static object Metrics(){
+        var t=ms.Order().ToArray();
+        double at(double p)=>t.Length==0?0:t[(int)((t.Length-1)*p)];
+        using var proc=Process.GetCurrentProcess();
+        return new{tick=world.Tick,clients=all.Count,samples=t.Length,p50=at(.5),p95=at(.95),p99=at(.99),max=at(1),deadlines,
+            collision=Nav.Resident,loads=Nav.Loads,drops=Nav.Drops,joins=joinsThisRun,worstJoinMs,saves=Saves.Written,saveFailures=Saves.Failed,saveWorstMs=Saves.WorstMs,saveDepth=Saves.Depth,
+            kills=Encounters.Kills,sharedCredits=Encounters.SharedCredits,deferredPlans=Resident.Deferred,phaseStep=Phase[0],phaseStream=Phase[1],phaseFrames=Phase[2],paths=Nav.Paths,pathMs=Nav.PathMs,worstPathMs=Nav.WorstPathMs,worstPath=Nav.WorstPath,
+            workingSet=proc.WorkingSet64,cpu=proc.TotalProcessorTime.TotalSeconds,heap=GC.GetTotalMemory(false),
+            gen0=GC.CollectionCount(0),gen2=GC.CollectionCount(2),inbound,outbound};
+    }
+    static void Run(CancellationToken stop){
+        world=new();
+        var timer=Stopwatch.StartNew();
+        double due=0;
+        while(!stop.IsCancellationRequested){
+            var start=timer.Elapsed.TotalMilliseconds;
+            Frame();
+            ms.Add(timer.Elapsed.TotalMilliseconds-start);
+            if(ms.Count>36000)ms.RemoveRange(0,6000);
+            if(world.Tick%50==0)Console.WriteLine(JsonSerializer.Serialize(Metrics()));
+            due+=100;
+            var left=due-timer.Elapsed.TotalMilliseconds;
+            if(left<=0){deadlines++;if(left< -500)due=timer.Elapsed.TotalMilliseconds;}
+            else stop.WaitHandle.WaitOne((int)Math.Ceiling(left));
+        }
+        foreach(var l in all.ToArray())Close(l);
+        Saves.Flush();
+    }
+    static async Task Socket(HttpContext ctx,Guid id){
+        using var ws=await ctx.WebSockets.AcceptWebSocketAsync();
+        using var cancel=CancellationTokenSource.CreateLinkedTokenSource(ctx.RequestAborted);
+        var l=new Link(id);
+        // Checkpoint read and parse happen here, off the world thread.
+        try{l.Saved=await Saves.Load(id,root);}catch(Exception ex){Console.Error.WriteLine("Checkpoint unreadable "+ex.Message);return;}
+        waiting.Enqueue(l);
+        async Task Read(){
+            byte[] buf=new byte[512];
+            while(true){
+                var r=await ws.ReceiveAsync(new ArraySegment<byte>(buf),cancel.Token);
+                if(r.MessageType!=WebSocketMessageType.Text||!r.EndOfMessage)break;
+                Interlocked.Add(ref inbound,r.Count);
+                var c=JsonSerializer.Deserialize<Input>(buf.AsSpan(0,r.Count),wire);
+                if(c==null||!l.Inbox.Writer.TryWrite(c))break;
+            }
+        }
+        async Task Write(){
+            await foreach(var frame in l.Outbox.Reader.ReadAllAsync(cancel.Token)){
+                await ws.SendAsync(new ArraySegment<byte>(frame),WebSocketMessageType.Text,true,cancel.Token);
+                Interlocked.Add(ref outbound,frame.Length);
+            }
+        }
+        var read=Read();var write=Write();
+        await Task.WhenAny(read,write);
+        l.Closed=true;cancel.Cancel();
+        try{await Task.WhenAll(read,write);}
+        catch(Exception e)when(e is WebSocketException or OperationCanceledException or JsonException){}
+    }
+    // Static client files: an allow-list of folders and extensions, so a new
+    // location folder is served without any host change.
+    static string? Asset(string path){
+        string Under(string baseDir,string rel){var f=Path.GetFullPath(Path.Combine(baseDir,rel));return f.StartsWith(Path.GetFullPath(baseDir)+Path.DirectorySeparatorChar)?f:"";}
+        var whisper=Path.Combine(World.Root,"../Whisperflow");
+        string f=path switch{
+            "/"=>Path.Combine(World.Root,"index.html"),
+            "/world.json" or "/world.bin"=>Path.Combine(World.Work,path[1..]),
+            "/bend.bin"=>Path.Combine(whisper,"bend.bin"),
+            _ when path.StartsWith("/whisperflow/")&&path.EndsWith(".js")&&!path[13..].Contains('/')=>Under(whisper,path[13..]),
+            _ when path.StartsWith("/core/")||path.StartsWith("/locations/")||path.StartsWith("/kit/")||path.StartsWith("/node_modules/three/")=>Under(World.Root,path[1..]),
+            _=>""
+        };
+        var ext=Path.GetExtension(f);
+        return f!=""&&File.Exists(f)&&(path=="/"||ext is ".js" or ".json" or ".bin" or ".png" or ".jpg")?f:null;
+    }
+    public static void Main(string[] args){
+        Console.WriteLine(Identity+" "+Layout+" graph "+Nav.GraphNodes);
+        if(args.Length>0){Proof(args);return;}
+        Directory.CreateDirectory(root);
+        string secretFile=Path.Combine(root,"secret");
+        if(!File.Exists(secretFile))File.WriteAllBytes(secretFile,RandomNumberGenerator.GetBytes(32));
+        var secret=File.ReadAllBytes(secretFile);
+        string Sign(Guid id)=>Convert.ToHexString(HMACSHA256.HashData(secret,id.ToByteArray()));
+        string url="http://"+(Environment.GetEnvironmentVariable("LOWMARK_BIND")??"127.0.0.1")+":"+(Environment.GetEnvironmentVariable("LOWMARK_PORT")??(run switch{"test"=>"4217","bench"=>"4218",_=>"4216"}));
+        var builder=WebApplication.CreateBuilder();
+        builder.Logging.ClearProviders();
+        var app=builder.Build();
+        app.Urls.Add(url);app.UseWebSockets();
+        string origin=Environment.GetEnvironmentVariable("LOWMARK_ORIGIN")??url;
+        app.Run(async ctx=>{
+            var path=ctx.Request.Path.Value??"/";
+            var token=(ctx.Request.Cookies["lowmark"]??"").Split('.');
+            Guid id=default;
+            bool known=token.Length==2&&Guid.TryParseExact(token[0],"N",out id)&&Sign(id)==token[1];
+            if(path=="/live"){
+                var o=ctx.Request.Headers.Origin.ToString();
+                if(!known||o!=url&&o!=origin||!ctx.WebSockets.IsWebSocketRequest){ctx.Response.StatusCode=403;return;}
+                await Socket(ctx,id);return;
+            }
+            var f=Asset(path);
+            if(f==null){ctx.Response.StatusCode=404;return;}
+            if(path=="/"&&!known){
+                id=Guid.NewGuid();
+                ctx.Response.Cookies.Append("lowmark",id.ToString("N")+"."+Sign(id),new CookieOptions{HttpOnly=true,SameSite=SameSiteMode.Strict,MaxAge=TimeSpan.FromDays(30)});
+            }
+            ctx.Response.ContentType=Path.GetExtension(f) switch{".html"=>"text/html; charset=utf-8",".json"=>"application/json",".bin"=>"application/octet-stream",".png"=>"image/png",".jpg"=>"image/jpeg",_=>"text/javascript; charset=utf-8"};
+            ctx.Response.Headers.CacheControl=path.StartsWith("/node_modules/")?"public, max-age=86400":"no-cache";
+            await ctx.Response.SendFileAsync(f);
+        });
+        Console.WriteLine(url);
+        var owner=new Thread(()=>Run(app.Lifetime.ApplicationStopping)){Name="world owner"};
+        owner.Start();
+        try{app.Run();}finally{app.Lifetime.StopApplication();owner.Join();}
+    }
+}
