@@ -15,42 +15,67 @@
       "name": "Weathered marker post",
       "heal": 0,
       "quest": true,
-      "tags": []
+      "tags": [],
+      "stackable": false,
+      "examine": "The old crossing post. Grey, notched, and snapped off at the foot."
     },
     {
       "id": "dispatch_order",
       "name": "Dispatch order",
       "heal": 0,
       "quest": true,
-      "tags": []
+      "tags": [],
+      "stackable": false,
+      "examine": "Wynn's order from Crestbridge. It says the marker reads open."
     },
     {
       "id": "marker_stem",
       "name": "Marker stem",
       "heal": 0,
       "quest": true,
-      "tags": []
+      "tags": [],
+      "stackable": false,
+      "examine": "A straight coppice stem, cut to be a marker post."
     },
     {
       "id": "crew_hatchet",
       "name": "Crew hatchet",
       "heal": 0,
       "quest": false,
-      "tags": []
+      "tags": [],
+      "stackable": false,
+      "examine": "A crew hatchet. The haft is worn smooth where hands go.",
+      "equipment": {
+        "slot": "main_hand",
+        "style": "melee",
+        "attackTicks": 22,
+        "accuracy": {
+          "melee": 5
+        },
+        "power": {
+          "melee": 10
+        }
+      }
     },
     {
       "id": "common_timber",
       "name": "Coppice timber",
       "heal": 0,
       "quest": false,
-      "tags": []
+      "tags": [],
+      "value": 3,
+      "stackable": false,
+      "examine": "Coppice timber. Straight enough for most work."
     },
     {
       "id": "game_meat",
       "name": "Game meat",
       "heal": 0,
       "quest": false,
-      "tags": []
+      "tags": [],
+      "value": 3,
+      "stackable": false,
+      "examine": "Raw game meat. It wants a fire."
     },
     {
       "id": "dried_game_strips",
@@ -59,21 +84,30 @@
       "quest": false,
       "tags": [
         "cooked_food"
-      ]
+      ],
+      "value": 3,
+      "stackable": false,
+      "examine": "Strips of game, dried over the fire. They keep."
     },
     {
       "id": "payment",
       "name": "Payment",
       "heal": 0,
       "quest": false,
-      "tags": []
+      "tags": [],
+      "value": 1,
+      "stackable": true,
+      "examine": "A few coins for honest work."
     },
     {
       "id": "tannin_rich_bark",
       "name": "Tannin-rich bark",
       "heal": 0,
       "quest": false,
-      "tags": []
+      "tags": [],
+      "value": 7,
+      "stackable": false,
+      "examine": "Dark, bitter bark. Tanners pay for it."
     },
     {
       "id": "raw_fowl",
@@ -82,7 +116,10 @@
       "quest": false,
       "tags": [
         "raw_food"
-      ]
+      ],
+      "value": 3,
+      "stackable": false,
+      "examine": "A fowl from the reed margin, still to be cooked."
     },
     {
       "id": "fowl_stew",
@@ -91,7 +128,137 @@
       "quest": false,
       "tags": [
         "cooked_food"
-      ]
+      ],
+      "value": 3,
+      "stackable": false,
+      "examine": "Fowl stew. Hot, thin, and very welcome."
+    },
+    {
+      "id": "iron_knife",
+      "name": "Iron Knife",
+      "heal": 0,
+      "quest": false,
+      "tags": [],
+      "stackable": false,
+      "examine": "A practical forged knife for dressing game and routine material preparation.",
+      "equipment": {
+        "slot": "main_hand",
+        "style": "melee",
+        "attackTicks": 18,
+        "accuracy": {
+          "melee": 8
+        },
+        "power": {
+          "melee": 6
+        }
+      }
+    },
+    {
+      "id": "iron_axe",
+      "name": "Iron Axe",
+      "heal": 0,
+      "quest": false,
+      "tags": [],
+      "stackable": false,
+      "examine": "A common iron axe set on a replaceable timber handle.",
+      "equipment": {
+        "slot": "main_hand",
+        "style": "melee",
+        "attackTicks": 24,
+        "accuracy": {
+          "melee": 6
+        },
+        "power": {
+          "melee": 14
+        }
+      }
+    },
+    {
+      "id": "steel_axe",
+      "name": "Steel Axe",
+      "heal": 0,
+      "quest": false,
+      "tags": [],
+      "stackable": false,
+      "examine": "A reinforced steel axe balanced for sustained selective cutting.",
+      "equipment": {
+        "slot": "main_hand",
+        "style": "melee",
+        "attackTicks": 24,
+        "accuracy": {
+          "melee": 12
+        },
+        "power": {
+          "melee": 24
+        },
+        "requirements": [
+          {
+            "skill": "melee",
+            "level": 10
+          }
+        ]
+      }
+    },
+    {
+      "id": "hunting_bow",
+      "name": "Hunting Bow",
+      "heal": 0,
+      "quest": false,
+      "tags": [],
+      "stackable": false,
+      "examine": "A practical timber bow built for field use and ordinary game.",
+      "equipment": {
+        "slot": "main_hand",
+        "style": "ranged",
+        "attackTicks": 24,
+        "reach": 7,
+        "accuracy": {
+          "ranged": 10
+        },
+        "ammunition": "arrow"
+      }
+    },
+    {
+      "id": "iron_arrows",
+      "name": "Iron Arrows",
+      "heal": 0,
+      "quest": false,
+      "tags": [],
+      "stackable": true,
+      "examine": "Matched timber shafts fitted with iron heads and stable feather fletching.",
+      "equipment": {
+        "slot": "ammunition",
+        "ammunitionFamily": "arrow",
+        "power": {
+          "ranged": 10
+        }
+      }
+    },
+    {
+      "id": "hide_jerkin",
+      "name": "Hide Jerkin",
+      "heal": 0,
+      "quest": false,
+      "tags": [],
+      "stackable": false,
+      "examine": "Simple flexible body protection assembled from cured hide and straps.",
+      "equipment": {
+        "slot": "body",
+        "defence": {
+          "melee": 8,
+          "ranged": 10,
+          "magic": 12
+        }
+      }
+    },
+    {
+      "id": "emberstone_shard",
+      "name": "Ember Shard",
+      "heal": 0,
+      "quest": false,
+      "tags": [],
+      "stackable": true,
+      "examine": "A concentrated fragment split from stable emberstone and selected for controlled forging."
     }
   ],
   "skills": [
@@ -513,7 +680,435 @@
         4610217,
         4801022,
         5000000
-      ]
+      ],
+      "combatRole": "style",
+      "style": "melee"
+    },
+    {
+      "id": "ranged",
+      "name": "Ranged",
+      "thresholds": [
+        0,
+        2224,
+        4779,
+        7670,
+        10901,
+        14478,
+        18404,
+        22686,
+        27329,
+        32339,
+        37723,
+        43486,
+        49635,
+        56178,
+        63121,
+        70473,
+        78242,
+        86435,
+        95063,
+        104134,
+        113658,
+        123645,
+        134107,
+        145053,
+        156497,
+        168449,
+        180924,
+        193934,
+        207493,
+        221617,
+        236321,
+        251621,
+        267534,
+        284078,
+        301272,
+        319134,
+        337686,
+        356948,
+        376944,
+        397696,
+        419229,
+        441570,
+        464744,
+        488780,
+        513708,
+        539558,
+        566364,
+        594158,
+        622977,
+        652858,
+        683839,
+        715962,
+        749270,
+        783806,
+        819619,
+        856756,
+        895271,
+        935216,
+        976648,
+        1019626,
+        1064212,
+        1110471,
+        1158471,
+        1208282,
+        1259980,
+        1313642,
+        1369351,
+        1427190,
+        1487251,
+        1549627,
+        1614416,
+        1681722,
+        1751651,
+        1824317,
+        1899838,
+        1978338,
+        2059947,
+        2144800,
+        2233039,
+        2324814,
+        2420281,
+        2519602,
+        2622949,
+        2730501,
+        2842447,
+        2958981,
+        3080311,
+        3206651,
+        3338228,
+        3475278,
+        3618048,
+        3766799,
+        3921801,
+        4083338,
+        4251710,
+        4427227,
+        4610217,
+        4801022,
+        5000000
+      ],
+      "combatRole": "style",
+      "style": "ranged"
+    },
+    {
+      "id": "magic",
+      "name": "Magic",
+      "thresholds": [
+        0,
+        2224,
+        4779,
+        7670,
+        10901,
+        14478,
+        18404,
+        22686,
+        27329,
+        32339,
+        37723,
+        43486,
+        49635,
+        56178,
+        63121,
+        70473,
+        78242,
+        86435,
+        95063,
+        104134,
+        113658,
+        123645,
+        134107,
+        145053,
+        156497,
+        168449,
+        180924,
+        193934,
+        207493,
+        221617,
+        236321,
+        251621,
+        267534,
+        284078,
+        301272,
+        319134,
+        337686,
+        356948,
+        376944,
+        397696,
+        419229,
+        441570,
+        464744,
+        488780,
+        513708,
+        539558,
+        566364,
+        594158,
+        622977,
+        652858,
+        683839,
+        715962,
+        749270,
+        783806,
+        819619,
+        856756,
+        895271,
+        935216,
+        976648,
+        1019626,
+        1064212,
+        1110471,
+        1158471,
+        1208282,
+        1259980,
+        1313642,
+        1369351,
+        1427190,
+        1487251,
+        1549627,
+        1614416,
+        1681722,
+        1751651,
+        1824317,
+        1899838,
+        1978338,
+        2059947,
+        2144800,
+        2233039,
+        2324814,
+        2420281,
+        2519602,
+        2622949,
+        2730501,
+        2842447,
+        2958981,
+        3080311,
+        3206651,
+        3338228,
+        3475278,
+        3618048,
+        3766799,
+        3921801,
+        4083338,
+        4251710,
+        4427227,
+        4610217,
+        4801022,
+        5000000
+      ],
+      "combatRole": "style",
+      "style": "magic"
+    },
+    {
+      "id": "defence",
+      "name": "Defence",
+      "thresholds": [
+        0,
+        2224,
+        4779,
+        7670,
+        10901,
+        14478,
+        18404,
+        22686,
+        27329,
+        32339,
+        37723,
+        43486,
+        49635,
+        56178,
+        63121,
+        70473,
+        78242,
+        86435,
+        95063,
+        104134,
+        113658,
+        123645,
+        134107,
+        145053,
+        156497,
+        168449,
+        180924,
+        193934,
+        207493,
+        221617,
+        236321,
+        251621,
+        267534,
+        284078,
+        301272,
+        319134,
+        337686,
+        356948,
+        376944,
+        397696,
+        419229,
+        441570,
+        464744,
+        488780,
+        513708,
+        539558,
+        566364,
+        594158,
+        622977,
+        652858,
+        683839,
+        715962,
+        749270,
+        783806,
+        819619,
+        856756,
+        895271,
+        935216,
+        976648,
+        1019626,
+        1064212,
+        1110471,
+        1158471,
+        1208282,
+        1259980,
+        1313642,
+        1369351,
+        1427190,
+        1487251,
+        1549627,
+        1614416,
+        1681722,
+        1751651,
+        1824317,
+        1899838,
+        1978338,
+        2059947,
+        2144800,
+        2233039,
+        2324814,
+        2420281,
+        2519602,
+        2622949,
+        2730501,
+        2842447,
+        2958981,
+        3080311,
+        3206651,
+        3338228,
+        3475278,
+        3618048,
+        3766799,
+        3921801,
+        4083338,
+        4251710,
+        4427227,
+        4610217,
+        4801022,
+        5000000
+      ],
+      "combatRole": "defence"
+    },
+    {
+      "id": "vitality",
+      "name": "Vitality",
+      "thresholds": [
+        0,
+        2224,
+        4779,
+        7670,
+        10901,
+        14478,
+        18404,
+        22686,
+        27329,
+        32339,
+        37723,
+        43486,
+        49635,
+        56178,
+        63121,
+        70473,
+        78242,
+        86435,
+        95063,
+        104134,
+        113658,
+        123645,
+        134107,
+        145053,
+        156497,
+        168449,
+        180924,
+        193934,
+        207493,
+        221617,
+        236321,
+        251621,
+        267534,
+        284078,
+        301272,
+        319134,
+        337686,
+        356948,
+        376944,
+        397696,
+        419229,
+        441570,
+        464744,
+        488780,
+        513708,
+        539558,
+        566364,
+        594158,
+        622977,
+        652858,
+        683839,
+        715962,
+        749270,
+        783806,
+        819619,
+        856756,
+        895271,
+        935216,
+        976648,
+        1019626,
+        1064212,
+        1110471,
+        1158471,
+        1208282,
+        1259980,
+        1313642,
+        1369351,
+        1427190,
+        1487251,
+        1549627,
+        1614416,
+        1681722,
+        1751651,
+        1824317,
+        1899838,
+        1978338,
+        2059947,
+        2144800,
+        2233039,
+        2324814,
+        2420281,
+        2519602,
+        2622949,
+        2730501,
+        2842447,
+        2958981,
+        3080311,
+        3206651,
+        3338228,
+        3475278,
+        3618048,
+        3766799,
+        3921801,
+        4083338,
+        4251710,
+        4427227,
+        4610217,
+        4801022,
+        5000000
+      ],
+      "combatRole": "vitality"
     }
   ],
   "targets": [
@@ -525,7 +1120,8 @@
       "z": -4,
       "all": [],
       "none": [],
-      "nodeInstanceId": 0
+      "nodeInstanceId": 0,
+      "examine": "The road down to Whisperflow Landing."
     },
     {
       "id": "maelin",
@@ -538,7 +1134,8 @@
         "silt_clear",
         "people_uphill"
       ],
-      "nodeInstanceId": 0
+      "nodeInstanceId": 0,
+      "examine": "Maelin Rowe, barge master. She will not cross today."
     },
     {
       "id": "hollis",
@@ -550,7 +1147,8 @@
       "none": [
         "people_uphill"
       ],
-      "nodeInstanceId": 0
+      "nodeInstanceId": 0,
+      "examine": "Hollis Avery, a young Crestbridge Keeper with a paper order."
     },
     {
       "id": "nan",
@@ -562,7 +1160,8 @@
       "none": [
         "people_uphill"
       ],
-      "nodeInstanceId": 0
+      "nodeInstanceId": 0,
+      "examine": "Nan Ferrin. She has crossed here all her life."
     },
     {
       "id": "wynn",
@@ -574,7 +1173,8 @@
       "none": [
         "people_uphill"
       ],
-      "nodeInstanceId": 0
+      "nodeInstanceId": 0,
+      "examine": "Wynn Tarrow, the carter. Her grain is waiting."
     },
     {
       "id": "tovin",
@@ -586,7 +1186,8 @@
       "none": [
         "people_uphill"
       ],
-      "nodeInstanceId": 0
+      "nodeInstanceId": 0,
+      "examine": "Tovin Pell, a dock hand. He keeps glancing at the posts."
     },
     {
       "id": "dace",
@@ -598,7 +1199,8 @@
       "none": [
         "people_uphill"
       ],
-      "nodeInstanceId": 0
+      "nodeInstanceId": 0,
+      "examine": "Dace. Soaked to the waist."
     },
     {
       "id": "false_post",
@@ -608,7 +1210,8 @@
       "z": 4,
       "all": [],
       "none": [],
-      "nodeInstanceId": 0
+      "nodeInstanceId": 0,
+      "examine": "A new marker post, yellow and too clean."
     },
     {
       "id": "old_post",
@@ -620,7 +1223,8 @@
       "none": [
         "post_found"
       ],
-      "nodeInstanceId": 0
+      "nodeInstanceId": 0,
+      "examine": "A grey post lying in the reeds. Someone dragged it here."
     },
     {
       "id": "footing",
@@ -630,7 +1234,8 @@
       "z": 10,
       "all": [],
       "none": [],
-      "nodeInstanceId": 0
+      "nodeInstanceId": 0,
+      "examine": "A flat stone under the silt, with a groove cut along it."
     },
     {
       "id": "maelin_footing",
@@ -644,7 +1249,8 @@
       "none": [
         "river_read"
       ],
-      "nodeInstanceId": 0
+      "nodeInstanceId": 0,
+      "examine": "Maelin Rowe, barge master. She will not cross today."
     },
     {
       "id": "coppice",
@@ -654,7 +1260,8 @@
       "z": 2,
       "all": [],
       "none": [],
-      "nodeInstanceId": 1001
+      "nodeInstanceId": 1001,
+      "examine": "A coppice stool tied with a ribbon. Good straight stems."
     },
     {
       "id": "timber",
@@ -664,7 +1271,8 @@
       "z": -1,
       "all": [],
       "none": [],
-      "nodeInstanceId": 1002
+      "nodeInstanceId": 1002,
+      "examine": "Coppice grown back after cutting."
     },
     {
       "id": "skiff",
@@ -674,7 +1282,8 @@
       "z": 10,
       "all": [],
       "none": [],
-      "nodeInstanceId": 0
+      "nodeInstanceId": 0,
+      "examine": "A drowned pier, and Dace's skiff stuck fast on it."
     },
     {
       "id": "grain",
@@ -684,7 +1293,8 @@
       "z": -4,
       "all": [],
       "none": [],
-      "nodeInstanceId": 0
+      "nodeInstanceId": 0,
+      "examine": "Wynn's cart, loaded with Crestbridge grain."
     },
     {
       "id": "trunk",
@@ -696,7 +1306,8 @@
       "none": [
         "trunk_done"
       ],
-      "nodeInstanceId": 0
+      "nodeInstanceId": 0,
+      "examine": "Nan's trunk. Heavier than it looks."
     },
     {
       "id": "camp",
@@ -706,7 +1317,8 @@
       "z": -10,
       "all": [],
       "none": [],
-      "nodeInstanceId": 0
+      "nodeInstanceId": 0,
+      "examine": "The high landing, where people and stores wait."
     },
     {
       "id": "fire",
@@ -716,7 +1328,8 @@
       "z": -10,
       "all": [],
       "none": [],
-      "nodeInstanceId": 0
+      "nodeInstanceId": 0,
+      "examine": "The fire at the high landing."
     },
     {
       "id": "maelin_camp",
@@ -728,7 +1341,8 @@
         "people_uphill"
       ],
       "none": [],
-      "nodeInstanceId": 0
+      "nodeInstanceId": 0,
+      "examine": "Maelin Rowe, barge master. Watching the water."
     },
     {
       "id": "hollis_camp",
@@ -740,7 +1354,8 @@
         "people_uphill"
       ],
       "none": [],
-      "nodeInstanceId": 0
+      "nodeInstanceId": 0,
+      "examine": "Hollis Avery, a young Crestbridge Keeper. Writing everything down."
     },
     {
       "id": "nan_camp",
@@ -754,7 +1369,8 @@
       "none": [
         "FK_entered"
       ],
-      "nodeInstanceId": 0
+      "nodeInstanceId": 0,
+      "examine": "Nan Ferrin. She has crossed here all her life."
     },
     {
       "id": "tovin_camp",
@@ -766,7 +1382,8 @@
         "people_uphill"
       ],
       "none": [],
-      "nodeInstanceId": 0
+      "nodeInstanceId": 0,
+      "examine": "Tovin Pell, a dock hand. Quieter than before."
     },
     {
       "id": "ansel",
@@ -778,7 +1395,8 @@
         "choices_done"
       ],
       "none": [],
-      "nodeInstanceId": 0
+      "nodeInstanceId": 0,
+      "examine": "Ansel Corrie. He knows how heavy the water has been."
     },
     {
       "id": "chalk_ring",
@@ -790,7 +1408,8 @@
         "TL_STONE_PUBLIC"
       ],
       "none": [],
-      "nodeInstanceId": 0
+      "nodeInstanceId": 0,
+      "examine": "A chalk ring around an old mark on the stone."
     },
     {
       "id": "crossing",
@@ -802,7 +1421,8 @@
         "quest_done"
       ],
       "none": [],
-      "nodeInstanceId": 0
+      "nodeInstanceId": 0,
+      "examine": "The crossing marker at Whisperflow."
     },
     {
       "id": "silt1",
@@ -816,7 +1436,8 @@
       "none": [
         "silt_clear"
       ],
-      "nodeInstanceId": 0
+      "nodeInstanceId": 0,
+      "examine": "A silt swimmer. It stirs the mud as it goes."
     },
     {
       "id": "silt2",
@@ -830,7 +1451,8 @@
       "none": [
         "silt_clear"
       ],
-      "nodeInstanceId": 0
+      "nodeInstanceId": 0,
+      "examine": "A silt swimmer. It stirs the mud as it goes."
     },
     {
       "id": "silt3",
@@ -844,7 +1466,8 @@
       "none": [
         "silt_clear"
       ],
-      "nodeInstanceId": 0
+      "nodeInstanceId": 0,
+      "examine": "A silt swimmer. It stirs the mud as it goes."
     },
     {
       "id": "leech",
@@ -858,7 +1481,8 @@
       "none": [
         "silt_clear"
       ],
-      "nodeInstanceId": 0
+      "nodeInstanceId": 0,
+      "examine": "A river leech, as long as a forearm."
     },
     {
       "id": "goose1",
@@ -872,7 +1496,8 @@
       "none": [
         "post_found"
       ],
-      "nodeInstanceId": 0
+      "nodeInstanceId": 0,
+      "examine": "A marsh fen goose. Loud, and not afraid of you."
     },
     {
       "id": "goose2",
@@ -886,7 +1511,8 @@
       "none": [
         "post_found"
       ],
-      "nodeInstanceId": 0
+      "nodeInstanceId": 0,
+      "examine": "A marsh fen goose. Loud, and not afraid of you."
     },
     {
       "id": "boar",
@@ -898,7 +1524,8 @@
         "sack3_lifted"
       ],
       "none": [],
-      "nodeInstanceId": 1003
+      "nodeInstanceId": 1003,
+      "examine": "A furrow boar. It roots up whole field edges."
     },
     {
       "id": "wild_boar",
@@ -910,7 +1537,8 @@
         "quest_done"
       ],
       "none": [],
-      "nodeInstanceId": 1004
+      "nodeInstanceId": 1004,
+      "examine": "A furrow boar. It roots up whole field edges."
     },
     {
       "id": "wreck1",
@@ -922,7 +1550,8 @@
         "wreck_entered"
       ],
       "none": [],
-      "nodeInstanceId": 0
+      "nodeInstanceId": 0,
+      "examine": "A silt swimmer. It stirs the mud as it goes."
     },
     {
       "id": "wreck2",
@@ -934,7 +1563,8 @@
         "wreck_entered"
       ],
       "none": [],
-      "nodeInstanceId": 0
+      "nodeInstanceId": 0,
+      "examine": "A silt swimmer. It stirs the mud as it goes."
     },
     {
       "id": "wreck3",
@@ -946,7 +1576,8 @@
         "wreck_entered"
       ],
       "none": [],
-      "nodeInstanceId": 0
+      "nodeInstanceId": 0,
+      "examine": "A river leech, as long as a forearm."
     },
     {
       "id": "maelin_return",
@@ -960,7 +1591,8 @@
       "none": [
         "people_uphill"
       ],
-      "nodeInstanceId": 0
+      "nodeInstanceId": 0,
+      "examine": "Maelin Rowe, barge master. Watching the water."
     },
     {
       "id": "dace_camp",
@@ -972,7 +1604,8 @@
         "people_uphill"
       ],
       "none": [],
-      "nodeInstanceId": 0
+      "nodeInstanceId": 0,
+      "examine": "Dace. Drying out by the fire."
     },
     {
       "id": "wynn_camp",
@@ -984,7 +1617,8 @@
         "people_uphill"
       ],
       "none": [],
-      "nodeInstanceId": 0
+      "nodeInstanceId": 0,
+      "examine": "Wynn Tarrow, the carter. Her grain is safe."
     },
     {
       "id": "true_post",
@@ -996,7 +1630,8 @@
         "discovery"
       ],
       "none": [],
-      "nodeInstanceId": 0
+      "nodeInstanceId": 0,
+      "examine": "The new post, seated on the old stone."
     },
     {
       "id": "bw_tamsin",
@@ -1008,7 +1643,8 @@
         "quest_done"
       ],
       "none": [],
-      "nodeInstanceId": 0
+      "nodeInstanceId": 0,
+      "examine": "Tamsin, with a knotted cord and a piece of chalk."
     },
     {
       "id": "bw_upper",
@@ -1020,7 +1656,8 @@
         "quest_done"
       ],
       "none": [],
-      "nodeInstanceId": 0
+      "nodeInstanceId": 0,
+      "examine": "The upper household. Their field runs to the bank edge."
     },
     {
       "id": "bw_lower",
@@ -1032,7 +1669,8 @@
         "quest_done"
       ],
       "none": [],
-      "nodeInstanceId": 0
+      "nodeInstanceId": 0,
+      "examine": "The lower household. Their boat is drawn up on the mud."
     },
     {
       "id": "bw_stake",
@@ -1044,7 +1682,8 @@
         "quest_done"
       ],
       "none": [],
-      "nodeInstanceId": 0
+      "nodeInstanceId": 0,
+      "examine": "A stake with a chalk cross and a knotted cord."
     },
     {
       "id": "bw_measure1",
@@ -1056,7 +1695,8 @@
         "BW_started"
       ],
       "none": [],
-      "nodeInstanceId": 0
+      "nodeInstanceId": 0,
+      "examine": "A knot on the cord, pegged at the bank edge."
     },
     {
       "id": "bw_measure2",
@@ -1068,7 +1708,8 @@
         "BW_started"
       ],
       "none": [],
-      "nodeInstanceId": 0
+      "nodeInstanceId": 0,
+      "examine": "A knot on the cord, pegged at the bank edge."
     },
     {
       "id": "bw_measure3",
@@ -1080,7 +1721,8 @@
         "BW_started"
       ],
       "none": [],
-      "nodeInstanceId": 0
+      "nodeInstanceId": 0,
+      "examine": "A knot on the cord, pegged at the bank edge."
     },
     {
       "id": "bw_wrack",
@@ -1092,7 +1734,8 @@
         "BW_started"
       ],
       "none": [],
-      "nodeInstanceId": 0
+      "nodeInstanceId": 0,
+      "examine": "Reed and flood trash caught high in the branches."
     },
     {
       "id": "bw_repair",
@@ -1104,7 +1747,8 @@
         "BW_started"
       ],
       "none": [],
-      "nodeInstanceId": 0
+      "nodeInstanceId": 0,
+      "examine": "Old stakes with a crew mark on each, and rotted wattle."
     },
     {
       "id": "bw_jam",
@@ -1118,7 +1762,8 @@
       "none": [
         "BW_JAM_SWUNG"
       ],
-      "nodeInstanceId": 1005
+      "nodeInstanceId": 1005,
+      "examine": "A driftroot trunk wedged at the bend. Water boils under it."
     },
     {
       "id": "bw_old_cord",
@@ -1130,7 +1775,8 @@
         "BW_JAM_SWUNG"
       ],
       "none": [],
-      "nodeInstanceId": 0
+      "nodeInstanceId": 0,
+      "examine": "An old repair stake with a rotten, knotted cord."
     },
     {
       "id": "bw_leaner",
@@ -1144,7 +1790,8 @@
       "none": [
         "BW_LEANER_FALLEN"
       ],
-      "nodeInstanceId": 1006
+      "nodeInstanceId": 1006,
+      "examine": "A driftroot leaning out over the water. The root plate is cracked."
     },
     {
       "id": "bw_leaner_fallen",
@@ -1156,7 +1803,8 @@
         "BW_LEANER_FALLEN"
       ],
       "none": [],
-      "nodeInstanceId": 1007
+      "nodeInstanceId": 1007,
+      "examine": "The fallen leaner. Sound wood, once the limbs are off."
     },
     {
       "id": "bw_holder",
@@ -1170,7 +1818,8 @@
       "none": [
         "BW_BANK_CUT"
       ],
-      "nodeInstanceId": 1008
+      "nodeInstanceId": 1008,
+      "examine": "A healthy driftroot. Its roots span the hollow."
     },
     {
       "id": "bw_holder_stump",
@@ -1182,7 +1831,8 @@
         "BW_BANK_CUT"
       ],
       "none": [],
-      "nodeInstanceId": 0
+      "nodeInstanceId": 0,
+      "examine": "The holder's stump, and room for a landing."
     },
     {
       "id": "bw_old_tree",
@@ -1194,7 +1844,8 @@
         "BW_started"
       ],
       "none": [],
-      "nodeInstanceId": 0
+      "nodeInstanceId": 0,
+      "examine": "An old hollow driftroot, full of nesting holes."
     },
     {
       "id": "bw_stage",
@@ -1206,7 +1857,8 @@
         "BW_LANDING_BUILT"
       ],
       "none": [],
-      "nodeInstanceId": 0
+      "nodeInstanceId": 0,
+      "examine": "A new landing stage for the lower household."
     },
     {
       "id": "bw_restaked",
@@ -1218,7 +1870,8 @@
         "BW_TAMSIN_HEARD"
       ],
       "none": [],
-      "nodeInstanceId": 0
+      "nodeInstanceId": 0,
+      "examine": "The repair face, staked again."
     },
     {
       "id": "BW_skitter1",
@@ -1232,7 +1885,8 @@
       "none": [
         "BW_JAM_SWUNG"
       ],
-      "nodeInstanceId": 0
+      "nodeInstanceId": 0,
+      "examine": "A river skitter. Small, quick, and in the way."
     },
     {
       "id": "BW_skitter2",
@@ -1246,7 +1900,8 @@
       "none": [
         "BW_JAM_SWUNG"
       ],
-      "nodeInstanceId": 0
+      "nodeInstanceId": 0,
+      "examine": "A river skitter. Small, quick, and in the way."
     },
     {
       "id": "BW_skitter3",
@@ -1260,7 +1915,8 @@
       "none": [
         "BW_JAM_SWUNG"
       ],
-      "nodeInstanceId": 0
+      "nodeInstanceId": 0,
+      "examine": "A river skitter. Small, quick, and in the way."
     },
     {
       "id": "BW_skitter4",
@@ -1274,7 +1930,8 @@
       "none": [
         "BW_JAM_SWUNG"
       ],
-      "nodeInstanceId": 0
+      "nodeInstanceId": 0,
+      "examine": "A river skitter. Small, quick, and in the way."
     },
     {
       "id": "BW_skitter5",
@@ -1288,7 +1945,8 @@
       "none": [
         "BW_JAM_SWUNG"
       ],
-      "nodeInstanceId": 0
+      "nodeInstanceId": 0,
+      "examine": "A river skitter. Small, quick, and in the way."
     },
     {
       "id": "fk_shelter",
@@ -1300,7 +1958,8 @@
       "all": [
         "quest_done"
       ],
-      "none": []
+      "none": [],
+      "examine": "An empty grain warehouse, full of families."
     },
     {
       "id": "fk_nan",
@@ -1312,7 +1971,8 @@
       "all": [
         "FK_entered"
       ],
-      "none": []
+      "none": [],
+      "examine": "Nan Ferrin, running a kitchen with no fire."
     },
     {
       "id": "fk_hearth",
@@ -1324,7 +1984,8 @@
       "all": [
         "FK_entered"
       ],
-      "none": []
+      "none": [],
+      "examine": "The shelter hearth. Cold."
     },
     {
       "id": "fk_loft_crates",
@@ -1336,7 +1997,8 @@
       "all": [
         "FK_entered"
       ],
-      "none": []
+      "none": [],
+      "examine": "Dry slat crates from the loft. Good kindling."
     },
     {
       "id": "fk_flood_wall",
@@ -1348,7 +2010,8 @@
       "all": [
         "FK_entered"
       ],
-      "none": []
+      "none": [],
+      "examine": "Chalk lines on the wall, one for each flood."
     },
     {
       "id": "fk_wet_wood",
@@ -1360,7 +2023,8 @@
       "all": [
         "FK_entered"
       ],
-      "none": []
+      "none": [],
+      "examine": "A woodpile soaked through."
     },
     {
       "id": "fk_stores",
@@ -1372,7 +2036,8 @@
       "all": [
         "FK_entered"
       ],
-      "none": []
+      "none": [],
+      "examine": "Nan's stores. Not much."
     },
     {
       "id": "fk_water_step",
@@ -1384,7 +2049,8 @@
       "all": [
         "FK_entered"
       ],
-      "none": []
+      "none": [],
+      "examine": "The shelter's bottom step. The water is on it."
     },
     {
       "id": "fk_household1",
@@ -1396,7 +2062,8 @@
       "all": [
         "FK_entered"
       ],
-      "none": []
+      "none": [],
+      "examine": "A dock family, waiting for food."
     },
     {
       "id": "fk_household2",
@@ -1408,7 +2075,8 @@
       "all": [
         "FK_entered"
       ],
-      "none": []
+      "none": [],
+      "examine": "An old couple, waiting for food."
     },
     {
       "id": "fk_household3",
@@ -1420,7 +2088,8 @@
       "all": [
         "FK_entered"
       ],
-      "none": []
+      "none": [],
+      "examine": "Carters, waiting for food."
     },
     {
       "id": "fk_household4",
@@ -1432,7 +2101,8 @@
       "all": [
         "FK_entered"
       ],
-      "none": []
+      "none": [],
+      "examine": "A mother and child, waiting for food."
     },
     {
       "id": "fk_crew",
@@ -1444,7 +2114,8 @@
       "all": [
         "FK_entered"
       ],
-      "none": []
+      "none": [],
+      "examine": "The lane crew. Wet to the knee."
     },
     {
       "id": "fk_family",
@@ -1456,7 +2127,8 @@
       "all": [
         "FK_entered"
       ],
-      "none": []
+      "none": [],
+      "examine": "A family from the lane end."
     },
     {
       "id": "fk_feeding_traces",
@@ -1468,7 +2140,8 @@
       "all": [
         "FK_fire_lit"
       ],
-      "none": []
+      "none": [],
+      "examine": "Fresh droppings and torn reed. The flock fed here."
     },
     {
       "id": "fk_cover",
@@ -1480,7 +2153,8 @@
       "all": [
         "FK_fire_lit"
       ],
-      "none": []
+      "none": [],
+      "examine": "Thick reed cover at the margin."
     },
     {
       "id": "fk_sentinel",
@@ -1492,7 +2166,8 @@
       "all": [
         "FK_fire_lit"
       ],
-      "none": []
+      "none": [],
+      "examine": "A flock on the open margin. One bird is watching."
     },
     {
       "id": "fk_flock_far",
@@ -1504,7 +2179,8 @@
       "all": [
         "FK_fire_lit"
       ],
-      "none": []
+      "none": [],
+      "examine": "The far end of the open margin."
     },
     {
       "id": "fk_recovery",
@@ -1516,7 +2192,8 @@
       "all": [
         "FK_fire_lit"
       ],
-      "none": []
+      "none": [],
+      "examine": "Shallows where downed fowl drift in."
     },
     {
       "id": "fk_nesting",
@@ -1528,7 +2205,8 @@
       "all": [
         "FK_fire_lit"
       ],
-      "none": []
+      "none": [],
+      "examine": "Nesting ground, closed with rag-tied stakes."
     },
     {
       "id": "fk_stakes",
@@ -1540,7 +2218,8 @@
       "all": [
         "FK_fire_lit"
       ],
-      "none": []
+      "none": [],
+      "examine": "Stakes tied with rags. Keep clear of the nests."
     },
     {
       "id": "fk_deep_water",
@@ -1552,7 +2231,8 @@
       "all": [
         "FK_fire_lit"
       ],
-      "none": []
+      "none": [],
+      "examine": "Deep water. Nothing that falls here comes back."
     },
     {
       "id": "fk_lanes_clearing",
@@ -1565,7 +2245,8 @@
         "FK_done",
         "FK_POT_CREW"
       ],
-      "none": []
+      "none": [],
+      "examine": "The lane crew, ready to clear at dawn."
     },
     {
       "id": "fk_extra_night",
@@ -1578,7 +2259,8 @@
         "FK_done",
         "FK_POT_FAMILY"
       ],
-      "none": []
+      "none": [],
+      "examine": "Families settling in for another night."
     },
     {
       "id": "fk_all_fed",
@@ -1591,7 +2273,8 @@
         "FK_done",
         "FK_POT_OWN"
       ],
-      "none": []
+      "none": [],
+      "examine": "Extra bowls. Everyone has eaten."
     },
     {
       "id": "fk_shelter_post1",
@@ -1603,7 +2286,8 @@
       "all": [
         "FK_entered"
       ],
-      "none": []
+      "none": [],
+      "examine": "A warehouse post, with old flood marks."
     },
     {
       "id": "fk_shelter_post2",
@@ -1615,7 +2299,8 @@
       "all": [
         "FK_entered"
       ],
-      "none": []
+      "none": [],
+      "examine": "A warehouse post, with old flood marks."
     },
     {
       "id": "fk_shelter_post3",
@@ -1627,7 +2312,8 @@
       "all": [
         "FK_entered"
       ],
-      "none": []
+      "none": [],
+      "examine": "A warehouse post, with old flood marks."
     },
     {
       "id": "fk_shelter_post4",
@@ -1639,7 +2325,8 @@
       "all": [
         "FK_entered"
       ],
-      "none": []
+      "none": [],
+      "examine": "A warehouse post, with old flood marks."
     },
     {
       "id": "fk_nest_north",
@@ -1651,7 +2338,8 @@
       "all": [
         "FK_fire_lit"
       ],
-      "none": []
+      "none": [],
+      "examine": "A rag-tied stake marking the nesting ground."
     },
     {
       "id": "fk_nest_east",
@@ -1663,7 +2351,8 @@
       "all": [
         "FK_fire_lit"
       ],
-      "none": []
+      "none": [],
+      "examine": "A rag-tied stake marking the nesting ground."
     },
     {
       "id": "fk_nest_south",
@@ -1675,7 +2364,8 @@
       "all": [
         "FK_fire_lit"
       ],
-      "none": []
+      "none": [],
+      "examine": "A rag-tied stake marking the nesting ground."
     },
     {
       "id": "fk_nest_west",
@@ -1687,7 +2377,8 @@
       "all": [
         "FK_fire_lit"
       ],
-      "none": []
+      "none": [],
+      "examine": "A rag-tied stake marking the nesting ground."
     },
     {
       "id": "FK_goose1",
@@ -1699,7 +2390,8 @@
       "all": [
         "FK_closed_entered"
       ],
-      "none": []
+      "none": [],
+      "examine": "A marsh fen goose. Loud, and not afraid of you."
     },
     {
       "id": "FK_goose2",
@@ -1711,7 +2403,8 @@
       "all": [
         "FK_closed_entered"
       ],
-      "none": []
+      "none": [],
+      "examine": "A marsh fen goose. Loud, and not afraid of you."
     },
     {
       "id": "FK_leech",
@@ -1723,7 +2416,8 @@
       "all": [
         "FK_fire_lit"
       ],
-      "none": []
+      "none": [],
+      "examine": "A river leech, as long as a forearm."
     }
   ],
   "actions": [
@@ -6819,7 +7513,35 @@
           "counterRequirements": []
         }
       ],
-      "all": []
+      "all": [],
+      "questPoints": 1,
+      "xpRewards": [
+        {
+          "skill": "combat",
+          "amount": 2250,
+          "afterStage": "S04_clear_footing"
+        },
+        {
+          "skill": "combat",
+          "amount": 2550
+        },
+        {
+          "skill": "woodcutting",
+          "amount": 2250
+        }
+      ],
+      "presentation": {
+        "description": "The crossing at Whisperflow Landing has stalled. The marker says open; the barge master says it is lying.",
+        "startHint": "Whisperflow Landing. Offered on your first approach to the landing.",
+        "rewards": [
+          "The crossing at Whisperflow Landing",
+          "Reading the river: crossing markers become readable",
+          "Crew hatchet (kept, if it was loaned)",
+          "Small payment",
+          "Melee, Woodcutting, Hunting and Cooking XP from the work itself"
+        ],
+        "source": "Caelmor_Lowmark_Quest_The_True_Line.md L11, L62, L298-L307"
+      }
     },
     {
       "id": "lowmark.side.bank_walk",
@@ -6891,7 +7613,30 @@
           "anyCount": 0,
           "counterRequirements": []
         }
-      ]
+      ],
+      "questPoints": 1,
+      "xpRewards": [
+        {
+          "skill": "woodcutting",
+          "amount": 2200
+        },
+        {
+          "skill": "combat",
+          "amount": 1000
+        }
+      ],
+      "presentation": {
+        "description": "A child's knotted cord says the Greyharrow side-branch bank is unsafe. Walk the bank and find out.",
+        "startHint": "The staked bank on Greyharrow's side branch. Offered on approach.",
+        "rewards": [
+          "Reading a bank: bank-binding trees become readable",
+          "The lower bank path",
+          "Small payment",
+          "Ordinary wood and tannin-rich bark",
+          "Woodcutting and Melee XP from the work itself"
+        ],
+        "source": "Caelmor_Lowmark_Side_Quests_Work_and_Skills.md L16, L323, L329, L333, L396-L404"
+      }
     },
     {
       "id": "lowmark.side.flood_kitchen",
@@ -6976,7 +7721,30 @@
           "anyCount": 0,
           "counterRequirements": []
         }
-      ]
+      ],
+      "questPoints": 1,
+      "xpRewards": [
+        {
+          "skill": "cooking",
+          "amount": 2200
+        },
+        {
+          "skill": "hunting",
+          "amount": 2200
+        }
+      ],
+      "presentation": {
+        "description": "Brookhollow's low lanes are under water and the shelter hearth is cold. Nan Ferrin needs a fire and food.",
+        "startHint": "The Brookhollow shelter. Offered on entering.",
+        "rewards": [
+          "The shelter kitchen as a public Cooking station",
+          "Reading a flock: sentinel birds become readable",
+          "Nan's bowl",
+          "Small payment",
+          "Cooking and Hunting XP from the work itself"
+        ],
+        "source": "Caelmor_Lowmark_Side_Quests_Work_and_Skills.md L17, L540, L546, L624-L632"
+      }
     }
   ],
   "enemies": [
@@ -6999,7 +7767,21 @@
       "respawn": 0,
       "lootAction": "",
       "boundaryTarget": "",
-      "boundaryRadius": 0
+      "boundaryRadius": 0,
+      "stats": {
+        "level": 2,
+        "vitality": 8,
+        "maxHit": 2,
+        "attackTicks": 50,
+        "style": "melee"
+      },
+      "behaviour": {
+        "role": "aggressive",
+        "roamHalfSize": 2.5,
+        "threatRadius": 4,
+        "maxRange": 12,
+        "unreachableTicks": 30
+      }
     },
     {
       "id": "silt2",
@@ -7020,7 +7802,21 @@
       "respawn": 0,
       "lootAction": "",
       "boundaryTarget": "",
-      "boundaryRadius": 0
+      "boundaryRadius": 0,
+      "stats": {
+        "level": 2,
+        "vitality": 8,
+        "maxHit": 2,
+        "attackTicks": 50,
+        "style": "melee"
+      },
+      "behaviour": {
+        "role": "aggressive",
+        "roamHalfSize": 2.5,
+        "threatRadius": 4,
+        "maxRange": 12,
+        "unreachableTicks": 30
+      }
     },
     {
       "id": "silt3",
@@ -7041,7 +7837,21 @@
       "respawn": 0,
       "lootAction": "",
       "boundaryTarget": "",
-      "boundaryRadius": 0
+      "boundaryRadius": 0,
+      "stats": {
+        "level": 2,
+        "vitality": 8,
+        "maxHit": 2,
+        "attackTicks": 50,
+        "style": "melee"
+      },
+      "behaviour": {
+        "role": "aggressive",
+        "roamHalfSize": 2.5,
+        "threatRadius": 4,
+        "maxRange": 12,
+        "unreachableTicks": 30
+      }
     },
     {
       "id": "leech",
@@ -7062,7 +7872,21 @@
       "respawn": 0,
       "lootAction": "",
       "boundaryTarget": "",
-      "boundaryRadius": 0
+      "boundaryRadius": 0,
+      "stats": {
+        "level": 1,
+        "vitality": 6,
+        "maxHit": 2,
+        "attackTicks": 42,
+        "style": "melee"
+      },
+      "behaviour": {
+        "role": "aggressive",
+        "roamHalfSize": 2.5,
+        "threatRadius": 4,
+        "maxRange": 12,
+        "unreachableTicks": 30
+      }
     },
     {
       "id": "goose1",
@@ -7083,7 +7907,26 @@
       "respawn": 0,
       "lootAction": "",
       "boundaryTarget": "",
-      "boundaryRadius": 0
+      "boundaryRadius": 0,
+      "stats": {
+        "level": 3,
+        "vitality": 12,
+        "maxHit": 2,
+        "attackTicks": 40,
+        "style": "melee",
+        "defence": {
+          "melee": 4,
+          "ranged": 4,
+          "magic": 4
+        }
+      },
+      "behaviour": {
+        "role": "defensive",
+        "roamHalfSize": 1.5,
+        "threatRadius": 2.3,
+        "maxRange": 5,
+        "unreachableTicks": 30
+      }
     },
     {
       "id": "goose2",
@@ -7104,7 +7947,26 @@
       "respawn": 0,
       "lootAction": "",
       "boundaryTarget": "",
-      "boundaryRadius": 0
+      "boundaryRadius": 0,
+      "stats": {
+        "level": 3,
+        "vitality": 12,
+        "maxHit": 2,
+        "attackTicks": 40,
+        "style": "melee",
+        "defence": {
+          "melee": 4,
+          "ranged": 4,
+          "magic": 4
+        }
+      },
+      "behaviour": {
+        "role": "defensive",
+        "roamHalfSize": 1.5,
+        "threatRadius": 2.3,
+        "maxRange": 5,
+        "unreachableTicks": 30
+      }
     },
     {
       "id": "boar",
@@ -7123,7 +7985,26 @@
       "respawn": 0,
       "lootAction": "boar_harvest",
       "boundaryTarget": "",
-      "boundaryRadius": 0
+      "boundaryRadius": 0,
+      "stats": {
+        "level": 5,
+        "vitality": 20,
+        "maxHit": 4,
+        "attackTicks": 45,
+        "style": "melee",
+        "defence": {
+          "melee": 8,
+          "ranged": 8,
+          "magic": 8
+        }
+      },
+      "behaviour": {
+        "role": "passive",
+        "roamHalfSize": 4,
+        "threatRadius": 0,
+        "maxRange": 14,
+        "unreachableTicks": 30
+      }
     },
     {
       "id": "wild_boar",
@@ -7142,7 +8023,26 @@
       "respawn": 300,
       "lootAction": "wild_boar_harvest",
       "boundaryTarget": "",
-      "boundaryRadius": 0
+      "boundaryRadius": 0,
+      "stats": {
+        "level": 5,
+        "vitality": 20,
+        "maxHit": 4,
+        "attackTicks": 45,
+        "style": "melee",
+        "defence": {
+          "melee": 8,
+          "ranged": 8,
+          "magic": 8
+        }
+      },
+      "behaviour": {
+        "role": "passive",
+        "roamHalfSize": 4,
+        "threatRadius": 0,
+        "maxRange": 14,
+        "unreachableTicks": 30
+      }
     },
     {
       "id": "wreck1",
@@ -7161,7 +8061,21 @@
       "respawn": 0,
       "lootAction": "",
       "boundaryTarget": "",
-      "boundaryRadius": 0
+      "boundaryRadius": 0,
+      "stats": {
+        "level": 2,
+        "vitality": 8,
+        "maxHit": 2,
+        "attackTicks": 50,
+        "style": "melee"
+      },
+      "behaviour": {
+        "role": "aggressive",
+        "roamHalfSize": 2.5,
+        "threatRadius": 4,
+        "maxRange": 12,
+        "unreachableTicks": 30
+      }
     },
     {
       "id": "wreck2",
@@ -7180,7 +8094,21 @@
       "respawn": 0,
       "lootAction": "",
       "boundaryTarget": "",
-      "boundaryRadius": 0
+      "boundaryRadius": 0,
+      "stats": {
+        "level": 2,
+        "vitality": 8,
+        "maxHit": 2,
+        "attackTicks": 50,
+        "style": "melee"
+      },
+      "behaviour": {
+        "role": "aggressive",
+        "roamHalfSize": 2.5,
+        "threatRadius": 4,
+        "maxRange": 12,
+        "unreachableTicks": 30
+      }
     },
     {
       "id": "wreck3",
@@ -7199,7 +8127,21 @@
       "respawn": 0,
       "lootAction": "",
       "boundaryTarget": "",
-      "boundaryRadius": 0
+      "boundaryRadius": 0,
+      "stats": {
+        "level": 1,
+        "vitality": 6,
+        "maxHit": 2,
+        "attackTicks": 42,
+        "style": "melee"
+      },
+      "behaviour": {
+        "role": "aggressive",
+        "roamHalfSize": 2.5,
+        "threatRadius": 4,
+        "maxRange": 12,
+        "unreachableTicks": 30
+      }
     },
     {
       "id": "BW_skitter1",
@@ -7220,7 +8162,21 @@
       "respawn": 0,
       "lootAction": "",
       "boundaryTarget": "",
-      "boundaryRadius": 0
+      "boundaryRadius": 0,
+      "stats": {
+        "level": 1,
+        "vitality": 4,
+        "maxHit": 1,
+        "attackTicks": 38,
+        "style": "melee"
+      },
+      "behaviour": {
+        "role": "aggressive",
+        "roamHalfSize": 2.5,
+        "threatRadius": 3.5,
+        "maxRange": 11.5,
+        "unreachableTicks": 30
+      }
     },
     {
       "id": "BW_skitter2",
@@ -7241,7 +8197,21 @@
       "respawn": 0,
       "lootAction": "",
       "boundaryTarget": "",
-      "boundaryRadius": 0
+      "boundaryRadius": 0,
+      "stats": {
+        "level": 1,
+        "vitality": 4,
+        "maxHit": 1,
+        "attackTicks": 38,
+        "style": "melee"
+      },
+      "behaviour": {
+        "role": "aggressive",
+        "roamHalfSize": 2.5,
+        "threatRadius": 3.5,
+        "maxRange": 11.5,
+        "unreachableTicks": 30
+      }
     },
     {
       "id": "BW_skitter3",
@@ -7262,7 +8232,21 @@
       "respawn": 0,
       "lootAction": "",
       "boundaryTarget": "",
-      "boundaryRadius": 0
+      "boundaryRadius": 0,
+      "stats": {
+        "level": 1,
+        "vitality": 4,
+        "maxHit": 1,
+        "attackTicks": 38,
+        "style": "melee"
+      },
+      "behaviour": {
+        "role": "aggressive",
+        "roamHalfSize": 2.5,
+        "threatRadius": 3.5,
+        "maxRange": 11.5,
+        "unreachableTicks": 30
+      }
     },
     {
       "id": "BW_skitter4",
@@ -7283,7 +8267,21 @@
       "respawn": 0,
       "lootAction": "",
       "boundaryTarget": "",
-      "boundaryRadius": 0
+      "boundaryRadius": 0,
+      "stats": {
+        "level": 1,
+        "vitality": 4,
+        "maxHit": 1,
+        "attackTicks": 38,
+        "style": "melee"
+      },
+      "behaviour": {
+        "role": "aggressive",
+        "roamHalfSize": 2.5,
+        "threatRadius": 3.5,
+        "maxRange": 11.5,
+        "unreachableTicks": 30
+      }
     },
     {
       "id": "BW_skitter5",
@@ -7304,7 +8302,21 @@
       "respawn": 0,
       "lootAction": "",
       "boundaryTarget": "",
-      "boundaryRadius": 0
+      "boundaryRadius": 0,
+      "stats": {
+        "level": 1,
+        "vitality": 4,
+        "maxHit": 1,
+        "attackTicks": 38,
+        "style": "melee"
+      },
+      "behaviour": {
+        "role": "aggressive",
+        "roamHalfSize": 2.5,
+        "threatRadius": 3.5,
+        "maxRange": 11.5,
+        "unreachableTicks": 30
+      }
     },
     {
       "id": "FK_goose1",
@@ -7323,7 +8335,26 @@
       "respawn": 0,
       "lootAction": "",
       "boundaryTarget": "fk_nesting",
-      "boundaryRadius": 2.2
+      "boundaryRadius": 2.2,
+      "stats": {
+        "level": 3,
+        "vitality": 12,
+        "maxHit": 2,
+        "attackTicks": 40,
+        "style": "melee",
+        "defence": {
+          "melee": 4,
+          "ranged": 4,
+          "magic": 4
+        }
+      },
+      "behaviour": {
+        "role": "defensive",
+        "roamHalfSize": 1.5,
+        "threatRadius": 2.3,
+        "maxRange": 4,
+        "unreachableTicks": 30
+      }
     },
     {
       "id": "FK_goose2",
@@ -7342,7 +8373,26 @@
       "respawn": 0,
       "lootAction": "",
       "boundaryTarget": "fk_nesting",
-      "boundaryRadius": 2.2
+      "boundaryRadius": 2.2,
+      "stats": {
+        "level": 3,
+        "vitality": 12,
+        "maxHit": 2,
+        "attackTicks": 40,
+        "style": "melee",
+        "defence": {
+          "melee": 4,
+          "ranged": 4,
+          "magic": 4
+        }
+      },
+      "behaviour": {
+        "role": "defensive",
+        "roamHalfSize": 1.5,
+        "threatRadius": 2.3,
+        "maxRange": 4,
+        "unreachableTicks": 30
+      }
     },
     {
       "id": "FK_leech",
@@ -7361,7 +8411,21 @@
       "respawn": 0,
       "lootAction": "",
       "boundaryTarget": "fk_deep_water",
-      "boundaryRadius": 1.6
+      "boundaryRadius": 1.6,
+      "stats": {
+        "level": 1,
+        "vitality": 6,
+        "maxHit": 2,
+        "attackTicks": 42,
+        "style": "melee"
+      },
+      "behaviour": {
+        "role": "aggressive",
+        "roamHalfSize": 2.5,
+        "threatRadius": 3,
+        "maxRange": 11,
+        "unreachableTicks": 30
+      }
     }
   ],
   "exclusiveFlags": [
@@ -7471,5 +8535,95 @@
       "rise": 0.3,
       "persistRise": true
     }
-  ]
+  ],
+  "combat": {
+    "healthBase": 40,
+    "healthPerVitalityLevel": 4,
+    "levelOffset": 9,
+    "bonusOffset": 40,
+    "maxHitDivisor": 100,
+    "minimumHit": 1,
+    "xpPerDamage": 5,
+    "vitalityXpPerDamage": 2.5,
+    "questVitalityShare": 0.5,
+    "combatLevel": {
+      "defenceVitalityDivisor": 4,
+      "styleDivisor": 2,
+      "cap": 99
+    },
+    "stances": [
+      {
+        "id": "focused",
+        "name": "Focused",
+        "styleShare": 1,
+        "defenceShare": 0
+      },
+      {
+        "id": "guarded",
+        "name": "Guarded",
+        "styleShare": 0.5,
+        "defenceShare": 0.5,
+        "defenceBonus": 4
+      }
+    ]
+  },
+  "tutorial": {
+    "quest": "lowmark.main.01_true_line",
+    "location": "whisperflow",
+    "completeFlag": "quest_done"
+  },
+  "banks": [
+    {
+      "id": "brookhollow_bank",
+      "location": "brookhollow",
+      "kind": "bank",
+      "name": "Brookhollow river-crew store",
+      "availability": "always"
+    },
+    {
+      "id": "greyharrow_bank",
+      "location": "greyharrow",
+      "kind": "bank",
+      "name": "Greyharrow quay counting-house",
+      "availability": "always"
+    },
+    {
+      "id": "landing_deposit_chest",
+      "location": "whisperflow",
+      "kind": "deposit_chest",
+      "name": "Landing deposit chest",
+      "availability": "afterTutorial"
+    }
+  ],
+  "bankRules": {
+    "capacity": 400,
+    "allItemsStack": true,
+    "sharedInCoop": false,
+    "fees": false,
+    "withdrawAmounts": [
+      1,
+      5
+    ]
+  },
+  "death": {
+    "keepMostValuable": 3,
+    "questItemsAlwaysKept": true,
+    "keepEquipped": true,
+    "packOwnerOnly": true,
+    "packPlayTicks": 9000,
+    "packAtEncounterEntrance": true,
+    "unclaimed": "recovery_keeper",
+    "protections": [
+      {
+        "id": "landing_tutorial",
+        "when": "tutorialIncompleteInLocation",
+        "recoverAt": "fire"
+      },
+      {
+        "id": "true_line_active",
+        "when": "tutorialActive",
+        "recoverAt": "fire"
+      }
+    ]
+  }
 }

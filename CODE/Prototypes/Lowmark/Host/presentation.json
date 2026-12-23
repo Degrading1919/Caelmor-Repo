@@ -1,5 +1,5 @@
 {
-  "note": "Presentation-only host data (WS1). Not gameplay content: no rule reads it. Sources and review status: .work/ws1/content-sources.md.",
+  "note": "Presentation-only host data (WS1). Not gameplay content: no rule reads it. Sources and review status: .work/ws1/content-sources.md. TRANSITION (E1, 23 Dec 2026): items[].examine, targets[].examine and quests[].presentation now live in LowmarkGameplay.json (copied verbatim from here). Systems Engineer: read the content fields first and fall back to this file, then delete the items, targets and quests blocks here. look, bagSize, gearSlots and kinds stay host data. See research/schema_foundation.md.",
   "look": {
     "body": ["a", "b"],
     "skin": ["#f1d3bc", "#dcb08f", "#bf8f6a", "#9c6b4a", "#77492f", "#4f3020"],

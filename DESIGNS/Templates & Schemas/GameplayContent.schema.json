@@ -150,6 +150,195 @@
       "items": {
         "$ref": "#/$defs/presentationEvent"
       }
+    },
+    "banks": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/bank"
+      }
+    },
+    "bankRules": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "capacity": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "allItemsStack": {
+          "type": "boolean"
+        },
+        "sharedInCoop": {
+          "type": "boolean"
+        },
+        "fees": {
+          "type": "boolean"
+        },
+        "withdrawAmounts": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 1
+          }
+        }
+      }
+    },
+    "tutorial": {
+      "description": "The tutorial quest and where it happens; referenced by bank availability and death protection.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "quest",
+        "location",
+        "completeFlag"
+      ],
+      "properties": {
+        "quest": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_.-]+$"
+        },
+        "location": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_.-]+$"
+        },
+        "completeFlag": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_.-]+$"
+        }
+      }
+    },
+    "death": {
+      "description": "Death and recovery rules (D12). Nothing is deleted in PvE; repeated deaths, disconnections and recovery must never duplicate or lose items.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "keepMostValuable": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "questItemsAlwaysKept": {
+          "type": "boolean"
+        },
+        "keepEquipped": {
+          "type": "boolean",
+          "description": "Whether worn items count as ordinary items for the keep rule (true: they compete for the kept slots)."
+        },
+        "stackCountsAsOne": {
+          "type": "boolean",
+          "description": "A stack counts as one kept item when ranked by value x count."
+        },
+        "packOwnerOnly": {
+          "type": "boolean"
+        },
+        "packPlayTicks": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Play time a pack lasts, in 0.1 s ticks; paused while logged out."
+        },
+        "packAtEncounterEntrance": {
+          "type": "boolean"
+        },
+        "unclaimed": {
+          "enum": [
+            "recovery_keeper"
+          ]
+        },
+        "recoveryFeeFreeBelowValue": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "recoveryFeePercent": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "protections": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/deathProtection"
+          }
+        }
+      }
+    },
+    "combat": {
+      "description": "Combat stat model constants (D1, D2, D4, D5). Structure approved; every constant is provisional and calibrates by playtest.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "healthBase": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "healthPerVitalityLevel": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "levelOffset": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Added to a level in the attack rating, defence rating and max hit."
+        },
+        "bonusOffset": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Added to a bonus in the same three formulas."
+        },
+        "maxHitDivisor": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "minimumHit": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "xpPerDamage": {
+          "type": "number",
+          "minimum": 0,
+          "description": "XP per damage point to the stance's skill or skills."
+        },
+        "vitalityXpPerDamage": {
+          "type": "number",
+          "minimum": 0
+        },
+        "magicCastXp": {
+          "type": "number",
+          "minimum": 0,
+          "description": "Fixed XP per Magic cast so misses still teach (§1.4). Absent until Magic M1."
+        },
+        "questVitalityShare": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "description": "Share of combat quest XP added to Vitality."
+        },
+        "combatLevel": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "defenceVitalityDivisor": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "styleDivisor": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "cap": {
+              "type": "integer",
+              "minimum": 1
+            }
+          }
+        },
+        "stances": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/stance"
+          }
+        },
+        "defaultUnarmed": {
+          "$ref": "#/$defs/equipment"
+        }
+      }
     }
   },
   "$defs": {
@@ -186,6 +375,23 @@
             "minLength": 1
           },
           "uniqueItems": true
+        },
+        "stackable": {
+          "type": "boolean",
+          "description": "Stacks in one bag slot (D7: currency, ammunition, casting media, small materials). Absent means false. Every item stacks in the bank."
+        },
+        "value": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Reference value in neutral value units (Money and Market Foundation §2). Used to rank items kept on death. Absent means not yet valued."
+        },
+        "examine": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Examine text (presentation; WS1 escalation E1)."
+        },
+        "equipment": {
+          "$ref": "#/$defs/equipment"
         }
       }
     },
@@ -214,6 +420,18 @@
             "type": "integer",
             "minimum": 0
           }
+        },
+        "combatRole": {
+          "description": "Combat skills only (D1): a style skill sets accuracy and power for its style; defence and vitality are shared.",
+          "enum": [
+            "style",
+            "defence",
+            "vitality"
+          ]
+        },
+        "style": {
+          "$ref": "#/$defs/styleId",
+          "description": "For combatRole style: which style it trains."
         }
       }
     },
@@ -268,6 +486,11 @@
         "nodeInstanceId": {
           "type": "integer",
           "minimum": 0
+        },
+        "examine": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Examine text (presentation; E1)."
         }
       }
     },
@@ -369,6 +592,21 @@
             "type": "string",
             "minLength": 1
           }
+        },
+        "questPoints": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Quest points on completion (§6.2: 1 short or side, 2 standard main, 3 act finale, 4 region finale)."
+        },
+        "xpRewards": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/xpReward"
+          },
+          "description": "Fixed quest XP (D6). Only skills the quest requires."
+        },
+        "presentation": {
+          "$ref": "#/$defs/questPresentation"
         }
       }
     },
@@ -642,6 +880,17 @@
         "boundaryRadius": {
           "type": "number",
           "minimum": 0
+        },
+        "stats": {
+          "$ref": "#/$defs/enemyStats"
+        },
+        "behaviour": {
+          "$ref": "#/$defs/enemyBehaviour"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Family display name."
         }
       }
     },
@@ -961,6 +1210,372 @@
         "min": {
           "type": "integer",
           "minimum": 1
+        }
+      }
+    },
+    "styleId": {
+      "description": "Combat discipline (D1). The triangle gives soft advantages only, never hard counters.",
+      "enum": [
+        "melee",
+        "ranged",
+        "magic"
+      ]
+    },
+    "styleBonus": {
+      "description": "A bonus per combat style; an absent style is 0. Negative values are penalties (for example heavy armour's Magic accuracy penalty).",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "melee": {
+          "type": "integer"
+        },
+        "ranged": {
+          "type": "integer"
+        },
+        "magic": {
+          "type": "integer"
+        }
+      }
+    },
+    "skillRequirement": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "skill",
+        "level"
+      ],
+      "properties": {
+        "skill": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_.-]+$"
+        },
+        "level": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 99
+        }
+      }
+    },
+    "equipment": {
+      "description": "Equip data (proposal §4.2, D2). Bonuses enter the attack and defence ratings and the max hit; values are provisional tuning.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "slot"
+      ],
+      "properties": {
+        "slot": {
+          "$ref": "#/$defs/slotId"
+        },
+        "style": {
+          "$ref": "#/$defs/styleId",
+          "description": "The style this item attacks with (weapons only)."
+        },
+        "attackTicks": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Attack interval in 0.1 s host ticks (weapons only)."
+        },
+        "reach": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "description": "Attack reach in metres (ranged and magic weapons)."
+        },
+        "accuracy": {
+          "$ref": "#/$defs/styleBonus"
+        },
+        "power": {
+          "$ref": "#/$defs/styleBonus"
+        },
+        "defence": {
+          "$ref": "#/$defs/styleBonus"
+        },
+        "ammunition": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Ammunition family a ranged weapon fires (matches an ammunition item's ammunitionFamily)."
+        },
+        "ammunitionFamily": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Family of an ammunition item."
+        },
+        "requirements": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/skillRequirement"
+          },
+          "description": "Skill levels needed to wield or wear."
+        }
+      }
+    },
+    "slotId": {
+      "description": "Equipment slots (proposal §4.2).",
+      "enum": [
+        "main_hand",
+        "off_hand",
+        "head",
+        "body",
+        "legs",
+        "hands",
+        "feet",
+        "ammunition"
+      ]
+    },
+    "enemyStats": {
+      "description": "Enemy stat block (proposal §1.5). Attack and defence levels default to level. Values are provisional and calibrate by playtest.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "level",
+        "vitality",
+        "maxHit",
+        "attackTicks",
+        "style"
+      ],
+      "properties": {
+        "level": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 99
+        },
+        "vitality": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Health under the stat model."
+        },
+        "maxHit": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "attackTicks": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Attack interval in 0.1 s ticks."
+        },
+        "style": {
+          "$ref": "#/$defs/styleId"
+        },
+        "attackLevel": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 99
+        },
+        "defenceLevel": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 99
+        },
+        "accuracy": {
+          "$ref": "#/$defs/styleBonus"
+        },
+        "defence": {
+          "$ref": "#/$defs/styleBonus"
+        }
+      }
+    },
+    "enemyBehaviour": {
+      "description": "Aggression role and ranges measured from the spawn point (Phase 1.3 §2 roles; values from PROVISIONAL.md WS2). Environmental leashes stay, but an enemy a player cannot reach must leash rather than be farmed.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "role"
+      ],
+      "properties": {
+        "role": {
+          "enum": [
+            "passive",
+            "aggressive",
+            "defensive"
+          ]
+        },
+        "roamHalfSize": {
+          "type": "number",
+          "minimum": 0,
+          "description": "Half-size in metres of the square the enemy roams in while idle."
+        },
+        "threatRadius": {
+          "type": "number",
+          "minimum": 0,
+          "description": "Distance from spawn at which an aggressive or defensive enemy engages; 0 for passive."
+        },
+        "maxRange": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "description": "Furthest distance from spawn it pursues before leashing home and recovering."
+        },
+        "unreachableTicks": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Ticks its target may stay out of reach before it leashes (anti safe-spot)."
+        }
+      }
+    },
+    "xpReward": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "skill",
+        "amount"
+      ],
+      "properties": {
+        "skill": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_.-]+$",
+          "description": "A skill id, or \"combat\": the player's chosen combat skill (melee, ranged, magic or defence) with Vitality getting combat.questVitalityShare on top."
+        },
+        "amount": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "afterStage": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_.-]+$",
+          "description": "Stage id whose completion pays this award (tutorial step awards only). Absent means on quest completion."
+        }
+      }
+    },
+    "questPresentation": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "description": {
+          "type": "string",
+          "minLength": 1
+        },
+        "startHint": {
+          "type": "string",
+          "minLength": 1
+        },
+        "rewards": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "description": "Reward lines shown in the quest list and completion scroll."
+        },
+        "source": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "bank": {
+      "description": "A bank access point (D8). One personal vault, the same at every bank.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "location",
+        "kind",
+        "name"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_.-]+$"
+        },
+        "location": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_.-]+$"
+        },
+        "kind": {
+          "enum": [
+            "bank",
+            "deposit_chest"
+          ]
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "target": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_.-]+$"
+        },
+        "availability": {
+          "enum": [
+            "always",
+            "afterTutorial",
+            "duringAndAfterTutorial"
+          ],
+          "description": "Single switch for when it opens. afterTutorial: once tutorial.completeFlag is held. Absent means always."
+        },
+        "all": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "none": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "deathProtection": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "when"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_.-]+$"
+        },
+        "when": {
+          "enum": [
+            "tutorialIncompleteInLocation",
+            "tutorialActive"
+          ],
+          "description": "tutorialIncompleteInLocation: inside tutorial.location before the tutorial is complete; tutorialActive: anywhere while the tutorial quest is in progress."
+        },
+        "recoverAt": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_.-]+$"
+        }
+      }
+    },
+    "stance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "name",
+        "styleShare",
+        "defenceShare"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_.-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "styleShare": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "defenceShare": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "defenceBonus": {
+          "type": "integer",
+          "minimum": 0
         }
       }
     }

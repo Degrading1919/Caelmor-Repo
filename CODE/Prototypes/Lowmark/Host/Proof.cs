@@ -67,6 +67,7 @@ static partial class Host
             case "spread":Spread(int.Parse(args[1]));return;
             case "coop":Coop(int.Parse(args[1]));return;
             case "cdr6":Cdr6();return;
+            case "savev2":SaveProof(args);return;
             case "relayout":{
                 // A checkpoint written under an older layout (moved geography) restores progress at legal ground.
                 var rid=Guid.NewGuid();var l=Connect(rid);Drive(l,TrueLine,false);var stage=l.P.Game.Stage(0);Close(l);Saves.Flush();

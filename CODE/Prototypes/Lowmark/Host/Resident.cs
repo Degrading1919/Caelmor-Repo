@@ -32,6 +32,11 @@ sealed class Resident
         public float? energy{get;init;}
         public bool? run{get;init;}
         public bool? retaliate{get;init;}
+        // Save v2 (D13, Host/SaveV2.cs): format, content id@schema, and each quest's
+        // current stage id. Absent in v1 saves, which migrate on load.
+        public int? v{get;init;}
+        public string? content{get;init;}
+        public Dictionary<string,string>? stageIds{get;init;}
     }
     // ---- WS2 run energy and combat state ----------------------------------
     // Run energy 0-100 (Phase 1.3 §1, amended 23 Dec 2026): drains only on ticks
@@ -84,7 +89,11 @@ sealed class Resident
     public void Read(Checkpoint? s){
         if(s==null)return;
         if(s.owner!=Id)throw new InvalidDataException("checkpoint");
-        Game.ValidateSave(s.state);   // content identity and progress are authoritative
+        // Save v2: re-key by stable ids (refusing truly incompatible content), then
+        // the session's own validation stays authoritative.
+        try{s=SaveV2.Migrate(s,D,Identity);Game.ValidateSave(s.state);}
+        catch(InvalidOperationException ex){SaveV2.Refused++;throw new SaveIncompatible(ex.Message);}
+        catch(SaveIncompatible){SaveV2.Refused++;throw;}
         // A layout edit (moved prop, retuned route) never locks a player out: their
         // progress stands and they resume at the nearest legal ground, or at the
         // location's anchor when that ground is gone.
@@ -116,8 +125,9 @@ sealed class Resident
         initial=null;SyncSlots();
     }
     // Serialise on the world thread; the writer publishes and validates off it.
-    public string Capture(long tick){Saved=tick;SaveRequested=false;SyncSlots();return JsonSerializer.Serialize(new Checkpoint(Id,Layout,X,Z,Game.Capture()){profile=Profile,slots=(string?[])slots.Clone(),energy=MathF.Round(Energy,2),run=Run,retaliate=Retaliate},Json);}
-    public void Validate(string text){var s=Parse(text)!;if(s.owner!=Id||s.layout!=Layout)throw new InvalidDataException();Game.ValidateSave(s.state);}
+    public string Capture(long tick){Saved=tick;SaveRequested=false;SyncSlots();return JsonSerializer.Serialize(new Checkpoint(Id,Layout,X,Z,Game.Capture()){profile=Profile,slots=(string?[])slots.Clone(),energy=MathF.Round(Energy,2),run=Run,retaliate=Retaliate,
+        v=SaveV2.Format,content=SaveV2.ContentKey(D),stageIds=SaveV2.StageIds(D,Game)},Json);}
+    public void Validate(string text){var s=Parse(text)!;if(s.owner!=Id||s.layout!=Layout||s.v!=SaveV2.Format||s.content!=SaveV2.ContentKey(D))throw new InvalidDataException();Game.ValidateSave(s.state);}
 
     Queue<(float x,float z)> path=new();
     GameplayRequest? pending;

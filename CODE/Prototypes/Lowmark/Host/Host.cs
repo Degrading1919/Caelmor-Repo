@@ -175,6 +175,7 @@ static partial class Host
     static readonly ZoneSpatialIndex grid=new(12);
     static readonly string run=Environment.GetEnvironmentVariable("TRIAL_RUN") switch{"test"=>"test","bench"=>"bench",_=>"local"};
     static readonly string root=Path.Combine(World.Work,run);
+    static string lastRefusal="";
     static long inbound,outbound;
     static readonly List<double> ms=new();
     static int deadlines,joinsThisRun;static double worstJoinMs;
@@ -197,7 +198,7 @@ static partial class Host
             if(link.Closed||all.Any(l=>l.Id==link.Id)){link.Outbox.Writer.TryComplete();continue;}
             var t=Stopwatch.GetTimestamp();
             try{link.P=world.Join(link.Id,root,link.Saved);all.Add(link);joins++;joinsThisRun++;}
-            catch(Exception ex){Console.Error.WriteLine("Join failed "+ex.Message);link.Outbox.Writer.TryComplete();}
+            catch(Exception ex){lastRefusal=ex.Message;Console.Error.WriteLine("Join failed "+ex.Message);link.Outbox.Writer.TryComplete();}
             worstJoinMs=Math.Max(worstJoinMs,Stopwatch.GetElapsedTime(t).TotalMilliseconds);
         }
         Resident.Budget.Restart();
@@ -297,6 +298,7 @@ static partial class Host
     }
     public static void Main(string[] args){
         Console.WriteLine(Identity+" "+Layout+" graph "+Nav.GraphNodes);
+        SaveV2.Backup(root,World.Work);   // save v2: copy pre-v2 saves before any can migrate
         if(args.Length>0){Proof(args);return;}
         Directory.CreateDirectory(root);
         string secretFile=Path.Combine(root,"secret");
