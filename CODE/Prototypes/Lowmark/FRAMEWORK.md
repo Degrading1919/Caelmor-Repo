@@ -98,12 +98,19 @@ moves an actor on the server or adds a gameplay rule. Each is one core file;
 nothing in them names a location.
 
 * **Residency upload (`core/residency.js`).** Programs are compiled against a
-  render target, as the finishing pass draws. A streamed location is staged
-  before it is shown: its meshes are drawn a batch per frame (3 MB, 32 meshes,
-  2 new textures) into a 1×1 target on a private layer, then the group's
-  visibility flips. Parking and dropping queue their buffers, and on drop the
+  render target, as the finishing pass draws, one mesh per distinct material
+  and at most one new program per frame (a burst of links stalls the driver
+  even with parallel compile). A streamed location is staged only once its
+  programs are linked, and before it is shown: its meshes are drawn a batch
+  per frame (starting at 8 meshes, halving after a batch over 30 ms, up to 32
+  meshes, 3 MB and 2 new textures) into a 1×1 target on a private layer, then
+  the group's visibility flips. Parking and dropping queue their buffers, and on drop the
   materials and textures no longer drawn elsewhere, for disposal at 120 per
-  frame. Figures for people and travellers are built one per frame.
+  frame. Terrain tiles and verge groups go through the same staging, one per
+  frame. A hidden specimen of each creature keeps their programs warm. A
+  point light found inside a location group is moved into the LightPool, so
+  hiding a location never changes the scene's light count (which relinks
+  every lit program). Figures for people and travellers are built one per frame.
 * **Animation (`core/anim.js`).** `figure(o, t, dt, cues)` drives a
   `make()` figure's authored tick from its measured speed (gait clock
   `speed / 3.7`, so feet stay planted at walk 3 m/s and sprint 5.5 m/s) and adds

@@ -30,12 +30,15 @@ const LEGS = [['landing', 2, -4], ['slip', 4, 6.4], ['ferry', 4, 25.6],
  ...every(route('brookhollow_to_greyharrow'), 30).map((p, i) => ['road B' + i, ...p]),
  ['greyharrow bridge', ...gate('greyharrow', 'road')], ['greyharrow square', ...at('greyharrow', 0, 22)]];
 
-const START = () => {window.__f = []; window.__c = []; let last = performance.now(); const tick = now => {window.__f.push(now - last); window.__c.push(window.lab.r.info.render.calls); last = now; requestAnimationFrame(tick)}; requestAnimationFrame(tick)};
+const START = () => {window.lab.trace = []; window.lab.res.log.length = 0; window.__f = []; window.__c = []; let last = performance.now(); const tick = now => {window.__f.push(now - last); window.__c.push(window.lab.r.info.render.calls); last = now; requestAnimationFrame(tick)}; requestAnimationFrame(tick)};
 const TAKE = () => {
  const f = window.__f.splice(0), c = window.__c.splice(0), s = [...f].sort((a, b) => a - b), q = k => s[Math.min(s.length - 1, Math.floor(s.length * k))] || 0, cs = [...c].sort((a, b) => a - b);
  const m = window.lab.r.info.memory, sum = f.reduce((a, b) => a + b, 0);
+ // Long frames with the phases of the frame before the gap ([stream, pump, stage, update, render] ms) and residency events.
+ const tr = window.lab.trace.splice(0), log = window.lab.res.log.splice(0), long = [];
+ for (let k = 1; k < tr.length; k++) {const dt = tr[k][0] - tr[k - 1][0]; if (dt > 100) long.push({dt: +dt.toFixed(1), phases: tr[k - 1].slice(1, 6).map(v => +v.toFixed(1)), events: log.filter(e => e.t > tr[k - 1][0] - 400 && e.t < tr[k][0] + 50).map(e => e.kind + ' ' + e.name + (e.ms ? ' ' + e.ms : '')).slice(0, 10)})}
  return {frames: f.length, fps: +(f.length / (sum / 1000)).toFixed(1), p50: +q(.5).toFixed(2), p95: +q(.95).toFixed(2), p99: +q(.99).toFixed(2), max: +(s.at(-1) || 0).toFixed(1),
-  over33: f.filter(v => v > 33.4).length, over100: f.filter(v => v > 100).length, calls: cs[cs.length >> 1] || 0, tris: window.lab.r.info.render.triangles,
+  over33: f.filter(v => v > 33.4).length, over100: f.filter(v => v > 100).length, over250: f.filter(v => v > 250).length, long, calls: cs[cs.length >> 1] || 0, tris: window.lab.r.info.render.triangles,
   geometries: m.geometries, textures: m.textures, programs: window.lab.r.info.programs?.length, heapMB: +((performance.memory?.usedJSHeapSize || 0) / 1048576).toFixed(1),
   places: {...window.lab.stats.places}, tiles: window.lab.stats.tiles, plants: window.lab.stats.plants};
 };
@@ -69,7 +72,8 @@ async function journey(page, label) {
  const all = rows.filter(r => r.frames);
  const frames = all.reduce((a, r) => a + r.frames, 0);
  return {label, direction: back ? 'Greyharrow → Landing' : 'Landing → Greyharrow', seconds: (Date.now() - t0) / 1000, ok: !rows.some(r => r.failed), frames,
-  worstP99: Math.max(...all.map(r => r.p99)), worstMax: Math.max(...all.map(r => r.max)), minFps: Math.min(...all.map(r => r.fps)), over100: all.reduce((a, r) => a + r.over100, 0),
+  worstP99: Math.max(...all.map(r => r.p99)), worstMax: Math.max(...all.map(r => r.max)), minFps: Math.min(...all.map(r => r.fps)), over100: all.reduce((a, r) => a + r.over100, 0), over250: all.reduce((a, r) => a + r.over250, 0),
+  worstSlice: await page.evaluate(() => [window.lab.res.stats.worstSlice, +window.lab.res.stats.worstSliceMs.toFixed(1)]),
   peakGeometries: Math.max(...all.map(r => r.geometries)), peakTextures: Math.max(...all.map(r => r.textures)), peakHeapMB: Math.max(...all.map(r => r.heapMB)), legs: rows};
 }
 const results = [];
@@ -97,7 +101,8 @@ for (const gpu of gpus) for (const size of (mode === 'views' ? sizes : [sizes[0]
   const crowd = bots(botCount);
   row.journey = await journey(page, 'single');
   crowd.close();
-  console.log(' journey', JSON.stringify({ok: row.journey.ok, s: row.journey.seconds, minFps: row.journey.minFps, worstP99: row.journey.worstP99, max: row.journey.worstMax}));
+  console.log(' journey', JSON.stringify({ok: row.journey.ok, s: row.journey.seconds, minFps: row.journey.minFps, worstP99: row.journey.worstP99, max: row.journey.worstMax, over100: row.journey.over100, over250: row.journey.over250, slice: row.journey.worstSlice}));
+  for (const l of row.journey.legs) for (const g of l.long || []) console.log('   ', l.leg, g.dt, JSON.stringify(g.phases), g.events.join(' | '));
  } else if (mode === 'soak') {
   const crowd = bots(botCount), end = Date.now() + minutes * 60000;
   row.laps = [];

@@ -27,9 +27,11 @@ export function knots(list) {
 // Polyline with a coarse spatial hash.
 export class Line {
  constructor(points, cell = 12) {
-  this.p = points; this.cell = cell; this.s = [0]; this.map = new Map();
+  this.p = points; this.cell = cell; this.s = [0]; this.map = new Map(); this.stamp = 0;
   for (let i = 1; i < points.length; i++) this.s.push(this.s[i - 1] + hypot(points[i][0] - points[i - 1][0], points[i][1] - points[i - 1][1]));
   this.length = this.s.at(-1);
+  this.cells = [Infinity, Infinity, -Infinity, -Infinity];   // occupied cell bounds
+  for (const [a, b] of points) {const B = this.cells; B[0] = min(B[0], floor(a / cell) - 1); B[1] = min(B[1], floor(b / cell) - 1); B[2] = max(B[2], floor(a / cell) + 1); B[3] = max(B[3], floor(b / cell) + 1)}
   for (let i = 1; i < points.length; i++) {
    const [a, b] = points[i - 1], [c, d] = points[i];
    for (let x = floor(min(a, c) / cell) - 1; x <= floor(max(a, c) / cell) + 1; x++)
@@ -40,20 +42,34 @@ export class Line {
     }
   }
  }
+ // Nearest point within `reach` (by cells). Cells are searched in rings out
+ // from the query and the search stops once no unvisited segment can be
+ // closer, so ground queries near a road or river cost a few cells, not 49.
+ // Equal distances keep the lower segment index.
  near(x, z, reach = 30) {
-  let best = {d: Infinity, s: 0, side: 0, i: 0};
-  const r = Math.ceil(reach / this.cell), cx = floor(x / this.cell), cz = floor(z / this.cell), seen = new Set();
-  for (let ix = cx - r; ix <= cx + r; ix++) for (let iz = cz - r; iz <= cz + r; iz++) {
-   const list = this.map.get(ix * 100003 + iz);
-   if (!list) continue;
-   for (const i of list) {
-    if (seen.has(i)) continue; seen.add(i);
-    const [a, b] = this.p[i - 1], [c, d] = this.p[i], u = c - a, v = d - b, L = u * u + v * v;
-    const t = max(0, min(1, ((x - a) * u + (z - b) * v) / L)), dx = x - a - u * t, dz = z - b - v * t, dd = hypot(dx, dz);
-    if (dd < best.d) best = {d: dd, s: this.s[i - 1] + t * sqrt(L), side: Math.sign(u * dz - v * dx), i};
+  const r = Math.ceil(reach / this.cell), cx = floor(x / this.cell), cz = floor(z / this.cell), B = this.cells;
+  if (cx + r < B[0] || cx - r > B[2] || cz + r < B[1] || cz - r > B[3]) return {d: Infinity, s: 0, side: 0, i: 0};
+  const mark = this.mark ||= new Uint32Array(this.p.length), stamp = this.stamp = (this.stamp + 1) >>> 0 || 1;
+  let bd = Infinity, bi = 0, bt = 0, bdx = 0, bdz = 0;
+  for (let k = 0; k <= r; k++) {
+   for (let ix = cx - k; ix <= cx + k; ix++) {
+    const edge = ix === cx - k || ix === cx + k;
+    for (let iz = cz - k; iz <= cz + k; iz += edge ? 1 : 2 * k) {
+     const list = this.map.get(ix * 100003 + iz);
+     if (list) for (const i of list) {
+      if (mark[i] === stamp) continue; mark[i] = stamp;
+      const [a, b] = this.p[i - 1], [c, d] = this.p[i], u = c - a, v = d - b, L = u * u + v * v;
+      const t = max(0, min(1, ((x - a) * u + (z - b) * v) / L)), dx = x - a - u * t, dz = z - b - v * t, dd = hypot(dx, dz);
+      if (dd < bd || dd === bd && i < bi) {bd = dd; bi = i; bt = t; bdx = dx; bdz = dz}
+     }
+     if (k === 0) break;
+    }
    }
+   if (bd <= k * this.cell) break;
   }
-  return best;
+  if (bd === Infinity) return {d: Infinity, s: 0, side: 0, i: 0};
+  const [a, b] = this.p[bi - 1], [c, d] = this.p[bi], u = c - a, v = d - b;
+  return {d: bd, s: this.s[bi - 1] + bt * sqrt(u * u + v * v), side: Math.sign(u * bdz - v * bdx), i: bi};
  }
  at(s) {
   let lo = 1, hi = this.s.length - 1;
@@ -106,7 +122,15 @@ export async function loadWorld(base = '') {
 export function compose(W) {
  const L = [];             // location instances in registry order
  const inArea = (loc, x, z, pad = 0) => {const [u, v] = loc.frame.local(x, z), a = loc.def.area; return u > a[0] - pad && u < a[2] + pad && v > a[1] - pad && v < a[3] + pad};
+ // Ground, shade, grade and location hooks ask the river about the same point
+ // several times over; a small exact-match cache answers the repeats.
+ const RC = 4096, rcX = new Float64Array(RC).fill(NaN), rcZ = new Float64Array(RC), rcV = new Array(RC);
  function river(x, z) {
+  const h = (Math.imul((x * 4096) | 0, 73856093) ^ Math.imul((z * 4096) | 0, 19349663)) & (RC - 1);
+  if (rcX[h] === x && rcZ[h] === z) return rcV[h];
+  const out = riverAt(x, z); rcX[h] = x; rcZ[h] = z; rcV[h] = out; return out;
+ }
+ function riverAt(x, z) {
   let best = null, key = Infinity;
   for (const r of W.rivers) {
    const n = r.line.near(x, z, 40);
