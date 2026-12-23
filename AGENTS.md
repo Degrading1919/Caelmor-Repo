@@ -17,10 +17,19 @@ For gameplay, progression, economy, content, UX, or world-facing changes, treat 
 
 - Preserve Caelmor’s own Phase 1 canon, grounded mythic tone, solo-dev scope, and approved technical constraints.
 - Seek RuneScape-like long-term mastery, interconnected systems, self-directed goals, readable unlocks, useful resources, and knowledge-based efficiency where appropriate.
-- Do not copy RuneScape skill caps, XP curves, timings, formulas, item catalogs, markets, UI, quests, naming, or content volume merely for parity.
+- Do not copy RuneScape skill caps, XP curves, exact timings or formula constants, item catalogs, markets, quests, naming, art or content volume merely for parity. Interface and interaction conventions follow the rule below.
 - When RuneScape precedent conflicts with Caelmor canon, Caelmor wins.
 
 Use the Phase 1 documents and `00_ADMIN/Reference/Caelmor_Master_Assistant_Protocol.md` as the authority for this boundary.
+
+### Research RuneScape first (Creative Director rule, 23 December 2026)
+
+Before implementing any gameplay system, interface, interaction convention or design concept, briefly research how RuneScape accomplished it, and record the source in the work's notes or commit. Use **pre-Evolution of Combat RuneScape** as the primary gameplay reference. In the Director's words, Caelmor "is meant to FEEL like runescape, but in its own world with a new storyline."
+
+- Interface and interaction conventions (login and character creation flow, HUD with minimap and tabbed panels, hover text such as "Talk to" or "Attack", right-click option menus, quest list with requirements and rewards, dialogue box with the speaker's head, run toggle with energy) may follow pre-EoC RuneScape closely, because players recognise them. Build them in Caelmor's own art, names and words.
+- Translate systems (combat, hit chance, energy, onboarding) into Caelmor terms. Keep the structure that makes them work, set Caelmor's own values, and reconcile each with the approved rulings and schemas first.
+- Never reproduce RuneScape content: quests, dialogue, lore, names, items, art or audio.
+- Caelmor canon still wins every conflict. Do not add a system only because the reference has one.
 
 ## Human-on-the-Loop Autonomous Delivery
 

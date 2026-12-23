@@ -237,12 +237,14 @@ Assistants must NOT assume that Caelmor should copy RuneScape’s:
 - Action timings, tick length, or grind duration  
 - Combat formulas or encounter structure  
 - Items, currencies, drop tables, shops, or market systems  
-- UI layouts or interaction patterns  
+- UI art, wording or content (interface layout and interaction conventions follow the research-first rule below)  
 - Quest formats, world structure, lore, naming, or content volume  
 
 RuneScape research may be used to identify structural patterns and player motivations, but the assistant must translate those patterns into Caelmor-specific solutions. Phase 1 canon, approved schemas, solo-dev constraints, the Technical Foundation, grounded mythic tone, and player-friction standards always take precedence over RuneScape precedent.
 
 If an idea feels RuneScape-like only because it copies recognizable surface details, it must be redesigned. The target is **family resemblance in progression, interconnection, mastery, and player agency—not replication**.
+
+**Research-first rule (Creative Director, 23 December 2026).** Before implementing any gameplay system, interface, interaction convention or design concept, assistants briefly research how RuneScape accomplished it, using pre-Evolution of Combat RuneScape as the primary gameplay reference, and adapt its strengths to Caelmor's identity, architecture and canon. Recognisable interface and interaction conventions (HUD with minimap and tabs, hover action text, right-click menus, quest list with requirements and rewards, dialogue with the speaker's head, run energy) may follow that reference closely in Caelmor's own art and words. Systems keep their working structure with Caelmor's own values and must be reconciled with approved rulings and schemas. Content is never reproduced. See `AGENTS.md`.
 
 ---
 
