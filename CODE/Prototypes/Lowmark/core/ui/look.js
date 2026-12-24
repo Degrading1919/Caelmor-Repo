@@ -1,12 +1,17 @@
 // Character appearance on the shared human figure (kit/figure.js). The look
-// array from the host picks the traveller's frame, skin, hair style and colour,
-// and the colours of the top (tunic, cape and hood), legs and boots; the figure
-// is built from that spec on the one shared figure material, so no shader
-// program is ever added for a new look.
+// array from the host picks the traveller's body, skin, hair style and colour,
+// and the colours of the top (tunic, cape and hood), legs and boots, and, when
+// the host catalogue lists facial hair, the beard; the figure is built from
+// that spec on the one shared figure material, so no shader program is ever
+// added for a new look.
 //
-// look = [body, skin, hair, hairColour, top, legs, feet] (indices; host
-// contract section 2). A lighter frame is slimmer and clean-shaven, a heavier
-// frame broader and bearded (the look array has no beard entry).
+// look = [body, skin, hair, hairColour, top, legs, feet, beard?] (indices; host
+// contract section 2). The host lists decide what exists and in what order;
+// the tables below only say what the client knows about each catalogue id
+// (its label, who it suits). Body 'a' is the female figure and 'b' the male
+// one (the old "lighter" and "heavier" frames drew exactly these, so stored
+// looks keep their appearance). A seven-entry look has no beard slot: the male
+// figure then wears the short beard it always had.
 import * as T from 'three';
 import {human, traveller} from '../../kit/figure.js';
 
@@ -19,17 +24,59 @@ export const LOOK = {
  cloth: ['#8a7a5e', '#5f5a4c', '#6d4b35', '#4f5f45', '#3f4d5a', '#7a3f32', '#a08a4f', '#2f2c29'],
  sizes: [2, 6, 6, 6, 8, 8, 8], default: [0, 2, 0, 1, 0, 1, 2]
 };
-export const HAIR_NAMES = {cropped: 'Cropped', tied: 'Tied back', long: 'Long', braided: 'Braided', shaved: 'Shaved', hooded: 'Hooded'};
+// Catalogue ids the client can draw. `suits`: 'm' or 'f' when a style is offered
+// to one body only (both otherwise). New base bodies add ids here and in the host list.
+export const BODY = {a: {label: 'Female', sex: 'f'}, b: {label: 'Male', sex: 'm'}};
+export const HAIR = {
+ cropped: {label: 'Cropped'}, tied: {label: 'Tied back'}, long: {label: 'Long'}, braided: {label: 'Braided'},
+ shaved: {label: 'Shaved'}, hooded: {label: 'Hooded'}, bald: {label: 'Bald', suits: 'm'}, bun: {label: 'Bun'},
+ swept: {label: 'Swept back'}, shaggy: {label: 'Shaggy'}, topknot: {label: 'Topknot'}, crown: {label: 'Braided crown'},
+ loose: {label: 'Loose waves'}, plait: {label: 'Long plait'}
+};
+export const BEARD = {none: {label: 'Clean-shaven'}, stubble: {label: 'Stubble'}, moustache: {label: 'Moustache'}, goatee: {label: 'Goatee'}, short: {label: 'Short beard'}, full: {label: 'Full beard'}};
+export const HAIR_NAMES = Object.fromEntries(Object.entries(HAIR).map(([k, v]) => [k, v.label]));
+// What character creation offers, in order. `i` is the look index, `list` the
+// catalogue list; a slot whose index the host does not size is not offered.
+export const SLOTS = [
+ {key: 'body', i: 0, kind: 'body', list: 'body', label: 'Body'},
+ {key: 'hair', i: 2, kind: 'style', list: 'hair', names: HAIR, label: 'Hair', group: 'Head', view: 'head'},
+ {key: 'beard', i: 7, kind: 'style', list: 'beard', names: BEARD, label: 'Facial hair', group: 'Head', view: 'head', suits: 'm'},
+ {key: 'hairColour', i: 3, kind: 'colour', list: 'hairColour', label: 'Hair colour', group: 'Head', view: 'head'},
+ {key: 'skin', i: 1, kind: 'colour', list: 'skin', label: 'Skin', group: 'Body', view: 'body'},
+ {key: 'top', i: 4, kind: 'colour', list: 'cloth', label: 'Mantle and hood', group: 'Clothing', view: 'body'},
+ {key: 'legs', i: 5, kind: 'colour', list: 'cloth', label: 'Breeches', group: 'Clothing', view: 'legs'},
+ {key: 'feet', i: 6, kind: 'colour', list: 'cloth', label: 'Boots', group: 'Clothing', view: 'legs'}
+];
 export function catalogue(cat) {return cat?.look ? {...LOOK, ...cat.look} : LOOK}
-export function valid(look, L = LOOK) {return Array.isArray(look) && look.length >= 7 && look.every((v, i) => i >= 7 || Number.isInteger(v) && v >= 0 && v < L.sizes[i])}
+export function valid(look, L = LOOK) {return Array.isArray(look) && look.length >= 7 && look.every((v, i) => i >= L.sizes.length || Number.isInteger(v) && v >= 0 && v < L.sizes[i])}
+// The body's sex ('m' or 'f') for a look.
+export const sexOf = (look, L = LOOK) => BODY[L.body[look[0]]]?.sex || (L.body[look[0]] === 'b' ? 'm' : 'f');
+// Whether a catalogue entry suits this look's body (and the slot is offered at all).
+export function suits(slot, id, look, L = LOOK) {
+ const sex = sexOf(look, L);
+ if (slot.suits && slot.suits !== sex) return false;
+ const s = slot.names?.[id]?.suits; return !s || s === sex;
+}
+// The look the host stores: exactly as many entries as the catalogue sizes,
+// with any missing slot filled (facial hair: the male figure's old short beard).
+export function normal(look, L = LOOK) {
+ const out = look.slice(0, L.sizes.length);
+ while (out.length < L.sizes.length) {
+  const i = out.length, beard = L.beard || [];
+  out.push(i === 7 ? Math.max(0, sexOf(out, L) === 'm' ? beard.indexOf('short') : beard.indexOf('none')) : 0);
+ }
+ return out;
+}
 
 const hex = v => typeof v === 'number' ? v : new T.Color(v).getHex();
 // A new traveller figure dressed by `look` (catalogue L).
 export function figure(look, L = LOOK) {
  if (!valid(look, L)) look = L.default || LOOK.default;
  const at = (list, i) => hex(list[i] ?? list[0]);
- const p = human(traveller({build: L.body[look[0]] === 'b' ? 'b' : 'a', skin: at(L.skin, look[1]), hair: L.hair[look[2]] || 'cropped', hairColour: at(L.hairColour, look[3]),
-  top: at(L.cloth, look[4]), legs: at(L.cloth, look[5]), feet: new T.Color(at(L.cloth, look[6])).multiplyScalar(.7).getHex(), beard: look.length > 7 ? (look[7] ? 'short' : 'none') : undefined}), 3, 'player');
+ const male = sexOf(look, L) === 'm';
+ const beard = L.beard && look.length > 7 ? (male ? L.beard[look[7]] || 'none' : 'none') : undefined;
+ const p = human(traveller({build: male ? 'b' : 'a', skin: at(L.skin, look[1]), hair: L.hair[look[2]] || 'cropped', hairColour: at(L.hairColour, look[3]),
+  top: at(L.cloth, look[4]), legs: at(L.cloth, look[5]), feet: new T.Color(at(L.cloth, look[6])).multiplyScalar(.7).getHex(), beard}), 3, 'player');
  p.userData.look = look.join(',');
  return p;
 }

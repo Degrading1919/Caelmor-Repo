@@ -184,7 +184,7 @@ export function named(name) {
 export function traveller({build = 'a', skin = 0xb6825c, hair = 'cropped', hairColour = 0x4b3222, top = 0x8a7a5e, legs = 0x5f5a4c, feet = 0x6d4b35, beard} = {}) {
  const t = new T.Color(top), dark = t.clone().multiplyScalar(.62).getHex(), lift = t.clone().lerp(new T.Color(0xd8ccae), .45).getHex();
  return {fem: build === 'a', build, age: .3, skin, hair, hairColour, beard: beard ?? (build === 'b' ? 'short' : 'none'), eyes: 0x4f3a22, brow: 0,
-  outfit: 'tunic', top, alt: dark, trim: lift, legs, feet, cape: dark, capeLen: .9, hood: hair === 'hooded', hoodColour: top, satchel: true,
+  outfit: build === 'a' ? 'coat' : 'tunic', top, alt: dark, trim: lift, legs, feet, cape: dark, capeLen: .9, hood: hair === 'hooded', hoodColour: top, satchel: true,
   belt: true, height: 1, idles: ['rest', 'look', 'shift'], player: true};
 }
 
@@ -277,19 +277,28 @@ function hair(s, H, P) {
  const c = s.hairColour, st = s.hair;
  if (st === 'bald') {
   // A fringe of hair around the back only.
-  P.add(shell(H, {scale: 1.03, limit: (x, y, z) => z > -.1 ? 2 : (y > .15 ? 2 : -.3)}), c, 'hair', [.85, 1]);
+  // Keep only the faces of the back-and-sides band (clamping the rest to a
+  // pole used to leave a spike above the head).
+  const g = shell(H, {scale: 1.03, limit: () => -.3}), u = new T.SphereGeometry(1, 22, 18).attributes.position, ix = g.index.array, keep = [];
+  const ok = v => {const x = u.getX(v), y = u.getY(v), z = u.getZ(v), rr = Math.hypot(x, z) || 1; return z / rr < .25 && y < .2 && y > -.32};
+  for (let i = 0; i < ix.length; i += 3) if (ok(ix[i]) && ok(ix[i + 1]) && ok(ix[i + 2])) keep.push(ix[i], ix[i + 1], ix[i + 2]);
+  g.setIndex(keep); g.computeVertexNormals();
+  P.add(g, c, 'hair', [.85, 1]);
   return;
  }
- const front = st === 'long' || st === 'braided' ? .6 : st === 'shaved' ? .66 : .62;
- const nape = st === 'long' ? -.98 : st === 'tied' || st === 'bun' ? -.5 : -.38;
+ // Shell per style: hairline height at the front, how low it reaches at the
+ // nape, how far it stands off the scalp, and whether it is close-shaved.
+ const SH = {swept: [.7, -.42, 1.075], shaggy: [.58, -.74, 1.08], topknot: [.66, -.38, 1.012, 1], crown: [.62, -.5, 1.06], loose: [.6, -.98, 1.085], plait: [.62, -.5, 1.06]}[st];
+ const front = SH ? SH[0] : st === 'long' || st === 'braided' ? .6 : st === 'shaved' ? .66 : .62;
+ const nape = SH ? SH[1] : st === 'long' ? -.98 : st === 'tied' || st === 'bun' ? -.5 : -.38;
  const limit = (x, y, z) => {
   const side = abs(x) > .8 ? .05 : .05;
   if (z > 0) return side + (front - .28 * x * x - side) * ease(z * 1.4);
   return side + (nape - side) * ease(-z * 1.3);
  };
- const col = st === 'shaved' ? new T.Color(s.skin).lerp(new T.Color(c), .5).getHex() : c;
- const scale = st === 'shaved' ? 1.012 : st === 'cropped' ? 1.05 : 1.07;
- const drop = st === 'long' ? (p, x, y, z) => {if (z < .2 && y < -.2) {p.y -= (-.2 - y) * .12; p.z -= .01}} : null;
+ const col = st === 'shaved' || SH?.[3] ? new T.Color(s.skin).lerp(new T.Color(c), .5).getHex() : c;
+ const scale = SH ? SH[2] : st === 'shaved' ? 1.012 : st === 'cropped' ? 1.05 : 1.07;
+ const drop = st === 'long' || st === 'loose' ? (p, x, y, z) => {if (z < .2 && y < -.2) {p.y -= (-.2 - y) * .12; p.z -= .01}} : null;
  P.add(shell(H, {scale, limit, drop}), col, 'hair', [.82, 1.02]);
  if (st === 'cropped' && !s.fem) for (let i = 0; i < 5; i++) {const x = -.4 + i * .2, p = at(H, x, .66 - .2 * x * x, .76, .006); P.ball(c, p.x, p.y, p.z, .028, .015, .02, 7, [.6, 0, 0], 'hair')}
  if (st === 'tied') {P.ball(c, 0, .19, -.135, .05, .046, .05, 9, null, 'hair'); P.rod(c, [0, .18, -.16], [0, .02, -.19], .032, .02, 7, 'hair')}
@@ -297,14 +306,55 @@ function hair(s, H, P) {
  // Loose locks in front of the ears frame a woman's face when her hair is up.
  if (s.fem && (st === 'tied' || st === 'bun')) for (const k of [-1, 1]) {const a = at(H, k * .9, .45, .35, .004), b = at(H, k * .93, -.05, .3, .008); P.rod(c, [a.x, a.y, a.z], [b.x, b.y, b.z], .016, .009, 6, 'hair')}
  if (st === 'long') for (const k of [-1, 1]) P.rod(c, [k * .095, .13, .03], [k * .1, -.08, .0], .034, .026, 7, 'hair');
+ hairMore(s, H, P, st, c);
  if (st === 'braided') for (const k of [-1, 1]) {
   for (let i = 0; i < 5; i++) P.ball(c, k * (.1 + i * .006), .08 - i * .055, -.02 + i * .012, .027, .03, .027, 7, null, 'hair');
   P.ball(s.trim || 0xc9b996, k * .132, -.2, .04, .016, .014, .016, 6);
  }
 }
+// Styles added for character creation (12/24 review): swept back, shaggy,
+// topknot over shaved sides, braided crown, loose waves, a single back plait.
+// Each piece sits on the head shell (at() places it on the surface).
+function hairMore(s, H, P, st, c) {
+ const dk = new T.Color(c).multiplyScalar(.82).getHex();
+ if (st === 'swept') for (let i = 0; i < 6; i++) {
+  const t = i / 5, p = at(H, 0, .62 + .3 * sin(t * PI), .78 - 1.5 * t, .018 - .008 * t);
+  for (const k of [-1, 0, 1]) P.ball(k ? dk : c, p.x + k * .036, p.y - abs(k) * .006, p.z, .034, .022, .05, 8, [.25 - .9 * t, 0, k * .2], 'hair');
+ }
+ if (st === 'shaggy') for (let i = 0; i < 11; i++) {
+  const b = PI + (i / 10 - .5) * 4.2, a = at(H, sin(b) * .95, .25, cos(b) * .95, .01), e = at(H, sin(b) * 1.05, -.42 - .08 * (i % 2), cos(b) * 1.05, .028);
+  P.rod(i % 3 ? c : dk, [a.x, a.y, a.z], [e.x, e.y, e.z], .03, .012, 6, 'hair');
+ }
+ if (st === 'shaggy') for (let i = 0; i < 5; i++) {const x = -.36 + i * .18, p = at(H, x, .58 - .15 * x * x, .8, .01); P.ball(c, p.x, p.y - .01, p.z, .026, .02, .018, 7, [.9, 0, x], 'hair')}
+ if (st === 'topknot') {
+  const p = at(H, 0, .96, -.2, .004);
+  P.ball(c, p.x, p.y + .03, p.z, .048, .044, .048, 10, null, 'hair');
+  P.lathe(s.trim || 0x6b4e36, [[p.y - .005, .03, .03, p.z], [p.y + .012, .032, .032, p.z]].map(([y, r]) => [y, r, r, p.z]), 10, null, 'flat');
+  for (let i = 0; i < 7; i++) {const b = i / 7 * TAU, q = at(H, sin(b) * .35, .86, cos(b) * .35 - .2, .012); P.ball(c, q.x, q.y, q.z, .03, .018, .03, 7, null, 'hair')}
+ }
+ if (st === 'crown') for (let i = 0; i < 18; i++) {
+  const b = i / 18 * TAU, up = .42 + .2 * max(0, cos(b)), p = at(H, sin(b) * .9, up, cos(b) * .9, .016);
+  P.ball(i % 2 ? c : dk, p.x, p.y, p.z, .026, .022, .026, 7, [0, b, .5], 'hair');
+ }
+ if (st === 'loose') for (const k of [-1, 1]) {
+  for (let i = 0; i < 4; i++) P.ball(i % 2 ? dk : c, k * (.104 + i * .008), .1 - i * .07, .02 - i * .012, .034, .044, .036, 8, null, 'hair');
+  for (let i = 0; i < 3; i++) P.ball(c, k * (.06 - i * .02), -.08 - i * .04, -.1 - i * .01, .045, .05, .035, 8, null, 'hair');
+ }
+ if (st === 'plait') {
+  P.ball(c, 0, .16, -.14, .05, .045, .045, 9, null, 'hair');
+  for (let i = 0; i < 8; i++) P.ball(i % 2 ? dk : c, (i % 2 ? .006 : -.006), .1 - i * .048, -.165 - i * .004, .028 - i * .0012, .032, .026, 7, [0, 0, i % 2 ? .4 : -.4], 'hair');
+  P.ball(s.trim || 0xc9b996, 0, -.28, -.2, .016, .014, .016, 6);
+  P.rod(c, [0, -.29, -.2], [0, -.34, -.205], .018, .006, 6, 'hair');
+ }
+}
 function beard(s, H, P, m) {
  if (s.fem || s.beard === 'none' || s.beard === 'stubble') return;
  const c = s.hairColour;
+ if (s.beard === 'goatee') {
+  P.ball(c, m.x, m.y - .05, m.z - .006, .03, .036, .024, 9, null, 'hair');
+  for (const k of [-1, 1]) P.rod(c, [m.x, m.y + .016, m.z + .008], [m.x + k * .036, m.y - .012, m.z - .006], .01, .007, 6, 'hair');
+  return;
+ }
  if (s.beard === 'moustache') {for (const k of [-1, 1]) P.rod(c, [m.x, m.y + .016, m.z + .008], [m.x + k * .04, m.y - .008, m.z - .006], .011, .007, 6, 'hair'); return}
  const full = s.beard === 'full', top = (x, y, z) => {
   if (z < -.25) return 2;
@@ -504,7 +554,7 @@ export function human(spec, seed = 1, kind = 'person') {
  const B = new Part();
  // Torso and top layer.
  const sh = heavy ? 1.04 : fem ? .94 : 1, hp = fem ? 1.04 : 1;
- const torsoRows = [[-.13, .2 * hp, .152], [-.05, .19 * hp, .146], [.04, (fem ? .165 : .18) * sh, .132], [.13, .178 * sh, .134, .006], [.22, .19 * sh, .142, .01], [.31, .208 * sh, .146, .008], [.38, .214 * sh, .138], [.43, .19 * sh, .118], [.47, .13, .088], [.5, .075, .065]];
+ const torsoRows = [[-.13, .2 * hp, .152], [-.05, .19 * hp, .146], [.04, (fem ? .165 : .18) * sh, .132], [.13, .178 * sh, .134, .006], [.22, .19 * sh, fem ? .156 : .142, fem ? .018 : .01], [.31, .208 * sh, fem ? .158 : .146, fem ? .016 : .008], [.38, .214 * sh, .138], [.43, .19 * sh, .118], [.47, .13, .088], [.5, .075, .065]];
  const longTop = s.outfit === 'coat' || s.outfit === 'dress';
  B.lathe(s.top, torsoRows, 20, {f: (a, j) => .004 * sin(a * 7 + j)}, 'cloth', [.8, 1.04]);
  // Hem: a short flared skirt to the tunic or smock (coats and dresses use cloth).
