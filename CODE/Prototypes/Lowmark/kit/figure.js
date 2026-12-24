@@ -54,7 +54,6 @@ export function material() {
 const _c = new T.Color(), _v = new T.Vector3(), _w = new T.Vector3();
 // Bake colour (with a height gradient and an optional tint) and region UVs.
 function finish(g, hex, mode = 'cloth', grad = [.84, 1.03], tint) {
- if (g.index) g = g.toNonIndexed();
  const a = g.attributes.position, n = a.count, col = new Float32Array(n * 3), uv = new Float32Array(n * 2), src = g.attributes.uv;
  g.computeBoundingBox(); const b = g.boundingBox, h = (b.max.y - b.min.y) || 1, base = new T.Color(hex);
  for (let i = 0; i < n; i++) {
@@ -72,12 +71,44 @@ function finish(g, hex, mode = 'cloth', grad = [.84, 1.03], tint) {
  g.setAttribute('color', new T.BufferAttribute(col, 3)); g.setAttribute('uv', new T.BufferAttribute(uv, 2));
  return g;
 }
+// Vertex normals averaged over vertices that share a position, so the seams of
+// spheres and lathes (and their poles) shade as one surface.
+function weld(g) {
+ g.computeVertexNormals();
+ const p = g.attributes.position, n = g.attributes.normal, by = new Map();
+ for (let i = 0; i < p.count; i++) {
+  const k = ((Math.round(p.getX(i) * 2e4) + 5e4) * 1e5 + Math.round(p.getY(i) * 2e4) + 5e4) * 1e5 + Math.round(p.getZ(i) * 2e4) + 5e4;
+  const l = by.get(k); if (l) l.push(i); else by.set(k, [i]);
+ }
+ for (const l of by.values()) {
+  if (l.length < 2) continue;
+  let x = 0, y = 0, z = 0; for (const i of l) {x += n.getX(i); y += n.getY(i); z += n.getZ(i)}
+  const d = Math.hypot(x, y, z) || 1; for (const i of l) n.setXYZ(i, x / d, y / d, z / d);
+ }
+ return g;
+}
+// Catmull-Rom refinement of lathe rows (each value of a row is interpolated),
+// so a few authored rings give a smooth silhouette.
+function refine(rows, k = 2) {
+ const out = [], n = rows.length, w = max(...rows.map(r => r.length));
+ const at = (i, c) => {const r = rows[max(0, min(n - 1, i))]; return r[c] ?? 0};
+ for (let i = 0; i < n - 1; i++) for (let j = 0; j < k; j++) {
+  const t = j / k, t2 = t * t, t3 = t2 * t, row = [];
+  for (let c = 0; c < w; c++) {
+   const p0 = at(i - 1, c), p1 = at(i, c), p2 = at(i + 1, c), p3 = at(i + 2, c);
+   row.push(.5 * (2 * p1 + (-p0 + p2) * t + (2 * p0 - 5 * p1 + 4 * p2 - p3) * t2 + (-p0 + 3 * p1 - 3 * p2 + p3) * t3));
+  }
+  out.push(row);
+ }
+ out.push(rows[n - 1].slice());
+ return out;
+}
 const rot = (g, r) => r ? g.applyMatrix4(new T.Matrix4().makeRotationFromEuler(new T.Euler(r[0] || 0, r[1] || 0, r[2] || 0))) : g;
-const ballG = (x, y, z, rx, ry, rz, n = 10, r) => rot(new T.SphereGeometry(1, n, max(5, n >> 1)).scale(rx, ry, rz), r).translate(x, y, z);
+const ballG = (x, y, z, rx, ry, rz, n = 10, r) => weld(rot(new T.SphereGeometry(1, n, max(5, n >> 1)).scale(rx, ry, rz), r).translate(x, y, z));
 const boxG = (x, y, z, w, h, d, r) => rot(new T.BoxGeometry(w, h, d), r).translate(x, y, z);
 function rodG(a, b, r0, r1 = r0, n = 8) {
  const A = new T.Vector3(...a), B = new T.Vector3(...b), L = A.distanceTo(B) || 1e-4;
- const g = new T.CylinderGeometry(r1, r0, L, n, 1);
+ const g = new T.CylinderGeometry(r1, r0, L, n, 1); weld(g);
  g.applyQuaternion(new T.Quaternion().setFromUnitVectors(new T.Vector3(0, 1, 0), B.clone().sub(A).normalize()));
  const m = A.add(B).multiplyScalar(.5); return g.translate(m.x, m.y, m.z);
 }
@@ -94,7 +125,7 @@ function latheG(rows, n = 16, opt) {
  });
  const g = new T.BufferGeometry();
  g.setAttribute('position', new T.Float32BufferAttribute(pos, 3)); g.setAttribute('uv', new T.Float32BufferAttribute(uv, 2));
- g.setIndex(ix); g.computeVertexNormals(); return g;
+ g.setIndex(ix); weld(g); return g;
 }
 class Part {
  constructor() {this.list = []}
@@ -105,7 +136,9 @@ class Part {
  lathe(hex, rows, n, opt, mode = 'cloth', grad, tint) {return this.add(latheG(rows, n, opt), hex, mode, grad, tint)}
  mesh(name) {
   if (!this.list.length) return null;
-  const m = new T.Mesh(mergeGeometries(this.list), material()); m.name = name; m.castShadow = m.receiveShadow = true; this.list = [];
+  // Every builder makes indexed geometry; anything else is merged unindexed.
+  const list = this.list.every(g => g.index) ? this.list : this.list.map(g => g.index ? g.toNonIndexed() : g);
+  const m = new T.Mesh(mergeGeometries(list), material()); m.name = name; m.castShadow = m.receiveShadow = true; this.list = [];
   return m;
  }
 }
@@ -193,7 +226,7 @@ export function traveller({build = 'a', skin = 0xb6825c, hair = 'cropped', hairC
 // features are placed by direction and sit on the surface.
 const HC = .142;
 function headShape(s) {
- const RX = (s.fem ? .104 : .11) * (s.build === 'b' ? 1.03 : 1), RY = .136, RZ = .122, jaw = s.fem ? .32 : .2, chin = s.fem ? .02 : .045;
+ const RX = (s.fem ? .104 : .11) * (s.build === 'b' ? 1.03 : 1), RY = .136, RZ = .122, jaw = s.fem ? .32 : .2, chin = s.fem ? .02 : .045, NS = s.fem ? .82 : 1;
  return (ux, uy, uz, out) => {
   let x = ux, y = uy, z = uz;
   if (y < 0) {const t = -y; x *= 1 - jaw * t * t; if (z > 0) z *= 1 - .1 * t * t}
@@ -202,40 +235,67 @@ function headShape(s) {
   if (y < -.62 && z > .25) z += chin * (-.62 - y) * 3;
   if (z > .5 && y > .1 && y < .44) z += .035 * sin((y - .1) / .34 * PI) * max(0, 1 - abs(x) * 1.5);
   if (y > .6) x *= 1 - .12 * (y - .6);
-  return out.set(x * RX, HC + y * RY, z * RZ);
+  // The nose grows out of the face (12/24 review: it read as a separate piece):
+  // a ridge from the brow to the tip, a rounded tip and the wings either side.
+  return out.set(x * RX, HC + y * RY, z * RZ + nose(ux, uy, uz) * NS);
  };
+}
+function nose(x, y, z) {
+ if (z <= .3) return 0;
+ const ax = abs(x), g = ease((z - .3) / .4), t = min(1, max(0, (.36 - y) / .44));
+ const below = y < -.08 ? exp(-(((y + .08) / .05) ** 2)) : 1;
+ const ridge = (.004 + .021 * t ** 1.5) * below * exp(-((ax / (.08 + .1 * t)) ** 2));
+ const wing = .009 * exp(-(((ax - .13) / .065) ** 2) - (((y + .085) / .055) ** 2));
+ const bulb = .006 * exp(-((ax / .1) ** 2) - (((y + .045) / .055) ** 2));
+ return (ridge + wing + bulb) * g;
+}
+// Sphere directions packed towards the face (azimuth) and the eye line
+// (elevation), so the head's vertices go where the features are.
+function faceDir(x, y, z) {
+ const r = Math.hypot(x, z), a = Math.atan2(x, z), e = Math.atan2(y, r);
+ const a2 = a - .42 * sin(a), e2 = e - .15 * sin(2 * e);
+ return [cos(e2) * sin(a2), sin(e2), cos(e2) * cos(a2)];
 }
 const dir = (x, y, z) => _w.set(x, y, z).normalize();
 function at(H, x, y, z, push = 0) {const d = dir(x, y, z); const p = H(d.x, d.y, d.z, new T.Vector3()); return p.addScaledVector(d, push)}
 // A shell over the head: each direction is clamped by `limit` (lower edge) and
 // pushed out by `scale`.
-function shell(H, {scale = 1.07, limit, n = 18, drop}) {
- const g = new T.SphereGeometry(1, n + 4, n), a = g.attributes.position, p = new T.Vector3(), c = new T.Vector3(0, HC, 0);
+// 12/24: the rows are spread between the edge and the crown (no rows piled on
+// the edge), and the shell tapers onto the scalp at its edge (`edge` of the
+// stand-off remains there), so hair, kerchiefs and hoods sit on the head.
+function shell(H, {scale = 1.07, limit, n = 18, drop, clamp = false, taper = .2, edge = .25}) {
+ const g = new T.SphereGeometry(1, n + 6, n, -PI / 2), a = g.attributes.position, p = new T.Vector3(), c = new T.Vector3(0, HC, 0), off = new Float32Array(a.count);
  for (let i = 0; i < a.count; i++) {
   let x = a.getX(i), y = a.getY(i), z = a.getZ(i);
   // The edge follows the direction round the head, not the ring's radius.
   const rr = Math.hypot(x, z) || 1, lim = limit(x / rr, y, z / rr);
-  if (y < lim) {y = lim; const k = sqrt(max(0, 1 - y * y) / max(1e-6, x * x + z * z)); x *= k; z *= k}
+  const y1 = clamp ? max(y, lim) : lim + (y + 1) / 2 * (1 - lim);
+  if (y1 !== y) {y = y1; const k = sqrt(max(0, 1 - y * y) / max(1e-6, x * x + z * z)); x *= k; z *= k}
+  off[i] = y - lim;
   H(x, y, z, p);
-  p.sub(c).multiplyScalar(scale).add(c);
-  if (drop) drop(p, x, y, z);
+  const sc = 1 + (scale - 1) * (taper > 0 ? edge + (1 - edge) * ease(off[i] / taper) : 1);
+  p.sub(c).multiplyScalar(sc).add(c);
+  if (drop) drop(p, x, y, z, off[i]);
   a.setXYZ(i, p.x, p.y, p.z);
  }
- g.computeVertexNormals();
+ weld(g); g.userData.edge = off;
  return g;
 }
 function face(s, P) {
  const H = headShape(s), skin = new T.Color(s.skin), hairC = new T.Color(s.hairColour);
  // Skin: cheeks warmer, a darker jaw where a beard would grow.
- const g = new T.SphereGeometry(1, 24, 18), a = g.attributes.position, p = new T.Vector3(), dirs = [];
- for (let i = 0; i < a.count; i++) {const x = a.getX(i), y = a.getY(i), z = a.getZ(i); dirs.push([x, y, z]); H(x, y, z, p); a.setXYZ(i, p.x, p.y, p.z)}
- g.computeVertexNormals();
- const blush = new T.Color(0xc4604a), stub = skin.clone().lerp(hairC, .3);
- const ng = g.toNonIndexed(), ds = []; {const idx = g.index.array; for (let i = 0; i < idx.length; i++) ds.push(dirs[idx[i]])}
- P.add(ng, s.skin, 'flat', [.9, 1.03], (c, x, y, z, i) => {
-  const [ux, uy, uz] = ds[i];
-  const ck = exp(-(((abs(ux) - .55) / .22) ** 2) - (((uy + .12) / .2) ** 2)) * max(0, uz);
-  c.lerp(blush, .16 * ck);
+ // One skin surface (38 x 26, packed towards the face): the nose, brow, cheeks
+ // and chin are shapes of the head itself, not pieces set against it.
+ const g = new T.SphereGeometry(1, 38, 26, -PI / 2), a = g.attributes.position, p = new T.Vector3(), dirs = [];
+ for (let i = 0; i < a.count; i++) {const [x, y, z] = faceDir(a.getX(i), a.getY(i), a.getZ(i)); dirs.push([x, y, z]); H(x, y, z, p); a.setXYZ(i, p.x, p.y, p.z)}
+ weld(g);
+ const blush = new T.Color(0xc4604a), stub = skin.clone().lerp(hairC, .3), shadeC = skin.clone().multiplyScalar(.62);
+ P.add(g, s.skin, 'flat', [.9, 1.03], (c, x, y, z, i) => {
+  const [ux, uy, uz] = dirs[i], ax = abs(ux);
+  const ck = exp(-(((ax - .55) / .22) ** 2) - (((uy + .12) / .2) ** 2)) * max(0, uz);
+  c.lerp(blush, .16 * ck + .14 * exp(-((ax / .1) ** 2) - (((uy + .05) / .07) ** 2)) * max(0, uz));
+  // Nostrils and the shadow under the tip.
+  c.lerp(shadeC, .55 * exp(-(((ax - .075) / .045) ** 2) - (((uy + .125) / .03) ** 2)) * max(0, uz));
   if (!s.fem && s.beard !== 'none' && uy < -.2 && uz > -.1) c.lerp(stub, .5 * ease((-.2 - uy) / .3));
   if (uz < -.2 && uy > -.3) c.multiplyScalar(.96);
  });
@@ -244,26 +304,25 @@ function face(s, P) {
  // Eyes: white, iris, lid shadow and lash line, facing out of the head.
  for (const k of [-1, 1]) {
   const d = dir(k * .35, .17, .92).clone(), e = at(H, d.x, d.y, d.z, -.004), yaw = Math.atan2(d.x, d.z);
-  P.ball(0xe9e2d4, e.x, e.y, e.z, .02, .0125, .012, 10, [0, yaw, 0]);
+  P.ball(0xe9e2d4, e.x, e.y, e.z, .02, .0125, .012, 8, [0, yaw, 0]);
   const ir = at(H, d.x * .97, d.y, d.z, .006); P.ball(s.eyes, ir.x, ir.y, ir.z, .0095, .0098, .005, 8, [0, yaw, 0]);
   const pu = at(H, d.x * .97, d.y, d.z, .0095); P.ball(0x120c0a, pu.x, pu.y, pu.z, .004, .0042, .002, 6, [0, yaw, 0]);
-  P.ball(lid, e.x, e.y + .0115, e.z + .001, .023, .0065, .0125, 10, [0, yaw, 0]);
+  P.ball(lid, e.x, e.y + .0115, e.z + .001, .023, .0065, .0125, 8, [0, yaw, 0]);
   P.ball(dark, e.x, e.y + .0088, e.z + .004, .022, .0024, .0105, 8, [0, yaw, 0]);
   // Brows: thick enough to read from the gameplay camera.
   // Inner, middle and outer points: level by default, `brow` lifts or lowers the inner end
   // a little (character), women's brows thinner and arched.
-  const b0 = at(H, k * .1, .4 - s.brow * .4, .97, .006), bm = at(H, k * .3, .43 + (s.fem ? .035 : .012), .93, .006), b1 = at(H, k * .52, .4 + (s.fem ? .01 : 0), .84, .004);
+  const b0 = at(H, k * .1, .4 - s.brow * .4, .97, -.001), bm = at(H, k * .3, .43 + (s.fem ? .035 : .012), .93, -.001), b1 = at(H, k * .52, .4 + (s.fem ? .01 : 0), .84, -.002);
   const r0 = s.fem ? .0075 : .0115, r1 = s.fem ? .0055 : .0085;
   P.rod(brow, [b0.x, b0.y, b0.z], [bm.x, bm.y, bm.z], r0, (r0 + r1) / 2, 6, 'hair');
   P.rod(brow, [bm.x, bm.y, bm.z], [b1.x, b1.y, b1.z], (r0 + r1) / 2, r1, 6, 'hair');
   // Ears.
-  const ear = at(H, k, .06, -.1, -.004); P.ball(skin.clone().multiplyScalar(.94).getHex(), ear.x, ear.y, ear.z, .018, .036, .026, 8, [0, k * .35, 0]);
+  // Ears: a flat rim set into the side of the head, tilted back, with a
+  // shadowed bowl; they stand off the skull by a centimetre, not as a disc.
+  const ear = at(H, k, .05, -.13, -.007), earC = skin.clone().multiplyScalar(.95).getHex();
+  P.ball(earC, ear.x, ear.y, ear.z, .0135, .033, .022, 10, [-.18, k * .2, k * .1]);
+  P.ball(skin.clone().multiplyScalar(.74).getHex(), ear.x + k * .0095, ear.y - .003, ear.z + .002, (.0055), .018, .011, 8, [-.18, k * .2, k * .1]);
  }
- // Nose: bridge, tip and wings.
- const n0 = at(H, 0, .2, .98, .002), n1 = at(H, 0, -.08, 1, .03);
- P.rod(s.skin, [n0.x, n0.y, n0.z], [n1.x, n1.y, n1.z], .013, .019, 7, 'flat', [.9, 1]);
- P.ball(skin.clone().multiplyScalar(.98).getHex(), n1.x, n1.y - .004, n1.z - .004, .02, .018, .019, 9);
- for (const k of [-1, 1]) P.ball(skin.clone().multiplyScalar(.93).getHex(), n1.x + k * .016, n1.y - .009, n1.z - .013, .011, .01, .011, 7);
  // Mouth: lips and a dark line between them (the talking mouth opens behind it).
  const m = at(H, 0, -.37, .93, .004);
  P.ball(lip, m.x, m.y + .006, m.z, .027, .0068, .011, 9);
@@ -279,10 +338,10 @@ function hair(s, H, P) {
   // A fringe of hair around the back only.
   // Keep only the faces of the back-and-sides band (clamping the rest to a
   // pole used to leave a spike above the head).
-  const g = shell(H, {scale: 1.03, limit: () => -.3}), u = new T.SphereGeometry(1, 22, 18).attributes.position, ix = g.index.array, keep = [];
+  const g = shell(H, {scale: 1.03, limit: () => -.3, n: 18, clamp: true, taper: 0}), u = new T.SphereGeometry(1, 24, 18, -PI / 2).attributes.position, ix = g.index.array, keep = [];
   const ok = v => {const x = u.getX(v), y = u.getY(v), z = u.getZ(v), rr = Math.hypot(x, z) || 1; return z / rr < .25 && y < .2 && y > -.32};
   for (let i = 0; i < ix.length; i += 3) if (ok(ix[i]) && ok(ix[i + 1]) && ok(ix[i + 2])) keep.push(ix[i], ix[i + 1], ix[i + 2]);
-  g.setIndex(keep); g.computeVertexNormals();
+  g.setIndex(keep); weld(g);
   P.add(g, c, 'hair', [.85, 1]);
   return;
  }
@@ -300,7 +359,8 @@ function hair(s, H, P) {
  const scale = SH ? SH[2] : st === 'shaved' ? 1.012 : st === 'cropped' ? 1.05 : 1.07;
  const drop = st === 'long' || st === 'loose' ? (p, x, y, z) => {if (z < .2 && y < -.2) {p.y -= (-.2 - y) * .12; p.z -= .01}} : null;
  P.add(shell(H, {scale, limit, drop}), col, 'hair', [.82, 1.02]);
- if (st === 'cropped' && !s.fem) for (let i = 0; i < 5; i++) {const x = -.4 + i * .2, p = at(H, x, .66 - .2 * x * x, .76, .006); P.ball(c, p.x, p.y, p.z, .028, .015, .02, 7, [.6, 0, 0], 'hair')}
+ // A short fringe lying on the brow line (hidden under a cap or hood).
+ if (st === 'cropped' && !s.fem && s.hat === 'none' && !s.hood) for (let i = 0; i < 5; i++) {const x = -.4 + i * .2, p = at(H, x, .63 - .2 * x * x, .78, -.001); P.ball(c, p.x, p.y, p.z, .028, .011, .02, 10, [.75, 0, 0], 'hair')}
  if (st === 'tied') {P.ball(c, 0, .19, -.135, .05, .046, .05, 9, null, 'hair'); P.rod(c, [0, .18, -.16], [0, .02, -.19], .032, .02, 7, 'hair')}
  if (st === 'bun') P.ball(c, 0, .23, -.12, .062, .055, .058, 10, null, 'hair');
  // Loose locks in front of the ears frame a woman's face when her hair is up.
@@ -358,45 +418,87 @@ function beard(s, H, P, m) {
  if (s.beard === 'moustache') {for (const k of [-1, 1]) P.rod(c, [m.x, m.y + .016, m.z + .008], [m.x + k * .04, m.y - .008, m.z - .006], .011, .007, 6, 'hair'); return}
  const full = s.beard === 'full', top = (x, y, z) => {
   if (z < -.25) return 2;
-  const mouth = abs(x) < .34 ? -.47 : .04 + (abs(x) - .34) * .1;
+  const ax = abs(x), mouth = -.47 + (.51 + max(0, ax - .34) * .1) * ease((ax - .24) / .2);
   return min(.1, mouth);
  };
  // Beard: everything below `top` and to the front, pushed out; a full beard falls lower.
- const g = new T.SphereGeometry(1, 22, 16), a = g.attributes.position, p = new T.Vector3(), cc = new T.Vector3(0, HC, 0);
+ // Rows spread from the chin up to the beard line, which lies on the skin.
+ const g = new T.SphereGeometry(1, 26, 16, -PI / 2), a = g.attributes.position, p = new T.Vector3(), cc = new T.Vector3(0, HC, 0);
  for (let i = 0; i < a.count; i++) {
   let x = a.getX(i), y = a.getY(i), z = a.getZ(i);
-  const lim = top(x, y, z);
-  if (y > lim) {y = min(1, lim); const k = sqrt(max(0, 1 - y * y) / max(1e-6, x * x + z * z)); x *= k; z *= k}
+  const lim = min(1, top(x, y, z)), y1 = -1 + (y + 1) / 2 * (lim + 1);
+  if (y1 !== y) {y = y1; const k = sqrt(max(0, 1 - y * y) / max(1e-6, x * x + z * z)); x *= k; z *= k}
   if (z < -.25) z = -.25;
-  H(x, y, z, p); p.sub(cc).multiplyScalar(full ? 1.1 : 1.05).add(cc);
+  H(x, y, z, p); p.sub(cc).multiplyScalar(1 + (full ? .1 : .05) * (.4 + .6 * ease((lim - y) / .2))).add(cc);
   if (full && y < -.55) {p.y -= (-.55 - y) * .09; p.z += (-.55 - y) * .05}
   a.setXYZ(i, p.x, p.y, p.z);
  }
- g.computeVertexNormals();
+ weld(g);
  P.add(g, c, 'hair', [.8, 1.02]);
  for (const k of [-1, 1]) P.rod(c, [m.x, m.y + .016, m.z + .009], [m.x + k * .042, m.y - .01, m.z - .004], .012, .009, 6, 'hair');
 }
 function hat(s, P, H) {
  if (s.hood) {
-  const hc = s.hoodColour || s.top;
-  const hood = latheG([[.0, .15, .16, -.035], [.1, .158, .168, -.03], [.2, .146, .152, -.03], [.29, .1, .115, -.045], [.34, .02, .04, -.06]], 18, {arc: [.95, TAU - .95]});
-  P.add(hood, hc, 'cloth', [.7, 1]);
-  P.add(latheG([[.0, .15, .16, -.035], [.02, .156, .166, -.035]], 18, {arc: [.95, TAU - .95]}), new T.Color(hc).multiplyScalar(.75).getHex(), 'cloth');
+  // The hood is cloth over the head (12/24: it stood off as a cone): a shell
+  // that frames the face from the brow to the jaw, closes behind, and falls
+  // from the nape and cheeks into the cowl on the shoulders (body, below).
+  const hc = s.hoodColour || s.top, rim = new T.Color(hc).multiplyScalar(.62);
+  const lim = (x, y, z) => -.72 + 1.22 * ease((z - .2) / .8) ** 2.2;
+  const g = shell(H, {scale: 1.17, limit: lim, n: 20, taper: .25, edge: .4, drop(p, x, y, z, off) {
+   const k = max(0, 1 - off / .45) ** 2, r = Math.hypot(p.x, p.z) || 1, out = 1 + .42 * k;
+   p.x *= out; p.z *= z > 0 ? 1 + .12 * k : out; p.y -= .072 * k;
+   if (y > .45 && z < 0) p.z -= .03 * (y - .45) * -z;   // a soft point at the back of the crown
+   void r;
+  }});
+  const e = g.userData.edge;
+  P.add(g, hc, 'cloth', [.72, 1.02], (c, x, y, z, i) => c.lerp(rim, .55 * exp(-e[i] / .045)));
   return;
  }
  if (s.hat === 'cap') {
+  // A felt cap fitted over the crown, its band on the brow, and a short peak.
   const cc = s.capColour || s.alt;
-  P.lathe(cc, [[.2, .122, .128, -.006], [.25, .124, .13, -.01], [.3, .1, .106, -.02], [.33, .04, .05, -.02]], 16);
-  P.box(new T.Color(cc).multiplyScalar(.8).getHex(), 0, .215, .12, .17, .012, .07, [-.25, 0, 0], 'cloth');
+  const g = shell(H, {scale: 1.1, n: 20, taper: .18, edge: .55, limit: (x, y, z) => .4 - .1 * max(0, -z)});
+  P.add(g, cc, 'cloth', [.8, 1.02], (c, x, y, z, i) => c.multiplyScalar(g.userData.edge[i] < .05 ? .82 : 1));
+  // The peak springs from the band (the shell's edge, 1.055 out from the head).
+  const v = at(H, 0, .4, .92, 0).sub(new T.Vector3(0, HC, 0)).multiplyScalar(1.055).add(new T.Vector3(0, HC, 0));
+  P.box(new T.Color(cc).multiplyScalar(.8).getHex(), v.x, v.y - .004, v.z + .024, .15, .013, .058, [.04, 0, 0], 'cloth');
  } else if (s.hat === 'straw') {
-  P.lathe(0xcdb27a, [[.2, .25, .25, -.005], [.215, .24, .24, -.005], [.22, .12, .124, -.01], [.31, .11, .114, -.015], [.33, .0, .0, -.015]], 18, null, 'cloth', [.82, 1.05]);
-  P.lathe(0x6b4e36, [[.215, .123, .127, -.01], [.24, .122, .126, -.012]], 18);
+  // Straw crown fitted to the head, a band and a wide brim at the band.
+  const g = shell(H, {scale: 1.12, n: 20, taper: .15, edge: .6, limit: () => .44});
+  P.add(g, 0xcdb27a, 'cloth', [.82, 1.05]);
+  const by = HC + .44 * .136;
+  P.lathe(0xcdb27a, [[by - .012, .25, .25, -.005], [by - .002, .24, .24, -.005], [by + .004, .13, .135, -.008]], 28, null, 'cloth', [.82, 1.05]);
+  P.lathe(0x6b4e36, [[by, .124, .132, -.008], [by + .024, .122, .13, -.01]], 24);
  } else if (s.hat === 'kerchief') {
   const kc = s.hatColour || s.trim;
-  P.add(shell(H, {scale: 1.1, limit: (x, y, z) => z > 0 ? .1 + (.56 - .1) * ease(z * 1.3) : .1 + (-.42 - .1) * ease(-z * 1.3)}), kc, 'cloth', [.85, 1.03]);
-  P.ball(kc, 0, .17, -.15, .04, .03, .03, 8, null, 'cloth');
-  P.rod(kc, [0, .16, -.16], [.02, .07, -.18], .022, .01, 6);
+  P.add(shell(H, {scale: 1.1, taper: .16, edge: .35, limit: (x, y, z) => z > 0 ? .1 + (.56 - .1) * ease(z * 1.3) : .1 + (-.42 - .1) * ease(-z * 1.3)}), kc, 'cloth', [.85, 1.03]);
+  P.ball(kc, 0, .17, -.15, .04, .03, .03, 12, null, 'cloth');
+  P.rod(kc, [0, .16, -.16], [.02, .07, -.18], .022, .01, 8);
  }
+}
+
+// A hand on the forearm (Cuff frame: the arm runs down -y, +z forward, the
+// palm towards the body, -k x). 12/24: the old hand was three loose balls
+// below the cuff. Now a wrist runs up into the sleeve, the palm is one piece,
+// four fingers curl from its edge and the thumb wraps in front, so the fist the
+// wielded item sits in (y -.31, z .05) is a closed hand.
+function hand(F, k, hex, bandaged) {
+ const mode = bandaged ? 'cloth' : 'flat', palmC = bandaged ? 0xd8ccae : hex;
+ // The wrist flattens from round to the palm's oval as it leaves the sleeve.
+ F.lathe(hex, refine([[-.17, .031, .031, .017], [-.215, .028, .032, .021], [-.25, .021, .036, .026]], 1), 12, null, 'flat');
+ F.ball(palmC, 0, -.276, .026, .022, .044, .038, 12, [.14, 0, 0], mode);
+ const tone = new T.Color(hex).multiplyScalar(.95).getHex();
+ for (let i = 0; i < 4; i++) {
+  const z = .054 - i * .0165, len = [1, 1.07, 1.02, .86][i], y0 = -.308 + abs(i - 1.3) * .004;
+  const a = [-k * .002, y0, z], b = [-k * .01, y0 - .028 * len, z - .002], c = [-k * .024, y0 - .046 * len, z - .004];
+  const r = .0088 - i * .0005;
+  F.rod(tone, a, b, r, r * .93, 6, 'flat');
+  F.rod(tone, b, c, r * .95, r * .78, 6, 'flat'); F.ball(tone, ...c, r * .78, r * .78, r * .78, 6);
+ }
+ // Thumb: from the heel of the palm, forward and across.
+ F.rod(hex, [-k * .01, -.258, .052], [-k * .018, -.288, .07], .0115, .0095, 6, 'flat');
+ F.rod(hex, [-k * .018, -.288, .07], [-k * .026, -.307, .064], .0098, .008, 6, 'flat');
+ F.ball(hex, -k * .026, -.307, .064, .008, .008, .008, 6);
 }
 
 // ---- Cloth -------------------------------------------------------------------------
@@ -503,7 +605,7 @@ function capeLocal(rows, cols, len, wide = 1) {
  const L = new Float32Array(rows * cols * 3);
  for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
   const f = r / (rows - 1), th = (c / (cols - 1) - .5) * 2.7, i = (r * cols + c) * 3;
-  L[i] = (.2 + .07 * f) * wide * sin(th); L[i + 1] = .455 - .02 * (1 - cos(th)) - f * len; L[i + 2] = -(.13 + .08 * f) * cos(th) - .04 * f - .01;
+  L[i] = (.226 + .05 * f) * wide * sin(th); L[i + 1] = .405 - .02 * (1 - cos(th)) - f * len; L[i + 2] = -(.15 + .07 * f) * cos(th) - .04 * f - .01;
  }
  return L;
 }
@@ -556,15 +658,15 @@ export function human(spec, seed = 1, kind = 'person') {
  const sh = heavy ? 1.04 : fem ? .94 : 1, hp = fem ? 1.04 : 1;
  const torsoRows = [[-.13, .2 * hp, .152], [-.05, .19 * hp, .146], [.04, (fem ? .165 : .18) * sh, .132], [.13, .178 * sh, .134, .006], [.22, .19 * sh, fem ? .156 : .142, fem ? .018 : .01], [.31, .208 * sh, fem ? .158 : .146, fem ? .016 : .008], [.38, .214 * sh, .138], [.43, .19 * sh, .118], [.47, .13, .088], [.5, .075, .065]];
  const longTop = s.outfit === 'coat' || s.outfit === 'dress';
- B.lathe(s.top, torsoRows, 20, {f: (a, j) => .004 * sin(a * 7 + j)}, 'cloth', [.8, 1.04]);
+ B.lathe(s.top, refine(torsoRows, 2), 28, {f: (a, j) => .004 * sin(a * 7 + j / 2)}, 'cloth', [.8, 1.04]);
  // Hem: a short flared skirt to the tunic or smock (coats and dresses use cloth).
  const hemLen = s.outfit === 'smock' ? .34 : .27;
  if (!longTop) {
-  B.lathe(s.top, [[-.11, .2 * hp, .154], [-.2, .216 * hp, .17], [-hemLen, .23 * hp, .184]], 20, {f: (a, j) => .008 * j * sin(a * 6)}, 'cloth', [.78, .95]);
-  B.lathe(s.trim, [[-hemLen + .012, .232 * hp, .186], [-hemLen - .006, .234 * hp, .188]], 20, null, 'cloth');
+  B.lathe(s.top, refine([[-.11, .2 * hp, .154], [-.2, .216 * hp, .17], [-hemLen, .23 * hp, .184]], 2), 32, {f: (a, j) => .004 * j * sin(a * 6)}, 'cloth', [.78, .95]);
+  B.lathe(s.trim, [[-hemLen + .012, .232 * hp, .186], [-hemLen - .006, .234 * hp, .188]], 32, null, 'cloth');
  }
  if (s.outfit === 'jerkin') {
-  B.lathe(s.alt, [[-.16, .214 * hp, .168], [-.05, .2 * hp, .156], [.1, .19 * sh, .148, .006], [.3, .218 * sh, .154, .008], [.39, .222 * sh, .146], [.44, .196 * sh, .126]], 20, {arc: [.42, TAU - .42]}, 'cloth', [.78, 1]);
+  B.lathe(s.alt, [[-.16, .214 * hp, .168], [-.05, .2 * hp, .156], [.1, .19 * sh, .148, .006], [.3, .218 * sh, .154, .008], [.39, .222 * sh, .146], [.44, .196 * sh, .126]], 28, {arc: [.42, TAU - .42]}, 'cloth', [.78, 1]);
   for (let i = 0; i < 4; i++) B.ball(LEATHER, (i % 2 ? 1 : -1) * .05, .06 + i * .085, .158, .008, .008, .006, 6);
  }
  if (s.outfit === 'coat') {
@@ -573,17 +675,24 @@ export function human(spec, seed = 1, kind = 'person') {
  }
  if (s.outfit === 'dress') B.lathe(s.trim, [[.4, .18 * sh, .13, .012], [.43, .17 * sh, .12, .012]], 18, {arc: [-.9, .9]}, 'cloth');
  // Belt and buckle.
- B.lathe(s.outfit === 'dress' ? s.alt : LEATHER, [[-.02, .192 * hp, .147], [.035, .187 * hp, .142]], 20, null, s.outfit === 'dress' ? 'cloth' : 'flat');
+ B.lathe(s.outfit === 'dress' ? s.alt : LEATHER, [[-.02, .192 * hp, .147], [.035, .187 * hp, .142]], 32, null, s.outfit === 'dress' ? 'cloth' : 'flat');
  if (s.outfit !== 'dress') {B.box(BRASS, 0, .008, .148, .045, .036, .012); B.box(LEATHER, 0, .008, .153, .028, .02, .008)}
  // Neckline, collar and neck.
- B.lathe(s.trim, [[.43, .135, .1, .006], [.47, .11, .085, .004]], 16, null, 'cloth');
- B.rod(s.skin, [0, .44, 0], [0, .6, .016], fem ? .06 : .07, fem ? .054 : .064, 10, 'flat');
- if (!s.hood && !s.shawl) B.lathe(s.trim, [[.455, .088, .08, .006], [.505, .078, .072, .008]], 14, null, 'cloth', [.85, 1]);
- if (s.shawl) B.lathe(s.shawl, [[.26, .26 * sh, .19, -.01], [.33, .25 * sh, .175], [.4, .228 * sh, .152], [.46, .16, .11]], 20, {f: (a, j) => j === 0 ? .03 * max(0, -cos(a)) : 0}, 'cloth', [.8, 1]);
- if (s.hood) B.lathe(s.hoodColour || s.top, [[.38, .21 * sh, .165, -.02], [.45, .16, .14, -.035], [.52, .13, .13, -.04]], 18, {arc: [.7, TAU - .7]}, 'cloth', [.75, 1]);
+ B.lathe(s.trim, [[.43, .135, .1, .006], [.47, .11, .085, .004]], 24, null, 'cloth');
+ // The neck runs up into the skull (the head's underside closes over it).
+ B.rod(s.skin, [0, .44, 0], [0, .64, .02], fem ? .06 : .07, fem ? .052 : .062, 14, 'flat');
+ if (!s.hood && !s.shawl) B.lathe(s.trim, [[.455, .088, .08, .006], [.505, .078, .072, .008]], 20, null, 'cloth', [.85, 1]);
+ if (s.shawl) B.lathe(s.shawl, [[.26, .26 * sh, .19, -.01], [.33, .25 * sh, .175], [.4, .228 * sh, .152], [.46, .16, .11]], 28, {f: (a, j) => j === 0 ? .03 * max(0, -cos(a)) : 0}, 'cloth', [.8, 1]);
+ // The hood's cowl: lies on the shoulders and rises round the neck into the
+ // hood (which falls from the head to meet it), closed under the chin.
+ if (s.hood) B.lathe(s.hoodColour || s.top, refine([[.33, .232 * sh, .168, -.012], [.39, .218 * sh, .162, -.02], [.45, .17, .145, -.03], [.5, .135, .132, -.034], [.55, .118, .118, -.034]], 2), 28, {f: (a, j) => .004 * sin(a * 5 + j)}, 'cloth', [.72, .98]);
  if (s.cape) {
-  B.lathe(s.cape, [[.41, .215 * sh, .15, -.005], [.465, .17, .12, -.01]], 18, {arc: [.55, TAU - .55]}, 'cloth', [.85, 1]);
-  B.ball(BRASS, -.09, .43, .13, .022, .022, .012, 8);
+  // The mantle's yoke over the shoulders: the cape hangs from it, so cape,
+  // shoulders and collar read as one garment.
+  const mc = s.hood ? s.hoodColour || s.top : s.cape;
+  B.lathe(mc, refine([[.335, .262 * sh, .19, -.016], [.39, .248 * sh, .176, -.016], [.44, .2 * sh, .148, -.012], [.475, .13, .108, -.008]], 2), 30, {arc: [.62, TAU - .62]}, 'cloth', [.8, 1]);
+  B.lathe(new T.Color(mc).multiplyScalar(.74).getHex(), [[.326, .264 * sh, .192, -.016], [.338, .263 * sh, .191, -.016]], 30, {arc: [.62, TAU - .62]}, 'cloth');
+  B.ball(BRASS, -.085, .44, .118, .02, .02, .011, 12);
  }
  if (s.satchel) {
   B.rod(LEATHER, [-.17, .43, .04], [-.04, .3, .155], .014, .014, 5, 'flat');
@@ -612,18 +721,17 @@ export function human(spec, seed = 1, kind = 'person') {
   const upper = new T.Group(); upper.name = 'Sleeve'; upper.position.set(k * .2 * sh, .375, 0); body.add(upper);
   const arm = new T.Group(); arm.name = 'Cuff'; arm.position.set(0, -.29, .012); upper.add(arm);
   const U = new Part(), F = new Part(), sleeve = s.outfit === 'jerkin' ? s.top : s.top;
-  U.ball(sleeve, 0, -.015, 0, .075 * sh, .082, .08, 10, null, 'cloth');
-  U.rod(sleeve, [0, -.02, 0], [0, -.29, .01], .064 * sh, .054, 10, 'cloth');
-  if (s.outfit === 'coat') U.rod(s.alt, [0, -.02, 0], [0, -.06, 0], .078 * sh, .076, 10, 'cloth');
-  F.ball(s.rolled ? s.skin : sleeve, 0, 0, 0, .054, .056, .054, 9, null, s.rolled ? 'flat' : 'cloth');
-  F.rod(s.rolled ? s.skin : sleeve, [0, 0, 0], [0, -.21, .02], .05, .04, 9, s.rolled ? 'flat' : 'cloth');
-  if (s.rolled) F.rod(sleeve, [0, .01, 0], [0, -.04, .003], .058, .058, 9, 'cloth');
-  else F.rod(s.trim, [0, -.19, .018], [0, -.215, .021], .045, .044, 9, 'cloth');
-  const hand = s.gloves || s.skin, bandaged = s.bandage && k > 0;
-  F.ball(bandaged ? 0xd8ccae : hand, 0, -.268, .034, .032, .05, .024, 9, [.18, 0, 0], bandaged ? 'cloth' : 'flat');
-  F.ball(hand, 0, -.31, .05, .028, .033, .021, 8, [.3, 0, 0]);
-  F.ball(hand, -k * .027, -.262, .058, .012, .025, .012, 7, [.3, 0, -k * .4]);
-  if (s.gloves) F.rod(s.gloves, [0, -.2, .02], [0, -.235, .026], .046, .044, 8, 'flat');
+  // Shoulder, a deltoid tapering into the arm, and a sleeve that narrows to the elbow.
+  U.ball(sleeve, 0, -.012, 0, .077 * sh, .084, .08, 12, null, 'cloth');
+  U.lathe(sleeve, refine([[-.02, .07 * sh, .074], [-.1, .068 * sh, .07, .002], [-.2, .06, .062, .006], [-.29, .053, .055, .01]], 2), 14, null, 'cloth', [.84, 1.02]);
+  if (s.outfit === 'coat') U.rod(s.alt, [0, -.02, 0], [0, -.06, 0], .08 * sh, .078, 16, 'cloth');
+  F.ball(s.rolled ? s.skin : sleeve, 0, 0, 0, .055, .057, .055, 12, null, s.rolled ? 'flat' : 'cloth');
+  F.lathe(s.rolled ? s.skin : sleeve, refine([[0, .052, .054], [-.07, .05, .05, .006], [-.15, .044, .042, .014], [-.21, .039, .036, .02]], 2), 14, null, s.rolled ? 'flat' : 'cloth', [.84, 1.02]);
+  if (s.rolled) F.rod(sleeve, [0, .01, 0], [0, -.04, .003], .059, .059, 14, 'cloth');
+  else F.rod(s.trim, [0, -.19, .018], [0, -.215, .021], .046, .045, 14, 'cloth');
+  const bandaged = s.bandage && k > 0;
+  hand(F, k, s.gloves || s.skin, bandaged);
+  if (s.gloves) F.rod(s.gloves, [0, -.19, .019], [0, -.235, .026], .047, .043, 14, 'flat');
   if (s.prop === 'sheets' && k < 0) F.box(0xe2d8c0, .0, -.31, .09, .13, .16, .008, [.3, .2, 0], 'cloth', [.92, 1]);
   upper.add(U.mesh('Upper arm')); arm.add(F.mesh('Forearm'));
   // Legs.
@@ -631,16 +739,17 @@ export function human(spec, seed = 1, kind = 'person') {
   const shin = new T.Group(); shin.name = 'Gaiter'; shin.position.set(0, -.408, 0); thigh.add(shin);
   const foot = new T.Group(); foot.name = 'Boot'; foot.position.set(0, -.378, 0); shin.add(foot);
   const Th = new Part(), Sh = new Part(), Ft = new Part();
-  Th.ball(s.legs, 0, -.03, 0, .094 * hp, .1, .094, 9, null, 'cloth');
-  Th.rod(s.legs, [0, 0, 0], [0, -.41, .004], .088 * hp, .064, 9, 'cloth');
-  Sh.ball(s.legs, 0, 0, 0, .064, .068, .064, 8, null, 'cloth');
-  Sh.rod(s.legs, [0, 0, 0], [0, -.2, -.004], .058, .048, 9, 'cloth', [.78, .96]);
-  Sh.rod(s.feet, [0, -.19, -.004], [0, -.375, 0], .056, .05, 10, 'flat', [.75, 1]);
-  Sh.rod(new T.Color(s.feet).multiplyScalar(1.15).getHex(), [0, -.18, -.004], [0, -.205, -.004], .061, .06, 10, 'flat');
+  // Thigh: full at the hip, tapering to the knee; calf swelling under it.
+  Th.ball(s.legs, 0, -.03, 0, .095 * hp, .1, .095, 12, null, 'cloth');
+  Th.lathe(s.legs, refine([[0, .09 * hp, .09], [-.14, .084 * hp, .086, .004], [-.3, .07, .072, .006], [-.41, .062, .062, .004]], 2), 14, null, 'cloth', [.84, 1.02]);
+  Sh.ball(s.legs, 0, 0, 0, .064, .068, .066, 12, null, 'cloth');
+  Sh.lathe(s.legs, refine([[0, .06, .062], [-.09, .062, .066, -.008], [-.2, .05, .052, -.004]], 2), 14, null, 'cloth', [.78, .96]);
+  Sh.lathe(s.feet, refine([[-.19, .057, .058, -.004], [-.28, .055, .056, -.004], [-.375, .051, .052]], 1), 14, null, 'flat', [.75, 1]);
+  Sh.rod(new T.Color(s.feet).multiplyScalar(1.15).getHex(), [0, -.18, -.004], [0, -.205, -.004], .062, .061, 16, 'flat');
   if (!longTop) for (let i = 0; i < 3; i++) Sh.rod(new T.Color(s.legs).multiplyScalar(.72).getHex(), [k * .05, -.05 - i * .04, .035], [-k * .05, -.08 - i * .04, .04], .007, .007, 4, 'flat');
-  Ft.ball(s.feet, 0, -.02, 0, .054, .05, .06, 8, null, 'flat');
-  Ft.ball(s.feet, 0, -.056, .056, .055, .043, .116, 10, null, 'flat', [.7, 1]);
-  Ft.ball(s.feet, 0, -.064, .135, .048, .036, .05, 8, null, 'flat', [.7, 1]);
+  Ft.ball(s.feet, 0, -.02, 0, .054, .05, .06, 10, null, 'flat');
+  Ft.ball(s.feet, 0, -.056, .056, .055, .043, .116, 12, null, 'flat', [.7, 1]);
+  Ft.ball(s.feet, 0, -.064, .135, .048, .036, .05, 10, null, 'flat', [.7, 1]);
   Ft.box(0x221a16, 0, -.09, .05, .1, .02, .25, null, 'flat', [1, 1]);
   thigh.add(Th.mesh('Thigh')); shin.add(Sh.mesh('Shin')); foot.add(Ft.mesh('Foot'));
   return {upper, arm, thigh, shin, foot, k};

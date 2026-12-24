@@ -13,6 +13,8 @@ import {fill} from '../../whisperflow/yard.js';
 import {landingProps, heroPost} from './props.js';
 import {Walker} from '../../kit/crowd.js';
 import {figure as stride} from '../../core/anim.js';
+import {Mesher} from '../../kit/mesher.js';
+import {bedroll, bundle, sackPile} from '../../kit/props.js';
 
 const {abs, max, min, hypot, sin, cos, PI} = Math;
 const PANEL = {x: 123, z0: -98, z1: 98, blend: 24};
@@ -45,6 +47,10 @@ const BYSTANDERS = [14, 15, 17, 18, 19, 20];
 
 export default function whisperflow(ctx) {
  const {world, clip, make} = ctx;
+ // The Landing after The True Line (layout client.settled): which yard actors
+ // have gone, who stays at the camp and what the camp holds.
+ const after = ctx.def?.client?.settled || null;
+ let camp = null, gone = [], settledNow = null, built = false;
  let panel = null, plants, district, reflect, floor, ticks = [], flats = [], marker, rise, props = null;
  const walkers = [];
  // WS4 crossing cutscene: the ferry's position along the lane while a scene plays, and Maelin poling it.
@@ -97,7 +103,7 @@ export default function whisperflow(ctx) {
    o.traverse(m => {if (m.isMesh) m.castShadow = m.receiveShadow = true});
    panel.add(o);
    const w = new Walker({home: [src.position.x, src.position.z], half: [3.2, 3.2], ok, speed: 1.05, pause: [3, 11], seed: 300 + i * 17, yaw: src.rotation.y});
-   walkers.push({o, w});
+   walkers.push({o, w, i, home0: [src.position.x, src.position.z], half0: [3.2, 3.2]});
   });
   yield;
   // Maelin's ferry across to the far-bank slip, its guide rope and landing boards.
@@ -136,6 +142,19 @@ export default function whisperflow(ctx) {
   props = landingProps(panel, ctx.time); lights.push(props.light);
   // Keep the yard walkers out of the new props (client-only list; host nav is the mask).
   for (const [x, z, w, d] of [[-24, -26, 1.1, 1.1], [-22, -25, .8, .8], [-33, -19, .8, .8], [-35.4, -21.6, 1.4, 1.4], [-35.6, -19.6, 1.3, 1], [-22, -27.45, .8, .3]]) block(x, z, w, d);
+  if (after) {
+   // The carts and horses that leave, each with the contact shade the yard laid under it.
+   const shades = panel.children.filter(m => m.isMesh && m.geometry?.type === 'PlaneGeometry' && m.material?.transparent && m.material?.map);
+   gone = after.gone.map(i => district.actors[i]).filter(Boolean).map(o => ({o, shade: shades.find(m => hypot(m.position.x - o.position.x, m.position.z - o.position.z) < .05)}));
+   // The settled camp: bedrolls rolled by the fire, the households' bundles and a last few sacks.
+   const k = new Mesher(7311), at = (x, z) => H(x, z);
+   for (const [x, z, a] of after.bedrolls || []) bedroll(k, x, at(x, z), z, a, {tone: [0xb7a585, 0x8a7a5e, 0x9a5a3a, 0x6b5a4a][Math.abs(Math.round(x * 7)) % 4]});
+   for (const [x, z, a] of after.bundles || []) bundle(k, x, at(x, z), z, a, {tone: [0x8f4d3a, 0x5b6346, 0x6b5a6a][Math.abs(Math.round(z * 5)) % 3]});
+   for (const [x, z, a] of after.sacks || []) sackPile(k, x, at(x, z), z, a, {n: 2, rows: 2, top: 1});
+   camp = k.build('Settled camp'); camp.visible = false; panel.add(camp);
+   for (const [x, z] of [...(after.bedrolls || []), ...(after.bundles || []), ...(after.sacks || [])]) block(x, z, .55, .55);
+  }
+  built = true;
   return panel;
  }
  function seat(x, z) {
@@ -161,6 +180,18 @@ export default function whisperflow(ctx) {
   // Quest consequences shown in the world: the weathered post is gone once picked up.
   present(flags) {
    if (props?.oldPost) props.oldPost.visible = !flags.has('post_found');
+   // After The True Line the carts have crossed and the camp has settled.
+   const settled = !!after && flags.has(after.flag);
+   if (after && built && settled !== settledNow) {
+    settledNow = settled;
+    for (const {o, shade} of gone) {o.visible = !settled; if (shade) shade.visible = !settled}
+    if (camp) camp.visible = settled;
+    for (const p of walkers) {
+     const home = settled ? after.stay?.[p.i] : p.home0, w = p.w;
+     p.o.visible = !settled || !!home;
+     if (home) {w.home = home.slice(); w.half = settled ? [1.4, 1.4] : p.half0; w.u = home[0]; w.v = home[1]; w.goal = null; w.wait = w.r() * 3}
+    }
+   }
    // WS5d: Nan's trunk stays by the high landing fire once carried up (also after a relog).
    const trunk = district?.actors?.[TRUNK];
    if (trunk) {const [x, z, yaw] = flags.has('trunk_done') ? [-26.3, -26.4, 1.1] : [-12.3, -7.5, .3]; trunk.position.set(x, H(x, z), z); trunk.rotation.y = yaw}
@@ -178,7 +209,7 @@ export default function whisperflow(ctx) {
   },
   update(t, dt, focus) {
    ticks.forEach(fn => fn(t)); breeze.value = t; props?.update(t, ctx.cam);
-   for (const p of walkers) {const st = p.w.step(dt); p.o.position.set(st.u, H(st.u, st.v), st.v); p.o.rotation.y = st.yaw; stride(p.o, t, dt)}
+   for (const p of walkers) {if (!p.o.visible) continue; const st = p.w.step(dt); p.o.position.set(st.u, H(st.u, st.v), st.v); p.o.rotation.y = st.yaw; stride(p.o, t, dt)}
    const live = ctx.live, st = live?.state, p = ctx.player.position;
    // Ferry: rides under whoever is on the lane, otherwise waits at the nearer slip.
    const riders = [p, ...(st?.peers || [])].filter(q => onFerry(q.x, q.z) && q.z > 7.6 && q.z < 24.4);

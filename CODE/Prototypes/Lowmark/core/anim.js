@@ -32,15 +32,25 @@ function parts(o) {
 
 // Gait from measured ground speed. A full cycle (two steps) covers 2 x step
 // metres; a foot in stance moves backwards at exactly the ground speed, so it
-// stays planted on the ground at any speed. Faster gaits take longer steps and
-// a shorter stance (a flight phase at run), so cadence rises far less than
-// speed: about 2.8 steps/s at walk (3 m/s) and 3.7 steps/s at run (5.5 m/s).
-const THIGH = .408, SHIN = .378, SOLE = .099;
-export const stepLength = v => min(1.5, .5 + .18 * v);
+// stays planted on the ground at any speed (stance travel = duty x cycle).
+//
+// 12/24 (Director: the run "looks like they're squatting"): the old run kept
+// the hip 11 cm low so a long, centred stance stayed in reach. Now the hip
+// stays near standing height. The stance sits a little ahead of the hip at
+// touch-down and well behind it at toe-off, the heel lifts at toe-off (the
+// foot rolls onto the ball) instead of the knees bending, and the run spends
+// half its cycle in the air (duty 0.25). The swing heel kicks up behind
+// before the knee drives through. Cadence follows speed: about 3.6 steps/s at
+// walk (3 m/s) and 3.6 at run (5.5 m/s, with steps 1.8 times as long); RuneScape
+// runs at twice walking speed (oldschool.runescape.wiki/w/Energy), so the
+// run reads as a longer, airborne stride rather than a faster shuffle.
+const THIGH = .408, SHIN = .378, SOLE = .099, BALL = .16, REACH = (THIGH + SHIN) * .997;
+const mix = (a, b, t) => a + (b - a) * t;
+export const stepLength = v => {const run = ease((v - 3.6) / 1.6); return min(1.6, mix(.38 + .155 * v, .5 + .19 * v, run))};
 function gait(v) {
- const L = stepLength(v), S = 2 * L, run = ease((v - 3.6) / 1.6);
- const sweep = min(.7 + .12 * run, .62 * S);         // stance travel, within the leg's reach
- return {S, duty: sweep / S, sweep, run, lift: .11 + .06 * run, drop: .035 * run};
+ const run = ease((v - 3.6) / 1.6), L = stepLength(v), S = 2 * L;
+ const duty = mix(.47, .25, run), sweep = duty * S;
+ return {S, duty, sweep, run, front: mix(.33, .28, run) * sweep, lift: mix(.085, .34, run), hip: mix(.855, .85, run), bob: mix(.012, .014, run)};
 }
 // Per-object motion state, created on first use.
 function state(o) {
@@ -65,28 +75,45 @@ function measure(o, m, dt) {
 
 // Two-bone leg placement for the current gait phase; g blends from standing.
 function legs(R, G, cyc, g, walking) {
- const {body, sides} = R, TAU = 2 * PI;
- const stand = .861, stride = .788 + .032 * cos(cyc * 2 * TAU) - G.drop;
+ const {body, sides} = R, TAU = 2 * PI, half = G.duty / 2;
+ const feet = sides.map(s => {let ph = (cyc + (s.k > 0 ? 0 : .5)) % 1; if (ph < 0) ph += 1; return {s, q: ph > .5 ? ph - 1 : ph}});
+ // Support: 1 with a foot under the hip, 0 at the edges of contact and in flight.
+ let sup = 0; for (const f of feet) if (abs(f.q) <= half) sup = max(sup, cos(PI / 2 * f.q / half));
+ // A walk rises over the supporting leg; a run sinks into it and rises in flight.
+ const stand = .861, stride = G.hip + G.bob * mix(2 * sup - 1.2, .7 - 1.7 * sup, G.run);
  const hip = stand + (stride - stand) * g;
  body.position.y += hip - (walking ? .788 + .032 * cos(cyc * 2 * TAU) : .861);
- for (const s of sides) {
-  let ph = (cyc + (s.k > 0 ? 0 : .5)) % 1; if (ph < 0) ph += 1;
-  const q = ph > .5 ? ph - 1 : ph, half = G.duty / 2;
-  let toe, lift;
-  if (abs(q) <= half) {toe = -q * G.S; lift = 0}                 // stance: planted
+ for (const {s, q} of feet) {
+  let toe, lift = 0, pitch = 0, a = 0;
+  const back = G.front - G.sweep, stance = abs(q) <= half;
+  if (stance) toe = G.front - (q + half) / G.duty * G.sweep;     // planted: moves back at ground speed
   else {
-   const a = ((q > 0 ? q - half : q + 1 - half)) / (1 - G.duty); // swing 0..1
-   toe = -G.sweep / 2 * cos(PI * a); lift = G.lift * sin(PI * a);
+   a = ((q > 0 ? q - half : q + 1 - half)) / (1 - G.duty);       // swing 0..1
+   // The heel rises behind first (back-kick), then the knee drives the foot through.
+   const k = ease(mix(a, a * a * (1.6 - .6 * a), G.run));
+   toe = back + (G.front - back) * k;
+   lift = G.lift * sin(PI * a ** mix(1, .7, G.run));
+   pitch = G.run * .55 * sin(PI * min(1, a * 1.6)) - (1 - G.run) * .18 * ease((a - .7) / .3);   // toes trail, or lift for the heel strike
   }
   toe = s.k * .104 * (1 - g) + toe * g; lift *= g;
-  const h = hip - SOLE - lift, dx = Math.sqrt(h * h + toe * toe);
+  let h = hip - SOLE - lift;
+  // Out of reach: behind the hip the heel lifts and the foot rolls onto the
+  // ball; in front the foot lands a little nearer.
+  if (toe * toe + h * h > REACH * REACH) {
+   if (toe < 0) {const e = min(BALL * .95, h - Math.sqrt(max(0, REACH * REACH - toe * toe))); h -= e; pitch += Math.asin(e / BALL)}
+   else toe = Math.sqrt(max(0, REACH * REACH - h * h));
+  }
+  const dx = Math.sqrt(h * h + toe * toe);
   const bend = Math.acos(T.MathUtils.clamp((dx * dx - THIGH * THIGH - SHIN * SHIN) / (2 * THIGH * SHIN), -1, 1));
   const swing = -Math.atan2(toe, h) - Math.atan2(SHIN * sin(bend), THIGH + SHIN * cos(bend));
-  s.thigh.position.y = hip; s.thigh.position.x = s.k * .109 + body.position.x * (1 - g); s.thigh.rotation.x = swing; s.shin.rotation.x = bend; s.foot.rotation.x = -swing - bend;
+  s.thigh.position.y = hip; s.thigh.position.x = s.k * .109 + body.position.x * (1 - g); s.thigh.rotation.x = swing; s.shin.rotation.x = bend; s.foot.rotation.x = -swing - bend + pitch * g;
   if (g > .01) {
-   const swingArm = (toe / max(.2, G.sweep / 2)) * (.46 + .3 * G.run);
-   s.upper.rotation.x = s.upper.rotation.x * (1 - g) + (swingArm + .1) * g;
-   if (s.arm) s.arm.rotation.x = s.arm.rotation.x * (1 - g) + (-.42 - .55 * G.run) * g;
+   // Arms swing against the legs: this side's arm is furthest back as this
+   // foot lands. At a run the elbows bend past square and the arms pump.
+   const A = mix(.32, .72, G.run), sw = A * cos(TAU * (q + half)), fwd = max(0, -sw / A);
+   s.upper.rotation.x = s.upper.rotation.x * (1 - g) + (sw - .04 - .1 * G.run) * g;
+   s.upper.rotation.z = s.upper.rotation.z * (1 - g * G.run) + s.k * .07 * g * G.run;
+   if (s.arm) s.arm.rotation.x = s.arm.rotation.x * (1 - g) + (-mix(.26, 1.38, G.run) - mix(.18, .32, G.run) * fwd) * g;
   }
  }
 }
@@ -117,7 +144,7 @@ export function figure(o, t, dt, cues = {}) {
  body.position.y += .006 * sin(t * 2.2 + m.clock * .1) * rest;
  body.scale.set(1, 1 + .012 * sin(t * 2.2) * rest, 1 + .008 * sin(t * 2.2) * rest);
  if (sprint > 0) {
-  body.rotation.x += .16 * sprint; head && (head.rotation.x -= .1 * sprint);
+  body.rotation.x += .1 * sprint; head && (head.rotation.x -= .09 * sprint);
   if (cape) cape.rotation.x += .3 * sprint;
  }
  const work = cues.channel && !walking ? 1 : 0;

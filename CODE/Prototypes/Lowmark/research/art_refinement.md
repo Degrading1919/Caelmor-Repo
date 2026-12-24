@@ -195,3 +195,83 @@ milliseconds, and nothing runs per frame.
 - Smoke (`--towns`) reports `errors []`.
 - The frame time with the new interface is 6.06 ms mean, 6.2 ms p95 at
   1920x1080 (vsync-bound).
+
+## D. Figures, the run and the Landing after The True Line (art pass 3)
+
+Director, 12/24: characters look "way too low poly"; "the nose, hands,
+fingers, and hoods are not actually attached to the character"; "the
+character running animation looks like they're squatting instead of actually
+sprinting". The rigged Tripo3D bodies will replace the player body later;
+`kit/figure.js` stays for NPCs and fallbacks, so it was improved now.
+
+### RuneScape research (feel and convention only)
+
+- Pre-EoC and OSRS character models are one closed, low-poly body: the nose is
+  a shape of the face, the hands are mitten-like blocks joined at the wrist,
+  and hoods and capes are part of the worn model, not loose pieces.
+  Silhouette and cohesion matter more than polygon count.
+- Running moves 2 tiles per game tick against walking's 1
+  (oldschool.runescape.wiki/w/Energy). The run animation is upright, with
+  the arms bent and pumping and a long stride. It reads as a different gait,
+  not a faster walk, and the character never crouches.
+- Caelmor keeps its own speeds (walk 3 m/s, run 5.5 m/s), proportions and art.
+
+### Figure (`kit/figure.js`)
+
+- **One skin surface for the head.** A 38 x 26 sphere packed towards the face
+  and the eye line. The nose (ridge, rounded tip, wings, shaded nostrils) is a
+  displacement of that surface, so it cannot float.
+- **Ears** are flat rims set into the skull with a shaded bowl. Before, they
+  were discs standing off the head.
+- **Hair, beards, kerchiefs and caps.** The shells spread their rows between
+  the edge and the crown, and taper onto the scalp at the edge, so a hairline
+  or beard line sits on the skin. The beard line is continuous, and the cap is
+  fitted with its peak at the band.
+- **Hood.** Before, it was a cone standing off the head. Now it is a shell
+  that frames the face from brow to jaw, closes behind, and falls from the
+  nape and cheeks into a cowl on the shoulders. The rim is shaded.
+- **Hands.** A wrist that runs up into the sleeve and flattens into an oval
+  palm, four curled two-segment fingers and a thumb wrapping in front. The
+  wielded item (`core/wield.js`) sits in this fist unchanged.
+- **Mantle and cape.** A yoke over the shoulders, and the cape pinned under
+  it, so cape, shoulders and collar read as one garment.
+- **Body.** Catmull-Rom-refined torso, sleeves and thighs (rounded shoulders,
+  a tapered upper arm and forearm, a calf and shaped boots). Normals are welded
+  across sphere and lathe seams. Geometry stays indexed (shared vertices),
+  which also cut the vertex count.
+- **Unchanged:** the rig names and leg lengths, the male (`b`) and female
+  (`a`) bodies, every look option in `core/ui/look.js` and the one shared
+  figure material.
+
+### Gait (`core/anim.js`)
+
+- The old run kept the hip 11 cm below standing so a long, centred stance
+  stayed in reach, and that read as a squat. Now the hip stays near standing
+  height (0.85 against 0.861). The stance runs from 0.2 m ahead of the hip to
+  0.55 m behind it. At toe-off the heel lifts and the foot rolls onto the
+  ball, so the knee does not have to bend. The run spends half its cycle in
+  the air (duty 0.25).
+- **Swing.** The heel kicks up behind, then the knee drives forward. The toes
+  trail at a run and lift for the heel strike at a walk.
+- **Arms** swing against the legs. At a run they pump with the elbows bent
+  past square.
+- **Lean.** A slight lean from the hips (0.1 rad more at a sprint), with the
+  head kept level.
+- **Hip bob.** At a walk the hip rises over the supporting leg. At a run it
+  sinks into the stance and rises in flight.
+- The planted foot still moves back at exactly the ground speed (stance
+  travel = duty x cycle), so the feet do not slide. Cadence is about 3.6
+  steps/s at both gaits, and the run's steps are 1.8 times as long.
+
+### Landing after The True Line (`locations/whisperflow`)
+
+- **Sources.** The quest document (`Caelmor_Lowmark_Quest_The_True_Line.md`,
+  Beats 8 and 10) and D10 ("River'll fall by morning … I'll take you across.
+  First, before the grain").
+- **After `quest_done`.** The waiting carts and horses have crossed and are
+  gone, with their ground shades. Most of the queue has gone with them. Three
+  bystanders stay and wander round the high landing camp, which now has rolled
+  bedrolls, bundles and a few sacks beside Nan's trunk and the fire.
+- **Data-driven.** The settled state is `client.settled` in `layout.py`:
+  the flag, the yard actors that leave, who stays and where, and the camp's
+  pieces. `location.js present()` applies it.

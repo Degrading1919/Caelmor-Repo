@@ -27,4 +27,15 @@ def layout(L):
         waypoints=[[[-23, -27], [-14, -15], [-6, -6.5], [-3.7, -2], [2.5, .4], [4, 4.5], [4, 6]],
                    [[46, -.8], [32, -2.5], [18, -2], [8, -1], [4, 1.5]]],
         gates={'ferry': [4, 6]},
-        client=dict(panel=dict(x=123, z0=-98, z1=98, blend=24)))
+        # The Landing after The True Line (the quest's end: the river falls by
+        # morning, Maelin takes the player across first, then the grain). Once
+        # the flag is presented the waiting carts and their horses have gone over
+        # (yard actors 0-7), most of the queue has gone with them, and the few who
+        # stay keep a settled camp at the high landing fire.
+        client=dict(panel=dict(x=123, z0=-98, z1=98, blend=24),
+                    settled=dict(flag='quest_done', gone=[0, 1, 2, 3, 4, 5, 6, 7],
+                                 # yard bystanders (actor index) -> new home at the camp; the rest have crossed
+                                 stay={14: [-20.2, -24.2], 17: [-27.4, -25.2], 19: [-19.8, -30.6]},
+                                 bedrolls=[[-26.9, -28.7, .4], [-20.3, -29.6, -.9], [-27.6, -24.1, 1.9], [-25.4, -30.9, 1.2]],
+                                 bundles=[[-27.2, -27.7, .3], [-19.5, -28.7, 1.1], [-24.3, -31.2, 2.2]],
+                                 sacks=[[-29.4, -25.6, 1.3]])))

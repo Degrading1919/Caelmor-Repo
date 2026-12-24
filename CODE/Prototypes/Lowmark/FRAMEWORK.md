@@ -82,6 +82,7 @@ ones; existing signatures do not change.
 | `props.js` | Barrels, crates, sacks, baskets, carts, benches, ladders, lanterns; household goods (chairs, tables, chests, bedrolls, bundles), sandbags, flood boards, braziers (return the flame foot), skiffs, lantern posts (return the lamp), washing lines; `woods`/`cloths` palettes. |
 | `lights.js` | `flicker()` for LightPool requests; `glowPoints()` lamp halos that follow `atmosphere.night`; `flames()` instanced camera-facing animated flames; `Smoke` billboard columns; `contactShade()` ground darkening under buildings. Real lights still go only through LightPool requests. |
 | `water.js` | `stillWater()` flood/pond shader registered with `atmosphere.waters`; `WaterFeed` lamp mirrors and ripple rings; `wetness()` wet-margin weight for `shade()`; `tideBand()`/`tideMesh()` tide marks on walls; `hullRings()` waterlines on boats; `contactFoam()` shader foam only along contact edges (posts, hulls, walls, debris); `wrack()` caught flood debris (split planks, staves, straw) that returns its foam footprint. Lamp mirrors are thin wave-broken streaks, clamped and faded from the lamp foot. |
+| `figure.js` | The shared human (`make`, `human`, `traveller`, `named`): one closed head surface with the nose, brow and chin shaped into it; ears, hair, beards, caps, kerchiefs and hoods fitted to it; hands with a palm, fingers and thumb joined at the wrist; a mantle yoke the cape hangs from; cloth drapes. One shared material; rig part names are what `core/anim.js` and `crowd.js` drive. |
 | `crowd.js` | `bake()` / `bakeZones()` merge posed figures; `dress()` per-figure clothing palettes; `pose()` (sit, ground, kneel, crouch, warm, fold, hold, shoulder, reach, lean, slump, child); `route()` waypoint walkers. |
 | `trees.js` | `crown`, `roots`, `riverTree`, `log`, `stump`. |
 | `creatures.js` | `creature(id)` small animals (geese and the like). |
@@ -123,10 +124,15 @@ nothing in them names a location.
   hiding a location never changes the scene's light count (which relinks
   every lit program). Figures for people and travellers are built one per frame.
 * **Animation (`core/anim.js`).** `figure(o, t, dt, cues)` drives a
-  `make()` figure's authored tick from its measured speed (gait clock
-  `speed / 3.7`, so feet stay planted at walk 3 m/s and sprint 5.5 m/s) and adds
-  breathing, sprint lean, work (channelled action), guard (enemy in reach),
-  strike and recoil. `creature(o, t, dt, cues)` gives breathing, trot, windup
+  `make()` figure's authored tick from its measured speed. The gait cycle
+  covers two step lengths, and the planted foot moves back at exactly the
+  ground speed, so feet stay planted at walk 3 m/s and run 5.5 m/s. The run is
+  upright: the hip stays near standing height, the stance sits ahead of the hip
+  at touch-down and behind it at toe-off (where the heel lifts), half the cycle
+  is in the air, the heel kicks up behind before the knee drives through, and
+  the arms pump against the legs. It adds breathing, a slight lean from the
+  hips at a sprint, work (channelled action), guard (enemy in reach), strike and
+  recoil. `creature(o, t, dt, cues)` gives breathing, trot, windup
   crouch, lunge, hit recoil and flash, and the defeat fall. Cues come from
   `net.js` view differences: enemy health drop (hit), player health change
   (hurt), windup start, an engaged enemy leaving the view (defeat), `w` ticks
@@ -273,7 +279,9 @@ travel scene). Structure only; every word is Caelmor's.
   checks that the tutorial never repeats there: no lessons, no tutorial
   scenes, no True Line stage and no protected death (72 checks).
 * **After the tutorial (Director ruling 2026-12-24).** The Landing stays
-  reachable by Maelin's ferry once The True Line is done (access entry
+  reachable by Maelin's ferry once The True Line is done, and shows its settled
+  after-state from `quest_done` (the carts gone over, a settled camp; Landing
+  `client.settled` in `layout.py`) (access entry
   `landing_after_true_line`). Content entries such as ME01 keep their own
   reasons. A player who has crossed never replays the tutorial's cutscenes
   (`Resident.PastTutorial`). A bank's `withdraw` (`always`, `never`,
