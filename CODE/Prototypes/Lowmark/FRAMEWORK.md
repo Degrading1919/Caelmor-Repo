@@ -143,7 +143,10 @@ nothing in them names a location.
   view. Cues: action start and finish, strike, hit, hurt, heal, windup,
   defeat, journal progress, notice, click.
 * **Interaction feedback (`core/feedback.js`).** One fixed set of meshes and a
-  pool of DOM elements: walk-destination ring (cleared on arrival), hover ring
+  pool of DOM elements: walk-destination ring (cleared on arrival), a hover
+  outline round the hovered thing's own shape (an inverted hull sharing each
+  mesh's geometry; props in merged location meshes are outlined inside their
+  pick cylinder; a ground ring only for a marked zone with nothing to outline)
   and pointer cursor for anything the journal offers or any enemy (clicking it
   chooses it like its tag), enemy reach ring within 8 m, windup telegraph (a
   red fill growing to the strike reach as the windup runs out), channel
@@ -168,10 +171,46 @@ nothing in them names a location.
   Walk here, Examine, Cancel) and the dialogue box with the speaker's own head
   drawn live into its window. No floating labels. Explore, Overview, F3 (WASD),
   I, O and the debug action list exist only with `?debug`.
+* **Wielded item (`core/wield.js`).** The main-hand item drawn in the right
+  fist of this player (view `gear.main_hand`) and of peers (`pl` entry 4).
 * **Probes.** `tools/hitch.mjs` moves a camera ghost along the journey to time
   every frame (phases and residency events around long frames);
   `tools/smoke.mjs --towns` visits every location; `bench.mjs journey` records
   long frames with their phases.
+
+## In-game viewer (`tools/eye.mjs`, `tools/eye-mcp.mjs`)
+
+A persistent browser session on a running host for looking at and playing the
+game between steps (Director, 12/24). Commands, one per line, as words or JSON
+`{"cmd", "args"}`; each prints one JSON result line.
+
+    TRIAL_RUN=test LOWMARK_PORT=<port> node tools/eye.mjs [commands.txt]   # or commands on stdin
+
+| Command | Does |
+|---|---|
+| `open [?query] [id=<guid>] [size=WxH]` | Fresh identity (or a seeded test guid); `?auto` (default) skips the front screens, `?review` hides the HUD |
+| `goto <loc \| x,z \| loc:u,v> [ghost]` | Walk there on the server path (waits for arrival); `ghost` moves only the camera |
+| `plate <loc\|world> u,v,y,dist,yaw,pitch[,fov]`, `plate off` | Fixed review camera, as `tools/look.mjs` |
+| `camera yaw,pitch,zoom` | Gameplay camera (`-` keeps a value) |
+| `click`, `rightclick`, `hover <x,y \| entity id or name>` | Mouse at a screen point or a thing in view; hover returns the hover text |
+| `menu <text>` | Choose an entry of the open Choose option menu |
+| `key <Key>`, `type <text>`, `wait <ms \| settle>` | Keyboard and waits |
+| `shot <name> [x,y,w,h]` | PNG to `.work/eye/<name>.png`, optionally cropped |
+| `state` | Position, quest stage, open panel, hover text, open menu, camera, nearby things with options and screen points |
+| `eval <js>` | Inspection only |
+| `quit` | Close |
+
+`tools/eye-mcp.mjs` is a stdio MCP server (JSON-RPC 2.0, `tools/list` and
+`tools/call`, no dependencies beyond playwright-core) with the same commands as
+tools `eye_open`, `eye_goto`, `eye_camera`, `eye_click`, `eye_rightclick`,
+`eye_hover`, `eye_menu`, `eye_key`, `eye_type`, `eye_wait`, `eye_shot` (returns
+the image), `eye_state`, `eye_eval`, `eye_quit`. It is not registered anywhere.
+To register it for Claude Code (project scope, against a test host on 4395):
+
+    claude mcp add caelmor-eye --scope project -e TRIAL_RUN=test -e LOWMARK_PORT=4395 -- node CODE/Prototypes/Lowmark/tools/eye-mcp.mjs
+
+Start the host first (`TRIAL_RUN=test LOWMARK_PORT=4395 dotnet <bin>/LowmarkHost.dll`).
+`EYE_HEADED=1` shows the browser window.
 
 ## Instructions, cutscenes and crossings (WS4)
 

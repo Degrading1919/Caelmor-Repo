@@ -1440,7 +1440,7 @@
         "skill": {
           "type": "string",
           "pattern": "^[a-zA-Z0-9_.-]+$",
-          "description": "A skill id, or \"combat\": the player's chosen combat skill (melee, ranged, magic or defence) with Vitality getting combat.questVitalityShare on top."
+          "description": "A skill id, or \"combat\": the combat discipline(s) the player fought with during this quest (melee, ranged or magic, split by damage dealt while the quest was active; the wielded weapon's skill when the quest saw no fighting), with Vitality getting combat.questVitalityShare on top. Director 12/24: no player-chosen quest XP skill."
         },
         "amount": {
           "type": "integer",

@@ -36,7 +36,43 @@ function ringMesh(inner, outer, color, opacity, order, depth = false) {
  m.rotation.x = -PI / 2; m.renderOrder = order; m.visible = false; m.frustumCulled = false; m.name = 'Feedback ring'; return m;
 }
 
-export function feedback({scene, cam, seat, hud}) {
+// Hover outline (art pass B4, 12/24 playthrough: "highlights around an object should
+// outline the actual object, not a giant circle on the ground"). RuneScape reference:
+// RS3 highlights the hovered entity's own silhouette (Interface settings, "Show
+// object/NPC highlighting"); the OSRS idiom is the same edge outline. An inverted
+// hull: each mesh of the hovered thing is drawn again just behind itself, pushed out
+// along its normals by a fixed screen width, so only a rim shows round its shape
+// (both faces, so open cloth such as skirts and capes is outlined too).
+// Figures and creatures are outlined whole. A prop that is part of a location's
+// merged meshes is outlined where those meshes lie inside its pick cylinder.
+// One shared material (one program), shared geometry, no per-hover allocation of buffers.
+const outlineMat = new T.ShaderMaterial({
+ uniforms: {color: {value: new T.Color(0xf3cf86)}, width: {value: 2.2}, res: {value: new T.Vector2(1600, 900)}, center: {value: new T.Vector3()}, cyl: {value: new T.Vector3(-1, 0, 0)}, mid: {value: new T.Vector3()}},
+ vertexShader: `uniform float width; uniform vec2 res; uniform vec3 mid; varying vec3 wp;
+void main() {
+ vec4 w = modelMatrix * vec4(position, 1.0); wp = w.xyz;
+ vec4 v = viewMatrix * w, c = projectionMatrix * v;
+ vec4 b = projectionMatrix * (v - vec4(0.0, 0.0, 0.12, 0.0));   // depth a hand behind the surface, same place on screen:
+ c.z = b.z / b.w * c.w;                                          // only the rim beyond the silhouette shows
+ vec3 n = normalMatrix * normal; vec2 d = n.xy; float l = length(d);
+ // Normals that face in (open cloth, inside-out parts) are turned outward from the part's middle.
+ vec4 m = projectionMatrix * viewMatrix * vec4(mid, 1.0);
+ if (dot(d, c.xy / c.w - m.xy / m.w) < 0.0) d = -d;
+ if (l > 1e-4) c.xy += d / l * width * 2.0 / res * c.w;
+ gl_Position = c;
+}`,
+ fragmentShader: `uniform vec3 color; uniform vec3 center; uniform vec3 cyl; varying vec3 wp;
+void main() {
+ if (cyl.x > 0.0 && (distance(wp.xz, center.xz) > cyl.x || wp.y < cyl.y || wp.y > cyl.z)) discard;
+ gl_FragColor = vec4(color, 1.0);
+}`,
+ side: T.DoubleSide, transparent: true, depthWrite: false, fog: false,
+});
+outlineMat.name = 'Hover outline';
+const usable = m => m.isMesh && !m.isInstancedMesh && !m.isSkinnedMesh && m.geometry?.attributes?.normal && !(Array.isArray(m.material) ? m.material[0] : m.material)?.transparent && m.name !== 'Feedback ring' && m.name !== 'Hover outline';
+const shown = o => {for (; o; o = o.parent) if (!o.visible) return false; return true};
+
+export function feedback({scene, cam, seat, hud, floors = [], figure = () => null, skip = () => []}) {
  const layer = document.createElement('div'); layer.id = 'fx'; hud.prepend(layer);
  layer.insertAdjacentHTML('beforeend', '<div id="fxhurt"></div><svg id="fxring" viewBox="0 0 60 60"><circle class="bg" cx="30" cy="30" r="24"/><circle class="fg" cx="30" cy="30" r="24" transform="rotate(-90 30 30)" stroke-dasharray="150.8" stroke-dashoffset="150.8"/></svg><div id="fxlabel"></div>');
  const ringSvg = layer.querySelector('#fxring'), ringFg = layer.querySelector('.fg'), label = layer.querySelector('#fxlabel'), hurtVeil = layer.querySelector('#fxhurt');
@@ -68,6 +104,34 @@ export function feedback({scene, cam, seat, hud}) {
  let pack = null, carrying = null;
  const dropTag = document.createElement('div'); dropTag.className = 'fxdrop'; layer.append(dropTag);
  css.textContent += '.fxdrop{position:absolute;transform:translate(-50%,-100%);font:clamp(13px,1.45vh,17px) Georgia,serif;color:#ffe39a;text-shadow:0 1px 3px #000,0 0 6px #000;display:none;white-space:nowrap;text-align:center}';
+ // The hovered thing's outline: child meshes sharing each source mesh's geometry.
+ const outlined = {key: '', list: []}, wsph = new T.Sphere();
+ function outline(target, o, key) {
+  for (const m of outlined.list) m.parent?.remove(m);
+  outlined.list.length = 0; outlined.key = key;
+  if (!target) return;
+  const add = (m, at) => {
+   const h = new T.Mesh(m.geometry, outlineMat); h.name = 'Hover outline'; h.renderOrder = 23; h.frustumCulled = false; h.castShadow = h.receiveShadow = false;
+   if (!m.geometry.boundingSphere) m.geometry.computeBoundingSphere();
+   h.onBeforeRender = () => {if (at) U.mid.value.copy(at); else U.mid.value.copy(m.geometry.boundingSphere.center).applyMatrix4(m.matrixWorld); outlineMat.uniformsNeedUpdate = true};
+   m.add(h); outlined.list.push(h);
+  };
+  const U = outlineMat.uniforms;
+  if (o) {U.cyl.value.set(-1, 0, 0); o.traverse(m => {if (usable(m) && shown(m)) add(m)}); return}
+  // A prop in merged location meshes: what lies inside its pick cylinder.
+  const y0 = seat(target.x, target.z), R = (target.r || .7) * 1.05, H = target.height || 1.5;
+  U.center.value.set(target.x, y0, target.z); U.cyl.value.set(R, y0 - .3, y0 + H + .3);
+  const no = new Set([...floors, ...skip()]), found = [];
+  scene.traverse(m => {
+   if (!usable(m) || no.has(m) || /terrain|tile|ground|verge|grass|water/i.test(m.name)) return;
+   if (!m.geometry.boundingSphere) m.geometry.computeBoundingSphere();
+   wsph.copy(m.geometry.boundingSphere).applyMatrix4(m.matrixWorld);
+   if (Math.hypot(wsph.center.x - target.x, wsph.center.z - target.z) > wsph.radius + R || wsph.center.y - wsph.radius > y0 + H + .3 || wsph.center.y + wsph.radius < y0 - .3) return;
+   found.push(m);
+  });
+  const at = new T.Vector3(target.x, y0 + H / 2, target.z);
+  for (const m of found) if (shown(m) && !(function under(p) {for (; p; p = p.parent) if (no.has(p)) return true; return false})(m)) add(m, at);
+ }
  let next = 0, destAt = -9, hurtAt = -9, now = 0;
  const v = new T.Vector3();
  const toScreen = (x, y, z) => {v.set(x, y, z).project(cam); return v.z < 1 && v.z > -1 ? [(v.x + 1) * innerWidth / 2, (1 - v.y) * innerHeight / 2] : null};
@@ -98,7 +162,11 @@ export function feedback({scene, cam, seat, hud}) {
   },
   hover(target) {
    api.hovered = target;
-   if (target) {hover.material.color.set(target.enemy ? 0xff7a5c : 0xf3cf86); hover.visible = true} else hover.visible = false;
+   const o = target ? figure(target.id) : null, key = target ? target.id + '|' + (o?.uuid || '') : '';
+   if (key !== outlined.key) outline(target, o, key);
+   // The ground ring stays only for a marked zone on the ground with nothing drawn to outline.
+   hover.visible = !!target && !outlined.list.length;
+   if (target) {const c = target.enemy ? 0xff7a5c : target.kind === 'npc' || target.kind === 'keeper' ? 0xf6e07a : 0xf3cf86; hover.material.color.set(c); outlineMat.uniforms.color.value.set(c)}
   },
   hovered: null,
   // Carry view from the host (Host/Lessons.cs CarryView): {id, load, drop: {x, z, label}, lifts: [{x, z, label}]} or null.
@@ -113,7 +181,8 @@ export function feedback({scene, cam, seat, hud}) {
     if (!s.moving && age > .5 && hypot(s.me.x - dest.position.x, s.me.z - dest.position.z) < 1.2 || age > 90) api.clearDestination();
    }
    const h = api.hovered;
-   if (h) {const y = seat(h.x, h.z) + .06; hover.position.set(h.x, y, h.z); hover.scale.setScalar(max(h.enemy ? 1.35 : .9, (h.r || .6) / .62) * (1 + .04 * sin(t * 6)))}
+   if (outlined.list.length) {outlineMat.uniforms.res.value.set(innerWidth, innerHeight); outlineMat.uniforms.width.value = 2.2 + .5 * sin(t * 5)}
+   if (h && hover.visible) {const y = seat(h.x, h.z) + .06; hover.position.set(h.x, y, h.z); hover.scale.setScalar(max(h.enemy ? 1.35 : .9, (h.r || .6) / .62) * (1 + .04 * sin(t * 6)))}
    // Drop zone and loads to lift.
    const cz = carrying, dz = cz?.id && cz.drop;
    dropRing.visible = dropFill.visible = !!dz;

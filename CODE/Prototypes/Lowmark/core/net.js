@@ -32,6 +32,7 @@ import * as anim from './anim.js';
 import {figure, dress, catalogue} from './ui/look.js';
 import {setFocus} from '../kit/figure.js';
 import {Mesher} from '../kit/mesher.js';
+import {wield} from './wield.js';
 import {chest, bundle, table, crate, grainSack, slatCrate} from '../kit/props.js';
 
 const max = Math.max, TICK = .1, DELAY = .14;
@@ -41,7 +42,7 @@ const max = Math.max, TICK = .1, DELAY = .14;
 const PICK = {npc: [.85, 2.05], keeper: [.85, 2.05], enemy: [1.15, 1.4], flock: [1, 1.2], post: [.55, 1.9], tree: [1.1, 2.4], cart: [1.7, 1.9],
  camp: [2.6, .7], fire: [1.1, 1.1], mark: [.9, .7], stone: [1, 1.1], bank: [1.1, 1.6], pack: [.75, .9], ferry: [2, 1.8], thing: [.8, 1.3]};
 // Ops that leave the camera where it is (interface changes, not orders to move).
-const QUIET = new Set(['save', 'sprint', 'run', 'retaliate', 'examine', 'slot', 'profile', 'equip', 'unequip', 'stance', 'questskill', 'deposit', 'withdraw', 'closebank', 'eat']);
+const QUIET = new Set(['save', 'sprint', 'run', 'retaliate', 'examine', 'slot', 'profile', 'equip', 'unequip', 'stance', 'deposit', 'withdraw', 'closebank', 'eat']);
 const clock = () => performance.now() / 1000;
 const pickTmp = new T.Vector3();
 
@@ -82,7 +83,7 @@ export function connect(ctx) {
  // Peer rigs are kept by key and reused when a player re-enters interest range,
  // so walking past the same people does not build new geometry each time.
  // The cache holds the 48 most recent; older rigs release their buffers.
- const rigs = new Map(), looks = new Map(), names = new Map();
+ const rigs = new Map(), looks = new Map(), names = new Map(), wields = new Map();
  let cat = null, view = null;
  const L = () => catalogue(cat);
  const rig = k => {
@@ -243,8 +244,8 @@ export function connect(ctx) {
   if (prevStage !== null && (stage !== prevStage || done > prevDone)) cue('progress', {title: j.title, stage: j.stage});
   prevStage = stage; prevDone = done;
  }
- function peerLook(k, name, look) {
-  names.set(k, name);
+ function peerLook(k, name, look, held) {
+  names.set(k, name); wields.set(k, held || '');
   const key = Array.isArray(look) ? look.join(',') : '';
   if (!key || looks.get(k)?.join(',') === key) return;
   looks.set(k, look);
@@ -283,7 +284,7 @@ export function connect(ctx) {
   if (me.wait > waitMax) waitMax = me.wait;
   if (!me.wait && wasWait > 0) cue(wasWait <= 2 ? 'done' : 'stopped', {});
   let changed = false;
-  for (const [k, name, look] of f.pl || []) peerLook(k, name, look);
+  for (const [k, name, look, held] of f.pl || []) peerLook(k, name, look, held);
   if (f.f) {
    fulls++;
    const keep = new Set((f.p || []).map(q => q[0]));
@@ -432,7 +433,9 @@ export function connect(ctx) {
    const face = danger?.close && !drawnMoving ? Math.atan2(danger.x - player.position.x, danger.z - player.position.z) : undefined;
    pose(player, 'me', rt, dt, face);
    anim.figure(player, t, dt, {channel: me.wait > 0, guard: !!danger?.close && !drawnMoving});
-   for (const p of peers.values()) if (p.o) {pose(p.o, 'peer ' + p.key, rt, dt); anim.figure(p.o, t, dt)}
+   // Art pass B5: the main-hand item in the fist (this player from the view, peers from pl).
+   wield(player, view?.gear?.main_hand?.id);
+   for (const p of peers.values()) if (p.o) {pose(p.o, 'peer ' + p.key, rt, dt); anim.figure(p.o, t, dt); wield(p.o, wields.get(p.key))}
    for (const a of near) {
     const o = actors.get(a.id); if (!o) continue;
     if (a.kind === 'enemy') {

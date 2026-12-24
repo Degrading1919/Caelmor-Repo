@@ -96,9 +96,6 @@ table.bonus td{text-align:center;color:#d8c9a8;padding:.1rem .3rem;background:#f
 .stance b{display:block;font:700 .9rem Georgia,serif}.stance small{font:.68rem system-ui;color:var(--mute)}
 .stance:hover{background:linear-gradient(#4c3f2d,#2a241b)}.stance.on{background:linear-gradient(#6a5434,#3d3121);border-color:var(--hi);box-shadow:0 0 8px #f3d17f44}.stance.on small{color:#f1dfb5}
 .stance:focus-visible{outline:2px solid var(--hi);outline-offset:1px}
-.qskill{display:flex;align-items:center;justify-content:space-between;gap:.4rem;font:.7rem system-ui;color:var(--mute);white-space:nowrap}
-.qskill .seg{display:flex;gap:2px}.qskill .seg button{width:1.9rem;height:1.9rem;padding:.2rem;border:1px solid #6d5636;border-radius:3px;background:#1a1612;cursor:pointer}
-.qskill .seg button svg{width:100%;height:100%;opacity:.55}.qskill .seg button[aria-pressed=true]{border-color:var(--hi);background:#4a3b28}.qskill .seg button[aria-pressed=true] svg{opacity:1}
 .set .ui-btn.retaliate.on{border-color:var(--hi);box-shadow:0 0 8px #f3d17f55}.set .ui-btn.retaliate.on small{color:#9ee07a}
 .set dl{display:grid;grid-template-columns:max-content 1fr;gap:.18rem .6rem;margin:.1rem 0 0;font-size:.72rem;line-height:1.25}
 .set dt{color:var(--hi);font:600 .68rem system-ui}.set dd{margin:0;color:#e9dcc0}

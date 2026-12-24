@@ -782,6 +782,11 @@ export default function brookhollow(ctx) {
   climate: CLIMATE, reach: 80,
   grade(x, z, base) {const [u, v] = toTown(x, z); return townGrade(u, v, base)},
   water(x, z) {const [u, v] = toTown(x, z); return abs(u) < 100 && v > RV(u) - 2 && v < 110 ? FLOOD : -Infinity},
+  // Art pass B3 (12/24 playthrough): the quay deck is a walk floor. Without it the
+  // player walked on the drowned ground under the boards, and the camera clip cut a
+  // hole through the deck to show them. Same plank top as quay.js (top .36, the
+  // ramp down to the street from v 66 to 62); the host walk rect is u +-3.45.
+  seat(x, z) {const [u, v] = toTown(x, z); if (abs(u) < 4.02 && v > 61.95 && v < 85.15) return .36 + (Hg(0, 62) - .36) * max(0, min(1, (66 - v) / 4))},
   wild(x, z) {const [u, v] = toTown(x, z); return !(u > -100 && u < 100 && v > -80 && v < 100)},
   shade(x, z, h, out, rd) {
    const [u, v] = toTown(x, z), rv = river(x, z);

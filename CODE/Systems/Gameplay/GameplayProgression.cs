@@ -24,8 +24,12 @@ namespace Caelmor.Runtime.Gameplay
         public int MaxHealth=>MaxHealthOf(current.data.xp);
         /// <summary>Host equipment seam: a worn item counts as held for an action's tool (a wielded hatchet still cuts).</summary>
         public Func<string,bool> Worn { get; set; }
-        /// <summary>Skill id that receives "combat" quest XP (the player's choice; default the weapon's style skill).</summary>
+        /// <summary>Skill id that receives "combat" quest XP when no split is known (the host sets the weapon's style skill).</summary>
         public string CombatQuestSkill { get; set; } = "melee";
+        /// <summary>Director 12/24: "combat" quest XP for a quest goes to the combat discipline(s) the player
+        /// actually fought with during that quest. Host-supplied (quest index -> skill index and weight, e.g.
+        /// damage dealt); null or empty falls back to CombatQuestSkill. Vitality's share is unchanged.</summary>
+        public Func<int,IReadOnlyList<(int skill,double weight)>> CombatQuestSplit { get; set; }
         /// <summary>Events of the last committed tick.</summary>
         public readonly List<(int skill,int level)> LevelUps=new List<(int,int)>();
         public readonly List<(int skill,int amount)> XpGains=new List<(int,int)>();
@@ -40,6 +44,19 @@ namespace Caelmor.Runtime.Gameplay
         {
             GameplayContent.Need(draft!=null,"host_xp_outside_tick");
             if(skill>=0&&skill<content.skills.Length)AddXp(draft.data,skill,amount);
+        }
+        // Whole amounts in proportion to the weights, summing exactly to the total (largest remainder;
+        // ties to the earlier entry), so the same fights always pay the same XP.
+        static List<(int skill,int amount)> Apportion(IReadOnlyList<(int skill,double weight)> split,int total)
+        {
+            double w=0;foreach(var s in split)if(s.weight>0)w+=s.weight;
+            var parts=new List<(int skill,int amount,double rest,int order)>();
+            int given=0;
+            for(int i=0;i<split.Count;i++){if(split[i].weight<=0||split[i].skill<0)continue;double exact=total*split[i].weight/w;int n=(int)Math.Floor(exact);given+=n;parts.Add((split[i].skill,n,exact-n,i));}
+            if(parts.Count==0)return new List<(int,int)>();
+            var byRest=parts.Select((p,i)=>(p,i)).OrderByDescending(t=>t.p.rest).ThenBy(t=>t.p.order).Select(t=>t.i).ToList();
+            for(int j=0;given<total;j++,given++){var p=parts[byRest[j%byRest.Count]];parts[byRest[j%byRest.Count]]=(p.skill,p.amount+1,p.rest,p.order);}
+            return parts.Where(p=>p.amount>0).Select(p=>(p.skill,p.amount)).ToList();
         }
         int QuestSkill()
         {
@@ -64,7 +81,9 @@ namespace Caelmor.Runtime.Gameplay
                     if(at<0||!(from<=at&&to>at)||r.amount<=0)continue;
                     if(r.skill=="combat")
                     {
-                        int k=QuestSkill();AddXp(after.data,k,r.amount);QuestXpPaid.Add((q,k,r.amount));
+                        var split=CombatQuestSplit?.Invoke(q);
+                        if(split!=null&&split.Count>0)foreach(var (k,n) in Apportion(split,r.amount)){AddXp(after.data,k,n);QuestXpPaid.Add((q,k,n));}
+                        else{int k=QuestSkill();AddXp(after.data,k,r.amount);QuestXpPaid.Add((q,k,r.amount));}
                         if(content.combat!=null&&VitalitySkill()>=0){int v=(int)Math.Round(r.amount*content.combat.questVitalityShare);AddXp(after.data,VitalitySkill(),v);QuestXpPaid.Add((q,VitalitySkill(),v));}
                     }
                     else{int k=Array.FindIndex(content.skills,s=>s.id==r.skill);AddXp(after.data,k,r.amount);if(k>=0)QuestXpPaid.Add((q,k,r.amount));}

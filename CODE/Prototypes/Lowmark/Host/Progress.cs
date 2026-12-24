@@ -23,7 +23,10 @@ sealed partial class Resident
     int packSeq;
     public string StanceId="focused";
     public string BuildName="";   // proof label only
-    public string? QuestSkill;   // null: the wielded weapon's style skill
+    // Director 12/24 (art pass B6): no "Quest XP to" choice. A quest's combat XP goes to the
+    // discipline(s) the player fought with during it: damage dealt per style skill while the
+    // quest is active (quest id -> skill id -> damage), saved additively in extras.
+    public readonly Dictionary<string,Dictionary<string,double>> QuestFight=new(StringComparer.Ordinal);
     public string? OpenBank;
     (int kind,string key,float x,float z)? arrive;   // 1 bank, 2 pack, 3 keeper
     readonly double[] xpCarry=new double[Data.skills.Length];
@@ -72,8 +75,23 @@ sealed partial class Resident
         var (st,df,vt)=CombatStatResolver.CombatXp(Data.combat,Stance,damage);
         void Add(int k,double v){if(k<0||v<=0)return;xpCarry[k]+=v;int whole=(int)Math.Floor(xpCarry[k]+1e-9);if(whole>0){xpCarry[k]-=whole;Game.HostAddXp(k,whole);}}
         Add(StyleSkill,st);Add(Skill("defence"),df);Add(Skill("vitality"),vt);
+        NoteQuestFight(damage);
     }
-    void SyncQuestSkill(){Game.CombatQuestSkill=QuestSkill??Data.skills[StyleSkill].id;}
+    void NoteQuestFight(int damage){
+        if(damage<=0)return;string sk=Data.skills[StyleSkill].id;
+        for(int q=0;q<Data.quests.Length;q++){
+            if(!Game.QuestAvailable(q)||Game.Stage(q)>=Data.quests[q].stages.Length)continue;
+            if(!QuestFight.TryGetValue(Data.quests[q].id,out var d))QuestFight[Data.quests[q].id]=d=new(StringComparer.Ordinal);
+            d[sk]=d.GetValueOrDefault(sk)+damage;
+        }
+    }
+    // The split the session pays combat quest XP by; null (no fighting in that quest) pays the wielded weapon's style skill.
+    IReadOnlyList<(int skill,double weight)>? QuestSplit(int q){
+        if(!QuestFight.TryGetValue(Data.quests[q].id,out var d))return null;
+        var o=d.Where(kv=>kv.Value>0).Select(kv=>(skill:Array.FindIndex(Data.skills,s=>s.id==kv.Key&&s.combatRole=="style"),weight:kv.Value)).Where(t=>t.skill>=0).OrderBy(t=>t.skill).ToList();
+        return o.Count>0?o:null;
+    }
+    void SyncQuestSkill(){Game.CombatQuestSkill=Data.skills[StyleSkill].id;}
 
     // ---- Equipment (Phase 1.3 §4 amended by D7; RS Wield/Wear/Remove) ----
     public string? Equip(string id){
@@ -100,10 +118,6 @@ sealed partial class Resident
         Gear.Remove(slot);SyncQuestSkill();return null;
     }
     public bool SetStance(string id){if(Data.combat?.stances?.Any(s=>s.id==id)!=true)return false;StanceId=id;SaveRequested=true;return true;}
-    public bool SetQuestSkill(string id){
-        int k=Array.FindIndex(Data.skills,s=>s.id==id&&(s.combatRole=="style"||s.combatRole=="defence"));
-        if(k<0)return false;QuestSkill=id;SyncQuestSkill();SaveRequested=true;return true;
-    }
 
     // ---- Banks (D8; CPF §4.3) --------------------------------------------
     // Positions: the bank's content target when one is authored; otherwise a provisional
@@ -264,13 +278,15 @@ sealed partial class Resident
     // ---- Checkpoint extras (save v2, additive) ----------------------------
     public sealed class Extras{
         public Dictionary<string,ItemAmount>? gear;public Dictionary<string,int>? bank;public List<Pack>? packs;public Dictionary<string,int>? keeper;
-        public string? stance;public string? questSkill;public int packSeq;
+        public string? stance;public string? questSkill;public int packSeq;   // questSkill: read from older saves, no longer used (B6)
+        public Dictionary<string,Dictionary<string,double>>? questFight;
         public LessonSave? lessons;   // WS4 (Host/Lessons.cs)
     }
     public Extras CaptureExtras()=>new(){
         gear=Gear.ToDictionary(kv=>kv.Key,kv=>new ItemAmount(kv.Value.id,kv.Value.count)),
         bank=new(Bank),packs=Packs.Select(p=>new Pack{id=p.id,x=p.x,z=p.z,left=p.left,items=new(p.items)}).ToList(),keeper=new(Keeper),
-        stance=StanceId,questSkill=QuestSkill,packSeq=packSeq,lessons=CaptureLessons()};
+        stance=StanceId,packSeq=packSeq,lessons=CaptureLessons(),
+        questFight=QuestFight.Count>0?QuestFight.ToDictionary(kv=>kv.Key,kv=>new Dictionary<string,double>(kv.Value)):null};
     // Refuses (never drops) an owned item the content no longer has, like the bag rule in SaveV2.
     public static void CheckExtras(Extras? e){
         if(e==null)return;
@@ -287,7 +303,7 @@ sealed partial class Resident
         foreach(var p in e.packs??new())Packs.Add(new Pack{id=p.id,x=p.x,z=p.z,left=Math.Max(1,p.left),items=new(p.items,StringComparer.Ordinal)});
         foreach(var (k,v) in e.keeper??new())Keeper[k]=v;
         if(e.stance!=null&&Data.combat?.stances?.Any(s=>s.id==e.stance)==true)StanceId=e.stance;
-        if(e.questSkill!=null&&Data.skills.Any(s=>s.id==e.questSkill&&(s.combatRole=="style"||s.combatRole=="defence")))QuestSkill=e.questSkill;
+        foreach(var (q,d) in e.questFight??new())if(Data.quests.Any(x=>x.id==q))QuestFight[q]=d.Where(kv=>double.IsFinite(kv.Value)&&kv.Value>0).ToDictionary(kv=>kv.Key,kv=>kv.Value,StringComparer.Ordinal);
         packSeq=Math.Max(e.packSeq,Packs.Select(p=>p.id).DefaultIfEmpty(0).Max());
         SyncQuestSkill();
     }

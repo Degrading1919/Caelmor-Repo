@@ -1,7 +1,7 @@
 // Worn equipment and combat options (pre-EoC idiom, Caelmor's own words and
 // art): the paper doll by body slot with Remove, the worn bonuses, wield
-// requirements on hover, the stance choice with what each trains, the skill
-// that takes combat quest XP, and auto-retaliate. Presentation only: every
+// requirements on hover, the stance choice with what each trains, and
+// auto-retaliate. Presentation only: every
 // change is an op to the host (.work/sys/contract.md); every number shown
 // comes from the host view (`gear`, `bonus`, `me`) or the catalogue (`eq`).
 import {SKILL, SLOT, PACK, itemIcon} from './icons.js';
@@ -98,7 +98,7 @@ export function gear(k) {
  }
  let lastCombat = '';
  function combat(force, pane, retaliate, setRetaliate) {
-  const v = k.view(), me = v?.me || {}, key = JSON.stringify([retaliate, me.cb, me.stance, me.qskill, me.style, me.speed, me.fighting, v?.gear?.main_hand]);
+  const v = k.view(), me = v?.me || {}, key = JSON.stringify([retaliate, me.cb, me.stance, me.style, me.speed, me.fighting, v?.gear?.main_hand]);
   if (!force && key === lastCombat && pane.querySelector('.combat')) return; lastCombat = key;
   const c = document.createElement('div'); c.className = 'set combat';
   const weapon = v?.gear?.main_hand?.id, style = me.style || eqOf(weapon)?.style || 'melee', sk = styleSkill(style);
@@ -117,23 +117,12 @@ export function gear(k) {
    b.onclick = () => {audio?.cue('click'); if (s.id !== cur) send('stance', s.id)};
    box.append(b);
   }
-  // Combat quest XP: the player's own choice among the style skills and Defence.
-  const qs = document.createElement('div'); qs.className = 'qskill';
-  const choices = (k.cat()?.skills || []).filter(s => s.role ? s.role === 'style' || s.role === 'defence' : /^(melee|ranged|magic|defence)$/.test(s.id));
-  const chosen = me.qskill || sk;
-  qs.innerHTML = '<span title="Which skill takes the combat XP that quests give">Quest XP to</span>';
-  const seg = document.createElement('div'); seg.className = 'seg';
-  for (const s of choices) {
-   const b = document.createElement('button'); b.innerHTML = SKILL[s.id] || SKILL._; b.title = s.name; b.setAttribute('aria-label', s.name); b.setAttribute('aria-pressed', s.id === chosen);
-   b.onpointerenter = e => k.tip(e, 'Combat XP from quests goes to <b>' + esc(s.name) + '</b>' + '<br><span class="more">' + esc(vit) + ' takes its share on top.</span>'); b.onpointermove = k.tipMove; b.onpointerleave = () => k.tip(null);
-   b.onclick = () => {audio?.cue('click'); if (s.id !== chosen) send('questskill', s.id)};
-   seg.append(b);
-  }
-  qs.append(seg);
+  // Director 12/24 (art pass B6): no quest XP selector. A quest's combat XP goes to the
+  // skill(s) the player fought with during that quest; the journal says so.
   const ar = document.createElement('button'); ar.className = 'ui-btn retaliate' + (retaliate ? ' on' : ''); ar.setAttribute('aria-pressed', retaliate);
   ar.innerHTML = 'Auto retaliate <small>' + (retaliate ? 'On' : 'Off') + '</small>';
   ar.onclick = () => {audio?.cue('click'); setRetaliate(!retaliate)};
-  c.append(Object.assign(document.createElement('h3'), {textContent: 'Combat options'}), who, box, qs, ar);
+  c.append(Object.assign(document.createElement('h3'), {textContent: 'Combat options'}), who, box, ar);
   if (me.fighting) {const f = document.createElement('p'); f.className = 'note'; f.textContent = 'Fighting: ' + (k.cat()?.targets?.[me.fighting]?.name || me.fighting) + '.'; c.append(f)}
   pane.replaceChildren(c);
  }

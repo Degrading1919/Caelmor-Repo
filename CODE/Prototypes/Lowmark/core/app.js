@@ -137,7 +137,7 @@ const seat = (x, z) => world.seat(x, z);
 const residents = () => places.list.filter(p => p.state === 'resident').map(p => p.loc);
 
 // ---- Presentation pipelines: feedback, sound, cues (see FRAMEWORK.md) --------
-const fx = feedback({scene, cam, seat, hud: $('hud')}), audio = sound();
+const fx = feedback({scene, cam, seat, hud: $('hud'), floors, figure: id => live?.figure(id), skip: () => [player]}), audio = sound();
 // Footing for footsteps: a location may answer through footing(x, z);
 // otherwise water, decks, own-terrain ground, paving, road or grass.
 function footing(x, z) {
@@ -245,6 +245,12 @@ function overview() {
  still = 0;
 }
 const c = r.domElement; c.oncontextmenu = e => e.preventDefault();
+// Art pass B1 (12/24 playthrough): the browser's own menu never opens over the game.
+// Windows fires contextmenu on mouse-up, after the game's own "Choose option" menu
+// has opened under the cursor, so the event lands on that menu, not the canvas.
+// Text fields keep the browser menu (paste). RuneScape reference: the game's menu is
+// the only right-click menu (oldschool.runescape.wiki/w/Choose_Option).
+addEventListener('contextmenu', e => {const t = e.target; if (!(t instanceof Element && t.closest('input, textarea, [contenteditable=""], [contenteditable="true"]'))) e.preventDefault()}, true);
 // Approved model (UNITY/README.md, Phase 1.3 §1): left-click walks or takes the
 // first option, right-click lists every option, right-drag orbits, the wheel
 // zooms; the camera is never moved for the player.
@@ -644,7 +650,7 @@ player.position.set(spawn[0], seat(spawn[0], spawn[1]), spawn[1]);
 let last = performance.now();
 const samples = [];
 window.lab = {r, cam, scene, world, places, res, stats, pool, atmosphere, player, go, frame, live, fx, audio, floors, tiles, plants, samples, sun, hemi, ui, talk, freeze: false, streamBudget: 5,
- shot: v => {plate = v; still = 0}, follow, get yaw() {return yaw}, set yaw(v) {yaw = v}, overview, get plate() {return plate}, set focus(v) {this._f = v}, get focus() {return this._f}, pickAll, contextMenu, perform};
+ shot: v => {plate = v; still = 0}, follow, get yaw() {return yaw}, set yaw(v) {yaw = v}, get pitch() {return pitch}, set pitch(v) {pitch = max(12, min(68, v))}, get zoom() {return zoom}, set zoom(v) {zoom = max(3.3, min(12, v))}, overview, get plate() {return plate}, set focus(v) {this._f = v}, get focus() {return this._f}, pickAll, contextMenu, perform};
 function loop(now) {
  const dt = min(.067, (now - last) / 1000); last = now; sim += dt;
  if (!lab.freeze) {frame(sim, dt); samples.push(now); if (samples.length > 3600) samples.shift()}

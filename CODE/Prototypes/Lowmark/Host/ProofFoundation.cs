@@ -84,7 +84,6 @@ static partial class Host
         var r=new RunResult{Build=b.Name,Seed=seed};var t0=world.Tick;int d0=Resident.Deaths,r0=Retries;
         var l=Connect(Guid.NewGuid());var p=l.P;p.BuildName=b.Name.Split(' ')[0].TrimEnd(',',':');
         if(b.Stance!="focused")Op(l,"stance",b.Stance);
-        if(b.QuestSkill!=null)Op(l,"questskill",b.QuestSkill);
         int lv0=p.LevelLog.Count;
         // The True Line, up to the hatchet (wield it once received, as a player would).
         var tl=TrueLineFull.Split(' ');int h=Array.IndexOf(tl,"hatchet");
@@ -100,7 +99,7 @@ static partial class Host
         }
         Play(l,KitchenFull);
         r.Levels["The Flood Kitchen"]=Lv(p);
-        if(b.Mixed){Op(l,"equip","hunting_bow");Op(l,"equip","iron_arrows");Op(l,"stance","focused");Op(l,"questskill","ranged");}
+        if(b.Mixed){Op(l,"equip","hunting_bow");Op(l,"equip","iron_arrows");Op(l,"stance","focused");}
         Walk(l,Gate("greyharrow","road").x,Gate("greyharrow","road").z);
         Play(l,BankWalk);
         r.Levels["The Bank Walk"]=Lv(p);

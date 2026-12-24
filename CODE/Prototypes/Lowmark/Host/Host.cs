@@ -38,7 +38,7 @@ sealed class Link(Guid id)
         bool InView(string target){var at=P.Game.CurrentTargetPosition(Index(target));return P.Dist(at.X,at.Z)<=24;}
         bool Refuse(string notice){P.Notice=notice;return false;}
         // WS4: on the ferry (a crossing cutscene) only the scene, lessons and settings are heard.
-        if(P.OnFerry&&c.op is not ("scene" or "learn" or "lessons" or "save" or "retaliate" or "run" or "sprint" or "slot" or "stance" or "questskill")){P.Notice="You are on the ferry.";Denied++;return;}
+        if(P.OnFerry&&c.op is not ("scene" or "learn" or "lessons" or "save" or "retaliate" or "run" or "sprint" or "slot" or "stance")){P.Notice="You are on the ferry.";Denied++;return;}
         if(c.op!="sprint"&&c.op!="run"&&c.op!="retaliate"&&c.op!="examine"&&c.op!="save"&&c.op!="learn"&&c.op!="scene"&&c.op!="lessons")P.Talking=-1;
         if(c.op!="cross"&&c.op!="learn"&&c.op!="lessons"&&c.op!="scene")P.CrossAsk=null;
         // Things a player did, for the instruction steps (Host/Lessons.cs).
@@ -65,11 +65,10 @@ sealed class Link(Guid id)
             "cross"=>Lessons.Crossings.FirstOrDefault(x=>x.id==c.key) is {} cr&&(c.x<0?(P.CrossAsk=null)==null:CrossAt(cr,c.x>0)),
             "slot"=>c.x==MathF.Floor(c.x)&&c.z==MathF.Floor(c.z)&&P.Swap((int)c.x,(int)c.z),
             "profile"=>Presentation.Check(c.key,c.a) is {} pr&&P.SetProfile(pr),
-            // Foundation: equipment, stance, quest XP choice, banks, recovery packs (contract .work/sys/contract.md).
+            // Foundation: equipment, stance, banks, recovery packs (contract .work/sys/contract.md).
             "equip"=>Did(P.Equip(c.key??""))!=null,
             "unequip"=>Did(P.Unequip(c.key??""))!=null,
             "stance"=>P.SetStance(c.key??""),
-            "questskill"=>P.SetQuestSkill(c.key??""),
             "bank"=>Data.banks?.FirstOrDefault(b=>b.id==c.key) is {} bk&&(P.BankAvailable(bk)||Refuse("That is not open to you yet."))&&Resident.BankPoint(bk) is var bp&&P.Dist(bp.x,bp.z)<=24&&Reach(1,bk.id,bp.x,bp.z),
             "deposit"=>Did(P.Deposit(c.key??"",Count(c.x)))!=null,
             "withdraw"=>Did(P.Withdraw(c.key??"",Count(c.x)))!=null,
@@ -119,7 +118,9 @@ sealed class Link(Guid id)
             if(e.Equals(p.Key))continue;var o=host.World[e];
             if(p.Dist(o.X,o.Z)>24)continue;
             int k=o.Key.Value,x=(int)MathF.Round(o.X*100),z=(int)MathF.Round(o.Z*100);seen.Add(k);
-            if(!looks.TryGetValue(k,out var lv)||lv!=o.ProfileVersion||refresh){looks[k]=o.ProfileVersion;(people??=new()).Add(new object[]{k,o.Profile?.name??"",o.Profile?.look??Presentation.DefaultLook});}
+            // Art pass B5: the 4th entry is the item in the peer's main hand ("" for none), so others see it wielded; a change of it resends the entry.
+            string wield=o.Gear.TryGetValue("main_hand",out var wg)?wg.id:"";int lk=HashCode.Combine(o.ProfileVersion,wield);
+            if(!looks.TryGetValue(k,out var lv)||lv!=lk||refresh){looks[k]=lk;(people??=new()).Add(new object[]{k,o.Profile?.name??"",o.Profile?.look??Presentation.DefaultLook,wield});}
             if(sent.TryGetValue(k,out var q)&&q.x==x&&q.z==z)continue;
             sent[k]=(x,z);(moved??=new()).Add(new[]{k,x,z});
         }

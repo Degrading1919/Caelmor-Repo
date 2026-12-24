@@ -161,7 +161,7 @@ export function hud(o) {
   if (q.qp) out.push('<p class="qpt">' + q.qp + ' Quest Point' + (q.qp > 1 ? 's' : '') + '</p>');
   const xp = new Map();
   for (const x of q.xp || []) xp.set(x.skill, (xp.get(x.skill) || 0) + x.amount);
-  for (const [sk, n] of xp) out.push('<p>' + fmt(n) + ' ' + (sk === 'combat' ? 'combat XP <small>(to the skill you choose in Combat options)</small>' : esc(G.skillName(sk)) + ' XP') + '</p>');
+  for (const [sk, n] of xp) out.push('<p>' + fmt(n) + ' ' + (sk === 'combat' ? 'combat XP <small>(in the skill you fight with)</small>' : esc(G.skillName(sk)) + ' XP') + '</p>');
   for (const r of q.rewards || []) out.push('<p>' + esc(r) + '</p>');
   return out.length ? '<h4>Rewards</h4>' + out.join('') : '';
  }
