@@ -1,6 +1,8 @@
-// Procedural interface art: item icons (canvas, cached per item id), tab,
-// skill, orb and equipment-slot glyphs (inline SVG). Everything is drawn here;
-// no third-party images.
+// Procedural interface art: item icons, tab, skill, orb and equipment-slot
+// glyphs (inline SVG). Item icons come from each item's 3D model
+// (iconsmith.js); the drawn canvas below is the stand-in until the sprite is
+// made, and the icon for anything without a model. No third-party images.
+import {sprite, want, spriteUrl, SPRITE} from './iconsmith.js';
 const cache = new Map();
 const S = 72;
 function ctxFor() {const c = document.createElement('canvas'); c.width = c.height = S; const g = c.getContext('2d'); g.lineJoin = g.lineCap = 'round'; return [c, g]}
@@ -146,7 +148,7 @@ function kind(id, name = '') {
  if (/bowl/.test(s)) return 'bowl';
  return 'bundle';
 }
-export function itemIcon(id, name) {
+function drawn(id, name) {
  let src = cache.get(id);
  if (!src) {
   const [c, g] = ctxFor();
@@ -154,8 +156,38 @@ export function itemIcon(id, name) {
   draw[kind(id, name)](g);
   src = c; cache.set(id, src);
  }
- const out = document.createElement('canvas'); out.width = out.height = S; out.getContext('2d').drawImage(src, 0, 0); return out;
+ return src;
 }
+// One canvas per use. A modelled item shows its rendered sprite (at once when
+// cached, else the drawn stand-in, replaced in place when the sprite is ready).
+export function itemIcon(id, name) {
+ const out = document.createElement('canvas'); out.width = out.height = SPRITE; out.className = 'ico';
+ const g = out.getContext('2d'), ready = sprite(id);
+ if (ready) {g.drawImage(ready, 0, 0); return out}
+ g.drawImage(drawn(id, name), 0, 0, SPRITE, SPRITE);
+ want(id, name, s => {g.clearRect(0, 0, SPRITE, SPRITE); g.drawImage(s, 0, 0)});
+ return out;
+}
+// The stack number, top left, in the pre-EoC colours (oldschool.runescape.wiki/w/Stackable_items):
+// yellow to 99,999, white in thousands (K) to 9,999,999, green in millions (M). always: show a 1 too (the bank).
+export function stackCount(n, always) {
+ const e = document.createElement('span'); e.className = 'n';
+ if (n > 9999999) {e.textContent = Math.floor(n / 1e6) + 'M'; e.classList.add('m')}
+ else if (n > 99999) {e.textContent = Math.floor(n / 1000) + 'K'; e.classList.add('k')}
+ else e.textContent = n;
+ if (n <= 1 && !always) e.hidden = true;
+ return e;
+}
+// A skill's glyph as HTML: its rendered sprite once made, the drawn SVG before.
+export function skillIcon(id) {const u = spriteUrl('skill:' + id); return u ? '<img src="' + u + '" alt="" draggable="false">' : SKILL[id] || SKILL._}
+// Interface glyphs (tab stones and skills) from 3D: done() once all are made, to redraw.
+export function forgeGlyphs(tabs, skills, onTab, done) {
+ let left = tabs.length + skills.length; const one = () => {if (--left === 0) done?.()};
+ for (const t of tabs) want('tab:' + t, '', s => {onTab(t, s); one()});
+ for (const k of skills) {if (!/^(woodcutting|hunting|cooking|melee|ranged|magic|defence|vitality)$/.test(k)) {one(); continue} want('skill:' + k, '', one)}
+}
+// Ask for every catalogue item's sprite ahead of need (behind the loading screen).
+export function forgeIcons(items) {for (const [id, it] of Object.entries(items || {})) want(id, it?.name || '', () => {})}
 
 const svg = (body, vb = '0 0 32 32') => `<svg viewBox="${vb}" aria-hidden="true">${body}</svg>`;
 const st = 'fill="none" stroke="#f0d9a6" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"';

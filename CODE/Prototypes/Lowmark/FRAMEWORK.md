@@ -162,7 +162,10 @@ nothing in them names a location.
   by repainting its vertex colours; hair styles add pieces on the rig's own
   material, so no shader program is added. Peers are dressed from `pl`.
 * **Interface (`core/ui/hud.js`, `minimap.js`, `dialogue.js`, `icons.js`,
-  `style.js`).** Minimap (the world rendered from above once per 48 m square on
+  `style.js`, `hudart.js`, `iconsmith.js`).** Painted oak, fieldstone, bronze
+  and vellum surfaces generated once at start (`hudart.js`); item, tab and skill
+  icons rendered from 3D models offscreen and cached (`iconsmith.js`), with the
+  drawn icons as fallback. Minimap (the world rendered from above once per 48 m square on
   a quiet frame, with dots, quest starts, click to walk and a compass that faces
   north), health and run orbs, a tabbed side panel (inventory slots with drawn
   icons and drag to swap, worn equipment, skills, quest list with a journal

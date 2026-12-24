@@ -99,3 +99,99 @@ no fighting pays the wielded weapon's style skill. The journal lists it as
   (`core/ui/gear.js`), the journal line reworded (`core/ui/hud.js`).
 * Schema: the `xpRewards[].skill` description for "combat" now states the rule.
   Content unchanged (stable ids).
+
+## C. Interface material and item icons from 3D (art pass 2)
+
+Director, 12/24: "The inventory and minimap and everything need more artistic
+design and less SVG perfect styling", "The inventory Icons also need more
+detail", "Where practical, generate inventory icons from the corresponding 3D
+assets", and "All interface artwork ... should have a cohesive, distinctive
+Caelmor aesthetic."
+
+### RuneScape research (feel and convention only)
+
+- OSRS wiki, "Interface" (https://oldschool.runescape.wiki/w/Interface). The
+  game frame is a control panel of icon tabs ("stones") around the side
+  panel, a minimap with the compass at its top left (click to face north),
+  and orbs beside it for hitpoints and run energy (click the run orb to
+  toggle). The page names stone styles for the side stones and buttons but
+  does not describe the art, so the look below is Caelmor's.
+- OSRS wiki, "Items", Characteristics (https://oldschool.runescape.wiki/w/Items).
+  Each item has a 36 x 32 inventory icon, "generated from the 3-dimensional
+  model used when the item is dropped on the floor". The outline and shadow
+  vary between interfaces.
+- OSRS wiki, "Stackable items" (https://oldschool.runescape.wiki/w/Stackable_items).
+  Stack numbers are yellow up to 99,999, white with K up to 9,999,999, and
+  green with M above that.
+
+Kept: the structure (tab stones over a side panel, a framed round minimap
+with the compass on its rim, bezelled orbs, icons rendered from the item's
+model with a dark outline and a shadow, stack numbers top left in those three
+colours). Not used: RuneScape art, sprites, palettes, fonts or layouts. Every
+texture and model here is procedural and Caelmor's own.
+
+### Material language (`core/ui/hudart.js`, `core/ui/style.js`)
+
+Weathered river oak, dark fieldstone, bronze gone green at the rivets, and
+vellum. These are the same family as the front screens' oak, bronze and
+parchment (`front_style.js`), so the title and the game read as one piece.
+Every surface is painted once at start from seeded noise into canvases,
+encoded off the main thread to blob URLs, and published as `--h-*` CSS
+images. The work is one surface per task, about 30 jobs, each a few tens of
+milliseconds, and nothing runs per frame.
+
+- **Frames.** Fieldstone field, an oak band with a lit bevel, chipped outer
+  edge, mitred corners and a bronze bead (9-slice `border-image`, drawn
+  *outside* the box, so no panel changes size), and four bronze corner
+  brackets. Each bracket is painted from its own seed: hammer marks,
+  verdigris, bevel and proud rivets. Inner pages are vellum only.
+- **Tab stones.** Six irregular stones, each with its own chamfers and grain.
+  The open tab is an ember-lit stone with a bronze edge.
+- **Slots.** Four shallow hollows worked into the stone, used in rotation.
+- **Minimap.** An oak ring with a bronze lip, four bronze straps with rivets
+  and a shadow cast onto the map. The compass is a bronze dish with an
+  engraved rose under a rotating needle.
+- **Orbs.** Hammered bronze bezels, textured liquid and a glass highlight.
+  Numbers sit on small stone plates.
+- **Chatbox, tooltips, menu, windows.** A vellum log in an oak frame; hover
+  text on a small dark stone plate with a bronze hairline; the Choose option
+  menu framed like the panels; window title bars in oak with bronze close
+  buttons; the dialogue head in a bronze bezel. Headings are set in Palatino.
+
+### Icons from 3D (`core/ui/iconsmith.js`)
+
+- Has its own small offscreen WebGLRenderer and context, so the game
+  renderer's programs, state and fixed light count are never touched. Uses an
+  orthographic camera fitted to the model's bounds, a warm key light, a cool
+  rim and a room environment for the metal, with ACES tone mapping.
+- Each 192 px render gets a dark umber outline (12-tap dilation), a soft
+  shadow down and to the right, and is reduced to a 96 px sprite.
+- One sprite is made per idle slot and cached by id for the session. The
+  renderer is released after 4 s idle. `itemIcon()` shows the drawn icon
+  until the sprite is ready, then swaps it in place on the same canvas.
+- Models are built from the kit (`Mesher`, `markerPost`, `sack`, the shared
+  finishes) plus small helpers (`slab` extrudes a polygon with per-vertex
+  depth and colour for blades, bits and flaps; `curl` makes bark).
+  - Covered: every item in `LowmarkGameplay.json`: the snapped notched marker
+    post, the sealed dispatch order, the ribboned coppice stem, the crew
+    hatchet and the iron and steel axes (thin, honed bits), timber, game meat,
+    dried strips, coins, bark, the plucked fowl, fowl stew, the iron knife,
+    the hunting bow, iron arrows, the hide jerkin and the emberstone shard.
+  - Unknown items fall back by name keyword to the same families.
+- The same pipeline draws the tab stones' glyphs (crossed hatchet and knife,
+  tally rods, scroll, satchel, iron cap, bronze cog) and the skill glyphs
+  (hatchet, bow, stew, knife, arrows, shard, board shield, heart). Those are
+  used in the Skills tab, the worn bonuses, Combat options and the level-up
+  message.
+- Used in the inventory, worn equipment, bank, and the fallen and kept lists.
+  There are no shop or item-reward lists in the client yet. Quest rewards are
+  text from content. When those lists exist, they get the same `itemIcon()`.
+
+### Checks
+
+- `.work/hud/shots/` holds before and after captures at 1366x768 and
+  1920x1080: inventory, hover, menu, worn equipment, skills, combat, the
+  dialogue and the bank.
+- Smoke (`--towns`) reports `errors []`.
+- The frame time with the new interface is 6.06 ms mean, 6.2 ms p95 at
+  1920x1080 (vsync-bound).

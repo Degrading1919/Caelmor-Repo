@@ -5,7 +5,7 @@
 // window (what was kept, where the recovery pack lies, or the Landing's
 // protection) and the kept-on-death rule. Presentation only: each is fed by a
 // host event or view change (.work/sys/contract.md) and decides nothing.
-import {SKILL, PACK, EMBLEM, itemIcon} from './icons.js';
+import {PACK, EMBLEM, itemIcon, stackCount, skillIcon} from './icons.js';
 
 const fmt = n => Number(n).toLocaleString('en-GB');
 const clock = ticks => {const s = Math.max(0, Math.ceil(ticks / 10)); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0')};
@@ -23,7 +23,7 @@ export function notify(k) {
   showing = queue.shift() || null;
   if (!showing) {lw.hidden = true; return}
   const s = showing;
-  lw.querySelector('.ico').innerHTML = SKILL[s.id] || SKILL._;
+  lw.querySelector('.ico').innerHTML = skillIcon(s.id);
   lw.querySelector('b').textContent = s.name + ' level ' + s.level;
   lw.querySelector('.say').textContent = 'Well done! You have advanced ' + (s.level === 2 ? 'your first ' : 'a ') + s.name + ' level.';
   const extra = [];
@@ -48,7 +48,7 @@ export function notify(k) {
   const row = document.createElement('div'); row.className = 'kept';
   for (const it of list) {
    const d = document.createElement('div'); d.className = 'slot full'; d.append(itemIcon(it.id, k.itemName(it.id)));
-   if (it.count > 1) {const n = document.createElement('span'); n.className = 'n'; n.textContent = it.count; d.append(n)}
+   if (it.count > 1) d.append(stackCount(it.count));
    d.title = k.itemName(it.id) + (it.count > 1 ? ' × ' + it.count : '');
    row.append(d);
   }

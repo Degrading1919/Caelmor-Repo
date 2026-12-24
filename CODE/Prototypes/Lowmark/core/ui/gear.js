@@ -4,7 +4,7 @@
 // auto-retaliate. Presentation only: every
 // change is an op to the host (.work/sys/contract.md); every number shown
 // comes from the host view (`gear`, `bonus`, `me`) or the catalogue (`eq`).
-import {SKILL, SLOT, PACK, itemIcon} from './icons.js';
+import {SLOT, PACK, itemIcon, stackCount, skillIcon} from './icons.js';
 
 const STYLES = ['melee', 'ranged', 'magic'];
 const SLOT_NAME = {main_hand: 'Main hand', off_hand: 'Off hand', head: 'Head', body: 'Body', legs: 'Legs', hands: 'Hands', feet: 'Feet', ammunition: 'Ammunition'};
@@ -55,7 +55,7 @@ export function gear(k) {
  }
  function bonusTable() {
   const b = bonuses(), t = document.createElement('table'); t.className = 'bonus';
-  const icon = s => '<th title="' + esc(skillName(styleSkill(s))) + '">' + (SKILL[styleSkill(s)] || SKILL._) + '</th>';
+  const icon = s => '<th title="' + esc(skillName(styleSkill(s))) + '">' + skillIcon(styleSkill(s)) + '</th>';
   const cell = n => '<td class="' + (n > 0 ? 'up' : n < 0 ? 'down' : '') + '">' + sign(n || 0) + '</td>';
   t.innerHTML = '<tr><th></th>' + STYLES.map(icon).join('') + '</tr>' +
    [['Accuracy', 'accuracy'], ['Power', 'power'], ['Defence', 'defence']].map(([l, key]) => '<tr><th>' + l + '</th>' + STYLES.map(s => cell(b[key]?.[s])).join('') + '</tr>').join('');
@@ -79,7 +79,7 @@ export function gear(k) {
    const it = s && w[s];
    if (it?.id) {
     d.classList.add('full', 'worn'); d.append(itemIcon(it.id, k.itemName(it.id)));
-    if (it.count > 1) {const n = document.createElement('span'); n.className = 'n'; n.textContent = it.count > 99999 ? Math.floor(it.count / 1000) + 'K' : it.count; d.append(n)}
+    if (it.count > 1) d.append(stackCount(it.count));
     const name = k.itemName(it.id), remove = () => {send('unequip', s); audio?.cue('equip')};
     d.onclick = () => {remove(); k.tip(null)};
     d.oncontextmenu = e => {e.preventDefault(); k.menu(e.clientX, e.clientY, [{html: 'Remove <span class="c-item">' + esc(name) + '</span>', fn: remove}, {html: 'Examine <span class="c-item">' + esc(name) + '</span>', fn: () => send('examine', it.id)}])};
@@ -103,7 +103,7 @@ export function gear(k) {
   const c = document.createElement('div'); c.className = 'set combat';
   const weapon = v?.gear?.main_hand?.id, style = me.style || eqOf(weapon)?.style || 'melee', sk = styleSkill(style);
   const who = document.createElement('div'); who.className = 'weapon';
-  who.innerHTML = (SKILL[sk] || SKILL._) + '<div><b>' + esc(weapon ? k.itemName(weapon) : 'Unarmed') + '</b><small>' + esc(skillName(sk)) + (me.speed ? ' · ' + sec(me.speed) : '') + '</small></div><span>Combat<br>level <b>' + (me.cb ?? '–') + '</b></span>';
+  who.innerHTML = skillIcon(sk) + '<div><b>' + esc(weapon ? k.itemName(weapon) : 'Unarmed') + '</b><small>' + esc(skillName(sk)) + (me.speed ? ' · ' + sec(me.speed) : '') + '</small></div><span>Combat<br>level <b>' + (me.cb ?? '–') + '</b></span>';
   const hostStances = (k.cat()?.combat?.stances || []).filter(s => s?.id);
   const stances = hostStances.length ? hostStances : [{id: 'focused', name: 'Focused', styleShare: 1, defenceShare: 0}, {id: 'guarded', name: 'Guarded', styleShare: .5, defenceShare: .5, defenceBonus: 4}];
   const cur = me.stance || 'focused', defName = skillName(k.cat()?.skills?.find(s => s.role === 'defence')?.id || 'defence'), vit = skillName(k.cat()?.skills?.find(s => s.role === 'vitality')?.id || 'vitality');

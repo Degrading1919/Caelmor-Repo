@@ -5,7 +5,7 @@
 // combat options (gear.js) and milestones (notify.js: level-ups, quest
 // complete, death). Presentation only: every action goes to the host through
 // `send`; every number comes from the host view.
-import {TAB, SKILL, ORB, itemIcon} from './icons.js';
+import {TAB, SKILL, ORB, itemIcon, forgeIcons, forgeGlyphs, skillIcon, stackCount} from './icons.js';
 import {minimap, NORTH_YAW} from './minimap.js';
 import {gear as makeGear} from './gear.js';
 import {bank as makeBank} from './bank.js';
@@ -21,8 +21,8 @@ export function hud(o) {
  const {root, send, audio, debug} = o;
  root.insertAdjacentHTML('beforeend', `
 <div id="area"><span class="cap"></span><b></b></div>
-<div id="mapbox"><canvas id="minimap" aria-label="Minimap: click to walk"></canvas>
- <button id="compass" title="Face north" aria-label="Face north"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="18" fill="#1b1814" stroke="#c39a5c" stroke-width="2.5"/><path d="M20 5l4.5 15h-9z" fill="#c8402c" stroke="#140e09"/><path d="M20 35l4.5-15h-9z" fill="#e8dcc0" stroke="#140e09"/><text x="20" y="13.5" text-anchor="middle" font-size="7" font-family="system-ui" font-weight="700" fill="#fff">N</text></svg></button>
+<div id="mapbox"><canvas id="minimap" aria-label="Minimap: click to walk"></canvas><i id="mapring"></i>
+ <button id="compass" title="Face north" aria-label="Face north"><svg viewBox="0 0 40 40"><path d="M20 3.5l4.6 16.2-4.6 1.4-4.4-1.6z" fill="#b8321f" stroke="#1a0a04" stroke-width="1.1" stroke-linejoin="round"/><path d="M20 3.5l4.6 16.2-4.6 1.4z" fill="#7a1a0e"/><path d="M20 36.5l4.4-16.6-4.4-1.2-4.6 1.4z" fill="#e8d8b2" stroke="#1a0a04" stroke-width="1.1" stroke-linejoin="round"/><path d="M20 36.5l-4.6-16.4 4.6-1.4z" fill="#b8a47e"/><circle cx="20" cy="20" r="2.4" fill="#e0b56a" stroke="#2a1606" stroke-width="1"/><text x="20" y="14.6" text-anchor="middle" font-size="6.4" font-family="Palatino Linotype,Georgia,serif" font-weight="700" fill="#fff4d8" stroke="#1a0a04" stroke-width=".5" paint-order="stroke">N</text></svg></button>
  <div class="orb hp" title="Health"><span class="num">–</span><span class="ball"><span class="fill"></span>${ORB.hp}</span></div>
  <button class="orb run" title="Run (click to toggle)" aria-pressed="false"><span class="num">100</span><span class="ball"><span class="fill"></span>${ORB.run}</span></button>
 </div>
@@ -34,7 +34,7 @@ export function hud(o) {
  const $ = s => root.querySelector(s);
  const pane = $('#pane'), tabs = $('#tabs'), log = $('#chat .log'), hover = $('#hovertext'), ctx = $('#ctx'), qwin = $('#qwin');
  const hpOrb = $('.orb.hp'), runOrb = $('.orb.run');
- let prevTab = null, cat = null, view = null, j = null, tab = 'inventory', hpMax = 0, run = false, retaliate = true, hpNow = null, lastBag = '', lastSkills = '', lastQuests = '', drag = null;
+ let forged = false, prevTab = null, cat = null, view = null, j = null, tab = 'inventory', hpMax = 0, run = false, retaliate = true, hpNow = null, lastBag = '', lastSkills = '', lastQuests = '', drag = null;
  // ---- Tabs ----
  const TABS = [['combat', 'Combat options'], ['skills', 'Skills'], ['quests', 'Quests'], ['inventory', 'Inventory'], ['equipment', 'Worn equipment'], ['settings', 'Settings']];
  for (const [id, label] of TABS) {
@@ -42,6 +42,11 @@ export function hud(o) {
   // Clicking the open tab closes the panel (WS5: nothing is open until a tab is chosen).
   b.onclick = () => {audio?.cue('click'); show(tab === id ? null : id); o.onLearn?.('tab:' + id)}; tabs.append(b);
  }
+ // Tab and skill glyphs rendered from 3D (iconsmith), swapped in when made.
+ forgeGlyphs(TABS.map(t => t[0]), ['woodcutting', 'hunting', 'cooking', 'melee', 'ranged', 'magic', 'defence', 'vitality'], (id, s) => {
+  const b = tabs.querySelector('[data-tab=' + id + ']'); if (!b) return;
+  const c = document.createElement('canvas'); c.width = c.height = s.width; c.getContext('2d').drawImage(s, 0, 0); b.replaceChildren(c);
+ }, () => {lastSkills = ''; render(true)});
  function show(id) {tab = id; pane.hidden = !id; $('#side').classList.toggle('closed', !id); for (const b of tabs.children) {b.setAttribute('aria-selected', b.dataset.tab === id); if (b.dataset.tab === id) b.classList.remove('flash', 'hint')} render(true)}
  function render(force) {
   if (!tab) return;
@@ -79,7 +84,7 @@ export function hud(o) {
    const d = document.createElement('div'); d.className = 'slot' + (s ? ' full' : ''); d.dataset.i = i;
    if (s) {
     d.append(itemIcon(s.id, itemName(s.id)));
-    if (s.count > 1) {const n = document.createElement('span'); n.className = 'n'; n.textContent = s.count > 99999 ? Math.floor(s.count / 1000) + 'K' : s.count; d.append(n)}
+    if (s.count > 1) d.append(stackCount(s.count));
     const name = itemName(s.id), opts = itemOpts(s.id), eq = G.eqOf(s.id);
     if (eq && !G.meets(eq)) d.classList.add('locked');
     if (banking) {
@@ -131,7 +136,7 @@ export function hud(o) {
    const v = view?.skills?.find(x => x.id === s.id), lvl = v?.level; total += lvl || 0;
    const d = document.createElement('div'); d.className = 'skill' + (pulse.has(s.id) ? ' pulse' : ''); d.style.gridColumn = col; d.style.gridRow = i + 1;
    const prev = v ? floorXp(v) : null, frac = v && v.next != null && prev != null ? (v.xp - prev) / Math.max(1, v.next - prev) : v?.next == null && v ? 1 : null;
-   d.innerHTML = (SKILL[s.id] || SKILL._) + '<span>' + esc(s.name) + (frac != null ? '<i><em style="width:' + (100 * Math.max(0, Math.min(1, frac))).toFixed(0) + '%"></em></i>' : '') + '</span><b>' + (lvl ?? '–') + '</b>';
+   d.innerHTML = skillIcon(s.id) + '<span>' + esc(s.name) + (frac != null ? '<i><em style="width:' + (100 * Math.max(0, Math.min(1, frac))).toFixed(0) + '%"></em></i>' : '') + '</span><b>' + (lvl ?? '–') + '</b>';
    const does = role(s) && DOES[role(s)] ? '<br><span class="more">' + esc(DOES[role(s)](s)) + '</span>' : '';
    const text = v ? '<b>' + esc(s.name) + '</b> level ' + lvl + does + '<br><span class="more">XP: ' + fmt(v.xp) + (v.next != null ? '<br>Next level at: ' + fmt(v.next) + '<br>Remaining: ' + fmt(v.next - v.xp) : '<br>Mastered') + '</span>' : esc(s.name);
    d.onpointerenter = e => tip(e, text); d.onpointermove = tipMove; d.onpointerleave = () => tip(null);
@@ -375,6 +380,7 @@ export function hud(o) {
   },
   data(d) {
    cat = d.cat; view = d.view; j = d.j;
+   if (cat?.items && !forged) {forged = true; forgeIcons(cat.items)}
    if (j && j.hp > hpMax) hpMax = j.hp;
    if (view?.me?.hpMax) hpMax = view.me.hpMax;
    if (view?.me?.retaliate !== undefined && view.me.retaliate !== retaliate) api.setRetaliate(view.me.retaliate);

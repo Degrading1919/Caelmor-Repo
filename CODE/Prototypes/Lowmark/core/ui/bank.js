@@ -6,9 +6,8 @@
 // the rest), and the footer deposits the whole bag or everything worn. A
 // deposit chest only takes things in. The window opens and closes with the
 // host's `v.bank`; every change is an op (.work/sys/contract.md).
-import {itemIcon} from './icons.js';
+import {itemIcon, stackCount} from './icons.js';
 
-const short = n => n > 9999999 ? Math.floor(n / 1e6) + 'M' : n > 99999 ? Math.floor(n / 1000) + 'K' : String(n);
 export function bank(k) {
  const {root, send, audio, esc} = k;
  root.insertAdjacentHTML('beforeend', `<section id="bankwin" class="win frame" role="dialog" aria-label="Bank" hidden><header><b></b><button aria-label="Close">✕</button></header>
@@ -69,7 +68,7 @@ export function bank(k) {
    if (query && !name.toLowerCase().includes(query)) continue;
    const d = document.createElement('div'); d.className = 'slot full'; d.setAttribute('role', 'gridcell');
    d.append(itemIcon(it.id, name));
-   const n = document.createElement('span'); n.className = 'n'; n.textContent = short(it.count); d.append(n);
+   d.append(stackCount(it.count, true));
    if (withdraw) {
     d.onclick = () => {send('withdraw', it.id, count()); audio?.cue('coins'); k.tip(null)};
     d.oncontextmenu = e => {e.preventDefault(); k.menu(e.clientX, e.clientY, opts(it.id, name, 'Withdraw', 'withdraw'))};
