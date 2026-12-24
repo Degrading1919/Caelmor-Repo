@@ -158,6 +158,7 @@ sealed partial class Resident
             case 1:OpenBank=a.key;break;
             case 2:TakePack(int.Parse(a.key));break;
             case 3:ClaimKeeper();break;
+            case 4:Cross(a.key,false);break;
         }
     }
     public void ClearArrival(){arrive=null;}
@@ -207,6 +208,7 @@ sealed partial class Resident
     void Died(){
         bool prot=Data.death!=null&&Protected();
         Died0();
+        KeepCrossed();if(prot)Fell();
         var pk=Packs.LastOrDefault();bool fresh=pk!=null&&pk.left==(Data.death?.packPlayTicks>0?Data.death.packPlayTicks:9000);
         DeathEvent=new{@protected=prot,kept=KeptList(),pack=fresh&&!prot?new{id=pk!.id,x=MathF.Round(pk.x,2),z=MathF.Round(pk.z,2),expires=pk.left/10}:null,wake=Wake(prot)};
     }
@@ -255,6 +257,7 @@ sealed partial class Resident
         // Recovery packs count down only in play time; unclaimed packs go to the keeper.
         for(int i=Packs.Count-1;i>=0;i--)if(--Packs[i].left<=0){Merge(Keeper,Packs[i].items);Packs.RemoveAt(i);PacksExpired++;SaveRequested=true;Notice="Your pack has gone to the recovery keeper at your respawn point.";}
         Arrival();
+        LessonTick(tick);
         if(OpenBank is {} ob&&Data.banks?.FirstOrDefault(b=>b.id==ob) is {} bd){var at=BankPoint(bd);if(Dist(at.x,at.z)>3f||Moving)OpenBank=null;}
     }
 
@@ -262,11 +265,12 @@ sealed partial class Resident
     public sealed class Extras{
         public Dictionary<string,ItemAmount>? gear;public Dictionary<string,int>? bank;public List<Pack>? packs;public Dictionary<string,int>? keeper;
         public string? stance;public string? questSkill;public int packSeq;
+        public LessonSave? lessons;   // WS4 (Host/Lessons.cs)
     }
     public Extras CaptureExtras()=>new(){
         gear=Gear.ToDictionary(kv=>kv.Key,kv=>new ItemAmount(kv.Value.id,kv.Value.count)),
         bank=new(Bank),packs=Packs.Select(p=>new Pack{id=p.id,x=p.x,z=p.z,left=p.left,items=new(p.items)}).ToList(),keeper=new(Keeper),
-        stance=StanceId,questSkill=QuestSkill,packSeq=packSeq};
+        stance=StanceId,questSkill=QuestSkill,packSeq=packSeq,lessons=CaptureLessons()};
     // Refuses (never drops) an owned item the content no longer has, like the bag rule in SaveV2.
     public static void CheckExtras(Extras? e){
         if(e==null)return;

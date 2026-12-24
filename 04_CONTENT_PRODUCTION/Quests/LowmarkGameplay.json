@@ -8626,5 +8626,1324 @@
         "recoverAt": "fire"
       }
     ]
-  }
+  },
+  "instructions": [
+    {
+      "id": "landing_onboarding",
+      "quest": "lowmark.main.01_true_line",
+      "name": "Whisperflow Landing",
+      "tutorial": true,
+      "initialTabs": [
+        "settings"
+      ],
+      "initialOrbs": [
+        "hp"
+      ],
+      "skip": {
+        "title": "Skip the lessons?",
+        "text": "The Landing teaches the controls step by step: walking, talking, your pack, fighting, skills, your journal and running. If you know your way round a game like this, you can turn the lessons off. All tabs appear at once and the arrows stop. The True Line itself stays: it is your first quest, and the people here are still waiting.",
+        "confirm": "Skip the lessons",
+        "cancel": "Keep the lessons",
+        "offer": "New to the vale? The lessons on the left will walk you through. Played before?"
+      },
+      "death": {
+        "title": "Back on your feet",
+        "text": "You fell, but while you learn the Landing you keep everything you carry. Your health is full again. Walk back when you are ready, and step aside when an enemy winds up."
+      },
+      "steps": [
+        {
+          "id": "camera",
+          "title": "Looking around",
+          "text": "Hold the right mouse button and drag to turn the camera. Roll the mouse wheel to zoom in and out.",
+          "when": {
+            "stageFrom": "S00_arrive",
+            "stageTo": "S00_arrive"
+          },
+          "done": {
+            "event": "camera"
+          },
+          "source": "Tutorial Island orientation: camera first (Foundational_Milestone_Plan.md \u00a71)"
+        },
+        {
+          "id": "walk",
+          "title": "Walking",
+          "text": "Click on the ground where you want to go. Follow the road down to the landing, where voices are raised. The arrow shows the way, here and on the map in the top corner, and you can click the map to walk too.",
+          "when": {
+            "stageFrom": "S00_arrive",
+            "stageTo": "S00_arrive"
+          },
+          "done": {
+            "flags": [
+              "arrived"
+            ]
+          },
+          "arrow": [
+            {
+              "target": "arrival"
+            }
+          ],
+          "source": "Caelmor_Lowmark_Quest_The_True_Line.md \u00a76 Beat 0"
+        },
+        {
+          "id": "talk",
+          "title": "Talking to people",
+          "text": "Maelin Rowe, the barge master, and Hollis Avery, a Crestbridge keeper, are arguing at the tollpost. Click someone to talk to them. Press Space or click to read on, and pick a reply with the mouse or the number keys. Hear both sides.",
+          "when": {
+            "stageFrom": "S01_hear_both",
+            "stageTo": "S01_hear_both"
+          },
+          "done": {
+            "flags": [
+              "heard_both"
+            ]
+          },
+          "progress": {
+            "label": "Heard",
+            "flags": [
+              "heard_river",
+              "heard_order",
+              "heard_both"
+            ]
+          },
+          "arrow": [
+            {
+              "target": "maelin",
+              "unless": [
+                "heard_river"
+              ]
+            },
+            {
+              "target": "hollis"
+            }
+          ],
+          "source": "Caelmor_Lowmark_Quest_The_True_Line.md \u00a76 Beat 1"
+        },
+        {
+          "id": "journal",
+          "title": "Your quest journal",
+          "text": "You have started a quest: The True Line. Open the Quest list, the flashing tab on the right, and click The True Line. Your journal always shows what to do next.",
+          "when": {
+            "stageFrom": "S02_read_post",
+            "stageTo": "S03_find_old_post"
+          },
+          "done": {
+            "event": "journal"
+          },
+          "reveal": {
+            "tabs": [
+              "quests"
+            ]
+          },
+          "arrow": [
+            {
+              "tab": "quests"
+            }
+          ],
+          "source": "Tutorial Island quest guide; AGENTS.md interface conventions"
+        },
+        {
+          "id": "examine",
+          "title": "Examining",
+          "text": "Right-click anything to see every option, including Examine. Right-click the yellow marker post on the bank and choose Examine.",
+          "when": {
+            "stageFrom": "S02_read_post",
+            "stageTo": "S02_read_post"
+          },
+          "done": {
+            "event": "examine"
+          },
+          "arrow": [
+            {
+              "target": "false_post"
+            }
+          ],
+          "source": "Pre-EoC right-click menu (Choose Option)"
+        },
+        {
+          "id": "inspect",
+          "title": "Looking closely",
+          "text": "Some things are worth a closer look. Right-click the yellow post again and check its notch, its footing and the drag marks beside it.",
+          "when": {
+            "stageFrom": "S02_read_post",
+            "stageTo": "S02_read_post"
+          },
+          "done": {
+            "flags": [
+              "notch",
+              "earth",
+              "drag"
+            ]
+          },
+          "progress": {
+            "label": "Checked",
+            "flags": [
+              "notch",
+              "earth",
+              "drag"
+            ]
+          },
+          "arrow": [
+            {
+              "target": "false_post"
+            }
+          ],
+          "source": "Caelmor_Lowmark_Quest_The_True_Line.md \u00a76 Beat 2"
+        },
+        {
+          "id": "trail",
+          "title": "Following a trail",
+          "text": "The drag marks run upstream along the reed bank. Geese guard a nest on the reed path: they defend it, but they will not chase you past the reeds. Find where the drag marks end.",
+          "when": {
+            "stageFrom": "S03_find_old_post",
+            "stageTo": "S03_find_old_post"
+          },
+          "done": {
+            "flags": [
+              "post_found"
+            ]
+          },
+          "arrow": [
+            {
+              "target": "old_post"
+            }
+          ],
+          "source": "Caelmor_Lowmark_Quest_The_True_Line.md \u00a76 Beat 3, \u00a77 E1"
+        },
+        {
+          "id": "inventory",
+          "title": "Your pack",
+          "text": "You picked up the weathered post. Open your pack, the flashing tab, to see what you carry. Quest items cannot be dropped or lost.",
+          "when": {
+            "stageFrom": "S04_clear_footing",
+            "stageTo": "S05_cut_post"
+          },
+          "done": {
+            "event": "tab:inventory"
+          },
+          "reveal": {
+            "tabs": [
+              "inventory"
+            ]
+          },
+          "arrow": [
+            {
+              "tab": "inventory"
+            }
+          ],
+          "source": "Caelmor_Lowmark_Quest_The_True_Line.md \u00a711 (quest items not droppable)"
+        },
+        {
+          "id": "stance",
+          "title": "Combat options",
+          "text": "Something is stirring the silt in the shallows by the old footing. Before you wade in, open Combat options, the flashing tab. Focused trains your fighting skill; Guarded trains Defence as well. Auto retaliate makes you fight back when attacked.",
+          "when": {
+            "stageFrom": "S04_clear_footing",
+            "stageTo": "S04_clear_footing"
+          },
+          "done": {
+            "event": "tab:combat"
+          },
+          "reveal": {
+            "tabs": [
+              "combat"
+            ]
+          },
+          "arrow": [
+            {
+              "tab": "combat"
+            }
+          ],
+          "source": "CPF \u00a710 D2 stances; pre-EoC combat options tab"
+        },
+        {
+          "id": "fight",
+          "title": "Fighting",
+          "text": "Wade into the shallows at the old footing. Click a creature to attack it. When the water ripples towards you, step aside. If you fall while you learn the Landing you lose nothing: you wake by the fire with everything you carry.",
+          "when": {
+            "stageFrom": "S04_clear_footing",
+            "stageTo": "S04_clear_footing"
+          },
+          "done": {
+            "anyOf": [
+              {
+                "flags": [
+                  "silt1_dead",
+                  "silt2_dead",
+                  "silt3_dead",
+                  "leech_dead"
+                ]
+              },
+              {
+                "flags": [
+                  "silt_clear"
+                ]
+              }
+            ]
+          },
+          "progress": {
+            "label": "Defeated",
+            "flags": [
+              "silt1_dead",
+              "silt2_dead",
+              "silt3_dead",
+              "leech_dead"
+            ]
+          },
+          "arrow": [
+            {
+              "target": "footing"
+            }
+          ],
+          "source": "Caelmor_Lowmark_Quest_The_True_Line.md \u00a77 E2, \u00a711 death"
+        },
+        {
+          "id": "clear",
+          "title": "Clearing the footing",
+          "text": "The shallows are quiet. Clear the silt from the old footing: stand still while you work.",
+          "when": {
+            "stageFrom": "S04_clear_footing",
+            "stageTo": "S04_clear_footing"
+          },
+          "done": {
+            "flags": [
+              "silt_clear"
+            ]
+          },
+          "arrow": [
+            {
+              "target": "footing"
+            }
+          ],
+          "source": "Caelmor_Lowmark_Quest_The_True_Line.md \u00a76 Beat 4"
+        },
+        {
+          "id": "skills",
+          "title": "Skills and levels",
+          "text": "You have gained levels. Open Skills, the flashing tab, to see them. Point at a skill to see how far you are from the next level.",
+          "when": {
+            "stageFrom": "S05_cut_post",
+            "stageTo": "S06_seat_post"
+          },
+          "done": {
+            "event": "tab:skills"
+          },
+          "reveal": {
+            "tabs": [
+              "skills"
+            ]
+          },
+          "arrow": [
+            {
+              "tab": "skills"
+            }
+          ],
+          "source": "CPF \u00a710 D5 (first-fight level-up); D6 tutorial step award after S04"
+        },
+        {
+          "id": "equip",
+          "title": "Wielding",
+          "text": "Talk to Maelin at the footing. When she lends you a hatchet, click it in your pack to wield it. The Worn equipment tab shows what you hold, and a wielded hatchet cuts wood and fights.",
+          "when": {
+            "stageFrom": "S05_cut_post",
+            "stageTo": "S05_cut_post"
+          },
+          "done": {
+            "worn": [
+              "crew_hatchet"
+            ]
+          },
+          "reveal": {
+            "tabs": [
+              "equipment"
+            ]
+          },
+          "arrow": [
+            {
+              "target": "maelin_footing",
+              "unless": [
+                "tool_loaned"
+              ]
+            },
+            {
+              "tab": "inventory"
+            }
+          ],
+          "source": "Caelmor_Lowmark_Quest_The_True_Line.md \u00a76 Beat 5; CPF \u00a74 equipment"
+        },
+        {
+          "id": "gather",
+          "title": "Woodcutting",
+          "text": "Maelin wants a straight stem from a ribboned stool in the renewal coppice, up the bank behind the landing. Click a ribboned stool to cut one.",
+          "when": {
+            "stageFrom": "S05_cut_post",
+            "stageTo": "S05_cut_post"
+          },
+          "done": {
+            "flags": [
+              "stem_cut"
+            ]
+          },
+          "arrow": [
+            {
+              "target": "coppice"
+            }
+          ],
+          "source": "Caelmor_Lowmark_Quest_The_True_Line.md \u00a76 Beat 5"
+        },
+        {
+          "id": "seat",
+          "title": "Setting the post",
+          "text": "Take the stem back to the old footing. Cut the notch, then seat the post on the stone.",
+          "when": {
+            "stageFrom": "S06_seat_post",
+            "stageTo": "S06_seat_post"
+          },
+          "done": {
+            "flags": [
+              "river_read"
+            ]
+          },
+          "quiet": {
+            "flags": [
+              "discovery"
+            ],
+            "none": [
+              "river_read"
+            ]
+          },
+          "arrow": [
+            {
+              "target": "footing",
+              "unless": [
+                "discovery"
+              ]
+            },
+            {
+              "target": "maelin_footing"
+            }
+          ],
+          "source": "Caelmor_Lowmark_Quest_The_True_Line.md \u00a76 Beat 6, \u00a78 (no interface during the discovery)"
+        },
+        {
+          "id": "prove",
+          "title": "Proof",
+          "text": "Take the weathered post to Hollis at the tollpost and show him what you found. Two proofs will do, and what people told you can count.",
+          "when": {
+            "stageFrom": "S07_prove",
+            "stageTo": "S07_prove"
+          },
+          "done": {
+            "flags": [
+              "crossing_closed"
+            ]
+          },
+          "arrow": [
+            {
+              "target": "hollis"
+            }
+          ],
+          "source": "Caelmor_Lowmark_Quest_The_True_Line.md \u00a76 Beat 7"
+        },
+        {
+          "id": "run",
+          "title": "Running",
+          "text": "The river is rising. Click the run orb beside the map to run. Running uses energy, shown on the orb; it comes back while you walk or stand.",
+          "when": {
+            "stageFrom": "S08_high_ground",
+            "stageTo": "S08_high_ground"
+          },
+          "done": {
+            "event": "run"
+          },
+          "reveal": {
+            "orbs": [
+              "run"
+            ]
+          },
+          "arrow": [
+            {
+              "orb": "run"
+            }
+          ],
+          "source": "Phase 1.3 \u00a71 run energy, approved 23 Dec 2026"
+        },
+        {
+          "id": "boar",
+          "title": "The furrow boar",
+          "text": "A furrow boar is in the grain. Draw it off and fight it. When it paws the ground and lowers its head, step out of its line.",
+          "when": {
+            "stageFrom": "S08_high_ground",
+            "stageTo": "S08_high_ground",
+            "flags": [
+              "sack3_lifted"
+            ]
+          },
+          "done": {
+            "flags": [
+              "boar_dead"
+            ]
+          },
+          "arrow": [
+            {
+              "target": "boar"
+            }
+          ],
+          "source": "Caelmor_Lowmark_Quest_The_True_Line.md \u00a77 E4; Caelmor_Lowmark_The_True_Line_Cast_and_Dialogue.md D8"
+        },
+        {
+          "id": "carry",
+          "title": "Moving the camp",
+          "text": "Carry Wynn's three grain sacks and Nan's trunk up to the high landing. Click a load to lift it, then click the high landing to set it down.",
+          "when": {
+            "stageFrom": "S08_high_ground",
+            "stageTo": "S08_high_ground"
+          },
+          "done": {
+            "flags": [
+              "sack1_done",
+              "sack2_done",
+              "sack3_done",
+              "trunk_done"
+            ]
+          },
+          "progress": {
+            "label": "Carried",
+            "flags": [
+              "sack1_done",
+              "sack2_done",
+              "sack3_done",
+              "trunk_done"
+            ]
+          },
+          "arrow": [
+            {
+              "target": "camp",
+              "unless": [
+                "sack1_done"
+              ]
+            },
+            {
+              "target": "grain",
+              "unless": [
+                "sack3_done"
+              ]
+            },
+            {
+              "target": "trunk",
+              "unless": [
+                "trunk_done"
+              ]
+            },
+            {
+              "target": "camp"
+            }
+          ],
+          "source": "Caelmor_Lowmark_Quest_The_True_Line.md \u00a76 Beat 8"
+        },
+        {
+          "id": "uphill",
+          "title": "Settling the camp",
+          "text": "Check that everyone and everything made it up to the high landing.",
+          "when": {
+            "stageFrom": "S08_high_ground",
+            "stageTo": "S08_high_ground"
+          },
+          "done": {
+            "flags": [
+              "people_uphill"
+            ]
+          },
+          "arrow": [
+            {
+              "target": "camp"
+            }
+          ],
+          "source": "Caelmor_Lowmark_Quest_The_True_Line.md \u00a79.1 S08"
+        },
+        {
+          "id": "harvest",
+          "title": "Hunting",
+          "text": "\"That's breakfast, if anyone here can cook.\" The boar you drew off the grain still lies by the high landing. Harvest it for its meat, or carry on to Maelin.",
+          "when": {
+            "stageFrom": "S09_choose",
+            "stageTo": "S09_choose",
+            "flags": [
+              "boar_dead"
+            ]
+          },
+          "done": {
+            "anyOf": [
+              {
+                "items": [
+                  {
+                    "id": "game_meat",
+                    "count": 1
+                  }
+                ]
+              },
+              {
+                "items": [
+                  {
+                    "id": "dried_game_strips",
+                    "count": 1
+                  }
+                ]
+              },
+              {
+                "flags": [
+                  "TL_FED_CAMP"
+                ]
+              }
+            ]
+          },
+          "arrow": [
+            {
+              "target": "boar"
+            }
+          ],
+          "optional": true,
+          "source": "Caelmor_Lowmark_Quest_The_True_Line.md \u00a76 Beat 8 optional; Caelmor_Lowmark_The_True_Line_Cast_and_Dialogue.md D8 boar defeated"
+        },
+        {
+          "id": "firewood",
+          "title": "Firewood",
+          "text": "Cooking needs fuel. Cut timber from the renewal coppice.",
+          "when": {
+            "stageFrom": "S09_choose",
+            "stageTo": "S09_choose",
+            "flags": [
+              "boar_dead"
+            ]
+          },
+          "done": {
+            "anyOf": [
+              {
+                "items": [
+                  {
+                    "id": "common_timber",
+                    "count": 1
+                  }
+                ]
+              },
+              {
+                "items": [
+                  {
+                    "id": "dried_game_strips",
+                    "count": 1
+                  }
+                ]
+              },
+              {
+                "flags": [
+                  "TL_FED_CAMP"
+                ]
+              }
+            ]
+          },
+          "arrow": [
+            {
+              "target": "timber"
+            }
+          ],
+          "optional": true,
+          "source": "Tutorial Island linked chains (logs feed fire, fire feeds cooking)"
+        },
+        {
+          "id": "cook",
+          "title": "Cooking",
+          "text": "Cook the meat at the high landing fire.",
+          "when": {
+            "stageFrom": "S09_choose",
+            "stageTo": "S09_choose",
+            "flags": [
+              "boar_dead"
+            ]
+          },
+          "done": {
+            "anyOf": [
+              {
+                "items": [
+                  {
+                    "id": "dried_game_strips",
+                    "count": 1
+                  }
+                ]
+              },
+              {
+                "flags": [
+                  "TL_FED_CAMP"
+                ]
+              }
+            ]
+          },
+          "arrow": [
+            {
+              "target": "fire"
+            }
+          ],
+          "optional": true,
+          "source": "Caelmor_Lowmark_Quest_The_True_Line.md \u00a76 Beat 8 S08b"
+        },
+        {
+          "id": "eat",
+          "title": "Eating",
+          "text": "Food gives back health. Click the dried strips in your pack to eat them when you are hurt. Or keep them: Nan would be glad of a share for the camp.",
+          "when": {
+            "stageFrom": "S09_choose",
+            "stageTo": "S09_choose",
+            "flags": [
+              "boar_dead"
+            ]
+          },
+          "done": {
+            "anyOf": [
+              {
+                "event": "eat"
+              },
+              {
+                "flags": [
+                  "TL_FED_CAMP"
+                ]
+              }
+            ]
+          },
+          "arrow": [
+            {
+              "tab": "inventory"
+            }
+          ],
+          "optional": true,
+          "source": "CPF \u00a73.2 food and eating"
+        },
+        {
+          "id": "choose",
+          "title": "A choice",
+          "text": "Maelin and Hollis both want the proof. Talk to Maelin by the fire and decide who keeps it. No answer is wrong.",
+          "when": {
+            "stageFrom": "S09_choose",
+            "stageTo": "S09_choose"
+          },
+          "done": {
+            "flags": [
+              "choices_done"
+            ]
+          },
+          "arrow": [
+            {
+              "target": "maelin_camp"
+            }
+          ],
+          "source": "Caelmor_Lowmark_Quest_The_True_Line.md \u00a76 Beat 9, \u00a79.3"
+        },
+        {
+          "id": "night",
+          "title": "Night at the high landing",
+          "text": "The camp settles for the night. Talk to anyone by the fire if you like, then say good night to Maelin.",
+          "when": {
+            "stageFrom": "S10_night",
+            "stageTo": "S10_night"
+          },
+          "done": {
+            "flags": [
+              "quest_done"
+            ]
+          },
+          "arrow": [
+            {
+              "target": "maelin_camp"
+            }
+          ],
+          "source": "Caelmor_Lowmark_Quest_The_True_Line.md \u00a76 Beat 10"
+        },
+        {
+          "id": "bank",
+          "title": "The deposit chest",
+          "text": "The crew keep a deposit chest by the fire. Anything you leave in it waits for you at any bank in the vale. Try it, or carry on.",
+          "when": {
+            "flags": [
+              "quest_done"
+            ],
+            "bankAvailable": "landing_deposit_chest"
+          },
+          "until": {
+            "crossed": "whisperflow_ferry"
+          },
+          "done": {
+            "event": "bank"
+          },
+          "arrow": [
+            {
+              "bank": "landing_deposit_chest"
+            }
+          ],
+          "optional": true,
+          "source": "banks[landing_deposit_chest].availability (single switch); Tutorial Island bank lesson"
+        },
+        {
+          "id": "cross",
+          "title": "The crossing",
+          "text": "The true post reads clear. Maelin is ready at the ferry steps. Once you cross, the Landing is behind you: you cannot come back until something calls you here.",
+          "when": {
+            "flags": [
+              "quest_done"
+            ]
+          },
+          "done": {
+            "crossed": "whisperflow_ferry"
+          },
+          "arrow": [
+            {
+              "crossing": "whisperflow_ferry"
+            }
+          ],
+          "source": "Caelmor_Lowmark_Quest_The_True_Line.md \u00a76 Completion, \u00a710; Director brief 23 Dec 2026 (ferryman cutscene ends the tutorial)"
+        }
+      ],
+      "reminders": [
+        {
+          "target": "maelin",
+          "when": {
+            "stageFrom": "S02_read_post",
+            "stageTo": "S03_find_old_post"
+          },
+          "text": "Maelin: Go and look at that post. Properly. Then talk to whoever's been on this bank longest.",
+          "source": "Caelmor_Lowmark_The_True_Line_Cast_and_Dialogue.md D1.43"
+        },
+        {
+          "target": "hollis",
+          "when": {
+            "stageFrom": "S02_read_post",
+            "stageTo": "S06_seat_post"
+          },
+          "text": "Hollis: If the marker's false, prove it. Show me, and I'll write it down and shut the crossing myself.",
+          "source": "LowmarkGameplay.json action settle"
+        },
+        {
+          "target": "maelin_footing",
+          "when": {
+            "stageFrom": "S05_cut_post",
+            "stageTo": "S05_cut_post",
+            "flags": [
+              "tool_loaned"
+            ]
+          },
+          "text": "Maelin: Coppice is up the bank. Cut me a straight stem, a wrist and a half thick. Only the ribboned stools. The rest are growing.",
+          "source": "Caelmor_Lowmark_The_True_Line_Cast_and_Dialogue.md D5.06"
+        },
+        {
+          "target": "maelin_footing",
+          "when": {
+            "stageFrom": "S06_seat_post",
+            "stageTo": "S06_seat_post",
+            "none": [
+              "discovery"
+            ]
+          },
+          "text": "Maelin: Because I'm watching this bank till there's a post on that stone. And you'll remember it better.",
+          "source": "Caelmor_Lowmark_The_True_Line_Cast_and_Dialogue.md D5.08"
+        },
+        {
+          "target": "maelin_return",
+          "when": {
+            "stageFrom": "S07_prove",
+            "stageTo": "S07_prove"
+          },
+          "text": "Maelin: Water's at the notch. Crossing's shut. Same as I've said since dawn. Go and show Avery his notch.",
+          "source": "LowmarkGameplay.json action maelin_after"
+        },
+        {
+          "target": "maelin_return",
+          "when": {
+            "stageFrom": "S08_high_ground",
+            "stageTo": "S08_high_ground"
+          },
+          "text": "Maelin: Sacks first, then people's things. Nobody stays on the low bank tonight.",
+          "source": "Caelmor_Lowmark_The_True_Line_Cast_and_Dialogue.md D8 step start"
+        },
+        {
+          "target": "wynn",
+          "when": {
+            "stageFrom": "S08_high_ground",
+            "stageTo": "S08_high_ground"
+          },
+          "text": "Wynn: Mind that one, it's split. No, the other. Fine, it's both.",
+          "source": "Caelmor_Lowmark_The_True_Line_Cast_and_Dialogue.md D8 first sack"
+        },
+        {
+          "target": "maelin_camp",
+          "when": {
+            "flags": [
+              "quest_done"
+            ]
+          },
+          "text": "Maelin: Reads open today. Get in.",
+          "source": "Caelmor_Lowmark_The_True_Line_Cast_and_Dialogue.md Part 4 post-quest lines (crossing open)"
+        }
+      ],
+      "source": "CODE/Prototypes/Lowmark/research/onboarding_ws4.md (Tutorial Island research, teaching order and canon checks)"
+    }
+  ],
+  "cutscenes": [
+    {
+      "id": "landing_arrival",
+      "name": "The waiting bank",
+      "location": "whisperflow",
+      "quest": "lowmark.main.01_true_line",
+      "skippable": true,
+      "trigger": {
+        "stageFrom": "S00_arrive",
+        "stageTo": "S00_arrive",
+        "none": [
+          "arrived"
+        ]
+      },
+      "shots": [
+        {
+          "at": "arrival",
+          "from": [
+            0,
+            9.2,
+            13.9
+          ],
+          "to": [
+            3.7,
+            7.3,
+            10.8
+          ],
+          "look": [
+            0,
+            1.2,
+            0
+          ],
+          "seconds": 5.5,
+          "caption": "Whisperflow Landing"
+        },
+        {
+          "at": "grain",
+          "from": [
+            5.3,
+            3.7,
+            5.3
+          ],
+          "to": [
+            3.3,
+            3.4,
+            5.7
+          ],
+          "look": [
+            0,
+            1,
+            0
+          ],
+          "seconds": 4
+        },
+        {
+          "at": "false_post",
+          "from": [
+            0,
+            4.5,
+            7.1
+          ],
+          "to": [
+            1.5,
+            4,
+            6
+          ],
+          "look": [
+            0,
+            0.8,
+            0
+          ],
+          "seconds": 4
+        },
+        {
+          "at": "hollis",
+          "from": [
+            0,
+            3,
+            5.8
+          ],
+          "to": [
+            -1,
+            2.9,
+            5.3
+          ],
+          "look": [
+            0,
+            1.3,
+            0
+          ],
+          "seconds": 3.4,
+          "caption": "Maelin: Water's over the notch. I don't care what's pinned to the board."
+        },
+        {
+          "at": "hollis",
+          "from": [
+            -1,
+            2.9,
+            5.3
+          ],
+          "to": [
+            -2,
+            2.8,
+            4.8
+          ],
+          "look": [
+            0,
+            1.3,
+            0
+          ],
+          "seconds": 3.4,
+          "caption": "Hollis: It's under the notch. Look at it. It's plainly under."
+        },
+        {
+          "at": "hollis",
+          "from": [
+            -2,
+            2.8,
+            4.8
+          ],
+          "to": [
+            -2.6,
+            2.8,
+            4.5
+          ],
+          "look": [
+            0,
+            1.3,
+            0
+          ],
+          "seconds": 2.6,
+          "caption": "Maelin: That post is."
+        }
+      ],
+      "source": "Caelmor_Lowmark_Quest_The_True_Line.md \u00a75.1 area A, \u00a76 Beat 0; Caelmor_Lowmark_The_True_Line_Cast_and_Dialogue.md D0 argument loop"
+    },
+    {
+      "id": "landing_nightfall",
+      "name": "Night at the high landing",
+      "location": "whisperflow",
+      "quest": "lowmark.main.01_true_line",
+      "skippable": true,
+      "atmosphere": "nightcamp",
+      "trigger": {
+        "flags": [
+          "choices_done"
+        ],
+        "none": [
+          "quest_done"
+        ]
+      },
+      "shots": [
+        {
+          "at": "fire",
+          "from": [
+            5.2,
+            4,
+            5.2
+          ],
+          "to": [
+            4.3,
+            3.6,
+            4.3
+          ],
+          "look": [
+            0,
+            0.8,
+            0
+          ],
+          "seconds": 5,
+          "caption": "Household: Rivers carve stone by waiting. So do we, apparently."
+        },
+        {
+          "at": "fire",
+          "from": [
+            1.5,
+            3.2,
+            6
+          ],
+          "to": [
+            2.6,
+            2.9,
+            5
+          ],
+          "look": [
+            4,
+            1.3,
+            -1
+          ],
+          "seconds": 4.5,
+          "caption": "Ansel: Lantern coming in! Wraithwatch. Nobody throw anything."
+        }
+      ],
+      "source": "Caelmor_Lowmark_Quest_The_True_Line.md \u00a76 Beat 10; Caelmor_Lowmark_The_True_Line_Cast_and_Dialogue.md D10 Ansel arrives, night barks; Director lighting ruling 23 Dec 2026"
+    },
+    {
+      "id": "landing_first_light",
+      "name": "First light",
+      "location": "whisperflow",
+      "quest": "lowmark.main.01_true_line",
+      "skippable": true,
+      "atmosphere": "firstlight",
+      "trigger": {
+        "flags": [
+          "quest_done"
+        ]
+      },
+      "shots": [
+        {
+          "at": "fire",
+          "from": [
+            5.2,
+            3.6,
+            5.2
+          ],
+          "to": [
+            4.4,
+            3.2,
+            4.4
+          ],
+          "look": [
+            0,
+            0.6,
+            0
+          ],
+          "seconds": 4,
+          "caption": "Maelin: Sleep. I'll wake you when it reads clear. River keep you."
+        },
+        {
+          "at": "true_post",
+          "from": [
+            0,
+            2.4,
+            5.7
+          ],
+          "to": [
+            0.8,
+            2.2,
+            5
+          ],
+          "look": [
+            0,
+            0.5,
+            0
+          ],
+          "seconds": 4.5
+        },
+        {
+          "at": "crossing",
+          "from": [
+            -4.7,
+            3.4,
+            -4.7
+          ],
+          "to": [
+            -4,
+            3.2,
+            -4
+          ],
+          "look": [
+            0,
+            1.2,
+            0
+          ],
+          "seconds": 4,
+          "caption": "Maelin: Reads open today. Get in."
+        }
+      ],
+      "source": "Caelmor_Lowmark_The_True_Line_Cast_and_Dialogue.md D10.11, Part 4 post-quest lines; Caelmor_Lowmark_Quest_The_True_Line.md \u00a76 Completion (\"the water will fall by morning\")"
+    },
+    {
+      "id": "crossing_out",
+      "name": "The crossing",
+      "location": "whisperflow",
+      "skippable": true,
+      "scene": "ferry_out",
+      "shots": [
+        {
+          "at": "scene",
+          "from": [
+            -8,
+            3.5,
+            -4
+          ],
+          "to": [
+            -7,
+            3.2,
+            2
+          ],
+          "look": [
+            0,
+            1,
+            1
+          ],
+          "seconds": 6
+        },
+        {
+          "at": "scene",
+          "from": [
+            0,
+            2.4,
+            -6
+          ],
+          "to": [
+            0,
+            2.6,
+            -5
+          ],
+          "look": [
+            0,
+            1.2,
+            6
+          ],
+          "seconds": 5
+        },
+        {
+          "at": "scene",
+          "from": [
+            5,
+            3,
+            5
+          ],
+          "to": [
+            4,
+            2.6,
+            3.5
+          ],
+          "look": [
+            0,
+            1,
+            0
+          ],
+          "seconds": 3.5
+        }
+      ],
+      "source": "Caelmor_Lowmark_Quest_The_True_Line.md \u00a76 Completion, \u00a710 (Maelin takes the player across first); Director brief 23 Dec 2026"
+    },
+    {
+      "id": "crossing_back",
+      "name": "Back across",
+      "location": "whisperflow",
+      "skippable": true,
+      "scene": "ferry_back",
+      "shots": [
+        {
+          "at": "scene",
+          "from": [
+            8,
+            3.5,
+            4
+          ],
+          "to": [
+            7,
+            3.2,
+            -2
+          ],
+          "look": [
+            0,
+            1,
+            -1
+          ],
+          "seconds": 6
+        },
+        {
+          "at": "scene",
+          "from": [
+            -4,
+            2.6,
+            -4
+          ],
+          "to": [
+            -3.5,
+            2.4,
+            -3
+          ],
+          "look": [
+            0,
+            1,
+            0
+          ],
+          "seconds": 3.5
+        }
+      ],
+      "source": "Act III \u00a712.4 Beat 5 (the Whisperflow crossing interaction from MQ1)"
+    }
+  ],
+  "crossings": [
+    {
+      "id": "whisperflow_ferry",
+      "name": "Maelin's ferry",
+      "location": "whisperflow",
+      "route": "ferry",
+      "gate": "ferry",
+      "examine": "Maelin's rope ferry. It crosses when the true post reads clear.",
+      "closedText": "Maelin is not taking anyone back across today.",
+      "laneText": "Maelin takes people across from the ferry steps.",
+      "outbound": {
+        "when": {
+          "flags": [
+            "quest_done"
+          ]
+        },
+        "cutscene": "crossing_out",
+        "warning": {
+          "title": "Cross with Maelin?",
+          "text": "This is where the Landing ends. Once you cross, you cannot come back to Whisperflow Landing until something calls you here, and its lessons are behind you. You keep everything you carry and everything you have learned.",
+          "confirm": "Cross the river",
+          "cancel": "Not yet"
+        }
+      },
+      "return": {
+        "cutscene": "crossing_back"
+      },
+      "access": [
+        {
+          "id": "mq12_whisperflow_at_dusk",
+          "label": "MQ12 \"Whisperflow at Dusk\" and the night crossing",
+          "quest": "lowmark.main.12_river_remains",
+          "fromStage": "S04_lanterns",
+          "afterComplete": true,
+          "source": "Caelmor_Lowmark_Main_Act_III.md L790-L798 (Beats 4-5), L831 and L840 (RR_MARK stone prop, permanent night-crossing access)",
+          "note": "Opens from Beat 4 and stays open after MQ12 (the player's mark on the stone, Maelin's crossing at night)."
+        },
+        {
+          "id": "me01_safe_bank_game",
+          "label": "ME01 Safe-bank game",
+          "flags": [
+            "quest_done"
+          ],
+          "requiresContent": [
+            "ME01_watch"
+          ],
+          "source": "Caelmor_Lowmark_Side_Quests_Discovery_and_Memory.md L1505-L1516 (trigger: after MQ1, Whisperflow shallows)",
+          "note": "Reserved until the micro-event exists. Its trigger is \"after MQ1\", so building it reopens the Landing right after The True Line: a Director decision (see research/onboarding_ws4.md)."
+        },
+        {
+          "id": "me08_lagging_pool",
+          "label": "ME08 The lagging pool",
+          "flags": [
+            "quest_done"
+          ],
+          "requiresContent": [
+            "ME08_look"
+          ],
+          "source": "Caelmor_Lowmark_Side_Quests_Discovery_and_Memory.md L1590-L1600 (after MQ1, upstream of the True Line footing; Tovin sketching if TL_TOVIN_TRUSTED)",
+          "note": "Reserved until the micro-event exists; same Director decision as ME01."
+        },
+        {
+          "id": "mq2_whisperflow_barks",
+          "label": "MQ2 crew bark and Act I post-quest barks at Whisperflow",
+          "flags": [
+            "quest_done"
+          ],
+          "requiresContent": [
+            "lowmark.main.02_short_measure"
+          ],
+          "source": "Caelmor_Lowmark_Main_Act_I.md L162 (riverfolk lead-in bark at Whisperflow after TL), L339 (hold variant: post-quest barks at Whisperflow)",
+          "note": "Reserved until MQ2 exists. Barks only: they could also be voiced elsewhere, so this entry is a candidate for removal by the Director."
+        }
+      ],
+      "provisional": "Far-bank slip and road: PROVISIONAL.md under TC-13 (which settlement lies across the crossing is unverified)."
+    }
+  ]
 }

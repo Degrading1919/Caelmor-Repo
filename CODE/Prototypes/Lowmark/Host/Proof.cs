@@ -12,6 +12,7 @@ static partial class Host
     static int seq,Retries;
     static void Drive(Link lnk,string script,bool log=true,int[]? questsToShow=null){
         var p=lnk.P;
+        Arrive(lnk);   // WS4: a new character starts up the road and walks down to the Landing first
         foreach(var key in script.Split(' ',StringSplitOptions.RemoveEmptyEntries)){
             if(key[0]=='~'){for(int i=int.Parse(key[1..]);i>0;i--)Frame(true);continue;}
             bool attack=key.StartsWith('!');
@@ -43,13 +44,14 @@ static partial class Host
     static void Near(Link l,string target){
         var p=l.P;var at=p.Game.CurrentTargetPosition(Index(target));
         if(p.Dist(at.X,at.Z)<=20)return;
+        Ferry(l,at.X,at.Z);
         l.Receive(world,new(++seq+l.Ack,"move","",at.X,at.Z));int w=(int)world.Tick+6000;do{Frame(true);}while(world.Tick<w&&p.Moving&&p.Dist(at.X,at.Z)>12);
     }
-    static List<Link> Near(IEnumerable<Link> ls,string target){var list=ls.ToList();foreach(var l in list){var p=l.P;var at=p.Game.CurrentTargetPosition(Index(target));if(p.Dist(at.X,at.Z)>20)l.Receive(world,new(++seq+l.Ack,"move","",at.X,at.Z));}
+    static List<Link> Near(IEnumerable<Link> ls,string target){var list=ls.ToList();foreach(var l in list){var p=l.P;var at=p.Game.CurrentTargetPosition(Index(target));if(p.Dist(at.X,at.Z)>20){Ferry(l,at.X,at.Z);}if(p.Dist(at.X,at.Z)>20)l.Receive(world,new(++seq+l.Ack,"move","",at.X,at.Z));}
         int w=(int)world.Tick+6000;do Frame(true);while(world.Tick<w&&list.Any(l=>{var at=l.P.Game.CurrentTargetPosition(Index(target));return l.P.Moving&&l.P.Dist(at.X,at.Z)>12;}));return list;}
-    static Input Visit(Link l,string target){var at=l.P.Game.CurrentTargetPosition(Index(target));return new(++seq+l.Ack,"move","",at.X,at.Z);}
+    static Input Visit(Link l,string target){var at=l.P.Game.CurrentTargetPosition(Index(target));Ferry(l,at.X,at.Z);return new(++seq+l.Ack,"move","",at.X,at.Z);}
     static void Walk(Link lnk,float x,float z){
-        var p=lnk.P;lnk.Receive(world,new(++seq+lnk.Ack,"move","",x,z));
+        var p=lnk.P;Ferry(lnk,x,z);lnk.Receive(world,new(++seq+lnk.Ack,"move","",x,z));
         int end=(int)world.Tick+6000;do{Frame(true);}while(world.Tick<end&&p.Moving);
         if(p.Dist(x,z)>1.5f)throw new Exception($"walk to {x},{z} stopped at {p.X},{p.Z}: {p.Notice}");
     }
@@ -67,6 +69,7 @@ static partial class Host
             case "spread":Spread(int.Parse(args[1]));return;
             case "coop":Coop(int.Parse(args[1]));return;
             case "cdr6":Cdr6();return;
+            case "ws4":Ws4();return;
             case "savev2":SaveProof(args);return;
             case "foundation":FoundationChecks(args.Length<2||args[1]!="custody");return;
             case "relayout":{
@@ -166,8 +169,8 @@ static partial class Host
         Ok(p.Run,"run toggle accepted");
         var camp=Data.targets[Index("camp")];var home=Spawn;
         void Go((float x,float z) to)=>L.Receive(world,new(++seq+L.Ack,"move","",to.x,to.z));
-        float e0=p.Energy;int moving=0;Go((camp.x,camp.z));
-        for(int t=0;t<40;t++){float x0=p.X,z0=p.Z;Frame(true);if(p.Dist(x0,z0)>.4f)moving++;}
+        float e0=p.Energy;int moving=0;Go((camp.x,camp.z));   // WS4: the walk from the moved spawn is shorter than 40 ticks; count only while it lasts
+        for(int t=0;t<40&&(t<2||p.Moving);t++){float x0=p.X,z0=p.Z;Frame(true);if(p.Dist(x0,z0)>.4f)moving++;}
         Ok(moving>20&&MathF.Abs(e0-p.Energy-moving*Resident.DrainPerTick)<2*Resident.DrainPerTick+.01f,$"running drains {e0-p.Energy:F2} over {moving} running ticks ({Resident.DrainPerTick:F3}/tick)");
         p.Energy=Resident.DrainPerTick*3;bool switched=false,walking=false;
         Go((home.x,home.z));

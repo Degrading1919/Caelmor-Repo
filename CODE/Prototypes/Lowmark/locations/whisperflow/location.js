@@ -46,6 +46,8 @@ export default function whisperflow(ctx) {
  const {world, clip, make} = ctx;
  let panel = null, plants, district, reflect, floor, ticks = [], flats = [], marker, rise, props = null;
  const walkers = [];
+ // WS4 crossing cutscene: the ferry's position along the lane while a scene plays, and Maelin poling it.
+ let ride = null, pilot = null;
  const lights = [];
  const floors = [];
  // The far-bank road and slip sink only the plants that would stand on them.
@@ -157,7 +159,8 @@ export default function whisperflow(ctx) {
    const live = ctx.live, st = live?.state, p = ctx.player.position;
    // Ferry: rides under whoever is on the lane, otherwise waits at the nearer slip.
    const riders = [p, ...(st?.peers || [])].filter(q => onFerry(q.x, q.z) && q.z > 7.6 && q.z < 24.4);
-   flats.forEach((f, i) => {
+   if (ride !== null) {flats[0].visible = true; flats[0].position.set(4, .02 * sin(t * 1.3), ride); flats[1].visible = false}
+   else flats.forEach((f, i) => {
     const q = riders[i];
     if (q) {f.visible = true; f.position.set(4, .02 * sin(t * 1.3), max(9.6, min(22.4, q.z)))}
     else if (i === 0) {f.visible = true; f.position.set(4, .02 * sin(t * 1.3), p.z > 15 ? 22.4 : 9.6)}
@@ -184,6 +187,28 @@ export default function whisperflow(ctx) {
     }
     if (limit < 1) cam.position.lerp(focus, 1 - limit);
    }
+  },
+  // Cutscene hook (core/cutscene.js): the crossing played as a scene, no walking on
+  // the water. k is 0..1 through the scene (null ends it); d.from / d.to are the
+  // host's two ends. Returns the camera focus (the moving deck) and where the
+  // player stands on it.
+  scene(name, k, d) {
+   if (k === null || k === undefined) {ride = null; if (pilot) pilot.visible = false; return null}
+   if (name !== 'ferry_out' && name !== 'ferry_back' || !panel) return null;
+   const out = name === 'ferry_out', z0 = out ? 9.6 : 22.4, z1 = out ? 22.4 : 9.6;
+   const m = k < .14 ? 0 : k > .86 ? 1 : (k - .14) / .72, e = m * m * (3 - 2 * m);
+   ride = z0 + (z1 - z0) * e;
+   if (!pilot) {pilot = make('person', 10, 'Maelin Rowe'); pilot.traverse(o => {if (o.isMesh) o.castShadow = o.receiveShadow = true}); panel.add(pilot)}
+   const bob = .02 * sin(k * 40), dir = out ? 1 : -1;
+   pilot.visible = true; pilot.position.set(4.85, .545 + bob, ride - 1.9 * dir); pilot.rotation.y = out ? 0 : PI;
+   pilot.rotation.z = .08 * sin(k * 9);
+   const deck = {x: 3.6, y: .545 + bob, z: ride + .6 * dir};
+   // Step aboard at the start and off at the end, from and to the host's two ends.
+   const a = d?.from ? {x: d.from[0], z: d.from[1]} : deck, b = d?.to ? {x: d.to[0], z: d.to[1]} : deck;
+   let rider = deck;
+   if (k < .14) {const u = k / .14; rider = {x: a.x + (deck.x - a.x) * u, y: world.seat(a.x, a.z) * (1 - u) + deck.y * u, z: a.z + (deck.z - a.z) * u}}
+   else if (k > .9) {const u = (k - .9) / .1; rider = {x: deck.x + (b.x - deck.x) * u, y: deck.y * (1 - u) + world.seat(b.x, b.z) * u, z: deck.z + (b.z - deck.z) * u}}
+   return {focus: {x: 4, y: .9, z: ride}, rider: {...rider, yaw: out ? 0 : PI}};
   },
   beforeRender(r, cam, t, still) {if (panel.visible && !window.lab?.noReflect) reflect(r, cam, t, still % 2 === 0)}
  };

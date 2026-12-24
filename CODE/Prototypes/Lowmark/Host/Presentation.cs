@@ -120,6 +120,23 @@ static class Presentation
         return spoken&&lines.Count>0?lines.ToArray():null;
     }
     public static int Owner(string text)=>textOwner.TryGetValue(text,out var i)?i:-1;
+    // WS4: the shared session's system wording, said the way a player is spoken to.
+    // Presentation only: the session's own Feedback (read by the proofs) is unchanged.
+    static readonly (string from,string to)[] friendly={
+        ("Explore the landing. Select a person or object, then approach to interact.","Welcome to Whisperflow Landing."),
+        ("Checkpoint restored. Interrupted channels, combat and carries were cleared.","Welcome back."),
+        ("Activity cancelled. Carried loads can be collected again.","You stop. Anything you were carrying can be picked up again."),
+        ("Action interrupted. No resources consumed.","You were interrupted. Nothing was used up."),
+        ("Cannot do that here yet. Check the objective, reach, tool and materials.","You can't do that yet. Your quest journal says what comes next."),
+        ("Action rejected: missing required inputs.","You don't have what that needs."),
+        ("No healing food needed or available.","You are not hurt. Keep the food for when you are."),
+        ("That target cannot be attacked.","You can't attack that.")};
+    public static string Friendly(string text){
+        foreach(var (a,b) in friendly)if(text==a)return b;
+        if(text.StartsWith("Gather rejected: "))return "You can't gather that right now. Some things need a tool in your pack or in your hand.";
+        if(text.StartsWith("Action rejected: "))return "You can't do that right now.";
+        return text.Replace(" Quest progress and inventory retained."," Nothing was lost.");
+    }
 }
 
 namespace Caelmor.Runtime.Gameplay

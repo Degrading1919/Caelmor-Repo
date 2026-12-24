@@ -126,6 +126,7 @@ sealed partial class Resident
         if(initial.run is bool rn)Run=rn&&Energy>0;
         if(initial.retaliate is bool rt)Retaliate=rt;
         RestoreExtras(initial.extras);
+        RestoreLessons(initial.extras?.lessons);
         initial=null;SyncSlots();
     }
     // Serialise on the world thread; the writer publishes and validates off it.
@@ -150,13 +151,14 @@ sealed partial class Resident
     public bool Moving=>path.Count!=0||plan.HasValue;
     public bool Running=>Run&&Energy>0;
     bool Visible(int i){var p=Game.CurrentTargetPosition(i);return Nav.Sight(X,Z,p.X,p.Z);}
-    Gate? Shut(Queue<(float x,float z)> route){
+    // WS4: a crossing's lane is shut to walking for everyone (Host/Lessons.cs LaneNotice).
+    string? Shut(Queue<(float x,float z)> route){
         foreach(var r in World.Routes){
-            if(r.Gate==null||Game.Has(r.Gate.Flag))continue;
+            if(r.Gate==null||LaneNotice(r) is not {} notice)continue;
             var b=r.Gate.Box;float x=X,z=Z;
             foreach(var (a,c) in route){
                 int n=1+(int)(MathF.Max(MathF.Abs(a-x),MathF.Abs(c-z))*2);
-                for(int i=0;i<=n;i++){float px=x+(a-x)*i/n,pz=z+(c-z)*i/n;if(px>=b[0]&&pz>=b[1]&&px<=b[2]&&pz<=b[3])return r.Gate;}
+                for(int i=0;i<=n;i++){float px=x+(a-x)*i/n,pz=z+(c-z)*i/n;if(px>=b[0]&&pz>=b[1]&&px<=b[2]&&pz<=b[3])return notice;}
                 (x,z)=(a,c);
             }
         }
@@ -178,7 +180,7 @@ sealed partial class Resident
         if(type==1){plan=(a/1000f,b/1000f);return;}
         // 9: walk to a target and stop at reach (Talk-to), with no action.
         approachReplans=0;
-        if(type==9){approach=a;var at=Game.CurrentTargetPosition(a);plan=(at.X,at.Z);approachAt=plan.Value;if(b==1)Notice=D.targets[a].name+" has nothing to say right now.";return;}
+        if(type==9){approach=a;var at=Game.CurrentTargetPosition(a);plan=(at.X,at.Z);approachAt=plan.Value;if(b==1&&Reminder(a)==null)Notice=D.targets[a].name+" has nothing to say right now.";return;}
         // WS2: attacking locks on in the host (Encounters); the session's own
         // anchored melee is never asked to attack.
         if(type==3){Game.ClearTransient();Fighting=a;AttackWait=Math.Max(0,AttackWait);approach=Index(D.enemies[a].target);var at=Game.CurrentTargetPosition(approach);plan=(at.X,at.Z);fightGoal=plan.Value;return;}
@@ -214,7 +216,7 @@ sealed partial class Resident
                 tries++;path=Nav.Path(X,Z,cx,cz);if(path.Count>0)g=(cx,cz);
             }
         }
-        if(Shut(path) is {} gate){path.Clear();pending=null;approach=-1;Fighting=-1;Dst=null;Notice=gate.Notice;return;}
+        if(Shut(path) is {} gate){path.Clear();pending=null;approach=-1;Fighting=-1;Dst=null;Notice=gate;return;}
         if(path.Count==0&&approach<0&&Dist(g.x,g.z)>.3f)Notice="Cannot reach there";
         Dst=path.Count>0?path.Last():null;
     }
@@ -310,7 +312,7 @@ sealed partial class Resident
         var flags=World.Locations.SelectMany(l=>l.Present).Distinct().Where(g.Has).ToArray();
         var done=Enumerable.Range(0,D.quests.Length).Where(i=>g.CoarseState(i).ToString()=="Completed").Select(i=>D.quests[i].id);
         var page=D.quests[Page].id;
-        return new{title=quest.name,page,done,here=Here?.Id,stage,objective,menu,bag,stages,flags,hp=g.Health,carry=g.Carry,text=g.Feedback,status=g.CoarseState(Page).ToString(),
+        return new{title=quest.name,page,done,here=Here?.Id,stage,objective,menu,bag,stages,flags,hp=g.Health,carry=g.Carry,text=g.Feedback==Hush?"":Presentation.Friendly(g.Feedback),status=g.CoarseState(Page).ToString(),
             activity=g.ChannelAction<0?"":D.actions[g.ChannelAction].label,notice=Notice,saved=Saved};
     }
     // WS1 view additions (.work/ws1/contract.md section 4).
@@ -337,6 +339,7 @@ sealed partial class Resident
             var topics=Topics(Talking).Select(i=>new{key=D.actions[i].id,label=D.actions[i].label}).ToArray();
             if(Dist(at.X,at.Z)<=2.3f&&topics.Length>0)v["talk"]=new{id=D.targets[Talking].id,name=D.targets[Talking].name,topics};
         }
+        LessonView(v);
         if(say!=null)v["say"]=say;
     }
     public IEnumerable<int> Topics(int target)=>Presentation.Actions(target).Where(i=>Presentation.Topic(D.actions[i])&&Offered(i));
@@ -391,5 +394,6 @@ sealed partial class Resident
             if(Dist(kx,kz)>24)continue;
             yield return new{id,name="Recovery keeper",kind="keeper",x=MathF.Round(kx,2),z=MathF.Round(kz,2),opts=new object[]{new{o="Reclaim",op="reclaim",key=id}}};
         }
+        foreach(var f in FerryEntities())yield return f;
     }
 }

@@ -100,8 +100,11 @@ static partial class Host
         Walk(l,Gate("greyharrow","road").x,Gate("greyharrow","road").z);
         Play(l,BankWalk);
         r.Levels["The Bank Walk"]=Lv(p);
-        // Back to the Landing's wild boar to train.
+        // Back to the Landing's wild boar to train. WS4: the Landing closes behind the player after The
+        // True Line, and its wild boar is still the prototype's only respawning enemy, so the proof stands
+        // in for a training ground that is not built yet by setting the character back at the Landing.
         Walk(l,Gate("brookhollow","west").x,Gate("brookhollow","west").z);
+        p.HostProofReturn(Lessons.Crossings[0]);
         var camp=Data.targets[Index("camp")];Walk(l,camp.x,camp.z);
         Grind(l,b.Grind,b);
         r.Levels[$"after {b.Grind} wild boar"]=Lv(p);

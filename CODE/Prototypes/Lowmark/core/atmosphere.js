@@ -15,7 +15,11 @@ export const CLIMATES = {
  // Brookhollow: the low town under the flood's storm cloud, lamps lit early.
  floodcloud: {bg: 0x353f4e, fog: 0x34404f, density: .0042, sun: 0xff9a5c, sunI: .95, sky: 0x8295bb, ground: 0x3a312b, hemiI: .78, dir: [-62, 17, 30], night: 1, water: .38},
  // Greyharrow: wind-scoured plateau air, clear and cool, long shadows.
- plateau: {bg: 0xc9d3d6, fog: 0xb4c2c9, density: .0042, sun: 0xfff0d6, sunI: 2.6, sky: 0xd9e6f7, ground: 0xa89a88, hemiI: 1.42, dir: [-48, 38, 34], night: 0, water: 0}
+ plateau: {bg: 0xc9d3d6, fog: 0xb4c2c9, density: .0042, sun: 0xfff0d6, sunI: 2.6, sky: 0xd9e6f7, ground: 0xa89a88, hemiI: 1.42, dir: [-48, 38, 34], night: 0, water: 0},
+ // Cutscene presets only (core/cutscene.js), never a place's light: the camp's night
+ // at the high landing, and first light over the river (The True Line, WS4).
+ nightcamp: {bg: 0x18202e, fog: 0x1c2534, density: .0105, sun: 0xff9a52, sunI: .62, sky: 0x4a5a80, ground: 0x2a2019, hemiI: .66, dir: [-24, 14, 28], night: 1, water: .55},
+ firstlight: {bg: 0xe6c7a6, fog: 0xd8b89c, density: .0074, sun: 0xffc488, sunI: 2.15, sky: 0xefd6c0, ground: 0x9a826c, hemiI: 1.22, dir: [58, 15, -32], night: .25, water: .18}
 };
 const NUM = ['density', 'sunI', 'hemiI', 'night', 'water'], COL = ['bg', 'fog', 'sun', 'sky', 'ground'];
 

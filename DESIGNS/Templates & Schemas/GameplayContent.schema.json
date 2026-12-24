@@ -339,6 +339,24 @@
           "$ref": "#/$defs/equipment"
         }
       }
+    },
+    "instructions": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/instructionSet"
+      }
+    },
+    "cutscenes": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/cutscene"
+      }
+    },
+    "crossings": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/crossing"
+      }
     }
   },
   "$defs": {
@@ -1576,6 +1594,662 @@
         "defenceBonus": {
           "type": "integer",
           "minimum": 0
+        }
+      }
+    },
+    "lessonCondition": {
+      "description": "A condition over one player's state, read by instruction steps, reminders, cutscene triggers and crossings. Every listed part must hold. stageFrom/stageTo are stage ids of `quest` (default: the instruction set's quest); '#complete' is the completed state.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "quest": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_.-]+$"
+        },
+        "stageFrom": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_.-]+$"
+        },
+        "stageTo": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_.-]+$"
+        },
+        "flags": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9_.-]+$"
+          }
+        },
+        "none": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9_.-]+$"
+          }
+        },
+        "any": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9_.-]+$"
+          }
+        },
+        "event": {
+          "type": "string",
+          "pattern": "^[a-z]+(:[a-zA-Z0-9_.-]+)?$",
+          "description": "A thing the player did, recorded by the host: walk, examine, talk, eat, equip, run, stance, bank, level, cross; or reported by the client: camera, zoom, minimap, journal, tab:<tab id>."
+        },
+        "items": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/amount"
+          }
+        },
+        "worn": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9_.-]+$"
+          }
+        },
+        "bankAvailable": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_.-]+$"
+        },
+        "healthFull": {
+          "type": "boolean"
+        },
+        "crossed": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_.-]+$"
+        },
+        "anyOf": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/lessonCondition"
+          }
+        }
+      }
+    },
+    "lessonArrow": {
+      "description": "Where a hint arrow points: a target, a side-panel tab, an orb, a bank or a crossing. The first entry whose `unless` flags are not held is used.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "target": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_.-]+$"
+        },
+        "tab": {
+          "enum": [
+            "combat",
+            "skills",
+            "quests",
+            "inventory",
+            "equipment",
+            "settings"
+          ]
+        },
+        "orb": {
+          "enum": [
+            "hp",
+            "run"
+          ]
+        },
+        "bank": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_.-]+$"
+        },
+        "crossing": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_.-]+$"
+        },
+        "unless": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9_.-]+$"
+          }
+        }
+      }
+    },
+    "lessonStep": {
+      "description": "One instruction: a titled hint with the current task, shown while `when` holds and until `done` holds. Steps run in order; an optional step whose window is not open is passed over, and a step whose window has closed (`until`, or the quest beyond stageTo) is passed.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "title",
+        "text",
+        "when",
+        "done"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_.-]+$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1
+        },
+        "when": {
+          "$ref": "#/$defs/lessonCondition"
+        },
+        "done": {
+          "$ref": "#/$defs/lessonCondition"
+        },
+        "until": {
+          "$ref": "#/$defs/lessonCondition"
+        },
+        "quiet": {
+          "$ref": "#/$defs/lessonCondition",
+          "description": "While this holds the hint panel and arrows are hidden (a moment that must play with no interface)."
+        },
+        "progress": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "flags"
+          ],
+          "properties": {
+            "label": {
+              "type": "string",
+              "minLength": 1
+            },
+            "flags": {
+              "type": "array",
+              "minItems": 1,
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "pattern": "^[a-zA-Z0-9_.-]+$"
+              }
+            }
+          }
+        },
+        "arrow": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/lessonArrow"
+          }
+        },
+        "reveal": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "tabs": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "enum": [
+                  "combat",
+                  "skills",
+                  "quests",
+                  "inventory",
+                  "equipment",
+                  "settings"
+                ]
+              }
+            },
+            "orbs": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "enum": [
+                  "hp",
+                  "run"
+                ]
+              }
+            }
+          }
+        },
+        "optional": {
+          "type": "boolean"
+        },
+        "source": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "lessonReminder": {
+      "description": "Conditional dialogue: what a person says when talked to with nothing else to discuss, restating the current task. Text is 'Name: line' dialogue.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "target",
+        "when",
+        "text"
+      ],
+      "properties": {
+        "target": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_.-]+$"
+        },
+        "when": {
+          "$ref": "#/$defs/lessonCondition"
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "instructionSet": {
+      "description": "A reusable set of instructions bound to one quest (Tutorial-Island-style onboarding, or hints for any later quest). A tutorial set also reveals side-panel tabs and orbs as they are taught, and can be skipped after a confirmation.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "quest",
+        "name",
+        "steps"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_.-]+$"
+        },
+        "quest": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_.-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "tutorial": {
+          "type": "boolean"
+        },
+        "initialTabs": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "combat",
+              "skills",
+              "quests",
+              "inventory",
+              "equipment",
+              "settings"
+            ]
+          }
+        },
+        "initialOrbs": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "hp",
+              "run"
+            ]
+          }
+        },
+        "skip": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "title",
+            "text",
+            "confirm",
+            "cancel"
+          ],
+          "properties": {
+            "title": {
+              "type": "string",
+              "minLength": 1
+            },
+            "text": {
+              "type": "string",
+              "minLength": 1
+            },
+            "confirm": {
+              "type": "string",
+              "minLength": 1
+            },
+            "cancel": {
+              "type": "string",
+              "minLength": 1
+            },
+            "offer": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "death": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "title",
+            "text"
+          ],
+          "properties": {
+            "title": {
+              "type": "string",
+              "minLength": 1
+            },
+            "text": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "steps": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/lessonStep"
+          }
+        },
+        "reminders": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/lessonReminder"
+          }
+        },
+        "source": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "cutsceneShot": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "seconds"
+      ],
+      "properties": {
+        "at": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_.:-]+$",
+          "description": "A target id, 'player', or 'scene' (the focus the location's scene hook returns)."
+        },
+        "from": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "items": {
+            "type": "number"
+          },
+          "description": "Camera offset in metres from the anchor in world axes (x, up, z)."
+        },
+        "to": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "items": {
+            "type": "number"
+          },
+          "description": "Camera offset at the end of the shot (a slow move); default `from`."
+        },
+        "look": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "items": {
+            "type": "number"
+          },
+          "description": "Look-at offset from the anchor; default 1.2 m up."
+        },
+        "seconds": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 20
+        },
+        "caption": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "cutscene": {
+      "description": "A short scripted camera scene (Director lighting ruling, 23 Dec 2026: quest atmosphere is shown through a cutscene; the open world keeps each location's light). Presentation only: the host decides when it plays and every outcome.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "name",
+        "location",
+        "shots"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_.-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "location": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_.-]+$"
+        },
+        "trigger": {
+          "$ref": "#/$defs/lessonCondition",
+          "description": "Plays once per character when this first holds. Absent: played by a crossing."
+        },
+        "quest": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_.-]+$"
+        },
+        "atmosphere": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_-]+$",
+          "description": "Client atmosphere preset for the scene only."
+        },
+        "scene": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_-]+$",
+          "description": "Location scene hook to run (props that move during the scene)."
+        },
+        "skippable": {
+          "type": "boolean"
+        },
+        "shots": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 12,
+          "items": {
+            "$ref": "#/$defs/cutsceneShot"
+          }
+        },
+        "source": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "locationAccess": {
+      "description": "A content reason to reopen a location reached only by a one-way crossing. Holds when every named content id exists, the quest exists and the player is inside the stage window (or has completed it, with afterComplete), and the flags are held. Content that does not exist yet keeps it closed.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "label",
+        "source"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_.-]+$"
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source": {
+          "type": "string",
+          "minLength": 1
+        },
+        "note": {
+          "type": "string",
+          "minLength": 1
+        },
+        "quest": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_.-]+$"
+        },
+        "fromStage": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_.-]+$"
+        },
+        "untilStage": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_.-]+$"
+        },
+        "afterComplete": {
+          "type": "boolean"
+        },
+        "flags": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9_.-]+$"
+          }
+        },
+        "requiresContent": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9_.-]+$"
+          }
+        }
+      }
+    },
+    "crossing": {
+      "description": "A one-way crossing played as a cutscene (no walking on the water). The route's walking lane stays shut; the outbound crossing is offered at the near end when `outbound.when` holds; the return is offered at the far end only while an access entry holds.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "name",
+        "location",
+        "route",
+        "gate",
+        "outbound",
+        "access"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_.-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "location": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_.-]+$"
+        },
+        "route": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_.-]+$"
+        },
+        "gate": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_.-]+$"
+        },
+        "examine": {
+          "type": "string",
+          "minLength": 1
+        },
+        "closedText": {
+          "type": "string",
+          "minLength": 1
+        },
+        "laneText": {
+          "type": "string",
+          "minLength": 1
+        },
+        "outbound": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "when",
+            "cutscene"
+          ],
+          "properties": {
+            "when": {
+              "$ref": "#/$defs/lessonCondition"
+            },
+            "cutscene": {
+              "type": "string",
+              "pattern": "^[a-zA-Z0-9_.-]+$"
+            },
+            "warning": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "title",
+                "text",
+                "confirm",
+                "cancel"
+              ],
+              "properties": {
+                "title": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "text": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "confirm": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "cancel": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              }
+            }
+          }
+        },
+        "return": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "cutscene"
+          ],
+          "properties": {
+            "cutscene": {
+              "type": "string",
+              "pattern": "^[a-zA-Z0-9_.-]+$"
+            }
+          }
+        },
+        "access": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/locationAccess"
+          }
+        },
+        "provisional": {
+          "type": "string",
+          "minLength": 1
         }
       }
     }

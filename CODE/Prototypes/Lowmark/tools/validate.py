@@ -66,4 +66,68 @@ if not errors:
         need('recoverAt' not in p or p['recoverAt'] in targets, f"death protection {p['id']}: recoverAt target")
     for r in refs: print('reference:', r)
     print(f'Foundation cross-references: {len(refs)} errors')
+    # WS4: instruction sets, cutscenes and crossings (onboarding; FRAMEWORK.md "Instructions").
+    n0 = len(refs)
+    known = flags | {a['once'] for a in data['actions'] if a.get('once')} | {e['killFlag'] for e in data['enemies']}
+    banks = {b['id'] for b in data.get('banks', [])}
+    scenes = {c['id'] for c in data.get('cutscenes', [])}
+    crossings = {c['id'] for c in data.get('crossings', [])}
+    content_ids = {a['id'] for a in data['actions']} | targets | set(quests)
+    EVENTS = {'tab', 'walk', 'examine', 'talk', 'eat', 'equip', 'run', 'stance', 'bank', 'level', 'cross', 'camera', 'zoom', 'minimap', 'journal'}
+    def cond(c, where, quest):
+        q = quests.get(c.get('quest', quest))
+        need(q is not None or not ('stageFrom' in c or 'stageTo' in c), f'{where}: stage window needs a quest in content')
+        if q:
+            ids = [s['id'] for s in q['stages']] + ['#complete']
+            for k in ('stageFrom', 'stageTo'):
+                need(k not in c or c[k] in ids, f'{where}: {k} {c.get(k)} is a stage of {q["id"]}')
+        for k in ('flags', 'none', 'any'):
+            for fl in c.get(k, []): need(fl in known, f'{where}: flag {fl} is set by content')
+        ev = c.get('event')
+        if ev: need(ev.split(':')[0] in EVENTS and (not ev.startswith('tab:') or ev[4:] in ('combat', 'skills', 'quests', 'inventory', 'equipment', 'settings')), f'{where}: event {ev}')
+        for it in c.get('items', []): need(any(i['id'] == it['id'] for i in data['items']), f'{where}: item {it["id"]}')
+        for w in c.get('worn', []): need(any(i['id'] == w and 'equipment' in i for i in data['items']) or w in ('main_hand', 'off_hand', 'head', 'body', 'legs', 'hands', 'feet', 'ammunition'), f'{where}: worn {w}')
+        need('bankAvailable' not in c or c['bankAvailable'] in banks, f'{where}: bank {c.get("bankAvailable")}')
+        need('crossed' not in c or c['crossed'] in crossings, f'{where}: crossing {c.get("crossed")}')
+        for i, sub in enumerate(c.get('anyOf', [])): cond(sub, f'{where}.anyOf[{i}]', quest)
+    for s in data.get('instructions', []):
+        need(s['quest'] in quests, f"instructions {s['id']}: quest exists")
+        ids = [st['id'] for st in s['steps']]
+        need(len(ids) == len(set(ids)), f"instructions {s['id']}: step ids are unique")
+        for st in s['steps']:
+            w = f"instructions {s['id']}.{st['id']}"
+            for k in ('when', 'done', 'until', 'quiet'):
+                if k in st: cond(st[k], w + '.' + k, s['quest'])
+            for fl in st.get('progress', {}).get('flags', []): need(fl in known, f'{w}: progress flag {fl}')
+            for ar in st.get('arrow', []):
+                need(sum(k in ar for k in ('target', 'tab', 'orb', 'bank', 'crossing')) == 1, f'{w}: an arrow names exactly one thing')
+                need('target' not in ar or ar['target'] in targets, f'{w}: arrow target {ar.get("target")}')
+                need('bank' not in ar or ar['bank'] in banks, f'{w}: arrow bank')
+                need('crossing' not in ar or ar['crossing'] in crossings, f'{w}: arrow crossing')
+                for fl in ar.get('unless', []): need(fl in known, f'{w}: arrow flag {fl}')
+            need(s.get('tutorial') or 'reveal' not in st, f'{w}: only a tutorial set reveals tabs')
+        for r in s.get('reminders', []):
+            need(r['target'] in targets and next(t for t in data['targets'] if t['id'] == r['target'])['kind'] == 'npc' if r['target'] in targets else False, f"instructions {s['id']}: reminder target {r['target']} is a person")
+            need(':' in r['text'].split('\n')[0], f"instructions {s['id']}: reminder for {r['target']} is 'Name: line' dialogue")
+            cond(r['when'], f"instructions {s['id']}: reminder {r['target']}", s['quest'])
+    for c in data.get('cutscenes', []):
+        if 'trigger' in c: cond(c['trigger'], f"cutscene {c['id']}: trigger", c.get('quest'))
+        for sh in c['shots']:
+            at = sh.get('at', 'player')
+            need(at in ('player', 'scene') or at in targets, f"cutscene {c['id']}: shot anchor {at}")
+    for cr in data.get('crossings', []):
+        need(cr['outbound']['cutscene'] in scenes, f"crossing {cr['id']}: outbound cutscene")
+        need('return' not in cr or cr['return']['cutscene'] in scenes, f"crossing {cr['id']}: return cutscene")
+        cond(cr['outbound']['when'], f"crossing {cr['id']}: outbound", None)
+        need(not tut or cr['location'] != tut['location'] or tut['completeFlag'] in cr['outbound']['when'].get('flags', []), f"crossing {cr['id']}: leaving the tutorial location waits for the tutorial")
+        for a in cr['access']:
+            built = a.get('quest') in quests if 'quest' in a else True
+            if built and 'quest' in a:
+                ids = [s['id'] for s in quests[a['quest']]['stages']]
+                need(all(a.get(k) in ids for k in ('fromStage', 'untilStage') if k in a), f"crossing {cr['id']}: access {a['id']} stage window")
+            for fl in a.get('flags', []): need(fl in known, f"crossing {cr['id']}: access {a['id']} flag {fl}")
+            reserved = not built or any(x not in content_ids for x in a.get('requiresContent', []))
+            print(f"access {cr['id']}.{a['id']}: {'reserved (content not built, stays closed)' if reserved else 'live'}")
+    print(f'Onboarding cross-references: {len(refs) - n0} errors')
+    for r in refs[n0:]: print('reference:', r)
 sys.exit(1 if errors or refs else 0)

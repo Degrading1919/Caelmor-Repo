@@ -37,7 +37,13 @@ sealed class Link(Guid id)
         // entity is clicked in the world, never travelled to from the journal.
         bool InView(string target){var at=P.Game.CurrentTargetPosition(Index(target));return P.Dist(at.X,at.Z)<=24;}
         bool Refuse(string notice){P.Notice=notice;return false;}
-        if(c.op!="sprint"&&c.op!="run"&&c.op!="retaliate"&&c.op!="examine"&&c.op!="save")P.Talking=-1;
+        // WS4: on the ferry (a crossing cutscene) only the scene, lessons and settings are heard.
+        if(P.OnFerry&&c.op is not ("scene" or "learn" or "lessons" or "save" or "retaliate" or "run" or "sprint" or "slot" or "stance" or "questskill")){P.Notice="You are on the ferry.";Denied++;return;}
+        if(c.op!="sprint"&&c.op!="run"&&c.op!="retaliate"&&c.op!="examine"&&c.op!="save"&&c.op!="learn"&&c.op!="scene"&&c.op!="lessons")P.Talking=-1;
+        if(c.op!="cross"&&c.op!="learn"&&c.op!="lessons"&&c.op!="scene")P.CrossAsk=null;
+        // Things a player did, for the instruction steps (Host/Lessons.cs).
+        switch(c.op){case "move":P.Learn("walk");break;case "examine":P.Learn("examine");break;case "talk":P.Learn("talk");break;case "eat":P.Learn("eat");break;
+            case "equip":P.Learn("equip");break;case "stance":P.Learn("stance");break;case "bank":P.Learn("bank");break;case "run" or "sprint":if(c.x>0)P.Learn("run");break;}
         string? Did(string? refusal){if(refusal!=null){P.Notice=refusal;return null;}P.SaveRequested=true;return "";}
         int Count(float v)=>v>=1&&v<=int.MaxValue&&v==MathF.Floor(v)?(int)v:0;
         // Walk to a point, then act on arrival (bank, pack, keeper): at once when already there.
@@ -51,7 +57,12 @@ sealed class Link(Guid id)
             "act" or "use"=>(i=Array.FindIndex(Data.actions,a=>a.id==c.key))>=0&&Data.actions[i].kind!="enter"&&P.Offered(i)&&InView(Data.actions[i].target)&&Send(c.op=="act"?2:7,i),
             "attack"=>(i=Array.FindIndex(Data.enemies,e=>e.id==c.key))>=0&&P.CanFight(i)&&InView(Data.enemies[i].target)&&Send(3,i),
             "talk"=>Placed(c.key??"")&&(i=Index(c.key))>=0&&Data.targets[i].kind=="npc"&&P.Game.TargetVisible(i)&&InView(c.key)&&Talk(i),
-            "examine"=>Presentation.Examine(c.key??"") is {Length:>0} ex&&(P.Notice=ex)!=null,
+            "examine"=>(c.key!=null&&c.key.StartsWith("ferry:")?P.FerryExamine(c.key):Presentation.Examine(c.key??"")) is {Length:>0} ex&&(P.Notice=ex)!=null,
+            // WS4: lessons, cutscenes and crossings (Host/Lessons.cs).
+            "learn"=>Lessons.ClientEvents.Contains(c.key??"")&&Learned(c.key!),
+            "lessons"=>c.x==0&&P.TutorialActive&&Skipped(),
+            "scene"=>P.EndScene()||true,
+            "cross"=>Lessons.Crossings.FirstOrDefault(x=>x.id==c.key) is {} cr&&(c.x<0?(P.CrossAsk=null)==null:CrossAt(cr,c.x>0)),
             "slot"=>c.x==MathF.Floor(c.x)&&c.z==MathF.Floor(c.z)&&P.Swap((int)c.x,(int)c.z),
             "profile"=>Presentation.Check(c.key,c.a) is {} pr&&P.SetProfile(pr),
             // Foundation: equipment, stance, quest XP choice, banks, recovery packs (contract .work/sys/contract.md).
@@ -77,6 +88,14 @@ sealed class Link(Guid id)
         };
         if(!accepted)Denied++;
         bool Ate(){P.FoodWait=Resident.FoodTicks;P.AttackWait+=Resident.FoodAttackDelay;return true;}
+        bool Learned(string ev){P.Learn(ev);return true;}
+        bool Skipped(){P.LessonsOff=true;P.SaveRequested=true;P.Notice="Lessons are off. Every tab is open; your journal still shows what comes next.";return true;}
+        bool CrossAt(Lessons.Crossing cr,bool confirm){
+            var r=P.Cross(cr.id,confirm);
+            if(r==null){var at=P.Offer(cr)==true?cr.Near:cr.Far;return Reach(4,cr.id,at.x,at.z);}
+            if(r.Length>0)P.Notice=r;
+            return r.Length==0;
+        }
         bool Talk(int t){
             var topics=P.Topics(t).ToArray();
             if(topics.Length==1)return Send(2,topics[0]);
@@ -129,6 +148,7 @@ sealed class Link(Guid id)
         // Foundation: level-ups, XP drops, combat level, quest-complete scroll (contract §2).
         if(game.LevelUps.Count>0)frame["lv"]=game.LevelUps.Select(u=>new object[]{Data.skills[u.skill].id,u.level}).ToArray();
         if(p.DeathEvent is {} dd){frame["dd"]=dd;p.DeathEvent=null;}
+        if(p.SceneEvent is {} cs){frame["cs"]=cs;p.SceneEvent=null;}   // WS4 cutscene, once
         if(game.XpGains.Count>0)frame["xp"]=game.XpGains.Select(u=>new object[]{Data.skills[u.skill].id,u.amount}).ToArray();
         int cl=p.CombatLevel;if(cl!=lastCl||refresh){lastCl=cl;frame["cl"]=cl;}
         foreach(var q in game.QuestsCompleted){var qd=Data.quests[q];

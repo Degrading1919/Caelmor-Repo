@@ -48,8 +48,10 @@ static partial class Host
         Ok(p.Dist(m0.x,m0.z)<=2.3f,$"walking to a roaming person reaches her ({p.Dist(m0.x,m0.z):F2} m after {w} ticks)");
         Ok(m0.x==m1.x&&m0.z==m1.z&&Wander.HeldNow(mi),"a person holds still while a player stands with them");
         // Step away: she roams again.
-        var away=Nav.Nearest(stand.x-4,stand.z-4);Walk(L,away.x,away.z);
+        // Step clear of her hold radius (she may have roamed toward the old fixed point).
+        var mp=Wander.Pos(mi);var away=new[]{(-4f,-4f),(4f,4f),(4f,-4f),(-4f,4f)}.Select(o=>Nav.Nearest(stand.x+o.Item1,stand.z+o.Item2)).OrderByDescending(c=>MathF.Abs(c.x-mp.x)+MathF.Abs(c.z-mp.z)).First();Walk(L,away.x,away.z);
         float drift=0;var a0=Wander.Pos(mi);for(int t=0;t<900;t++){Frame(true);var q=Wander.Pos(mi);drift=MathF.Max(drift,MathF.Abs(q.x-a0.x)+MathF.Abs(q.z-a0.z));}
+        if(drift<=.5f)Console.WriteLine($"  maelin: {Wander.Debug(mi)}; player {p.X:F2},{p.Z:F2}");
         Ok(drift>.5f,$"she roams again once the player leaves ({drift:F1} m)");
         Close(L);Saves.Flush();
         Console.WriteLine($"WS3 wander: moves {Wander.Moves}, picks {Wander.Picks}, refused {Wander.Refused}, holds {Wander.Holds}, returns to post {Wander.Posts}, home resets {Wander.Homes}");

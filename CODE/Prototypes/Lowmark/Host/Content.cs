@@ -10,6 +10,7 @@ static class Content
     public static readonly JsonSerializerOptions Json=new(){IncludeFields=true};
     public static readonly GameplayContent Data;
     public static readonly string Identity,Layout;
+    public static readonly string Raw;   // the content file as read (Host/Lessons.cs reads its WS4 sections)
     public static readonly Dictionary<string,Location> Owner=new();
     public static readonly (float x,float z) Spawn;
     public static int Index(string id)=>Array.FindIndex(Data.targets,t=>t.id==id);
@@ -17,7 +18,7 @@ static class Content
     public static bool Placed(string id)=>Owner.ContainsKey(id);
     static Content(){
         // LOWMARK_CONTENT points a proof run at an edited copy (save v2 proofs).
-        var raw=File.ReadAllText(Environment.GetEnvironmentVariable("LOWMARK_CONTENT") is {Length:>0} alt?alt:Path.Combine(World.Root,"../../../04_CONTENT_PRODUCTION/Quests/LowmarkGameplay.json"));
+        var raw=Raw=File.ReadAllText(Environment.GetEnvironmentVariable("LOWMARK_CONTENT") is {Length:>0} alt?alt:Path.Combine(World.Root,"../../../04_CONTENT_PRODUCTION/Quests/LowmarkGameplay.json"));
         Data=JsonSerializer.Deserialize<GameplayContent>(raw,Json)!;
         Data.Validate();
         // Save v2 (D13): identity is the content id and schema version, not a hash of

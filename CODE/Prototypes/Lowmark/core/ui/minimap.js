@@ -19,7 +19,7 @@ for (let i = 0; i < 256; i++) {
  lut[i] = 255 * (c <= .0031308 ? c * 12.92 : 1.055 * Math.pow(c, 1 / 2.4) - .055);
 }
 
-export function minimap({renderer: r, scene, world, places, canvas, compass, hide = () => [], busy = () => 0, clip, onWalk, onNorth}) {
+export function minimap({renderer: r, scene, world, places, canvas, compass, hide = () => [], busy = () => 0, clip, onWalk, onNorth, onClickMap}) {
  const g = canvas.getContext('2d');
  const rt = new T.WebGLRenderTarget(PX, PX);
  const ortho = new T.OrthographicCamera(-S / 2, S / 2, S / 2, -S / 2, 1, 400);
@@ -110,6 +110,15 @@ export function minimap({renderer: r, scene, world, places, canvas, compass, hid
     g.beginPath(); g.moveTo(-5 * e, -2 * e); g.quadraticCurveTo(0, 1 * e, 5 * e, -2 * e); g.strokeStyle = '#5a3a1c'; g.stroke();
     g.restore();
    }
+   // WS4 lesson hint: a bobbing yellow arrow over the place the current instruction
+   // names, held to the rim (pointing out) when it is beyond the map.
+   if (s.hint) {
+    const u = (s.hint.x - cx) * k, v = (s.hint.z - cz) * k, m = size / 2 - 10 * size / 190, d = Math.hypot(u, v), out = d > m, f = out ? m / d : 1, e = size / 190;
+    g.save(); g.translate(u * f, v * f);
+    if (out) g.rotate(Math.atan2(v, u) - Math.PI / 2); else {g.rotate(-yaw); g.translate(0, -(5 + 2 * Math.sin(t * 6)) * e)}
+    g.beginPath(); g.moveTo(0, 7 * e); g.lineTo(6 * e, -1 * e); g.lineTo(2.4 * e, -1 * e); g.lineTo(2.4 * e, -8 * e); g.lineTo(-2.4 * e, -8 * e); g.lineTo(-2.4 * e, -1 * e); g.lineTo(-6 * e, -1 * e); g.closePath();
+    g.fillStyle = '#ffd23a'; g.fill(); g.lineWidth = 1.5 * e; g.strokeStyle = '#2a1a00'; g.stroke(); g.restore();
+   }
    // The player's arrow, pointing the way the figure faces.
    g.save(); g.rotate(-s.facing); const e = size / 190;
    g.beginPath(); g.moveTo(0, 7 * e); g.lineTo(5 * e, -5 * e); g.lineTo(0, -2.5 * e); g.lineTo(-5 * e, -5 * e); g.closePath();
@@ -128,7 +137,7 @@ export function minimap({renderer: r, scene, world, places, canvas, compass, hid
   const rect = canvas.getBoundingClientRect(), u = (e.clientX - rect.left - rect.width / 2) * (size / rect.width), v = (e.clientY - rect.top - rect.height / 2) * (size / rect.width);
   if (u * u + v * v > (size / 2) ** 2) return;
   const c = Math.cos(-yaw), s = Math.sin(-yaw), wx = (u * c - v * s) / k, wz = (u * s + v * c) / k;
-  onWalk?.(cx + wx, cz + wz);
+  onWalk?.(cx + wx, cz + wz); onClickMap?.();
  });
  compass.parentElement.addEventListener('click', () => onNorth?.());
  return api;

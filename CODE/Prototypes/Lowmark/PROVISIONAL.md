@@ -103,3 +103,19 @@ Model, formulas and XP rules are the Director's CPF Section 10 rulings, read fro
 | Quest combat XP goes to the equipped weapon's style unless the player picks a skill (`questskill`) | `GameplayProgression.cs CombatQuestSkill`, `Host/Progress.cs SyncQuestSkill` | |
 | An enemy that cannot reach its attacker for `behaviour.unreachableTicks` (default 30) walks home, cannot be damaged on the way and heals in full | `Host/Encounters.cs` | Anti safe-spot. The maximum-range leash is unchanged |
 | Bank: 400 distinct stacks; everything stacks in the bank; a deposit chest refuses withdrawals | `Host/Progress.cs Deposit, Withdraw` | |
+
+## WS4 onboarding, cutscenes and the crossing (provisional, 23 December 2026)
+
+The instruction steps, reminder lines, cutscene captions and crossing texts are data in `LowmarkGameplay.json` (`instructions`, `cutscenes`, `crossings`). New lines in them are narrative proposals (see `research/onboarding_ws4.md`), not canon. RuneScape reference (pre-EoC Tutorial Island): titled hint panel, tracker, hint arrows, tabs revealed as taught, a skip with confirmation and a warned point of no return with a travel scene. Translated, not copied.
+
+| Choice | Where | Note |
+| --- | --- | --- |
+| New-player spawn moved from the high landing to (-14, -15), up the road from the argument | `locations/whisperflow/layout.py` | So the first walk is down into the stalled crossing (TL opening). Proven legal and reachable |
+| Crossing lands the player at the route's far end (4, 24.6), where the Brookhollow road starts | `Host/Lessons.cs Land`, `crossings[].route` | **TC-13**: the far bank is not map-verified. Do not promote |
+| A player who has crossed and then dies is set down at the far slip, not at the Landing's default respawn | `Host/Lessons.cs KeepCrossed` | Keeps the Landing closed. A far-bank respawn region in content would replace this |
+| The ferry lane is shut to walking at all times; the crossing happens only as Maelin's cutscene | `Host/Lessons.cs LaneNotice`, `Host/Resident.cs Shut` | Tools that walked the lane (`bench.mjs`, `film.mjs`, `hitch.mjs`, `netbots.mjs`, `seedmany`) now cross with the `cross` op or stay on one bank |
+| Cutscene camera offsets and shot lengths | `cutscenes[].shots` | World (x, up, z) metres from the shot's anchor. Values chosen by eye in browser rounds |
+| Cutscene light presets `nightcamp` and `firstlight` | `core/atmosphere.js CLIMATES` | Used only while a scene plays (lighting ruling). Never a place's light |
+| The Landing's access entries: MQ12 Beat 4 (live once that quest exists), ME01, ME08 and the Act I barks (reserved, need content and a Director ruling) | `crossings[0].access` | Default closed. ME01, ME08 and the barks are written as "after MQ1", which would reopen the Landing right after the tutorial: **Director ruling needed** |
+| Optional steps (hunting, firewood, cooking, eating, the deposit chest) can be passed by carrying on | `instructions[0].steps[].optional` | Soft guidance, as Tutorial Island's lessons recommend |
+| Arrival and the crossing scenes need a character (profile); automated runs without `?ui` skip creation and so skip scenes | `Host/Lessons.cs LessonTick` | Proof drives the profile itself |

@@ -10,6 +10,7 @@ import {minimap, NORTH_YAW} from './minimap.js';
 import {gear as makeGear} from './gear.js';
 import {bank as makeBank} from './bank.js';
 import {notify as makeNotify} from './notify.js';
+import {lessons as makeLessons} from './lessons.js';
 
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'})[c]);
 const fmt = n => Number(n).toLocaleString('en-GB');
@@ -38,9 +39,9 @@ export function hud(o) {
  const TABS = [['combat', 'Combat options'], ['skills', 'Skills'], ['quests', 'Quests'], ['inventory', 'Inventory'], ['equipment', 'Worn equipment'], ['settings', 'Settings']];
  for (const [id, label] of TABS) {
   const b = document.createElement('button'); b.innerHTML = TAB[id]; b.title = label; b.setAttribute('role', 'tab'); b.setAttribute('aria-label', label); b.dataset.tab = id;
-  b.onclick = () => {audio?.cue('click'); show(id)}; tabs.append(b);
+  b.onclick = () => {audio?.cue('click'); show(id); o.onLearn?.('tab:' + id)}; tabs.append(b);
  }
- function show(id) {tab = id; for (const b of tabs.children) {b.setAttribute('aria-selected', b.dataset.tab === id); if (b.dataset.tab === id) b.classList.remove('flash')} render(true)}
+ function show(id) {tab = id; for (const b of tabs.children) {b.setAttribute('aria-selected', b.dataset.tab === id); if (b.dataset.tab === id) b.classList.remove('flash', 'hint')} render(true)}
  function render(force) {
   if (tab === 'combat') G.combat(force, pane, retaliate, on => {api.setRetaliate(on); o.onRetaliate?.(on)}); else if (tab === 'inventory') inventory(force); else if (tab === 'equipment') G.equipment(force, pane); else if (tab === 'skills') skills(force); else if (tab === 'quests') quests(force); else settings();
  }
@@ -134,7 +135,7 @@ export function hud(o) {
    d.onpointerenter = e => tip(e, text); d.onpointermove = tipMove; d.onpointerleave = () => tip(null);
    g.append(d);
   });
-  const t = document.createElement('div'); t.className = 'total'; t.innerHTML = view?.skills ? 'Total level: <b>' + total + '</b> &nbsp;·&nbsp; Combat level: <b>' + (view.me?.cb ?? '–') + '</b>' : 'Levels arrive from the host.';
+  const t = document.createElement('div'); t.className = 'total'; t.innerHTML = view?.skills ? 'Total level: <b>' + total + '</b> &nbsp;·&nbsp; Combat level: <b>' + (view.me?.cb ?? '–') + '</b>' : 'Your levels will appear here.';
   pane.replaceChildren(Object.assign(document.createElement('h3'), {textContent: 'Skills'}), g, t);
  }
  // Quests: the host list when present, otherwise what the journal carries.
@@ -205,7 +206,7 @@ export function hud(o) {
    const qp = questPoints(); if (qp != null) h.push('<p class="qtot">Quest points: <b>' + qp + '</b></p>');
   }
   if (!h.length) h.push('<p>No journal entry yet.</p>');
-  page.innerHTML = h.join(''); qwin.hidden = false; qwin.querySelector('header button').focus({preventScroll: true});
+  page.innerHTML = h.join(''); qwin.hidden = false; qwin.querySelector('header button').focus({preventScroll: true}); o.onLearn?.('journal');
  }
  qwin.querySelector('header button').onclick = () => {qwin.hidden = true};
  function settings() {
@@ -267,13 +268,29 @@ export function hud(o) {
  const maxHp = new Map();
  // ---- Minimap ----
  const map = minimap({renderer: o.renderer, scene: o.scene, world: o.world, places: o.places, clip: o.clip, hide: o.hideForMap, busy: o.busy,
-  canvas: $('#minimap'), compass: $('#compass svg'), onWalk: (x, z) => o.go(x, z), onNorth: () => {o.setYaw(NORTH_YAW); audio?.cue('click')}});
+  canvas: $('#minimap'), compass: $('#compass svg'), onWalk: (x, z) => o.go(x, z), onNorth: () => {o.setYaw(NORTH_YAW); audio?.cue('click')}, onClickMap: () => o.onLearn?.('minimap')});
  let areaTimer = 0;
  // ---- Gear, bank and milestones ----
  const K = {root, send, audio, esc, tip, tipMove, menu, cat: () => cat, view: () => view, itemName,
   chat: (t, c) => api.chat(t, c), keptWindow: () => N.kept(protectedNow()), onChange: () => {lastBag = ''; if (tab === 'inventory') inventory(true)},
   skillName: id => G.skillName(id), flash: id => flash(id), fireworks: () => o.fireworks?.(), talkOpen: () => o.talkOpen?.()};
  const G = makeGear(K), B = makeBank(K), N = makeNotify(K);
+ // ---- Lessons (WS4): the hint panel and progressive reveal of tabs and orbs ----
+ let shownTabs = null;
+ function reveal(list, orbs, flashTab) {
+  const want = list ? new Set(list) : null;
+  for (const b of tabs.children) {
+   const on = !want || want.has(b.dataset.tab);
+   if (on && b.classList.contains('lesson-hidden') && shownTabs) b.classList.add('flash', 'hint');
+   b.classList.toggle('lesson-hidden', !on);
+  }
+  if (flashTab && tab !== flashTab) tabs.querySelector('[data-tab=' + flashTab + ']')?.classList.add('hint');
+  shownTabs = list;
+  if (want && !want.has(tab)) show(want.has('inventory') ? 'inventory' : list[list.length - 1] || 'settings');
+  runOrb.classList.toggle('lesson-hidden', !!orbs && !orbs.includes('run'));
+  hpOrb.classList.toggle('lesson-hidden', !!orbs && !orbs.includes('hp'));
+ }
+ const Lsn = makeLessons({root, send, audio, esc, reveal});
  // The Landing's protection: The True Line active, or in its location before it is done.
  function protectedNow() {
   const t = cat?.tutorial; if (!t) return false;
@@ -297,7 +314,8 @@ export function hud(o) {
  const doneQuests = new Set();
  const api = {
   map, menu, closeMenu, tip, tipMove, journal,
-  get menuOpen() {return !ctx.hidden}, get windowOpen() {return !qwin.hidden || N.open || B.open},
+  get menuOpen() {return !ctx.hidden}, get windowOpen() {return !qwin.hidden || N.open || B.open || Lsn.modalOpen},
+  lessons: Lsn,
   get run() {return run},
   refresh() {render(true)},
   showTab: show,
@@ -350,6 +368,7 @@ export function hud(o) {
    if (view?.me?.retaliate !== undefined && view.me.retaliate !== retaliate) api.setRetaliate(view.me.retaliate);
    if (view?.me?.cb != null && cbSeen == null) cbSeen = view.me.cb;
    B.update(view);
+   Lsn.update(view);
    render(false);
    if (!qwin.hidden) {const t = qwin.querySelector('header b').textContent, q = questList().find(x => x.name === t); if (q) journal(q.id)}
   },
@@ -373,6 +392,8 @@ export function hud(o) {
     const b = bars[used++]; b.style.display = 'block'; b.style.left = p[0] + 'px'; b.style.top = p[1] + 'px'; b.firstChild.style.width = (100 * Math.max(0, e.hp) / (m || 1)).toFixed(0) + '%';
    }
    for (let i = used; i < bars.length; i++) bars[i].style.display = 'none';
+   Lsn.frame(s.project, s.seat || (() => 0), s.locate, sel => {const el = root.querySelector(sel); if (!el || el.classList.contains('lesson-hidden')) return null; const r = el.getBoundingClientRect(); return r.width ? r : null});
+   s.hint = Lsn.hint;
    map.update(t, dt, s);
   }
  };

@@ -23,7 +23,7 @@ def layout(L):
         nav=dict(kind='mask', file='../LandingLive/walkable.bin', cols=521, rows=336, x0=-52, z0=-59, cell=.2, claim=[-52.1, -59.1, 52.1, 6]),
         points={k: list(v) for k, v in points.items()},
         respawn={'_default': [13, -10]},
-        spawn=[-3.7, -2],
+        spawn=[-14, -15],   # WS4: up the road from the high landing, so the first lesson is walking down to the argument
         waypoints=[[[-23, -27], [-14, -15], [-6, -6.5], [-3.7, -2], [2.5, .4], [4, 4.5], [4, 6]],
                    [[46, -.8], [32, -2.5], [18, -2], [8, -1], [4, 1.5]]],
         gates={'ferry': [4, 6]},

@@ -255,7 +255,8 @@ export function connect(ctx) {
   if (f.rn !== undefined) {me.run = !!f.rn; ws2 = true}
   if (f.hp !== undefined) {me.hp = f.hp[0]; me.hpMax = f.hp[1]; ws2 = true}
   // Milestones, in order: levels before the combat level they may raise.
-  for (const k of ['xp', 'lv', 'cl', 'qc', 'dd']) if (f[k] !== undefined) {if (k === 'cl') me.cl = f.cl; emit(k, f[k])}
+  // WS4: `cs` a cutscene to play (Host/Lessons.cs), once.
+  for (const k of ['xp', 'lv', 'cl', 'qc', 'dd', 'cs']) if (f[k] !== undefined) {if (k === 'cl') me.cl = f.cl; emit(k, f[k])}
   if (f.dst !== undefined) me.dst = f.dst && f.dst.length ? {x: f.dst[0] / 100, z: f.dst[1] / 100} : null;
   if (me.ready) tr('me').push(hostTime, me.x, me.z);
   if (me.wait > 0 && !(wasWait > 0)) {waitMax = me.wait; cue('start', {label: j?.activity})}
@@ -373,7 +374,7 @@ export function connect(ctx) {
     const enemy = a.kind === 'enemy', opts = options(a);
     if (!opts.length) continue;
     const o = actors.get(a.id), x = o?.visible && !o.userData.owned ? o.position.x : a.x, z = o?.visible && !o.userData.owned ? o.position.z : a.z;
-    out.push({a, id: a.id, x, z, enemy, kind: a.kind, name: a.name, lvl: a.lvl ?? cat?.targets?.[a.id]?.lvl, opts, height: enemy ? 1.1 : a.kind === 'npc' || a.kind === 'keeper' ? 1.85 : a.kind === 'pack' ? .8 : a.kind === 'bank' ? 1.5 : 1.2});
+    out.push({a, id: a.id, x, z, enemy, kind: a.kind, name: a.name, lvl: a.lvl ?? cat?.targets?.[a.id]?.lvl, opts, height: enemy ? 1.1 : a.kind === 'npc' || a.kind === 'keeper' ? 1.85 : a.kind === 'pack' ? .8 : a.kind === 'bank' ? 1.5 : a.kind === 'ferry' ? 1.7 : 1.2});
    }
    for (const p of peers.values()) if (p.o?.visible) {
     const nm = names.get(p.key) || 'Traveller';

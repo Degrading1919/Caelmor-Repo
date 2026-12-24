@@ -25,6 +25,7 @@ import {front as frontScreens} from './ui/front.js';
 import {hud as makeHud} from './ui/hud.js';
 import {dialogue as makeDialogue} from './ui/dialogue.js';
 import {dress, catalogue, valid} from './ui/look.js';
+import {cutscenes} from './cutscene.js';
 
 const {sin, cos, abs, min, max, hypot, floor, PI} = Math;
 const $ = s => document.getElementById(s), q = new URLSearchParams(location.search), review = q.has('review'), debug = q.has('debug');
@@ -200,7 +201,7 @@ function present(t, dt, weights) {
   const packs = (live?.view?.packs || []).map(k => ({x: k.x, z: k.z, left: k.left - (performance.now() - (k.seen || performance.now())) / 100}));
   fx.pack(packs[0] || null);
   const packStatus = packs.length ? 'Recovery pack · ' + ui.clock(Math.min(...packs.map(k => k.left))) : '';
-  ui.frame(t, dt, {x: p.x, z: p.z, yaw, facing: player.rotation.y, dots, quests: questStarts(), packs, bars, project, energy: live?.me.energy ?? live?.view?.me?.energy, hp: live?.me.hp != null ? [live.me.hp, live.me.hpMax] : null,
+  ui.frame(t, dt, {x: p.x, z: p.z, yaw, facing: player.rotation.y, dots, quests: questStarts(), packs, bars, project, seat, locate: id => {const h = live.pickables().find(q => q.id === id); return h ? [h.x, h.z, h.height] : null}, energy: live?.me.energy ?? live?.view?.me?.energy, hp: live?.me.hp != null ? [live.me.hp, live.me.hpMax] : null,
    status: me?.wait && j ? j.activity : danger?.close ? 'In combat' : packStatus});
  }
 }
@@ -245,10 +246,10 @@ const c = r.domElement; c.oncontextmenu = e => e.preventDefault();
 // Approved model (UNITY/README.md, Phase 1.3 §1): left-click walks or takes the
 // first option, right-click lists every option, right-drag orbits, the wheel
 // zooms; the camera is never moved for the player.
-c.onpointerdown = e => {audio.start(); drag = [e.clientX, e.clientY, yaw, pitch, false, e.button]; c.setPointerCapture(e.pointerId)};
+c.onpointerdown = e => {audio.start(); if (cine?.active) return; drag = [e.clientX, e.clientY, yaw, pitch, false, e.button]; c.setPointerCapture(e.pointerId)};
 const pointer = {x: -1, y: -1, at: 0};
 c.onpointerleave = () => {pointer.x = -1; ui?.tip(null)};
-c.onpointermove = e => {pointer.x = e.clientX; pointer.y = e.clientY; if (ui && hoverHtml) ui.tipMove(e); if (!drag || drag[5] !== 2 || making) return; const [x, y, a, b] = drag; if (hypot(x - e.clientX, y - e.clientY) < 4) return; drag[4] = true; plate = null; yaw = a - (e.clientX - x) * .007; pitch = max(12, min(68, b + (e.clientY - y) * .32))};
+c.onpointermove = e => {pointer.x = e.clientX; pointer.y = e.clientY; if (ui && hoverHtml) ui.tipMove(e); if (!drag || drag[5] !== 2 || making) return; const [x, y, a, b] = drag; if (hypot(x - e.clientX, y - e.clientY) < 4) return; drag[4] = true; plate = null; learn('camera'); yaw = a - (e.clientX - x) * .007; pitch = max(12, min(68, b + (e.clientY - y) * .32))};
 function ground(px, py) {
  const rc = c.getBoundingClientRect(); cursor.set(2 * (px - rc.left) / rc.width - 1, 1 - 2 * (py - rc.top) / rc.height); ray.setFromCamera(cursor, cam);
  return ray.intersectObjects(floors, false)[0]?.point;
@@ -342,7 +343,7 @@ function showTopics(t) {
  talk.show({name: t.name, object: obj, choices: t.topics.map(tp => ({label: tp.label, fn: () => {talk.show({name: live.view?.me?.name || profile.name, object: player, text: tp.label}); talkShown = null; live.send('act', tp.key)}}))});
 }
 function onView(j, near, v, closed) {
- if (closed) {ui?.chat('The connection closed. Close duplicate tabs and reload to return to your last checkpoint.', 'warn'); return}
+ if (closed) {ui?.chat('You have been disconnected. If the game is open in another tab, close it, then reload this page to carry on where you left off.', 'warn'); return}
  if (!ui) return;
  ui.data({cat: live.cat, view: v, j});
  // Dialogue lines (host `say`), then topics (`talk`).
@@ -385,7 +386,10 @@ function onView(j, near, v, closed) {
  }
 }
 const levels = new Map(), questState = new Map();
-c.onwheel = e => {if (making) return; plate = null; zoom = max(3.3, min(12, zoom + e.deltaY * .006))};
+c.onwheel = e => {if (making || cine?.active) return; plate = null; learn('zoom'); zoom = max(3.3, min(12, zoom + e.deltaY * .006))};
+// Lessons (WS4): things the player did that only the client sees, sent once each.
+const learned = new Set();
+function learn(ev) {if (!learned.has(ev) && playing && live?.view?.lessons?.teaching) {learned.add(ev); live.send('learn', ev)}}
 // Landmark travel, the overview and clue framing are inspection tools: debug only.
 $('dbg').hidden = !debug;
 $('map').onclick = () => {$('list').hidden = !$('list').hidden};
@@ -411,6 +415,7 @@ onkeydown = e => {
  audio.start();
  if (e.target?.tagName === 'INPUT') return;
  if (e.repeat || !playing) return;
+ if (cine?.active) {if (k === 'escape' || k === ' ' || k === 'enter') {e.preventDefault(); cine.skip()} return}
  if (k === 'h') $('hud').hidden = !$('hud').hidden;
  if (k === 'e' && !talk.open) interactNearest();
  if (k === 'm') {audio.toggle(); ui?.refresh()}
@@ -449,7 +454,10 @@ function frame(t, dt) {
   plate = [pp.x - rx * .78, pp.y + .92, pp.z - rz * .78, 5.4, making.yaw, 9, 34];
  }
  talk?.update(t);
- const [a, b, e, d, y, h, l] = plate || [p.x, p.y + 1.17, p.z, zoom, yaw, pitch, 58];
+ // A cutscene (WS4) holds the camera and may carry the player (the ferry deck).
+ const shotNow = cine?.update(t), cinePlate = shotNow?.plate || null;
+ if (shotNow?.rider) {player.position.set(shotNow.rider.x, shotNow.rider.y, shotNow.rider.z); player.rotation.y = shotNow.rider.yaw ?? player.rotation.y}
+ const [a, b, e, d, y, h, l] = cinePlate || plate || [p.x, p.y + 1.17, p.z, zoom, yaw, pitch, 58];
  focus.set(a, b, e);
  const s0 = performance.now();
  if (t - lastStream > .25) {lastStream = t; stream(lab.focus?.x ?? focus.x, lab.focus?.z ?? focus.z)}
@@ -463,10 +471,10 @@ function frame(t, dt) {
  for (const loc of here) loc.update?.(t, dt, focus, cam);
  const v = h * PI / 180; cam.position.set(d * sin(y) * cos(v), d * sin(v), d * cos(y) * cos(v)).add(focus);
  // Collision-correcting camera (Phase 1.3 §1): never below the ground under it.
- if (!plate || making) {const g = seat(cam.position.x, cam.position.z) + .45; if (cam.position.y < g) cam.position.y = g}
- if (!plate) for (const loc of here) loc.lens?.(focus, cam);
+ if (!plate || making || cinePlate) {const g = seat(cam.position.x, cam.position.z) + .45; if (cam.position.y < g) cam.position.y = g}
+ if (!plate && !cinePlate) for (const loc of here) loc.lens?.(focus, cam);
  else for (const loc of here) loc.lens?.(focus, cam, true);
- mat.clip.value = plate ? 0 : cam.position.distanceTo(focus);
+ mat.clip.value = plate || cinePlate ? 0 : cam.position.distanceTo(focus);
  cam.fov = l; cam.updateProjectionMatrix(); cam.lookAt(focus); cam.updateMatrixWorld();
  // Light: each location's climate by distance from its area (transition over
  // its `reach`, default 90 m of road), and a shadow frustum that follows the
@@ -506,7 +514,11 @@ live = connect({scene, player, seat, make, cam, follow, cue, actorFor: a => {con
 const ui = makeHud({root: $('ui'), send: (op, ...a) => {if (op === 'examine') examined = performance.now(); return live.send(op, ...a)}, audio, debug, renderer: r, scene, world, places, clip: mat.clip, go,
  hideForMap: () => [player, fx.group], busy: () => res.queue.length + places.pending.length + (lab.ghost || lab.focus || inspecting ? 1 : 0), setYaw: v => {yaw = v; plate = null},
  onRun: on => {localStorage.setItem('lowmark.run', on ? 'on' : 'off'); setSprint()}, onRetaliate: on => live.send('retaliate', '', on ? 1 : 0), onLogout: logout, chat: (t, k) => ui.chat(t, k),
- fireworks: () => fx.fireworks(), talkOpen: () => talk?.open, here: () => world.at(player.position.x, player.position.z)?.def.id});
+ fireworks: () => fx.fireworks(), talkOpen: () => talk?.open, here: () => world.at(player.position.x, player.position.z)?.def.id, onLearn: ev => learn(ev)});
+const cine = cutscenes({seat, atmosphere, locations: residents, send: op => live.send(op),
+ onStart: () => {talk?.hide(); ui.closeMenu(); ui.lessons.hide(true); ui.tip(null); drag = null},
+ onEnd: () => {ui.lessons.hide(false); plate = null}});
+window.cine = cine;
 const talk = makeDialogue({renderer: r, scene, clip: mat.clip, root: $('ui')});
 // The host keeps the run toggle in the save (WS2); an older host uses this browser's choice.
 setTimeout(() => {if (!live.ws2) ui.setRun(localStorage.getItem('lowmark.run') === 'on')}, 4000);
@@ -532,6 +544,7 @@ live.onEvent((name, d) => {
    // Protected: the host says nothing was lost ("you keep everything"), or the tutorial rule from the catalogue.
    fallen({protected: /keep everything|nothing (is|was) lost/i.test(live.journal?.text || '') || ui.protectedNow(), kept: carried(v), lost: [], pack: null, respawn: respawnName(), hostSaid: hostSaid()});
   }, 1400);
+ } else if (name === 'cs') {cine.play(d, sim);
  } else if (name === 'dd') {
   const v = live.view, pk = d.pack ? (v?.packs || []).find(p => p.id === d.pack) : null;
   fallen({protected: !!d.protected, kept: d.kept || carried(v), lost: pk?.items || [], pack: pk, place: pk ? placeName(pk.x, pk.z) : '', respawn: respawnName()});

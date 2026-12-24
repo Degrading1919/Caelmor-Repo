@@ -68,6 +68,10 @@ static partial class Host
                 var xp=new JsonArray(st["xp"]!.AsArray().Where(x=>(string?)x!["id"] is "woodcutting" or "hunting" or "cooking" or "melee").Select(x=>x!.DeepClone()).ToArray());
                 st["xp"]=xp;
                 File.WriteAllText(SaveFile(gid),n.ToJsonString());
+                // A v1 save only ever held those four skills: expect the same (Vitality and Defence start at 0).
+                var exp=JsonNode.Parse(File.ReadAllText(Expect(gid)))!.AsObject();var ex=exp["xp"]!.AsObject();
+                foreach(var k in ex.Select(kv=>kv.Key).ToList())if(k is not ("woodcutting" or "hunting" or "cooking" or "melee"))ex.Remove(k);
+                File.WriteAllText(Expect(gid),exp.ToJsonString());
                 Report(true,"rewritten as a v1 save (hash identity, 4 skills, no stage ids)");
                 return;}
             case "read":{

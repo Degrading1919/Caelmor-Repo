@@ -172,3 +172,56 @@ nothing in them names a location.
   every frame (phases and residency events around long frames);
   `tools/smoke.mjs --towns` visits every location; `bench.mjs journey` records
   long frames with their phases.
+
+## Instructions, cutscenes and crossings (WS4)
+
+Data-driven onboarding that any later quest can reuse. Content owns the words
+and conditions (`instructions`, `cutscenes`, `crossings` in
+`LowmarkGameplay.json`, shape in `GameplayContent.schema.json`); the host
+(`Host/Lessons.cs`) decides; the client presents. RuneScape reference:
+pre-EoC Tutorial Island (titled instruction panel, tracker, hint arrows, tabs
+revealed as taught, skip with confirmation, warned point of no return with a
+travel scene). Structure only; every word is Caelmor's.
+
+* **Conditions (`lessonCondition`).** All listed parts must hold: quest stage
+  range (`stageFrom`/`stageTo`, `#complete`), `flags`, `none` (none of),
+  `any`, `event` (something the player did: `walk`, `talk`, `examine`, `eat`,
+  `equip`, `stance`, `bank`, `run`, `level`, `cross`, and the client-only
+  `camera`, `zoom`, `minimap`, `journal`, `tab:<id>`), `items`, `worn`,
+  `bankAvailable` (reads `banks[].availability`), `healthFull`, `crossed`,
+  and `anyOf`.
+* **Instruction sets.** Steps run in order. A step opens when `when` holds,
+  is done when `done` holds (or passed if `until` holds), and the first open,
+  undone step is current. A step can reveal tabs and orbs (`reveal`), point a
+  hint arrow at a quest target, a crossing, a bank, a tab or an orb (`arrow`),
+  count progress over flags (`progress`), stay quiet during a scene or a
+  discovery (`quiet`), or be optional (the panel names what comes next).
+  `initialTabs`/`initialOrbs` start the interface small. `reminders` give a
+  person a conditional line (`Name: line`) when they have no topic. `skip`
+  and `death` are the confirmation and the recovery note. Skipping reveals
+  everything and keeps the journal. Saved in `extras.lessons` (additive).
+* **Cutscenes.** A `trigger` condition plays the scene once per character
+  (only with a profile, only inside its `location`). Shots are anchored to a
+  quest target (or a scene hook), with camera offsets in world metres, look
+  offset, seconds and a caption. `atmosphere` names a `core/atmosphere.js`
+  preset used only for the scene (lighting ruling). `scene` calls the
+  location's `scene(name, k, data)` hook (the Landing's ferry), which returns
+  the camera focus and where the player stands. Frame field `cs`, op `scene`
+  ends a skippable scene early.
+* **Crossings.** A route whose lane is never walked: the host refuses the
+  lane (`closedText`/`laneText`), offers a pseudo-entity `ferry:<id>` with
+  Cross and Examine, warns once before the first outbound crossing
+  (`warning`), plays the outbound or return cutscene, then sets the player at
+  the far or near end. `access` lists who may come back (quest stage, flags,
+  `requiresContent`); every entry is closed until its content exists. A
+  player who has crossed and dies is kept on the far side. Ops `cross`
+  (x 1 confirm, -1 not yet), `learn`, `lessons` (0 skips).
+* **Client.** `core/ui/lessons.js` (panel above the chatbox, tracker, hint
+  arrow over the target, tab or orb, skip and crossing dialogs, recovery
+  note), `core/cutscene.js` (letterbox, captions, camera plate, preset light,
+  scene hook, Escape or Skip), `hud.js` reveal of tabs and orbs and the
+  minimap hint arrow (`minimap.js s.hint`).
+* **Proof.** `LowmarkHost.dll ws4` plays a new character through every step,
+  the scenes, a protected death, the warning and the crossing, the refused
+  walk back and a return (60 checks). `tools/validate.py` cross-checks every
+  condition, stage, flag, target and access entry.

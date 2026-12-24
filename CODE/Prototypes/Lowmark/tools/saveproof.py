@@ -7,7 +7,7 @@ processes, each against one content file, and checks that:
      at the front, which shifts every positional array);
   4. incompatible content is refused cleanly and the save file is untouched;
   5. the real pre-v2 saves under .work/local and .work/test restore read-only.
-Usage: py tools/saveproof.py [bin dir, default .work/found/bin]
+Usage: py tools/saveproof.py [bin dir, default .work/bin]
 Pre-v2 saves in the run directory are backed up by the host before it starts."""
 import json, os, pathlib, subprocess, sys, uuid
 here = pathlib.Path(__file__).resolve().parents[1]
@@ -15,7 +15,7 @@ repo = here.parents[2]
 content = repo / '04_CONTENT_PRODUCTION/Quests/LowmarkGameplay.json'
 work = here / '.work/found/variants'
 work.mkdir(parents=True, exist_ok=True)
-bin_dir = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else here / '.work/found/bin').resolve()
+bin_dir = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else here / '.work/bin').resolve()
 sdk = 'C:/Program Files/Unity/Hub/Editor/6000.5.5f1/Editor/Data/DotNetSdk'
 base = json.loads(content.read_text(encoding='utf-8'))
 

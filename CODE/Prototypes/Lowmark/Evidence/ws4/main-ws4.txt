@@ -1,0 +1,62 @@
+﻿lowmark_playable@1 92B412D579433F6E634B918FD29951C90B55722A45CA54E126BA122E03096CD7 graph 422
+PASS a new player meets character creation first; no cutscene plays behind it
+PASS a new player sees only the Settings tab while the lessons run (tabs: settings)
+PASS the arrival cutscene plays once the character is made (the argument at the tollpost)
+PASS the first instruction is the camera, and the player starts up the road, away from the arrival (-14.0,-15.0)
+PASS a skip prompt is offered to experienced players
+PASS after the camera comes walking, with an arrow to the arrival
+PASS walking down to the Landing completes the walk lesson; talking comes next
+PASS the Quest tab appears and flashes when the journal is taught
+PASS examining follows the journal
+PASS Maelin restates the task when she has nothing new to say ('Go and look at that post. Properly. Then talk to whoever's been on this bank longest.')
+PASS examining the post moves to the closer look, with a 0/3 tracker
+PASS the three checks done, the trail lesson follows
+PASS finding the old post reveals the pack
+PASS combat options are revealed before the first fight
+PASS then the fight
+PASS a death while learning is recovered at the crew fire with nothing lost, and a hint explains it (at -22.6,-24.6)
+PASS the creatures defeated, clearing the footing follows
+PASS the first fight's levels reveal the Skills tab (levels: woodcutting 1,hunting 1,cooking 1,melee 2,ranged 1,magic 1,defence 1,vitality 1)
+PASS wielding is taught with the Worn equipment tab
+PASS wielding the hatchet moves to woodcutting
+PASS the stem cut, setting the post follows
+PASS the hint panel and arrows hide during the discovery at the stone (TL §8: no interface)
+PASS then the proof for Hollis
+PASS the river rising reveals the run orb
+PASS running learned, moving the camp follows
+PASS the boar in the grain takes over the hint (step boar, boar True, dead False)
+PASS the camp settled next (step uphill, flags sack1_done,sack2_done,sack3_done,trunk_done,boar_dead)
+PASS the optional hunting chain is offered, naming the next required step
+PASS harvested, then firewood
+PASS then cooking at the fire
+PASS then eating
+PASS trying to eat at full health is explained in plain words, and the lesson moves on (step choose, hp 40/40, text 'You are not hurt. Keep the food for when you are.')
+PASS nightfall is a cutscene with its own atmosphere (no clock trigger; the open world keeps its light)
+PASS the night lesson follows the choice
+PASS saying good night completes The True Line and first light plays as a cutscene (Completed, scenes landing_arrival,landing_nightfall,landing_first_light)
+PASS the deposit chest is taught after the quest, because banks[landing_deposit_chest].availability allows it then
+PASS the last lesson is the crossing, with an arrow to Maelin's ferry
+PASS walking onto the ferry lane is refused: 'Maelin takes people across from the ferry steps.'
+PASS asking to cross shows the point-of-no-return warning first
+PASS confirming plays the crossing cutscene with Maelin poling the ferry
+PASS no walking on the ferry while it crosses
+PASS the crossing ends on the far bank (4.0,24.6)
+PASS after the crossing the Landing lessons are over and every tab is open
+PASS every instruction step was reached, in order: camera > walk > talk > journal > examine > inspect > trail > inventory > stance > fight > clear > skills > equip > gather > seat > prove > run > carry > boar > uphill > harvest > firewood > cook > eat > choose > night > bank > cross
+PASS tabs were revealed one at a time, in teaching order: quests, inventory, combat, skills, equipment
+PASS walking back to the Landing is refused ('Maelin takes people across from the ferry steps.')
+PASS Maelin does not take anyone back without a reason: 'Maelin is not taking anyone back across today.'
+PASS the far slip offers no Cross option while the Landing is closed
+PASS a death after crossing never wakes the player back at the Landing (at 4.0,24.6)
+PASS after reconnecting the crossing, the closed Landing and the open tabs persist
+PASS production access: 4 entries (mq12_whisperflow_at_dusk, me01_safe_bank_game, me08_lagging_pool, mq2_whisperflow_barks), all closed until their content is built
+PASS once ME01's content exists its access entry holds and the Landing opens
+PASS Maelin takes the player back across with its cutscene (4.0,6.0)
+PASS the Landing lessons do not repeat on a return visit
+PASS crossing out again needs no second warning
+PASS skipping turns the lessons off and opens every tab; The True Line itself is untouched
+PASS a player who skipped still plays The True Line to the end
+PASS a player who skipped crosses the same way
+PASS an older save that finished The True Line at the Landing keeps the crossing ahead, without replaying first light
+PASS an older save already past the river counts as crossed (the Landing stays closed)
+WS4 60/60 passed; crossings 3, returns 1, cutscenes 10, protected deaths 1
