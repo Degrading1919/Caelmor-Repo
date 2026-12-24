@@ -43,6 +43,8 @@ sealed class Link(Guid id)
         if(c.op!="cross"&&c.op!="learn"&&c.op!="lessons"&&c.op!="scene")P.CrossAsk=null;
         // Things a player did, for the instruction steps (Host/Lessons.cs).
         switch(c.op){case "move":P.Learn("walk");break;case "examine":P.Learn("examine");break;case "talk":P.Learn("talk");break;case "eat":P.Learn("eat");break;
+            // An eat option at a fire (a consume action) is eating too, for the eating lesson.
+            case "act" or "use" when Array.FindIndex(Data.actions,a=>a.id==c.key) is var ea&&ea>=0&&Data.actions[ea].kind=="consume":P.Learn("eat");break;
             case "equip":P.Learn("equip");break;case "stance":P.Learn("stance");break;case "bank":P.Learn("bank");break;case "run" or "sprint":if(c.x>0)P.Learn("run");break;}
         string? Did(string? refusal){if(refusal!=null){P.Notice=refusal;return null;}P.SaveRequested=true;return "";}
         int Count(float v)=>v>=1&&v<=int.MaxValue&&v==MathF.Floor(v)?(int)v:0;
@@ -70,8 +72,8 @@ sealed class Link(Guid id)
             "unequip"=>Did(P.Unequip(c.key??""))!=null,
             "stance"=>P.SetStance(c.key??""),
             "bank"=>Data.banks?.FirstOrDefault(b=>b.id==c.key) is {} bk&&(P.BankAvailable(bk)||Refuse("That is not open to you yet."))&&Resident.BankPoint(bk) is var bp&&P.Dist(bp.x,bp.z)<=24&&Reach(1,bk.id,bp.x,bp.z),
-            "deposit"=>Did(P.Deposit(c.key??"",Count(c.x)))!=null,
-            "withdraw"=>Did(P.Withdraw(c.key??"",Count(c.x)))!=null,
+            "deposit"=>Did(P.Deposit(c.key??"",Count(c.x)))!=null&&Learned("deposit"),
+            "withdraw"=>Did(P.Withdraw(c.key??"",Count(c.x)))!=null&&Learned("withdraw"),
             "closebank"=>(P.OpenBank=null)==null,
             "pack"=>P.Packs.FirstOrDefault(pk=>"pack:"+pk.id==c.key) is {} pk&&P.Dist(pk.x,pk.z)<=24&&Reach(2,pk.id.ToString(),pk.x,pk.z),
             "reclaim"=>P.Keeper.Count>0&&Resident.KeeperPoints().FirstOrDefault(k=>k.id==c.key) is {id:not null} kp&&P.Dist(kp.x,kp.z)<=24&&Reach(3,kp.id,kp.x,kp.z),

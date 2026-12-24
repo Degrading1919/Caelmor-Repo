@@ -254,17 +254,27 @@ travel scene). Structure only; every word is Caelmor's.
   Cross and Examine, warns once before the first outbound crossing
   (`warning`), plays the outbound or return cutscene, then sets the player at
   the far or near end. `access` lists who may come back (quest stage, flags,
-  `requiresContent`); every entry is closed until its content exists. A
-  player who has crossed and dies is kept on the far side. Ops `cross`
+  `requiresContent`); an entry with `requiresContent` is closed until that
+  content exists. A player who has crossed and dies on the far side is kept
+  there. Ops `cross`
   (x 1 confirm, -1 not yet), `learn`, `lessons` (0 skips).
 * **Client.** `core/ui/lessons.js` (panel above the chatbox, tracker, hint
   arrow over the target, tab or orb, skip and crossing dialogs, recovery
   note), `core/cutscene.js` (letterbox, captions, camera plate, preset light,
   scene hook, Escape or Skip), `hud.js` reveal of tabs and orbs and the
   minimap hint arrow (`minimap.js s.hint`).
-* **Proof.** `LowmarkHost.dll ws4` plays a new character through every step,
-  the scenes, a protected death, the warning and the crossing, the refused
-  walk back and a return (60 checks). `tools/validate.py` cross-checks every
+* **Proof.** `LowmarkHost.dll ws4` plays a new character through every step
+  (including the deposit chest lesson: open, deposit, withdraw), the scenes, a
+  protected death, the warning and the crossing, the refused walk back over the
+  river, the ferry back to the Landing after The True Line and out again, and
+  checks that the tutorial never repeats there: no lessons, no tutorial
+  scenes, no True Line stage and no protected death (72 checks).
+* **After the tutorial (Director ruling 2026-12-24).** The Landing stays
+  reachable by Maelin's ferry once The True Line is done (access entry
+  `landing_after_true_line`). Content entries such as ME01 keep their own
+  reasons. A player who has crossed never replays the tutorial's cutscenes
+  (`Resident.PastTutorial`). A bank's `withdraw` (`always`, `never`,
+  `duringTutorial`) decides whether it gives things back. `tools/validate.py` cross-checks every
   condition, stage, flag, target and access entry.
 
 ### WS5 additions (first-time playtest fixes)

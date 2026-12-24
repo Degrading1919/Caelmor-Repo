@@ -15,6 +15,11 @@ static class Presentation
     static readonly JsonElement P;
     public static readonly int[] LookSizes;
     public static readonly int[] DefaultLook;
+    static readonly string[] Beards,Bodies;
+    // Looks saved before facial hair (12/24) have 7 entries [body, skin, hair, hairColour,
+    // top, legs, feet]; the beard slot is filled with what the old figure wore: the short
+    // beard on the male body (b), none on the female body (a).
+    public const int OldLookLength=7;
     public static readonly int BagSize;
     public static readonly byte[] Catalogue;
     // Per target: the action indices that start from it, in content order.
@@ -27,8 +32,10 @@ static class Presentation
         using var s=typeof(Presentation).Assembly.GetManifestResourceStream("presentation.json")!;
         P=JsonDocument.Parse(s).RootElement.Clone();
         var look=P.GetProperty("look");
-        LookSizes=new[]{"body","skin","hair","hairColour","cloth","cloth","cloth"}.Select(k=>look.GetProperty(k).GetArrayLength()).ToArray();
+        LookSizes=new[]{"body","skin","hair","hairColour","cloth","cloth","cloth","beard"}.Select(k=>look.GetProperty(k).GetArrayLength()).ToArray();
         DefaultLook=look.GetProperty("default").EnumerateArray().Select(v=>v.GetInt32()).ToArray();
+        Beards=look.GetProperty("beard").EnumerateArray().Select(v=>v.GetString()!).ToArray();
+        Bodies=look.GetProperty("body").EnumerateArray().Select(v=>v.GetString()!).ToArray();
         BagSize=P.GetProperty("bagSize").GetInt32();
         var D=Data;
         targetActions=D.targets.Select(_=>new List<int>()).ToArray();
@@ -74,7 +81,7 @@ static class Presentation
         var items=D.items.ToDictionary(m=>m.id,m=>(object)new{m.name,ex=examine["item:"+m.id],m.quest,m.heal,opts=ItemOptions(m),stack=m.stackable,m.value,eq=Eq(m.equipment)});
         var c=D.combat;
         return new{
-            look=new{body=S("body"),skin=S("skin"),hair=S("hair"),hairColour=S("hairColour"),cloth=S("cloth"),sizes=LookSizes,@default=DefaultLook},
+            look=new{body=S("body"),skin=S("skin"),hair=S("hair"),hairColour=S("hairColour"),cloth=S("cloth"),beard=S("beard"),sizes=LookSizes,@default=DefaultLook},
             skills=D.skills.Select(k=>new{k.id,k.name,role=k.combatRole,k.style}),bagSize=BagSize,
             gear=new{provisional=false,slots=GearSlots},
             combat=c==null?null:new{stances=c.stances,cap=c.combatLevel?.cap??99,c.healthBase,c.healthPerVitalityLevel},
@@ -90,13 +97,19 @@ static class Presentation
     }
     static readonly Regex name=new(@"^[A-Za-z][A-Za-z0-9 '\-]{0,11}$");
     public static Profile? Check(string? display,int[]? look){
-        if(display==null||look==null||look.Length!=LookSizes.Length)return null;
+        if(display==null||look==null||look.Length!=LookSizes.Length&&look.Length!=OldLookLength)return null;
         var n=Regex.Replace(display.Trim()," {2,}"," ");
         if(!name.IsMatch(n))return null;
         for(int i=0;i<look.Length;i++)if(look[i]<0||look[i]>=LookSizes[i])return null;
-        return new Profile(n,(int[])look.Clone());
+        return new Profile(n,Filled(look));
     }
     public static bool Valid(Profile? p)=>p!=null&&Check(p.name,p.look) is not null;
+    // A copy of the look with every slot the catalogue sizes, missing slots filled.
+    static int[] Filled(int[] look){
+        var o=new int[LookSizes.Length];Array.Copy(look,o,Math.Min(look.Length,o.Length));
+        if(look.Length<=OldLookLength)o[OldLookLength]=Math.Max(0,Array.IndexOf(Beards,Bodies[look[0]]=="b"?"short":"none"));
+        return o;
+    }
     static readonly Regex prefix=new(@"^([A-Z][A-Za-z'\-]{0,15}(?: [A-Z][A-Za-z'\-]{0,15})?): (.+)$");
     // Dialogue text is "Name: line" with continuation lines for the same
     // speaker. Returns null when the text is not dialogue.

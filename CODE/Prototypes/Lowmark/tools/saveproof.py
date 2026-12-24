@@ -6,7 +6,9 @@ processes, each against one content file, and checks that:
   3. a save survives adding a new item (and, separately, a new action inserted
      at the front, which shifts every positional array);
   4. incompatible content is refused cleanly and the save file is untouched;
-  5. the real pre-v2 saves under .work/local and .work/test restore read-only.
+  5. the real pre-v2 saves under .work/local and .work/test restore read-only;
+  6. saves already past Maelin's crossing (v2 and pre-WS4) stay crossed, keep the
+     tutorial over and can take the ferry back; old 7-entry looks are filled.
 Usage: py tools/saveproof.py [bin dir, default .work/bin]
 Pre-v2 saves in the run directory are backed up by the host before it starts."""
 import json, os, pathlib, subprocess, sys, uuid
@@ -74,6 +76,10 @@ def fresh(tag):
     return g
 
 g = fresh('v1'); step('rewrite as v1', 'tov1', g); step('v1 save migrates and restores', 'read', g)
+# Saves already past Maelin's crossing (one v2 with lessons, one pre-WS4 copy without), each with a 7-entry look.
+g, o = uuid.uuid4().hex, uuid.uuid4().hex
+step('write saves past the crossing (v2 and pre-WS4)', 'crossed', g, o)
+step('saves past the crossing restore on the far bank, tutorial over, ferry back open', 'readcrossed', g, o)
 g = fresh('dialogue'); step('save survives a dialogue edit', 'read', g, content_file=files['dialogue'])
 g = fresh('item'); step('save survives a new item', 'read', g, content_file=files['new_item'])
 g = fresh('action'); step('save survives a new action at the front (positional shift)', 'read', g, content_file=files['new_action'])

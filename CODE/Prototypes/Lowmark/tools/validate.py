@@ -61,6 +61,7 @@ if not errors:
     for bk in data.get('banks', []):
         need(bk.get('availability', 'always') == 'always' or tut is not None, f"bank {bk['id']}: tutorial-relative availability needs a tutorial block")
         need('target' not in bk or bk['target'] in targets, f"bank {bk['id']}: target")
+        need(bk.get('withdraw', 'always') != 'duringTutorial' or tut is not None, f"bank {bk['id']}: duringTutorial withdrawals need a tutorial block")
     for p in data.get('death', {}).get('protections', []):
         need(tut is not None, f"death protection {p['id']}: needs the tutorial block")
         need('recoverAt' not in p or p['recoverAt'] in targets, f"death protection {p['id']}: recoverAt target")
@@ -73,7 +74,7 @@ if not errors:
     scenes = {c['id'] for c in data.get('cutscenes', [])}
     crossings = {c['id'] for c in data.get('crossings', [])}
     content_ids = {a['id'] for a in data['actions']} | targets | set(quests)
-    EVENTS = {'tab', 'walk', 'examine', 'talk', 'eat', 'equip', 'run', 'stance', 'bank', 'level', 'cross', 'camera', 'zoom', 'minimap', 'journal'}
+    EVENTS = {'tab', 'walk', 'examine', 'talk', 'eat', 'equip', 'run', 'stance', 'bank', 'deposit', 'withdraw', 'level', 'cross', 'camera', 'zoom', 'minimap', 'journal'}
     def cond(c, where, quest):
         q = quests.get(c.get('quest', quest))
         need(q is not None or not ('stageFrom' in c or 'stageTo' in c), f'{where}: stage window needs a quest in content')

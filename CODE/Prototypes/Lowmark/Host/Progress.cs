@@ -141,6 +141,22 @@ sealed partial class Resident
         bool ok=b.availability switch{"afterTutorial"=>done,"duringAndAfterTutorial"=>done||tq>=0&&Game.QuestAvailable(tq),_=>true};
         return ok&&(b.all??Array.Empty<string>()).All(Game.Has)&&!(b.none??Array.Empty<string>()).Any(Game.Has);
     }
+    // Whether things come back out here (content banks[].withdraw, read from the content file
+    // because the production BankDefinition has no such field): absent means a bank gives
+    // back and a deposit chest does not; duringTutorial gives back only while the tutorial
+    // runs, so the Landing lesson can deposit and withdraw (Director ruling 2026-12-24).
+    static Dictionary<string,string>? withdrawRule;
+    public bool CanWithdraw(BankDefinition b){
+        if(withdrawRule==null){
+            var m=new Dictionary<string,string>(StringComparer.Ordinal);
+            using var doc=System.Text.Json.JsonDocument.Parse(Content.Raw);
+            if(doc.RootElement.TryGetProperty("banks",out var bs))foreach(var e in bs.EnumerateArray())
+                if(e.TryGetProperty("withdraw",out var w)&&e.TryGetProperty("id",out var id))m[id.GetString()!]=w.GetString()!;
+            withdrawRule=m;
+        }
+        var rule=withdrawRule.TryGetValue(b.id,out var r)?r:b.kind=="deposit_chest"?"never":"always";
+        return rule switch{"always"=>true,"duringTutorial"=>Learning,_=>false};
+    }
     public BankDefinition? OpenBankDef=>OpenBank==null?null:Data.banks?.FirstOrDefault(b=>b.id==OpenBank);
     int BankCapacity=>Data.bankRules?.capacity>0?Data.bankRules.capacity:400;
     public string? Deposit(string id,int count){
@@ -155,7 +171,7 @@ sealed partial class Resident
     }
     public string? Withdraw(string id,int count){
         var b=OpenBankDef;if(b==null)return "The bank is not open.";
-        if(b.kind=="deposit_chest")return "You can only deposit items here.";
+        if(!CanWithdraw(b))return "You can only deposit items here.";
         if(!Bank.TryGetValue(id,out var have)||have<=0)return "You have none of that banked.";
         int n=count<=0||count>have?have:count;
         if(!Game.HostTransfer(new[]{(id,n)}))return "That cannot move right now.";

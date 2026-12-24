@@ -53,7 +53,7 @@ static partial class Host
     static void Op(Link l,string op,string key,float x=0,float z=0){int d=l.Denied;l.Receive(world,new(++seq+l.Ack,op,key,x,z));Frame(true);if(l.Denied>d){l.Denied=d;throw new Exception($"{op} {key} refused: {l.P.Notice}");}}
     static bool Wait(Func<bool> until,int ticks){for(int t=0;t<ticks&&!until();t++)Frame(true);return until();}
     // Repeatable training: cut timber, fight a respawning boar, harvest it, cook the meat, eat when low.
-    // WS5: the provisional verge training spot on the Brookhollow road (PROVISIONAL.md).
+    // The boar wood off the Brookhollow road: naturally placed wildlife (Director 2026-12-24; PROVISIONAL.md).
     const string TrainBoar="verge_boar1";
     static void Grind(Link l,int kills,Build b,string boar=TrainBoar){
         var p=l.P;int wb=Array.FindIndex(Data.enemies,e=>e.id==boar);
@@ -103,11 +103,10 @@ static partial class Host
         Walk(l,Gate("greyharrow","road").x,Gate("greyharrow","road").z);
         Play(l,BankWalk);
         r.Levels["The Bank Walk"]=Lv(p);
-        // Train on the Brookhollow road verge (WS5 provisional training spot): the Landing closes
-        // behind the player after The True Line, so the proof no longer sets the character back there.
+        // Train at the boar wood off the Brookhollow road (approved wildlife spot, Director 2026-12-24).
         Walk(l,Gate("brookhollow","west").x,Gate("brookhollow","west").z);
         Grind(l,b.Grind,b);
-        r.Levels[$"after {b.Grind} verge boar"]=Lv(p);
+        r.Levels[$"after {b.Grind} wood boar"]=Lv(p);
         r.LevelUps=p.LevelLog.Skip(lv0).Select(e=>$"{e.tick-t0}:{e.skill} {e.level}").ToList();
         r.Deaths=Resident.Deaths-d0;r.Retries=Retries-r0;r.Ticks=world.Tick-t0;
         // Tutorial checks on this run's own log.
@@ -158,7 +157,7 @@ static partial class Host
         }
         // ---- 3. Encounter table and balance ----
         report.AppendLine("ENCOUNTERS (family | build | won/lost/leashed | time to kill s from first swing | damage taken (% of max HP) | worst damage | HP left %)");
-        string Fam(string id)=>id=="wild_boar"?"Wild boar (repeatable)":id.StartsWith("verge_boar")?"Verge boar (repeatable, provisional)":Data.targets[Index(Data.enemies.First(e=>e.id==id).target)].name;
+        string Fam(string id)=>id=="wild_boar"?"Wild boar (repeatable)":id.StartsWith("verge_boar")?"Wood boar (repeatable)":Data.targets[Index(Data.enemies.First(e=>e.id==id).target)].name;
         var byFam=Encounters.Fights.GroupBy(f=>Fam(f.r.Enemy)).OrderBy(g=>g.Key);
         double Ttk(Encounters.FightRecord r)=>(r.End-(r.FirstSwing>=0?r.FirstSwing:r.Start))/10.0;
         string line(IEnumerable<(Resident p,Encounters.FightRecord r)> fs){var w=fs.Where(f=>f.r.Won).ToList();var all=fs.ToList();
@@ -309,9 +308,11 @@ static partial class Host
         Ok(tp.Packs.Count==0&&Same(tp.Owned(),tb)&&tp.Dist(fire.x,fire.z)<5&&tp.Game.Feedback.StartsWith("You recovered at the crew fire"),$"tutorial protection: dying during The True Line keeps everything and recovers at the crew fire ({tp.Dist(fire.x,fire.z):F1} m)");
         Ok(tdd is {} te&&te.GetProperty("protected").GetBoolean()&&te.GetProperty("pack").ValueKind==JsonValueKind.Null,$"frame: protected death event ({(tdd is {} t1?t1.GetRawText():"none")})");
         Host.FrameTap=null;
-        // Landing deposit chest: closed during the tutorial (content availability afterTutorial).
+        // Landing deposit chest (Director ruling 2026-12-24): taught during the tutorial, so it is open
+        // and gives things back while the player learns; once The True Line is done it only takes them in.
         var chest=Data.banks!.First(b=>b.id=="landing_deposit_chest");
-        Ok(!tp.BankAvailable(chest),$"Landing deposit chest unavailable before The True Line is complete (availability {chest.availability})");
+        Ok(tp.BankAvailable(chest)&&tp.CanWithdraw(chest),$"Landing deposit chest open during The True Line and gives back while learning (availability {chest.availability})");
+        Ok(p.Game.Has(Data.tutorial!.completeFlag)&&p.BankAvailable(chest)&&!p.CanWithdraw(chest),"after The True Line the Landing deposit chest only takes things in");
         Close(T);Saves.Flush();
     }
 

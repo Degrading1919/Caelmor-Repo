@@ -1,6 +1,6 @@
 # Workstream 4: Whisperflow Landing and The True Line as onboarding
 
-23 December 2026. Director brief: the Landing teaches at Tutorial Island depth through its own people, then ends with Maelin's crossing. The Landing closes behind the player and reopens only where content needs it. This note records the research, canon checks and narrative proposals behind the build. Framework description: `FRAMEWORK.md`, "Instructions, cutscenes and crossings (WS4)". Provisional values: `PROVISIONAL.md`, "WS4 onboarding, cutscenes and the crossing".
+23 December 2026. Director brief: the Landing teaches at Tutorial Island depth through its own people, then ends with Maelin's crossing. Superseded in part on 24 December 2026 (§7): the tutorial stays non-repeatable, but the Landing is reachable again by Maelin's ferry once The True Line is done. This note records the research, canon checks and narrative proposals behind the build. Framework description: `FRAMEWORK.md`, "Instructions, cutscenes and crossings (WS4)". Provisional values: `PROVISIONAL.md`, "WS4 onboarding, cutscenes and the crossing".
 
 ## 1. RuneScape research (structure, not content)
 
@@ -32,9 +32,9 @@ What we did not take: Tutorial Island's stations, instructors, dialogue, the isl
 12. Skills tab and the first level-up. 13. Equip the crew hatchet (Beat 5). 14. Woodcutting: cut the stem.
 15. Seat the post (a quiet discovery with no lesson text) (Beat 6). 16. Prove the line to Hollis (Beat 7).
 17. Run orb and run energy. 18. Boar on the trail (combat with a roaming enemy) and 19. carry the sacks, tracker 3/3 (Beat 8). 20. Uphill.
-21–24. Optional chain (Beat 9): harvest the boar, firewood, cook, eat.
-25. Choose what to tell and what to keep (Beat 10). 26. The night camp, shown by cutscene, then feeding the camp.
-27. Deposit chest: only if `banks[landing_deposit_chest].availability` allows (it does in the current data), optional.
+21. Deposit chest by the fire, first thing at the camp: open it, put something in, take it back out (24 Dec ruling, §7).
+22–25. Optional chain (Beat 9): harvest the boar, firewood, cook, eat.
+26. Choose what to tell and what to keep (Beat 10). 27. The night camp, shown by cutscene, then feeding the camp.
 28. Cross with Maelin: warning, crossing cutscene, far bank.
 
 The order follows the RuneScape principle that each tool is taught where it is first needed, while keeping TL's beats in their written order. The only content reorder was to put the trail boar before the third sack (so the boar lesson comes before the carry ends).
@@ -47,11 +47,11 @@ The order follows the RuneScape principle that each tool is taught where it is f
 | Where does the far bank land? | `04_CONTENT_PRODUCTION/Zones/Caelmor_Lowmark_Terrain_Narrative_Conflict_Register.md` TC-13 (L152, L285) | Not map-verified | Provisional: route far end, the start of the Brookhollow road |
 | Does *Night Ferry* need the Landing? | `Caelmor_Lowmark_Side_Quests_Settlements_and_Combat.md` L18, L729-761 | No. It is set at Greyharrow Reach (P19) after MQ2 | No access entry |
 | Does MQ12 need the Landing? | `Caelmor_Lowmark_Main_Act_III.md` L790-798, L831, L840 (Beat 4 "Whisperflow at Dusk" and after) | Yes, from Beat 4, and the Landing stays reachable after MQ12 | Access entry `mq12_whisperflow_at_dusk`: live once `lowmark.main.12_river_remains` exists in content |
-| ME01 and ME08 | `Caelmor_Lowmark_Side_Quests_Discovery_and_Memory.md` L1505-1516, L1590-1600 | Set at the Landing, unlocked "after MQ1" | Reserved entries (`requiresContent`), closed. **Director ruling needed**: as written they reopen the Landing right after the tutorial |
-| MQ2 barks at Whisperflow | `Caelmor_Lowmark_Main_Act_I.md` L162, L339 | Barks at the Landing after MQ1 | Reserved entry, closed. Same ruling needed |
+| ME01 and ME08 | `Caelmor_Lowmark_Side_Quests_Discovery_and_Memory.md` L1505-1516, L1590-1600 | Set at the Landing, unlocked "after MQ1" | **Ruled 24 Dec 2026**: they stay at the Landing. Their entries open with their content; the Landing itself is open after The True Line (`landing_after_true_line`) |
+| MQ2 Beat 0 crew bark and Act I post-quest barks | `Caelmor_Lowmark_Main_Act_I.md` L162 (MQ2 Beat 0), L339 (A9.3 hold variant) | Barks at the Landing after MQ1 | **Ruled 24 Dec 2026**: they stay at Whisperflow. Entry opens with MQ2's content |
 | Lighting | Director ruling 23 Dec 2026 (`research/Foundational_Milestone_Plan.md`) | Quest atmosphere only in cutscenes | `nightcamp` and `firstlight` presets used only during scenes |
 
-`tools/validate.py` prints each access entry and its state. Today all four are "reserved (content not built, stays closed)", so after The True Line the Landing is closed.
+`tools/validate.py` prints each access entry and its state. Today the four content entries are "reserved (content not built)" and `landing_after_true_line` is "live", so after The True Line the Landing is open by the ferry.
 
 ## 4. Narrative proposals (not canon)
 
@@ -79,3 +79,19 @@ Checked against the same sources (runescape.wiki *Tutorial_Island*, oldschool.ru
 * **Menus and hover.** Top-left hover text and the right-click menu follow whatever is under the cursor. Caelmor uses generous pick volumes per kind.
 
 Every word, value and place stays Caelmor's.
+
+## 7. Director rulings of 24 December 2026 (14:43Z): the chest, the boars, the Landing after the tutorial
+
+Rulings, quoted: "Teach the deposit chest during the tutorial and retain the training boars as naturally situated wildlife away from the road." "Preserve the existing post-tutorial Whisperflow content in its appropriate locations rather than unnecessarily delaying it until MQ12." Earlier: the tutorial is non-repeatable, but the settlement stays accessible where content requires.
+
+**References read first (structure only):**
+* oldschool.runescape.wiki *Tutorial Island* (read 24 Dec 2026): the bank comes in the fourth building, after the combat station and before the chapel. The player is shown a bank booth, opens the bank and stores belongings. The runescape.wiki transcript (*Transcript:Tutorial_Island*, rev. 37328871, cited in §1) has the player open the bank, deposit if they wish and close it. Neither source makes a withdrawal compulsory. Caelmor adds taking the item back out, so the player sees that a deposit can be got back (the lead's brief). Caelmor keeps the shape: one short lesson near the end, after the fights and before the hand-off, done at the chest the crew already keep by the fire.
+* oldschool.runescape.wiki *Boar* and *Cow* (read 24 Dec 2026): early passive animals live where animals would live: boars roam woods in groups of spawns, cows graze in fields next to Lumbridge, not on the road. Both are passive and respawn quickly. Caelmor keeps the idea and sets its own values: three furrow boars in a group, rooting in a field margin under a tree line, 22-28 m off the Brookhollow road and about 40 m from the west gate. They roam their passive box and respawn after 300 ticks, both unchanged.
+
+**What changed:**
+* *Deposit chest lesson.* `banks[landing_deposit_chest].availability` is `duringAndAfterTutorial`, and the new additive field `withdraw: duringTutorial` lets the chest give things back only while the player is learning. Once The True Line is done it only takes things in, as CPF D8's deposit chest does. Step `bank` (21 of 28) is the first step in S09, at the camp, before the optional food chain. It has to come before that chain, because a player who keeps the food would otherwise sit on the optional eating step until S09 closes, and would never see the chest lesson. Its arrow points at the chest, the chest's option reads "Open" while learning, and the step is done on the `withdraw` event, which comes after a `deposit`. It has a `task` line for players who skipped the lessons. It never blocks anything: the quest goes on without it, and the step closes when the stage moves past S09.
+* *Boars.* `verge_boar1`, `verge_boar2` and the new `verge_boar3` are in `locations/brookhollow/layout.py`. They are the foundation proof's training spot.
+* *The Landing after the crossing.* Access entry `landing_after_true_line` (flag `quest_done`) opens Maelin's return from the far slip. ME01, ME08 and the MQ2/Act I barks keep their own entries, pointed at the Landing locations their documents name, and each opens once its content exists. The authoring of those events is separate work.
+* *Not repeatable.* The lessons are finished at the crossing and never reopen. The tutorial's cutscenes never play for a player who has crossed (`Resident.PastTutorial`). No stage of The True Line is offered again, and its creatures do not return. Deaths at the Landing after the tutorial are unprotected and wake at the Landing. A death on the far side still wakes on the far side, so the Landing's respawn is never a free ride back. Repeat crossings need no warning and play only the ferry scene.
+* *Eating at the fire.* The fire's "Eat dried game strips" option, a consume action, now counts for the eating lesson as well. Before this it left that optional step open.
+* *New narrative proposals (not canon):* the chest lesson text and task line, the revised crossing step text and warning ("Maelin will ferry you back to the Landing whenever you ask"), the boars' examine line and the skip text naming the chest.

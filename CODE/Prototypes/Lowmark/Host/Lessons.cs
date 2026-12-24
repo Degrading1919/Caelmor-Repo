@@ -160,6 +160,9 @@ sealed partial class Resident
             var here=World.At(X,Z)?.Id;
             foreach(var c in Lessons.Scenes){
                 if(c.trigger==null||ScenesSeen.Contains(c.id)||c.location!=here||!Holds(c.trigger,c.quest))continue;
+                // The tutorial is not repeatable (Director, 2026-12-24): its scenes never play for a
+                // player who has crossed out of the tutorial location, even on a return visit.
+                if(PastTutorial&&c.quest==Data.tutorial!.quest)continue;
                 Play(c,tick);break;
             }
         }
@@ -206,6 +209,8 @@ sealed partial class Resident
         why=null;return false;
     }
     public bool InCrossingLocation(Lessons.Crossing c)=>World.At(X,Z)?.Id==c.location;
+    // Crossed out of the tutorial's location: the tutorial is behind this player for good.
+    public bool PastTutorial=>Data.tutorial is {} tu&&Lessons.Crossings.Any(c=>c.location==tu.location&&Crossed.Contains(c.id));
     // Which way a crossing would go now, or null when it is not offered.
     public bool? Offer(Lessons.Crossing c){
         if(InCrossingLocation(c))return Holds(c.outbound.when,null)?true:null;
@@ -245,10 +250,13 @@ sealed partial class Resident
         foreach(var s in Lessons.Sets)Current(s);
         SaveRequested=true;
     }
-    // A player who crossed never wakes back at the Landing unless something calls them there.
+    // A player who crossed wakes on the far side after a death there: the respawn point in
+    // the crossing's location is never a shortcut back over the river. One who died inside
+    // the location (open again after the tutorial) wakes there, unprotected.
     void KeepCrossed(){
         foreach(var c in Lessons.Crossings){
-            if(!Crossed.Contains(c.id)||!InCrossingLocation(c)||AccessOpen(c,out _))continue;
+            if(!Crossed.Contains(c.id)||!InCrossingLocation(c))continue;
+            if(AccessOpen(c,out _)&&World.At(deathAt.x,deathAt.z)?.Id==c.location)continue;
             X=c.Far.x;Z=c.Far.z;
         }
     }

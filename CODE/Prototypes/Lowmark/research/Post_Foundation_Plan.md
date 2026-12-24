@@ -23,22 +23,22 @@ These are built and verified on `main` (bb76693, 3cb3d48, ea8c445). Verification
 **Partly done:**
 - **A5 timed triggers:** the Landing and The True Line now use narrative triggers; the 19 timed triggers in other regions remain.
 - **A6 map and icons:** quest flags are on the minimap, but there is no world map or service icons yet.
-- **A4 Landing content:** ME01, ME08 and the Act I barks are reserved and closed, awaiting your call.
+- **A4 Landing content:** ruled 24 Dec (14:43Z). The Landing is open by the ferry after The True Line, so ME01, ME08 and the Act I/MQ2 barks stay where their documents put them. Authoring those events is still to do.
 
 **Provisional:**
-- Two respawning boars on the Brookhollow road verge.
-- The Landing bank chest opens only after the tutorial.
+- The training boars, now three, live as wildlife in a field margin off the Brookhollow road (spot ruled 24 Dec; coordinates provisional).
+- The deposit chest is taught in the tutorial (ruled 24 Dec).
 
-Both are listed in `PROVISIONAL.md` and are easy to remove.
+Both are listed in `PROVISIONAL.md`.
 
 ## Decisions waiting on you now
 
 | # | Decision | Why it blocks | Recommendation |
 |---|---|---|---|
 | P1 | Approve the foundational experience (play the Landing to Brookhollow) | Your brief holds every new settlement until you do | Play it once with lessons and once skipped |
-| P2 | Where ME01, ME08 and the Act I "after MQ1" barks live (A4) | They are unreachable while the Landing stays closed | Move ME01 and ME08 to the far-bank shallows below the crossing; play the barks in a short cutscene at the crossing |
-| P3 | Teach the deposit chest in the tutorial, or open it only after | Changes step count and the onboarding script | Teach it as one short step before the crossing, as Tutorial Island teaches its bank |
-| P4 | Keep, move or remove the Brookhollow verge training spot | It is a coordinator call, not yours yet | Keep it until shops and drops (stage 2) give Brookhollow its own early fights |
+| P2 | Where ME01, ME08 and the Act I "after MQ1" barks live (A4) | **Ruled 24 Dec:** at the Landing, which stays reachable after the tutorial | Done: access entry `landing_after_true_line` |
+| P3 | Teach the deposit chest in the tutorial, or open it only after | **Ruled 24 Dec:** teach it | Done: step 21 of 28 |
+| P4 | Keep, move or remove the Brookhollow verge training spot | **Ruled 24 Dec:** keep, as wildlife away from the road | Done: three boars in a field margin near the west gate |
 
 ## Stage 1. Finish the core loop (next, about 1–2 weeks of agent time)
 

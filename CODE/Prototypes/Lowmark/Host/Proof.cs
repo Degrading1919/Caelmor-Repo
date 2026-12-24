@@ -84,6 +84,16 @@ static partial class Host
             case "churn":Churn(int.Parse(args[1]));return;
             // Many test characters for the socket soak: True Line done, waiting at the Landing,
             // so they can cross the ferry and walk the roads. Ids 00..0c000+i.
+            // Review subjects for tools/eye.mjs (test runs only): "seedat <guid> chest" stops a lessons-on
+            // character at the deposit chest lesson's stage (S09, food chain done); "crossed" finishes The
+            // True Line and crosses; "returned" also rides Maelin's ferry back to the Landing.
+            case "seedat":if(run is "test" or "bench"){world=new();Directory.CreateDirectory(root);var gid=Guid.ParseExact(args[1],"N");
+                if(File.Exists(Path.Combine(root,gid.ToString("N")+".save")))throw new InvalidOperationException("test subject exists");
+                var sl=Connect(gid);sl.Receive(world,new(++seq+sl.Ack,"profile","Wren",0,0,(int[])Presentation.DefaultLook.Clone()));Frame(true);
+                var fy=Lessons.Crossings.First();
+                if(args[2]=="chest")Drive(sl,TrueLine[..(TrueLine.IndexOf("uphill_done")+11)]+" boar_harvest timber_cut cook_meat",false);
+                else{Drive(sl,TrueLine,false);Ferry(sl,fy.Far.x,fy.Far.z+10);if(args[2]=="returned")Ferry(sl,0,0);}
+                Close(sl);Saves.Flush();Console.WriteLine($"seeded {args[2]} {gid:N} step {sl.P.CurrentStep} at {sl.P.X:F1},{sl.P.Z:F1}");}return;
             case "seedmany":if(run is "test" or "bench"){world=new();Directory.CreateDirectory(root);int made=0;for(int i=0;i<int.Parse(args[1]);i++){var gid=Guid.ParseExact((0xc000+i).ToString("x32"),"N");if(File.Exists(Path.Combine(root,gid.ToString("N")+".save")))continue;var sl=Connect(gid);Drive(sl,TrueLine,false);Close(sl);made++;}Saves.Flush();Console.WriteLine($"seeded {made}");}return;
             case "probe":{var t=Data.targets[Index(args[1])];float r=args.Length>2?float.Parse(args[2]):8;Console.WriteLine($"{t.id} {t.x:F1},{t.z:F1}");for(float z=t.z-r;z<=t.z+r;z+=.4f){var sb=new System.Text.StringBuilder();for(float x=t.x-r;x<=t.x+r;x+=.4f)sb.Append(MathF.Abs(x-t.x)<.2f&&MathF.Abs(z-t.z)<.2f?'@':Nav.Legal(x,z)?'.':'#');Console.WriteLine(sb);}return;}
             case "graph":Console.WriteLine(Nav.Diagnose());foreach(var l in World.Locations)foreach(var w in l.Waypoints)Console.WriteLine(l.Id+": "+string.Join(" ",w.Zip(w.Skip(1).Append(w[^1])).Select(q=>{var (u,v)=l.UV(q.First.x,q.First.z);return $"({u:F0},{v:F0}){(Nav.Legal(q.First.x,q.First.z)?"":"X")}{(Nav.Sight(q.First.x,q.First.z,q.Second.x,q.Second.z)?"-":"|")}";})));foreach(var l in World.Locations)foreach(var (k,gt) in l.Gates)Console.WriteLine($"{l.Id}.{k} {gt.x:F1},{gt.z:F1} legal {Nav.Legal(gt.x,gt.z)}");foreach(var r in World.Routes){var a=r.Line[0];var b=r.Line[^1];Console.WriteLine($"{r.Id} start {Nav.Legal(a.x,a.z)} end {Nav.Legal(b.x,b.z)}");}return;

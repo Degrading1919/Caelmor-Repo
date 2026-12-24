@@ -3,10 +3,11 @@
   "look": {
     "body": ["a", "b"],
     "skin": ["#f1d3bc", "#dcb08f", "#bf8f6a", "#9c6b4a", "#77492f", "#4f3020"],
-    "hair": ["cropped", "tied", "long", "braided", "shaved", "hooded"],
+    "hair": ["cropped", "tied", "long", "braided", "shaved", "hooded", "bald", "bun", "swept", "shaggy", "topknot", "crown", "loose", "plait"],
     "hairColour": ["#2a1e17", "#4b3222", "#7a5233", "#a7794a", "#c9b08a", "#8d8a84"],
     "cloth": ["#8a7a5e", "#5f5a4c", "#6d4b35", "#4f5f45", "#3f4d5a", "#7a3f32", "#a08a4f", "#2f2c29"],
-    "default": [0, 2, 0, 1, 0, 1, 2]
+    "beard": ["none", "stubble", "moustache", "goatee", "short", "full"],
+    "default": [0, 2, 0, 1, 0, 1, 2, 0]
   },
   "bagSize": 24,
   "kinds": {

@@ -5,8 +5,9 @@ using static Content;
 // WS4 proof on the real host loop: a scripted new player from character creation to
 // the crossing, through every instruction step in order (Host/Lessons.cs), with the tab
 // reveals, the cutscenes, a protected death, conditional dialogue, the skip path, the
-// point-of-no-return warning, the far bank, the closed Landing and a content condition
-// that reopens it. Usage: tools/host.ps1 -Run test ws4
+// warning before the first crossing, the far bank, the ferry back to the Landing (open
+// after The True Line, Director ruling 2026-12-24) and a tutorial that never repeats
+// there. Usage: tools/host.ps1 -Run test ws4
 static partial class Host
 {
     // A scripted player completes the Landing's arrival (an enter volume) before acting.
@@ -125,6 +126,19 @@ static partial class Host
         Drive(L,"deliver3 trunk_lift trunk_set !boar",false);Settle();
         Ok(Step()=="uphill",$"the camp settled next (step {Step()}, flags {string.Join(",",new[]{"sack1_done","sack2_done","sack3_done","trunk_done","boar_dead","people_uphill"}.Where(p.Game.Has))})");
         Drive(L,"uphill_done",false);Settle();
+        Ok(Step()=="bank","at the camp the deposit chest comes first, before the optional food chain, so carrying on past food never skips it");
+        // The deposit chest, taught before the crossing as Tutorial Island's bank tutor does:
+        // open it, put something in, take it back out (Director ruling 2026-12-24).
+        var chest=Data.banks!.First(b=>b.id=="landing_deposit_chest");
+        Ok(view?["lessons"]?["arrow"]?["target"]?.GetValue<string>()=="bank:"+chest.id,"the deposit chest lesson points its arrow at the chest by the fire");
+        Ok(view?["near"]?.AsArray().FirstOrDefault(e=>e?["id"]?.GetValue<string>()=="bank:"+chest.id)?["opts"]?[0]?["o"]?.GetValue<string>()=="Open","while learning, the chest's first option is Open");
+        Op(L,"bank",chest.id);for(int i=0;i<120&&(p.Moving||p.OpenBank==null);i++)Frame(true);Settle();
+        Ok(p.OpenBank==chest.id&&view?["bank"]?["withdraw"]?.GetValue<bool>()==true,"the chest opens, and while learning it gives things back");
+        var bagItem=Data.items.First(m=>p.Game.Quantity(m.id)>0).id;int bagHad=p.Game.Quantity(bagItem);
+        Op(L,"deposit",bagItem,1);Settle();
+        Ok(p.Bank.GetValueOrDefault(bagItem)==1&&p.Game.Quantity(bagItem)==bagHad-1&&Step()=="bank",$"depositing moves one {bagItem} into the chest; the lesson waits for it to come back out");
+        Op(L,"withdraw",bagItem,1);Settle();Op(L,"closebank","");Settle();
+        Ok(!p.Bank.ContainsKey(bagItem)&&p.Game.Quantity(bagItem)==bagHad&&Step()=="harvest",$"taking it back out finishes the chest lesson; the optional hunting chain comes next (step {Step()})");
         Ok(Step()=="harvest"&&view?["lessons"]?["step"]?["optional"]?.GetValue<bool>()==true&&view?["lessons"]?["step"]?["next"]?.GetValue<string>()=="A choice","the optional hunting chain is offered, naming the next required step");
         Drive(L,"boar_harvest",false);Settle();
         Ok(Step()=="firewood","harvested, then firewood");
@@ -139,8 +153,6 @@ static partial class Host
         Ok(Step()=="night","the night lesson follows the choice");
         Drive(L,"feed_camp quest_finish",false);for(int i=0;i<200&&!scenes.Any(s=>s["id"]?.GetValue<string>()=="landing_first_light");i++)Frame(true);Settle();
         Ok(p.Game.CoarseState(tl).ToString()=="Completed"&&scenes.Any(s=>s["id"]?.GetValue<string>()=="landing_first_light"),$"saying good night completes The True Line and first light plays as a cutscene ({p.Game.CoarseState(tl)}, scenes {string.Join(",",scenes.Select(s=>s["id"]))})");
-        Ok(Step()=="bank","the deposit chest is taught after the quest, because banks[landing_deposit_chest].availability allows it then");
-        Op(L,"bank","landing_deposit_chest");for(int i=0;i<80&&(p.Moving||p.OpenBank==null);i++)Frame(true);Op(L,"closebank","");Settle();
         Ok(Step()=="cross"&&view?["lessons"]?["arrow"]?["target"]?.GetValue<string>()=="ferry:"+ferry.id,"the last lesson is the crossing, with an arrow to Maelin's ferry");
         // Walking the lane is never the way across.
         L.Receive(world,new(++seq+L.Ack,"move","",ferry.Far.x,ferry.Far.z+4));Settle(5);
@@ -157,35 +169,50 @@ static partial class Host
         for(int i=0;i<400&&p.OnFerry;i++)Frame(true);Settle();
         Ok(!p.InCrossingLocation(ferry)&&p.Dist(ferry.Far.x,ferry.Far.z)<.5f&&p.Crossed.Contains(ferry.id),$"the crossing ends on the far bank ({p.X:F1},{p.Z:F1})");
         Ok(view?["lessons"]?["teaching"]?.GetValue<bool>()==false&&Tabs().Length==6&&Step()==null,"after the crossing the Landing lessons are over and every tab is open");
-        Ok(stepsSeen.SequenceEqual(new[]{"camera","walk","run","talk","journal","examine","inspect","trail","inventory","stance","fight","clear","skills","equip","gather","seat","prove","carry","boar","uphill","harvest","firewood","cook","eat","choose","night","bank","cross"}),
+        Ok(stepsSeen.SequenceEqual(new[]{"camera","walk","run","talk","journal","examine","inspect","trail","inventory","stance","fight","clear","skills","equip","gather","seat","prove","carry","boar","uphill","bank","harvest","firewood","cook","eat","choose","night","cross"}),
             "every instruction step was reached, in order: "+string.Join(" > ",stepsSeen));
         Ok(flashes.SequenceEqual(new[]{"quests","inventory","combat","skills","equipment"}),"tabs were revealed one at a time, in teaching order: "+string.Join(", ",flashes));
-        // ---- 2. The Landing is closed afterwards -------------------------------
+        // ---- 2. After the crossing: the far bank, the ferry back, no second tutorial ----
         var camp=Data.targets[Index("camp")];
         L.Receive(world,new(++seq+L.Ack,"move","",camp.x,camp.z));Settle(6);
-        Ok(!p.InCrossingLocation(ferry),$"walking back to the Landing is refused ('{p.Notice}')");
-        {int d=L.Denied;L.Receive(world,new(++seq+L.Ack,"cross",ferry.id,0,0));Settle();bool shut=L.Denied>d&&p.Notice==ferry.closedText;L.Denied=d;
-         Ok(shut&&p.Offer(ferry)==null,$"Maelin does not take anyone back without a reason: '{p.Notice}'");}
-        Ok(view?["near"]?.AsArray().FirstOrDefault(e=>e?["id"]?.GetValue<string>()=="ferry:"+ferry.id)?["opts"]?.AsArray().All(o=>o?["o"]?.GetValue<string>()!="Cross")==true,"the far slip offers no Cross option while the Landing is closed");
-        p.Game.HostHit(p.Game.Health+5);for(int i=0;i<5&&p.Game.Health<=0;i++)Frame(true);Settle();
-        Ok(!p.InCrossingLocation(ferry),$"a death after crossing never wakes the player back at the Landing (at {p.X:F1},{p.Z:F1})");
-        p.Game.HostProofHeal();
-        // Reconnect: crossed, lessons off, position kept.
+        Ok(!p.InCrossingLocation(ferry),$"walking back over the river is refused: the ferry is the only way ('{p.Notice}')");
+        Ok(p.AccessOpen(ferry,out var why0)&&why0=="landing_after_true_line"&&p.Offer(ferry)==false,$"after The True Line the Landing is open: Maelin takes people back from the far slip (access {why0})");
+        Ok(view?["near"]?.AsArray().FirstOrDefault(e=>e?["id"]?.GetValue<string>()=="ferry:"+ferry.id)?["opts"]?.AsArray().Any(o=>o?["o"]?.GetValue<string>()=="Cross")==true,"the far slip offers Cross");
+        {int pd=Resident.ProtectedDeaths;p.Game.HostHit(p.Game.Health+5);for(int i=0;i<5&&p.Game.Health<=0;i++)Frame(true);Settle();
+         Ok(!p.InCrossingLocation(ferry)&&Resident.ProtectedDeaths==pd,$"a death on the far side wakes there, unprotected; the Landing's respawn is no shortcut back (at {p.X:F1},{p.Z:F1})");}
+        p.Game.HostProofHeal();foreach(var pk in p.Packs.ToList())p.TakePack(pk.id);
+        // Reconnect: crossed, lessons over, position kept.
         Close(L);Saves.Flush();view=null;L=Connect(id);p=L.P;Settle(4);
-        Ok(p.Crossed.Contains(ferry.id)&&!p.InCrossingLocation(ferry)&&!p.TutorialActive&&Tabs().Length==6,"after reconnecting the crossing, the closed Landing and the open tabs persist");
-        // Every access entry in the content is reserved until its content exists.
-        Ok(ferry.access.Length>0&&!p.AccessOpen(ferry,out _),$"production access: {ferry.access.Length} entries ({string.Join(", ",ferry.access.Select(a=>a.id))}), all closed until their content is built");
-        // ---- 3. A content condition reopens it (ME01 built, after MQ1) ----------
-        Lessons.ProofBuilt.Add("ME01_watch");
-        bool open=p.AccessOpen(ferry,out var why);
-        Ok(open&&why=="me01_safe_bank_game","once ME01's content exists its access entry holds and the Landing opens");
+        Ok(p.Crossed.Contains(ferry.id)&&!p.InCrossingLocation(ferry)&&!p.TutorialActive&&Tabs().Length==6,"after reconnecting, the crossing and the open tabs persist");
+        // The ferry back: no warning, the return scene, set down at the Landing steps.
         if(ferry.Far is var fb&&p.Dist(fb.x,fb.z)>3)Walk(L,fb.x,fb.z);
         seen0=scenes.Count;
-        Op(L,"cross",ferry.id);for(int i=0;i<600&&p.OnFerry;i++)Frame(true);Settle();
-        Ok(p.InCrossingLocation(ferry)&&scenes.Skip(seen0).Any(s=>s["id"]?.GetValue<string>()=="crossing_back"),$"Maelin takes the player back across with its cutscene ({p.X:F1},{p.Z:F1})");
-        Ok(!p.TutorialActive&&Step()==null,"the Landing lessons do not repeat on a return visit");
-        Op(L,"cross",ferry.id);for(int i=0;i<600&&p.OnFerry;i++)Frame(true);Settle();
-        Ok(!p.InCrossingLocation(ferry)&&p.CrossAsk==null,"crossing out again needs no second warning");
+        Op(L,"cross",ferry.id);for(int i=0;i<600&&(p.OnFerry||!p.InCrossingLocation(ferry));i++)Frame(true);Settle();
+        Ok(p.InCrossingLocation(ferry)&&p.CrossAsk==null&&scenes.Skip(seen0).Select(x=>x["id"]?.GetValue<string>()).SequenceEqual(new[]{"crossing_back"}),$"Maelin takes a post-tutorial player back with the return scene only ({p.X:F1},{p.Z:F1}; scenes {string.Join(",",scenes.Skip(seen0).Select(x=>x["id"]))})");
+        // The tutorial does not repeat: no lessons, no tutorial scenes, no protected death, no tutorial spawns.
+        int scenesAtLanding=scenes.Count;
+        Walk(L,camp.x,camp.z);for(int i=0;i<30;i++)Frame(true);
+        Ok(!p.TutorialActive&&Step()==null&&view?["lessons"]?["teaching"]?.GetValue<bool>()==false&&Tabs().Length==6&&view?["lessons"]?["arrow"]==null,"back at the Landing the lessons do not repeat: no panel, no arrow, every tab open");
+        Ok(scenes.Count==scenesAtLanding,$"no tutorial cutscene plays again at the Landing ({string.Join(",",scenes.Skip(scenesAtLanding).Select(x=>x["id"]))})");
+        string[] tutorialFoes={"silt1","silt2","silt3","leech","boar"};
+        Ok(tutorialFoes.All(e=>Array.FindIndex(Data.enemies,x=>x.id==e) is var ei&&ei>=0&&!p.CanFight(ei)),"the tutorial's creatures do not come back");
+        {var again=Data.actions.Where(a=>a.quest==Data.tutorial!.quest&&p.Offered(Array.IndexOf(Data.actions,a))).Select(a=>$"{a.id}({a.kind},{a.minStage}..{a.maxStage},once '{a.once}')").ToArray();
+         var staged=Data.actions.Where(a=>a.quest==Data.tutorial!.quest&&a.maxStage>=0&&p.Offered(Array.IndexOf(Data.actions,a))).Select(a=>a.id).ToArray();
+         Ok(staged.Length==0&&Data.actions.Where(a=>a.quest==Data.tutorial!.quest&&p.Offered(Array.IndexOf(Data.actions,a))).All(a=>a.kind is "inspect" or "dialogue" or "enter"),$"no stage of The True Line is offered again; only its open-ended epilogue lines and side looks remain ({string.Join(", ",again)}){(staged.Length>0?" STAGED "+string.Join(",",staged):"")}");}
+        Ok(p.BankAvailable(chest)&&!p.CanWithdraw(chest)&&view?["near"]?.AsArray().FirstOrDefault(e=>e?["id"]?.GetValue<string>()=="bank:"+chest.id)?["opts"]?[0]?["o"]?.GetValue<string>()=="Deposit","the Landing chest is still there after the tutorial, deposit only");
+        {int pd=Resident.ProtectedDeaths,dd=Resident.Deaths;p.Game.HostHit(p.Game.Health+5);for(int i=0;i<5&&Resident.Deaths==dd;i++)Frame(true);Settle();
+         Ok(Resident.Deaths==dd+1&&Resident.ProtectedDeaths==pd&&view?["lessons"]?["fell"]==null&&p.InCrossingLocation(ferry),$"a death at the Landing after the tutorial is not protected and wakes at the Landing ({p.X:F1},{p.Z:F1})");}
+        p.Game.HostProofHeal();foreach(var pk in p.Packs.ToList())p.TakePack(pk.id);
+        Close(L);Saves.Flush();view=null;L=Connect(id);p=L.P;Settle(4);
+        Ok(p.InCrossingLocation(ferry)&&!p.TutorialActive&&Step()==null,"a post-tutorial player who logs out at the Landing comes back at the Landing, lessons still over");
+        // And out again: no second warning, the outbound scene, the far bank.
+        seen0=scenes.Count;
+        Op(L,"cross",ferry.id);for(int i=0;i<900&&(p.OnFerry||p.InCrossingLocation(ferry))&&p.CrossAsk==null;i++)Frame(true);Settle();
+        Ok(!p.InCrossingLocation(ferry)&&p.CrossAsk==null&&scenes.Skip(seen0).Select(x=>x["id"]?.GetValue<string>()).SequenceEqual(new[]{ferry.outbound.cutscene}),$"crossing out again needs no second warning and plays only the ferry scene ({string.Join(",",scenes.Skip(seen0).Select(x=>x["id"]))})");
+        // ---- 3. A content entry reports its own reason once its content exists (ME01) ----
+        Lessons.ProofBuilt.Add("ME01_watch");
+        bool open=p.AccessOpen(ferry,out var why);
+        Ok(open&&why=="me01_safe_bank_game","once ME01's content exists its own access entry holds (it lives at the Landing's shallows)");
         Lessons.ProofBuilt.Clear();
         Close(L);watched=null;
         // ---- 4. The skip path ---------------------------------------------------
@@ -193,8 +220,11 @@ static partial class Host
         S.Receive(world,new(++seq+S.Ack,"profile","Ashe",0,0,Presentation.DefaultLook));Settle(3);
         Op(S,"lessons","",0);Settle();
         Ok(Tabs().Length==6&&view?["lessons"]?["teaching"]?.GetValue<bool>()==false&&Step()==null&&sp.Game.Stage(tl)==0,"skipping turns the lessons off and opens every tab; The True Line itself is untouched");
-        Drive(S,TrueLine,false);Settle();
-        Ok(sp.Game.CoarseState(tl).ToString()=="Completed"&&Step()==null,"a player who skipped still plays The True Line to the end");
+        {int cut=TrueLine.IndexOf("uphill_done")+11;Drive(S,TrueLine[..cut],false);Settle();
+         var bankTask=Lessons.Sets[0].steps.First(x=>x.id=="bank").task;
+         Ok(Step()==null&&view?["lessons"]?["track"]?["text"]?.GetValue<string>()==bankTask&&view?["lessons"]?["goal"]?["target"]?.GetValue<string>()=="bank:landing_deposit_chest",$"with the lessons off, the task line and map flag name the deposit chest ('{view?["lessons"]?["track"]?["text"]}')");
+         Drive(S,TrueLine[cut..],false);Settle();}
+        Ok(sp.Game.CoarseState(tl).ToString()=="Completed"&&Step()==null&&sp.Bank.Count==0,"a player who skipped still plays The True Line to the end, without ever using the chest (skipping never blocks)");
         Ferry(S,ferry.Far.x,ferry.Far.z+10);
         Ok(!sp.InCrossingLocation(ferry)&&sp.Crossed.Contains(ferry.id),"a player who skipped crosses the same way");
         Close(S);watched=null;
@@ -207,7 +237,14 @@ static partial class Host
         Close(O);Saves.Flush();
         doc=JsonNode.Parse(File.ReadAllText(file))!;doc["extras"]!.AsObject().Remove("lessons");doc["x"]=ferry.Far.x;doc["z"]=ferry.Far.z+3;File.WriteAllText(file,doc.ToJsonString());
         O=Connect(oid);op=O.P;
-        Ok(op.Crossed.Contains(ferry.id)&&!op.InCrossingLocation(ferry),"an older save already past the river counts as crossed (the Landing stays closed)");
+        Ok(op.Crossed.Contains(ferry.id)&&!op.InCrossingLocation(ferry)&&op.AccessOpen(ferry,out _)&&op.Offer(ferry)==false&&!op.TutorialActive,"an older save already past the river counts as crossed, stays on the far bank, and may take the ferry back");
+        // It rides back without replaying anything of the tutorial.
+        watched=oid;scenes.Clear();Settle();
+        if(ferry.Far is var ofb&&op.Dist(ofb.x,ofb.z)>3)Walk(O,ofb.x,ofb.z);
+        op.Profile??=new Presentation.Profile("Old",Presentation.DefaultLook);
+        Op(O,"cross",ferry.id);for(int i=0;i<600&&(op.OnFerry||!op.InCrossingLocation(ferry));i++)Frame(true);for(int i=0;i<30;i++)Frame(true);
+        Ok(op.InCrossingLocation(ferry)&&scenes.Select(x=>x["id"]?.GetValue<string>()).All(x=>x=="crossing_back")&&op.CurrentStep==null,$"the older save rides back to the Landing with no tutorial scene or lesson ({string.Join(",",scenes.Select(x=>x["id"]))})");
+        watched=null;
         Close(O);Saves.Flush();FrameTap=null;
         foreach(var r in results)Console.WriteLine(r);
         Console.WriteLine($"WS4 {results.Count(r=>r.StartsWith("PASS"))}/{results.Count} passed; crossings {Resident.Crossings}, returns {Resident.Returns}, cutscenes {Resident.ScenesPlayed}, protected deaths {Resident.ProtectedDeaths}");

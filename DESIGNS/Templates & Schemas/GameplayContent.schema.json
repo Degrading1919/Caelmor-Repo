@@ -1520,6 +1520,14 @@
           ],
           "description": "Single switch for when it opens. afterTutorial: once tutorial.completeFlag is held. Absent means always."
         },
+        "withdraw": {
+          "enum": [
+            "always",
+            "never",
+            "duringTutorial"
+          ],
+          "description": "Whether things can be taken back out here. duringTutorial: only while tutorial.completeFlag is not yet held (a tutorial lesson deposits and withdraws). Absent: always for a bank, never for a deposit_chest."
+        },
         "all": {
           "type": "array",
           "uniqueItems": true,
@@ -1641,7 +1649,7 @@
         "event": {
           "type": "string",
           "pattern": "^[a-z]+(:[a-zA-Z0-9_.-]+)?$",
-          "description": "A thing the player did, recorded by the host: walk, examine, talk, eat, equip, run, stance, bank, level, cross; or reported by the client: camera, zoom, minimap, journal, tab:<tab id>."
+          "description": "A thing the player did, recorded by the host: walk, examine, talk, eat, equip, run, stance, bank (asked to open), deposit and withdraw (an item moved), level, cross; or reported by the client: camera, zoom, minimap, journal, tab:<tab id>."
         },
         "items": {
           "type": "array",

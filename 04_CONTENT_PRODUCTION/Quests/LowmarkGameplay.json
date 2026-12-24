@@ -1561,7 +1561,7 @@
       "all": [],
       "none": [],
       "nodeInstanceId": 1010,
-      "examine": "A furrow boar rooting along the road verge."
+      "examine": "A furrow boar rooting under the trees, well off the road."
     },
     {
       "id": "verge_boar2",
@@ -1572,7 +1572,18 @@
       "all": [],
       "none": [],
       "nodeInstanceId": 1011,
-      "examine": "A furrow boar rooting along the road verge."
+      "examine": "A furrow boar rooting under the trees, well off the road."
+    },
+    {
+      "id": "verge_boar3",
+      "name": "Furrow Boar",
+      "kind": "enemy",
+      "x": 11,
+      "z": 2,
+      "all": [],
+      "none": [],
+      "nodeInstanceId": 1012,
+      "examine": "A furrow boar rooting under the trees, well off the road."
     },
     {
       "id": "wreck1",
@@ -4440,6 +4451,44 @@
       "maxStage": -1,
       "all": [
         "verge_boar2_dead"
+      ],
+      "none": [],
+      "any": [],
+      "anyCount": 0,
+      "once": "",
+      "ticks": 50,
+      "cooldown": 0,
+      "tool": "",
+      "inputs": [],
+      "outputs": [
+        {
+          "id": "game_meat",
+          "count": 1
+        }
+      ],
+      "flags": [],
+      "skill": "hunting",
+      "xp": 450,
+      "carry": "",
+      "requiresCarry": "",
+      "removeItems": [],
+      "conditionalOutputs": [],
+      "tagInputs": [],
+      "flock": "",
+      "flockOperation": "",
+      "counterEffects": []
+    },
+    {
+      "id": "verge_boar3_harvest",
+      "target": "verge_boar3",
+      "label": "Harvest game meat",
+      "text": "Game meat harvested.",
+      "kind": "gather",
+      "quest": "",
+      "minStage": 0,
+      "maxStage": -1,
+      "all": [
+        "verge_boar3_dead"
       ],
       "none": [],
       "any": [],
@@ -8242,6 +8291,42 @@
       }
     },
     {
+      "id": "verge_boar3",
+      "target": "verge_boar3",
+      "all": [],
+      "none": [],
+      "health": 150,
+      "damage": 6,
+      "windup": 15,
+      "cooldown": 30,
+      "range": 1.8,
+      "leash": 4,
+      "killFlag": "verge_boar3_dead",
+      "respawn": 300,
+      "lootAction": "verge_boar3_harvest",
+      "boundaryTarget": "",
+      "boundaryRadius": 0,
+      "stats": {
+        "level": 5,
+        "vitality": 20,
+        "maxHit": 4,
+        "attackTicks": 45,
+        "style": "melee",
+        "defence": {
+          "melee": 8,
+          "ranged": 8,
+          "magic": 8
+        }
+      },
+      "behaviour": {
+        "role": "passive",
+        "roamHalfSize": 4,
+        "threatRadius": 0,
+        "maxRange": 14,
+        "unreachableTicks": 30
+      }
+    },
+    {
       "id": "wreck1",
       "target": "wreck1",
       "all": [
@@ -8789,7 +8874,8 @@
       "location": "whisperflow",
       "kind": "deposit_chest",
       "name": "Landing deposit chest",
-      "availability": "afterTutorial"
+      "availability": "duringAndAfterTutorial",
+      "withdraw": "duringTutorial"
     }
   ],
   "bankRules": {
@@ -8837,7 +8923,7 @@
       ],
       "skip": {
         "title": "Skip the lessons?",
-        "text": "The Landing teaches the controls step by step: walking, talking, your pack, fighting, skills, your journal and running. If you know your way round a game like this, you can turn the lessons off. All tabs appear at once, the instruction panel and the yellow arrows stop, and a small flag on the map marks your next goal. The True Line itself stays: it is your first quest, and the people here are still waiting.",
+        "text": "The Landing teaches the controls step by step: walking, talking, your pack, fighting, skills, your journal, running and the deposit chest. If you know your way round a game like this, you can turn the lessons off. All tabs appear at once, the instruction panel and the yellow arrows stop, and a small flag on the map marks your next goal. The True Line itself stays: it is your first quest, and the people here are still waiting.",
         "confirm": "Skip the lessons",
         "cancel": "Keep the lessons",
         "offer": "New to the vale? The lessons on the left will walk you through. Played before?"
@@ -9355,6 +9441,25 @@
           "source": "Caelmor_Lowmark_Quest_The_True_Line.md \u00a79.1 S08"
         },
         {
+          "id": "bank",
+          "title": "The deposit chest",
+          "text": "The crew keep a deposit chest by the fire. Open it, put something from your pack inside, then take it back out. Once you leave the Landing it only takes things in: collect them at any bank in the vale.",
+          "task": "Open the deposit chest by the fire, put something in and take it back out.",
+          "when": {
+            "stageFrom": "S09_choose",
+            "stageTo": "S09_choose"
+          },
+          "done": {
+            "event": "withdraw"
+          },
+          "arrow": [
+            {
+              "bank": "landing_deposit_chest"
+            }
+          ],
+          "source": "Director ruling 2026-12-24 14:43Z (teach the deposit chest during the tutorial); Tutorial Island bank tutor: open the bank, deposit, withdraw (runescape.wiki Tutorial_Island; research/onboarding_ws4.md \u00a77)"
+        },
+        {
           "id": "harvest",
           "title": "Hunting",
           "text": "\"That's breakfast, if anyone here can cook.\" The boar you drew off the grain still lies by the high landing. Harvest it for its meat, or carry on to Maelin.",
@@ -9550,33 +9655,9 @@
           "source": "Caelmor_Lowmark_Quest_The_True_Line.md \u00a76 Beat 10"
         },
         {
-          "id": "bank",
-          "title": "The deposit chest",
-          "text": "The crew keep a deposit chest by the fire. Anything you leave in it waits for you at any bank in the vale. Try it, or carry on.",
-          "when": {
-            "flags": [
-              "quest_done"
-            ],
-            "bankAvailable": "landing_deposit_chest"
-          },
-          "until": {
-            "crossed": "whisperflow_ferry"
-          },
-          "done": {
-            "event": "bank"
-          },
-          "arrow": [
-            {
-              "bank": "landing_deposit_chest"
-            }
-          ],
-          "optional": true,
-          "source": "banks[landing_deposit_chest].availability (single switch); Tutorial Island bank lesson"
-        },
-        {
           "id": "cross",
           "title": "The crossing",
-          "text": "The true post reads clear. Maelin is ready at the ferry steps. Once you cross, the Landing is behind you: you cannot come back until something calls you here.",
+          "text": "The true post reads clear. Maelin is ready at the ferry steps. Crossing ends your lessons here; Maelin will ferry you back to the Landing whenever you ask.",
           "when": {
             "flags": [
               "quest_done"
@@ -10094,7 +10175,7 @@
         "cutscene": "crossing_out",
         "warning": {
           "title": "Cross with Maelin?",
-          "text": "This is where the Landing ends. Once you cross, you cannot come back to Whisperflow Landing until something calls you here, and its lessons are behind you. You keep everything you carry and everything you have learned.",
+          "text": "This is where your lessons end. Across the river the road runs on to Brookhollow. Maelin will ferry you back to the Landing whenever you ask, but its lessons and its first night are behind you. You keep everything you carry and everything you have learned.",
           "confirm": "Cross the river",
           "cancel": "Not yet"
         }
@@ -10122,7 +10203,7 @@
             "ME01_watch"
           ],
           "source": "Caelmor_Lowmark_Side_Quests_Discovery_and_Memory.md L1505-L1516 (trigger: after MQ1, Whisperflow shallows)",
-          "note": "Reserved until the micro-event exists. Its trigger is \"after MQ1\", so building it reopens the Landing right after The True Line: a Director decision (see research/onboarding_ws4.md)."
+          "note": "Lives at the Whisperflow shallows, where its document puts it. Opens the crossing on its own once the micro-event exists; until then landing_after_true_line already keeps the Landing open after MQ1 (Director ruling 2026-12-24)."
         },
         {
           "id": "me08_lagging_pool",
@@ -10134,7 +10215,7 @@
             "ME08_look"
           ],
           "source": "Caelmor_Lowmark_Side_Quests_Discovery_and_Memory.md L1590-L1600 (after MQ1, upstream of the True Line footing; Tovin sketching if TL_TOVIN_TRUSTED)",
-          "note": "Reserved until the micro-event exists; same Director decision as ME01."
+          "note": "Lives upstream of the True Line footing, where its document puts it. Opens with its content; the Landing is already open after MQ1 (landing_after_true_line)."
         },
         {
           "id": "mq2_whisperflow_barks",
@@ -10145,8 +10226,17 @@
           "requiresContent": [
             "lowmark.main.02_short_measure"
           ],
-          "source": "Caelmor_Lowmark_Main_Act_I.md L162 (riverfolk lead-in bark at Whisperflow after TL), L339 (hold variant: post-quest barks at Whisperflow)",
-          "note": "Reserved until MQ2 exists. Barks only: they could also be voiced elsewhere, so this entry is a candidate for removal by the Director."
+          "source": "Caelmor_Lowmark_Main_Act_I.md L162 (MQ2 Beat 0 riverfolk lead-in bark at Whisperflow after TL), L339 (A9.3 hold variant: Act I post-quest barks at Whisperflow)",
+          "note": "The riverfolk lead-in bark (MQ2 Beat 0) and the Act I post-quest barks stay at Whisperflow, where Main Act I puts them (Director ruling 2026-12-24: not moved, not delayed to MQ12). Opens with MQ2's content; the Landing is already open after MQ1."
+        },
+        {
+          "id": "landing_after_true_line",
+          "label": "Whisperflow Landing after The True Line (ferry back and forth)",
+          "flags": [
+            "quest_done"
+          ],
+          "source": "Director ruling 2026-12-24 14:43Z: \"Preserve the existing post-tutorial Whisperflow content in its appropriate locations rather than unnecessarily delaying it until MQ12\"; earlier ruling: the tutorial is non-repeatable, but the settlement stays accessible where content requires",
+          "note": "The settlement reopens after the crossing. The tutorial does not: lessons, the tutorial's cutscenes and its protected death never return (Host/Lessons.cs)."
         }
       ],
       "provisional": "Far-bank slip and road: PROVISIONAL.md under TC-13 (which settlement lies across the crossing is unverified)."

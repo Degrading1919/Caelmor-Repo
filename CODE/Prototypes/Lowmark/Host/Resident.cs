@@ -114,7 +114,8 @@ sealed partial class Resident
     public void Activate(){
         if(initial==null){RestoreExtras(null);return;}
         Game.Restore(initial.state);X=initial.x;Z=initial.z;
-        if(Presentation.Valid(initial.profile)){Profile=initial.profile;ProfileVersion++;}
+        // An older look (7 entries, before facial hair) is stored filled in, so the next save holds the full look.
+        if(Presentation.Check(initial.profile?.name,initial.profile?.look) is {} pr){Profile=pr;ProfileVersion++;if(pr.look.Length!=initial.profile!.look.Length)SaveRequested=true;}
         if(initial.slots!=null){
             var known=new HashSet<string>(D.items.Select(m=>m.id));
             var s=initial.slots.Select(v=>v!=null&&known.Contains(v)?v:null).Take(Math.Max(Presentation.BagSize,D.items.Length)).ToArray();
@@ -337,7 +338,7 @@ sealed partial class Resident
         v["gear"]=Gear.ToDictionary(kv=>kv.Key,kv=>(object)new{kv.Value.id,kv.Value.count});
         string[] styles={"melee","ranged","magic"};
         v["bonus"]=new{accuracy=styles.ToDictionary(s=>s,s=>Bonus("accuracy",s)),power=styles.ToDictionary(s=>s,s=>Bonus("power",s)),defence=styles.ToDictionary(s=>s,s=>Bonus("defence",s))};
-        if(OpenBankDef is {} bk)v["bank"]=new{bk.id,bk.name,bk.kind,items=Bank.OrderBy(kv=>Array.FindIndex(D.items,m=>m.id==kv.Key)).Select(kv=>new{id=kv.Key,count=kv.Value}).ToArray(),used=Bank.Count,capacity=D.bankRules?.capacity??400,withdraw=bk.kind!="deposit_chest"};
+        if(OpenBankDef is {} bk)v["bank"]=new{bk.id,bk.name,bk.kind,items=Bank.OrderBy(kv=>Array.FindIndex(D.items,m=>m.id==kv.Key)).Select(kv=>new{id=kv.Key,count=kv.Value}).ToArray(),used=Bank.Count,capacity=D.bankRules?.capacity??400,withdraw=CanWithdraw(bk)};
         v["packs"]=Packs.Select(pk=>new{id="pack:"+pk.id,x=MathF.Round(pk.x,2),z=MathF.Round(pk.z,2),pk.left,items=pk.items.Select(kv=>new{id=kv.Key,count=kv.Value}).ToArray()}).ToArray();
         v["keeper"]=Keeper.Select(kv=>new{id=kv.Key,count=kv.Value}).ToArray();
         v["quests"]=D.quests.Select((q,i)=>{
@@ -404,7 +405,7 @@ sealed partial class Resident
         // Foundation pseudo-entities: banks, your own recovery packs, the recovery keeper.
         foreach(var b in D.banks??Array.Empty<BankDefinition>()){
             var at=BankPoint(b);if(Dist(at.x,at.z)>24||!BankAvailable(b))continue;
-            yield return new{id="bank:"+b.id,b.name,kind="bank",x=MathF.Round(at.x,2),z=MathF.Round(at.z,2),opts=new object[]{new{o=b.kind=="deposit_chest"?"Deposit":"Bank",op="bank",key=b.id},new{o="Examine",op="examine",key="bank:"+b.id}}};
+            yield return new{id="bank:"+b.id,b.name,kind="bank",x=MathF.Round(at.x,2),z=MathF.Round(at.z,2),opts=new object[]{new{o=b.kind=="deposit_chest"?(CanWithdraw(b)?"Open":"Deposit"):"Bank",op="bank",key=b.id},new{o="Examine",op="examine",key="bank:"+b.id}}};
         }
         foreach(var pk in Packs){
             if(Dist(pk.x,pk.z)>24)continue;
