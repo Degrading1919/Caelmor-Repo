@@ -313,7 +313,12 @@ sealed partial class Resident
             string? next=null;
             if(st.optional)for(int i=cur.index+1;i<s.steps.Length;i++){var n=s.steps[i];if(!n.optional&&!LessonDone.Contains(s.id+"."+n.id)&&Holds(n.when,s.quest)){next=n.title;break;}}
             int shown=s.steps.Count(x=>LessonDone.Contains(s.id+"."+x.id));
-            step=new{set=s.id,s.name,st.id,st.title,st.text,n=cur.index+1,of=s.steps.Length,done=shown,count,st.optional,next};
+            // pt3: the number counts the steps done, so it never jumps ahead or back when an
+            // optional step is passed by or two open out of order (was 5 then 7, and 17, 19, 18);
+            // optional steps passed by undone drop out of the total, so the last step is "N of N".
+            int passed=0;for(int i=0;i<cur.index;i++)if(s.steps[i].optional&&!LessonDone.Contains(s.id+"."+s.steps[i].id))passed++;
+            int of=s.steps.Length-passed;
+            step=new{set=s.id,s.name,st.id,st.title,st.text,n=Math.Min(shown+1,of),of,done=shown,count,st.optional,next};
             arrow=ArrowFor(st);
             break;
         }

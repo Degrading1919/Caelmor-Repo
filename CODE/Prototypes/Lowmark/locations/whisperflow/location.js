@@ -14,9 +14,11 @@ import {landingProps, heroPost} from './props.js';
 import {Walker} from '../../kit/crowd.js';
 import {figure as stride} from '../../core/anim.js';
 import {Mesher} from '../../kit/mesher.js';
+// pt3 signpost: base (x, z) and a point up the road it points along (world road brookhollow_to_landing).
+const SIGN = [4.1, 31.2, -8, 41];   // beside the road, not on it
 import {bedroll, bundle, sackPile} from '../../kit/props.js';
 
-const {abs, max, min, hypot, sin, cos, PI} = Math;
+const {abs, max, min, hypot, sin, cos, PI, atan2} = Math;
 const PANEL = {x: 123, z0: -98, z1: 98, blend: 24};
 const outside = (x, z) => {const dx = abs(x) - PANEL.x, dz = max(PANEL.z0 - z, z - PANEL.z1); return dx <= 0 && dz <= 0 ? 0 : hypot(max(0, dx), max(0, dz))};
 const onFerry = (x, z) => abs(x - 4) < 1.5 && z > 5.7 && z < 24.8;
@@ -140,6 +142,17 @@ export default function whisperflow(ctx) {
   steps.position.set(4, .54, 4.5); panel.add(steps); floors.push(steps);
   // WS3 hero props at the quest targets (after the panel, so its random draws are unchanged).
   props = landingProps(panel, ctx.time); lights.push(props.light);
+  // pt3: a wooden signpost where the ferry road leaves the far bank, its arm pointing up the
+  // road. Pre-EoC RuneScape puts signposts at road junctions, examined for the way (the wiki's
+  // Signpost page). Examine reads it; no new place is named, only Brookhollow at the road's end.
+  {
+   const k = new Mesher(7330), x = SIGN[0], z = SIGN[1], y = H(x, z), wood = new T.Color(0x6f5236), board = new T.Color(0x9a7a52);
+   k.span('oak', [x, y - .1, z], [x + .01, y + 1.75, z], .065, .055, wood, 6);
+   const ry = -atan2(SIGN[3] - z, SIGN[2] - x);
+   k.box('oak', x + .34 * cos(-ry), y + 1.48, z + .34 * sin(-ry), .78, .2, .045, board, {ry});
+   k.box('oak', x + .72 * cos(-ry), y + 1.48, z + .72 * sin(-ry), .1, .14, .05, board, {ry: ry + PI / 4});
+   const o = k.build('Signpost'); panel.add(o); block(x, z, .25, .25);
+  }
   // Keep the yard walkers out of the new props (client-only list; host nav is the mask).
   for (const [x, z, w, d] of [[-24, -26, 1.1, 1.1], [-22, -25, .8, .8], [-33, -19, .8, .8], [-35.4, -21.6, 1.4, 1.4], [-35.6, -19.6, 1.3, 1], [-22, -27.45, .8, .3]]) block(x, z, w, d);
   if (after) {
@@ -197,6 +210,8 @@ export default function whisperflow(ctx) {
    if (trunk) {const [x, z, yaw] = flags.has('trunk_done') ? [-26.3, -26.4, 1.1] : [-12.3, -7.5, .3]; trunk.position.set(x, H(x, z), z); trunk.rotation.y = yaw}
   },
   haze: (x, z) => 1 - smooth(0, 70, outside(x, z) + max(0, z - 22)),
+  // pt3: things drawn only by this location that can be examined (the far-bank signpost).
+  marks() {return panel ? [{x: SIGN[0], z: SIGN[1], name: 'Signpost', height: 2, r: .5, ex: 'A wooden signpost. Its arm points up the road: Brookhollow.'}] : []},
   actor(a) {
    const i = Object.entries(DISTRICT).find(([, id]) => id === a.id || id === 'maelin' && a.id === 'maelin_return')?.[0];
    if (i !== undefined) {
@@ -245,7 +260,11 @@ export default function whisperflow(ctx) {
     }
     // WS5: a gentle, limited pull-in (never closer than 60%); a house still in the way
     // has its roof cut away instead of the camera diving into the timber.
-    if (limit < .6) for (const part of house.children) if (part.userData.high) part.visible = false;
+    // pt3 (r1_86): a roof right beside the lens fills half the screen without being on the
+    // line to the player; it is cut away too when the camera stands over or beside the
+    // building (within 2.5 m of its walls) and no higher than 4 m above the ridge.
+    const cx = cam.position.x, cz = cam.position.z, beside = abs(cx - X) < w + 2.5 && abs(cz - Z) < L + 2.5 && cam.position.y < house.position.y + 9.5;
+    if (limit < .6 || beside) for (const part of house.children) if (part.userData.high) part.visible = false;
     if (limit < 1) cam.position.lerp(focus, 1 - max(.6, limit));
    }
   },

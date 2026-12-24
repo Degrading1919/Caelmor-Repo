@@ -47,6 +47,7 @@ export function hud(o) {
   const b = tabs.querySelector('[data-tab=' + id + ']'); if (!b) return;
   const c = document.createElement('canvas'); c.width = c.height = s.width; c.getContext('2d').drawImage(s, 0, 0); b.replaceChildren(c);
  }, () => {lastSkills = ''; render(true)});
+ let bankTab;
  function show(id) {tab = id; pane.hidden = !id; $('#side').classList.toggle('closed', !id); for (const b of tabs.children) {b.setAttribute('aria-selected', b.dataset.tab === id); if (b.dataset.tab === id) b.classList.remove('flash', 'hint')} render(true)}
  function render(force) {
   if (!tab) return;
@@ -77,6 +78,7 @@ export function hud(o) {
  function inventory(force) {
   const slots = bagSlots(), key = JSON.stringify([slots, B.open, view?.skills?.map(x => x.level)]);
   if (!force && key === lastBag) return; lastBag = key;
+  tip(null);   // pt3: the slots are remade; old hover text would describe a slot that changed
   const grid = document.createElement('div'); grid.className = 'slots';
   const banking = B.open;
   grid.classList.toggle('banking', banking);
@@ -94,7 +96,7 @@ export function hud(o) {
      d.oncontextmenu = e => {e.preventDefault(); menu(e.clientX, e.clientY, b.menu)};
      d.onpointerenter = e => tip(e, b.hover);
     } else {
-     d.onclick = () => {opts[0]?.run(); audio?.cue('click')};
+     d.onclick = () => {opts[0]?.run(); tip(null); audio?.cue('click')};   // pt3: the hover text goes with the click ("Wield Crew hatchet" stayed after wielding)
      d.oncontextmenu = e => {e.preventDefault(); menu(e.clientX, e.clientY, opts.map(p => ({html: esc(p.o) + ' <span class="c-item">' + esc(name) + '</span>', fn: p.run})))};
      d.onpointerenter = e => tip(e, esc(opts[0].o) + ' <span class="c-item">' + esc(name) + '</span>' + (opts.length > 1 ? ' <span class="more">/ ' + (opts.length - 1) + ' more option' + (opts.length > 2 ? 's' : '') + '</span>' : '') + G.detail(s.id));
     }
@@ -289,7 +291,7 @@ export function hud(o) {
  let areaTimer = 0;
  // ---- Gear, bank and milestones ----
  const K = {root, send, audio, esc, tip, tipMove, menu, cat: () => cat, view: () => view, itemName,
-  chat: (t, c) => api.chat(t, c), keptWindow: () => N.kept(protectedNow()), onChange: () => {lastBag = ''; if (tab === 'inventory') inventory(true)},
+  chat: (t, c) => api.chat(t, c), keptWindow: () => N.kept(protectedNow()), onChange: () => {lastBag = ''; if (B?.open && tab !== 'inventory') {bankTab = tab; show('inventory')} else if (!B?.open && bankTab !== undefined) {const t = bankTab; bankTab = undefined; show(t)} else if (tab === 'inventory') inventory(true)},   // pt3: the pack opens beside the bank, as RuneScape's bank shows your inventory, and the tab you had comes back after
   skillName: id => G.skillName(id), flash: id => flash(id), fireworks: () => o.fireworks?.(), talkOpen: () => o.talkOpen?.()};
  const G = makeGear(K), B = makeBank(K), N = makeNotify(K);
  // ---- Lessons (WS4): the hint panel and progressive reveal of tabs and orbs ----

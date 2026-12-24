@@ -178,7 +178,7 @@ sealed partial class Resident
         if(type==11){pending=null;approach=-1;path.Clear();Dst=null;Fighting=-1;retries=0;plan=(a/1000f,b/1000f);return;}
         if(type==6){SaveRequested=true;return;}
         pending=null;approach=-1;path.Clear();
-        plan=null;Dst=null;Fighting=-1;retries=0;
+        plan=null;Dst=null;Fighting=-1;retries=0;backRetries=0;
         if(type==1){plan=(a/1000f,b/1000f);return;}
         // 9: walk to a target and stop at reach (Talk-to), with no action.
         approachReplans=0;
@@ -195,6 +195,7 @@ sealed partial class Resident
         var point=Game.CurrentTargetPosition(approach);
         plan=(point.X,point.Z);approachAt=plan.Value;
     }
+    int backRetries;
     void Plan(){
         if(plan is not {} goal)return;
         if(Budget.Elapsed.TotalMilliseconds>BudgetMs){Deferred++;return;}
@@ -221,13 +222,19 @@ sealed partial class Resident
         if(path.Count==0&&approach<0&&Dist(g.x,g.z)>.3f){
             // Nearest point unreachable (e.g. across water): fall back along the
             // click line towards the player, a bounded number of tries.
+            // pt3: a far minimap click into the woods moved only about 2 m: a fallback search
+            // cut by the time budget was taken as unreachable, and three tries ran out near the
+            // player. A timed-out try now resumes on a later tick (like the main search), and
+            // up to eight points back along the line are tried, farthest first.
             float L=Dist(goal.x,goal.z);int tries=0;
-            for(float d=1;d<L&&tries<3&&path.Count==0&&Budget.Elapsed.TotalMilliseconds<BudgetMs;d+=MathF.Max(1,L/6)){
+            for(float d=1;d<L&&tries<8&&path.Count==0&&Budget.Elapsed.TotalMilliseconds<BudgetMs;d+=MathF.Max(1,L/10)){
                 float t=d/L,cx=goal.x+(X-goal.x)*t,cz=goal.z+(Z-goal.z)*t;
                 if(!Nav.Legal(cx,cz))continue;
                 tries++;path=Nav.Path(X,Z,cx,cz);if(path.Count>0)g=(cx,cz);
+                else if(Nav.LastTimedOut&&backRetries<8){backRetries++;plan=goal;Deferred++;return;}
             }
         }
+        if(path.Count>0)backRetries=0;
         if(Shut(path) is {} gate){path.Clear();pending=null;approach=-1;Fighting=-1;Dst=null;Notice=gate;return;}
         if(path.Count==0&&approach<0&&Dist(g.x,g.z)>.3f)Notice="Cannot reach there";
         Dst=path.Count>0?path.Last():null;
@@ -268,7 +275,10 @@ sealed partial class Resident
         GameplayRequest[]? requests=null;
         if(!Moving&&pending.HasValue&&!plan.HasValue){requests=new[]{pending.Value};if(pending.Value.Kind==GameplayRequestKind.Action)Asked=pending.Value.Index;pending=null;approach=-1;}
         Encounters.Before(this);
-        Game.PrepareTick(tick,X,Z,requests,Visible,running&&moved);
+        // pt3 blocker: the session reads the walker's position for its enter volumes; a quest
+        // that starts on arrival is also met by reaching one of its people (QuestMeet).
+        var (tx,tz)=requests==null&&QuestMeet() is {} meet?meet:(X,Z);
+        Game.PrepareTick(tick,tx,tz,requests,Visible,running&&moved);
         if(Game.PendingRespawn){Fighting=-1;Dst=null;}
         else Encounters.Strike(this,tick,Visible);
 
@@ -353,6 +363,29 @@ sealed partial class Resident
         }
         LessonView(v);
         if(say!=null)v["say"]=say;
+    }
+    // pt3 blocker (blind playtest 3): The True Line starts at stage 0 with an enter volume, the
+    // arrival point the walking lesson's arrow leads to (2.3 m reach, GameplaySession.CanUse).
+    // With the lessons skipped nothing leads there, and Talk-to Maelin, Hollis, Wynn, Nan or
+    // Tovin stops at the person, never within reach of the point: every person then had
+    // nothing to say and the quest could not start. RuneScape starts a quest by talking to
+    // its people (pre-EoC quest start: "Speak to ..."), so a player standing at one of the
+    // quest's people, in conversation, meets the quest's own arrival as if they had walked
+    // onto it. The enter action, its flags and its stage rules are the content's, unchanged;
+    // only the point the session measures from is the volume's own for that one tick.
+    (float x,float z)? QuestMeet(){
+        if(Talking<0||Moving||pending.HasValue||Fighting>=0||Game.ChannelAction>=0||Game.Carry.Length>0)return null;
+        if(D.targets[Talking].kind!="npc")return null;
+        var who=Game.CurrentTargetPosition(Talking);if(Dist(who.X,who.Z)>2.3f)return null;
+        for(int i=0;i<D.actions.Length;i++){
+            var a=D.actions[i];
+            if(a.kind!="enter"||a.minStage!=0||a.maxStage!=0||string.IsNullOrEmpty(a.quest)||!Offered(i))continue;
+            int q=Quest(a.quest);if(q<0||!Game.QuestAvailable(q)||Game.Stage(q)!=0)continue;
+            if(!Presentation.Actions(Talking).Any(k=>D.actions[k].quest==a.quest))continue;
+            int ti=Index(a.target);if(!Visible(ti))continue;
+            var p=Game.CurrentTargetPosition(ti);return (p.X,p.Z);
+        }
+        return null;
     }
     public IEnumerable<int> Topics(int target)=>Presentation.Actions(target).Where(i=>Presentation.Topic(D.actions[i])&&Offered(i));
     // Latest dialogue, split by speaker: from the action this player chose, or

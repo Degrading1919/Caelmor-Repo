@@ -220,6 +220,15 @@ static partial class Host
         S.Receive(world,new(++seq+S.Ack,"profile","Ashe",0,0,Presentation.DefaultLook));Settle(3);
         Op(S,"lessons","",0);Settle();
         Ok(Tabs().Length==6&&view?["lessons"]?["teaching"]?.GetValue<bool>()==false&&Step()==null&&sp.Game.Stage(tl)==0,"skipping turns the lessons off and opens every tab; The True Line itself is untouched");
+        // pt3 blocker: the browser path. The arrival scene is skipped, the lessons are skipped at
+        // once, and the player never walks onto the arrival point: Talk-to Maelin from the spawn
+        // must still start The True Line and offer her reply on the first talk.
+        Op(S,"scene","");Settle();
+        Ok(!Spawned(sp)&&sp.Game.Stage(tl)==0,$"after skipping, the player still stands up the road, away from the arrival point ({sp.X:F1},{sp.Z:F1})");
+        Op(S,"talk","maelin");for(int i=0;i<400&&(sp.Moving||view?["talk"]==null);i++)Frame(true);
+        Ok(sp.Game.Stage(tl)==1&&!Spawned(sp)&&view?["talk"]?["topics"]?.AsArray().Any(t=>t?["key"]?.GetValue<string>()=="hear_river")==true,$"a player who skipped and walks straight to Maelin starts The True Line by talking to her, and her reply is offered on the first talk (stage {sp.Game.Stage(tl)}; notice '{sp.Notice}')");
+        Op(S,"talk","hollis");for(int i=0;i<400&&(sp.Moving||view?["talk"]?["id"]?.GetValue<string>()!="hollis");i++)Frame(true);
+        Ok(view?["talk"]?["topics"]?.AsArray().Any(t=>t?["key"]?.GetValue<string>()=="hear_order")==true,"Hollis offers his side on the first talk too");
         {int cut=TrueLine.IndexOf("uphill_done")+11;Drive(S,TrueLine[..cut],false);Settle();
          var bankTask=Lessons.Sets[0].steps.First(x=>x.id=="bank").task;
          Ok(Step()==null&&view?["lessons"]?["track"]?["text"]?.GetValue<string>()==bankTask&&view?["lessons"]?["goal"]?["target"]?.GetValue<string>()=="bank:landing_deposit_chest",$"with the lessons off, the task line and map flag name the deposit chest ('{view?["lessons"]?["track"]?["text"]}')");

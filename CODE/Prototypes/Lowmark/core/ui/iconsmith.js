@@ -178,10 +178,12 @@ const MODELS = {
  },
  meat(id, cooked) {
   const k = mesher(id), m = cooked ? 0x8e4a26 : 0xb0483c, fat = cooked ? 0xc99050 : 0xead2c0;
-  k.lathe('hide', 0, 0, 0, [[0, .03], [.04, .09], [.1, .13], [.17, .14], [.24, .11], [.29, .06], [.31, 0]], 10, col(m), .14);
-  k.lathe('hide', 0, .23, 0, [[0, .116], [.012, .118]], 10, col(fat));
-  k.span('plain', [0, -.08, 0], [0, .02, 0], .022, .026, col(0xece2cc), 6);
-  k.lathe('plain', 0, -.1, 0, [[0, 0], [.004, .026], [.02, .032], [.03, .02]], 6, col(0xf2eadb));
+  // pt3: a haunch (it read as a lollipop): the meat tapers into a short, thick bone with a
+  // knuckle, like RuneScape's cooked-meat icon, instead of a round disc on a thin stick.
+  k.lathe('hide', 0, 0, 0, [[0, .04], [.04, .065], [.1, .11], [.17, .145], [.24, .15], [.3, .12], [.34, .06], [.355, 0]], 12, col(m), .14);
+  k.lathe('hide', 0, .27, 0, [[0, .128], [.014, .13]], 12, col(fat));
+  k.span('plain', [0, -.075, 0], [0, .03, 0], .036, .042, col(0xece2cc), 7);
+  k.lathe('plain', 0, -.115, 0, [[0, 0], [.006, .045], [.03, .056], [.05, .03], [.056, 0]], 8, col(0xf2eadb));
   const g = k.build('meat'); g.children.forEach(c => c.scale.set(1, 1, .72));
   return {g, rx: .35, ry: .3, rz: -PI / 3};
  },

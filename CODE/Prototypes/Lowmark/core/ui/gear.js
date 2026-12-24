@@ -97,13 +97,16 @@ export function gear(k) {
   pane.replaceChildren(Object.assign(document.createElement('h3'), {textContent: 'Worn equipment'}), g, bonusTable(), foot);
  }
  let lastCombat = '';
+ // pt3: with nothing wielded the combat panel shows a fist, as RuneScape's unarmed combat
+ // options do (Punch, Kick, Block), not the melee skill's blade.
+ const FIST = '<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M8 14.5c0-2 1.4-3 3-3h1.2V10c0-1.7 1.2-2.7 2.6-2.7s2.4.9 2.6 2.2c.4-1.1 1.4-1.8 2.6-1.8 1.5 0 2.6 1.1 2.6 2.6v.9c.4-.3.9-.4 1.4-.4 1.4 0 2.4 1.1 2.4 2.5v6.4c0 4.6-3.4 8.3-8 8.3h-2.2C11 28 8 24.8 8 20.7z" fill="#d9a77a" stroke="#2a1606" stroke-width="1.4" stroke-linejoin="round"/><path d="M12.2 11.5v4.2M17.4 9.7v5.4M22.6 10.6v4.6M8.6 17.2c2.2-.6 4.4-.5 6.4.6" fill="none" stroke="#7a4a2a" stroke-width="1.2" stroke-linecap="round"/></svg>';
  function combat(force, pane, retaliate, setRetaliate) {
   const v = k.view(), me = v?.me || {}, key = JSON.stringify([retaliate, me.cb, me.stance, me.style, me.speed, me.fighting, v?.gear?.main_hand]);
   if (!force && key === lastCombat && pane.querySelector('.combat')) return; lastCombat = key;
   const c = document.createElement('div'); c.className = 'set combat';
   const weapon = v?.gear?.main_hand?.id, style = me.style || eqOf(weapon)?.style || 'melee', sk = styleSkill(style);
   const who = document.createElement('div'); who.className = 'weapon';
-  who.innerHTML = skillIcon(sk) + '<div><b>' + esc(weapon ? k.itemName(weapon) : 'Unarmed') + '</b><small>' + esc(skillName(sk)) + (me.speed ? ' · ' + sec(me.speed) : '') + '</small></div><span>Combat<br>level <b>' + (me.cb ?? '–') + '</b></span>';
+  who.innerHTML = (weapon ? skillIcon(sk) : FIST) + '<div><b>' + esc(weapon ? k.itemName(weapon) : 'Unarmed') + '</b><small>' + esc(skillName(sk)) + (me.speed ? ' · ' + sec(me.speed) : '') + '</small></div><span>Combat<br>level <b>' + (me.cb ?? '–') + '</b></span>';
   const hostStances = (k.cat()?.combat?.stances || []).filter(s => s?.id);
   const stances = hostStances.length ? hostStances : [{id: 'focused', name: 'Focused', styleShare: 1, defenceShare: 0}, {id: 'guarded', name: 'Guarded', styleShare: .5, defenceShare: .5, defenceBonus: 4}];
   const cur = me.stance || 'focused', defName = skillName(k.cat()?.skills?.find(s => s.role === 'defence')?.id || 'defence'), vit = skillName(k.cat()?.skills?.find(s => s.role === 'vitality')?.id || 'vitality');

@@ -72,6 +72,7 @@ export default function brookhollow(ctx) {
  const lowLane = (u, v) => v > RV(u) + .5 && v < 58;
  let waterMat = null, feed = null;
  const floors = [], boxes = [], ticks = [], people = [], hearth = new T.Vector3();
+const sitters = [];   // pt3: posed townsfolk (baked into shared meshes), [u, v, role] for Examine and Talk-to
  const fire = {position: new T.Vector3(), color: 0xff8733, intensity: 1.4, distance: 7, flicker: flicker(.011, .0037)};
  const inside = {position: new T.Vector3(), color: 0xffa65c, intensity: 1.6, distance: 7.5, flicker: flicker(.004, .0071)};
  // Spill from the shelter's open bay onto the cobbles where the queue stands.
@@ -663,7 +664,7 @@ export default function brookhollow(ctx) {
     if (name) pose(o, name, {t: r(0, 9), ...opt}); else o.userData.tick?.(r(0, 9), false);
     dress(o, s, idx * 31 + 7);
     o.position.set(u, y, v); o.rotation.y = face;
-    statics.push(o);
+    statics.push(o); sitters.push([u, v, role]);
    } else {
     let o;
     if (role === 'pole') {
@@ -771,13 +772,25 @@ export default function brookhollow(ctx) {
     if (abs(u - fu) > w + 16 || abs(v - fv) > d + 16) continue;
     for (let n = 1; n <= 25; n++) {
      const k = n * .04, x = fu + (cu - fu) * k, z = fv + (cv - fv) * k, y = focus.y + (cam.position.y - focus.y) * k;
-     if (abs(x - u) < w + .75 && abs(z - v) < d + .75 && y < top + 1.5) {limit = min(limit, max(.55, k - .08)); break}   // WS5: limited pull-in
+     // WS5: limited pull-in; pt3 (r1_126): but never left inside a house, where the near
+     // cut tore the walls and roof apart round the lens.
+     if (abs(x - u) < w + .75 && abs(z - v) < d + .75 && y < top + 1.5) {const inHouse = abs(cu - u) < w + .3 && abs(cv - v) < d + .3 && cam.position.y < top + .6; limit = min(limit, max(inHouse ? .18 : .55, k - .08)); break}
     }
    }
    if (limit < 1) {lensPoint.copy(focus); cam.position.lerp(lensPoint, 1 - limit)}
   },
   actor(a) {return a.kind === 'npc' ? questActor(a) : undefined},
-  dispose() {for (const o of own) o.traverse(m => {m.geometry?.dispose()}); own = []; boxes.length = 0; ticks.length = 0; people.length = 0; live = []; households = []; casters = []; feed?.clear(); smoke.cols = []; smoke.n = 0; smoke.mesh = null; glow = fireM = null; group = null},
+  // pt3: the townsfolk who walk the streets can be examined and spoken to (pre-EoC
+  // RuneScape's unnamed "Man" and "Woman" have Talk-to and Examine). They have no lines
+  // of their own in the content yet, so they answer briefly and describe only what the
+  // player can see them doing; no names or story are given them here.
+  folk() {
+   const out = [];
+   for (const p of live) if (p.shown && p.role !== 'pole' && p.o.visible) out.push({o: p.o, role: p.role, load: !!p.o.userData.load});
+   for (const [u, v, role] of sitters) {const [x, z] = fromTown(u, v); out.push({x, z, role})}
+   return out;
+  },
+  dispose() {for (const o of own) o.traverse(m => {m.geometry?.dispose()}); own = []; boxes.length = 0; ticks.length = 0; people.length = 0; sitters.length = 0; live = []; households = []; casters = []; feed?.clear(); smoke.cols = []; smoke.n = 0; smoke.mesh = null; glow = fireM = null; group = null},
   lights: [fire, inside, doorway, ...braziers], spots: SPOTS.map(([label, u, v, text]) => [label, ...(u === null ? v : fromTown(u, v)), text]),
   climate: CLIMATE, reach: 80,
   grade(x, z, base) {const [u, v] = toTown(x, z); return townGrade(u, v, base)},

@@ -9,7 +9,8 @@
 // north when clicked. Clicking the map walks there.
 import * as T from 'three';
 
-const S = 48, PX = 128, R = 34;              // tile metres, tile pixels, map radius in metres
+const S = 48, PX = 128;                      // tile metres, tile pixels
+let R = 34;                                  // map radius in metres (pt3: the wheel zooms the map, 18 to 64 m)
 // World north (layout/build.py: north = (x - z) / sqrt 2) as a camera yaw.
 export const NORTH_YAW = -Math.PI / 4;
 const lut = new Uint8ClampedArray(256);
@@ -65,6 +66,7 @@ export function minimap({renderer: r, scene, world, places, canvas, compass, hid
  }
  const api = {
   tiles,
+  get radius() {return R},
   // All tiles around a point now (behind the loading screen).
   prime(x, z) {let n = 0, w; while (n < 16 && (w = want(x, z, R + S * .5))) {make(...w); n++} return n},
   update(t, dt, s) {
@@ -121,7 +123,9 @@ export function minimap({renderer: r, scene, world, places, canvas, compass, hid
      g.beginPath(); g.moveTo(0, 3 * e); g.lineTo(0, -10 * e); g.stroke();
      g.beginPath(); g.moveTo(0, -10 * e); g.lineTo(8 * e, -7 * e); g.lineTo(0, -4 * e); g.closePath(); g.fillStyle = '#ffd23a'; g.fill(); g.stroke(); g.restore();
     } else {
-    if (out) g.rotate(Math.atan2(v, u) - Math.PI / 2); else {g.rotate(-yaw); g.translate(0, -(5 + 2 * Math.sin(t * 6)) * e)}
+    // pt3: the way to a goal beyond the map (Brookhollow after the crossing) is a larger,
+    // pulsing rim arrow, so it reads at a glance until the player arrives.
+    if (out) {g.rotate(Math.atan2(v, u) - Math.PI / 2); const p = 1.45 + .12 * Math.sin(t * 4); g.scale(p, p)} else {g.rotate(-yaw); g.translate(0, -(5 + 2 * Math.sin(t * 6)) * e)}
     g.beginPath(); g.moveTo(0, 7 * e); g.lineTo(6 * e, -1 * e); g.lineTo(2.4 * e, -1 * e); g.lineTo(2.4 * e, -8 * e); g.lineTo(-2.4 * e, -8 * e); g.lineTo(-2.4 * e, -1 * e); g.lineTo(-6 * e, -1 * e); g.closePath();
     g.fillStyle = '#ffd23a'; g.fill(); g.lineWidth = 1.5 * e; g.strokeStyle = '#2a1a00'; g.stroke(); g.restore();
 }
@@ -146,6 +150,8 @@ export function minimap({renderer: r, scene, world, places, canvas, compass, hid
   const c = Math.cos(-yaw), s = Math.sin(-yaw), wx = (u * c - v * s) / k, wz = (u * s + v * c) / k;
   onWalk?.(cx + wx, cz + wz); onClickMap?.();
  });
+ // pt3: the mouse wheel over the map zooms the map, as RuneScape's minimap does.
+ canvas.addEventListener('wheel', e => {e.preventDefault(); e.stopPropagation(); R = Math.max(18, Math.min(64, R * (e.deltaY > 0 ? 1.15 : 1 / 1.15)))}, {passive: false});
  compass.parentElement.addEventListener('click', () => onNorth?.());
  return api;
 }

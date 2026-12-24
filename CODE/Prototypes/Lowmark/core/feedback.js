@@ -54,11 +54,15 @@ void main() {
  vec4 v = viewMatrix * w, c = projectionMatrix * v;
  vec4 b = projectionMatrix * (v - vec4(0.0, 0.0, 0.12, 0.0));   // depth a hand behind the surface, same place on screen:
  c.z = b.z / b.w * c.w;                                          // only the rim beyond the silhouette shows
- vec3 n = normalMatrix * normal; vec2 d = n.xy; float l = length(d);
- // Normals that face in (open cloth, inside-out parts) are turned outward from the part's middle.
+ // pt3: the rim grew out along each face's own normal, and on flat-shaded low-poly parts
+ // (split normals at every corner) it broke into spiky yellow shards. Each vertex now moves
+ // straight out from the part's middle on screen, blended with its normal only for the
+ // direction's sign, so a part's outline is an even, smooth band (RuneScape's entity
+ // highlight is a clean silhouette line).
  vec4 m = projectionMatrix * viewMatrix * vec4(mid, 1.0);
- if (dot(d, c.xy / c.w - m.xy / m.w) < 0.0) d = -d;
- if (l > 1e-4) c.xy += d / l * width * 2.0 / res * c.w;
+ vec2 r = (c.xy / c.w - m.xy / m.w) * res; float l = length(r);
+ if (l < 1e-3) { vec3 n = normalMatrix * normal; r = n.xy * res; l = length(r); }
+ if (l > 1e-4) c.xy += r / l * width * 2.0 / res * c.w;
  gl_Position = c;
 }`,
  fragmentShader: `uniform vec3 color; uniform vec3 center; uniform vec3 cyl; varying vec3 wp;

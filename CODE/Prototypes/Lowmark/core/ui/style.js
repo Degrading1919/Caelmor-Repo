@@ -38,7 +38,7 @@ const css = `
 #compass svg{position:absolute;inset:12%;width:76%;height:76%;will-change:transform}
 .orb{position:absolute;width:3.5rem;height:3.5rem;pointer-events:auto;display:flex;align-items:center;cursor:default;padding:0;border:0;background:none;font:inherit;color:inherit}
 .orb::after{content:'';position:absolute;right:-.45rem;top:-.45rem;width:4.4rem;height:4.4rem;background:var(--h-bezel) center/100% 100% no-repeat;pointer-events:none}
-.orb .num{position:absolute;right:3.75rem;top:.95rem;min-width:2.7rem;white-space:nowrap;padding:.1rem .55rem .1rem .45rem;font:700 .84rem system-ui,sans-serif;color:#9ee07a;text-align:right;
+.orb .num{position:absolute;right:4.15rem;top:.95rem;min-width:2.7rem;white-space:nowrap;padding:.1rem .55rem .1rem .45rem;font:700 .84rem system-ui,sans-serif;color:#9ee07a;text-align:right;
  background:var(--h-plate) center/100% 100% no-repeat;text-shadow:0 1px 1px #000,0 0 3px #000}
 .orb .ball{position:absolute;right:0;top:0;width:3.5rem;height:3.5rem;border-radius:50%;overflow:hidden;background:radial-gradient(circle at 50% 40%,#1e1812,#0a0806)}
 .orb .ball::after{content:'';position:absolute;inset:0;border-radius:50%;background:var(--h-gloss) center/100% 100% no-repeat;pointer-events:none}
@@ -75,14 +75,14 @@ const css = `
 .slot .n{position:absolute;left:.12rem;top:.02rem;font:700 .72rem system-ui;color:#ffff00;text-shadow:1px 1px 0 #000,0 0 2px #000}
 .slot .n.k{color:#fff}.slot .n.m{color:#00ff80}
 .slot.drag{opacity:.35}.slot.over{box-shadow:inset 0 0 0 2px var(--hi)}
-.gear{display:grid;grid-template-columns:repeat(3,2.75rem);gap:.28rem 1.15rem;justify-content:center}
+.gear{display:grid;grid-template-columns:repeat(3,2.75rem);gap:.16rem 1.15rem;justify-content:center}
 .gear .slot{width:2.75rem;background:var(--h-tab2) center/100% 100% no-repeat;filter:drop-shadow(0 1px 1px #000c)}
 .gear .slot:nth-child(3n+1){background-image:var(--h-tab4)}.gear .slot:nth-child(3n+2){background-image:var(--h-tab0)}
 .gear .slot svg{width:58%;height:58%;opacity:.22;filter:drop-shadow(0 1px 0 #000)}
 .gear .slot.worn{box-shadow:inset 0 0 0 1px #c89a5466,inset 0 0 .7rem #f3c56a22}
 .gear .blank{visibility:hidden}
 .gear .kept-btn{border:0;padding:0;cursor:pointer;width:2.75rem}.gear .kept-btn svg{opacity:.9;width:66%;height:66%}.gear .kept-btn:hover{box-shadow:inset 0 0 0 1px var(--brass)}
-table.bonus{width:100%;margin:.45rem 0 0;border-collapse:separate;border-spacing:2px;font:.74rem system-ui}
+table.bonus{width:100%;margin:.25rem 0 0;border-collapse:separate;border-spacing:1px;font:.72rem system-ui}
 table.bonus th{font:700 .68rem var(--serif);color:var(--mute);text-align:left;padding:.08rem .3rem;letter-spacing:.04em}
 table.bonus tr:first-child th{text-align:center}table.bonus th svg,table.bonus th img{width:1.25rem;height:1.25rem;vertical-align:middle}
 table.bonus td{text-align:center;color:#d8c9a8;padding:.1rem .3rem;background:#0004;box-shadow:var(--bevel);border-radius:2px}table.bonus td.up{color:#9ee07a}table.bonus td.down{color:#ff8a6a}
@@ -156,7 +156,7 @@ table.bonus td{text-align:center;color:#d8c9a8;padding:.1rem .3rem;background:#0
 #talk{position:absolute;left:calc((100% - 17rem) / 2);bottom:11.8rem;transform:translateX(-50%);width:min(40rem,62vw);min-height:9.6rem;pointer-events:auto;display:flex;align-items:stretch;z-index:5}
 #talk[hidden]{display:none}
 #talk .face{flex:none;width:9rem;display:grid;place-items:center;position:relative}
-#talk .face i{display:block;overflow:hidden;background:#1d1a15;width:7.6rem;height:7.6rem;border-radius:50%;box-shadow:inset 0 0 14px #000a}
+#talk .face i{display:block;overflow:hidden;background:radial-gradient(circle at 50% 42%,#efe3c2,#cdb88d 70%,#a8916a);width:7.6rem;height:7.6rem;border-radius:50%;box-shadow:inset 0 0 14px #000a}
 #talk .face::after{content:'';position:absolute;left:50%;top:50%;width:9.1rem;height:9.1rem;margin:-4.55rem 0 0 -4.55rem;background:var(--h-bezel) center/100% 100% no-repeat;pointer-events:none;filter:drop-shadow(0 2px 3px #0009)}
 #talk .face.none{display:none}
 #talk .face canvas{width:100%;height:100%;display:block}

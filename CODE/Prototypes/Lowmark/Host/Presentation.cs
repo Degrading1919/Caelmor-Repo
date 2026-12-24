@@ -127,7 +127,11 @@ static class Presentation
                 int t=owner>=0&&D.targets[owner].name.Split(' ')[0].Equals(first,StringComparison.OrdinalIgnoreCase)?owner:speakers.TryGetValue(first,out var k)?k:-1;
                 who=t<0?"":D.targets[t].id;nm=t<0?speaker:D.targets[t].name;head=first.ToLowerInvariant();line=m.Groups[2].Value;spoken=true;
             }
-            else if(lines.Count==0&&npc){who=D.targets[owner].id;nm=D.targets[owner].name;head=nm.Split(' ')[0].ToLowerInvariant();spoken=true;}
+            // pt3: an unprefixed opening line is the person's own only in a conversation (a
+            // dialogue action); on anything else it is narration ("Wynn hands over the dispatch
+            // order." on Hollis's inspect was credited to Hollis), shown with no speaker.
+            else if(lines.Count==0&&npc&&D.actions[action].kind=="dialogue"){who=D.targets[owner].id;nm=D.targets[owner].name;head=nm.Split(' ')[0].ToLowerInvariant();spoken=true;}
+            else if(lines.Count==0&&npc){who="";nm="";head="";spoken=true;}
             lines.Add(new Line(who,nm,head,line));
         }
         return spoken&&lines.Count>0?lines.ToArray():null;

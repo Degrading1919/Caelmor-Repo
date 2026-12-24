@@ -55,10 +55,16 @@ export function traces(scene,block){
  rail.span([-13,H(-13,-4.62)+z,-4.62],[-10.8,H(-10.8,-4.64)+z,-4.64],.055,.074,color(0x9f8055),5);
  rail.span([-10.8,H(-10.8,-4.64)+z,-4.64],[-8.7,H(-8.7,-4.98)+z,-4.98],.07,.063,color(0x937349),5)
  }
+ // Lowmark pt3 (r1_75): the bright, ruler-straight squares read as a debug grid. The game
+ // is now a dusty, scuffed hopscotch: fewer, wobbly, low-contrast strokes with gaps where
+ // feet have rubbed it out.
  for(let i=0;i<6;i++){
- let x=-11.19+(i%2)*.39,z=-5.95+(i>>1)*.37,y=H(x,z)+.028;
- for(let [[a,b],[u,v]] of [[[0,0],[.37,0]],[[0,0],[0,.35]],[[.37,0],[.37,.35]],[[0,.35],[.37,.35]],[[.13,.2],[.21,.13]]])
- rail.span([x+a,H(x+a,z+b)+.037,z+b],[x+u,H(x+u,z+v)+.037,z+v],.014,.011,color(0xebe1b9),4)
+ let x=-11.19+(i%2)*.39,z=-5.95+(i>>1)*.37;
+ for(let [k,[[a,b],[u,v]]] of [[[0,0],[.37,0]],[[0,0],[0,.35]],[[.37,0],[.37,.35]],[[0,.35],[.37,.35]],[[.13,.2],[.21,.13]]].entries()){
+ if((i*5+k)%3===1)continue;
+ let j=.025*Math.sin(i*7.1+k*3.3),q=.02*Math.cos(i*4.7+k*1.9);
+ rail.span([x+a+j,H(x+a,z+b)+.02,z+b+q],[x+u-q,H(x+u,z+v)+.02,z+v+j],.008,.006,color(0xa9a38c),4)
+ }
  }
  // Goose, neck and beak, by a hollow of bent reeds.
  for(let i=0;i<3;i++){

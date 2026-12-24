@@ -73,8 +73,10 @@ export class LightPool {
 // player, and the near part of anything the camera has pushed into. Below the axis
 // (floors, decks, the ground at the player's feet) is kept. Plant materials that
 // already cut themselves (clipDistance) are left alone. The shadow pass is unaffected.
+// pt3: the cylinder widens with the camera distance (a quarter of it, at least 1.75 m), so a
+// roof over the player opens wide enough to see them at the longer zoom-out.
 const CUT = `if(clipDistance>0.){float cr=length(vViewPosition.xy);
- if(vViewPosition.y<.75&&((cr<1.75&&vViewPosition.z<clipDistance-.65)||(vViewPosition.z<min(clipDistance*.32,2.4)&&vViewPosition.y<.3)))discard;}`;
+ if(vViewPosition.y<.75&&((cr<max(1.75,clipDistance*.24)&&vViewPosition.z<clipDistance-.65)||(vViewPosition.z<min(clipDistance*.32,2.4)&&vViewPosition.y<.3)))discard;}`;
 function cameraCut(group, clip) {
  group.traverse(o => {
   if (!o.isMesh) return;

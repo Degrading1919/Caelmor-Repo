@@ -44,7 +44,7 @@ export function lessons(o) {
 <section id="lmodal" class="win frame" role="alertdialog" hidden><header><b></b></header><div class="page frame parch"><p></p><div class="row"><button class="ui-btn no"></button><button class="ui-btn yes"></button></div></div></section>`);
  const $ = s => root.querySelector(s);
  const panel = $('#lesson'), arrow = $('#larrow'), modal = $('#lmodal');
- let ls = null, shownKey = '', modalFor = null, dismissedCross = null, hidden = false;
+ let ls = null, shownKey = '', modalFor = null, dismissedCross = null, hidden = false, covered = false;
  function modalShow(kind, p, yes, no) {
   modalFor = kind;
   modal.querySelector('header b').textContent = p.title;
@@ -64,7 +64,7 @@ export function lessons(o) {
   const fell = ls?.fell, tk = ls?.track;
   // Lessons off (WS5): a compact counter only (no text, no skip), e.g. "Moving the camp · Carried 2 / 4".
   const s = ls?.step || (tk ? {id: 'track:' + tk.title, title: tk.title, text: tk.text || '', count: tk.of > 0 ? {label: tk.label, done: tk.done, of: tk.of} : null, compact: true} : null);
-  const show = !hidden && (fell || s);
+  const show = !hidden && !covered && (fell || s);
   panel.hidden = !show;
   if (!show) {shownKey = ''; return}
   const key = fell ? 'fell' : s.id + '|' + (s.count?.done ?? '') + '|' + s.text;
@@ -98,6 +98,9 @@ export function lessons(o) {
   get modalOpen() {return !modal.hidden},
   // Hide everything for a cutscene (and bring it back after).
   hide(on) {hidden = on; render(); if (on) arrow.hidden = true},
+  // pt3 (r1_24): the dialogue box takes the panel's place while someone speaks, as
+  // Tutorial Island's instruction box gives way to the dialogue in the chat area.
+  cover(on) {if (covered !== !!on) {covered = !!on; render()}},
   // The host view: the step, the tabs the tutorial has revealed, prompts.
   update(view) {
    ls = view?.lessons || null;

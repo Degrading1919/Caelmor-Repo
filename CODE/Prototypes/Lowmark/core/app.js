@@ -23,6 +23,7 @@ import {footfalls, speed} from './anim.js';
 import {creature} from '../kit/creatures.js';
 import {front as frontScreens} from './ui/front.js';
 import {hud as makeHud} from './ui/hud.js';
+import {NORTH_YAW} from './ui/minimap.js';
 import {dialogue as makeDialogue} from './ui/dialogue.js';
 import {dress, catalogue, valid} from './ui/look.js';
 import {enabled as glbBodies, preload as preloadBodies} from '../kit/body.js';
@@ -135,7 +136,9 @@ const stats = {frames: 0, tiles: 0, plants: 0, places: {}, streamMs: 0};
 
 // ---- Camera, input and interface ---------------------------------------------
 const focus = new T.Vector3(), ray = new T.Raycaster(), cursor = new T.Vector2();
-let lensK = 1, yaw = .3, pitch = 32, zoom = 7.5, plate = null, keys = {}, drag, still = 0, sim = 0, inspecting = false, wasd = false, sprint = false, making = null, playing = false;
+// pt3: the camera starts facing north with the compass needle straight up, as RuneScape's
+// camera does at login (it started 62 degrees off).
+let lensK = 1, yaw = NORTH_YAW, pitch = 32, zoom = 7.5, plate = null, keys = {}, drag, still = 0, sim = 0, inspecting = false, wasd = false, sprint = false, making = null, playing = false;
 const seat = (x, z) => world.seat(x, z);
 const residents = () => places.list.filter(p => p.state === 'resident').map(p => p.loc);
 
@@ -196,6 +199,7 @@ function present(t, dt, weights) {
  }
  audio.update(dt, env);
  if (ui && playing) {
+  ui.lessons.cover(!!talk?.open);
   const s = live?.state, j = s?.j, danger = live?.threat;
   // Health bars over every combatant that is hurt or fighting (host health and max).
   const bars = live.combatants().map(c => ({id: c.id, hp: c.hp, max: c.max, x: c.o.position.x, y: c.o.position.y + c.height, z: c.o.position.z}));
@@ -260,7 +264,7 @@ addEventListener('contextmenu', e => {const t = e.target; if (!(t instanceof Ele
 c.onpointerdown = e => {audio.start(); if (cine?.active) return; drag = [e.clientX, e.clientY, yaw, pitch, false, e.button]; c.setPointerCapture(e.pointerId)};
 const pointer = {x: -1, y: -1, at: 0};
 c.onpointerleave = () => {pointer.x = -1; ui?.tip(null)};
-c.onpointermove = e => {pointer.x = e.clientX; pointer.y = e.clientY; if (ui && hoverHtml) ui.tipMove(e); if (!drag || drag[5] !== 2 || making) return; const [x, y, a, b] = drag; if (hypot(x - e.clientX, y - e.clientY) < 4) return; drag[4] = true; plate = null; learn('camera'); yaw = a - (e.clientX - x) * .007; pitch = max(12, min(68, b + (e.clientY - y) * .32))};
+c.onpointermove = e => {pointer.x = e.clientX; pointer.y = e.clientY; if (ui && hoverHtml) ui.tipMove(e); if (!drag || drag[5] !== 2 || making) return; const [x, y, a, b] = drag; if (hypot(x - e.clientX, y - e.clientY) < 4) return; drag[4] = true; plate = null; learn('camera'); yaw = a - (e.clientX - x) * .0042; pitch = max(12, min(68, b + (e.clientY - y) * .19))};   // pt3: gentler turning (was .007 rad and .32 deg per pixel)
 function ground(px, py) {
  const rc = c.getBoundingClientRect(); cursor.set(2 * (px - rc.left) / rc.width - 1, 1 - 2 * (py - rc.top) / rc.height); ray.setFromCamera(cursor, cam);
  return ray.intersectObjects(floors, false)[0]?.point;
@@ -288,7 +292,7 @@ function pickAll(px, py) {
  const rc = c.getBoundingClientRect();
  pickAt.set(2 * (px - rc.left) / rc.width - 1, 1 - 2 * (py - rc.top) / rc.height); pickRay.setFromCamera(pickAt, cam);
  const o = pickRay.ray.origin, d = pickRay.ray.direction;
- for (const h of live?.pickables() || []) {
+ for (const h of [...(live?.pickables() || []), ...townsfolk()]) {
   const y0 = seat(h.x, h.z), H = h.height, R = h.r || .7;
   // Ray against the infinite cylinder in the ground plane.
   const ox = o.x - h.x, oz = o.z - h.z, A = d.x * d.x + d.z * d.z, B = 2 * (ox * d.x + oz * d.z), C = ox * ox + oz * oz - R * R;
@@ -314,9 +318,15 @@ function pickAll(px, py) {
    const sx = bx - ax, sy = by - ay, L2 = sx * sx + sy * sy, u = L2 > 1e-6 ? max(0, min(1, ((px - ax) * sx + (py - ay) * sy) / L2)) : 0;
    near = hypot(ax + sx * u - px, ay + sy * u - py);
   }
-  const margin = h.kind === 'npc' || h.kind === 'enemy' || h.kind === 'flock' || h.kind === 'keeper' || h.peer ? 30 : 16;
+  const living = h.kind === 'npc' || h.kind === 'enemy' || h.kind === 'flock' || h.kind === 'keeper' || h.peer, margin = living ? 30 : 16;
   if (t === null && near > margin) continue;
-  out.push({...h, d: t ?? hypot(h.x - o.x, y0 + H * .5 - o.y, h.z - o.z) + 1e3 + near});
+  // pt3: where figures overlap (clicking Wynn talked to Maelin in front of her), the one
+  // whose drawn body is under the cursor wins: a person's body is about 0.3 m either side
+  // of their axis, so a cursor inside that on screen is a body hit; body hits come first,
+  // nearest the camera first, then the rest of the generous pick cylinders.
+  const dist = hypot(h.x - o.x, y0 + H * .5 - o.y, h.z - o.z), ppm = innerHeight / (2 * Math.tan(cam.fov * PI / 360) * max(.5, dist));
+  const body = living && near <= max(6, (h.kind === 'enemy' || h.kind === 'flock' ? .45 : .3) * ppm);
+  out.push({...h, d: (t ?? dist + 1e3 + near) + (living && !body ? 500 : 0)});
  }
  if (!out.length) return out;
  // WS5d: a marked ring on the ground (a set-down or work spot) with something to do
@@ -355,10 +365,36 @@ function contextMenu(px, py) {
  ui.menu(px, py, list);
 }
 // ---- Doing things: options, talk and dialogue --------------------------------
-let pendingSpeaker = null, lastText = null, lastNotice = null, lastSay = null, examined = 0, talkShown = null, sayQueue = null;
+let pendingSpeaker = null, lastText = null, lastNotice = null, lastSay = null, examined = 0, talkShown = null, sayQueue = null, chosen = null, heldSay = null;
+// pt3: the option the player picked is said first, as their own line (pre-EoC RuneScape
+// repeats your chosen option with your head before the reply), then the person answers.
+function withChoice(lines) {
+ const c = chosen; chosen = null;
+ if (!c || performance.now() - c.at > 15000 || lines[0]?.text === c.label) return lines;
+ // Already on screen (the option shows as the player's line the moment it is picked): the
+ // reply's first line follows it on the next click.
+ if (talk.open && talk.state?.object === player && talk.state?.text === c.label) {const rest = lines; talk.show({...talk.state, next: () => showSay(rest)}); return null}
+ return [{who: 'me', name: live.view?.me?.name || profile.name, text: c.label}, ...lines];
+}
+// pt3: unnamed townsfolk a location draws (Brookhollow's streets) as pickable figures.
+const folkWord = {wader: 'Wading the shallows.', dock: 'Watching the boats at the quay.', back: 'Going about the back lanes.', carry: 'Carrying a load through the town.', street: 'Going about the day.', queue: 'Waiting in line.', sit: 'Resting by the fire.', ground: 'Sitting on the ground.', stand: 'Warming their hands.', kneel: 'Kneeling at their work.', child: 'Playing nearby.', door: 'Standing in a doorway.', slip: 'Waiting by the slipway.', bay: 'Sitting out of the weather.', bayground: 'Sitting out of the weather.'};
+function townsfolk() {
+ const out = [];
+ for (const l of residents()) for (const m of l.marks?.() || []) out.push({...m, id: 'mark', kind: 'thing', opts: [{o: 'Examine', op: 'mark-examine', key: 'mark'}]});
+ for (const l of residents()) for (const f of l.folk?.() || []) {
+  const w = f.o ? f.o.getWorldPosition(pickTmpV) : {x: f.x, z: f.z};
+  out.push({id: 'folk', x: w.x, z: w.z, kind: 'npc', name: 'Townsperson', height: 1.8, r: .45, folk: f,
+   opts: [{o: 'Talk-to', op: 'folk-talk', key: 'folk'}, {o: 'Examine', op: 'folk-examine', key: 'folk'}]});
+ }
+ return out;
+}
+const pickTmpV = new T.Vector3();
 function perform(o, h) {
  audio.cue('click');
  if (!/^examine/.test(o.op)) {walkOrder = false; fx.clearDestination()}
+ if (o.op === 'mark-examine') {ui.chat(h.ex, 'ex'); return}
+ if (o.op === 'folk-examine') {ui.chat('A local of the town. ' + (h.folk.load ? 'Carrying a load through the town.' : folkWord[h.folk.role] || folkWord.street), 'ex'); return}
+ if (o.op === 'folk-talk') {talk.show({name: 'Townsperson', object: h.folk.o || null, text: ['Busy. Sorry.', 'Can\'t stop.', 'Mind your step by the river.'][Math.abs(Math.round(h.x * 7 + h.z * 3)) % 3]}); return}
  if (o.op === 'examine-local') {ui.chat(live.cat?.targets?.[h.id]?.ex || (h.peer ? h.name + ', a fellow traveller.' : 'It is ' + h.name + '.'), 'ex'); return}
  if (o.op === 'examine') {examined = performance.now(); live.send('examine', o.key); return}
  if (o.op === 'talk-local') {
@@ -389,7 +425,7 @@ function afterSay() {const t = live.view?.talk; if (t) showTopics(t); else talk.
 function showTopics(t) {
  talkShown = t.id;
  const obj = live.figure(t.id);
- talk.show({name: t.name, object: obj, choices: t.topics.map(tp => ({label: tp.label, fn: () => {talk.show({name: live.view?.me?.name || profile.name, object: player, text: tp.label}); talkShown = null; live.send('act', tp.key)}}))});
+ talk.show({name: t.name, object: obj, choices: t.topics.map(tp => ({label: tp.label, fn: () => {chosen = {label: tp.label, at: performance.now()}; talk.show({name: live.view?.me?.name || profile.name, object: player, text: tp.label}); talkShown = null; live.send('act', tp.key)}}))});
 }
 function onView(j, near, v, closed) {
  if (closed) {ui?.chat('You have been disconnected. If the game is open in another tab, close it, then reload this page to carry on where you left off.', 'warn'); return}
@@ -398,9 +434,9 @@ function onView(j, near, v, closed) {
  // Dialogue lines (host `say`), then topics (`talk`).
  const say = v?.say;
  const fresh = say && lastSay !== null && say.n !== lastSay;
- if (say) {if (lastSay === null) lastSay = say.n; else if (fresh) {lastSay = say.n; showSay(say.lines || [{who: say.who, name: say.name, head: say.head, text: j.text}])}}
+ if (say) {if (lastSay === null) lastSay = say.n; else if (fresh) {lastSay = say.n; const lines = withChoice(say.lines || [{who: say.who, name: say.name, head: say.head, text: j.text}]); if (!lines) {} else if (cine?.active) heldSay = lines; else showSay(lines)}}
  else if (lastSay === null) lastSay = -1;
- if (v?.talk && !fresh && talkShown !== v.talk.id && (!talk.open || !talk.state?.text || talk.state?.object === player)) showTopics(v.talk);
+ if (v?.talk && !fresh && !cine?.active && talkShown !== v.talk.id && (!talk.open || !talk.state?.text || talk.state?.object === player)) showTopics(v.talk);
  if (!v?.talk && talkShown && talk.open && talk.state?.choices) {talk.hide(); talkShown = null}
  if (!v?.talk) talkShown = null;
  // Feedback text: the speaker's line in the dialogue box (journal-only host), or the chatbox.
@@ -435,7 +471,9 @@ function onView(j, near, v, closed) {
  }
 }
 const levels = new Map(), questState = new Map();
-c.onwheel = e => {if (making || cine?.active) return; plate = null; learn('zoom'); zoom = max(3.3, min(12, zoom + e.deltaY * .006))};
+// pt3: zoom out to 20 m (was 12), about as far as RuneScape's own camera pulls back.
+const ZOOM = [3.3, 20];
+c.onwheel = e => {if (making || cine?.active) return; plate = null; learn('zoom'); zoom = max(ZOOM[0], min(ZOOM[1], zoom + e.deltaY * .006 * (1 + zoom / 10)))};
 // Lessons (WS4): things the player did that only the client sees, sent once each.
 const learned = new Set();
 function learn(ev) {if (!learned.has(ev) && playing && live?.view?.lessons?.teaching) {learned.add(ev); live.send('learn', ev)}}
@@ -574,7 +612,7 @@ const ui = makeHud({root: $('ui'), send: (op, ...a) => {if (op === 'examine') ex
  fireworks: () => fx.fireworks(), talkOpen: () => talk?.open, here: () => world.at(player.position.x, player.position.z)?.def.id, onLearn: ev => learn(ev)});
 const cine = cutscenes({seat, atmosphere, locations: residents, send: op => live.send(op),
  onStart: () => {talk?.hide(); ui.closeMenu(); ui.lessons.hide(true); ui.tip(null); drag = null},
- onEnd: () => {ui.lessons.hide(false); plate = null}});
+ onEnd: () => {ui.lessons.hide(false); plate = null; if (heldSay) {const l = heldSay; heldSay = null; showSay(l)}}});
 window.cine = cine;
 const talk = makeDialogue({renderer: r, scene, clip: mat.clip, root: $('ui')});
 // Every spoken line also goes to the chatbox (WS5), once.
@@ -653,7 +691,7 @@ player.position.set(spawn[0], seat(spawn[0], spawn[1]), spawn[1]);
 let last = performance.now();
 const samples = [];
 window.lab = {r, cam, scene, world, places, res, stats, pool, atmosphere, player, go, frame, live, fx, audio, floors, tiles, plants, samples, sun, hemi, ui, talk, freeze: false, streamBudget: 5,
- shot: v => {plate = v; still = 0}, follow, get yaw() {return yaw}, set yaw(v) {yaw = v}, get pitch() {return pitch}, set pitch(v) {pitch = max(12, min(68, v))}, get zoom() {return zoom}, set zoom(v) {zoom = max(3.3, min(12, v))}, overview, get plate() {return plate}, set focus(v) {this._f = v}, get focus() {return this._f}, pickAll, contextMenu, perform};
+ shot: v => {plate = v; still = 0}, follow, get yaw() {return yaw}, set yaw(v) {yaw = v}, get pitch() {return pitch}, set pitch(v) {pitch = max(12, min(68, v))}, get zoom() {return zoom}, set zoom(v) {zoom = max(ZOOM[0], min(ZOOM[1], v))}, overview, get plate() {return plate}, set focus(v) {this._f = v}, get focus() {return this._f}, pickAll, contextMenu, perform};
 function loop(now) {
  const dt = min(.067, (now - last) / 1000); last = now; sim += dt;
  if (!lab.freeze) {frame(sim, dt); samples.push(now); if (samples.length > 3600) samples.shift()}

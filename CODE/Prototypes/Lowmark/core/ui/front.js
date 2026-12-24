@@ -11,8 +11,9 @@
 // shape and image here is Caelmor's own.
 //
 // Art drop-ins: kit/front/wordmark.png (the wordmark, transparent PNG) and
-// kit/front/login_bg.jpg (a painted backdrop). Either one replaces its
-// fallback the moment it exists: the carved-gold SVG wordmark and the live
+// kit/front/login_bg.jpg (a painted backdrop). Add the file, then set its path
+// in ART below (null until then, so the title never asks the host for a file
+// that is not there: no 404 in the console). Either one replaces its fallback: the carved-gold SVG wordmark and the live
 // vista (core/ui/front_scene.js). ?vista keeps the live vista even when the
 // painting exists.
 import {frontStyle} from './front_style.js';
@@ -20,7 +21,7 @@ import {vista as liveVista, studio as makeStudio} from './front_scene.js';
 import {SLOTS, BODY, sexOf, suits, normal} from './look.js';
 
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'})[c]);
-const ART = {wordmark: './kit/front/wordmark.png', backdrop: './kit/front/login_bg.jpg'};
+const ART = {wordmark: null, backdrop: null};   // e.g. './kit/front/wordmark.png', './kit/front/login_bg.jpg'
 const TIPS = [
  'Right-click anyone or anything to see every option. Examine tells you what you are looking at.',
  'The run orb beside the map turns running on and off. Holding Shift runs while you hold it.',
@@ -87,7 +88,7 @@ const NAME_B = ['win', 'ric', 'a', 'en', 'eth', 'is', 'or', 'wyn', 'el', 'ard', 
 const suggest = () => {const a = NAME_A[Math.floor(Math.random() * NAME_A.length)], b = NAME_B[Math.floor(Math.random() * NAME_B.length)]; return (a + b).slice(0, 12)};
 
 // Whether an art file exists (the host answers 404 until it is added).
-const probe = src => new Promise(done => {const i = new Image(); i.onload = () => done(i.naturalWidth > 0); i.onerror = () => done(false); i.src = src});
+const probe = src => !src ? Promise.resolve(false) : new Promise(done => {const i = new Image(); i.onload = () => done(i.naturalWidth > 0); i.onerror = () => done(false); i.src = src});
 
 export function front({auto = false} = {}) {
  frontStyle();
@@ -148,7 +149,7 @@ export function front({auto = false} = {}) {
   // The bar only moves forward.
   progress(f, text) {
    shown = Math.max(shown, Math.max(0, Math.min(1, f)));
-   fill.style.width = (100 * shown).toFixed(1) + '%'; pct.textContent = Math.round(100 * shown) + '%';
+   fill.style.width = (100 * shown).toFixed(1) + '%'; pct.textContent = Math.floor(100 * shown) + '%';
    if (text) what.textContent = text;
   },
   async done() {

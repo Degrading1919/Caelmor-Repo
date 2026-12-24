@@ -17,11 +17,22 @@ export function notify(k) {
 <div id="fallveil" hidden><b>You have fallen</b></div>`);
  const lw = root.querySelector('#lvlwin'), sc = root.querySelector('#scroll'), fw = root.querySelector('#fallen'), veil = root.querySelector('#fallveil');
  // ---- Level-up: one message at a time; the rest wait their turn ----
- const queue = [];
+ // pt3 (blind playtest r1_106): the quest-complete scroll, a dialogue still open and a
+ // level-up message all showed at once. As in pre-EoC RuneScape, each waits its turn:
+ // nothing shows while someone is speaking or a cutscene plays; the quest scroll comes
+ // first, then the level-ups one by one (oldschool.runescape.wiki/w/Quest_complete,
+ // .../w/Level_up: the level-up message replaces the chatbox dialogue, one at a time).
+ const queue = [], quests = [];
  let showing = null, until = 0;
+ const busy = () => !!k.talkOpen?.() || document.body.classList.contains('cine');
+ function pump() {
+  if (busy() || !sc.hidden || showing) return;
+  if (quests.length) {showQuest(...quests.shift()); return}
+  if (queue.length) nextLevel();
+ }
  function nextLevel() {
   showing = queue.shift() || null;
-  if (!showing) {lw.hidden = true; return}
+  if (!showing) {lw.hidden = true; pump(); return}
   const s = showing;
   lw.querySelector('.ico').innerHTML = skillIcon(s.id);
   lw.querySelector('b').textContent = s.name + ' level ' + s.level;
@@ -39,9 +50,20 @@ export function notify(k) {
  lw.querySelector('.more').onclick = () => {audio?.cue('click'); nextLevel()};
  lw.onclick = e => {if (e.target === lw) nextLevel()};
  addEventListener('keydown', e => {if (!lw.hidden && (e.key === ' ' || e.key === 'Enter') && !k.talkOpen?.()) {e.preventDefault(); nextLevel()}});
- setInterval(() => {if (showing && performance.now() > until) nextLevel()}, 500);
+ setInterval(() => {if (showing && performance.now() > until) nextLevel(); else pump()}, 400);
  // ---- Quest complete scroll ----
- sc.querySelector('.x').onclick = () => {audio?.cue('click'); sc.hidden = true};
+ sc.querySelector('.x').onclick = () => {audio?.cue('click'); sc.hidden = true; pump()};
+ function showQuest(q, total) {
+   sc.querySelector('.qn').textContent = 'You have completed ' + q.name + '.';
+   const aw = [];
+   if (q.qp) aw.push('<li class="big">' + q.qp + ' Quest Point' + (q.qp > 1 ? 's' : '') + '</li>');
+   for (const [sk, n] of q.xp || []) aw.push('<li>' + fmt(n) + ' ' + esc(k.skillName(sk)) + ' XP</li>');
+   for (const r of q.rewards || []) if (!/XP from the work/i.test(r)) aw.push('<li>' + esc(r) + '</li>');
+   sc.querySelector('.aw').innerHTML = aw.join('');
+   sc.querySelector('.qp').innerHTML = total != null ? 'Quest points: <b>' + total + '</b>' : '';
+   sc.hidden = false; sc.classList.remove('pop'); void sc.offsetWidth; sc.classList.add('pop');
+   audio?.cue('quest');
+ }
  // ---- Fallen ----
  fw.querySelector('header button').onclick = () => {audio?.cue('click'); fw.hidden = true};
  function itemRow(list) {
@@ -56,13 +78,13 @@ export function notify(k) {
  }
  return {
   get open() {return !lw.hidden || !sc.hidden || !fw.hidden},
-  close() {const any = !sc.hidden || !fw.hidden; sc.hidden = fw.hidden = true; return any},
+  close() {const any = !sc.hidden || !fw.hidden; sc.hidden = fw.hidden = true; if (any) setTimeout(pump, 0); return any},
   // A level gained: {id, name, level, unlocks:[text], health?, combat?}.
   level(s) {
    queue.push(s); k.flash?.(s.id);
    k.chat('Well done! Your ' + s.name + ' level is now ' + s.level + '.', 'lvl');
    if (s.combat) k.chat('Your combat level is now ' + s.combat + '.', 'lvl');
-   if (!showing) nextLevel();
+   pump();
   },
   // A combat level change with no skill level beside it this tick.
   combat(n) {
@@ -74,15 +96,7 @@ export function notify(k) {
   },
   // Host `qc`: {id, name, qp, xp:[[skill, amount]], rewards:[text]}; total quest points after it.
   quest(q, total) {
-   sc.querySelector('.qn').textContent = 'You have completed ' + q.name + '.';
-   const aw = [];
-   if (q.qp) aw.push('<li class="big">' + q.qp + ' Quest Point' + (q.qp > 1 ? 's' : '') + '</li>');
-   for (const [sk, n] of q.xp || []) aw.push('<li>' + fmt(n) + ' ' + esc(k.skillName(sk)) + ' XP</li>');
-   for (const r of q.rewards || []) if (!/XP from the work/i.test(r)) aw.push('<li>' + esc(r) + '</li>');
-   sc.querySelector('.aw').innerHTML = aw.join('');
-   sc.querySelector('.qp').innerHTML = total != null ? 'Quest points: <b>' + total + '</b>' : '';
-   sc.hidden = false; sc.classList.remove('pop'); void sc.offsetWidth; sc.classList.add('pop');
-   audio?.cue('quest');
+   quests.push([q, total]); pump();
    k.chat('Quest complete: ' + q.name + '! ' + (q.qp ? q.qp + ' quest point' + (q.qp > 1 ? 's' : '') + '.' : ''), 'quest');
   },
   // A death. d: {protected, kept:[{id,count}], lost:[{id,count}], pack:{x,z,left}|null, place, respawn}

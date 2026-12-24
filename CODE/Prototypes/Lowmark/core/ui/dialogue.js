@@ -14,14 +14,15 @@ export function dialogue({renderer: r, scene, clip, root}) {
  const rt = new T.WebGLRenderTarget(256, 256, {samples: 2});
  // The head is drawn behind the box, then copied into this canvas in the same frame.
  const view = document.createElement('canvas'); view.width = view.height = 256; hole.append(view); const v2 = view.getContext('2d');
- const pcam = new T.PerspectiveCamera(26, 1, .05, 40);
+ const pcam = new T.PerspectiveCamera(26, 1, .05, 40), LAYER = 7; pcam.layers.set(LAYER);
+ let isolated = null;
  const blit = new T.Scene(), bcam = new T.OrthographicCamera(-1, 1, 1, -1, 0, 1);
  const bmat = new T.ShaderMaterial({uniforms: {map: {value: rt.texture}}, transparent: true, depthTest: false, depthWrite: false,
   vertexShader: 'varying vec2 vUv;void main(){vUv=uv;gl_Position=vec4(position.xy,0.,1.);}',
   fragmentShader: `uniform sampler2D map;varying vec2 vUv;void main(){
-   float d=length(vUv-.5);vec3 c=texture2D(map,vUv).rgb;
+   float d=length(vUv-.5);vec4 t=texture2D(map,vUv);vec3 c=t.rgb;
    c=mix(vec3(dot(c,vec3(.24,.66,.1))),c,1.08);c=pow(max(vec3(0.),c),vec3(1.065,1.077,1.09))*1.22+vec3(.006,.007,.012);
-   c*=1.-.45*smoothstep(.3,.5,d);gl_FragColor=vec4(c,1.-smoothstep(.485,.5,d));
+   gl_FragColor=vec4(c,t.a*(1.-smoothstep(.485,.5,d)));
    #include <colorspace_fragment>
   }`});
  blit.add(new T.Mesh(new T.PlaneGeometry(2, 2), bmat));
@@ -81,8 +82,11 @@ export function dialogue({renderer: r, scene, clip, root}) {
    }
   },
   // After the main frame: the head into the round window.
+  // pt3: never while a cutscene hides the interface (the box is only visibility-hidden
+  // then, so its rect is live and the head was blitted into the world: the floating
+  // heads of "First light" and the crossing).
   render() {
-   if (box.hidden || !speaker || face.classList.contains('none')) return;
+   if (box.hidden || !speaker || face.classList.contains('none') || document.body.classList.contains('cine')) return;
    const rect = hole.getBoundingClientRect(); if (!rect.width) return;
    const o = speaker;
    o.updateWorldMatrix(true, false);
@@ -91,8 +95,19 @@ export function dialogue({renderer: r, scene, clip, root}) {
    side.crossVectors(f, up).normalize();
    pcam.position.copy(c).addScaledVector(f, .78).addScaledVector(side, -.16).addScaledVector(up, .04);
    pcam.lookAt(c.x, c.y + .015, c.z); pcam.updateMatrixWorld();
+   // pt3: a chathead, as RuneScape draws it: the speaker's head alone on the window's
+   // own backdrop (oldschool.runescape.wiki/w/Chathead). The head and the lights go on
+   // a private layer for this one render, so nobody standing nearer the lens (the crowd
+   // at the fire) fills the window with an eye; the background is cleared transparent.
+   if (isolated !== speaker) {isolated?.traverse(m => m.layers.disable(LAYER)); speaker.traverse(m => m.layers.enable(LAYER)); isolated = speaker}
+   const lights = []; scene.traverse(m => {if (m.isLight && !m.layers.isEnabled(LAYER)) lights.push(m)});
+   for (const m of lights) m.layers.enable(LAYER);
    const clipped = clip?.value; if (clip) clip.value = 0;
-   r.setRenderTarget(rt); r.render(scene, pcam); r.setRenderTarget(null);
+   const bg = scene.background, cc = r.getClearColor(new T.Color()), ca = r.getClearAlpha();
+   scene.background = null; r.setClearColor(0x000000, 0);
+   r.setRenderTarget(rt); r.clear(); r.render(scene, pcam); r.setRenderTarget(null);
+   scene.background = bg; r.setClearColor(cc, ca);
+   for (const m of lights) m.layers.disable(LAYER);
    if (clip) clip.value = clipped;
    const auto = r.autoClear; r.autoClear = false;
    r.setScissorTest(true); const y = innerHeight - rect.bottom;

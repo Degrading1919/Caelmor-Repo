@@ -101,8 +101,10 @@ sealed class Link(Guid id)
             return r.Length==0;
         }
         bool Talk(int t){
+            // pt3: the person's options always show on the first Talk-to, a single one included
+            // (pre-EoC RuneScape: Talk-to opens the conversation, then you pick what to say),
+            // so a step that says "pick a reply" has a reply to pick at once.
             var topics=P.Topics(t).ToArray();
-            if(topics.Length==1)return Send(2,topics[0]);
             P.Talking=t;P.TalkKept=false;return Send(9,t,topics.Length==0?1:0);
         }
     }

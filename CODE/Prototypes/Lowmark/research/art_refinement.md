@@ -275,3 +275,53 @@ sprinting". The rigged Tripo3D bodies will replace the player body later;
 - **Data-driven.** The settled state is `client.settled` in `layout.py`:
   the flag, the yard actors that leave, who stays and where, and the camp's
   pieces. `location.js present()` applies it.
+
+## Blind playtest 3 fixes (24 December 2026)
+
+Pre-EoC RuneScape checked first for each interface change (sources are the
+community wikis' descriptions of 2007-era behaviour; no RuneScape content is
+reproduced).
+
+- **Chathead** (oldschool.runescape.wiki/w/Chathead): the speaker's head and
+  shoulders on a plain backdrop beside the text, never drawn in the world.
+  `core/ui/dialogue.js` now renders only the speaker (Three.js layer 7) into a
+  transparent target over a parchment disc, and draws nothing while a cutscene
+  runs (the floating heads in r1_105 and r1_111).
+- **Dialogue options** (runescape.wiki/w/Dialogue): Talk-to always opens the
+  "Select an option" list, the option you pick is repeated as your own line
+  with your head, then the reply follows. An opening line with no speaker on
+  anything but a conversation is narration and has no speaker.
+- **Dialogue over the tutorial box** (Tutorial Island, runescape.wiki/w/Tutorial_Island):
+  the instruction box gives way to dialogue in the same area. The lesson panel
+  is now hidden while the dialogue box is open.
+- **Quest complete and level up** (runescape.wiki/w/Quest_complete,
+  runescape.wiki/w/Level_up): one interface at a time. `core/ui/notify.js`
+  queues the scroll first, then each level-up, while talking or in a cutscene.
+- **Minimap** (runescape.wiki/w/Minimap): the mouse wheel zooms the map (18 to
+  64 m). A goal beyond the map is a larger, pulsing rim arrow.
+- **Compass** (runescape.wiki/w/Compass): the camera starts facing north.
+- **Camera** (runescape.wiki/w/Camera): zoom-out is now 20 m (was 12), and
+  right-drag turns at about 60 per cent of the old rate.
+- **Signposts** (runescape.wiki/w/Signpost): a wooden signpost where the ferry
+  road leaves the far bank, with an Examine that names only the road's end,
+  Brookhollow.
+- **Unnamed townsfolk** (the "Man" and "Woman" NPCs, runescape.wiki/w/Man):
+  Talk-to and Examine. Brookhollow's walkers answer with a short neutral line
+  and describe only what the player can see them doing. They get no names or
+  story.
+- **Bank** (runescape.wiki/w/Bank): the inventory opens beside the bank window,
+  and the tab you had open comes back when the bank closes.
+- **Unarmed** (runescape.wiki/w/Unarmed): a fist icon, not the melee blade.
+- **Entity highlight**: a clean silhouette band. The hull now grows out from
+  each part's middle on screen, not along split flat-shaded normals.
+
+### Narrative proposals (not canon; for the narrative lead)
+
+- `order_who` (Wynn, "Who wrote it?"): Wynn's "Why?" had no answer. The cast
+  document already scripts the branch (W.21 to W.22, *The True Line Cast and
+  Dialogue*), so the existing W.22 line was added as a topic after
+  `TL_LEAD_ORDER`. No new words were written.
+- Lesson step 11 now names the "silt swimmer", the enemy's actual name.
+- No new line was written for Maelin. She had seemed to answer an unasked
+  question because Talk-to auto-picked her only topic. The topic list now
+  always shows, and the chosen question is echoed first.

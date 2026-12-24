@@ -110,7 +110,7 @@ export function frontStyle() {
 #front.loading .cm-login{opacity:0;pointer-events:none}
 #front .cm-foot{position:absolute;bottom:.8rem;left:0;right:0;display:flex;justify-content:space-between;padding:0 1.2rem;font:.74rem 'Palatino Linotype',Georgia,serif;letter-spacing:.14em;color:#e9d3a6b0;text-shadow:0 1px 3px #000;pointer-events:none}
 /* Loading */
-#front .cm-load{position:absolute;left:50%;top:58%;transform:translateX(-50%);width:min(38rem,88vw);text-align:center;opacity:0;transition:opacity .6s}
+#front .cm-load{position:absolute;left:50%;top:58%;transform:translateX(-50%);width:min(38rem,88vw);text-align:center;opacity:0;transition:opacity .6s;pointer-events:none}
 #front.loading .cm-load{opacity:1}
 #front .cm-track{position:relative;height:2.1rem;padding:.42rem;border-radius:1.05rem;background:var(--oak) center/512px 256px,#3a2818;
  box-shadow:inset 0 1px 0 #ffdcaa40,inset 0 -2px 3px #0009,0 0 0 1px #0a0603,0 .5rem 1.4rem #000a}
@@ -118,7 +118,7 @@ export function frontStyle() {
  background:radial-gradient(circle at 35% 30%,#fff0c0,#d6a254 35%,#7a4a18 75%,#3a200a);box-shadow:0 0 0 1px #1a0d04,0 2px 4px #000a;z-index:2}
 #front .cm-track::before{left:-1rem}#front .cm-track::after{right:-1rem}
 #front .cm-bed{position:relative;height:100%;border-radius:.7rem;overflow:hidden;background:var(--slate) center/256px 64px,#1d1712;box-shadow:inset 0 2px 5px #000,inset 0 0 0 1px #000}
-#front .cm-fill{position:absolute;left:0;top:0;bottom:0;width:0;border-radius:.7rem;transition:width .45s ease-out;
+#front .cm-fill{position:absolute;left:0;top:0;bottom:0;width:0;border-radius:.7rem;
  background:linear-gradient(180deg,#fff0b8 0%,#f2c766 30%,#c88a2c 62%,#8a5418 100%);box-shadow:inset 0 1px 0 #fff8,0 0 .8rem #f4b44a88}
 #front .cm-fill::after{content:'';position:absolute;inset:0;background:linear-gradient(100deg,#fff0 30%,#fff6 50%,#fff0 70%) 0 0/12rem 100% no-repeat;animation:cmSheen 2.4s linear infinite;mix-blend-mode:overlay}
 @keyframes cmSheen{from{background-position:-12rem 0}to{background-position:40rem 0}}

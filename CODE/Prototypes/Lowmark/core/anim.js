@@ -193,8 +193,16 @@ export function creature(o, t, dt, cues = {}) {
   // A corpse with a harvest left on it (m.keep, set from the host's view) does not sink.
   if (m.keep) m.defeat = Math.max(m.defeat, t - 29);
   const d = min(1, (t - m.defeat) / .9), sink = Math.max(0, min(1, (t - m.defeat - 30) / 1.5));
-  m.fallY ??= o.position.y;
-  o.rotation.z = m.base.rz + ease(d) * PI * .5; o.position.y = m.fallY - .05 * ease(d) - .4 * ease(sink);
+  // pt3: corpses lay at odd angles: the last lunge or stride tilt (rotation.x) stayed on,
+  // and rolling on the feet sank half the body into the ground. The tilt now settles to
+  // level and the body rises by half its own width as it rolls, so it lies flat on its side.
+  if (m.fallY === undefined) {
+   m.fallY = o.position.y; m.fallX = o.rotation.x;
+   const r = o.rotation.clone(), b = new T.Box3(); o.rotation.set(0, 0, 0); o.updateMatrixWorld(true); b.setFromObject(o); o.rotation.copy(r); o.updateMatrixWorld(true);
+   m.lift = Number.isFinite(b.min.x) ? min(.6, (b.max.x - b.min.x) * .5) : .2;
+  }
+  o.rotation.x = m.fallX * (1 - ease(d));
+  o.rotation.z = m.base.rz + ease(d) * PI * .5; o.position.y = m.fallY + (m.lift - .04) * ease(d) - (.4 + m.lift) * ease(sink);
   if (sink >= 1) o.visible = false;
   return m;
  }
@@ -229,6 +237,6 @@ export const strike = (o, t) => {state(o).strike = t};
 export const hurt = (o, t) => {state(o).hurt = t};
 export const lunge = (o, t) => {state(o).lunge = t};
 export const defeat = (o, t) => {const m = state(o); if (m.defeat < 0) m.defeat = t};
-export const revive = o => {const m = state(o); m.defeat = -1; m.fallY = undefined; o.rotation.z = m.base?.rz ?? 0; o.visible = true};
+export const revive = o => {const m = state(o); m.defeat = -1; m.fallY = undefined; o.rotation.x = 0; o.rotation.z = m.base?.rz ?? 0; o.visible = true};
 export const footfalls = o => o.userData.motion?.steps || 0;
 export const speed = o => o.userData.motion?.v || 0;

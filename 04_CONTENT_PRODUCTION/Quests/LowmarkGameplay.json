@@ -2734,6 +2734,39 @@
       "counterEffects": []
     },
     {
+      "id": "order_who",
+      "target": "wynn",
+      "label": "Who wrote it?",
+      "text": "Wynn: Don't know the mark. Avery says it's proper. I don't read marks, I read sacks.",
+      "kind": "dialogue",
+      "quest": "lowmark.main.01_true_line",
+      "minStage": 1,
+      "maxStage": 7,
+      "all": [
+        "TL_LEAD_ORDER"
+      ],
+      "none": [],
+      "any": [],
+      "anyCount": 0,
+      "once": "order_who",
+      "ticks": 0,
+      "cooldown": 0,
+      "tool": "",
+      "inputs": [],
+      "outputs": [],
+      "flags": [],
+      "skill": "",
+      "xp": 0,
+      "carry": "",
+      "requiresCarry": "",
+      "removeItems": [],
+      "conditionalOutputs": [],
+      "tagInputs": [],
+      "flock": "",
+      "flockOperation": "",
+      "counterEffects": []
+    },
+    {
       "id": "tovin_start",
       "target": "tovin",
       "label": "Do you work this bank often?",
@@ -9163,7 +9196,7 @@
         {
           "id": "fight",
           "title": "Fighting",
-          "text": "Wade into the shallows at the old footing. A silt crawler stirs there: click it to attack. Others follow one at a time. When the water ripples towards you, step aside. If you fall while you learn the Landing you lose nothing: you wake by the fire with everything you carry.",
+          "text": "Wade into the shallows at the old footing. A silt swimmer stirs there: click it to attack. Others follow one at a time. When the water ripples towards you, step aside. If you fall while you learn the Landing you lose nothing: you wake by the fire with everything you carry.",
           "when": {
             "stageFrom": "S04_clear_footing",
             "stageTo": "S04_clear_footing"
