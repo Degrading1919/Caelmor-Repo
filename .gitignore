@@ -1,2 +1,5 @@
 __pycache__/
 *.pyc
+
+# Third-party reference models (not ours to distribute; never commit)
+DESIGNS/Character Design/NPCs/reference/
