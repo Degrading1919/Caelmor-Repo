@@ -18,6 +18,9 @@ import {ConvexGeometry} from 'three/addons/geometries/ConvexGeometry.js';
 import {Mesher, col} from '../../kit/mesher.js';
 import {markerPost, sack} from '../../kit/props.js';
 import {seeded} from '../../kit/finishes.js';
+import {itemModel} from '../wield.js';
+// Items with a modelled GLB (core/wield.js MODELS) use it, loaded before rendering.
+const held = new Map();
 
 const {PI, sin, cos, abs} = Math, tau = PI * 2;
 const N = 192, OUT = 96;
@@ -50,6 +53,7 @@ const mesher = (id, seedOff = 0) => new Mesher([...id].reduce((a, c) => a * 31 +
 
 const MODELS = {
  hatchet(id) {
+  if (held.get(id)) {const g = new T.Group(); g.add(held.get(id).clone()); return {g, rx: .25, ry: .55, rz: -PI / 4 + .05}}
   const k = mesher(id), steel = /steel/.test(id), big = /axe/.test(id) && !/hatchet/.test(id);
   const L = big ? .62 : .5, haft = col(/crew/.test(id) ? 0x8f6844 : 0x7a5434), grip = col(0x3e2a1a);
   k.span('oak', [0, -L / 2, 0], [0, L / 2, 0], .024, .02, haft, 7);
@@ -383,7 +387,7 @@ function render(fam, id) {
  scene.add(holder);
  R.render(scene, cam);
  scene.remove(holder);
- holder.traverse(o => {if (o.isMesh) {o.geometry.dispose(); if (!o.material.name?.startsWith('Kit') && !o.material.name?.startsWith('Icon')) o.material.dispose()}});
+ holder.traverse(o => {if (o.isMesh && !o.userData.shared) {o.geometry.dispose(); if (!o.material.name?.startsWith('Kit') && !o.material.name?.startsWith('Icon')) o.material.dispose()}});
  return finish(R.domElement);
 }
 // The RS-style finish: a dark outline round the silhouette, a soft shadow below
@@ -408,8 +412,9 @@ function pump() {
  const next = waiting.keys().next();
  if (next.done) {clearTimeout(idleTimer); idleTimer = setTimeout(release, 4000); return}
  busy = true; clearTimeout(idleTimer);
- idle(() => {
+ idle(async () => {
   const id = next.value, job = waiting.get(id); waiting.delete(id);
+  if (!held.has(id)) held.set(id, await Promise.race([itemModel(id), new Promise(r => setTimeout(() => r(null), 8000))]));
   let sprite = null;
   try {sprite = render(job.fam, id)} catch (e) {console.warn('iconsmith: ' + id, e)}
   cache.set(id, sprite);

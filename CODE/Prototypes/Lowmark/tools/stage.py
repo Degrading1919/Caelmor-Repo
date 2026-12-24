@@ -19,7 +19,7 @@ def put(src, rel):
     shutil.copy2(src, target)
 
 
-for p in [LOW / 'index.html', *LOW.glob('layout/*.py'), *LOW.glob('core/*.js'), *LOW.glob('kit/*.js'),
+for p in [LOW / 'index.html', *LOW.glob('layout/*.py'), *LOW.glob('core/*.js'), *LOW.glob('kit/*.js'), *LOW.glob('kit/chars/*.glb'), *LOW.glob('kit/chars/clips/*'), *LOW.glob('kit/items/*.glb'),
           *LOW.glob('locations/*/*.js'), *LOW.glob('locations/*/*.py'), LOW / '.work/world.json', LOW / '.work/world.bin']:
     put(p, p.relative_to(REPO))
 for sub in ['build/three.module.js', 'build/three.core.js']:

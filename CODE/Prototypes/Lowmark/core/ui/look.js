@@ -14,6 +14,7 @@
 // figure then wears the short beard it always had.
 import * as T from 'three';
 import {human, traveller} from '../../kit/figure.js';
+import * as glb from '../../kit/body.js';
 
 // Used only until the host catalogue arrives (it replaces these).
 export const LOOK = {
@@ -69,9 +70,24 @@ export function normal(look, L = LOOK) {
 }
 
 const hex = v => typeof v === 'number' ? v : new T.Color(v).getHex();
+// The colours and ids of a look, as kit/body.js takes them.
+function glbLook(look, L) {
+ const at = (list, i) => hex(list[i] ?? list[0]);
+ return {body: L.body[look[0]], skin: at(L.skin, look[1]), hair: L.hair[look[2]] || 'cropped', hairColour: at(L.hairColour, look[3]),
+  top: at(L.cloth, look[4]), legs: at(L.cloth, look[5]), feet: new T.Color(at(L.cloth, look[6])).multiplyScalar(.7).getHex()};
+}
+// A GLB body for this look when the switch is on and its file has loaded (kit/body.js).
+function glbFigure(look, L) {
+ if (!glb.enabled()) return null;
+ const lk = glbLook(look, L), o = glb.create(lk);
+ if (!o) return null;
+ o.userData.body.dress(lk); o.userData.look = look.join(',');
+ return o;
+}
 // A new traveller figure dressed by `look` (catalogue L).
 export function figure(look, L = LOOK) {
  if (!valid(look, L)) look = L.default || LOOK.default;
+ const g = glbFigure(look, L); if (g) return g;
  const at = (list, i) => hex(list[i] ?? list[0]);
  const male = sexOf(look, L) === 'm';
  const beard = L.beard && look.length > 7 ? (male ? L.beard[look[7]] || 'none' : 'none') : undefined;
@@ -84,13 +100,19 @@ export function figure(look, L = LOOK) {
 // Re-dress an existing figure object in place (the player keeps its identity
 // for net.js and anim.js; children flagged userData.keep stay attached).
 export function dress(target, look, L = LOOK) {
+ if (!valid(look, L)) look = L.default || LOOK.default;
+ // A GLB body re-dresses in place when the body file stays the same.
+ const B = target.userData.body;
+ if (B && glb.enabled() && glb.fileFor(L.body[look[0]]) === B.name) {B.dress(glbLook(look, L)); target.userData.look = look.join(','); return target}
  const fresh = figure(look, L);
  for (const ch of [...target.children]) {
   if (ch.userData.keep) continue;
-  target.remove(ch); ch.traverse(m => {if (m.isMesh) m.geometry.dispose()});
+  target.remove(ch); ch.traverse(m => {if (m.isMesh && !m.userData.shared) m.geometry.dispose()});
  }
+ B?.dispose(); target.userData.body = fresh.userData.body; target.userData.wield = null;
  for (const ch of [...fresh.children]) target.add(ch);
  target.userData.tick = fresh.userData.tick; target.userData.look = fresh.userData.look;
+ if (fresh.userData.body) {target.userData.cloth = target.userData.settle = target.userData.rebind = undefined}
  fresh.userData.rebind?.(target);
  target.scale.copy(fresh.scale);
  target.traverse(o => {if (o.isMesh) o.castShadow = o.receiveShadow = true});

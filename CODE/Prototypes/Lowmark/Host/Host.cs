@@ -348,7 +348,7 @@ static partial class Host
             _=>""
         };
         var ext=Path.GetExtension(f);
-        return f!=""&&File.Exists(f)&&(path=="/"||ext is ".js" or ".json" or ".bin" or ".png" or ".jpg")?f:null;
+        return f!=""&&File.Exists(f)&&(path=="/"||ext is ".js" or ".json" or ".bin" or ".png" or ".jpg" or ".glb")?f:null;
     }
     public static void Main(string[] args){
         Console.WriteLine(Identity+" "+Layout+" graph "+Nav.GraphNodes);
@@ -384,7 +384,7 @@ static partial class Host
                 id=Guid.NewGuid();
                 ctx.Response.Cookies.Append("lowmark",id.ToString("N")+"."+Sign(id),new CookieOptions{HttpOnly=true,SameSite=SameSiteMode.Strict,MaxAge=TimeSpan.FromDays(30)});
             }
-            ctx.Response.ContentType=Path.GetExtension(f) switch{".html"=>"text/html; charset=utf-8",".json"=>"application/json",".bin"=>"application/octet-stream",".png"=>"image/png",".jpg"=>"image/jpeg",_=>"text/javascript; charset=utf-8"};
+            ctx.Response.ContentType=Path.GetExtension(f) switch{".html"=>"text/html; charset=utf-8",".json"=>"application/json",".bin"=>"application/octet-stream",".png"=>"image/png",".jpg"=>"image/jpeg",".glb"=>"model/gltf-binary",_=>"text/javascript; charset=utf-8"};
             ctx.Response.Headers.CacheControl=path.StartsWith("/node_modules/")?"public, max-age=86400":"no-cache";
             await ctx.Response.SendFileAsync(f);
         });

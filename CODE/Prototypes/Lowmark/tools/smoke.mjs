@@ -3,13 +3,14 @@
 // "ghost" at the location's respawn point; the authoritative player stays put)
 // and report errors, draw calls and residency for each.
 // Usage: TRIAL_RUN=test LOWMARK_PORT=4303 ID=<guid> node tools/smoke.mjs [out.jpg] [--size 1920x1080] [--towns]
+// QUERY='?body=glb' adds client switches (the GLB character bodies, FRAMEWORK.md Character pipeline).
 import {launch, open, renderer, settle, sleep} from './harness.mjs';
 import {readFileSync} from 'node:fs';
 const argv = process.argv.slice(2), out = argv.find(a => !a.startsWith('--') && /\.(jpe?g|png)$/.test(a)) || '.work/smoke.jpg';
 const opt = (k, d) => {const i = argv.indexOf(k); return i >= 0 ? argv[i + 1] : d};
 const [width, height] = opt('--size', '1600x900').split('x').map(Number), towns = argv.includes('--towns');
 const browser = await launch();
-const {page, errors} = await open(browser, {id: process.env.ID, width, height, live: process.env.LIVE !== '0'}).catch(async e => {console.log('open failed', String(e)); return {page: null, errors: []}});
+const {page, errors} = await open(browser, {id: process.env.ID, width, height, live: process.env.LIVE !== '0', query: process.env.QUERY || ''}).catch(async e => {console.log('open failed', String(e)); return {page: null, errors: []}});
 if (page) {
  console.log(JSON.stringify(await renderer(page)));
  await settle(page, 2500);

@@ -1,0 +1,4 @@
+{
+ "male": {"attack": {"file": "male_swing_1h.glb", "clip": "swing_1h"}},
+ "female": {"attack": {"file": "female_swing_1h.glb", "clip": "swing_1h"}}
+}

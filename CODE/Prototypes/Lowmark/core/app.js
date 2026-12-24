@@ -25,6 +25,7 @@ import {front as frontScreens} from './ui/front.js';
 import {hud as makeHud} from './ui/hud.js';
 import {dialogue as makeDialogue} from './ui/dialogue.js';
 import {dress, catalogue, valid} from './ui/look.js';
+import {enabled as glbBodies, preload as preloadBodies} from '../kit/body.js';
 import {cutscenes} from './cutscene.js';
 
 const {sin, cos, abs, min, max, hypot, floor, PI} = Math;
@@ -71,6 +72,8 @@ for (const def of W.defs) {
 // The title waits for a name; the world file and modules are already loaded.
 const profile = await frontUi.login();
 frontUi.loading(); frontUi.progress(.08, 'Reading the vale…'); await nextPaint();
+// GLB bodies (?body=glb): loaded while the land builds; a body that fails keeps kit/figure.js.
+const bodies = glbBodies() ? preloadBodies() : null;
 for (const loc of world.locations) places.register(loc);
 // Panel locations build now, before the player exists, so their authored
 // random sequences are exactly as they were.
@@ -674,6 +677,7 @@ frame(0, 0); window.ready = true; requestAnimationFrame(loop);
  const stored = (() => {try {return JSON.parse(localStorage.getItem('lowmark.look'))} catch {return null}})();
  let look = host ? v.me.look : stored;
  const needs = host ? v.me.create : !valid(stored, L);
+ await bodies;
  if (valid(look, L)) dress(player, look, L);
  await frontUi.done();
  if (needs && !auto) {

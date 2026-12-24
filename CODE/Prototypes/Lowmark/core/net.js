@@ -33,6 +33,7 @@ import {figure, dress, catalogue} from './ui/look.js';
 import {setFocus} from '../kit/figure.js';
 import {Mesher} from '../kit/mesher.js';
 import {wield} from './wield.js';
+import {enabled as glbBodies, preload as preloadBodies} from '../kit/body.js';
 import {chest, bundle, table, crate, grainSack, slatCrate} from '../kit/props.js';
 
 const max = Math.max, TICK = .1, DELAY = .14;
@@ -90,7 +91,7 @@ export function connect(ctx) {
   let o = rigs.get(k);
   if (o) rigs.delete(k); else o = looks.get(k) ? figure(looks.get(k), L()) : make('player', k + 5);
   rigs.set(k, o);
-  if (rigs.size > 48) for (const [old, r] of rigs) {if ([...peers.values()].some(p => p.o === r)) continue; r.traverse(m => m.geometry?.dispose()); rigs.delete(old); break}
+  if (rigs.size > 48) for (const [old, r] of rigs) {if ([...peers.values()].some(p => p.o === r)) continue; r.traverse(m => {if (!m.userData.shared) m.geometry?.dispose()}); r.userData.body?.dispose(); rigs.delete(old); break}
   return o;
  };
  let seq = 0, j = null, near = [], lastMove = 0, sent = 0, received = 0, frames = 0, fulls = 0, open = false;
@@ -244,6 +245,8 @@ export function connect(ctx) {
   if (prevStage !== null && (stage !== prevStage || done > prevDone)) cue('progress', {title: j.title, stage: j.stage});
   prevStage = stage; prevDone = done;
  }
+ // GLB bodies (?body=glb): partners rigged before the files finished loading are re-dressed.
+ if (glbBodies()) preloadBodies().then(() => {for (const [k, r] of rigs) if (looks.get(k) && !r.userData.body) dress(r, looks.get(k), L())});
  function peerLook(k, name, look, held) {
   names.set(k, name); wields.set(k, held || '');
   const key = Array.isArray(look) ? look.join(',') : '';
@@ -435,6 +438,7 @@ export function connect(ctx) {
    anim.figure(player, t, dt, {channel: me.wait > 0, guard: !!danger?.close && !drawnMoving});
    // Art pass B5: the main-hand item in the fist (this player from the view, peers from pl).
    wield(player, view?.gear?.main_hand?.id);
+   player.userData.body?.equip(view?.gear);   // worn pieces a GLB body has fitted (the hide jerkin)
    for (const p of peers.values()) if (p.o) {pose(p.o, 'peer ' + p.key, rt, dt); anim.figure(p.o, t, dt); wield(p.o, wields.get(p.key))}
    for (const a of near) {
     const o = actors.get(a.id); if (!o) continue;

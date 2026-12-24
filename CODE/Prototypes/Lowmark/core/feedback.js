@@ -69,7 +69,7 @@ void main() {
  side: T.DoubleSide, transparent: true, depthWrite: false, fog: false,
 });
 outlineMat.name = 'Hover outline';
-const usable = m => m.isMesh && !m.isInstancedMesh && !m.isSkinnedMesh && m.geometry?.attributes?.normal && !(Array.isArray(m.material) ? m.material[0] : m.material)?.transparent && m.name !== 'Feedback ring' && m.name !== 'Hover outline';
+const usable = m => m.isMesh && !m.isInstancedMesh && !m.isSkinnedMesh && !m.userData.noOutline && m.geometry?.attributes?.normal && !(Array.isArray(m.material) ? m.material[0] : m.material)?.transparent && m.name !== 'Feedback ring' && m.name !== 'Hover outline';
 const shown = o => {for (; o; o = o.parent) if (!o.visible) return false; return true};
 
 export function feedback({scene, cam, seat, hud, floors = [], figure = () => null, skip = () => []}) {

@@ -6,13 +6,49 @@
 // small mesh per attach. Presentation only: the host's gear decides what is held.
 import * as T from 'three';
 import {Mesher, col} from '../kit/mesher.js';
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js';
+
+// Modelled items (kit/items/<id>.glb from tools/char/import_item.py): origin at
+// the grip, haft along +Y, edge toward -X. They replace the built shape once
+// loaded, in the figure's fist and a GLB body's grip alike.
+const MODELS = {crew_hatchet: 'crew_hatchet'};
+const models = new Map(), loads = new Map();
+let gltf = null;
+// The loaded model of an item, or null (none, or not loaded yet; this starts the load).
+function modelled(id) {
+ const file = MODELS[id]; if (!file) return null;
+ if (!loads.has(file)) {
+  models.set(file, null);
+  gltf ??= new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
+  loads.set(file, gltf.loadAsync(new URL('../kit/items/' + file + '.glb', import.meta.url).href).then(g => {
+   g.scene.traverse(m => {if (m.isMesh) {m.castShadow = true; m.receiveShadow = false; m.userData.shared = true}});
+   models.set(file, g.scene); return g.scene;
+  }).catch(e => {console.warn('item model', file, String(e)); return null}));
+ }
+ return models.get(file);
+}
+// The item's model once loaded (null when it has none or the load fails), for
+// core/ui/iconsmith.js. Its axes: origin at the grip, haft +Y, edge -X.
+export function itemModel(id) {modelled(id); const f = MODELS[id]; return f ? loads.get(f) : Promise.resolve(null)}
+// Item axes into the hand frame used by model(): +Y (haft) to +z, -X (edge) to -y.
+const ITEM_TO_HAND = new T.Quaternion().setFromRotationMatrix(new T.Matrix4().makeBasis(new T.Vector3(0, 1, 0), new T.Vector3(0, 0, 1), new T.Vector3(1, 0, 0)));
 
 const {PI} = Math;
 // Shapes by item family, in the fist's frame (Cuff group: the hand at y -.31,
 // z .05, +z forward, +y up the arm). The grip sits in the fist.
-function model(id) {
+// `grip`: the model is built in a GLB body's grip frame (kit/body.js), whose
+// origin is already the fist.
+function model(id, grip) {
+ const src = modelled(id);
+ if (src) {
+  const g = new T.Group(); g.name = 'Wielded'; g.userData.modelled = true;
+  const tip = new T.Group(); tip.position.set(0, grip ? 0 : -.31, grip ? 0 : .05); tip.rotation.x = -.35; g.add(tip);
+  const m = src.clone(); m.quaternion.copy(ITEM_TO_HAND); tip.add(m);
+  return g;
+ }
  const k = new Mesher(id.length * 13 + 7), haft = col(0x7a5a3a), dark = col(0x4a3524), iron = col(0x6d6a66), steel = col(0x9aa0a4), edge = col(0xc9ccca);
- k.push(0, -.31, .05, 0, -.35, 0);   // tip the haft forward and a little down, as a tool carried at the side
+ k.push(0, grip ? 0 : -.31, grip ? 0 : .05, 0, -.35, 0);   // tip the haft forward and a little down, as a tool carried at the side
  if (/bow/.test(id)) {
   // A short hunting bow held upright by the grip: two limbs and a string.
   k.span('oak', [0, -.02, 0], [0, .5, -.06], .016, .011, haft, 6); k.span('oak', [0, -.02, 0], [0, -.52, -.06], .016, .011, haft, 6);
@@ -53,10 +89,12 @@ export function wield(o, id) {
  if (!o) return;
  const w = o.userData.wield;
  id = id || '';
- if (w && w.id === id && (!w.obj || inside(w.obj, o))) return;
- if (w?.obj) {w.obj.parent?.remove(w.obj); w.obj.traverse(m => m.geometry?.dispose())}
+ if (w && w.id === id && (!w.obj || inside(w.obj, o)) && (w.obj?.userData.modelled || !modelled(id))) return;
+ if (w?.obj) {w.obj.parent?.remove(w.obj); w.obj.traverse(m => {if (!m.userData.shared) m.geometry?.dispose()})}
  o.userData.wield = {id, obj: null};
+ o.userData.body?.hold(!!id);
  if (!id) return;
- const hand = fist(o); if (!hand) return;
- const g = model(id); hand.add(g); o.userData.wield.obj = g;
+ // A GLB body holds it on its socket_hand_R grip frame (kit/body.js).
+ const grip = o.userData.body?.socket('hand_R'), hand = grip || fist(o); if (!hand) return;
+ const g = model(id, !!grip); hand.add(g); o.userData.wield.obj = g;
 }

@@ -121,6 +121,9 @@ function legs(R, G, cyc, g, walking) {
 // cues: {channel: bool, guard: bool, ...}; events via strike(o), hurt(o).
 export function figure(o, t, dt, cues = {}) {
  const m = state(o), v = measure(o, m, dt), moving = v > .35;
+ // A GLB body (kit/body.js) plays its clips from the same measured speed and cues.
+ const B = o.userData.body;
+ if (B) {B.drive(m, v, t, dt, cues); return m}
  const G = gait(max(v, .8));
  // Gait blend: legs ease between standing and striding instead of snapping.
  m.g = (m.g ?? 0) + ((moving ? 1 : 0) - (m.g ?? 0)) * min(1, dt * 7);

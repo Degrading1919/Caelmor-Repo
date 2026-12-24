@@ -662,7 +662,7 @@ export function studio(host, {look, L}) {
  let fig = null, yaw = .35, spin = 0, zoom = 0, zoomTo = 0, drag = null, idle = 0;
  const holder = new T.Group(); holder.position.y = .162; root.add(holder);
  function dress(lk) {
-  if (fig) {holder.remove(fig); fig.traverse(o => {if (o.isMesh) o.geometry.dispose()})}
+  if (fig) {holder.remove(fig); fig.traverse(o => {if (o.isMesh && !o.userData.shared) o.geometry.dispose()}); fig.userData.body?.dispose()}
   fig = dressed(lk, L); fig.traverse(o => {if (o.isMesh) o.castShadow = o.receiveShadow = true});
   holder.add(fig); fig.userData.settle?.(20);
  }
@@ -711,7 +711,7 @@ export function studio(host, {look, L}) {
   view(kind) {zoomTo = kind === 'head' ? .7 : kind === 'legs' ? 0 : kind === 'body' ? .18 : zoomTo; idle = 0},
   dispose() {
    cancelAnimationFrame(raf); removeEventListener('resize', onResize);
-   if (fig) fig.traverse(o => {if (o.isMesh) o.geometry.dispose()});
+   if (fig) {fig.traverse(o => {if (o.isMesh && !o.userData.shared) o.geometry.dispose()}); fig.userData.body?.dispose()}
    for (const x of [backM, floorM, floorTex, dustTex, dustM, dustG, floorG, back.geometry]) x.dispose();
    dais.traverse(o => o.geometry?.dispose());
    draw.dispose(); r.dispose(); r.forceContextLoss?.(); el.remove();

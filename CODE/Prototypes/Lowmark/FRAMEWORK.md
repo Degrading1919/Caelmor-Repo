@@ -84,6 +84,7 @@ ones; existing signatures do not change.
 | `water.js` | `stillWater()` flood/pond shader registered with `atmosphere.waters`; `WaterFeed` lamp mirrors and ripple rings; `wetness()` wet-margin weight for `shade()`; `tideBand()`/`tideMesh()` tide marks on walls; `hullRings()` waterlines on boats; `contactFoam()` shader foam only along contact edges (posts, hulls, walls, debris); `wrack()` caught flood debris (split planks, staves, straw) that returns its foam footprint. Lamp mirrors are thin wave-broken streaks, clamped and faded from the lamp foot. |
 | `figure.js` | The shared human (`make`, `human`, `traveller`, `named`): one closed head surface with the nose, brow and chin shaped into it; ears, hair, beards, caps, kerchiefs and hoods fitted to it; hands with a palm, fingers and thumb joined at the wrist; a mantle yoke the cape hangs from; cloth drapes. One shared material; rig part names are what `core/anim.js` and `crowd.js` drive. |
 | `crowd.js` | `bake()` / `bakeZones()` merge posed figures; `dress()` per-figure clothing palettes; `pose()` (sit, ground, kneel, crouch, warm, fold, hold, shoulder, reach, lean, slump, child); `route()` waypoint walkers. |
+| `body.js` | GLB character bodies from `kit/chars/` (see Character pipeline): `preload`, `create(look)`, the per-instance controller (`dress`, `wear`, `equip`, `attach`, `socket`, `drive`). Behind `?body=glb` or `BODY_GLB`; players only. |
 | `trees.js` | `crown`, `roots`, `riverTree`, `log`, `stump`. |
 | `creatures.js` | `creature(id)` small animals (geese and the like). |
 
@@ -186,6 +187,152 @@ nothing in them names a location.
   every frame (phases and residency events around long frames);
   `tools/smoke.mjs --towns` visits every location; `bench.mjs journey` records
   long frames with their phases.
+
+## Character pipeline (`tools/char/`, `kit/body.js`, `kit/chars/`)
+
+Rigged male and female bodies, their clips, and the hair, clothing and armour
+fitted to them. Every body goes through one importer, so a Tripo file, a
+Mixamo-rigged file or the Blender stand-ins all leave as the same contract.
+RuneScape reference: pre-EoC player models are one base body per sex on one
+shared skeleton and animation set; hair, hoods and worn equipment are separate
+models swapped on that body, and recolouring is per region of one model
+(RuneScape Wiki, "Character customisation" and "Equipment"). Caelmor keeps that
+structure with its own bodies, parts and clips.
+
+**Commands** (Blender 5.3, always `-b --factory-startup`):
+
+* `tools/char/build.ps1` imports the Tripo bodies from `.work/char/src`
+  (`caelmor_body_male.glb`, `caelmor_body_female.glb`) into `kit/chars/`, copies
+  their one-hand swing clips into `kit/chars/clips/` and the crew hatchet into
+  `kit/items/`; `-Standins` rebuilds and imports the original Blender stand-ins instead.
+* `blender -b --factory-startup -P tools/char/import_body.py -- <src.glb|fbx> --name <id> --sex m|f`
+  `[--height 1.705] [--map map.json] [--mask auto|vertex|png] [--clips auto|shared|source] [--take spec] [--parts all|none|ids] [--tex 1024] [--compress meshopt|draco|none] [--keep out.blend]`
+  writes `kit/chars/<id>.glb`. `--take` picks source clips by action name:
+  `kind=action[:f0-f1][:loop][:root][:impact=F]` (a source frame range; `loop`
+  finds the most seamless 3 to 6 s loop inside it; `root` keeps root motion, as
+  for a death fall; `impact` is the source frame of the blow). The Tripo set is
+  `idle=idle:loop,walk=walk,run=run,chop=chop:24-120:impact=52,hit=hit_to_body_01,fall=fall:root`.
+* `blender -b --factory-startup -P tools/char/import_item.py -- <src.glb> --id <item id> [--tex 512]`
+  writes a held item to `kit/items/<id>.glb` (origin at the grip, haft along +Y,
+  edge toward -X); add the id to `MODELS` in `core/wield.js`.
+* `tools/char/preview.py <glb> <out.png> [--clip walk --at .3 --parts hood]` and
+  `tools/char/strip.py <glb> <out.png> --clip run --n 8 --view side` render
+  workbench sheets for review. `tools/char/standin.py` makes the stand-in sources.
+
+**Dropping in a Tripo (or any rigged) body.** Export GLB or FBX with the
+skeleton and skin. Run `import_body.py`. It: joins the meshes; maps the bones by
+name (Mixamo `mixamorig:`, `Bip`, `DEF-`, `L_`/`_L`/`Left` sides, Spine/Spine1/2,
+UpLeg/Thigh, Leg/Calf/Shin and so on; fingers and `_end` bones are dropped, unmapped
+bones are kept as `x_<name>`); stops with a list of what it could not map, then
+pass `--map map.json` (`{"caelmor_bone": "source_bone"}`); scales so the crown
+is the Caelmor height (male 1.705 m, female 1.663 m), feet at 0, faces +Z (glTF);
+re-rolls every bone to the rig frames below; adds the sockets; reduces the
+materials to one painted texture (several materials are baked into one) and
+keeps a single material's normal map; builds the tint mask; keeps the source's
+clips (`--take`, or by keyword: idle, walk, run, attack), re-keyed to the new
+bone frames with root motion taken out (the stride is the root's travel per
+cycle), and fills what is missing from the shared clips; adds `grip_R`, a closed
+right fist; fits the parts; exports with EXT_meshopt_compression (decoded by
+the vendored `three/addons/libs/meshopt_decoder.module.js`). What the source
+must have: one humanoid skeleton with hips, spine (one to three bones), neck/head,
+upper arm, forearm and hand, thigh, shin and foot on each side; a skin that
+weights the whole mesh; T-pose or A-pose rest; the face toward the camera
+looking down -Y in Blender or +Z in glTF (the importer also detects a turned
+figure from the arms). The Tripo bodies (13k triangles, 1024 colour and
+normal maps, seven clips, 70 bones with the fingers) come to 1.8 to 1.9 MB.
+
+**Rig (version 1).** `hips` (root) > `spine` > `chest` > `neck` > `head`;
+`chest` > `shoulder_L|R` > `upperarm_*` > `forearm_*` > `hand_*`; `hips` >
+`thigh_*` > `shin_*` > `foot_*` > `toe_*`. `_L` is the figure's left (+X in
+glTF, facing +Z). Bone frames: Y along the bone, Z forward (up for the foot and
+toe), X = Y x Z, so a positive X rotation swings a limb forward on every bone.
+`shoulder`, `neck`, `toe` and a second spine bone are optional.
+
+**Sockets** (bones, so they follow the clips): `socket_head` (crown, for hair
+and helmets), `socket_hand_R` and `socket_hand_L` (the grip), `socket_back`
+(behind the chest: quivers, slung shields), `socket_hips` (belt). `kit/body.js`
+adds frames under them in `kit/figure.js` conventions: `Grip R|L` is
+`core/wield.js`'s fist frame (+y up the forearm, +z forward), so held items
+built for the figure fit unchanged; a `Head` frame on the head bone lets the
+dialogue box frame the speaker's face.
+
+**Tint masks.** `COLOR_0` on the body is a mask, RGBA = skin, top, legs, feet
+(one channel per vertex, blended at seams; all zero keeps the painted colour).
+`--mask vertex` takes the source's colour layer, `--mask <png>` a mask texture,
+and `--mask auto` (the Tripo bodies) reads the painting: each vertex's strongest
+bone allows some slots (head and hands skin, arms skin or top, trunk top or
+skin, thighs legs or top, shins legs or feet, feet feet) and the vertex takes the
+allowed slot whose reference colour (sampled on the face, chest, thighs and
+feet) is nearest its texel; texels far from all of them (belts, eyes, painted
+hair) stay untinted. The extras store `tintBase`, the texture's
+mean linear colour under each channel; at runtime the colour is texel x (look
+colour / tintBase), so the painted shading and detail stay and only the hue
+and value move. Paint the texture in mid, desaturated cloth tones for the best
+range.
+
+**Clips.** Runtime kinds: `idle`, `walk`, `run` (one cycle each; `contactL`
+in the extras is where the left foot lands, so walk and run stay in step),
+`chop` (the work loop, a blow about every 2.5 s while channelling; strikes use
+it when there is no `attack`), `attack`, `hit` (additive), `fall` (defeat,
+played once), `guard` (idle when absent) and `grip_R` (laid over every clip
+while an item is held). Strikes compress the wind-up so the blow (`impact`)
+lands 0.4 s after the host's strike event; moving, they play on the upper body
+only. Further clips need no re-import: `kit/chars/clips/clips.json` maps body
+name (or `*`) and kind to a GLB on the body's source skeleton, such as
+`{"male": {"attack": {"file": "male_swing_1h.glb", "clip": "swing_1h"}}}`
+(optional `impact` 0 to 1, `loop`). `kit/body.js` retargets it at load: each
+mapped bone keeps its world turn from the source rest pose, corrected for the
+importer's turn and scale, measured from the two rests; the blow defaults to
+where the right hand moves fastest. The Tripo swing is the melee `attack`.
+
+The shared clips (`tools/char/clips.py`, original, used by the stand-ins and to fill gaps): `idle` (breathing), `walk`
+(authored at 3 m/s, stride 1.69 m), `run` (5.5 m/s, stride 3.09 m: upright, half
+the cycle airborne, no squat), `attack` (0.5 s one-hand chop, the upper body
+only), `hit` (0.6 s recoil, played additively) and `guard`. They are ports of
+`core/anim.js`'s gait (step length, duty, sweep and lift curves, two-bone leg IK
+with heel lift and toe roll). The runtime advances one phase by speed / stride,
+so the planted foot moves back at exactly the ground speed; walk and run blend
+over 3.6 to 5.2 m/s as in `anim.js`. Strides are in the extras per body.
+
+**Parts.** Each part is a `part_<id>` mesh in the body GLB, hidden until worn.
+Rigid parts (hair) are weighted wholly to their socket's bone; clothing is
+skinned to the same skeleton with weights copied from the body. The extras list
+each part's socket, kind, tint (`hairColour`, `top` or none), the parts it
+hides (the hood hides hair) and the item id that wears it (`hide_jerkin`). To
+add a hairstyle, write a function in `tools/char/parts.py` (`HAIR` table: a
+shell of the scalp offset outward, plus any shapes, on `socket_head`), or model
+it in Blender on a body imported with `--keep`, save it as
+`tools/char/parts/hair_<id>.glb` (weighted or parented to `head`), then re-run
+the importer; add the look id in `kit/body.js` `HAIRS`. To add clothing or armour,
+model it over the imported body (`--keep` saves the .blend), skin it to the
+Caelmor bones (Blender's Data Transfer of vertex groups from `body` works),
+name the mesh `part_<id>` and give the object custom properties (exported as
+node extras) `item` (the item id that wears it), `tint` (`top`, `hairColour` or
+`none`), `hides` (comma list such as `hair_`), `socket` and `kind` as needed,
+save `tools/char/parts/<id>.glb` and re-import: the part is fitted to every body
+it is imported with. Rigid armour (pauldrons, helms) goes on a socket bone.
+
+**Runtime.** `?body=glb` (or `BODY_GLB = true` in `kit/body.js`) dresses this
+player, co-op partners and the creation studio with GLB bodies; NPCs stay
+`kit/figure.js`. `core/app.js` preloads the files during the loading screen; a
+body that is missing or fails keeps the figure. `core/ui/look.js` `figure()`
+and `dress()` make and re-tint them; `core/anim.js` `figure()` measures the
+speed as for the figure and calls `drive()` (crossfaded mixer weights, attack and
+channelled work on the upper body, hurt additive, footstep count for audio);
+`core/wield.js` holds the main-hand item on `Grip R` and closes the fist
+(`hold`), drawing the modelled item from `kit/items/` once it loads (the built
+shape until then, and in the figure's fist too); `core/net.js` wears the
+fitted pieces of this player's view `gear` (`equip`). Geometry and textures are
+shared by every instance (SkeletonUtils clone, `userData.shared`); materials are
+per instance but compile to one program.
+
+**Limits now.** The cape is opt-in on GLB bodies (`look.cape`), so the modelled
+outfit shows. The generated hair shells, hood and jerkin are fitted stand-ins;
+on the Tripo bodies the jerkin reads as a patch over the tunic and should be
+replaced by a modelled piece. Beards are not fitted yet; the GLB
+body has no facial animation (the dialogue mouth is the figure's). Peers wear
+only their main-hand item (the snapshot carries no other gear). Bodies are not
+outlined on hover (the outline shader does not skin).
 
 ## In-game viewer (`tools/eye.mjs`, `tools/eye-mcp.mjs`)
 
