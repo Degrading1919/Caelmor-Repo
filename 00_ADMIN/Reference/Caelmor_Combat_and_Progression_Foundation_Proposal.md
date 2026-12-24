@@ -457,7 +457,7 @@ General: preserve legitimate environmental leashes without letting players explo
 
 ## 11. Later Director rulings (24 December 2026)
 
-- **Quest XP (amends D7's player-chosen destination):** each quest defines its rewards; there is no manual "Quest XP to" selection. A quest's general combat XP is distributed by the disciplines actually used in its qualifying encounters, so no quest requires a particular discipline (12/24 playthrough notes, confirmed 14:43 UTC).
+- **Quest XP (amends D6's player-chosen combat destination):** each quest defines its rewards; there is no manual "Quest XP to" selection. A quest's general combat XP is distributed by the disciplines actually used in its qualifying encounters, so no quest requires a particular discipline (12/24 playthrough notes, confirmed 14:43 UTC).
 - **Landing deposit chest (amends D8 and section 4's "none during the tutorial"):** the tutorial teaches the deposit chest. It returns items only during the tutorial; afterwards it is deposit-only (14:43 UTC).
 - **Training boars:** kept as naturally situated wildlife away from the Brookhollow road (14:43 UTC).
 - **The Landing after The True Line:** the post-tutorial Whisperflow content (ME01, ME08, Act I and MQ2 lines) stays at the Landing rather than waiting for MQ12; the tutorial itself remains non-repeatable (14:43 UTC).
