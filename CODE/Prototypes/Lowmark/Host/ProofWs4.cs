@@ -74,7 +74,9 @@ static partial class Host
         Ok(Step()=="walk"&&view?["lessons"]?["arrow"]?["target"]?.GetValue<string>()=="arrival","after the camera comes walking, with an arrow to the arrival");
         Drive(L,"",false);   // Arrive: walk down to the Landing
         Settle();
-        Ok(p.Game.Has("arrived")&&Step()=="talk","walking down to the Landing completes the walk lesson; talking comes next");
+        Ok(p.Game.Has("arrived")&&Step()=="run"&&view?["lessons"]?["orbs"]?.AsArray().Any(o=>o!.GetValue<string>()=="run")==true,"walking down to the Landing completes the walk lesson; running comes next and reveals the run orb (WS5)");
+        Op(L,"run","",1);Settle();
+        Ok(Step()=="talk","running learned, talking comes next");
         // Conditional dialogue before talk: nothing yet. Talk to both sides.
         Drive(L,"hear_river hear_order settle",false);Settle();
         Ok(Step()=="journal"&&Tabs().Contains("quests")&&view?["lessons"]?["flash"]?.GetValue<string>()=="quests","the Quest tab appears and flashes when the journal is taught");
@@ -117,9 +119,7 @@ static partial class Host
         Drive(L,"maelin_after",false);Settle();
         Ok(Step()=="prove","then the proof for Hollis");
         Drive(L,"proof_notches proof_walk close_crossing",false);Settle();
-        Ok(Step()=="run"&&view?["lessons"]?["orbs"]?.AsArray().Any(o=>o!.GetValue<string>()=="run")==true,"the river rising reveals the run orb");
-        Op(L,"run","",1);Settle();
-        Ok(Step()=="carry","running learned, moving the camp follows");
+        Ok(Step()=="carry","after the proof, moving the camp follows");
         Drive(L,"lift1 deliver1 lift2 deliver2 lift3",false);Settle();
         Ok(Step()=="boar",$"the boar in the grain takes over the hint (step {Step()}, boar {p.CanFight(Array.FindIndex(Data.enemies,e=>e.id=="boar"))}, dead {p.Game.Has("boar_dead")})");
         Drive(L,"deliver3 trunk_lift trunk_set !boar",false);Settle();
@@ -157,7 +157,7 @@ static partial class Host
         for(int i=0;i<400&&p.OnFerry;i++)Frame(true);Settle();
         Ok(!p.InCrossingLocation(ferry)&&p.Dist(ferry.Far.x,ferry.Far.z)<.5f&&p.Crossed.Contains(ferry.id),$"the crossing ends on the far bank ({p.X:F1},{p.Z:F1})");
         Ok(view?["lessons"]?["teaching"]?.GetValue<bool>()==false&&Tabs().Length==6&&Step()==null,"after the crossing the Landing lessons are over and every tab is open");
-        Ok(stepsSeen.SequenceEqual(new[]{"camera","walk","talk","journal","examine","inspect","trail","inventory","stance","fight","clear","skills","equip","gather","seat","prove","run","carry","boar","uphill","harvest","firewood","cook","eat","choose","night","bank","cross"}),
+        Ok(stepsSeen.SequenceEqual(new[]{"camera","walk","run","talk","journal","examine","inspect","trail","inventory","stance","fight","clear","skills","equip","gather","seat","prove","carry","boar","uphill","harvest","firewood","cook","eat","choose","night","bank","cross"}),
             "every instruction step was reached, in order: "+string.Join(" > ",stepsSeen));
         Ok(flashes.SequenceEqual(new[]{"quests","inventory","combat","skills","equipment"}),"tabs were revealed one at a time, in teaching order: "+string.Join(", ",flashes));
         // ---- 2. The Landing is closed afterwards -------------------------------

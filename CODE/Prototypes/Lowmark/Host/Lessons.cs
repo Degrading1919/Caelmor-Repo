@@ -12,11 +12,11 @@ static class Lessons
 {
     public sealed class Amount{public string id="";public int count=1;}
     public sealed class Cond{
-        public string? quest,stageFrom,stageTo,bankAvailable,crossed;
+        public string? quest,stageFrom,stageTo,bankAvailable,crossed,carrying;
         [JsonPropertyName("event")] public string? ev;
         public string[]? flags,none,any,worn;public Amount[]? items;public bool? healthFull;public Cond[]? anyOf;
     }
-    public sealed class Arrow{public string? target,tab,orb,bank,crossing;public string[]? unless;}
+    public sealed class Arrow{public string? target,tab,orb,bank,crossing;public string[]? unless;public Cond? when;}
     public sealed class Count{public string? label;public string[] flags=Array.Empty<string>();}
     public sealed class Reveal{public string[]? tabs,orbs;}
     public sealed class Step{public string id="",title="",text="";public Cond when=new(),done=new();public Cond? until,quiet;public Count? progress;public Arrow[]? arrow;public Reveal? reveal;public bool optional;}
@@ -119,6 +119,8 @@ sealed partial class Resident
         if(c.bankAvailable!=null&&!(D.banks?.FirstOrDefault(b=>b.id==c.bankAvailable) is {} bk&&BankAvailable(bk)))return false;
         if(c.healthFull==true&&g.Health<g.MaxHealth)return false;
         if(c.crossed!=null&&!Crossed.Contains(c.crossed))return false;
+        // WS5: a carried load. "*" any load, "-" empty hands, otherwise that load.
+        if(c.carrying!=null&&!(c.carrying=="*"?g.Carry.Length>0:c.carrying=="-"?g.Carry.Length==0:g.Carry==c.carrying))return false;
         if(c.anyOf!=null&&!c.anyOf.Any(x=>Holds(x,quest)))return false;
         return true;
     }
@@ -142,6 +144,8 @@ sealed partial class Resident
         }
         return null;
     }
+    // WS5: still on the tutorial quest (aggressive creatures leave such a player alone, lessons on or off).
+    public bool Learning=>Data.tutorial is {} tu&&!Game.Has(tu.completeFlag);
     public bool TutorialActive=>Lessons.Sets.FirstOrDefault(s=>s.tutorial) is {} t&&!LessonsOff&&!Finished(t);
     bool Finished(Lessons.Set s)=>s.steps.All(st=>LessonDone.Contains(s.id+"."+st.id));
     public string? CurrentStep=>Lessons.Sets.Select(s=>Current(s) is {} c?s.id+"."+c.step.id:null).FirstOrDefault(x=>x!=null);
@@ -257,13 +261,21 @@ sealed partial class Resident
         var id=D.targets[target].id;
         foreach(var s in Lessons.Sets)foreach(var r in s.reminders??Array.Empty<Lessons.Reminder>())
             if(r.target==id&&Holds(r.when,s.quest))return r.text;
+        // WS5: anyone on a quest's page with nothing authored points at what comes next,
+        // so a player who skipped the lessons is never left without a lead.
+        if(D.targets[target].kind!="npc"||Here==null)return null;
+        foreach(var qid in Here.Quests){
+            int q=Quest(qid);if(q<0||!Game.QuestAvailable(q))continue;int st=Game.Stage(q);
+            if(st<=0||st>=D.quests[q].stages.Length)continue;
+            return D.targets[target].name.Split(' ')[0]+": "+D.quests[q].stages[st].objective+" That's where you're needed.";
+        }
         return null;
     }
     void Remind(){
         if(Talking<0){remindShown=-1;return;}
         if(Moving||remindShown==Talking||Topics(Talking).Any())return;
         var at=Game.CurrentTargetPosition(Talking);if(Dist(at.X,at.Z)>2.3f)return;
-        var text=Reminder(Talking);if(text==null)return;
+        var text=Reminder(Talking);if(text==null){remindShown=Talking;Notice=D.targets[Talking].name+" has nothing to say to you right now.";return;}
         var lines=Presentation.Lines(text,-1);if(lines==null)return;
         remindShown=Talking;var first=lines.FirstOrDefault(l=>l.who!="")??lines[0];
         say=new{n=++sayN,first.who,first.name,first.head,lines};
@@ -295,17 +307,49 @@ sealed partial class Resident
             arrow=ArrowFor(st);
             break;
         }
+        // WS5: with the lessons off, a step's counter still shows (Carried 2 / 4), with no panel or arrow.
+        object? track=null;
+        object? goal=null;
+        if(tut!=null&&LessonsOff&&!Finished(tut)){
+            // Client-only lessons (camera, journal, tabs) are never learned with the lessons off,
+            // so they are passed over: the counter and the flag follow the first open step
+            // that is about the world.
+            static bool ClientOnly(Lessons.Cond? d)=>d?.ev is {} e&&(e is "camera" or "zoom" or "minimap" or "journal"||e.StartsWith("tab:"));
+            foreach(var st in tut.steps){
+                if(LessonDone.Contains(tut.id+"."+st.id)||ClientOnly(st.done)||!Holds(st.when,tut.quest)||Holds(st.done,tut.quest))continue;
+                if(track==null&&goal==null&&st.progress is {} pg)track=new{st.title,pg.label,done=pg.flags.Count(Game.Has),of=pg.flags.Length};
+                if(goal==null&&ArrowFor(st,true) is {} g)goal=g;
+                if(goal!=null)break;
+            }
+        }
         var cross=CrossAsk!=null&&Lessons.Crossings.FirstOrDefault(c=>c.id==CrossAsk) is {} ca&&ca.outbound.warning is {} w?new{ca.id,w.title,w.text,w.confirm,w.cancel}:null;
         v["lessons"]=new{
             tabs=Lessons.AllTabs.Where(tabs.Contains).ToArray(),orbs=Lessons.AllOrbs.Where(orbs.Contains).ToArray(),flash,
             teaching,step=quiet?null:step,arrow=quiet?null:arrow,quiet,
             skip=teaching&&tut!.skip is {} sk?new{sk.title,sk.text,sk.confirm,sk.cancel,sk.offer}:null,
             fell=teaching&&nowTick<fellUntil&&tut!.death is {} dp?new{dp.title,dp.text}:null,
-            cross,ferry=OnFerry};
+            cross,ferry=OnFerry,track,goal};
+        v["carry"]=CarryView();
     }
-    object? ArrowFor(Lessons.Step st){
+    // WS5: what a carried load is and where it goes, and the loads waiting to be lifted
+    // (offered lift actions), so the client can show the load, mark the drop zone and
+    // highlight each load. Read from the content's lift and deliver actions; names no quest.
+    object? CarryView(){
+        var g=Game;var lifts=new List<object>();object? drop=null;string? load=null;
+        for(int i=0;i<D.actions.Length;i++){
+            var a=D.actions[i];if(a.kind!="lift"&&a.kind!="deliver")continue;
+            if(!Offered(i))continue;int ti=Index(a.target);var p=g.CurrentTargetPosition(ti);
+            if(a.kind=="lift"&&g.Carry.Length==0)lifts.Add(new{target=a.target,key=a.id,label=a.label,x=MathF.Round(p.X,2),z=MathF.Round(p.Z,2)});
+            if(a.kind=="deliver"&&g.Carry.Length>0&&a.requiresCarry==g.Carry){drop=new{target=a.target,key=a.id,label=a.label,name=D.targets[ti].name,x=MathF.Round(p.X,2),z=MathF.Round(p.Z,2)};load=a.label.StartsWith("Set down ")?a.label[9..]:a.label;}
+        }
+        if(g.Carry.Length==0&&lifts.Count==0)return null;
+        return new{id=g.Carry,load,drop,lifts};
+    }
+    object? ArrowFor(Lessons.Step st,bool world=false){
         foreach(var a in st.arrow??Array.Empty<Lessons.Arrow>()){
+            if(world&&(a.tab!=null||a.orb!=null))continue;
             if(a.unless!=null&&a.unless.Any(Game.Has))continue;
+            if(a.when!=null&&!Holds(a.when,null))continue;
             if(a.tab!=null)return new{tab=a.tab};
             if(a.orb!=null)return new{orb=a.orb};
             if(a.target!=null){int ti=Index(a.target);if(ti<0||!Placed(a.target)||!Game.TargetVisible(ti))continue;var p=Game.CurrentTargetPosition(ti);if(Wander.Roams(ti)){var h=Wander.Home(ti);p=new GameplayPoint(h.x,h.z);}return new{target=a.target,x=MathF.Round(p.X,2),z=MathF.Round(p.Z,2)};}

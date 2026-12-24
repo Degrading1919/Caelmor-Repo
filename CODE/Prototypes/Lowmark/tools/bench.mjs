@@ -8,7 +8,7 @@
 // Usage: node tools/bench.mjs <outDir> views|journey|soak [--gpus high-performance,low-power]
 //        [--sizes 1280x720,1920x1080,2560x1440] [--minutes 30] [--bots 30] [--simple]
 // The player is test identity ...b003 (The True Line done), seeded on the bench run.
-import {launch, open, renderer, walk, settle, sleep, cookie, PORT} from './harness.mjs';
+import {launch, open, renderer, walk, cross, settle, sleep, cookie, PORT} from './harness.mjs';
 import {mkdirSync, writeFileSync, readFileSync, existsSync} from 'node:fs';
 const argv = process.argv.slice(2), out = argv[0] || '.work/bench', mode = argv[1] || 'views';
 const opt = (k, d) => {const i = argv.indexOf(k); return i >= 0 ? argv[i + 1] : d};
@@ -24,7 +24,7 @@ const route = id => W.routes.find(r => r.id === id).line;
 const every = (line, step) => line.filter((_, i) => i % step === step - 1);
 const gate = (id, g) => W.locations.find(l => l.id === id).gates[g];
 // Journey legs toward Greyharrow; the return is the reverse.
-const LEGS = [['landing', 2, -4], ['slip', 4, 6.4], ['ferry', 4, 25.6],
+const LEGS = [['landing', 2, -4], ['slip', 4, 6.4], ['ferry', 'cross'],   // the crossing is played (cross op), not walked
  ...every(route('brookhollow_to_landing').slice().reverse(), 14).map((p, i) => ['road A' + i, ...p]),
  ['brookhollow west', ...gate('brookhollow', 'west')], ['high street', ...at('brookhollow', 0, 3)], ['brookhollow east', ...gate('brookhollow', 'east')],
  ...every(route('brookhollow_to_greyharrow'), 30).map((p, i) => ['road B' + i, ...p]),
@@ -66,7 +66,7 @@ async function journey(page, label) {
  await page.evaluate(START); await sleep(500); await page.evaluate(TAKE);
  for (const [name, x, z] of legs) {
   const s = Date.now();
-  try {await walk(page, x, z, 240000)} catch (e) {rows.push({leg: name, failed: String(e).slice(0, 120)}); break}
+  try {if (x === 'cross') await cross(page); else await walk(page, x, z, 240000)} catch (e) {rows.push({leg: name, failed: String(e).slice(0, 120)}); break}
   rows.push({leg: name, seconds: (Date.now() - s) / 1000, ...(await page.evaluate(TAKE))});
  }
  const all = rows.filter(r => r.frames);

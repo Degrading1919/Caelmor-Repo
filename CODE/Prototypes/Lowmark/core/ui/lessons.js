@@ -18,6 +18,7 @@ const css = `
 #lesson .opt{margin:.35rem 0 0;font:italic .8rem Georgia,serif;color:#5b4326}
 #lesson .bar{position:absolute;left:0;right:0;bottom:0;height:3px;background:#00000014}#lesson .bar em{display:block;height:100%;background:#a8802f}
 #lesson.fell .ttl{color:#7a1f10}
+#lesson.compact{width:auto;min-width:15rem;padding:.4rem .8rem .5rem}#lesson.compact .ttl{font-size:.95rem}
 #lesson.pop{animation:lpop .45s ease-out}
 @keyframes lpop{from{transform:translateY(.6rem);opacity:.2}}
 #larrow{position:absolute;left:0;top:0;width:2.1rem;height:2.6rem;margin:-2.6rem 0 0 -1.05rem;pointer-events:none;z-index:6;filter:drop-shadow(0 2px 2px #000a)}
@@ -60,7 +61,9 @@ export function lessons(o) {
   modalShow('skip', ls.skip, () => send('lessons', '', 0));
  };
  function render() {
-  const s = ls?.step, fell = ls?.fell;
+  const fell = ls?.fell, tk = ls?.track;
+  // Lessons off (WS5): a compact counter only (no text, no skip), e.g. "Moving the camp · Carried 2 / 4".
+  const s = ls?.step || (tk ? {id: 'track:' + tk.title, title: tk.title, text: '', count: {label: tk.label, done: tk.done, of: tk.of}, compact: true} : null);
   const show = !hidden && (fell || s);
   panel.hidden = !show;
   if (!show) {shownKey = ''; return}
@@ -75,7 +78,8 @@ export function lessons(o) {
    panel.querySelector('.track').hidden = true; panel.querySelector('.opt').hidden = true; panel.querySelector('.skip').hidden = true;
    panel.querySelector('.bar em').style.width = '0';
   } else {
-   panel.querySelector('.cap').textContent = s.name + ' · ' + (s.optional ? 'Optional' : 'Step ' + s.n + ' of ' + s.of);
+   panel.classList.toggle('compact', !!s.compact);
+   panel.querySelector('.cap').textContent = s.compact ? 'Your task' : s.name + ' · ' + (s.optional ? 'Optional' : 'Step ' + s.n + ' of ' + s.of);
    panel.querySelector('.ttl').textContent = s.title;
    panel.querySelector('.txt').textContent = s.text;
    const tr = panel.querySelector('.track');
@@ -83,8 +87,9 @@ export function lessons(o) {
    if (s.count) {tr.querySelector('em').style.width = (100 * s.count.done / Math.max(1, s.count.of)).toFixed(0) + '%'; tr.querySelector('span').textContent = (s.count.label || 'Done') + ' ' + s.count.done + ' / ' + s.count.of}
    const op = panel.querySelector('.opt');
    op.hidden = !(s.optional && s.next); if (s.next) op.textContent = 'You can leave this and carry on to \u201c' + s.next + '\u201d.';
-   panel.querySelector('.skip').hidden = !ls.skip;
-   panel.querySelector('.bar em').style.width = (100 * s.done / Math.max(1, s.of)).toFixed(0) + '%';
+   panel.querySelector('.skip').hidden = !ls.skip || s.compact;
+   panel.querySelector('.txt').hidden = !s.text;
+   panel.querySelector('.bar em').style.width = s.compact ? '0' : (100 * s.done / Math.max(1, s.of)).toFixed(0) + '%';
   }
   if (fresh) {panel.classList.remove('pop'); void panel.offsetWidth; panel.classList.add('pop'); audio?.cue('click')}
  }
@@ -115,15 +120,16 @@ export function lessons(o) {
    else if (a && a.x != null) {
     at = project(a.x, seatAt(a.x, a.z) + (a.h ? a.h + .35 : 2.2), a.z);
     // Off screen or under the side panel and minimap: the minimap arrow leads instead.
-    const side = tabRect('#side'), map = tabRect('#mapbox');
+    const side = tabRect('#side'), map = tabRect('#mapbox'), chat = tabRect('#chat');
     const under = r => r && at && at[0] > r.left - 20 && at[0] < r.right + 20 && at[1] > r.top - 40 && at[1] < r.bottom + 20;
-    if (at && (at[0] < 24 || at[1] < 48 || at[0] > innerWidth - 24 || at[1] > innerHeight - 12 || under(side) || under(map) || under(panel.getBoundingClientRect()))) at = null;
+    if (at && (at[0] < 24 || at[1] < 48 || at[0] > innerWidth - 24 || at[1] > innerHeight - 12 || under(side) || under(map) || under(chat) || under(panel.getBoundingClientRect()))) at = null;
    }
    arrow.hidden = !at;
    if (at) arrow.style.transform = 'translate(' + at[0].toFixed(1) + 'px,' + at[1].toFixed(1) + 'px)';
   },
   // Minimap marker: the step's thing in the world.
-  get hint() {const a = hidden ? null : ls?.arrow; return a && a.x != null ? {x: a.x, z: a.z} : null}
+  // With the lessons off the host still sends the step's place (`goal`): the minimap flags it.
+  get hint() {const a = hidden ? null : ls?.arrow || ls?.goal; return a && a.x != null ? {x: a.x, z: a.z, flag: !ls?.arrow} : null}
  };
  void esc;
  return api;

@@ -14,7 +14,7 @@ import {landingProps, heroPost} from './props.js';
 import {Walker} from '../../kit/crowd.js';
 import {figure as stride} from '../../core/anim.js';
 
-const {abs, max, min, hypot, sin, PI} = Math;
+const {abs, max, min, hypot, sin, cos, PI} = Math;
 const PANEL = {x: 123, z0: -98, z1: 98, blend: 24};
 const outside = (x, z) => {const dx = abs(x) - PANEL.x, dz = max(PANEL.z0 - z, z - PANEL.z1); return dx <= 0 && dz <= 0 ? 0 : hypot(max(0, dx), max(0, dz))};
 const onFerry = (x, z) => abs(x - 4) < 1.5 && z > 5.7 && z < 24.8;
@@ -80,7 +80,7 @@ export default function whisperflow(ctx) {
    m.onBeforeCompile = (s, rr) => {
     prepare.call(m, s, rr); s.uniforms.clipDistance = clip;
     s.fragmentShader = 'uniform float clipDistance;\n' + s.fragmentShader.replace('#include <clipping_planes_fragment>', `#include <clipping_planes_fragment>
-    if(clipDistance>0. && (vViewPosition.z<clipDistance*.61 || (length(vViewPosition.xy)<1.65 && vViewPosition.z<clipDistance-.42)))discard;`);
+    if(clipDistance>0. && (vViewPosition.z<clipDistance*.61 || (length(vViewPosition.xy)<1.8 && vViewPosition.z<clipDistance-.12)))discard;`);
    };
   }
   for (const i of [...Object.keys(DISTRICT), ...BYSTANDERS]) district.actors[i].visible = false;
@@ -111,8 +111,20 @@ export default function whisperflow(ctx) {
   // Hero true post (WS3): kit marker post seated on the stone.
   marker.add(...heroPost().children);
   marker.visible = false; panel.add(marker);
-  rise = new T.Mesh(new T.CylinderGeometry(1.35, 1.48, .07, 32), new T.MeshStandardMaterial({transparent: true, opacity: .6, color: 0x89c4c0}));
+  // The river reading its mark (WS5): river water welling up over the stone in
+  // the Landing's own water shader, with rings spreading from the post.
+  rise = new T.Group(); rise.name = 'River reading its mark';
+  const well = new T.Mesh(new T.CircleGeometry(1.7, 40).rotateX(-PI / 2), ctx.water(.45)); well.renderOrder = 2; rise.add(well);
+  rise.userData.rings = [0, 1, 2].map(i => {const m = new T.Mesh(new T.RingGeometry(.92, 1, 48).rotateX(-PI / 2), new T.MeshBasicMaterial({color: 0xe8f2ee, transparent: true, opacity: .5, depthWrite: false})); m.position.y = .015; rise.add(m); return m});
   rise.visible = false; panel.add(rise);
+  // The shallows at the old footing (WS5): a sheet of still river water over the
+  // silt where the crawlers stir, so "wade into the shallows" reads as water.
+  // The shallows (WS5): a ragged pool of still river water centred on the old
+  // footing, about the reach of the wade (2.3 m), so standing in it is wading in.
+  const shallow = new T.Shape();
+  for (let i = 0; i < 18; i++) {const a = i / 18 * PI * 2, r = 2.5 + .45 * sin(i * 2.7) + .25 * sin(i * 5.1); const u = cos(a) * r, v = sin(a) * r * .85; i ? shallow.lineTo(u, v) : shallow.moveTo(u, v)}
+  const sheet = new T.Mesh(new T.ShapeGeometry(shallow, 4).rotateX(-PI / 2), ctx.water(.55));
+  sheet.position.set(46, H(46, -.8) + .06, -.8); sheet.name = 'Footing shallows'; sheet.renderOrder = 1; panel.add(sheet);
   // Floors the pointer can land on: the panel terrain plus a plane over the ferry steps.
   const steps = new T.Mesh(new T.PlaneGeometry(3.4, 9).rotateX(-PI / 2), new T.MeshBasicMaterial({visible: false}));
   steps.position.set(4, .54, 4.5); panel.add(steps); floors.push(steps);
@@ -142,6 +154,8 @@ export default function whisperflow(ctx) {
   ownsWater: (x, z) => outside(x, z) <= 0,
   wild: (x, z) => outside(x, z) > 0,
   climate: 'landing', reach: 70,
+  // Quest consequences shown in the world: the weathered post is gone once picked up.
+  present(flags) {if (props?.oldPost) props.oldPost.visible = !flags.has('post_found')},
   haze: (x, z) => 1 - smooth(0, 70, outside(x, z) + max(0, z - 22)),
   actor(a) {
    const i = Object.entries(DISTRICT).find(([, id]) => id === a.id || id === 'maelin' && a.id === 'maelin_return')?.[0];
@@ -169,7 +183,11 @@ export default function whisperflow(ctx) {
    const post = st?.near?.find(a => a.id === 'true_post');
    marker.visible = !!post; if (post) marker.position.set(post.x, world.seat(post.x, post.z), post.z);
    rise.visible = (st?.me?.rise || 0) > 0;
-   if (rise.visible) rise.position.set(46, world.seat(46, -.8) + sin(PI * st.me.rise / 100), -.8);
+   if (rise.visible) {
+    const k = st.me.rise / 100;
+    rise.position.set(46, world.seat(46, -.8) + .04 + .25 * sin(PI * k), -.8); rise.scale.setScalar(.6 + .5 * sin(PI * k));
+    rise.userData.rings.forEach((m, i) => {const a = (t * .55 + i / 3) % 1; m.scale.setScalar(.6 + 1.8 * a); m.material.opacity = .55 * (1 - a)});
+   }
    void focus; void dt;
   },
   // Pull the lens in at exterior walls and cut away the roof when walking inside.
@@ -183,9 +201,12 @@ export default function whisperflow(ctx) {
     let limit = 1;
     for (let n = 1; n <= 25; n++) {
      const u = n * .04, x = a + (cam.position.x - a) * u, z = e + (cam.position.z - e) * u;
-     if (abs(x - X) < w - .12 && abs(z - Z) < L - .15 && b + (cam.position.y - b) * u < house.position.y + 5.45) {limit = max(.23, u - .046); break}
+     if (abs(x - X) < w - .12 && abs(z - Z) < L - .15 && b + (cam.position.y - b) * u < house.position.y + 5.45) {limit = u - .046; break}
     }
-    if (limit < 1) cam.position.lerp(focus, 1 - limit);
+    // WS5: a gentle, limited pull-in (never closer than 60%); a house still in the way
+    // has its roof cut away instead of the camera diving into the timber.
+    if (limit < .6) for (const part of house.children) if (part.userData.high) part.visible = false;
+    if (limit < 1) cam.position.lerp(focus, 1 - max(.6, limit));
    }
   },
   // Cutscene hook (core/cutscene.js): the crossing played as a scene, no walking on

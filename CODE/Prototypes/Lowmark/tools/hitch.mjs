@@ -17,6 +17,8 @@ const F = Object.fromEntries(W.locations.map(l => [l.id, l.frame]));
 const at = (id, u, v) => {const f = F[id], a = f.angle; return [f.origin[0] + u * Math.cos(a) - v * Math.sin(a), f.origin[1] + u * Math.sin(a) + v * Math.cos(a)]};
 const route = id => W.routes.find(r => r.id === id).line;
 const gate = (id, g) => W.locations.find(l => l.id === id).gates[g];
+// The camera glides the ferry lane (the crossing scene's path): this drive is a
+// client-side ghost for streaming, not a host walk, so the shut lane does not apply.
 const PATH = [[2, -4], [4, 6.4], [4, 25.6], ...route('brookhollow_to_landing').slice().reverse(),
  gate('brookhollow', 'west'), at('brookhollow', 0, 3), gate('brookhollow', 'east'), ...route('brookhollow_to_greyharrow'),
  gate('greyharrow', 'road'), at('greyharrow', 0, 22)];

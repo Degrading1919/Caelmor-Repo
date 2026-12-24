@@ -52,20 +52,24 @@ static partial class Host
     }
     static void Op(Link l,string op,string key,float x=0,float z=0){int d=l.Denied;l.Receive(world,new(++seq+l.Ack,op,key,x,z));Frame(true);if(l.Denied>d){l.Denied=d;throw new Exception($"{op} {key} refused: {l.P.Notice}");}}
     static bool Wait(Func<bool> until,int ticks){for(int t=0;t<ticks&&!until();t++)Frame(true);return until();}
-    // Repeatable training: cut timber, fight the wild boar, harvest it, cook the meat, eat when low.
-    static void Grind(Link l,int kills,Build b){
-        var p=l.P;int wb=Array.FindIndex(Data.enemies,e=>e.id=="wild_boar");
+    // Repeatable training: cut timber, fight a respawning boar, harvest it, cook the meat, eat when low.
+    // WS5: the provisional verge training spot on the Brookhollow road (PROVISIONAL.md).
+    const string TrainBoar="verge_boar1";
+    static void Grind(Link l,int kills,Build b,string boar=TrainBoar){
+        var p=l.P;int wb=Array.FindIndex(Data.enemies,e=>e.id==boar);
         int act(string id)=>Array.FindIndex(Data.actions,a=>a.id==id);
+        // Only work done on this side of the river: the ferry lane is shut to walking.
+        bool here(string id)=>act(id) is int i&&i>=0&&Content.Owner.TryGetValue(Data.actions[i].target,out var loc)&&loc==World.At(p.X,p.Z);
         for(int k=0;k<kills;k++){
-            if(p.Offered(act("timber_cut")))Drive(l,"timber_cut",false);
+            if(here("timber_cut")&&p.Offered(act("timber_cut")))Drive(l,"timber_cut",false);
             if(!Wait(()=>p.CanFight(wb),600))continue;
             var sp=Encounters.Spawn(wb);if(p.Dist(sp.x,sp.z)>20)Walk(l,Nav.Nearest(sp.x+3,sp.z+3).x,Nav.Nearest(sp.x+3,sp.z+3).z);
             int deaths=Resident.Deaths;
             // Another player (earlier proofs share the world) may hold the boar: wait and try the next spawn.
-            try{Drive(l,"!wild_boar",false);}catch(Exception){l.Denied=0;GrindSkips++;for(int t=0;t<100;t++)Frame(true);}
+            try{Drive(l,"!"+boar,false);}catch(Exception){l.Denied=0;GrindSkips++;for(int t=0;t<100;t++)Frame(true);}
             if(Resident.Deaths>deaths)RecoverPack(l);
-            if(p.Offered(act("wild_boar_harvest")))Drive(l,"wild_boar_harvest",false);
-            if(p.Offered(act("cook_meat")))Drive(l,"cook_meat",false);
+            if(p.Offered(act(boar+"_harvest")))Drive(l,boar+"_harvest",false);
+            if(here("cook_meat")&&p.Offered(act("cook_meat")))Drive(l,"cook_meat",false);
             EatIfLow(l);
         }
     }
@@ -100,14 +104,11 @@ static partial class Host
         Walk(l,Gate("greyharrow","road").x,Gate("greyharrow","road").z);
         Play(l,BankWalk);
         r.Levels["The Bank Walk"]=Lv(p);
-        // Back to the Landing's wild boar to train. WS4: the Landing closes behind the player after The
-        // True Line, and its wild boar is still the prototype's only respawning enemy, so the proof stands
-        // in for a training ground that is not built yet by setting the character back at the Landing.
+        // Train on the Brookhollow road verge (WS5 provisional training spot): the Landing closes
+        // behind the player after The True Line, so the proof no longer sets the character back there.
         Walk(l,Gate("brookhollow","west").x,Gate("brookhollow","west").z);
-        p.HostProofReturn(Lessons.Crossings[0]);
-        var camp=Data.targets[Index("camp")];Walk(l,camp.x,camp.z);
         Grind(l,b.Grind,b);
-        r.Levels[$"after {b.Grind} wild boar"]=Lv(p);
+        r.Levels[$"after {b.Grind} verge boar"]=Lv(p);
         r.LevelUps=p.LevelLog.Skip(lv0).Select(e=>$"{e.tick-t0}:{e.skill} {e.level}").ToList();
         r.Deaths=Resident.Deaths-d0;r.Retries=Retries-r0;r.Ticks=world.Tick-t0;
         // Tutorial checks on this run's own log.
@@ -158,7 +159,7 @@ static partial class Host
         }
         // ---- 3. Encounter table and balance ----
         report.AppendLine("ENCOUNTERS (family | build | won/lost/leashed | time to kill s from first swing | damage taken (% of max HP) | worst damage | HP left %)");
-        string Fam(string id)=>id=="wild_boar"?"Wild boar (repeatable)":Data.targets[Index(Data.enemies.First(e=>e.id==id).target)].name;
+        string Fam(string id)=>id=="wild_boar"?"Wild boar (repeatable)":id.StartsWith("verge_boar")?"Verge boar (repeatable, provisional)":Data.targets[Index(Data.enemies.First(e=>e.id==id).target)].name;
         var byFam=Encounters.Fights.GroupBy(f=>Fam(f.r.Enemy)).OrderBy(g=>g.Key);
         double Ttk(Encounters.FightRecord r)=>(r.End-(r.FirstSwing>=0?r.FirstSwing:r.Start))/10.0;
         string line(IEnumerable<(Resident p,Encounters.FightRecord r)> fs){var w=fs.Where(f=>f.r.Won).ToList();var all=fs.ToList();

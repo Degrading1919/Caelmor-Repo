@@ -159,10 +159,13 @@ export function creature(o, t, dt, cues = {}) {
  if (!m.base) m.base = {scale: o.scale.clone(), rz: o.rotation.z};
  const forms = o.children.filter(c => c.isMesh);
  if (m.defeat >= 0) {
-  const d = min(1, (t - m.defeat) / 1.1);
+  // Falls on its side, lies there for half a minute (WS5: a kill left nothing behind), then sinks away.
+  // A corpse with a harvest left on it (m.keep, set from the host's view) does not sink.
+  if (m.keep) m.defeat = Math.max(m.defeat, t - 29);
+  const d = min(1, (t - m.defeat) / .9), sink = Math.max(0, min(1, (t - m.defeat - 30) / 1.5));
   m.fallY ??= o.position.y;
-  o.rotation.z = m.base.rz + ease(d) * PI * .5; o.position.y = m.fallY - .35 * ease((d - .4) / .6);
-  if (d >= 1) o.visible = false;
+  o.rotation.z = m.base.rz + ease(d) * PI * .5; o.position.y = m.fallY - .05 * ease(d) - .4 * ease(sink);
+  if (sink >= 1) o.visible = false;
   return m;
  }
  const wind = cues.wind > 0 ? 1 : 0;

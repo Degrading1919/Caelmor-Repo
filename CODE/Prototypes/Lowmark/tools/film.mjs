@@ -5,7 +5,7 @@
 //            doing the same steps, so the jam fight is shared (test host,
 //            identities ...b002 filmed and ...b004 on the socket)
 // Usage: TRIAL_RUN=bench node tools/film.mjs journey | TRIAL_RUN=test node tools/film.mjs bankwalk
-import {launch, cookie, walk, sleep, URL, PORT} from './harness.mjs';
+import {launch, cookie, walk, cross, sleep, URL, PORT} from './harness.mjs';
 import {mkdirSync, renameSync, readFileSync} from 'node:fs';
 const which = process.argv[2] || 'journey', dir = '.work/film';
 mkdirSync(dir, {recursive: true});
@@ -20,12 +20,15 @@ const id = which === 'journey' ? '0000000000000000000000000000b003' : '000000000
 await context.addCookies([{name: 'lowmark', value: cookie(id), domain: '127.0.0.1', path: '/', httpOnly: true, sameSite: 'Strict'}]);
 const page = await context.newPage();
 const errors = []; page.on('pageerror', e => errors.push(String(e)));
-await page.goto(URL);
+await page.goto(URL + '?auto');
 await page.waitForFunction(() => window.ready && window.lab?.live?.state?.me?.ready, null, {timeout: 180000});
 await sleep(3000);
 const idle = () => page.waitForFunction(() => {const p = window.lab.live.state.me; return !p.moving && !(p.wait > 0)}, null, {timeout: 180000, polling: 200});
 if (which === 'journey') {
- const legs = [[2, -4], [4, 6.4], [4, 25.6], ...every(line('brookhollow_to_landing').slice().reverse(), 10),
+ // The ferry lane is shut to walking (WS4): the crossing is played with the cross op.
+ for (const [x, z] of [[2, -4], [4, 6.4]]) await walk(page, x, z, 300000);
+ await cross(page);
+ const legs = [...every(line('brookhollow_to_landing').slice().reverse(), 10),
   gate('brookhollow', 'west'), at('brookhollow', -40, 4), at('brookhollow', 0, 3), gate('brookhollow', 'east'),
   ...every(line('brookhollow_to_greyharrow'), 20), gate('greyharrow', 'road'), at('greyharrow', -40, 35), at('greyharrow', 0, 22)];
  for (const [x, z] of legs) await walk(page, x, z, 300000);

@@ -32,9 +32,13 @@ import * as anim from './anim.js';
 import {figure, dress, catalogue} from './ui/look.js';
 import {setFocus} from '../kit/figure.js';
 import {Mesher} from '../kit/mesher.js';
-import {chest, bundle, table, crate} from '../kit/props.js';
+import {chest, bundle, table, crate, grainSack, slatCrate} from '../kit/props.js';
 
 const max = Math.max, TICK = .1, DELAY = .14;
+// Pick cylinders by kind: [radius m, height m]. Generous, so a moving person or
+// a small object is easy to click (WS5 playtest).
+const PICK = {npc: [.6, 1.95], keeper: [.6, 1.95], enemy: [.85, 1.2], flock: [.7, 1], post: [.55, 1.9], tree: [1.1, 2.4], cart: [1.7, 1.9],
+ camp: [2.6, .7], fire: [1.1, 1.1], mark: [.9, .7], stone: [1, 1.1], bank: [1.1, 1.6], pack: [.75, .9], ferry: [2, 1.8], thing: [.8, 1.3]};
 // Ops that leave the camera where it is (interface changes, not orders to move).
 const QUIET = new Set(['save', 'sprint', 'run', 'retaliate', 'examine', 'slot', 'profile', 'equip', 'unequip', 'stance', 'questskill', 'deposit', 'withdraw', 'closebank', 'eat']);
 const clock = () => performance.now() / 1000;
@@ -111,8 +115,19 @@ export function connect(ctx) {
   const m = {n: ++seq, op, key, x, z}; if (a) m.a = a;
   const msg = JSON.stringify(m); socket.send(msg); sent += msg.length; return seq;
  }
- const cargo = new T.Mesh(new T.SphereGeometry(.29, 12, 9), new T.MeshStandardMaterial({color: 0xb9975c}));
- cargo.scale.set(.9, 1.45, .75); cargo.position.set(0, 1.18, -.31); cargo.visible = false; cargo.userData.keep = true; player.add(cargo);
+ // The carried load (WS5): a tied grain sack over the shoulder, a chest or a
+ // slat crate held in front, chosen by the content's carry id.
+ const cargo = new T.Group(); cargo.visible = false; cargo.userData.keep = true; player.add(cargo);
+ const loads = {};
+ {
+  const k = new Mesher(901); k.push(0, 1.02, -.24, 0, -.35, 1.35); grainSack(k, {s: .9, mark: true}); k.pop();
+  loads.sack = k.build('Carried sack');
+  const c = new Mesher(902); c.push(0, .62, .34, 0, .08, 0); c.push(0, 0, 0, 0, 0, 0); chest(c, 0, -.28, 0, 0); c.pop(); c.pop();
+  loads.chest = c.build('Carried trunk'); loads.chest.scale.setScalar(.72);
+  const b = new Mesher(903); slatCrate(b, 0, .62, .36, 0); loads.crate = b.build('Carried crate');
+  for (const g of Object.values(loads)) {g.visible = false; g.traverse(m => {if (m.isMesh) m.castShadow = true}); cargo.add(g)}
+ }
+ const loadKind = id => /trunk|chest/i.test(id) ? 'chest' : /crate|slat/i.test(id) ? 'crate' : 'sack';
  // An owned actor belongs to a location group; after the location is dropped
  // and rebuilt the old object is detached, so ask the location again.
  const attached = o => {for (let p = o; p; p = p.parent) if (p === scene) return true; return false};
@@ -138,7 +153,8 @@ export function connect(ctx) {
  }
  const enemyOf = id => near.find(a => a.id === id && a.kind === 'enemy');
  function update() {
-  cargo.visible = !!j.carry;
+  cargo.visible = !!j.carry; if (j.carry) {const kind = loadKind(j.carry); for (const [n, g] of Object.entries(loads)) g.visible = n === kind}
+  for (const o of actors.values()) if (o?.userData.motion) o.userData.motion.keep = false;   // set again below for corpses still listed
   // Owned actors (a location's authored poses) only hide when their target is near but absent.
   for (const o of actors.values()) if (o && (!o.userData.owned || o.position.distanceTo(player.position) < 22) && !(o.userData.motion?.defeat >= 0)) o.visible = false;
   for (const a of near) {
@@ -153,7 +169,9 @@ export function connect(ctx) {
    }
    o = actors.get(a.id);
    if (o) {
-    if (o.userData.motion?.defeat >= 0) anim.revive(o);
+    // WS5: a corpse with a harvest left on it (host `dead`) lies where it fell until taken.
+    if (a.dead) {if (!(o.userData.motion?.defeat >= 0)) anim.defeat(o, now - 1); o.userData.motion.keep = true}
+    else if (o.userData.motion?.defeat >= 0) anim.revive(o);
     o.visible = true;
    }
   }
@@ -366,6 +384,9 @@ export function connect(ctx) {
    return out;
   },
   // Things under the cursor: everything in view with an option, and other players.
+  // Each has a pick cylinder (radius r, height) at its presented position: a
+  // figure where it is drawn now, a roaming person where the host has them,
+  // never a stale post. Creatures that are not drawn (falling, not built) are left out.
   pickables() {
    const out = [];
    if (!j) return out;
@@ -373,12 +394,15 @@ export function connect(ctx) {
     if (a.kind === 'area' || a.kind === 'recovery') continue;
     const enemy = a.kind === 'enemy', opts = options(a);
     if (!opts.length) continue;
-    const o = actors.get(a.id), x = o?.visible && !o.userData.owned ? o.position.x : a.x, z = o?.visible && !o.userData.owned ? o.position.z : a.z;
-    out.push({a, id: a.id, x, z, enemy, kind: a.kind, name: a.name, lvl: a.lvl ?? cat?.targets?.[a.id]?.lvl, opts, height: enemy ? 1.1 : a.kind === 'npc' || a.kind === 'keeper' ? 1.85 : a.kind === 'pack' ? .8 : a.kind === 'bank' ? 1.5 : a.kind === 'ferry' ? 1.7 : 1.2});
+    const o = actors.get(a.id), drawn = o && o.visible && !o.userData.owned && attached(o);
+    if ((enemy || a.kind === 'flock') && o && !o.userData.owned && (!o.visible || o.userData.motion?.defeat >= 0 && !a.dead)) continue;
+    const p = drawn ? o.position : walkers.get(a.id) || live.get(a.id) || a;
+    const [r, height] = PICK[a.kind] || PICK.thing;
+    out.push({a, id: a.id, x: p.x, z: p.z, enemy, kind: a.kind, name: a.name, lvl: a.lvl ?? cat?.targets?.[a.id]?.lvl, opts, height, r: cat?.targets?.[a.id]?.pick || r});
    }
    for (const p of peers.values()) if (p.o?.visible) {
     const nm = names.get(p.key) || 'Traveller';
-    out.push({a: {id: 'peer ' + p.key, name: nm, kind: 'peer'}, id: 'peer ' + p.key, x: p.o.position.x, z: p.o.position.z, kind: 'peer', name: nm, opts: [{o: 'Examine', op: 'examine-local', key: 'peer ' + p.key}], height: 1.85, peer: true});
+    out.push({a: {id: 'peer ' + p.key, name: nm, kind: 'peer'}, id: 'peer ' + p.key, x: p.o.position.x, z: p.o.position.z, kind: 'peer', name: nm, opts: [{o: 'Examine', op: 'examine-local', key: 'peer ' + p.key}], height: 1.9, r: .5, peer: true});
    }
    return out;
   },

@@ -224,7 +224,9 @@ static class Encounters
                 s.Health=Math.Max(0,s.Health-s.Damage);s.Damage=0;
                 if(s.Health==0){
                     Kills++;if(Log)Close(k=>k.i==i,tick,true);
-                    foreach(var p in all)if(Active(p,i)&&(s.Contributors.Contains(p)&&p.Dist(s.X,s.Z)<=s.Max+12||p.Dist(s.SX,s.SZ)<=s.Max||p.Dist(s.X,s.Z)<=def.leash+1)){if(p.Game.SharedKill(i))SharedCredits++;}
+                    var credited=all.Where(p=>Active(p,i)&&(s.Contributors.Contains(p)&&p.Dist(s.X,s.Z)<=s.Max+12||p.Dist(s.SX,s.SZ)<=s.Max||p.Dist(s.X,s.Z)<=def.leash+1)).ToList();
+                    // WS5: "defeated together" only when more than one player shares the kill.
+                    foreach(var p in credited){if(p.Game.SharedKill(i,credited.Count>1))SharedCredits++;}
                     s.Respawn=def.respawn>0?def.respawn:QuestReturn;s.Target=null;s.Windup=0;s.Contributors.Clear();s.Mode=Mode.Idle;s.Path.Clear();
                     Publish(i,ti);continue;
                 }
@@ -242,7 +244,8 @@ static class Encounters
                 foreach(var p in all){
                     if(!Active(p,i)||!Territory(def,p.X,p.Z)||p.Game.PendingRespawn)continue;
                     bool attacker=s.Contributors.Contains(p)&&p.Fighting==i;
-                    bool threat=s.Role!=Role.Passive&&p.Dist(s.SX,s.SZ)<=s.Threat;
+                    // WS5: aggressive creatures never start a fight with a player still learning the Landing (tutorial not complete).
+                    bool threat=s.Role!=Role.Passive&&!(s.Role==Role.Aggressive&&p.Learning)&&p.Dist(s.SX,s.SZ)<=s.Threat;
                     if(!attacker&&!threat)continue;
                     float d=p.Dist(s.X,s.Z)-(attacker?100:0);
                     if(d<best){best=d;pick=p;}
@@ -381,14 +384,14 @@ namespace Caelmor.Runtime.Gameplay
         }
         // Credit a shared defeat this player helped with. Returns true when the
         // player had not already registered the kill themselves this tick.
-        public bool SharedKill(int i){
+        public bool SharedKill(int i,bool together=true){
             GameplayContent.Need(draft!=null,"shared_kill_outside_tick");
             var e=draft.data.enemies[i];var def=content.enemies[i];
             if(e.health==0&&draft.flags.Contains(def.killFlag))return false;
             e.health=0;e.windup=0;e.loot=!string.IsNullOrEmpty(def.lootAction);e.respawn=def.respawn;draft.flags.Add(def.killFlag);
             if(draft.attack==i)draft.attack=-1;
             var name=content.targets.First(t=>t.id==def.target).name;
-            draftFeedback=name+" defeated together.";
+            draftFeedback=together?name+" defeated together.":"You defeat the "+name+".";
             for(int q=0;q<content.quests.Length;q++){
                 var qd=content.quests[q];var qp=draft.data.quests[q];
                 if(!qd.all.All(draft.flags.Contains))continue;

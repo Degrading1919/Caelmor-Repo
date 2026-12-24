@@ -47,8 +47,12 @@ export function feedback({scene, cam, seat, hud}) {
  // This player's recovery pack (after a death): a slow gold ring on the ground
  // and a bundle glyph bobbing above it (the minimap marks it too).
  const packRing = ringMesh(.5, .62, 0xf2c25a, .85, 21), packDot = ringMesh(0, .5, 0xf2c25a, .18, 21);
+ // Carrying (WS5): the drop zone for the load in hand, a broad gold ring with a
+ // soft fill, and a ring under each load waiting to be lifted.
+ const dropRing = ringMesh(.9, 1, 0xf2c25a, .9, 21), dropFill = ringMesh(0, .9, 0xf2c25a, .16, 21);
+ const liftRings = [0, 1, 2, 3].map(() => ringMesh(.86, 1, 0xf2dc8a, .8, 21));
  const group = new T.Group(); group.name = 'Feedback'; scene.add(group);
- for (const m of [dest, destDot, hover, reach, wind, windEdge, packRing, packDot]) group.add(m);
+ for (const m of [dest, destDot, hover, reach, wind, windEdge, packRing, packDot, dropRing, dropFill, ...liftRings]) group.add(m);
  // Hit splats: a fixed pool; up to four on one combatant at once, laid out
  // centre, above, lower left, lower right; each shows for 1.2 s and rides on
  // the combatant as it moves.
@@ -61,7 +65,9 @@ export function feedback({scene, cam, seat, hud}) {
  const sparks = Array.from({length: 36}, () => {const e = document.createElement('i'); e.className = 'fxk'; layer.append(e); return {e, a: 0, v: 0, c: 0}});
  let fireAt = -9;
  const packTag = document.createElement('div'); packTag.className = 'fxpack'; packTag.innerHTML = '<svg viewBox="0 0 32 32"><path fill="#d9a64e" stroke="#140e09" stroke-width="1.6" d="M9 12c2-5 12-5 14 0 4 3 5 12 1 15H8c-4-3-3-12 1-15z"/><path fill="none" stroke="#5a3a1c" stroke-width="2" d="M9 12c4 3 10 3 14 0M16 6v8"/><circle cx="16" cy="6" r="2.2" fill="#f3dc9a" stroke="#140e09"/></svg>'; layer.append(packTag);
- let pack = null;
+ let pack = null, carrying = null;
+ const dropTag = document.createElement('div'); dropTag.className = 'fxdrop'; layer.append(dropTag);
+ css.textContent += '.fxdrop{position:absolute;transform:translate(-50%,-100%);font:clamp(13px,1.45vh,17px) Georgia,serif;color:#ffe39a;text-shadow:0 1px 3px #000,0 0 6px #000;display:none;white-space:nowrap;text-align:center}';
  let next = 0, destAt = -9, hurtAt = -9, now = 0;
  const v = new T.Vector3();
  const toScreen = (x, y, z) => {v.set(x, y, z).project(cam); return v.z < 1 && v.z > -1 ? [(v.x + 1) * innerWidth / 2, (1 - v.y) * innerHeight / 2] : null};
@@ -95,6 +101,8 @@ export function feedback({scene, cam, seat, hud}) {
    if (target) {hover.material.color.set(target.enemy ? 0xff7a5c : 0xf3cf86); hover.visible = true} else hover.visible = false;
   },
   hovered: null,
+  // Carry view from the host (Host/Lessons.cs CarryView): {id, load, drop: {x, z, label}, lifts: [{x, z, label}]} or null.
+  carry(c) {carrying = c || null},
   // Per frame. s: {me, moving, sprint, speed, channel: {label, frac} | null, threat: {x, z, wind, frac} | null}
   update(t, dt, s) {
    now = t;
@@ -105,7 +113,23 @@ export function feedback({scene, cam, seat, hud}) {
     if (!s.moving && age > .5 && hypot(s.me.x - dest.position.x, s.me.z - dest.position.z) < 1.2 || age > 90) api.clearDestination();
    }
    const h = api.hovered;
-   if (h) {const y = seat(h.x, h.z) + .06; hover.position.set(h.x, y, h.z); hover.scale.setScalar(h.enemy ? 1.35 : 1 + .04 * sin(t * 6))}
+   if (h) {const y = seat(h.x, h.z) + .06; hover.position.set(h.x, y, h.z); hover.scale.setScalar(max(h.enemy ? 1.35 : .9, (h.r || .6) / .62) * (1 + .04 * sin(t * 6)))}
+   // Drop zone and loads to lift.
+   const cz = carrying, dz = cz?.id && cz.drop;
+   dropRing.visible = dropFill.visible = !!dz;
+   if (dz) {
+    const y = seat(dz.x, dz.z) + .07, R = 2.2 * (1 + .05 * sin(t * 3));
+    dropRing.position.set(dz.x, y, dz.z); dropFill.position.set(dz.x, y, dz.z); dropRing.scale.setScalar(R); dropFill.scale.setScalar(R);
+    dropRing.material.opacity = .65 + .3 * sin(t * 3);
+    const at = toScreen(dz.x, y + 1.1, dz.z);
+    dropTag.style.display = at ? 'block' : 'none';
+    if (at) {dropTag.style.left = at[0] + 'px'; dropTag.style.top = at[1] + 'px'; const tx = 'Set down ' + (cz.load || 'the load') + ' here'; if (dropTag.textContent !== tx) dropTag.textContent = tx}
+   } else dropTag.style.display = 'none';
+   liftRings.forEach((m, i) => {
+    const l = !cz?.id && cz?.lifts?.[i];
+    m.visible = !!l;
+    if (l) {m.position.set(l.x, seat(l.x, l.z) + .07, l.z); m.scale.setScalar(1.35 + .08 * sin(t * 4 + i)); m.material.opacity = .55 + .3 * sin(t * 4 + i)}
+   });
    // Enemy reach ring and windup telegraph: the fill grows to the reach edge as
    // the strike approaches; the edge pulses faster.
    const q = s.threat;

@@ -108,7 +108,7 @@ table.bonus td{text-align:center;color:#d8c9a8;padding:.1rem .3rem;background:#f
 #chat{position:absolute;left:.6rem;bottom:.6rem;width:min(33rem,42vw);height:9.2rem;pointer-events:auto;display:flex;flex-direction:column}
 #chat .log{flex:1;overflow:auto;padding:.45rem .7rem .2rem;font:.86rem/1.32 Georgia,serif;scrollbar-width:thin;scrollbar-color:#8c7047 #0000;
  background:linear-gradient(#0000,#0000),linear-gradient(180deg,#e4d3acd0,#d8c497c4);color:#2a1f13;text-shadow:none;border-radius:2px 2px 0 0;box-shadow:inset 0 0 12px #6d55305e}
-#chat .log p{margin:0 0 .08rem}#chat .log .game{color:#2a1f13}#chat .log .quest{color:#7a1f10}#chat .log .warn{color:#8c2a12}#chat .log .ex{color:#1d3d57}#chat .log .lvl{color:#235c12}
+#chat .log p{margin:0 0 .08rem}#chat .log .game{color:#2a1f13}#chat .log .quest{color:#7a1f10}#chat .log .warn{color:#8c2a12}#chat .log .ex{color:#1d3d57}#chat .log .lvl{color:#235c12}#chat .log .say{color:#22307a}
 #chat .bar{display:flex;gap:2px;padding:3px 3px 2px;font:.7rem system-ui}
 #chat .bar span{padding:.18rem .7rem;border-radius:2px;background:linear-gradient(#4c3f2d,#2a241b);color:var(--ink);border:1px solid #6d5636}
 #chat .bar em{margin-left:auto;font-style:normal;color:var(--mute);padding:.2rem .4rem}
@@ -149,7 +149,7 @@ table.bonus td{text-align:center;color:#d8c9a8;padding:.1rem .3rem;background:#f
 .win > header button{position:absolute;right:.45rem;top:.45rem;width:1.9rem;height:1.9rem;border-radius:50%;border:1px solid #c7a065;background:#5a2a1c;color:#f3e4c2;cursor:pointer;font:700 .9rem system-ui;padding:0}
 .win .page{margin:.7rem;padding:1rem 1.6rem 1.2rem;overflow:auto;font:1rem/1.5 Georgia,serif;text-align:center}
 .win .page h4{font:600 .66rem system-ui;letter-spacing:.2em;text-transform:uppercase;color:#6b4a26;margin:1rem 0 .3rem}
-.win .page p{margin:.25rem 0}.win .page s{color:#7d6a4f}.win .page .ok{color:#2f6a1c}.win .page .no{color:#8e2414}
+.win .page p{margin:.25rem 0}.win .page .intro{font-style:italic;color:#4a3a24}.win .page .now{font-weight:600;color:#2a1f13}.win .page s{color:#7d6a4f}.win .page .ok{color:#2f6a1c}.win .page .no{color:#8e2414}
 .win .page .done{font:700 1.05rem Georgia;color:#7a1f10;margin-top:.8rem}
 .win .page ul{list-style:none;margin:0;padding:0}
 .win .page .qpt{font:700 1rem Georgia;color:#7a1f10}.win .page small{font:.74rem system-ui;color:#6b5a40}.win .page .qtot{margin-top:.7rem;font:.86rem system-ui;color:#4a3a22}

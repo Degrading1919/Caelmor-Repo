@@ -1542,6 +1542,28 @@
       "examine": "A furrow boar. It roots up whole field edges."
     },
     {
+      "id": "verge_boar1",
+      "name": "Furrow Boar",
+      "kind": "enemy",
+      "x": 11,
+      "z": 2,
+      "all": [],
+      "none": [],
+      "nodeInstanceId": 1010,
+      "examine": "A furrow boar rooting along the road verge."
+    },
+    {
+      "id": "verge_boar2",
+      "name": "Furrow Boar",
+      "kind": "enemy",
+      "x": 11,
+      "z": 2,
+      "all": [],
+      "none": [],
+      "nodeInstanceId": 1011,
+      "examine": "A furrow boar rooting along the road verge."
+    },
+    {
       "id": "wreck1",
       "name": "Silt Swimmer",
       "kind": "enemy",
@@ -4319,6 +4341,82 @@
       "maxStage": -1,
       "all": [
         "wild_boar_dead"
+      ],
+      "none": [],
+      "any": [],
+      "anyCount": 0,
+      "once": "",
+      "ticks": 50,
+      "cooldown": 0,
+      "tool": "",
+      "inputs": [],
+      "outputs": [
+        {
+          "id": "game_meat",
+          "count": 1
+        }
+      ],
+      "flags": [],
+      "skill": "hunting",
+      "xp": 450,
+      "carry": "",
+      "requiresCarry": "",
+      "removeItems": [],
+      "conditionalOutputs": [],
+      "tagInputs": [],
+      "flock": "",
+      "flockOperation": "",
+      "counterEffects": []
+    },
+    {
+      "id": "verge_boar1_harvest",
+      "target": "verge_boar1",
+      "label": "Harvest game meat",
+      "text": "Game meat harvested.",
+      "kind": "gather",
+      "quest": "",
+      "minStage": 0,
+      "maxStage": -1,
+      "all": [
+        "verge_boar1_dead"
+      ],
+      "none": [],
+      "any": [],
+      "anyCount": 0,
+      "once": "",
+      "ticks": 50,
+      "cooldown": 0,
+      "tool": "",
+      "inputs": [],
+      "outputs": [
+        {
+          "id": "game_meat",
+          "count": 1
+        }
+      ],
+      "flags": [],
+      "skill": "hunting",
+      "xp": 450,
+      "carry": "",
+      "requiresCarry": "",
+      "removeItems": [],
+      "conditionalOutputs": [],
+      "tagInputs": [],
+      "flock": "",
+      "flockOperation": "",
+      "counterEffects": []
+    },
+    {
+      "id": "verge_boar2_harvest",
+      "target": "verge_boar2",
+      "label": "Harvest game meat",
+      "text": "Game meat harvested.",
+      "kind": "gather",
+      "quest": "",
+      "minStage": 0,
+      "maxStage": -1,
+      "all": [
+        "verge_boar2_dead"
       ],
       "none": [],
       "any": [],
@@ -7788,7 +7886,8 @@
       "id": "silt2",
       "target": "silt2",
       "all": [
-        "shallows_entered"
+        "shallows_entered",
+        "silt1_dead"
       ],
       "none": [
         "silt_clear"
@@ -7823,7 +7922,8 @@
       "id": "silt3",
       "target": "silt3",
       "all": [
-        "shallows_entered"
+        "shallows_entered",
+        "silt2_dead"
       ],
       "none": [
         "silt_clear"
@@ -7858,7 +7958,8 @@
       "id": "leech",
       "target": "leech",
       "all": [
-        "shallows_entered"
+        "shallows_entered",
+        "silt3_dead"
       ],
       "none": [
         "silt_clear"
@@ -8023,6 +8124,78 @@
       "killFlag": "wild_boar_dead",
       "respawn": 300,
       "lootAction": "wild_boar_harvest",
+      "boundaryTarget": "",
+      "boundaryRadius": 0,
+      "stats": {
+        "level": 5,
+        "vitality": 20,
+        "maxHit": 4,
+        "attackTicks": 45,
+        "style": "melee",
+        "defence": {
+          "melee": 8,
+          "ranged": 8,
+          "magic": 8
+        }
+      },
+      "behaviour": {
+        "role": "passive",
+        "roamHalfSize": 4,
+        "threatRadius": 0,
+        "maxRange": 14,
+        "unreachableTicks": 30
+      }
+    },
+    {
+      "id": "verge_boar1",
+      "target": "verge_boar1",
+      "all": [],
+      "none": [],
+      "health": 150,
+      "damage": 6,
+      "windup": 15,
+      "cooldown": 30,
+      "range": 1.8,
+      "leash": 4,
+      "killFlag": "verge_boar1_dead",
+      "respawn": 300,
+      "lootAction": "verge_boar1_harvest",
+      "boundaryTarget": "",
+      "boundaryRadius": 0,
+      "stats": {
+        "level": 5,
+        "vitality": 20,
+        "maxHit": 4,
+        "attackTicks": 45,
+        "style": "melee",
+        "defence": {
+          "melee": 8,
+          "ranged": 8,
+          "magic": 8
+        }
+      },
+      "behaviour": {
+        "role": "passive",
+        "roamHalfSize": 4,
+        "threatRadius": 0,
+        "maxRange": 14,
+        "unreachableTicks": 30
+      }
+    },
+    {
+      "id": "verge_boar2",
+      "target": "verge_boar2",
+      "all": [],
+      "none": [],
+      "health": 150,
+      "damage": 6,
+      "windup": 15,
+      "cooldown": 30,
+      "range": 1.8,
+      "leash": 4,
+      "killFlag": "verge_boar2_dead",
+      "respawn": 300,
+      "lootAction": "verge_boar2_harvest",
       "boundaryTarget": "",
       "boundaryRadius": 0,
       "stats": {
@@ -8641,7 +8814,7 @@
       ],
       "skip": {
         "title": "Skip the lessons?",
-        "text": "The Landing teaches the controls step by step: walking, talking, your pack, fighting, skills, your journal and running. If you know your way round a game like this, you can turn the lessons off. All tabs appear at once and the arrows stop. The True Line itself stays: it is your first quest, and the people here are still waiting.",
+        "text": "The Landing teaches the controls step by step: walking, talking, your pack, fighting, skills, your journal and running. If you know your way round a game like this, you can turn the lessons off. All tabs appear at once, the instruction panel and the yellow arrows stop, and a small flag on the map marks your next goal. The True Line itself stays: it is your first quest, and the people here are still waiting.",
         "confirm": "Skip the lessons",
         "cancel": "Keep the lessons",
         "offer": "New to the vale? The lessons on the left will walk you through. Played before?"
@@ -8683,6 +8856,29 @@
             }
           ],
           "source": "Caelmor_Lowmark_Quest_The_True_Line.md \u00a76 Beat 0"
+        },
+        {
+          "id": "run",
+          "title": "Running",
+          "text": "You can run as well as walk. Click the run orb beside the map to run, and click it again to walk; holding Shift runs too. Running uses the energy shown on the orb, and it comes back while you walk or stand.",
+          "when": {
+            "stageFrom": "S01_hear_both",
+            "stageTo": "S01_hear_both"
+          },
+          "done": {
+            "event": "run"
+          },
+          "reveal": {
+            "orbs": [
+              "run"
+            ]
+          },
+          "arrow": [
+            {
+              "orb": "run"
+            }
+          ],
+          "source": "Phase 1.3 \u00a71 run energy, approved 23 Dec 2026; WS5 playtest: taught right after walking"
         },
         {
           "id": "talk",
@@ -8858,7 +9054,7 @@
         {
           "id": "fight",
           "title": "Fighting",
-          "text": "Wade into the shallows at the old footing. Click a creature to attack it. When the water ripples towards you, step aside. If you fall while you learn the Landing you lose nothing: you wake by the fire with everything you carry.",
+          "text": "Wade into the shallows at the old footing. A silt crawler stirs there: click it to attack. Others follow one at a time. When the water ripples towards you, step aside. If you fall while you learn the Landing you lose nothing: you wake by the fire with everything you carry.",
           "when": {
             "stageFrom": "S04_clear_footing",
             "stageTo": "S04_clear_footing"
@@ -8993,7 +9189,7 @@
         {
           "id": "seat",
           "title": "Setting the post",
-          "text": "Take the stem back to the old footing. Cut the notch, then seat the post on the stone.",
+          "text": "Take the stem back to the old footing. Cut the notch, then seat the post on the stone. Watch the river, then ask Maelin what you saw.",
           "when": {
             "stageFrom": "S06_seat_post",
             "stageTo": "S06_seat_post"
@@ -9008,7 +9204,7 @@
               "discovery"
             ],
             "none": [
-              "river_read"
+              "discovery_finished"
             ]
           },
           "arrow": [
@@ -9045,29 +9241,6 @@
           "source": "Caelmor_Lowmark_Quest_The_True_Line.md \u00a76 Beat 7"
         },
         {
-          "id": "run",
-          "title": "Running",
-          "text": "The river is rising. Click the run orb beside the map to run. Running uses energy, shown on the orb; it comes back while you walk or stand.",
-          "when": {
-            "stageFrom": "S08_high_ground",
-            "stageTo": "S08_high_ground"
-          },
-          "done": {
-            "event": "run"
-          },
-          "reveal": {
-            "orbs": [
-              "run"
-            ]
-          },
-          "arrow": [
-            {
-              "orb": "run"
-            }
-          ],
-          "source": "Phase 1.3 \u00a71 run energy, approved 23 Dec 2026"
-        },
-        {
           "id": "boar",
           "title": "The furrow boar",
           "text": "A furrow boar is in the grain. Draw it off and fight it. When it paws the ground and lowers its head, step out of its line.",
@@ -9093,7 +9266,7 @@
         {
           "id": "carry",
           "title": "Moving the camp",
-          "text": "Carry Wynn's three grain sacks and Nan's trunk up to the high landing. Click a load to lift it, then click the high landing to set it down.",
+          "text": "Carry Wynn's three grain sacks and Nan's trunk up to the high landing. Click the sacks on Wynn's cart, or Nan's trunk, to lift a load. Carry it up the road to the marked ground by the high landing fire and click there to set it down.",
           "when": {
             "stageFrom": "S08_high_ground",
             "stageTo": "S08_high_ground"
@@ -9118,9 +9291,9 @@
           "arrow": [
             {
               "target": "camp",
-              "unless": [
-                "sack1_done"
-              ]
+              "when": {
+                "carrying": "*"
+              }
             },
             {
               "target": "grain",
@@ -9133,9 +9306,6 @@
               "unless": [
                 "trunk_done"
               ]
-            },
-            {
-              "target": "camp"
             }
           ],
           "source": "Caelmor_Lowmark_Quest_The_True_Line.md \u00a76 Beat 8"
@@ -9468,6 +9638,18 @@
           },
           "text": "Wynn: Mind that one, it's split. No, the other. Fine, it's both.",
           "source": "Caelmor_Lowmark_The_True_Line_Cast_and_Dialogue.md D8 first sack"
+        },
+        {
+          "target": "nan",
+          "when": {
+            "stageFrom": "S08_high_ground",
+            "stageTo": "S08_high_ground",
+            "none": [
+              "trunk_done"
+            ]
+          },
+          "text": "Nan: My trunk wants carrying up to the high landing, dear. By the fire. Mind the plates.",
+          "source": "WS5 playtest: narrative proposal, Nan's established voice (D8)"
         },
         {
           "target": "maelin_camp",

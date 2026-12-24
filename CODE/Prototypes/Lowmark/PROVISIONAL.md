@@ -119,3 +119,27 @@ The instruction steps, reminder lines, cutscene captions and crossing texts are 
 | The Landing's access entries: MQ12 Beat 4 (live once that quest exists), ME01, ME08 and the Act I barks (reserved, need content and a Director ruling) | `crossings[0].access` | Default closed. ME01, ME08 and the barks are written as "after MQ1", which would reopen the Landing right after the tutorial: **Director ruling needed** |
 | Optional steps (hunting, firewood, cooking, eating, the deposit chest) can be passed by carrying on | `instructions[0].steps[].optional` | Soft guidance, as Tutorial Island's lessons recommend |
 | Arrival and the crossing scenes need a character (profile); automated runs without `?ui` skip creation and so skip scenes | `Host/Lessons.cs LessonTick` | Proof drives the profile itself |
+
+## WS5 first-time playtest fixes (provisional, 24 December 2026)
+
+RuneScape reference (pre-EoC): Tutorial Island's hint arrow moving from object to object, the quest journal (done steps struck through, the current step plain), the chatbox echo of spoken lines, single-target first fights, and the run orb taught early. Translated, not copied. Sources noted in `research/onboarding_ws4.md`.
+
+| Choice | Where | Note |
+| --- | --- | --- |
+| Pick cylinders per kind: NPC 0.6 x 1.95 m, enemy 0.85 x 1.2 m, post 0.55 x 1.9 m, cart 1.7 x 1.9 m, camp 2.6 x 0.7 m and others | `core/net.js PICK` | Chosen by eye. They move with the drawn figure |
+| Footing creatures come one at a time (silt2 after silt1, silt3 after silt2, leech after silt3) | `LowmarkGameplay.json targets[].all` | The first fight is a single fair opponent |
+| Aggressive enemies do not engage a player who is still in the tutorial | `Host/Encounters.cs` (`Learning`) | They still fight back when attacked |
+| The carry step points at the next load, then at the camp drop zone (ring, pulsing fill, "Set down" label) | `instructions` carry step `arrow[].when`, `core/feedback.js carry` | Drop zone radius 2.2 m |
+| Escape stops a channel or fight but keeps a carried load; no "You stop" line | `Host/Resident.cs Intent` type 4 | |
+| With lessons off: a compact "Your task" tracker and a minimap quest flag at the current target | `Host/Lessons.cs LessonView`, `core/ui/lessons.js`, `core/ui/minimap.js` | |
+| A person with no authored reminder names the current objective | `Host/Lessons.cs` reminder fallback | Generic line built from the stage objective |
+| Solo kills read "You defeat the X."; geese and other creatures lie for 30 s, then sink away | `Host/Encounters.cs SharedKill`, `core/anim.js` | |
+| Run is taught right after walking | `instructions` run step | The 60 s refill (`RegenPerTick` 100/600) is unchanged |
+| Camera pull-in never closer than 60% (55% in the towns); it eases in fast and out slowly; a house in the way loses its roof; trunks near the line of sight fade | `locations/*/location.js lens`, `core/app.js`, `core/verge.js` | |
+| The weathered post disappears once picked up; the new yellow post stands at its target; the shallows at the footing are drawn as water; the river's reading is a welling of water with rings | `locations/whisperflow/` | `present: post_found` |
+| **Training spot**: two respawning furrow boars (`verge_boar1`, `verge_boar2`, respawn 300 ticks, passive, harvestable) on the Brookhollow road verge about 50 m from the far slip | `LowmarkGameplay.json` (ids starting `verge_boar`), `locations/brookhollow/layout.py` points | Coordinator call, easily removed: delete those ids and the two layout points. The foundation proof trains here instead of returning to the Landing |
+| A labelled enter action (for example "Wade into the shallows") is offered as a walk-there option on the target | `Host/Resident.cs Options` (`op="move"`), `core/app.js` | The session still triggers the action on arrival within 2.3 m |
+| A defeated enemy that can still be harvested stays listed (`dead`), lies in place and stays pickable | `Host/Resident.cs Nearby`, `core/net.js`, `core/anim.js` | It sinks once nothing is left to do |
+| With lessons off, the tracker and flag skip steps whose completion is client-only (camera, zoom, minimap, journal, tabs) | `Host/Lessons.cs LessonView` | Otherwise the flag never appeared after a skip |
+| The minimap quest flag is drawn 1.7x larger | `core/ui/minimap.js` | Readable at a glance |
+

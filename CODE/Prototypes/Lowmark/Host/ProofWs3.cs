@@ -48,8 +48,8 @@ static partial class Host
         Ok(p.Dist(m0.x,m0.z)<=2.3f,$"walking to a roaming person reaches her ({p.Dist(m0.x,m0.z):F2} m after {w} ticks)");
         Ok(m0.x==m1.x&&m0.z==m1.z&&Wander.HeldNow(mi),"a person holds still while a player stands with them");
         // Step away: she roams again.
-        // Step clear of her hold radius (she may have roamed toward the old fixed point).
-        var mp=Wander.Pos(mi);var away=new[]{(-4f,-4f),(4f,4f),(4f,-4f),(-4f,4f)}.Select(o=>Nav.Nearest(stand.x+o.Item1,stand.z+o.Item2)).OrderByDescending(c=>MathF.Abs(c.x-mp.x)+MathF.Abs(c.z-mp.z)).First();Walk(L,away.x,away.z);
+        // Step clear of her hold radius (she may have roamed toward the old fixed point), but not onto the ferry steps (the lane is shut).
+        var mp=Wander.Pos(mi);var away=new[]{(-4f,-4f),(4f,4f),(4f,-4f),(-4f,4f)}.Select(o=>Nav.Nearest(stand.x+o.Item1,stand.z+o.Item2)).Where(c=>MathF.Abs(c.x-Lessons.Crossings[0].Near.x)+MathF.Abs(c.z-Lessons.Crossings[0].Near.z)>5f).OrderByDescending(c=>MathF.Abs(c.x-mp.x)+MathF.Abs(c.z-mp.z)).First();Walk(L,away.x,away.z);
         float drift=0;var a0=Wander.Pos(mi);for(int t=0;t<900;t++){Frame(true);var q=Wander.Pos(mi);drift=MathF.Max(drift,MathF.Abs(q.x-a0.x)+MathF.Abs(q.z-a0.z));}
         if(drift<=.5f)Console.WriteLine($"  maelin: {Wander.Debug(mi)}; player {p.X:F2},{p.Z:F2}");
         Ok(drift>.5f,$"she roams again once the player leaves ({drift:F1} m)");

@@ -359,6 +359,9 @@ static partial class Host
         var app=builder.Build();
         app.Urls.Add(url);app.UseWebSockets();
         string origin=Environment.GetEnvironmentVariable("LOWMARK_ORIGIN")??url;
+        // The same port reached as localhost (or [::1]) is the same page: accept those loopback origins too.
+        string port=url[(url.LastIndexOf(':')+1)..];
+        bool Loopback(string o)=>o=="http://localhost:"+port||o=="http://[::1]:"+port||o=="http://127.0.0.1:"+port;
         app.Run(async ctx=>{
             var path=ctx.Request.Path.Value??"/";
             var token=(ctx.Request.Cookies["lowmark"]??"").Split('.');
@@ -366,7 +369,7 @@ static partial class Host
             bool known=token.Length==2&&Guid.TryParseExact(token[0],"N",out id)&&Sign(id)==token[1];
             if(path=="/live"){
                 var o=ctx.Request.Headers.Origin.ToString();
-                if(!known||o!=url&&o!=origin||!ctx.WebSockets.IsWebSocketRequest){ctx.Response.StatusCode=403;return;}
+                if(!known||o!=url&&o!=origin&&!Loopback(o)||!ctx.WebSockets.IsWebSocketRequest){ctx.Response.StatusCode=403;return;}
                 await Socket(ctx,id);return;
             }
             var f=Asset(path);

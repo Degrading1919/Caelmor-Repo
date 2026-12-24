@@ -189,12 +189,14 @@ travel scene). Structure only; every word is Caelmor's.
   `equip`, `stance`, `bank`, `run`, `level`, `cross`, and the client-only
   `camera`, `zoom`, `minimap`, `journal`, `tab:<id>`), `items`, `worn`,
   `bankAvailable` (reads `banks[].availability`), `healthFull`, `crossed`,
-  and `anyOf`.
+  `carrying` (WS5: `*` any load, `-` empty hands, or a carry id) and `anyOf`.
 * **Instruction sets.** Steps run in order. A step opens when `when` holds,
   is done when `done` holds (or passed if `until` holds), and the first open,
   undone step is current. A step can reveal tabs and orbs (`reveal`), point a
   hint arrow at a quest target, a crossing, a bank, a tab or an orb (`arrow`),
-  count progress over flags (`progress`), stay quiet during a scene or a
+  count progress over flags (`progress`); arrow entries can carry their own
+  `when` condition (WS5: the first entry whose condition holds is used, so
+  one step can point at the next load, then at the drop zone), stay quiet during a scene or a
   discovery (`quiet`), or be optional (the panel names what comes next).
   `initialTabs`/`initialOrbs` start the interface small. `reminders` give a
   person a conditional line (`Name: line`) when they have no topic. `skip`
@@ -225,3 +227,30 @@ travel scene). Structure only; every word is Caelmor's.
   the scenes, a protected death, the warning and the crossing, the refused
   walk back and a return (60 checks). `tools/validate.py` cross-checks every
   condition, stage, flag, target and access entry.
+
+### WS5 additions (first-time playtest fixes)
+
+* **View fields.** Besides `lessons` {tabs, orbs, flash, teaching, step,
+  arrow, quiet, skip, fell, cross, ferry}, the host sends `lessons.track`
+  (the current quest stage as title, label, done and of) and `lessons.goal`
+  (the world target of the current step) while lessons are off, so the
+  client keeps a compact "Your task" tracker and a quest flag on the
+  minimap. `carry` {id, load, drop {target, key, label, name, x, z}, lifts
+  [...]} lists the carried load, its drop zone and the loads still to lift
+  (`Host/Lessons.cs CarryView`); `core/feedback.js carry()` draws the rings
+  and the "Set down" label, and `core/net.js` shows the load as a model.
+* **Near entries and options.** A `near` entry may carry `dead: true` (a
+  defeated enemy with an action still offered, such as Harvest); the client
+  keeps it lying and pickable. An option may carry `op: "move"` with `x, z`
+  (a labelled enter action offered as a walk-there choice); the client
+  sends `move` and the session triggers the action on arrival.
+* **Picking.** `core/net.js PICK` gives each entity kind a vertical
+  cylinder (radius, height) that moves with the drawn actor; `core/app.js`
+  picks the nearest cylinder along the mouse ray, with a 16 px screen
+  fallback for small things.
+* **Front screens.** The title screen and character creation always show.
+  Only `?auto` (or the review mode) skips them; `tools/harness.mjs` and
+  `film.mjs` add it. Logout returns to the title screen.
+* **Catalogue.** Each quest entry carries `steps` (stage objectives), which
+  the journal lists RuneScape-style: done steps struck through, the current
+  step plain.

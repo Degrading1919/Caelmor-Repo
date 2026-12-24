@@ -115,9 +115,16 @@ export function minimap({renderer: r, scene, world, places, canvas, compass, hid
    if (s.hint) {
     const u = (s.hint.x - cx) * k, v = (s.hint.z - cz) * k, m = size / 2 - 10 * size / 190, d = Math.hypot(u, v), out = d > m, f = out ? m / d : 1, e = size / 190;
     g.save(); g.translate(u * f, v * f);
+    if (s.hint.flag && !out) {
+     // Lessons off (WS5): a small quest flag on its pole instead of the bobbing arrow.
+     g.rotate(-yaw); g.scale(1.7, 1.7); g.lineWidth = 1.3 * e; g.strokeStyle = '#2a1a00';   // big enough to spot at a glance
+     g.beginPath(); g.moveTo(0, 3 * e); g.lineTo(0, -10 * e); g.stroke();
+     g.beginPath(); g.moveTo(0, -10 * e); g.lineTo(8 * e, -7 * e); g.lineTo(0, -4 * e); g.closePath(); g.fillStyle = '#ffd23a'; g.fill(); g.stroke(); g.restore();
+    } else {
     if (out) g.rotate(Math.atan2(v, u) - Math.PI / 2); else {g.rotate(-yaw); g.translate(0, -(5 + 2 * Math.sin(t * 6)) * e)}
     g.beginPath(); g.moveTo(0, 7 * e); g.lineTo(6 * e, -1 * e); g.lineTo(2.4 * e, -1 * e); g.lineTo(2.4 * e, -8 * e); g.lineTo(-2.4 * e, -8 * e); g.lineTo(-2.4 * e, -1 * e); g.lineTo(-6 * e, -1 * e); g.closePath();
     g.fillStyle = '#ffd23a'; g.fill(); g.lineWidth = 1.5 * e; g.strokeStyle = '#2a1a00'; g.stroke(); g.restore();
+}
    }
    // The player's arrow, pointing the way the figure faces.
    g.save(); g.rotate(-s.facing); const e = size / 190;

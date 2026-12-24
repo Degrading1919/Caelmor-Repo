@@ -66,3 +66,16 @@ All new player-facing words are proposals for the Director and the narrative own
 ## 5. Removed developer-facing shortcuts
 
 Walking the ferry lane is refused (it was a free walk to the far bank). The onboarding uses no timers: every step, reminder and scene opens on a quest stage, a flag or something the player did, and the night and first light are shown only in scenes triggered by quest flags. Host feedback such as "Cannot do that here yet" now reads as player text. Debug lists stay behind `?debug` only.
+
+## 6. WS5 playtest fixes: reference notes (24 December 2026)
+
+Checked against the same sources (runescape.wiki *Tutorial_Island*, oldschool.runescape.wiki *Tutorial Island*, *Quest journal*, *Chatbox*, *Run energy*) for structure only:
+
+* **Hint arrow from object to object.** Tutorial Island moves its arrow to each object in turn and then to where the item is used. The carry step now points at the next load, then at a marked drop zone.
+* **Journal.** The pre-EoC quest journal lists what is done struck through and the current task in plain text. The Caelmor journal does the same from the stage objectives.
+* **Chatbox echo.** Spoken lines also appear in the chatbox. Caelmor writes each line once there.
+* **First fight.** Tutorial Island's first melee fight is one rat at a time in a pen. The footing creatures now come one after another and do not engage on their own during the tutorial.
+* **Run.** Running is taught early, next to walking. Caelmor keeps its own 60 s refill.
+* **Menus and hover.** Top-left hover text and the right-click menu follow whatever is under the cursor. Caelmor uses generous pick volumes per kind.
+
+Every word, value and place stays Caelmor's.

@@ -39,10 +39,12 @@ export function hud(o) {
  const TABS = [['combat', 'Combat options'], ['skills', 'Skills'], ['quests', 'Quests'], ['inventory', 'Inventory'], ['equipment', 'Worn equipment'], ['settings', 'Settings']];
  for (const [id, label] of TABS) {
   const b = document.createElement('button'); b.innerHTML = TAB[id]; b.title = label; b.setAttribute('role', 'tab'); b.setAttribute('aria-label', label); b.dataset.tab = id;
-  b.onclick = () => {audio?.cue('click'); show(id); o.onLearn?.('tab:' + id)}; tabs.append(b);
+  // Clicking the open tab closes the panel (WS5: nothing is open until a tab is chosen).
+  b.onclick = () => {audio?.cue('click'); show(tab === id ? null : id); o.onLearn?.('tab:' + id)}; tabs.append(b);
  }
- function show(id) {tab = id; for (const b of tabs.children) {b.setAttribute('aria-selected', b.dataset.tab === id); if (b.dataset.tab === id) b.classList.remove('flash', 'hint')} render(true)}
+ function show(id) {tab = id; pane.hidden = !id; $('#side').classList.toggle('closed', !id); for (const b of tabs.children) {b.setAttribute('aria-selected', b.dataset.tab === id); if (b.dataset.tab === id) b.classList.remove('flash', 'hint')} render(true)}
  function render(force) {
+  if (!tab) return;
   if (tab === 'combat') G.combat(force, pane, retaliate, on => {api.setRetaliate(on); o.onRetaliate?.(on)}); else if (tab === 'inventory') inventory(force); else if (tab === 'equipment') G.equipment(force, pane); else if (tab === 'skills') skills(force); else if (tab === 'quests') quests(force); else settings();
  }
  const items = () => cat?.items || {};
@@ -179,7 +181,8 @@ export function hud(o) {
   total.innerHTML = (qp != null ? 'Quest points: <b>' + qp + '</b>' + (qpMax ? ' of ' + qpMax : '') + ' &nbsp;·&nbsp; ' : '') + 'Completed: <b>' + done + '</b> of ' + list.length;
   pane.replaceChildren(Object.assign(document.createElement('h3'), {textContent: 'Quest list'}), box, keyRow, total);
  }
- function journal(id) {
+ let openQ = null, openKey = '';
+ function journal(id, again) {
   const q = questList().find(x => x.id === id); if (!q) return;
   qwin.querySelector('header b').textContent = q.name;
   const page = qwin.querySelector('.page'), h = [];
@@ -193,11 +196,14 @@ export function hud(o) {
    h.push('<h4>Items required</h4>' + (q.items?.length ? q.items.map(x => '<p>' + esc(x) + '</p>').join('') : '<p>None.</p>'));
    h.push(rewards(q));
   } else if (q.status === 'in_progress') {
-   if (q.desc) h.push('<p><s>' + esc(q.desc) + '</s></p>');
-   if (q.start) h.push('<p><s>' + esc(q.start) + '</s></p>');
-   const of = q.of ?? cat?.quests?.find(c => c.id === q.id)?.of;
-   if (of) h.push('<h4>Progress</h4><p>' + q.stage + ' of ' + of + ' steps done.</p>');
-   if (q.objective) h.push('<h4>Now</h4><p>' + esc(q.objective) + '</p>');
+   // RuneScape-style journal (WS5): the story so far, every step done struck
+   // through, the current step in plain text, nothing beyond it.
+   if (q.desc) h.push('<p class="intro">' + esc(q.desc) + '</p>');
+   const steps = q.steps || cat?.quests?.find(c => c.id === q.id)?.steps;
+   if (steps?.length) {
+    const lines = steps.slice(0, Math.min(steps.length, q.stage + 1)).map((t, i) => i < q.stage ? '<p class="was"><s>' + esc(t) + '</s></p>' : '<p class="now">' + esc(t) + '</p>');
+    h.push('<h4>Progress · ' + q.stage + ' of ' + steps.length + ' steps done</h4>' + lines.join(''));
+   } else if (q.objective) h.push('<h4>Now</h4><p>' + esc(q.objective) + '</p>');
    h.push(rewards(q));
   } else {
    if (q.desc) h.push('<p><s>' + esc(q.desc) + '</s></p>');
@@ -206,7 +212,8 @@ export function hud(o) {
    const qp = questPoints(); if (qp != null) h.push('<p class="qtot">Quest points: <b>' + qp + '</b></p>');
   }
   if (!h.length) h.push('<p>No journal entry yet.</p>');
-  page.innerHTML = h.join(''); qwin.hidden = false; qwin.querySelector('header button').focus({preventScroll: true}); o.onLearn?.('journal');
+  openQ = id; openKey = q.status + '|' + q.stage;
+  page.innerHTML = h.join(''); qwin.hidden = false; if (!again) {qwin.querySelector('header button').focus({preventScroll: true}); o.onLearn?.('journal')}
  }
  qwin.querySelector('header button').onclick = () => {qwin.hidden = true};
  function settings() {
@@ -239,6 +246,9 @@ export function hud(o) {
   let x = e.clientX + 14, y = e.clientY + 18;
   if (x + w > innerWidth - 6) x = e.clientX - w - 10;
   if (y + h > innerHeight - 6) y = e.clientY - h - 8;
+  // Over the side panel (skills, items): beside the panel, never over it (WS5).
+  const sd = $('#side').getBoundingClientRect();
+  if (e.clientX >= sd.left && e.clientX <= sd.right && e.clientY >= sd.top && e.clientY <= sd.bottom) {x = sd.left - w - 10; y = Math.min(Math.max(6, e.clientY - h / 2), innerHeight - h - 6)}
   hover.style.transform = 'translate(' + x + 'px,' + y + 'px)';
  }
  let menuAt = 0;
@@ -286,7 +296,7 @@ export function hud(o) {
   }
   if (flashTab && tab !== flashTab) tabs.querySelector('[data-tab=' + flashTab + ']')?.classList.add('hint');
   shownTabs = list;
-  if (want && !want.has(tab)) show(want.has('inventory') ? 'inventory' : list[list.length - 1] || 'settings');
+  if (want && tab && !want.has(tab)) show(want.has('inventory') ? 'inventory' : null);
   runOrb.classList.toggle('lesson-hidden', !!orbs && !orbs.includes('run'));
   hpOrb.classList.toggle('lesson-hidden', !!orbs && !orbs.includes('hp'));
  }
@@ -319,7 +329,7 @@ export function hud(o) {
   get run() {return run},
   refresh() {render(true)},
   showTab: show,
-  toggleSettings() {if (tab === 'settings') show(prevTab || 'inventory'); else {prevTab = tab; show('settings')}},
+  toggleSettings() {if (tab === 'settings') show(prevTab); else {prevTab = tab; show('settings')}},
   // silent: the host reported the state; nothing to send back.
   setRun(on, silent) {run = on; runOrb.classList.toggle('on', on); runOrb.setAttribute('aria-pressed', on); runOrb.title = 'Run ' + (on ? 'on' : 'off') + ' (click to toggle)'; if (!silent) o.onRun?.(on)},
   get retaliate() {return retaliate},
@@ -370,6 +380,8 @@ export function hud(o) {
    B.update(view);
    Lsn.update(view);
    render(false);
+   // An open journal follows the quest as it moves on (WS5: the counter lagged).
+   if (!qwin.hidden && openQ) {const q = questList().find(x => x.id === openQ), k = q ? q.status + '|' + q.stage : ''; if (k !== openKey) journal(openQ, true)}
    if (!qwin.hidden) {const t = qwin.querySelector('header b').textContent, q = questList().find(x => x.name === t); if (q) journal(q.id)}
   },
   // Per frame: orbs, overheads and the minimap.

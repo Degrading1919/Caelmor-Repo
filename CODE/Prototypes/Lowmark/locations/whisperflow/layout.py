@@ -18,7 +18,7 @@ def layout(L):
         id='whisperflow', name='Whisperflow Landing', frame=L.Frame([0, 0], 0).json(),
         area=[-123, -98, 123, 22], residency='panel',
         quests=['lowmark.main.01_true_line'],
-        present=['quest_done', 'TL_STONE_KEPT', 'TL_STONE_PUBLIC'],
+        present=['quest_done', 'TL_STONE_KEPT', 'TL_STONE_PUBLIC', 'post_found'],
         # LandingLive's baked 20 cm walk mask. Inside the claim box the mask alone decides.
         nav=dict(kind='mask', file='../LandingLive/walkable.bin', cols=521, rows=336, x0=-52, z0=-59, cell=.2, claim=[-52.1, -59.1, 52.1, 6]),
         points={k: list(v) for k, v in points.items()},

@@ -348,6 +348,11 @@ def layout(L):
     blocks.extend([[u, v, 2.6 if abs(math.cos(a)) > .7 else 1.1, 1.1 if abs(math.cos(a)) > .7 else 2.6] for u, v, a in WRECKS])
     markers = {'fk_' + k: list(v) for k, v in TARGETS.items()}
     markers.update(FK_goose1=[43, 60], FK_goose2=[46, 59], FK_leech=[39, 66])
+    # PROVISIONAL (WS5, coordinator call 2026-12-24): a respawning training spot for
+    # fresh players on the existing Brookhollow road verge, about 50 m up the road from
+    # Maelin's far slip (world (-21, 59.2) and (-17.5, 63.5), in this frame's u, v).
+    # Remove these two points and the verge_boar entries in LowmarkGameplay.json to retire it.
+    markers.update(verge_boar1=[-310.99, -22.29], verge_boar2=[-305.47, -21.72])
     line = [[u, round(street(u), 3), round(half(u), 3), round(revet(u), 3)] for u in range(-112, 113, 2)]
     street_wp = [[u, round(street(u), 2)] for u in (-88, -74, -60, -46, -32, -18, 0, 18, 32, 46, 60, 74, 88)]
     return dict(

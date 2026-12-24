@@ -1,5 +1,5 @@
 // Real-socket soak: N WebSocket bots play through a latency/jitter proxy against
-// a running host. Bots walk between quest points across all three locations,
+// a running host. Bots walk between quest points across all three locations (crossing the river with the cross op),
 // disconnect and reconnect at random, and measure input round trips, frame
 // cadence, bandwidth, rejoin time and position persistence.
 // Usage: node tools/netbots.mjs <bots> <seconds> [delayMs] [jitterMs] [stallEveryS]
@@ -65,9 +65,17 @@ class Bot {
  send(op, key, x, z) {if (this.ws.readyState !== 1) return; const n = ++this.seq; this.pending.set(n, performance.now()); this.ws.send(JSON.stringify({n, op, key, x, z}))}
  tick() {
   if (!this.ready) return;
-  // New destination when idle: any quest point in any location, so bots cross roads and the ferry lane.
-  if (!this.goal || Math.random() < .004) {this.goal = points[Math.floor(Math.random() * points.length)]; stats.trips++; this.send('move', '', this.goal.x, this.goal.z)}
-  else if (Math.random() < .02) this.send('move', '', this.goal.x, this.goal.z);
+  // New destination when idle: any quest point in any location, so bots cross roads and the river.
+  // The ferry lane is shut to walking (WS4): a bot whose goal is across the river asks
+  // Maelin to cross (cross op: the host walks it to the steps, then plays the crossing;
+  // seeded characters only, fresh ones are refused), then walks on once landed.
+  const landing = (x, z) => z < 23 && Math.abs(x) < 123;
+  if (!this.goal || Math.random() < .004) {
+   this.goal = points[Math.floor(Math.random() * points.length)]; stats.trips++;
+   if (landing(this.x, this.z) !== landing(this.goal.x, this.goal.z)) {stats.crossings = (stats.crossings || 0) + 1; this.send('cross', 'whisperflow_ferry', 1, 0)}
+   else this.send('move', '', this.goal.x, this.goal.z);
+  }
+  else if (Math.random() < .02) {if (landing(this.x, this.z) !== landing(this.goal.x, this.goal.z)) this.send('cross', 'whisperflow_ferry', 1, 0); else this.send('move', '', this.goal.x, this.goal.z)}
   // About one disconnect per bot every five minutes.
   if (Math.random() < 1 / 3000) {this.leaving = false; this.ws.close()}
  }

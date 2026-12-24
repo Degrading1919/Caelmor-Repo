@@ -216,7 +216,7 @@ export default function greyharrow(ctx) {
      const du = x - u, dv = z - v, lx = du * c - dv * s, lz = du * s + dv * c;
      // Keep the camera clear of walls: the margin grows to 2 m at the camera end.
      const pad = .6 + 1.4 * k;
-     if (abs(lx) < hw + pad && abs(lz) < hd + pad && y < top) {limit = min(limit, max(.2, k - .08)); break}
+     if (abs(lx) < hw + pad && abs(lz) < hd + pad && y < top) {limit = min(limit, max(.55, k - .08)); break}   // WS5: limited pull-in
     }
    }
    if (limit < 1) {lensPoint.copy(focus); cam.position.lerp(lensPoint, 1 - limit)}

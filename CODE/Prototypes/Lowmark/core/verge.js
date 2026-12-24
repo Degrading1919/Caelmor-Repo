@@ -63,7 +63,7 @@ export function plantKit(time, clip, rng) {
  trunk.onBeforeCompile = s => {
   s.uniforms.clipDistance = clip;
   s.fragmentShader = 'uniform float clipDistance;\n' + s.fragmentShader.replace('#include <clipping_planes_fragment>', `#include <clipping_planes_fragment>
-   if(clipDistance>0. && length(vViewPosition.xy)<1.2 && vViewPosition.z<clipDistance-.6)discard;`);
+   if(clipDistance>0. && length(vViewPosition.xy)<1.5 && vViewPosition.z<clipDistance-.2)discard;`);
  };
  trunk.customProgramCacheKey = () => 'verge-trunk';
  kit = {leaf: wind(leaves, .065, true), willow: wind(slender, .09, true), grass: wind(blades, .046, false),

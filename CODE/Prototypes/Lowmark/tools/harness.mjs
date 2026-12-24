@@ -27,7 +27,7 @@ export async function open(browser, {id, width = 1600, height = 900, query = '',
  const errors = [];
  page.on('pageerror', e => errors.push(String(e.stack || e)));
  page.on('console', m => {if (m.type() === 'error') errors.push(m.text())});
- await page.goto(URL + query, {timeout: 120000});
+ await page.goto(URL + (query ? query + '&auto' : '?auto'), {timeout: 120000});   // ?auto: no title or creation screens
  await page.waitForFunction(live ? () => window.ready && window.lab?.live?.state?.me?.ready && window.lab.live.journal : () => window.ready, null, {timeout: 180000});
  return {context, page, errors};
 }
@@ -40,6 +40,13 @@ export async function renderer(page) {
 export async function walk(page, x, z, timeout = 300000) {
  await page.evaluate(([x, z]) => window.lab.go(x, z), [x, z]);
  await page.waitForFunction(([x, z]) => {const p = window.lab.live.state.me; return p && !p.moving && Math.hypot(p.x - x, p.z - z) < 3}, [x, z], {timeout, polling: 250});
+}
+// WS4/WS5: the ferry lane is shut to walking; the crossing is played with the cross op.
+// Sends it (confirmed) and waits until the player has landed on the other side.
+export async function cross(page, id = 'whisperflow_ferry', timeout = 120000) {
+ const from = await page.evaluate(() => ({x: window.lab.live.state.me.x, z: window.lab.live.state.me.z}));
+ await page.evaluate(id => window.lab.live.send('cross', id, 1, 0), id);
+ await page.waitForFunction(([x, z]) => {const p = window.lab.live.state.me, v = window.lab.live.view; return p && !v?.lessons?.ferry && !document.body.classList.contains('cine') && Math.hypot(p.x - x, p.z - z) > 12}, [from.x, from.z], {timeout, polling: 250});
 }
 export async function settle(page, ms = 1500) {
  await page.waitForFunction(() => window.lab.res.queue.length === 0, null, {timeout: 90000, polling: 200}).catch(() => {});

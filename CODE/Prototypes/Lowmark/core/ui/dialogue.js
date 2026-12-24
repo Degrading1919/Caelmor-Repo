@@ -9,7 +9,7 @@ import {headOf} from './look.js';
 
 const V = () => new T.Vector3();
 export function dialogue({renderer: r, scene, clip, root}) {
- root.insertAdjacentHTML('beforeend', '<section id="talk" class="frame parch" role="dialog" aria-live="polite" hidden><div class="face"><i></i></div><div class="body"><div class="who"></div><div class="line"></div><div class="opts" role="list"></div><button class="more">Click here to continue</button></div></section>');
+ root.insertAdjacentHTML('beforeend', '<section id="talk" class="frame parch" role="dialog" aria-live="polite" tabindex="-1" hidden><div class="face"><i></i></div><div class="body"><div class="who"></div><div class="line"></div><div class="opts" role="list"></div><button class="more">Click here to continue</button></div></section>');
  const box = root.querySelector('#talk'), face = box.querySelector('.face'), hole = face.querySelector('i'), who = box.querySelector('.who'), line = box.querySelector('.line'), opts = box.querySelector('.opts'), more = box.querySelector('.more');
  const rt = new T.WebGLRenderTarget(256, 256, {samples: 2});
  // The head is drawn behind the box, then copied into this canvas in the same frame.
@@ -25,7 +25,7 @@ export function dialogue({renderer: r, scene, clip, root}) {
    #include <colorspace_fragment>
   }`});
  blit.add(new T.Mesh(new T.PlaneGeometry(2, 2), bmat));
- let state = null, talkUntil = 0, now = 0, speaker = null, mouth = null;
+ let shownAt = 0, state = null, talkUntil = 0, now = 0, speaker = null, mouth = null;
  const c = V(), f = V(), up = new T.Vector3(0, 1, 0), side = V();
  function mouthFor(head) {
   if (!head) return null;
@@ -38,15 +38,20 @@ export function dialogue({renderer: r, scene, clip, root}) {
  }
  function keys(e) {
   if (box.hidden || e.repeat) return;
-  if ((e.key === ' ' || e.key === 'Enter') && !more.hidden) {e.preventDefault(); e.stopPropagation(); more.click()}
+  // Space or Enter continues only on a continue screen; on a choice screen it does
+  // nothing (WS5: it used to pick option 1). A line just shown is never skipped by the
+  // same key press (buttons are never focused, so the key's release clicks nothing).
+  if (e.key === ' ' || e.key === 'Enter') {e.preventDefault(); e.stopPropagation(); if (!more.hidden && performance.now() - shownAt > 250) more.click(); return}
   const n = +e.key; if (n >= 1 && n <= 9 && opts.children[n - 1]) {e.preventDefault(); e.stopPropagation(); opts.children[n - 1].click()}
  }
  addEventListener('keydown', keys, true);
  const api = {
   get open() {return !box.hidden}, get state() {return state},
+  onLine: null,
   // s: {name, text, object (speaker figure or null), choices: [{label, fn}] | null, next: fn | null}
   show(s) {
    state = s; box.hidden = false;
+   if (s.text && !s.choices) api.onLine?.(s.name || '', s.text);
    who.textContent = s.name || ''; who.hidden = !s.name;
    line.textContent = s.text || (s.choices ? 'Select an option' : '');
    if (s.choices) {line.textContent = s.text || 'Select an option'; line.style.flex = s.text ? '' : '0'} else line.style.flex = '';
@@ -57,7 +62,7 @@ export function dialogue({renderer: r, scene, clip, root}) {
    face.classList.toggle('none', !s.object);
    talkUntil = s.text && !s.choices ? now + Math.min(4.5, .6 + s.text.length * .04) : now;
    more.onclick = () => (s.next ? s.next() : api.hide());
-   (opts.children[0] || more).focus({preventScroll: true});
+   shownAt = performance.now(); box.focus({preventScroll: true});
   },
   hide() {box.hidden = true; state = null; if (mouth) mouth.visible = false; speaker = null},
   // After the figures are posed for this frame: nod and mouth.

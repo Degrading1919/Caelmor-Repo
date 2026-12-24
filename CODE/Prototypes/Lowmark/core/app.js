@@ -29,8 +29,10 @@ import {cutscenes} from './cutscene.js';
 
 const {sin, cos, abs, min, max, hypot, floor, PI} = Math;
 const $ = s => document.getElementById(s), q = new URLSearchParams(location.search), review = q.has('review'), debug = q.has('debug');
-// Automated runs (the tools in tools/) skip the front screens unless ?ui.
-const auto = review || navigator.webdriver && !q.has('ui');
+// Automated runs (the tools in tools/) ask to skip the front screens with ?auto.
+// Everyone else, a browser under automation included, gets the title screen and,
+// for a new character, creation (WS5 playtest: a blind tester was dropped straight in).
+const auto = review || q.has('auto');
 const frontUi = frontScreens({auto});
 if (auto) frontUi.el.hidden = true;
 const nextPaint = () => new Promise(r => requestAnimationFrame(() => r()));
@@ -130,7 +132,7 @@ const stats = {frames: 0, tiles: 0, plants: 0, places: {}, streamMs: 0};
 
 // ---- Camera, input and interface ---------------------------------------------
 const focus = new T.Vector3(), ray = new T.Raycaster(), cursor = new T.Vector2();
-let yaw = .3, pitch = 32, zoom = 7.5, plate = null, keys = {}, drag, still = 0, sim = 0, inspecting = false, wasd = false, sprint = false, making = null, playing = false;
+let lensK = 1, yaw = .3, pitch = 32, zoom = 7.5, plate = null, keys = {}, drag, still = 0, sim = 0, inspecting = false, wasd = false, sprint = false, making = null, playing = false;
 const seat = (x, z) => world.seat(x, z);
 const residents = () => places.list.filter(p => p.state === 'resident').map(p => p.loc);
 
@@ -264,20 +266,44 @@ c.onpointerup = e => {
  const point = ground(e.clientX, e.clientY);
  if (point) {go(point.x, point.z); plate = null}
 };
-// Screen-space pick against the things in view: a box from the feet to the
-// head, at least 18 px wide; nearest to the cursor first.
+// Pick against the things in view (WS5 playtest fix): the cursor ray against a
+// vertical cylinder round each thing, at its presented position (people and
+// creatures move with their figures), generous radii by kind so small objects
+// are easy to hit; the first thing along the ray comes first. A thing whose
+// middle is within 16 px of the cursor also counts, so nothing small is missed.
+// RuneScape reference (pre-EoC): the menu lists everything under the cursor,
+// nearest first, with Walk here and Examine.
+const pickRay = new T.Raycaster(), pickAt = new T.Vector2();
 function pickAll(px, py) {
  const out = [];
+ const rc = c.getBoundingClientRect();
+ pickAt.set(2 * (px - rc.left) / rc.width - 1, 1 - 2 * (py - rc.top) / rc.height); pickRay.setFromCamera(pickAt, cam);
+ const o = pickRay.ray.origin, d = pickRay.ray.direction;
  for (const h of live?.pickables() || []) {
-  const y0 = seat(h.x, h.z);
-  pv.set(h.x, y0, h.z).project(cam); if (pv.z > 1) continue;
-  const fx0 = (pv.x + 1) * innerWidth / 2, fy0 = (1 - pv.y) * innerHeight / 2;
-  pv.set(h.x, y0 + h.height, h.z).project(cam);
-  const hy = (1 - pv.y) * innerHeight / 2, w = max(18, (fy0 - hy) * .42);
-  if (px < fx0 - w || px > fx0 + w || py < hy - 6 || py > fy0 + 6) continue;
-  out.push({...h, d: hypot(px - fx0, py - (fy0 + hy) / 2)});
+  const y0 = seat(h.x, h.z), H = h.height, R = h.r || .7;
+  // Ray against the infinite cylinder in the ground plane.
+  const ox = o.x - h.x, oz = o.z - h.z, A = d.x * d.x + d.z * d.z, B = 2 * (ox * d.x + oz * d.z), C = ox * ox + oz * oz - R * R;
+  let t = null;
+  if (A > 1e-9) {
+   const disc = B * B - 4 * A * C;
+   if (disc >= 0) {
+    const q = Math.sqrt(disc), t1 = (-B - q) / (2 * A), t2 = (-B + q) / (2 * A);
+    // Clip the inside span to the cylinder's height.
+    let a = max(t1, 0), b = t2;
+    if (abs(d.y) > 1e-9) {const ya = (y0 - o.y) / d.y, yb = (y0 + H - o.y) / d.y; a = max(a, min(ya, yb)); b = min(b, max(ya, yb))}
+    else if (o.y < y0 || o.y > y0 + H) b = -1;
+    if (b >= a && b > 0) t = a;
+   }
+  }
+  let near = 1e9;
+  pv.set(h.x, y0 + H * .5, h.z).project(cam);
+  if (pv.z < 1 && pv.z > -1) near = hypot((pv.x + 1) * innerWidth / 2 - px, (1 - pv.y) * innerHeight / 2 - py);
+  if (t === null && near > 16) continue;
+  out.push({...h, d: t ?? hypot(h.x - o.x, y0 + H * .5 - o.y, h.z - o.z) + 1e3 + near});
  }
- return out.sort((a, b) => a.d - b.d);
+ if (!out.length) return out;
+ out.sort((a, b) => a.d - b.d);
+ return out;
 }
 // Names are coloured by kind, enemies' levels by the difference from the player's.
 const esc = s => String(s ?? '').replace(/[&<>"]/g, ch => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'})[ch]);
@@ -321,6 +347,7 @@ function perform(o, h) {
   return;
  }
  if (o.op === 'talk') {talkShown = null; live.send('talk', o.key); return}
+ if (o.op === 'move') {live.send('move', '', o.x, o.z); fx.destination?.(o.x, o.z); return}   // WS5: walk onto an enter spot
  if (o.op === 'act' && h.kind === 'npc' && !live.cat) pendingSpeaker = {h, at: performance.now()};
  live.send(o.op, o.key);
 }
@@ -345,7 +372,7 @@ function showTopics(t) {
 function onView(j, near, v, closed) {
  if (closed) {ui?.chat('You have been disconnected. If the game is open in another tab, close it, then reload this page to carry on where you left off.', 'warn'); return}
  if (!ui) return;
- ui.data({cat: live.cat, view: v, j});
+ ui.data({cat: live.cat, view: v, j}); fx.carry(v?.carry);
  // Dialogue lines (host `say`), then topics (`talk`).
  const say = v?.say;
  const fresh = say && lastSay !== null && say.n !== lastSay;
@@ -472,7 +499,15 @@ function frame(t, dt) {
  const v = h * PI / 180; cam.position.set(d * sin(y) * cos(v), d * sin(v), d * cos(y) * cos(v)).add(focus);
  // Collision-correcting camera (Phase 1.3 §1): never below the ground under it.
  if (!plate || making || cinePlate) {const g = seat(cam.position.x, cam.position.z) + .45; if (cam.position.y < g) cam.position.y = g}
- if (!plate && !cinePlate) for (const loc of here) loc.lens?.(focus, cam);
+ if (!plate && !cinePlate) {
+  for (const loc of here) loc.lens?.(focus, cam);
+  // WS5: the pull-in eases (fast in, slow back out), so the camera never snaps into
+  // a close-up as the player passes a wall, and the wheel always zooms back out.
+  const want = cam.position.distanceTo(focus) / d;
+  lensK += (want - lensK) * min(1, dt * (want < lensK ? 9 : 2.2));
+  cam.position.sub(focus).setLength(d * lensK).add(focus);
+  const g2 = seat(cam.position.x, cam.position.z) + .45; if (cam.position.y < g2) cam.position.y = g2;
+ }
  else for (const loc of here) loc.lens?.(focus, cam, true);
  mat.clip.value = plate || cinePlate ? 0 : cam.position.distanceTo(focus);
  cam.fov = l; cam.updateProjectionMatrix(); cam.lookAt(focus); cam.updateMatrixWorld();
@@ -520,6 +555,8 @@ const cine = cutscenes({seat, atmosphere, locations: residents, send: op => live
  onEnd: () => {ui.lessons.hide(false); plate = null}});
 window.cine = cine;
 const talk = makeDialogue({renderer: r, scene, clip: mat.clip, root: $('ui')});
+// Every spoken line also goes to the chatbox (WS5), once.
+{let lastLine = ''; talk.onLine = (name, text) => {const l = (name ? name + ': ' : '') + text; if (l !== lastLine) {lastLine = l; ui.chat(l, 'say')}}}
 // The host keeps the run toggle in the save (WS2); an older host uses this browser's choice.
 setTimeout(() => {if (!live.ws2) ui.setRun(localStorage.getItem('lowmark.run') === 'on')}, 4000);
 live.onView(onView);
@@ -584,9 +621,10 @@ function clearView(y0) {
  }
  return best;
 }
+// Log out: save, then back to the title screen (a fresh page load without ?auto).
 async function logout() {
  live.send('save'); await new Promise(r => setTimeout(r, 400));
- location.reload();
+ const u = new URL(location.href); u.searchParams.delete('auto'); location.replace(u.href);
 }
 const spawn = W.defs.find(d => d.spawn)?.spawn || [0, 0];
 player.position.set(spawn[0], seat(spawn[0], spawn[1]), spawn[1]);

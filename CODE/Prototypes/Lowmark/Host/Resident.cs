@@ -180,10 +180,12 @@ sealed partial class Resident
         if(type==1){plan=(a/1000f,b/1000f);return;}
         // 9: walk to a target and stop at reach (Talk-to), with no action.
         approachReplans=0;
-        if(type==9){approach=a;var at=Game.CurrentTargetPosition(a);plan=(at.X,at.Z);approachAt=plan.Value;if(b==1&&Reminder(a)==null)Notice=D.targets[a].name+" has nothing to say right now.";return;}
+        if(type==9){approach=a;var at=Game.CurrentTargetPosition(a);plan=(at.X,at.Z);approachAt=plan.Value;return;}
         // WS2: attacking locks on in the host (Encounters); the session's own
         // anchored melee is never asked to attack.
         if(type==3){Game.ClearTransient();Fighting=a;AttackWait=Math.Max(0,AttackWait);approach=Index(D.enemies[a].target);var at=Game.CurrentTargetPosition(approach);plan=(at.X,at.Z);fightGoal=plan.Value;return;}
+        // WS5: Escape stops a channel or a fight but keeps a carried load (only setting it down ends a carry).
+        if(type==4){Game.ClearTransient();return;}
         var kind=type switch{3=>GameplayRequestKind.Attack,4=>GameplayRequestKind.Cancel,5=>GameplayRequestKind.Consume,_=>GameplayRequestKind.Action};
         pending=new GameplayRequest(kind,a);
         if(type!=2&&type!=3)return;
@@ -362,7 +364,10 @@ sealed partial class Resident
         if(t.kind=="npc")o.Add(new{o="Talk-to",op="talk",key=t.id});
         foreach(var i in Presentation.Actions(ti)){
             var a=D.actions[i];
-            if(a.kind=="enter"||t.kind=="npc"&&Presentation.Topic(a)||!Offered(i))continue;
+            if(t.kind=="npc"&&Presentation.Topic(a)||!Offered(i))continue;
+            // WS5: an enter volume is offered as a walk onto the spot ("Wade into the shallows"):
+            // arriving there starts it, as before. A first-time player had nothing to click.
+            if(a.kind=="enter"){if(string.IsNullOrEmpty(a.label))continue;var at=Game.CurrentTargetPosition(ti);o.Add(new{o=a.label,op="move",key="",x=MathF.Round(at.X,2),z=MathF.Round(at.Z,2)});continue;}
             o.Add(new{o=a.label,op="act",key=a.id});
         }
         o.Add(new{o="Examine",op="examine",key=t.id});
@@ -377,7 +382,13 @@ sealed partial class Resident
             // the live position goes in the frame's fast path (`np`).
             if(Wander.Roams(ti)){var h=Wander.Home(ti);pos=new GameplayPoint(h.x,h.z);}
             int i=Array.FindIndex(D.enemies,e=>e.target==t.id);
-            if(i>=0&&!CanFight(i))continue;
+            // WS5: a slain creature with something to take from it (a harvest) stays listed
+            // as a corpse until that is done, so the player can click it; others vanish.
+            if(i>=0&&!CanFight(i)){
+                if(!Presentation.Actions(ti).Any(a=>D.actions[a].kind!="enter"&&Offered(a)))continue;
+                yield return new{t.id,t.name,t.kind,x=MathF.Round(pos.X,2),z=MathF.Round(pos.Z,2),dead=true,opts=Options(ti)};
+                continue;
+            }
             var e=i<0?null:Encounters.View(this,i);
             yield return new{t.id,t.name,t.kind,x=MathF.Round(pos.X,2),z=MathF.Round(pos.Z,2),hp=e?.health,max=i<0?(int?)null:Encounters.MaxHealth(D.enemies[i]),wind=e?.windup,lvl=i<0?(int?)null:Presentation.EnemyLevel(D.enemies[i]),opts=Options(ti)};
         }

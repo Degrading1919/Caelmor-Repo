@@ -34,12 +34,18 @@ export function landingProps(parent, time) {
  coppiceStool(k, -35, at(-35, -20), -20, 1.3, {rods: 6, cut: 6, ribbon: 0, h: 1.4});
  coppiceStool(k, -36.4, at(-36.4, -19.1), -19.1, 2.1, {rods: 5, cut: 5, ribbon: 0, h: 1.2});
  timberStack(k, -35.4, at(-35.4, -21.6), -21.6, 1.9, {n: 7, len: 2.4});
- // The old post in the reeds: grey, notched, snapped off at the foot.
- markerPost(k, 32, at(32, -2) - .04, -2, .35, {lying: true, snapped: true, h: 1.9, r: .14, tone: 0x8e8a80, notches: [.55, .68, .81, .94, 1.07, 1.2]});
+ // WS5: the new yellow marker post at its target, clean and bright, standing
+ // proud of the reeds so it reads as the post the lessons name.
+ markerPost(k, -1.5, at(-1.5, -1.25), -1.25, .3, {h: 1.75, r: .12, tone: 0xd8b13a, notches: [1.05], band: true, sunk: .1});
  // The old footing: the flat stone under the silt, its groove and the torn post hole.
  markingStone(k, 46, max(at(46, -.8), .02), -.8, .1, {r: .66, h: .2, sunk: .02, groove: true, mark: true, tone: 0xcac3b1});
  k.lathe('plain', 45.3, at(45.3, -.3) + .015, -.3, [[0, .2], [.001, 0]], 10, col(0x1c1712));
  const m = k.build('Landing props'); g.add(...m.children);
+ // The old post in the reeds: grey, notched, snapped off at the foot. Its own
+ // group, hidden once the player has picked it up (location present: post_found).
+ const ko = new Mesher(7303);
+ markerPost(ko, 32, at(32, -2) - .04, -2, .35, {lying: true, snapped: true, h: 1.9, r: .14, tone: 0x8e8a80, notches: [.55, .68, .81, .94, 1.07, 1.2]});
+ const oldPost = ko.build('Weathered post'); g.add(oldPost);
  g.add(contactShade([[-24, at(-24, -26) + .03, -26, 2.2, 2.2], [-33, at(-33, -19) + .03, -19, 1.8, 1.8]], {strength: .5, name: 'Landing props shade'}));
  const fl = flames([[foot[0], foot[1], foot[2], 1.15]], time, {name: 'Camp fire'}); g.add(fl);
  const smoke = new Smoke(); smoke.add(foot[0], foot[1] + .6, foot[2], 9, 5.5, 1.6, .2); g.add(smoke.build('Camp fire smoke'));
@@ -52,7 +58,7 @@ export function landingProps(parent, time) {
  emit('landing.marker', {x: -3, z: 1.5, kind: 'water', r: 16, level: .7});
  emit('landing.crew', {x: 11.6, z: -8.6, kind: 'work', r: 20, level: .8});
  emit('landing.camp', {x: -22.5, z: -27, kind: 'crowd', r: 12, level: .7});
- return {group: g, light, update(t, cam) {smoke.update(t, cam, g)}};
+ return {group: g, light, oldPost, update(t, cam) {smoke.update(t, cam, g)}};
 }
 const PI2 = Math.PI / 2, {max} = Math;
 

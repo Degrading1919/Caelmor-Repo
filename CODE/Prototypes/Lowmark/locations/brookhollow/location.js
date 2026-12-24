@@ -771,7 +771,7 @@ export default function brookhollow(ctx) {
     if (abs(u - fu) > w + 16 || abs(v - fv) > d + 16) continue;
     for (let n = 1; n <= 25; n++) {
      const k = n * .04, x = fu + (cu - fu) * k, z = fv + (cv - fv) * k, y = focus.y + (cam.position.y - focus.y) * k;
-     if (abs(x - u) < w + .75 && abs(z - v) < d + .75 && y < top + 1.5) {limit = min(limit, max(.2, k - .08)); break}
+     if (abs(x - u) < w + .75 && abs(z - v) < d + .75 && y < top + 1.5) {limit = min(limit, max(.55, k - .08)); break}   // WS5: limited pull-in
     }
    }
    if (limit < 1) {lensPoint.copy(focus); cam.position.lerp(lensPoint, 1 - limit)}

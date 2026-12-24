@@ -1674,11 +1674,16 @@
           "items": {
             "$ref": "#/$defs/lessonCondition"
           }
+        },
+        "carrying": {
+          "type": "string",
+          "pattern": "^([*-]|[a-zA-Z0-9_.-]+)$",
+          "description": "A carried load (lift/deliver actions): '*' any load, '-' empty hands, otherwise that carry id."
         }
       }
     },
     "lessonArrow": {
-      "description": "Where a hint arrow points: a target, a side-panel tab, an orb, a bank or a crossing. The first entry whose `unless` flags are not held is used.",
+      "description": "Where a hint arrow points: a target, a side-panel tab, an orb, a bank or a crossing. The first entry whose `unless` flags are not held and whose `when` holds is used.",
       "type": "object",
       "additionalProperties": false,
       "properties": {
@@ -1717,6 +1722,10 @@
             "type": "string",
             "pattern": "^[a-zA-Z0-9_.-]+$"
           }
+        },
+        "when": {
+          "$ref": "#/$defs/lessonCondition",
+          "description": "This entry is used only while the condition holds (for example while carrying a load)."
         }
       }
     },

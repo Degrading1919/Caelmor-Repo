@@ -63,7 +63,7 @@ static class Presentation
             var needed=mine.Select(a=>a.tool).Where(t=>!string.IsNullOrEmpty(t)&&!given.Contains(t)).Distinct().Select(t=>D.items.First(m=>m.id==t).name).ToArray();
             var rewards=doc?.rewards??Array.Empty<string>();
             var xp=(q.xpRewards??Array.Empty<QuestXpReward>()).Select(r=>new{r.skill,r.amount,r.afterStage}).ToArray();
-            return new{q.id,q.name,desc=doc?.description??"",start=doc?.startHint??"",reqs=new{quests=prior,skills=Array.Empty<object>(),items=Array.Empty<string>()},items=needed,rewards,src=doc?.source??"",of=q.stages.Length,qp=q.questPoints,xp};
+            return new{q.id,q.name,desc=doc?.description??"",start=doc?.startHint??"",reqs=new{quests=prior,skills=Array.Empty<object>(),items=Array.Empty<string>()},items=needed,rewards,src=doc?.source??"",of=q.stages.Length,steps=q.stages.Select(x=>x.objective).ToArray(),qp=q.questPoints,xp};
         }).ToArray();
         var targets=new Dictionary<string,object>();
         foreach(var t in D.targets){
