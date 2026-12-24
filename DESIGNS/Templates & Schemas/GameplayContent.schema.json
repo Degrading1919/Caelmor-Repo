@@ -1753,6 +1753,11 @@
           "type": "string",
           "minLength": 1
         },
+        "task": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Optional short line shown with the lessons off (the compact task line and the journal), naming the next action when the step's title alone does not."
+        },
         "when": {
           "$ref": "#/$defs/lessonCondition"
         },

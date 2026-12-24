@@ -67,13 +67,43 @@ export class LightPool {
  }
 }
 
+// WS5d: roofs, walls and canopies between the camera and the player are cut away
+// (pre-EoC RuneScape hides roofs over the player). Each lit material of a location
+// discards fragments inside a slim cylinder round the view axis, in front of the
+// player, and the near part of anything the camera has pushed into. Below the axis
+// (floors, decks, the ground at the player's feet) is kept. Plant materials that
+// already cut themselves (clipDistance) are left alone. The shadow pass is unaffected.
+const CUT = `if(clipDistance>0.){float cr=length(vViewPosition.xy);
+ if(vViewPosition.y<.75&&((cr<1.75&&vViewPosition.z<clipDistance-.65)||(vViewPosition.z<min(clipDistance*.32,2.4)&&vViewPosition.y<.3)))discard;}`;
+function cameraCut(group, clip) {
+ group.traverse(o => {
+  if (!o.isMesh) return;
+  for (const m of Array.isArray(o.material) ? o.material : [o.material]) {
+   if (!m || m.userData.cut !== undefined) continue;
+   const lit = m.isMeshStandardMaterial || m.isMeshLambertMaterial || m.isMeshPhongMaterial;
+   const prior = m.onBeforeCompile, src = prior ? prior.toString() : '';
+   if (!lit || m.transparent || src.includes('clipDistance')) {m.userData.cut = false; continue}
+   const key = m.customProgramCacheKey();
+   m.userData.cut = true;
+   m.onBeforeCompile = function (s, r) {
+    prior?.call(this, s, r);
+    s.uniforms.clipDistance = clip;
+    if (!s.fragmentShader.includes('uniform float clipDistance')) s.fragmentShader = 'uniform float clipDistance;\n' + s.fragmentShader;
+    s.fragmentShader = s.fragmentShader.replace('#include <clipping_planes_fragment>', '#include <clipping_planes_fragment>\n' + CUT);
+   };
+   m.customProgramCacheKey = () => key + '|cut';
+   m.needsUpdate = true;
+  }
+ });
+}
+
 // Location residency driven by def.residency: 'panel' locations are built at
 // boot and only hidden/parked; streamed ones build on approach. States:
 // cold → building → parked → staging → ready → resident, and back through
 // parked (release queued) to cold.
 export class Places {
- constructor({res, root, cam, scene, renderer, floors, pool, direct = false, onRelease}) {
-  Object.assign(this, {res, root, cam, scene, renderer, floors, pool, direct, onRelease});
+ constructor({res, root, cam, scene, renderer, floors, pool, direct = false, onRelease, clip = null}) {
+  Object.assign(this, {res, root, cam, scene, renderer, floors, pool, direct, onRelease, clip});
   this.list = []; this.jobs = [];
   this.budget = {bytes: 3e6, meshes: 32, textures: 2, frees: 120};
   if (renderer) {
@@ -123,6 +153,7 @@ export class Places {
  // the 780M). Such lights become LightPool requests at their world position.
  adopt(rec) {
   const found = [];
+  if (this.clip) cameraCut(rec.group, this.clip);
   rec.group.updateMatrixWorld(true);
   rec.group.traverse(o => {if (o.isPointLight) found.push(o)});
   if (!found.length) return;

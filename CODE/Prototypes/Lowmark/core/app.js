@@ -57,7 +57,7 @@ const world = compose(W);
 const time = {value: 0}, mat = materials();
 const root = new T.Group(); root.name = 'Lowmark world'; scene.add(root);
 const floors = [], res = new Residency(r);
-const places = new Places({res, root, cam, scene, renderer: r, floors, pool, direct: q.has('simple'), onRelease: m => atmosphere.waters.delete(m)});
+const places = new Places({res, root, cam, scene, renderer: r, floors, pool, direct: q.has('simple'), clip: mat.clip, onRelease: m => atmosphere.waters.delete(m)});
 const water = (silt = .3) => {const m = waterMaterial(time, silt); atmosphere.waters.add(m); return m};
 let live = null, player = null;
 for (const def of W.defs) {
@@ -295,13 +295,26 @@ function pickAll(px, py) {
     if (b >= a && b > 0) t = a;
    }
   }
+  // WS5d: screen distance to the thing's upright body (foot to head), so a person or
+  // creature half hidden by foliage, or one walking, is still caught; people and
+  // creatures get a wider margin, as RuneScape's menu lists everything under the cursor.
   let near = 1e9;
-  pv.set(h.x, y0 + H * .5, h.z).project(cam);
-  if (pv.z < 1 && pv.z > -1) near = hypot((pv.x + 1) * innerWidth / 2 - px, (1 - pv.y) * innerHeight / 2 - py);
-  if (t === null && near > 16) continue;
+  pv.set(h.x, y0, h.z).project(cam); const ax = (pv.x + 1) * innerWidth / 2, ay = (1 - pv.y) * innerHeight / 2, az = pv.z;
+  pv.set(h.x, y0 + H, h.z).project(cam); const bx = (pv.x + 1) * innerWidth / 2, by = (1 - pv.y) * innerHeight / 2;
+  if (az < 1 && az > -1 && pv.z < 1 && pv.z > -1) {
+   const sx = bx - ax, sy = by - ay, L2 = sx * sx + sy * sy, u = L2 > 1e-6 ? max(0, min(1, ((px - ax) * sx + (py - ay) * sy) / L2)) : 0;
+   near = hypot(ax + sx * u - px, ay + sy * u - py);
+  }
+  const margin = h.kind === 'npc' || h.kind === 'enemy' || h.kind === 'flock' || h.kind === 'keeper' || h.peer ? 30 : 16;
+  if (t === null && near > margin) continue;
   out.push({...h, d: t ?? hypot(h.x - o.x, y0 + H * .5 - o.y, h.z - o.z) + 1e3 + near});
  }
  if (!out.length) return out;
+ // WS5d: a marked ring on the ground (a set-down or work spot) with something to do
+ // comes first when the cursor is on the ground inside it: the fire or the props
+ // inside the ring never take the click that the ring's task needs.
+ const g = ground(px, py);
+ if (g) for (const h of out) if ((h.kind === 'camp' || h.kind === 'mark') && h.opts[0] && !/^examine/.test(h.opts[0].op) && hypot(g.x - h.x, g.z - h.z) <= (h.r || .7)) h.d = -1;
  out.sort((a, b) => a.d - b.d);
  return out;
 }

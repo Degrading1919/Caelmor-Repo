@@ -1298,6 +1298,17 @@
       "examine": "Wynn's cart, loaded with Crestbridge grain."
     },
     {
+      "id": "stores_sacks",
+      "name": "Grain sacks",
+      "kind": "cart",
+      "x": -20.5,
+      "z": -17.5,
+      "all": [],
+      "none": [],
+      "nodeInstanceId": 0,
+      "examine": "Crestbridge grain, sacked and stacked off the wet ground. Wynn counts them twice a day."
+    },
+    {
       "id": "trunk",
       "name": "Nan's trunk",
       "kind": "cart",
@@ -3871,7 +3882,8 @@
       "outputs": [],
       "flags": [
         "TL_EVIDENCE_KEEPERS",
-        "evidence_chosen"
+        "evidence_chosen",
+        "choices_done"
       ],
       "skill": "",
       "xp": 0,
@@ -3910,7 +3922,8 @@
       "outputs": [],
       "flags": [
         "TL_EVIDENCE_RIVERFOLK",
-        "evidence_chosen"
+        "evidence_chosen",
+        "choices_done"
       ],
       "skill": "",
       "xp": 0,
@@ -3949,7 +3962,8 @@
       "outputs": [],
       "flags": [
         "TL_EVIDENCE_PLAYER",
-        "evidence_chosen"
+        "evidence_chosen",
+        "choices_done"
       ],
       "skill": "",
       "xp": 0,
@@ -3970,11 +3984,14 @@
       "kind": "dialogue",
       "quest": "lowmark.main.01_true_line",
       "minStage": 9,
-      "maxStage": 9,
+      "maxStage": 10,
       "all": [
         "evidence_chosen"
       ],
-      "none": [],
+      "none": [
+        "TL_STONE_PUBLIC",
+        "TL_STONE_KEPT"
+      ],
       "any": [],
       "anyCount": 0,
       "once": "TL_STONE_PUBLIC",
@@ -4006,11 +4023,14 @@
       "kind": "dialogue",
       "quest": "lowmark.main.01_true_line",
       "minStage": 9,
-      "maxStage": 9,
+      "maxStage": 10,
       "all": [
         "evidence_chosen"
       ],
-      "none": [],
+      "none": [
+        "TL_STONE_PUBLIC",
+        "TL_STONE_KEPT"
+      ],
       "any": [],
       "anyCount": 0,
       "once": "TL_STONE_KEPT",
@@ -4045,8 +4065,11 @@
       "maxStage": 10,
       "all": [],
       "none": [],
-      "any": [],
-      "anyCount": 0,
+      "any": [
+        "TL_STONE_PUBLIC",
+        "TL_STONE_KEPT"
+      ],
+      "anyCount": 1,
       "once": "quest_finish",
       "ticks": 0,
       "cooldown": 0,
@@ -9313,7 +9336,8 @@
         {
           "id": "uphill",
           "title": "Settling the camp",
-          "text": "Check that everyone and everything made it up to the high landing.",
+          "text": "Everything is up. Check that everyone and everything made it: click the marked ground by the high landing fire, High landing / stores, or right-click it and choose Check people and stores.",
+          "task": "Everything is up. Click the marked ground by the high landing fire (High landing / stores) and choose Check people and stores.",
           "when": {
             "stageFrom": "S08_high_ground",
             "stageTo": "S08_high_ground"
@@ -9508,7 +9532,7 @@
         {
           "id": "night",
           "title": "Night at the high landing",
-          "text": "The camp settles for the night. Talk to anyone by the fire if you like, then say good night to Maelin.",
+          "text": "The camp settles for the night. Tell Maelin what should become of the old stone, talk to anyone by the fire if you like, then say good night to Maelin.",
           "when": {
             "stageFrom": "S10_night",
             "stageTo": "S10_night"

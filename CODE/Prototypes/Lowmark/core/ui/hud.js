@@ -202,6 +202,8 @@ export function hud(o) {
    const steps = q.steps || cat?.quests?.find(c => c.id === q.id)?.steps;
    if (steps?.length) {
     const lines = steps.slice(0, Math.min(steps.length, q.stage + 1)).map((t, i) => i < q.stage ? '<p class="was"><s>' + esc(t) + '</s></p>' : '<p class="now">' + esc(t) + '</p>');
+    // WS5d: with the lessons off, the current step's task line names the next action.
+    const tk = view?.lessons?.track; if (tk?.text && tk.quest === q.id) lines.push('<p class="now">' + esc(tk.text) + '</p>');
     h.push('<h4>Progress · ' + q.stage + ' of ' + steps.length + ' steps done</h4>' + lines.join(''));
    } else if (q.objective) h.push('<h4>Now</h4><p>' + esc(q.objective) + '</p>');
    h.push(rewards(q));

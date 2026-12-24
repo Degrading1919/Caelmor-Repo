@@ -19,7 +19,7 @@ static class Lessons
     public sealed class Arrow{public string? target,tab,orb,bank,crossing;public string[]? unless;public Cond? when;}
     public sealed class Count{public string? label;public string[] flags=Array.Empty<string>();}
     public sealed class Reveal{public string[]? tabs,orbs;}
-    public sealed class Step{public string id="",title="",text="";public Cond when=new(),done=new();public Cond? until,quiet;public Count? progress;public Arrow[]? arrow;public Reveal? reveal;public bool optional;}
+    public sealed class Step{public string id="",title="",text="";public string? task;public Cond when=new(),done=new();public Cond? until,quiet;public Count? progress;public Arrow[]? arrow;public Reveal? reveal;public bool optional;}
     public sealed class Reminder{public string target="",text="";public Cond when=new();}
     public sealed class Prompt{public string title="",text="",confirm="",cancel="";public string? offer;}
     public sealed class Set{public string id="",quest="",name="";public bool tutorial;public string[]? initialTabs,initialOrbs;public Prompt? skip,death;public Step[] steps=Array.Empty<Step>();public Reminder[]? reminders;}
@@ -273,6 +273,8 @@ sealed partial class Resident
     }
     void Remind(){
         if(Talking<0){remindShown=-1;return;}
+        // WS5d: a conversation kept open after an answer ends quietly when nothing is left to say.
+        if(TalkKept){if(!Moving&&!pending.HasValue&&!Topics(Talking).Any()){Talking=-1;TalkKept=false;remindShown=-1;}return;}
         if(Moving||remindShown==Talking||Topics(Talking).Any())return;
         var at=Game.CurrentTargetPosition(Talking);if(Dist(at.X,at.Z)>2.3f)return;
         var text=Reminder(Talking);if(text==null){remindShown=Talking;Notice=D.targets[Talking].name+" has nothing to say to you right now.";return;}
@@ -317,11 +319,15 @@ sealed partial class Resident
             static bool ClientOnly(Lessons.Cond? d)=>d?.ev is {} e&&(e is "camera" or "zoom" or "minimap" or "journal"||e.StartsWith("tab:"));
             foreach(var st in tut.steps){
                 if(LessonDone.Contains(tut.id+"."+st.id)||ClientOnly(st.done)||!Holds(st.when,tut.quest)||Holds(st.done,tut.quest))continue;
-                if(track==null&&goal==null&&st.progress is {} pg)track=new{st.title,pg.label,done=pg.flags.Count(Game.Has),of=pg.flags.Length};
+                // WS5d: a step's `task` line names the next action (Settling the camp: the ring and its option).
+                if(track==null&&goal==null){if(st.progress is {} pg)track=new{quest=tut.quest,st.title,pg.label,done=pg.flags.Count(Game.Has),of=pg.flags.Length,text=st.task};else if(st.task!=null)track=new{quest=tut.quest,st.title,label=(string?)null,done=0,of=0,text=st.task};}
                 if(goal==null&&ArrowFor(st,true) is {} g)goal=g;
                 if(goal!=null)break;
             }
         }
+        // WS5d: after the crossing, a map flag at the nearest quest that starts on arrival
+        // (Brookhollow from the far bank), until the player starts a quest beyond the Landing.
+        if(goal==null&&tut!=null&&Crossed.Count>0)goal=NextStart(tut.quest);
         var cross=CrossAsk!=null&&Lessons.Crossings.FirstOrDefault(c=>c.id==CrossAsk) is {} ca&&ca.outbound.warning is {} w?new{ca.id,w.title,w.text,w.confirm,w.cancel}:null;
         v["lessons"]=new{
             tabs=Lessons.AllTabs.Where(tabs.Contains).ToArray(),orbs=Lessons.AllOrbs.Where(orbs.Contains).ToArray(),flash,
@@ -344,6 +350,17 @@ sealed partial class Resident
         }
         if(g.Carry.Length==0&&lifts.Count==0)return null;
         return new{id=g.Carry,load,drop,lifts};
+    }
+    object? NextStart(string tutorialQuest){
+        for(int q=0;q<D.quests.Length;q++)if(D.quests[q].id!=tutorialQuest&&Game.Stage(q)>0)return null;
+        object? best=null;float bd=float.MaxValue;
+        for(int i=0;i<D.actions.Length;i++){
+            var a=D.actions[i];if(a.kind!="enter"||a.minStage!=0||a.quest==tutorialQuest||!Offered(i))continue;
+            int q=Array.FindIndex(D.quests,k=>k.id==a.quest);if(q<0||!Game.QuestAvailable(q))continue;
+            var p=Game.CurrentTargetPosition(Index(a.target));float d=Dist(p.X,p.Z);
+            if(d<bd){bd=d;best=new{target=a.target,x=MathF.Round(p.X,2),z=MathF.Round(p.Z,2)};}
+        }
+        return best;
     }
     object? ArrowFor(Lessons.Step st,bool world=false){
         foreach(var a in st.arrow??Array.Empty<Lessons.Arrow>()){

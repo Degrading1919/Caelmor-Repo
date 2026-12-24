@@ -63,7 +63,7 @@ export function lessons(o) {
  function render() {
   const fell = ls?.fell, tk = ls?.track;
   // Lessons off (WS5): a compact counter only (no text, no skip), e.g. "Moving the camp · Carried 2 / 4".
-  const s = ls?.step || (tk ? {id: 'track:' + tk.title, title: tk.title, text: '', count: {label: tk.label, done: tk.done, of: tk.of}, compact: true} : null);
+  const s = ls?.step || (tk ? {id: 'track:' + tk.title, title: tk.title, text: tk.text || '', count: tk.of > 0 ? {label: tk.label, done: tk.done, of: tk.of} : null, compact: true} : null);
   const show = !hidden && (fell || s);
   panel.hidden = !show;
   if (!show) {shownKey = ''; return}

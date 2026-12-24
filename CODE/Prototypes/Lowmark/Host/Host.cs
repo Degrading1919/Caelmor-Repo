@@ -87,6 +87,9 @@ sealed class Link(Guid id)
             _=>false
         };
         if(!accepted)Denied++;
+        // WS5d: an answer keeps the conversation open (pre-EoC RuneScape returns to the
+        // person's options), so a step that takes several answers is one conversation.
+        else if(c.op=="act"&&Array.FindIndex(Data.actions,a=>a.id==c.key) is var ai&&ai>=0&&Presentation.Topic(Data.actions[ai])&&Index(Data.actions[ai].target) is var ti&&ti>=0&&Data.targets[ti].kind=="npc"){P.Talking=ti;P.TalkKept=true;}
         bool Ate(){P.FoodWait=Resident.FoodTicks;P.AttackWait+=Resident.FoodAttackDelay;return true;}
         bool Learned(string ev){P.Learn(ev);return true;}
         bool Skipped(){P.LessonsOff=true;P.SaveRequested=true;P.Notice="Lessons are off. Every tab is open; your journal still shows what comes next.";return true;}
@@ -99,7 +102,7 @@ sealed class Link(Guid id)
         bool Talk(int t){
             var topics=P.Topics(t).ToArray();
             if(topics.Length==1)return Send(2,topics[0]);
-            P.Talking=t;return Send(9,t,topics.Length==0?1:0);
+            P.Talking=t;P.TalkKept=false;return Send(9,t,topics.Length==0?1:0);
         }
     }
     // Delta replication: centimetre integers, peers only when they enter, move or

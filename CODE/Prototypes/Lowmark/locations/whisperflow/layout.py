@@ -7,7 +7,7 @@ def layout(L):
         'arrival': (-3.7, -2), 'maelin': (-2, -6), 'hollis': (.75, -5.6), 'nan': (-12.5, -9),
         'wynn': (-6.9, -8), 'tovin': (-11.6, -6.5), 'dace': (15, -9), 'false_post': (-1.5, -1.25),
         'old_post': (32, -2), 'footing': (46, -.8), 'maelin_footing': (43, -2), 'coppice': (-33, -19),
-        'timber': (-35, -20), 'skiff': (-15.4, -2), 'grain': (-9, -9), 'trunk': (-12, -7.5),
+        'timber': (-35, -20), 'skiff': (-15.4, -2), 'grain': (-9, -9), 'trunk': (-12, -7.5), 'stores_sacks': (-20.5, -17.5),
         'camp': (-23, -27), 'fire': (-24, -26), 'maelin_camp': (-22, -28), 'hollis_camp': (-21, -26),
         'nan_camp': (-25, -26), 'tovin_camp': (-24, -28), 'ansel': (-20, -27), 'chalk_ring': (-22, -25),
         'crossing': (3, -1), 'silt1': (43, -1), 'silt2': (49, 0), 'silt3': (45, -5), 'leech': (50, -5),
@@ -18,7 +18,7 @@ def layout(L):
         id='whisperflow', name='Whisperflow Landing', frame=L.Frame([0, 0], 0).json(),
         area=[-123, -98, 123, 22], residency='panel',
         quests=['lowmark.main.01_true_line'],
-        present=['quest_done', 'TL_STONE_KEPT', 'TL_STONE_PUBLIC', 'post_found'],
+        present=['quest_done', 'TL_STONE_KEPT', 'TL_STONE_PUBLIC', 'post_found', 'trunk_done'],
         # LandingLive's baked 20 cm walk mask. Inside the claim box the mask alone decides.
         nav=dict(kind='mask', file='../LandingLive/walkable.bin', cols=521, rows=336, x0=-52, z0=-59, cell=.2, claim=[-52.1, -59.1, 52.1, 6]),
         points={k: list(v) for k, v in points.items()},

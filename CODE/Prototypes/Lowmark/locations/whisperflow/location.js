@@ -39,6 +39,7 @@ const SPOTS = [
 // their own kit/figure.js figures, placed and roamed by the host (Host/Wander.cs);
 // the yard's poses for them are hidden. The yard's other people are client
 // walkers (BYSTANDERS) that wander a box round their spot on open ground.
+const TRUNK = 8;   // yard.js: four carts and horses, then Nan's trunk
 const DISTRICT = {9: 'maelin', 10: 'hollis', 11: 'wynn', 12: 'nan', 13: 'tovin', 16: 'dace'};
 const BYSTANDERS = [14, 15, 17, 18, 19, 20];
 
@@ -62,7 +63,10 @@ export default function whisperflow(ctx) {
    for (const z of [-2.4, 0, 2.4]) {const p = new T.Mesh(new T.CylinderGeometry(.05, .05, .9, 6), wood); p.position.set(s * 1.28, .95, z); g.add(p)}
    const rail = new T.Mesh(new T.CylinderGeometry(.035, .035, 5, 6), rope); rail.rotation.x = PI / 2; rail.position.set(s * 1.28, 1.32, 0); g.add(rail);
   }
-  const sheave = new T.Mesh(new T.CylinderGeometry(.22, .22, .12, 12), dark); sheave.rotation.z = PI / 2; sheave.position.set(1.36, 1.62, 0); g.add(sheave);
+  // The sheave that runs on the guide rope, on its own short mast so it never reads as a floating disc (WS5d).
+  const sheave = new T.Mesh(new T.CylinderGeometry(.16, .16, .1, 12), dark); sheave.rotation.z = PI / 2; sheave.position.set(1.36, 1.62, 0); g.add(sheave);
+  const mast = new T.Mesh(new T.BoxGeometry(.09, 1.2, .12), wood); mast.position.set(1.43, 1.05, 0); g.add(mast);
+  const axle = new T.Mesh(new T.CylinderGeometry(.03, .03, .2, 6), dark); axle.rotation.z = PI / 2; axle.position.set(1.4, 1.62, 0); g.add(axle);
   g.traverse(o => {if (o.isMesh) {o.castShadow = true; o.receiveShadow = true}});
   g.name = "Maelin's ferry"; return g;
  }
@@ -155,7 +159,12 @@ export default function whisperflow(ctx) {
   wild: (x, z) => outside(x, z) > 0,
   climate: 'landing', reach: 70,
   // Quest consequences shown in the world: the weathered post is gone once picked up.
-  present(flags) {if (props?.oldPost) props.oldPost.visible = !flags.has('post_found')},
+  present(flags) {
+   if (props?.oldPost) props.oldPost.visible = !flags.has('post_found');
+   // WS5d: Nan's trunk stays by the high landing fire once carried up (also after a relog).
+   const trunk = district?.actors?.[TRUNK];
+   if (trunk) {const [x, z, yaw] = flags.has('trunk_done') ? [-26.3, -26.4, 1.1] : [-12.3, -7.5, .3]; trunk.position.set(x, H(x, z), z); trunk.rotation.y = yaw}
+  },
   haze: (x, z) => 1 - smooth(0, 70, outside(x, z) + max(0, z - 22)),
   actor(a) {
    const i = Object.entries(DISTRICT).find(([, id]) => id === a.id || id === 'maelin' && a.id === 'maelin_return')?.[0];

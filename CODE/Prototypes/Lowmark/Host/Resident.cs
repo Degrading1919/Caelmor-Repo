@@ -61,7 +61,7 @@ sealed partial class Resident
     public Presentation.Profile? Profile;
     public int ProfileVersion;
     string?[] slots=new string?[Presentation.BagSize];
-    public int Talking=-1;
+    public int Talking=-1;public bool TalkKept;
     public int Asked=-1;
     string lastFeedback="";int sayN;object? say;
     public bool SetProfile(Presentation.Profile p){if(Profile!=null)return false;Profile=p;ProfileVersion++;SaveRequested=true;return true;}
@@ -200,8 +200,16 @@ sealed partial class Resident
         var g=goal;
         // WS2: a click on blocked ground walks to the nearest walkable point.
         if(approach<0){
-            if(Nav.Snap(g.x,g.z) is not {} snapped){Dst=null;Notice="Nothing walkable there";return;}
-            g=snapped;
+            // WS5d: nothing walkable near the click (a far minimap click into thicket): walk
+            // to the walkable point nearest the click back along the line towards the player,
+            // as RuneScape walks as close as it can.
+            var snapped=Nav.Snap(g.x,g.z);
+            if(snapped==null){
+                float L=Dist(g.x,g.z);
+                for(float d=6;d<L&&snapped==null&&Budget.Elapsed.TotalMilliseconds<BudgetMs;d+=6){float t=d/L;snapped=Nav.Snap(g.x+(X-g.x)*t,g.z+(Z-g.z)*t);}
+            }
+            if(snapped is not {} sn){Dst=null;Notice="Nothing walkable there";return;}
+            g=sn;
         }
         path=Nav.Path(X,Z,g.x,g.z);
         // A search cut by the time budget (cold collision tiles) is retried on later
@@ -336,7 +344,7 @@ sealed partial class Resident
             string status=st>=q.stages.Length?"complete":open&&st>0?"in_progress":"not_started";
             return new{q.id,status,stage=st,of=q.stages.Length,objective=status=="in_progress"?q.stages[st].objective:""};
         }).ToArray();
-        if(Talking>=0&&!Moving){
+        if(Talking>=0&&!Moving&&!pending.HasValue){
             var at=g.CurrentTargetPosition(Talking);
             var topics=Topics(Talking).Select(i=>new{key=D.actions[i].id,label=D.actions[i].label}).ToArray();
             if(Dist(at.X,at.Z)<=2.3f&&topics.Length>0)v["talk"]=new{id=D.targets[Talking].id,name=D.targets[Talking].name,topics};

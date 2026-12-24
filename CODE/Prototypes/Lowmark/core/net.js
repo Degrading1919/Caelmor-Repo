@@ -37,11 +37,13 @@ import {chest, bundle, table, crate, grainSack, slatCrate} from '../kit/props.js
 const max = Math.max, TICK = .1, DELAY = .14;
 // Pick cylinders by kind: [radius m, height m]. Generous, so a moving person or
 // a small object is easy to click (WS5 playtest).
-const PICK = {npc: [.6, 1.95], keeper: [.6, 1.95], enemy: [.85, 1.2], flock: [.7, 1], post: [.55, 1.9], tree: [1.1, 2.4], cart: [1.7, 1.9],
+// WS5d: generous bodies for people and creatures (they move, and foliage hides parts of them).
+const PICK = {npc: [.85, 2.05], keeper: [.85, 2.05], enemy: [1.15, 1.4], flock: [1, 1.2], post: [.55, 1.9], tree: [1.1, 2.4], cart: [1.7, 1.9],
  camp: [2.6, .7], fire: [1.1, 1.1], mark: [.9, .7], stone: [1, 1.1], bank: [1.1, 1.6], pack: [.75, .9], ferry: [2, 1.8], thing: [.8, 1.3]};
 // Ops that leave the camera where it is (interface changes, not orders to move).
 const QUIET = new Set(['save', 'sprint', 'run', 'retaliate', 'examine', 'slot', 'profile', 'equip', 'unequip', 'stance', 'questskill', 'deposit', 'withdraw', 'closebank', 'eat']);
 const clock = () => performance.now() / 1000;
+const pickTmp = new T.Vector3();
 
 // Host-tick samples of one presented position, read back at a delayed time.
 function track() {
@@ -396,7 +398,9 @@ export function connect(ctx) {
     if (!opts.length) continue;
     const o = actors.get(a.id), drawn = o && o.visible && !o.userData.owned && attached(o);
     if ((enemy || a.kind === 'flock') && o && !o.userData.owned && (!o.visible || o.userData.motion?.defeat >= 0 && !a.dead)) continue;
-    const p = drawn ? o.position : walkers.get(a.id) || live.get(a.id) || a;
+    let p = drawn ? o.position : walkers.get(a.id) || live.get(a.id) || a;
+    // WS5d: a location's own figure (swimmers, the ferryman) is picked where it is drawn.
+    if (!drawn && o && o.visible && o.userData.owned && attached(o)) {const w = o.getWorldPosition(pickTmp); if (Math.hypot(w.x - a.x, w.z - a.z) < 30) p = {x: w.x, z: w.z}}
     const [r, height] = PICK[a.kind] || PICK.thing;
     out.push({a, id: a.id, x: p.x, z: p.z, enemy, kind: a.kind, name: a.name, lvl: a.lvl ?? cat?.targets?.[a.id]?.lvl, opts, height, r: cat?.targets?.[a.id]?.pick || r});
    }
