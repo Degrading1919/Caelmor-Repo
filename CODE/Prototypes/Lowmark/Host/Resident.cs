@@ -51,7 +51,9 @@ sealed partial class Resident
     public int AttackWait;
     (float x,float z) fightGoal;long replanAt;
     public (float x,float z)? Dst;
-    public bool Idle=>Fighting<0&&!Moving&&!pending.HasValue&&Game.ChannelRemaining==0&&Talking<0;
+    public bool Idle=>Fighting<0&&!Moving&&!pending.HasValue&&!Channelling&&Talking<0;
+    // A channel in progress. The session keeps a stale remaining count after an interruption.
+    public bool Channelling=>Game.ChannelAction>=0&&Game.ChannelRemaining>0;
     // Auto-retaliate: an attacked idle player fights back (setting on by default).
     public void Attacked(int enemy){
         if(!Retaliate||!Idle||!CanFight(enemy))return;
@@ -305,6 +307,13 @@ sealed partial class Resident
         var a=D.actions[i];
         return Placed(a.target)&&Game.Available(i)&&Game.TargetVisible(Index(a.target));
     }
+    // Polish 5 (r2_46): a make or use action asked for without its inputs is refused with what is
+    // missing ("You need some common timber for that."), not the session's generic line.
+    public string? Missing(int i){
+        var a=D.actions[i];if(a.kind!="craft"&&a.kind!="consume")return null;
+        var miss=a.inputs.Where(x=>Game.Quantity(x.id)<x.count).Select(x=>D.items.FirstOrDefault(m=>m.id==x.id)?.name.ToLowerInvariant()??x.id).ToArray();
+        return miss.Length==0?null:"You need some "+string.Join(" and some ",miss)+" for that.";
+    }
     // The journal follows the location the walker stands in; on the road it keeps
     // the last location's page.
     void Locate(){
@@ -412,7 +421,10 @@ sealed partial class Resident
             // anything to cook. Pre-EoC RuneScape cooks by using the food on the fire, so the choice
             // only exists once you hold the food. A make or use action with inputs is listed once the
             // player holds at least one of them; a missing other input is then explained on refusal.
-            if((a.kind=="craft"||a.kind=="consume")&&a.inputs.Length>0&&!a.inputs.Any(x=>Game.Quantity(x.id)>0))continue;
+            // Polish 5 (blind playtest 4, r2_45): holding only the fuel (timber) listed "Cook" at the
+            // fire with no food in the pack. The first input is the thing worked (the raw food, as
+            // RuneScape's "Use Raw X -> Fire"); the choice shows only while that is held.
+            if((a.kind=="craft"||a.kind=="consume")&&a.inputs.Length>0&&Game.Quantity(a.inputs[0].id)<=0)continue;
             // WS5: an enter volume is offered as a walk onto the spot ("Wade into the shallows"):
             // arriving there starts it, as before. A first-time player had nothing to click.
             if(a.kind=="enter"){if(string.IsNullOrEmpty(a.label))continue;var at=Game.CurrentTargetPosition(ti);o.Add(new{o=a.label,op="move",key="",x=MathF.Round(at.X,2),z=MathF.Round(at.Z,2)});continue;}

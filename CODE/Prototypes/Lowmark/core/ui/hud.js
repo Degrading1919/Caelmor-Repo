@@ -19,8 +19,11 @@ const CONTROLS = [['Left-click', 'Walk, or the first option on a person, object 
 
 export function hud(o) {
  const {root, send, audio, debug} = o;
+ {const st = document.createElement('style'); st.textContent = '#xpdrops{position:absolute;top:.4rem;right:19.6rem;width:7rem;height:6.5rem;pointer-events:none;overflow:hidden}#xpdrops div{position:absolute;right:0;bottom:0;display:flex;align-items:center;gap:.3rem;font:700 .95rem Georgia,serif;color:#fff3c4;text-shadow:0 1px 2px #000,0 0 4px #000;animation:xpup 1.9s ease-out forwards;white-space:nowrap}#xpdrops div img,#xpdrops div svg{width:1.2rem;height:1.2rem}@keyframes xpup{0%{transform:translateY(0);opacity:0}10%{opacity:1}75%{opacity:1}100%{transform:translateY(-5.2rem);opacity:0}}'; document.head.append(st)}
+ let xpNext = 0;
+ const xpDrop = (id, n) => {const box = root.querySelector('#xpdrops'); if (!box) return; const now = performance.now(), wait = Math.max(0, xpNext - now); xpNext = now + wait + 380; const e = document.createElement('div'); e.innerHTML = skillIcon(id) + '<span>+' + n + '</span>'; e.style.animationDelay = wait + 'ms'; e.style.opacity = 0; box.append(e); setTimeout(() => e.remove(), 2000 + wait)};
  root.insertAdjacentHTML('beforeend', `
-<div id="area"><span class="cap"></span><b></b></div>
+<div id="area"><span class="cap"></span><b></b></div><div id="xpdrops" aria-hidden="true"></div>
 <div id="mapbox"><canvas id="minimap" aria-label="Minimap: click to walk"></canvas><i id="mapring"></i>
  <button id="compass" title="Face north" aria-label="Face north"><svg viewBox="0 0 40 40"><path d="M20 3.5l4.6 16.2-4.6 1.4-4.4-1.6z" fill="#b8321f" stroke="#1a0a04" stroke-width="1.1" stroke-linejoin="round"/><path d="M20 3.5l4.6 16.2-4.6 1.4z" fill="#7a1a0e"/><path d="M20 36.5l4.4-16.6-4.4-1.2-4.6 1.4z" fill="#e8d8b2" stroke="#1a0a04" stroke-width="1.1" stroke-linejoin="round"/><path d="M20 36.5l-4.6-16.4 4.6-1.4z" fill="#b8a47e"/><circle cx="20" cy="20" r="2.4" fill="#e0b56a" stroke="#2a1606" stroke-width="1"/><text x="20" y="14.6" text-anchor="middle" font-size="6.4" font-family="Palatino Linotype,Georgia,serif" font-weight="700" fill="#fff4d8" stroke="#1a0a04" stroke-width=".5" paint-order="stroke">N</text></svg></button>
  <div class="orb hp" title="Health"><span class="num">–</span><span class="ball"><span class="fill"></span>${ORB.hp}</span></div>
@@ -331,6 +334,9 @@ export function hud(o) {
   }
   if (flashTab && tab !== flashTab) tabs.querySelector('[data-tab=' + flashTab + ']')?.classList.add('hint');
   shownTabs = list;
+  // Polish 5 (blind playtest 4, r1b_03): before the first tab is taught the side panel was a
+  // full-width frame holding one Settings button; it now shrinks to that one tab.
+  root.querySelector('#side')?.classList.toggle('solo', [...tabs.children].filter(b => !b.classList.contains('lesson-hidden')).length <= 1);
   if (want && tab && !want.has(tab)) show(want.has('inventory') ? 'inventory' : null);
   runOrb.classList.toggle('lesson-hidden', !!orbs && !orbs.includes('run'));
   hpOrb.classList.toggle('lesson-hidden', !!orbs && !orbs.includes('hp'));
@@ -374,6 +380,10 @@ export function hud(o) {
   // Host events (.work/sys/contract.md §2): lv (levels this tick), cl (combat level), qc (quest complete).
   event(name, d) {
    if (name === 'lv') {for (const [id, level] of d) api.levelUp(id, level)}
+   // Polish 5 (blind playtest 4, r1b_60/62): RuneScape's XP drops. Every gain floats up beside
+   // the orbs as it is earned (host `xp`: [[skill, amount], ...]), so progress reads at once
+   // even when a level waits for the end of a stage.
+   else if (name === 'xp') {for (const [id, n] of d || []) if (n > 0) xpDrop(id, n)}
    else if (name === 'cl') {
     // Folded into the level message showing (lv arrives before cl in a frame), and a chat line.
     if (cbSeen != null && d > cbSeen) N.combat(d);
@@ -441,7 +451,7 @@ export function hud(o) {
     const b = bars[used++]; b.style.display = 'block'; b.style.left = p[0] + 'px'; b.style.top = p[1] + 'px'; b.firstChild.style.width = (100 * Math.max(0, e.hp) / (m || 1)).toFixed(0) + '%';
    }
    for (let i = used; i < bars.length; i++) bars[i].style.display = 'none';
-   Lsn.frame(s.project, s.seat || (() => 0), s.locate, sel => {const el = root.querySelector(sel); if (!el || el.classList.contains('lesson-hidden')) return null; const r = el.getBoundingClientRect(); return r.width ? r : null});
+   Lsn.frame(s.project, s.seat || (() => 0), s.locate, sel => {const el = root.querySelector(sel); if (!el || el.classList.contains('lesson-hidden')) return null; const r = el.getBoundingClientRect(); return r.width ? r : null}, s.foe);
    s.hint = Lsn.hint;
    map.update(t, dt, s);
   }

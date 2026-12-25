@@ -328,7 +328,9 @@ export function connect(ctx) {
  // telegraph whenever it is winding up on this player.
  function threat() {
   let best = null, bd = 8;
-  for (const a of near) if (a.kind === 'enemy') {
+  // Polish 5 (r2_43..53): a slain boar still listed for its harvest kept the reach ring and
+  // "In combat" until the crossing. A corpse is never a threat.
+  for (const a of near) if (a.kind === 'enemy' && !a.dead) {
    const p = pos(a.id, a), d = Math.hypot(p.x - me.x, p.z - me.z), mine = live.get(a.id)?.tgt === me.key;
    if (live.get(a.id)?.state === 2) continue;      // walking home
    if (d < bd || a.wind > 0 && d < 12 && (mine || !ws2)) {bd = d; best = a}

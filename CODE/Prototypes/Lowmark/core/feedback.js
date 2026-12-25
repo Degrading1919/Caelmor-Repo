@@ -81,16 +81,20 @@ export function feedback({scene, cam, seat, hud, floors = [], figure = () => nul
  layer.insertAdjacentHTML('beforeend', '<div id="fxhurt"></div><svg id="fxring" viewBox="0 0 60 60"><circle class="bg" cx="30" cy="30" r="24"/><circle class="fg" cx="30" cy="30" r="24" transform="rotate(-90 30 30)" stroke-dasharray="150.8" stroke-dashoffset="150.8"/></svg><div id="fxlabel"></div>');
  const ringSvg = layer.querySelector('#fxring'), ringFg = layer.querySelector('.fg'), label = layer.querySelector('#fxlabel'), hurtVeil = layer.querySelector('#fxhurt');
  // World markers: walk destination, hover highlight, enemy reach and windup.
- const dest = ringMesh(.32, .4, 0xf5d79a, .9, 21), destDot = ringMesh(0, .09, 0xf5d79a, .9, 21);
- const hover = ringMesh(.55, .64, 0xf3cf86, .85, 22);
- const reach = ringMesh(.94, 1, 0xffb66b, .7, 20), wind = ringMesh(0, 1, 0xff4534, .32, 19, true), windEdge = ringMesh(.9, 1, 0xff4534, .95, 20, true);
+ // Polish 5 (blind playtest 4, r2_41/42): rings on the ground were drawn over everything, so
+ // a ring behind the stores or a tree read as floating in the roof or the canopy. Every ground
+ // ring is now depth-tested (lifted off the ground by a polygon offset), as RuneScape's tile
+ // markers sit on the ground under roofs and trees.
+ const dest = ringMesh(.32, .4, 0xf5d79a, .9, 21, true), destDot = ringMesh(0, .09, 0xf5d79a, .9, 21, true);
+ const hover = ringMesh(.55, .64, 0xf3cf86, .85, 22, true);
+ const reach = ringMesh(.94, 1, 0xffb66b, .7, 20, true), wind = ringMesh(0, 1, 0xff4534, .32, 19, true), windEdge = ringMesh(.9, 1, 0xff4534, .95, 20, true);
  // This player's recovery pack (after a death): a slow gold ring on the ground
  // and a bundle glyph bobbing above it (the minimap marks it too).
- const packRing = ringMesh(.5, .62, 0xf2c25a, .85, 21), packDot = ringMesh(0, .5, 0xf2c25a, .18, 21);
+ const packRing = ringMesh(.5, .62, 0xf2c25a, .85, 21, true), packDot = ringMesh(0, .5, 0xf2c25a, .18, 21, true);
  // Carrying (WS5): the drop zone for the load in hand, a broad gold ring with a
  // soft fill, and a ring under each load waiting to be lifted.
- const dropRing = ringMesh(.9, 1, 0xf2c25a, .9, 21), dropFill = ringMesh(0, .9, 0xf2c25a, .16, 21);
- const liftRings = [0, 1, 2, 3].map(() => ringMesh(.86, 1, 0xf2dc8a, .8, 21));
+ const dropRing = ringMesh(.9, 1, 0xf2c25a, .9, 21, true), dropFill = ringMesh(0, .9, 0xf2c25a, .16, 21, true);
+ const liftRings = [0, 1, 2, 3].map(() => ringMesh(.86, 1, 0xf2dc8a, .8, 21, true));
  const group = new T.Group(); group.name = 'Feedback'; scene.add(group);
  for (const m of [dest, destDot, hover, reach, wind, windEdge, packRing, packDot, dropRing, dropFill, ...liftRings]) group.add(m);
  // Hit splats: a fixed pool; up to four on one combatant at once, laid out
@@ -136,7 +140,7 @@ export function feedback({scene, cam, seat, hud, floors = [], figure = () => nul
   const at = new T.Vector3(target.x, y0 + H / 2, target.z);
   for (const m of found) if (shown(m) && !(function under(p) {for (; p; p = p.parent) if (no.has(p)) return true; return false})(m)) add(m, at);
  }
- let next = 0, destAt = -9, hurtAt = -9, now = 0;
+ let next = 0, destAt = -9, hurtAt = -9, now = 0, propLine = false;
  const v = new T.Vector3();
  const toScreen = (x, y, z) => {v.set(x, y, z).project(cam); return v.z < 1 && v.z > -1 ? [(v.x + 1) * innerWidth / 2, (1 - v.y) * innerHeight / 2] : null};
  const api = {
@@ -170,7 +174,10 @@ export function feedback({scene, cam, seat, hud, floors = [], figure = () => nul
    if (key !== outlined.key) outline(target, o, key);
    // The ground ring stays only for a marked zone on the ground with nothing drawn to outline.
    hover.visible = !!target && !outlined.list.length;
-   if (target) {const c = target.enemy ? 0xff7a5c : target.kind === 'npc' || target.kind === 'keeper' ? 0xf6e07a : 0xf3cf86; hover.material.color.set(c); outlineMat.uniforms.color.value.set(c)}
+   // Polish 5 (blind playtest 4): a prop's outline (the coppice) was a thick, bright yellow band;
+   // scenery now takes a thinner, softer line, people and creatures keep the strong one.
+   propLine = !!target && !o;
+   if (target) {const c = target.enemy ? 0xff7a5c : target.kind === 'npc' || target.kind === 'keeper' ? 0xf6e07a : propLine ? 0xd8c393 : 0xf3cf86; hover.material.color.set(c); outlineMat.uniforms.color.value.set(c)}
   },
   hovered: null,
   // Carry view from the host (Host/Lessons.cs CarryView): {id, load, drop: {x, z, label}, lifts: [{x, z, label}]} or null.
@@ -185,7 +192,7 @@ export function feedback({scene, cam, seat, hud, floors = [], figure = () => nul
     if (!s.moving && age > .5 && hypot(s.me.x - dest.position.x, s.me.z - dest.position.z) < 1.2 || age > 90) api.clearDestination();
    }
    const h = api.hovered;
-   if (outlined.list.length) {outlineMat.uniforms.res.value.set(innerWidth, innerHeight); outlineMat.uniforms.width.value = 2.2 + .5 * sin(t * 5)}
+   if (outlined.list.length) {outlineMat.uniforms.res.value.set(innerWidth, innerHeight); outlineMat.uniforms.width.value = propLine ? 1.3 + .2 * sin(t * 5) : 2.2 + .5 * sin(t * 5)}
    if (h && hover.visible) {const y = seat(h.x, h.z) + .06; hover.position.set(h.x, y, h.z); hover.scale.setScalar(max(h.enemy ? 1.35 : .9, (h.r || .6) / .62) * (1 + .04 * sin(t * 6)))}
    // Drop zone and loads to lift.
    const cz = carrying, dz = cz?.id && cz.drop;
@@ -194,7 +201,11 @@ export function feedback({scene, cam, seat, hud, floors = [], figure = () => nul
     const y = seat(dz.x, dz.z) + .07, R = 2.2 * (1 + .05 * sin(t * 3));
     dropRing.position.set(dz.x, y, dz.z); dropFill.position.set(dz.x, y, dz.z); dropRing.scale.setScalar(R); dropFill.scale.setScalar(R);
     dropRing.material.opacity = .65 + .3 * sin(t * 3);
-    const at = toScreen(dz.x, y + 1.1, dz.z);
+    // Polish 5 (r1b_100): the label sat where the hint arrow points (above the zone) and the
+    // two overlapped; it now hangs under the ring's near edge, the arrow keeps the space above.
+    const cx = cam.position.x - dz.x, cz = cam.position.z - dz.z, cl = hypot(cx, cz) || 1;
+    const at = toScreen(dz.x, y, dz.z), edge = toScreen(dz.x + cx / cl * R, y, dz.z + cz / cl * R);
+    if (at && edge) at[1] = Math.max(at[1], edge[1]) + 34;
     dropTag.style.display = at ? 'block' : 'none';
     if (at) {dropTag.style.left = at[0] + 'px'; dropTag.style.top = at[1] + 'px'; const tx = 'Set down ' + (cz.load || 'the load') + ' here'; if (dropTag.textContent !== tx) dropTag.textContent = tx}
    } else dropTag.style.display = 'none';

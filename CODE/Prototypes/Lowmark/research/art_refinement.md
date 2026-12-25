@@ -411,3 +411,55 @@ unchanged.
 
 Not done in this pass (time went to the tutorial, as directed): forest
 understorey and ground cover, Brookhollow close-up z-fighting.
+
+## Tutorial polish (polish 5, 25 December 2026)
+
+Blind playtest 4 scored the tutorial 6.5/10 (stills in `.work/pt4/shots/`, not
+committed). Each fix below was checked first against how pre-EoC RuneScape
+handles the same moment. References, for structure only: runescape.wiki
+*Tutorial_Island* (the local transcript in `00_ADMIN/Reference` is Jagex
+copyright, read for structure, nothing quoted), runescape.wiki *Cooking*
+("use the raw food on a fire or range"), *Options* (roof removal), *Experience*
+(the XP counter and XP drops), *Dialogue* (the one-line "Click here to
+continue" reply), oldschool.runescape.wiki *Tutorial Island* (the combat
+instructor points at the rat), *Character Creator* and *Entity highlighting*.
+No RuneScape text, names or art are used.
+
+| # | Finding | RuneScape | Change |
+|---|---|---|---|
+| 1 | Skip path: the camp fire offered "Cook dried game strips" holding only timber, then refused with the generic line | Cooking is "use raw food on the fire"; with no raw food there is nothing to choose, and a refusal names what is missing | A make or use action is listed only while its first input (the thing worked, the raw meat) is held (`Host/Resident.cs Options`). Asked for anyway, it says "You need some game meat for that." (`Resident.Missing`, `Host/Host.cs`). Label "Cook game meat", matching the raw item; result text "You dry the game meat over the fire into strips." |
+| 2 | The boar fight happened behind a trunk or in the smoke | Roofs over the player are removed; NPCs stay readable and clickable | Scenery up to 5 m in front of the nearest enemy (the trunk it stands behind) is cut away (`core/sight.js` `aim`, used by the residency cut and the Landing's canopy and trunk cut), and the enemy shows as a red silhouette through anything nearer the camera (`silhouette('foe')`). A first try cut everything on the line, which left floating branches; the 5 m limit and the silhouette replaced it |
+| 3 | The hint arrow sat over the footing, over a bystander, over the person behind Maelin, over the set-down label and over the tab row | The combat tutor's arrow is on the rat; arrows point at the item in the interface | In a fight the arrow goes on the live creature nearest the player near the arrow's place; over people and creatures the tip rests just over the head; in the pack it sits on the slot; the "Set down" label moved under the drop ring (`core/ui/lessons.js`, `core/app.js`, `core/feedback.js`) |
+| 4 | "Maelin is ready at the ferry steps" while she stood at the camp fire | The guide waits by the way off the island | While the ferry offers Cross, Maelin waits on its deck at the nearer slip, facing the bank (`locations/whisperflow/location.js`) |
+| 5 | The progress spinner stayed over the head from the harvest to the crossing | The skill animation stops when interrupted | The session keeps a stale tick count after an interruption; the host sends a channel only while one is live (`Resident.Channelling`). ws4 now proves the harvest, the cooking refusal and an interrupted channel |
+| 6 | An orange ring floated in the canopy | Tile markers sit on the ground, under trees and roofs | Every ground ring is depth tested (`core/feedback.js`); a corpse is never a threat, so no ring or "In combat" lingers on the slain boar (`core/net.js`) |
+| 7 | Levels felt late; combat level stayed 1 at Melee 2 | XP drops float up as XP is earned | XP drops beside the orbs on every gain (`core/ui/hud.js`, host `xp`). The combat level is by design: floor((Defence + Vitality) / 4 + style / 2) is 1 at Melee 2. Quest combat XP still pays at the stage end (B6) |
+| 8 | Skip-mode task card used the journal's bare objective | The quest journal names people and places | Every world step has a `task` line naming the person and the place (content) |
+| 10 | Geese like bowling pins, the boar a brown box | Low-poly, but each creature reads by silhouette | New low-poly boar (shoulder, bristled crest, snout, tusks, ears, four legs, tail) and goose (body, folded wings, long neck, head, beak, legs) with pivots that walk, idle, graze and square up (`kit/creatures.js`, `core/anim.js`) |
+| 11 | "1" needed for a single reply; journal line before the NPC line; option punctuation; Wynn named after a Hollis box; reward wording | One-option replies continue with a click or Space | Space or Enter takes a single reply and it is shown without a number; replies end with a full stop; "Your journal is updated" waits until the dialogue closes; "You take the dispatch order."; reward "Crew hatchet" (`core/ui/dialogue.js`, `core/app.js`, content) |
+| 12 | The player merged into posts and trunks | RS3 offers a player silhouette through scenery | The player's figure shows as a soft warm silhouette where scenery stands in front (`core/sight.js` `silhouette`, GreaterDepth with each vertex moved along its view ray, so it never ghosts over itself) |
+| 14 | The land streamed before the creator; the creator reflowed on a body switch; the default woman's face read as a man's; an empty tab frame | The character designer opens at once | The creator opens as soon as the player is placed and their location is drawn; the land streams behind it. Hidden creator rows keep their place. Women's brows are thinner, softer and lifted at the inner end, with a lash flick and a softer mouth line (`kit/figure.js`). Before the first tab the side panel shrinks to the one Settings tab |
+| 15 | Garish coppice outline; panel semi-transparent between steps; boar respawn by the camp; "Maelin's ferry" announced as a place | Scenery highlights are subtle; places are named by area | Scenery outlines are thinner and softer; the step panel stays solid as it changes; the repeatable wild boar's spawn moved from 12 m to 18 m from the camp fire (`locations/whisperflow/layout.py`); the far bank takes the road's name |
+
+Not changed, with reasons:
+
+* **Combat oddities** (the first attack click not engaging, the step-aside click
+  during the charge, enemies under the guide panel, the leech on dry grass):
+  not reproduced in the scripted runs; the hint arrow now leads to the creature.
+* **Grain cart sacks**: the cart is part of the reviewed Whisperflow panel
+  (`Prototypes/Whisperflow`), so its sacks are not split per load in this pass.
+* **Run earlier, shorter carry path, coppice overshoot**: changing the order of
+  lessons or the carry route is a design change; left for the Director.
+* **The weathered post** is picked up by its left-click option, as RuneScape's
+  ground items are; a click just beside it lands on its pick cylinder.
+* **NPC over the player at spawn**: not reproduced.
+* **Black screen on one `?auto` open**: not reproduced in this pass's opens (six `?auto` opens and one title-screen open, all reached play).
+
+### Narrative proposals (not canon)
+
+* Maelin's footing reminder (D5.06) says the coppice is "up the bank"; from the
+  footing the coppice is back past the tollpost, behind the landing. Proposed:
+  "Coppice is back past the landing, up the bank behind it." Not applied; the
+  skip-mode task line and the gather step already say "behind the landing".
+* The crossing step could add "Maelin waits on the ferry at the steps below the
+  tollpost." Not applied: Maelin now stands there, so the existing text agrees.

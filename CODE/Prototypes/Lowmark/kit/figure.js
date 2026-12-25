@@ -216,7 +216,9 @@ export function named(name) {
 // The traveller (player and peers): look = [frame, skin, hair, hairColour, top, legs, feet].
 export function traveller({build = 'a', skin = 0xb6825c, hair = 'cropped', hairColour = 0x4b3222, top = 0x8a7a5e, legs = 0x5f5a4c, feet = 0x6d4b35, beard} = {}) {
  const t = new T.Color(top), dark = t.clone().multiplyScalar(.62).getHex(), lift = t.clone().lerp(new T.Color(0xd8ccae), .45).getHex();
- return {fem: build === 'a', build, age: .3, skin, hair, hairColour, beard: beard ?? (build === 'b' ? 'short' : 'none'), eyes: 0x4f3a22, brow: 0,
+ // Polish 5 (blind playtest 4, r1_04): the default female traveller's face read as a man's
+ // (heavy level brows over a hard mouth line). Her brows now lift a little at the inner end.
+ return {fem: build === 'a', build, age: .3, skin, hair, hairColour, beard: beard ?? (build === 'b' ? 'short' : 'none'), eyes: 0x4f3a22, brow: build === 'a' ? -.07 : 0,
   outfit: build === 'a' ? 'coat' : 'tunic', top, alt: dark, trim: lift, legs, feet, cape: dark, capeLen: .9, hood: hair === 'hooded', hoodColour: top, satchel: true,
   belt: true, height: 1, idles: ['rest', 'look', 'shift'], player: true};
 }
@@ -300,7 +302,8 @@ function face(s, P) {
   if (uz < -.2 && uy > -.3) c.multiplyScalar(.96);
  });
  const lip = skin.clone().lerp(new T.Color(0x8a3a30), s.fem ? .42 : .3).getHex(), lid = skin.clone().multiplyScalar(.8).getHex(), dark = hairC.clone().multiplyScalar(.55).getHex();
- const brow = hairC.clone().multiplyScalar(s.age > .6 ? 1 : .92).getHex();
+ // Polish 5: women's brows are softened towards the skin so they frame the eyes, not glower.
+ const brow = (s.fem ? hairC.clone().lerp(skin, .3) : hairC.clone()).multiplyScalar(s.age > .6 ? 1 : .92).getHex();
  // Eyes: white, iris, lid shadow and lash line, facing out of the head.
  for (const k of [-1, 1]) {
   const d = dir(k * .35, .17, .92).clone(), e = at(H, d.x, d.y, d.z, -.004), yaw = Math.atan2(d.x, d.z);
@@ -308,12 +311,14 @@ function face(s, P) {
   const ir = at(H, d.x * .97, d.y, d.z, .006); P.ball(s.eyes, ir.x, ir.y, ir.z, .0095, .0098, .005, 8, [0, yaw, 0]);
   const pu = at(H, d.x * .97, d.y, d.z, .0095); P.ball(0x120c0a, pu.x, pu.y, pu.z, .004, .0042, .002, 6, [0, yaw, 0]);
   P.ball(lid, e.x, e.y + .0115, e.z + .001, .023, .0065, .0125, 8, [0, yaw, 0]);
-  P.ball(dark, e.x, e.y + .0088, e.z + .004, .022, .0024, .0105, 8, [0, yaw, 0]);
+  P.ball(dark, e.x, e.y + .0088, e.z + .004, .022, s.fem ? .0034 : .0024, .0105, 8, [0, yaw, 0]);
+  // Polish 5: a lash flick at the outer corner for women.
+  if (s.fem) P.rod(dark, [e.x + k * .016, e.y + .009, e.z + .003], [e.x + k * .026, e.y + .0135, e.z + .0005], .0022, .0012, 4, 'hair');
   // Brows: thick enough to read from the gameplay camera.
   // Inner, middle and outer points: level by default, `brow` lifts or lowers the inner end
   // a little (character), women's brows thinner and arched.
   const b0 = at(H, k * .1, .4 - s.brow * .4, .97, -.001), bm = at(H, k * .3, .43 + (s.fem ? .035 : .012), .93, -.001), b1 = at(H, k * .52, .4 + (s.fem ? .01 : 0), .84, -.002);
-  const r0 = s.fem ? .0075 : .0115, r1 = s.fem ? .0055 : .0085;
+  const r0 = s.fem ? .006 : .0115, r1 = s.fem ? .0038 : .0085;
   P.rod(brow, [b0.x, b0.y, b0.z], [bm.x, bm.y, bm.z], r0, (r0 + r1) / 2, 6, 'hair');
   P.rod(brow, [bm.x, bm.y, bm.z], [b1.x, b1.y, b1.z], (r0 + r1) / 2, r1, 6, 'hair');
   // Ears.
@@ -327,7 +332,7 @@ function face(s, P) {
  const m = at(H, 0, -.37, .93, .004);
  P.ball(lip, m.x, m.y + .006, m.z, .027, .0068, .011, 9);
  P.ball(lip, m.x, m.y - .008, m.z - .001, .023, .0088, .011, 9);
- P.rod(0x3a1712, [m.x - .026, m.y - .001, m.z + .006], [m.x + .026, m.y - .001, m.z + .006], .0028, .0028, 5, 'flat');
+ P.rod(s.fem ? 0x5a2620 : 0x3a1712, [m.x - .026, m.y - .001, m.z + .006], [m.x + .026, m.y - .001, m.z + .006], s.fem ? .0018 : .0028, s.fem ? .0018 : .0028, 5, 'flat');
  hair(s, H, P);
  beard(s, H, P, m);
  return m;

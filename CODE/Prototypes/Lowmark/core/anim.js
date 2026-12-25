@@ -187,7 +187,8 @@ export function figure(o, t, dt, cues = {}) {
 export function creature(o, t, dt, cues = {}) {
  const m = state(o), v = measure(o, m, dt);
  if (!m.base) m.base = {scale: o.scale.clone(), rz: o.rotation.z};
- const forms = o.children.filter(c => c.isMesh);
+ // Polish 5: parts hang from pivots (kit/creatures.js rig), so the flash finds every mesh.
+ const forms = m.forms ??= (() => {const f = []; o.traverse(c => {if (c.isMesh && c !== o) f.push(c)}); return f})();
  if (m.defeat >= 0) {
   // Falls on its side, lies there for half a minute (WS5: a kill left nothing behind), then sinks away.
   // A corpse with a harvest left on it (m.keep, set from the host's view) does not sink.
@@ -217,6 +218,17 @@ export function creature(o, t, dt, cues = {}) {
  o.rotation.x = -.2 * m.wind + sin(t * 3) * .026 * (1 - trot) - .06 * trot;
  o.rotation.z = m.base.rz + .05 * trot * sin(m.bound);
  o.position.y += .05 * trot * abs(sin(m.bound)) + .01 * sin(t * 2.4);
+ // Polish 5: legs swing with the bound, the head bobs at rest and drops into the windup; a
+ // goose's neck sways and dips to graze now and then, and its wings lift as it squares up.
+ const rig = o.userData.rig;
+ if (rig) {
+  for (const L of rig.legs) L.p.rotation.x = .62 * trot * sin(m.bound + L.ph);
+  const graze = rig.neck ? max(0, sin(t * .37 + rig.phase) - .82) / .18 * (1 - trot) * (1 - m.wind) : 0;
+  if (rig.head) rig.head.rotation.x = rig.headX + .07 * sin(t * 1.6 + rig.phase) * (1 - trot) + (rig.neck ? -.35 : .32) * m.wind;
+  if (rig.neck) rig.neck.rotation.x = rig.neckX + .06 * sin(t * 1.1 + rig.phase) + 1.05 * graze - .25 * m.wind + .12 * trot;
+  if (rig.wings) for (const w of rig.wings) w.p.rotation.z = w.s * (.04 + .55 * m.wind * (.6 + .4 * abs(sin(t * 16))) + .1 * trot * abs(sin(m.bound)));
+  if (rig.tail) rig.tail.rotation.y = .35 * sin(t * 4.5 + rig.phase) * (.4 + .6 * trot);
+ }
  const q = 1 + .025 * sin(t * 2.4) * (1 - m.wind) + .05 * m.wind * sin(t * 22);
  const b = m.base.scale; o.scale.set(b.x * (1 + .04 * m.wind), b.y * (q - .07 * m.wind), b.z * (1 + .04 * m.wind));
  // Lunge after the windup releases, recoil when hit (towards / away from facing).

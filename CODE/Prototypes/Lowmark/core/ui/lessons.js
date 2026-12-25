@@ -18,9 +18,9 @@ const css = `
 #lesson .opt{margin:.35rem 0 0;font:italic .8rem Georgia,serif;color:#5b4326}
 #lesson .bar{position:absolute;left:0;right:0;bottom:0;height:3px;background:#00000014}#lesson .bar em{display:block;height:100%;background:#a8802f}
 #lesson.fell .ttl{color:#7a1f10}
-#lesson.compact{width:auto;min-width:15rem;padding:.4rem .8rem .5rem}#lesson.compact .ttl{font-size:.95rem}
+#lesson.compact{width:auto;min-width:15rem;max-width:min(30rem,40vw);padding:.4rem .8rem .5rem}#lesson.compact .ttl{font-size:.95rem}
 #lesson.pop{animation:lpop .45s ease-out}
-@keyframes lpop{from{transform:translateY(.6rem);opacity:.2}}
+@keyframes lpop{from{transform:translateY(.6rem)}}
 #larrow{position:absolute;left:0;top:0;width:2.1rem;height:2.6rem;margin:-2.6rem 0 0 -1.05rem;pointer-events:none;z-index:6;filter:drop-shadow(0 2px 2px #000a)}
 #larrow svg{width:100%;height:100%;animation:lbob .9s ease-in-out infinite}
 @keyframes lbob{50%{transform:translateY(-.45rem)}}
@@ -36,7 +36,7 @@ const css = `
 #lpoint{position:fixed;pointer-events:none;z-index:40;border:2px solid #ffd23a;border-radius:4px;box-shadow:0 0 .6rem #ffd23a,inset 0 0 .6rem #ffd23a66;animation:lpt 1.1s ease-in-out infinite}
 @keyframes lpt{50%{border-color:#fff3b0;box-shadow:0 0 1.1rem #ffd23a,inset 0 0 .9rem #ffd23a99}}
 #lesson.done .ttl{color:#3d6a1e}#lesson.done .ttl::before{content:'\\2714  ';color:#3d6a1e}
-#lesson.done .txt{opacity:.55}
+#lesson.done .txt{color:#6b5a40}
 .lesson-hidden{display:none!important}
 @media (max-width:1100px){#lesson{width:min(28rem,48vw);bottom:10.1rem}}
 `;
@@ -144,12 +144,17 @@ export function lessons(o) {
    if (ls && !ls.skip && modalFor === 'skip') {modal.hidden = true; modalFor = null}
   },
   // Per frame: the hint arrow over a thing in the world, a tab or an orb.
-  frame(project, seatAt, locate, tabRect) {
-   const a = hidden ? null : ls?.arrow;
+  frame(project, seatAt, locate, tabRect, foe) {
+   const a = hidden || !ls?.arrow ? null : {...ls.arrow};
    let at = null;
    // People walk about (WS3): follow the live figure when the target is one.
    const live = a?.target && locate?.(a.target);
    if (live) {a.x = live[0]; a.z = live[1]; a.h = live[2]}
+   // Polish 5 (blind playtest 4, r1b_49/51/106): in a fight the arrow sat over the footing or
+   // the grain, and read as pointing at a bystander. Tutorial Island's combat tutor points at
+   // the rat to attack; a live creature near the arrow's place takes the arrow.
+   const f = a && a.x != null && !a.tab && !a.orb && foe?.(a.x, a.z);
+   if (f) {a.x = f[0]; a.z = f[1]; a.h = f[2]}
    let box = null;
    if (a?.tab || a?.orb) {
     const r = tabRect(a.tab ? '[data-tab=' + a.tab + ']' : '.orb.' + a.orb); if (r) at = [r.left + r.width / 2, r.top - 2];
@@ -165,7 +170,7 @@ export function lessons(o) {
       for (const d of root.querySelectorAll('#pane .slot.full[data-name]')) {const nm = d.dataset.name, last = nm.split(' ').pop(); if (words.includes(nm) || last.length > 3 && words.includes(last)) {el = d; break}}
      }
      const er = el?.getBoundingClientRect();
-     if (er?.width) {at = [er.left + er.width / 2, er.top - 2]; box = er}
+     if (er?.width) {at = [er.left + er.width / 2, er.top + er.height * .3]; box = er}   // Polish 5 (r1b_69): the tip on the slot, not on the tab row above it
     }
     if (a.orb) root.querySelector('.orb.' + a.orb)?.classList.add('lhint');
    }
@@ -175,13 +180,15 @@ export function lessons(o) {
    if (bw && !bw.hidden) {
     const el = bw.querySelector('.bgrid .slot.full') || root.querySelector('#pane .slot.full');
     const er = el?.getBoundingClientRect();
-    if (er?.width) {at = [er.left + er.width / 2, er.top - 2]; box = er}
+    if (er?.width) {at = [er.left + er.width / 2, er.top + er.height * .3]; box = er}
    }
    if (!a?.orb) for (const o of root.querySelectorAll('.orb.lhint')) o.classList.remove('lhint');
    point.hidden = !box;
    if (box) Object.assign(point.style, {left: box.left - 3 + 'px', top: box.top - 3 + 'px', width: box.width + 6 + 'px', height: box.height + 6 + 'px'});
    if (!box && !a?.tab && !a?.orb && a && a.x != null) {
-    at = project(a.x, seatAt(a.x, a.z) + (a.h ? a.h + .35 : 2.2), a.z);
+    // Polish 5 (r1b_135/136): the tip sat 0.35 m over the pick height, which from the high
+    // camera reads as over whoever stands behind; it now rests just over the head.
+    at = project(a.x, seatAt(a.x, a.z) + (a.h ? a.h + .15 : 1.7), a.z);
     // Off screen or under the side panel and minimap: the minimap arrow leads instead.
     const side = tabRect('#side'), map = tabRect('#mapbox'), chat = tabRect('#chat');
     const under = r => r && at && at[0] > r.left - 20 && at[0] < r.right + 20 && at[1] > r.top - 40 && at[1] < r.bottom + 20;

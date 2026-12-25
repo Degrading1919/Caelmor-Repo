@@ -204,7 +204,10 @@ export function front({auto = false} = {}) {
      row.append(p);
      refreshers.push(() => {
       const a = ids(), id = list[look[s.i]];
-      row.hidden = !suits(s, id, look, L) && !a.length || (s.suits && s.suits !== sexOf(look, L));
+      // Polish 5 (blind playtest 4): hiding a row (the beard for one body) reflowed the whole
+      // creator on a body switch. The row keeps its place and only its contents go.
+      const off = !suits(s, id, look, L) && !a.length || (s.suits && s.suits !== sexOf(look, L));
+      row.style.visibility = off ? 'hidden' : ''; row.inert = !!off;
       span.innerHTML = esc(s.names?.[id]?.label || id) + `<small>${a.indexOf(look[s.i]) + 1} of ${a.length}</small>`;
      });
     } else {

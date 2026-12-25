@@ -14,6 +14,7 @@ import {landingProps, heroPost} from './props.js';
 import {Walker} from '../../kit/crowd.js';
 import {figure as stride} from '../../core/anim.js';
 import {Mesher} from '../../kit/mesher.js';
+import {sight, SIGHT} from '../../core/sight.js';
 // pt3 signpost: base (x, z) and a point up the road it points along (world road brookhollow_to_landing).
 const SIGN = [4.1, 31.2, -8, 41];   // beside the road, not on it
 import {bedroll, bundle, sackPile} from '../../kit/props.js';
@@ -62,6 +63,7 @@ export default function whisperflow(ctx) {
  // The far-bank road and slip sink only the plants that would stand on them.
  const sink = (x, z, w) => z > 18 && (abs(x - 4) < 2.4 && z < 30 || world.nearRoad(x, z, w + 1).d < w);
 
+ function makePilot() {const o = make('person', 10, 'Maelin Rowe'); o.traverse(m => {if (m.isMesh) m.castShadow = m.receiveShadow = true}); panel.add(o); return o}
  function ferryFlat() {
   const g = new T.Group(), wood = new T.MeshLambertMaterial({color: 0x7a5a3d}), dark = new T.MeshLambertMaterial({color: 0x3d2e22}), rope = new T.MeshLambertMaterial({color: 0xbfa070});
   const deck = new T.Mesh(new T.BoxGeometry(2.7, .16, 5.6), wood); deck.position.y = .46; g.add(deck);
@@ -90,9 +92,11 @@ export default function whisperflow(ctx) {
   for (const tree of [plants.canopy, plants.root]) {
    const m = tree.material, prepare = m.onBeforeCompile, oldKey = m.customProgramCacheKey(); m.customProgramCacheKey = () => oldKey + '-clear';
    m.onBeforeCompile = (s, rr) => {
-    prepare.call(m, s, rr); s.uniforms.clipDistance = clip;
-    s.fragmentShader = 'uniform float clipDistance;\n' + s.fragmentShader.replace('#include <clipping_planes_fragment>', `#include <clipping_planes_fragment>
-    if(clipDistance>0. && (vViewPosition.z<clipDistance*.61 || (length(vViewPosition.xy)<1.8 && vViewPosition.z<clipDistance-.12)))discard;`);
+    prepare.call(m, s, rr); s.uniforms.clipDistance = clip; s.uniforms.sightAt = sight;
+    // Polish 5 (r1b_103, r2_41): and the trunk or canopy in front of the creature being fought (core/sight.js).
+    s.fragmentShader = 'uniform float clipDistance;\nuniform vec4 sightAt;\n' + s.fragmentShader.replace('#include <clipping_planes_fragment>', `#include <clipping_planes_fragment>
+    if(clipDistance>0. && (vViewPosition.z<clipDistance*.61 || (length(vViewPosition.xy)<1.8 && vViewPosition.z<clipDistance-.12)))discard;
+    ${SIGHT}`);
    };
   }
   for (const i of [...Object.keys(DISTRICT), ...BYSTANDERS]) district.actors[i].visible = false;
@@ -235,6 +239,15 @@ export default function whisperflow(ctx) {
     else if (i === 0) {f.visible = true; f.position.set(4, .02 * sin(t * 1.3), p.z > 15 ? 22.4 : 9.6)}
     else f.visible = false;
    });
+   // Polish 5 (blind playtest 4, "The crossing"): the step says Maelin is ready at the ferry
+   // steps, so while the ferry offers Cross she waits on its deck at the nearer slip, facing
+   // the bank (Tutorial Island ends with the guide standing by the way off the island).
+   const fe = st?.near?.find(a => a.kind === 'ferry'), waits = ride === null && fe?.opts?.some(o => o.o === 'Cross');
+   if (waits) {
+    const fz = flats[0].position.z, near = fz < 15;
+    pilot ??= makePilot(); pilot.visible = true; pilot.rotation.set(0, near ? PI : 0, 0);
+    pilot.position.set(4.7, .545 + flats[0].position.y, fz + (near ? 1.4 : -1.4));
+   } else if (ride === null && pilot) pilot.visible = false;
    const post = st?.near?.find(a => a.id === 'true_post');
    marker.visible = !!post; if (post) marker.position.set(post.x, world.seat(post.x, post.z), post.z);
    rise.visible = (st?.me?.rise || 0) > 0;
@@ -278,7 +291,7 @@ export default function whisperflow(ctx) {
    const out = name === 'ferry_out', z0 = out ? 9.6 : 22.4, z1 = out ? 22.4 : 9.6;
    const m = k < .14 ? 0 : k > .86 ? 1 : (k - .14) / .72, e = m * m * (3 - 2 * m);
    ride = z0 + (z1 - z0) * e;
-   if (!pilot) {pilot = make('person', 10, 'Maelin Rowe'); pilot.traverse(o => {if (o.isMesh) o.castShadow = o.receiveShadow = true}); panel.add(pilot)}
+   pilot ??= makePilot();
    const bob = .02 * sin(k * 40), dir = out ? 1 : -1;
    pilot.visible = true; pilot.position.set(4.85, .545 + bob, ride - 1.9 * dir); pilot.rotation.y = out ? 0 : PI;
    pilot.rotation.z = .08 * sin(k * 9);

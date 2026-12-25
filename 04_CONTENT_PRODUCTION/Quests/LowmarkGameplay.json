@@ -3558,7 +3558,7 @@
       "id": "order_transfer",
       "target": "hollis",
       "label": "Take the dispatch order",
-      "text": "Wynn hands over the dispatch order.",
+      "text": "You take the dispatch order.",
       "kind": "inspect",
       "quest": "lowmark.main.01_true_line",
       "minStage": 8,
@@ -4277,8 +4277,8 @@
     {
       "id": "cook_meat",
       "target": "fire",
-      "label": "Cook dried game strips",
-      "text": "Dried game strips prepared.",
+      "label": "Cook game meat",
+      "text": "You dry the game meat over the fire into strips.",
       "kind": "craft",
       "quest": "",
       "minStage": 0,
@@ -7740,7 +7740,7 @@
         "rewards": [
           "The crossing at Whisperflow Landing",
           "Reading the river: crossing markers become readable",
-          "Crew hatchet (kept, if it was loaned)",
+          "Crew hatchet",
           "Small payment",
           "Melee, Woodcutting, Hunting and Cooking XP from the work itself"
         ],
@@ -8983,6 +8983,7 @@
           "id": "walk",
           "title": "Walking",
           "text": "Click on the ground where you want to go. Follow the road down to the landing, where voices are raised. The arrow shows the way, here and on the map in the top corner, and you can click the map to walk too.",
+          "task": "Walk down the road to the tollpost at Whisperflow Landing, where voices are raised.",
           "when": {
             "stageFrom": "S00_arrive",
             "stageTo": "S00_arrive"
@@ -9026,6 +9027,7 @@
           "id": "talk",
           "title": "Talking to people",
           "text": "Maelin Rowe, the barge master, and Hollis Avery, a Crestbridge keeper, are arguing at the tollpost. Click someone to talk to them. Press Space or click to read on, and pick a reply with the mouse or the number keys. Hear both sides.",
+          "task": "Talk to Maelin Rowe and Hollis Avery at the tollpost and hear both sides.",
           "when": {
             "stageFrom": "S01_hear_both",
             "stageTo": "S01_hear_both"
@@ -9083,6 +9085,7 @@
           "id": "examine",
           "title": "Examining",
           "text": "Right-click anything to see every option, including Examine. Right-click the yellow marker post on the bank and choose Examine.",
+          "task": "Right-click the yellow marker post on the bank by the tollpost and choose Examine.",
           "when": {
             "stageFrom": "S02_read_post",
             "stageTo": "S02_read_post"
@@ -9101,6 +9104,7 @@
           "id": "inspect",
           "title": "Looking closely",
           "text": "Some things are worth a closer look. Right-click the yellow post again and check its notch, its footing and the drag marks beside it.",
+          "task": "Right-click the yellow marker post again: check its notch, its footing and the drag marks beside it.",
           "when": {
             "stageFrom": "S02_read_post",
             "stageTo": "S02_read_post"
@@ -9131,6 +9135,7 @@
           "id": "trail",
           "title": "Following a trail",
           "text": "The drag marks run upstream along the reed bank. Geese guard a nest on the reed path: they defend it, but they will not chase you past the reeds. Find where the drag marks end.",
+          "task": "Follow the drag marks upstream along the reed bank, past the geese, to where they end.",
           "when": {
             "stageFrom": "S03_find_old_post",
             "stageTo": "S03_find_old_post"
@@ -9197,6 +9202,7 @@
           "id": "fight",
           "title": "Fighting",
           "text": "Wade into the shallows at the old footing. A silt swimmer stirs there: click it to attack. Others follow one at a time. When the water ripples towards you, step aside. If you fall while you learn the Landing you lose nothing: you wake by the fire with everything you carry.",
+          "task": "Clear the silt swimmers and the leech from the shallows at the old footing, upstream of the old post.",
           "when": {
             "stageFrom": "S04_clear_footing",
             "stageTo": "S04_clear_footing"
@@ -9238,6 +9244,7 @@
           "id": "clear",
           "title": "Clearing the footing",
           "text": "The shallows are quiet. Clear the silt from the old footing: stand still while you work.",
+          "task": "Click the old footing and clear the silt from it.",
           "when": {
             "stageFrom": "S04_clear_footing",
             "stageTo": "S04_clear_footing"
@@ -9281,6 +9288,7 @@
           "id": "equip",
           "title": "Wielding",
           "text": "Talk to Maelin at the footing. When she lends you a hatchet, click it in your pack to wield it. The Worn equipment tab shows what you hold, and a wielded hatchet cuts wood and fights.",
+          "task": "Talk to Maelin at the old footing for a hatchet, then click it in your pack to wield it.",
           "when": {
             "stageFrom": "S05_cut_post",
             "stageTo": "S05_cut_post"
@@ -9312,6 +9320,7 @@
           "id": "gather",
           "title": "Woodcutting",
           "text": "Maelin wants a straight stem from a ribboned stool in the renewal coppice, up the bank behind the landing. Click a ribboned stool to cut one.",
+          "task": "Go back past the tollpost to the renewal coppice, up the bank behind the landing, and cut a stem from a ribboned stool.",
           "when": {
             "stageFrom": "S05_cut_post",
             "stageTo": "S05_cut_post"
@@ -9332,6 +9341,7 @@
           "id": "seat",
           "title": "Setting the post",
           "text": "Take the stem back to the old footing. Cut the notch, then seat the post on the stone. Watch the river, then ask Maelin what you saw.",
+          "task": "Take the stem back upstream to the old footing, cut the notch and seat the post on the stone.",
           "when": {
             "stageFrom": "S06_seat_post",
             "stageTo": "S06_seat_post"
@@ -9366,6 +9376,7 @@
           "id": "prove",
           "title": "Proof",
           "text": "Take the weathered post to Hollis at the tollpost and show him what you found. Two proofs will do, and what people told you can count.",
+          "task": "Take the weathered post to Hollis at the tollpost and show him what you found.",
           "when": {
             "stageFrom": "S07_prove",
             "stageTo": "S07_prove"
@@ -9386,6 +9397,7 @@
           "id": "boar",
           "title": "The furrow boar",
           "text": "A furrow boar is in the grain. Draw it off and fight it. When it paws the ground and lowers its head, step out of its line.",
+          "task": "A furrow boar is in Wynn's grain on the road up to the high landing. Draw it off and fight it.",
           "when": {
             "stageFrom": "S08_high_ground",
             "stageTo": "S08_high_ground",
@@ -9409,6 +9421,7 @@
           "id": "carry",
           "title": "Moving the camp",
           "text": "Carry Wynn's three grain sacks and Nan's trunk up to the high landing. Click the sacks on Wynn's cart, or Nan's trunk, to lift a load. Carry it up the road to the marked ground by the high landing fire and click there to set it down.",
+          "task": "Carry Wynn's three grain sacks and Nan's trunk up the road to the marked ground by the high landing fire.",
           "when": {
             "stageFrom": "S08_high_ground",
             "stageTo": "S08_high_ground"
@@ -9496,6 +9509,7 @@
           "id": "harvest",
           "title": "Hunting",
           "text": "\"That's breakfast, if anyone here can cook.\" The boar you drew off the grain still lies by the high landing. Harvest it for its meat, or carry on to Maelin.",
+          "task": "Optional: harvest game meat from the boar by the high landing, or carry on to Maelin by the fire.",
           "when": {
             "stageFrom": "S09_choose",
             "stageTo": "S09_choose",
@@ -9540,6 +9554,7 @@
           "id": "firewood",
           "title": "Firewood",
           "text": "Cooking needs fuel. Cut timber from the renewal coppice.",
+          "task": "Optional: cut timber at the renewal coppice, a short walk from the high landing fire.",
           "when": {
             "stageFrom": "S09_choose",
             "stageTo": "S09_choose",
@@ -9583,7 +9598,8 @@
         {
           "id": "cook",
           "title": "Cooking",
-          "text": "Cook the meat at the high landing fire.",
+          "text": "Click the high landing fire and choose Cook game meat. Drying the meat takes one coppice timber from your pack.",
+          "task": "Optional: click the high landing fire and choose Cook game meat.",
           "when": {
             "stageFrom": "S09_choose",
             "stageTo": "S09_choose",
@@ -9620,6 +9636,7 @@
           "id": "eat",
           "title": "Eating",
           "text": "Food gives back health. Click the dried strips in your pack to eat them when you are hurt. Or keep them: Nan would be glad of a share for the camp.",
+          "task": "Optional: eat the dried game strips from your pack, or keep them for the camp.",
           "when": {
             "stageFrom": "S09_choose",
             "stageTo": "S09_choose",
@@ -9651,6 +9668,7 @@
           "id": "choose",
           "title": "A choice",
           "text": "Maelin and Hollis both want the proof. Talk to Maelin by the fire and decide who keeps it. No answer is wrong.",
+          "task": "Talk to Maelin by the high landing fire and decide who keeps the proof.",
           "when": {
             "stageFrom": "S09_choose",
             "stageTo": "S09_choose"
@@ -9671,6 +9689,7 @@
           "id": "night",
           "title": "The day's end",
           "text": "The day's work is done and the camp is settling by the fire. Tell Maelin what should become of the old stone, talk to anyone by the fire if you like, then say \"Good night, Maelin.\" to end the day.",
+          "task": "Talk to Maelin by the high landing fire and say good night to end the day.",
           "when": {
             "stageFrom": "S10_night",
             "stageTo": "S10_night"
@@ -9691,6 +9710,7 @@
           "id": "cross",
           "title": "The crossing",
           "text": "The true post reads clear. Maelin is ready at the ferry steps. Crossing ends your lessons here; Maelin will ferry you back to the Landing whenever you ask.",
+          "task": "Go down to the ferry steps below the tollpost and cross the river with Maelin.",
           "when": {
             "flags": [
               "quest_done"

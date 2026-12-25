@@ -11,7 +11,7 @@ def layout(L):
         'camp': (-23, -27), 'fire': (-24, -26), 'maelin_camp': (-22, -28), 'hollis_camp': (-21, -26),
         'nan_camp': (-25, -26), 'tovin_camp': (-24, -28), 'ansel': (-20, -27), 'chalk_ring': (-22, -25),
         'crossing': (3, -1), 'silt1': (43, -1), 'silt2': (49, 0), 'silt3': (45, -5), 'leech': (50, -5),
-        'goose1': (25, -3), 'goose2': (28, -4), 'boar': (-14, -23), 'wild_boar': (-34, -32),
+        'goose1': (25, -3), 'goose2': (28, -4), 'boar': (-14, -23), 'wild_boar': (-37, -38),
         'wreck1': (-18, -2), 'wreck2': (-16, -5), 'wreck3': (-19, -6), 'maelin_return': (-2, -6),
         'dace_camp': (-25, -29), 'wynn_camp': (-22, -30), 'true_post': (46, -.6)}
     return dict(

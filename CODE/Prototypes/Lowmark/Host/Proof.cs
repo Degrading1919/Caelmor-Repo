@@ -32,7 +32,7 @@ static partial class Host
             }
             int end=(int)world.Tick+3000;
             do{Frame(true);}
-            while(world.Tick<end&&(p.Moving||p.Game.ChannelRemaining>0||attack&&p.CanFight(Array.FindIndex(Data.enemies,e=>e.id==key[1..]))));
+            while(world.Tick<end&&(p.Moving||p.Channelling||attack&&p.CanFight(Array.FindIndex(Data.enemies,e=>e.id==key[1..]))));
             // A scripted player who loses a fight does what a player would: recovers at
             // the fire, walks back and tries again (hit chance makes a fight's outcome a roll).
             if(attack&&p.Game.Feedback.StartsWith("You recovered")&&!p.Game.Has(Data.enemies[Array.FindIndex(Data.enemies,e=>e.id==key[1..])].killFlag)&&retries<2){retries++;Retries++;Console.WriteLine($"{world.Tick} {key} lost the fight; recovered and trying again");goto again;}
@@ -250,7 +250,7 @@ static partial class Host
         // The party wades in together.
         var history=new List<string>();int kills0=Encounters.Kills,credits0=Encounters.SharedCredits;
         foreach(var l in links)l.Receive(world,Visit(l,"bw_jam"));
-        for(int w=0;w<400&&(w<3||links.Any(l=>l.P.Moving||l.P.Game.ChannelRemaining>0));w++)Frame(true);
+        for(int w=0;w<400&&(w<3||links.Any(l=>l.P.Moving||l.P.Channelling));w++)Frame(true);
         int ticks=0;var hits=new Dictionary<string,int>();
         for(int k=1;k<=5;k++){
             int ei=Array.FindIndex(Data.enemies,e=>e.id=="BW_skitter"+k);
@@ -318,7 +318,7 @@ static partial class Host
         // Both start the same shared action together: one credit each, never two.
         shared0=SharedWork.Credits;int ax=Xp(A),bx=Xp(B);
         foreach(var l in Near(new[]{A,B},"bw_leaner"))l.Receive(world,new(++seq+l.Ack,"act","BW_leaner_notch",0,0));
-        for(int w=0;w<400&&(w<3||new[]{A,B}.Any(l=>l.P.Moving||l.P.Game.ChannelRemaining>0));w++)Frame(true);
+        for(int w=0;w<400&&(w<3||new[]{A,B}.Any(l=>l.P.Moving||l.P.Channelling));w++)Frame(true);
         Ok(A.P.Game.Has("BW_leaner_notch")&&B.P.Game.Has("BW_leaner_notch"),"simultaneous shared action completes for both");
         Ok(Xp(A)-ax==Xp(B)-bx,"simultaneous shared action rewards both exactly once");
         Drive(A,"BW_leaner_back ~30",false);

@@ -10,6 +10,7 @@
 import * as T from 'three';
 import './ui/style.js';
 import {finish} from '../whisperflow/finish.js';
+import {aim, silhouette} from './sight.js';
 import {make} from '../kit/figure.js';
 import {loadWorld, compose, Frame, rng, smooth} from './world.js';
 import {materials, waterMaterial, makeShade, buildTile, track, puddles, ribbon, TILE, X0, Z0} from './terrain.js';
@@ -174,12 +175,17 @@ function cue(name, d = {}) {
 }
 let steps = 0, envAt = -1, lastDst = null, hostRun = undefined, walkOrder = false;
 const env = {water: 99, town: 0, beds: []};
-const pv = new T.Vector3();
+const pv = new T.Vector3(), ghost = silhouette(), foeGhost = silhouette('foe');
 const project = (x, y, z) => {pv.set(x, y, z).project(cam); return pv.z < 1 && pv.z > -1 ? [(pv.x + 1) * innerWidth / 2, (1 - pv.y) * innerHeight / 2] : null};
 function present(t, dt, weights) {
  const me = live?.me, p = player.position;
  if (playing) hoverStep(t);
+ if (heldChat.length && !talk?.open) for (const [m, k] of heldChat.splice(0)) ui.chat(m, k);
  fx.update(t, dt, {me: me?.ready ? me : p, moving: !!me?.moving, sprint, speed: speed(player), channel: live?.channel, threat: live?.threat});
+ // Polish 5 (r1b_103/104, r2_41/42; RuneScape keeps the fought NPC and the player readable):
+ // scenery between the camera and the nearby enemy is cut away, and the player's figure
+ // shows as a soft silhouette through a post or a trunk (core/sight.js).
+ {const th = playing && !plate ? live?.threat : null; aim(cam, th ? {x: th.x, y: seat(th.x, th.z) + .55, z: th.z} : null); ghost(playing && !plate && !cine?.active ? player : null); foeGhost(th && !cine?.active ? live.figure(th.a.id) : null)}
  const n = footfalls(player);
  if (n !== steps) {steps = n; audio.step(footing(p.x, p.z), speed(player))}
  // The host's snapped destination (nearest walkable point to the click).
@@ -210,7 +216,9 @@ function present(t, dt, weights) {
   const packs = (live?.view?.packs || []).map(k => ({x: k.x, z: k.z, left: k.left - (performance.now() - (k.seen || performance.now())) / 100}));
   fx.pack(packs[0] || null);
   const packStatus = packs.length ? 'Recovery pack · ' + ui.clock(Math.min(...packs.map(k => k.left))) : '';
-  ui.frame(t, dt, {x: p.x, z: p.z, yaw, facing: player.rotation.y, dots, quests: questStarts(), packs, bars, project, seat, locate: id => {const h = live.pickables().find(q => q.id === id); return h ? [h.x, h.z, h.height] : null}, energy: live?.me.energy ?? live?.view?.me?.energy, hp: live?.me.hp != null ? [live.me.hp, live.me.hpMax] : null,
+  ui.frame(t, dt, {x: p.x, z: p.z, yaw, facing: player.rotation.y, dots, quests: questStarts(), packs, bars, project, seat, locate: id => {const h = live.pickables().find(q => q.id === id); return h ? [h.x, h.z, h.kind === 'npc' || h.kind === 'keeper' ? 1.85 : h.enemy ? .95 : Math.min(h.height, 1.25)] : null},
+  // Polish 5: the live creature nearest the player within 10 m of a lesson arrow's place (lessons.js).
+  foe: (x, z) => {let b = null, bd = 1e9; for (const q of live.pickables()) if (q.enemy && !q.a.dead && Math.hypot(q.x - x, q.z - z) < 10) {const d = Math.hypot(q.x - p.x, q.z - p.z); if (d < bd) {bd = d; b = q}} return b ? [b.x, b.z, .95] : null}, energy: live?.me.energy ?? live?.view?.me?.energy, hp: live?.me.hp != null ? [live.me.hp, live.me.hpMax] : null,
    status: me?.wait && j ? j.activity : danger?.close ? 'In combat' : packStatus});
  }
 }
@@ -466,10 +474,13 @@ function onView(j, near, v, closed) {
    const c = live.cat?.quests?.find(k => k.id === qs.id);
    setTimeout(() => ui.questComplete({id: qs.id, name, qp: c?.qp || 0, xp: Object.entries((c?.xp || []).reduce((m, x) => (m[x.skill] = (m[x.skill] || 0) + x.amount, m), {})), rewards: c?.rewards || []}), 1600);
   }
-  else if (qs.status === 'in_progress' && ws === 'not_started') ui.chat('Quest started: ' + name + '.', 'quest');
-  else if (was !== qs.status + '|' + qs.stage && qs.status === 'in_progress') ui.chat('Your journal is updated: ' + name + '.', 'quest');
+  // Polish 5 (blind playtest 4): the journal line came before the NPC line that caused it;
+  // while someone is speaking it waits until the dialogue closes.
+  else if (qs.status === 'in_progress' && ws === 'not_started') afterTalk('Quest started: ' + name + '.', 'quest');
+  else if (was !== qs.status + '|' + qs.stage && qs.status === 'in_progress') afterTalk('Your journal is updated: ' + name + '.', 'quest');
  }
 }
+const heldChat = [], afterTalk = (m, k) => {if (talk?.open) heldChat.push([m, k]); else ui.chat(m, k)};
 const levels = new Map(), questState = new Map();
 // pt3: zoom out to 20 m (was 12), about as far as RuneScape's own camera pulls back.
 const ZOOM = [3.3, 20];
@@ -525,7 +536,9 @@ function placeName(x, z) {
  const here = world.at(x, z);
  if (here) return here.def.name;
  let best = null, bd = 40;
- for (const rt of W.routes) {const n = rt.line.near(x, z, 40); if (n.d < bd) {bd = n.d; best = rt}}
+ // Polish 5 (blind playtest 4): stepping off on the far bank announced "Maelin's ferry" as the
+ // place; a ferry is a way across, not a place, so the far bank takes the road it starts.
+ for (const rt of W.routes) {if (rt.kind && rt.kind !== 'road') continue; const n = rt.line.near(x, z, 40); if (n.d < bd) {bd = n.d; best = rt}}
  return best?.name || 'Lowmark Vale';
 }
 function frame(t, dt) {
@@ -708,6 +721,11 @@ frame(0, 0); window.ready = true; requestAnimationFrame(loop);
   const ready = live.me.ready && live.journal;
   frontUi.progress(.35 + .6 * (ready ? 1 - left / peak : 0) * min(1, (performance.now() - t0) / 1500), !ready ? 'Finding your place…' : left ? 'Streaming the land… ' : 'Settling…');
   if (ready && !left && performance.now() - t0 > 1500) break;
+  // Polish 5 (blind playtest 4): a new character waited for the whole land to stream before
+  // the creator opened. RuneScape opens the character designer at once; here it opens as soon
+  // as the host has placed the player and the location they stand in is drawn, and the rest
+  // of the land streams behind it.
+  if (ready && live.view?.me?.create && !auto && places.resident(world.at(player.position.x, player.position.z)?.def.id) && performance.now() - t0 > 900) break;
  }
  ui.map.prime(player.position.x, player.position.z);
  frontUi.progress(1, 'Ready');
@@ -727,6 +745,8 @@ frame(0, 0); window.ready = true; requestAnimationFrame(loop);
   making = null; plate = null; player.rotation.y = 0;
   dress(player, out.look, L); localStorage.setItem('lowmark.look', JSON.stringify(out.look)); profile.name = out.name;
   if (live.cat) live.send('profile', out.name, 0, 0, out.look);
+  // Whatever is still streaming finishes before play begins (rarely anything after the creator).
+  for (const t1 = performance.now(); res.queue.length + places.pending.length && performance.now() - t1 < 15000;) await new Promise(r => setTimeout(r, 120));
  }
  $('hud').hidden = review; playing = true;
  ui.chat('Welcome to Caelmor, ' + (live.view?.me?.name || profile.name) + '.', 'quest');

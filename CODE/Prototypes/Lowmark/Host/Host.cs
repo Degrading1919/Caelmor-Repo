@@ -56,7 +56,7 @@ sealed class Link(Guid id)
         }
         bool accepted=c.op switch{
             "move"=>Move(c.x,c.z),
-            "act" or "use"=>(i=Array.FindIndex(Data.actions,a=>a.id==c.key))>=0&&Data.actions[i].kind!="enter"&&P.Offered(i)&&InView(Data.actions[i].target)&&Send(c.op=="act"?2:7,i),
+            "act" or "use"=>(i=Array.FindIndex(Data.actions,a=>a.id==c.key))>=0&&Data.actions[i].kind!="enter"&&P.Offered(i)&&InView(Data.actions[i].target)&&(P.Missing(i) is not {} miss||Refuse(miss))&&Send(c.op=="act"?2:7,i),
             "attack"=>(i=Array.FindIndex(Data.enemies,e=>e.id==c.key))>=0&&P.CanFight(i)&&InView(Data.enemies[i].target)&&Send(3,i),
             "talk"=>Placed(c.key??"")&&(i=Index(c.key))>=0&&Data.targets[i].kind=="npc"&&P.Game.TargetVisible(i)&&InView(c.key)&&Talk(i),
             "examine"=>(c.key!=null&&c.key.StartsWith("ferry:")?P.FerryExamine(c.key):Presentation.Examine(c.key??"")) is {Length:>0} ex&&(P.Notice=ex)!=null,
@@ -142,7 +142,9 @@ sealed class Link(Guid id)
         if(Denied>0)frame["d"]=Denied;
         if(self){frame["me"]=p.Key.Value;frame["x"]=mx;frame["z"]=mz;}
         if(p.Moving)frame["m"]=1;
-        if(game.ChannelRemaining>0)frame["w"]=game.ChannelRemaining;
+        // Polish 5 (r2_53..57): an interrupted channel leaves the session's remaining count behind
+        // (channel -1, remaining > 0); the spinner stayed over the head to the crossing. Only a live channel counts.
+        if(p.Channelling)frame["w"]=game.ChannelRemaining;
         int rise=game.Presentation(0).remaining;if(rise>0)frame["r"]=rise;
         if(refresh)frame["f"]=1;
         if(moved!=null)frame["p"]=moved;

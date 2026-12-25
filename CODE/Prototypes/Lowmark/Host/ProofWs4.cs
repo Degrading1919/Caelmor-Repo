@@ -44,10 +44,11 @@ static partial class Host
         var results=new List<string>();
         void Ok(bool c,string name){results.Add((c?"PASS ":"FAIL ")+name);if(!c)Console.WriteLine("FAIL "+name);}
         // Every frame of the watched player: the latest view and every cutscene event.
-        Guid? watched=null;JsonNode? view=null;var scenes=new List<JsonNode>();var stepsSeen=new List<string>();var flashes=new List<string>();var quietSeen=false;
+        Guid? watched=null;JsonNode? view=null;var scenes=new List<JsonNode>();var stepsSeen=new List<string>();var flashes=new List<string>();var quietSeen=false;JsonNode? wNow=null;
         FrameTap=(lk,bytes)=>{
             if(lk.Id!=watched)return;
             var f=JsonNode.Parse(bytes)!;
+            wNow=f["w"];
             if(f["cs"] is {} cs)scenes.Add(cs.DeepClone());
             if(f["v"] is {} v){
                 view=JsonNode.Parse(v.GetValue<string>());
@@ -232,6 +233,31 @@ static partial class Host
         {int cut=TrueLine.IndexOf("uphill_done")+11;Drive(S,TrueLine[..cut],false);Settle();
          var bankTask=Lessons.Sets[0].steps.First(x=>x.id=="bank").task;
          Ok(Step()==null&&view?["lessons"]?["track"]?["text"]?.GetValue<string>()==bankTask&&view?["lessons"]?["goal"]?["target"]?.GetValue<string>()=="bank:landing_deposit_chest",$"with the lessons off, the task line and map flag name the deposit chest ('{view?["lessons"]?["track"]?["text"]}')");
+         // Polish 5 (blind playtest 4, r2_45/46): the optional food chain on the skip path. The fire
+         // never offers Cook without the meat; asking anyway names what is missing; the harvest
+         // asked for from across the camp walks over and puts the meat in the pack; the channel
+         // spinner never outlives the channel.
+         string?[] FireOpts()=>view?["near"]?.AsArray().FirstOrDefault(e=>e?["id"]?.GetValue<string>()=="fire")?["opts"]?.AsArray().Select(o=>o?["o"]?.GetValue<string>()).ToArray()??Array.Empty<string?>();
+         Drive(S,"timber_cut",false);Settle();
+         Ok(sp.Game.Quantity("common_timber")>0&&sp.Game.Quantity("game_meat")==0&&!FireOpts().Contains("Cook game meat"),$"holding only timber, the camp fire does not offer Cook game meat ({string.Join(",",FireOpts())})");
+         {int d=S.Denied;S.Receive(world,new(++seq+S.Ack,"act","cook_meat",0,0));Settle();S.Denied=d;}
+         Ok(sp.Notice=="You need some game meat for that."&&sp.Game.Quantity("dried_game_strips")==0,$"asking to cook without the meat says what is missing ('{sp.Notice}')");
+         var bh=Data.actions.First(a=>a.id=="boar_harvest");var corpse=sp.Game.CurrentTargetPosition(Index(bh.target));
+         Ok(sp.Dist(corpse.X,corpse.Z)>4,$"the harvest is asked for from across the camp ({sp.Dist(corpse.X,corpse.Z):F1} m from the boar)");
+         S.Receive(world,new(++seq+S.Ack,"act","boar_harvest",0,0));
+         bool spun=false,stale=false;
+         for(int i=0;i<400&&(sp.Moving||sp.Channelling||i<3);i++){Frame(true);if(wNow!=null)spun=true;}
+         Settle();stale=wNow!=null;
+         Ok(sp.Game.Quantity("game_meat")==1&&spun&&!stale&&!sp.Channelling,$"the harvest walks to the boar, channels and puts game meat in the pack, and the spinner ends with it (meat {sp.Game.Quantity("game_meat")}, '{sp.Game.Feedback}')");
+         Ok(FireOpts().Contains("Cook game meat"),"holding the meat, the fire offers Cook game meat");
+         Drive(S,"cook_meat",false);Settle();
+         Ok(sp.Game.Quantity("dried_game_strips")==1,"the meat dries into strips at the fire");
+         // An interrupted channel leaves no spinner behind (pt4 r2_53..57).
+         S.Receive(world,new(++seq+S.Ack,"act","timber_cut",0,0));for(int i=0;i<200&&!sp.Channelling;i++)Frame(true);
+         bool chan=sp.Channelling;var tgo=sp.Game.CurrentTargetPosition(Index("camp"));
+         S.Receive(world,new(++seq+S.Ack,"move","",tgo.X,tgo.Z));for(int i=0;i<300&&(i<3||sp.Moving);i++)Frame(true);Settle();
+         Ok(chan&&!sp.Channelling&&wNow==null&&sp.Idle,$"walking away interrupts a channel; no spinner or busy state stays behind (chan {chan}, w {wNow}, idle {sp.Idle}, fighting {sp.Fighting}, talking {sp.Talking}, session remaining {sp.Game.ChannelRemaining}, '{sp.Game.Feedback}')");
+         Drive(S,"timber_cut",false);Settle();
          Drive(S,TrueLine[cut..],false);Settle();}
         Ok(sp.Game.CoarseState(tl).ToString()=="Completed"&&Step()==null&&sp.Bank.Count==0,"a player who skipped still plays The True Line to the end, without ever using the chest (skipping never blocks)");
         Ferry(S,ferry.Far.x,ferry.Far.z+10);

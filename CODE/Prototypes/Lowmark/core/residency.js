@@ -9,6 +9,7 @@
 // their buffers, materials and textures to a release queue that disposes a few
 // per frame.
 import * as T from 'three';
+import {sight, SIGHT} from './sight.js';
 
 const {max} = Math;
 const WARM = 31;                      // private layer for staging draws
@@ -93,11 +94,12 @@ function cameraCut(group, clip) {
    m.userData.cut = true;
    m.onBeforeCompile = function (s, r) {
     prior?.call(this, s, r);
-    s.uniforms.clipDistance = clip;
+    s.uniforms.clipDistance = clip; s.uniforms.sightAt = sight;
     if (!s.fragmentShader.includes('uniform float clipDistance')) s.fragmentShader = 'uniform float clipDistance;\n' + s.fragmentShader;
-    s.fragmentShader = s.fragmentShader.replace('#include <clipping_planes_fragment>', '#include <clipping_planes_fragment>\n' + CUT);
+    // Polish 5: and whatever stands between the camera and the creature being fought (core/sight.js).
+    s.fragmentShader = 'uniform vec4 sightAt;\n' + s.fragmentShader.replace('#include <clipping_planes_fragment>', '#include <clipping_planes_fragment>\n' + CUT + '\n' + SIGHT);
    };
-   m.customProgramCacheKey = () => key + '|cut';
+   m.customProgramCacheKey = () => key + '|cut|sight';
    m.needsUpdate = true;
   }
  });

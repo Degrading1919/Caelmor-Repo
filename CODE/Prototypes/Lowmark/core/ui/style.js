@@ -52,6 +52,7 @@ const css = `
 .orb:focus-visible .ball{outline:2px solid var(--hi);outline-offset:6px}
 /* ---- Side panel (right) ---- */
 #side{position:absolute;right:.6rem;top:13.3rem;width:16.2rem;pointer-events:auto;display:flex;flex-direction:column}
+#side.solo:has(> #pane[hidden]){width:3.6rem}
 #gains{position:absolute;right:17.4rem;top:14.2rem;display:flex;flex-direction:column;align-items:flex-end;gap:.3rem;pointer-events:none;z-index:4}
 #gains .gain{display:flex;align-items:center;gap:.45rem;padding:.2rem .7rem .2rem .3rem;background:linear-gradient(90deg,#0000,#1a120bcc 25%);border-right:2px solid #c9a24a;font:600 .9rem Palatino Linotype,Georgia,serif;color:#f6e7c1;text-shadow:0 1px 2px #000;animation:gain 2.6s ease-out forwards}
 #gains .gain canvas,#gains .gain svg{width:2.1rem;height:1.9rem}

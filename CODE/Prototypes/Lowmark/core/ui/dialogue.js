@@ -42,10 +42,14 @@ export function dialogue({renderer: r, scene, clip, root}) {
   // Space or Enter continues only on a continue screen; on a choice screen it does
   // nothing (WS5: it used to pick option 1). A line just shown is never skipped by the
   // same key press (buttons are never focused, so the key's release clicks nothing).
-  if (e.key === ' ' || e.key === 'Enter') {e.preventDefault(); e.stopPropagation(); if (!more.hidden && performance.now() - shownAt > 250) more.click(); return}
+  // Polish 5 (blind playtest 4): a single reply needs no "1": Space or Enter takes it, as
+  // RuneScape's one-option "Click here to continue" reply line does.
+  if (e.key === ' ' || e.key === 'Enter') {e.preventDefault(); e.stopPropagation(); if (performance.now() - shownAt > 250) {if (!more.hidden) more.click(); else if (opts.children.length === 1) opts.children[0].click()} return}
   const n = +e.key; if (n >= 1 && n <= 9 && opts.children[n - 1]) {e.preventDefault(); e.stopPropagation(); opts.children[n - 1].click()}
  }
  addEventListener('keydown', keys, true);
+ // Polish 5: replies end the same way (a full stop unless they already end in . ? ! or a quote).
+ const tidy = t => /[.?!"\u2019\u201d)]$/.test(t = String(t).trim()) ? t : t + '.';
  const api = {
   get open() {return !box.hidden}, get state() {return state},
   onLine: null,
@@ -56,7 +60,7 @@ export function dialogue({renderer: r, scene, clip, root}) {
    who.textContent = s.name || ''; who.hidden = !s.name;
    line.textContent = s.text || (s.choices ? 'Select an option' : '');
    if (s.choices) {line.textContent = s.text || 'Select an option'; line.style.flex = s.text ? '' : '0'} else line.style.flex = '';
-   opts.replaceChildren(...(s.choices || []).map((ch, i) => {const b = document.createElement('button'); b.textContent = (i + 1) + '. ' + ch.label; b.setAttribute('role', 'listitem'); b.onclick = () => ch.fn(); return b}));
+   opts.replaceChildren(...(s.choices || []).map((ch, i) => {const b = document.createElement('button'); b.textContent = (s.choices.length > 1 ? (i + 1) + '. ' : '') + tidy(ch.label); b.setAttribute('role', 'listitem'); b.onclick = () => ch.fn(); return b}));
    more.hidden = !!s.choices?.length;
    if (speaker?.userData.mouth) speaker.userData.mouth.visible = false;
    speaker = s.object ? headOf(s.object) || s.object : null; mouth = speaker?.name === 'Head' ? mouthFor(speaker) : null;
