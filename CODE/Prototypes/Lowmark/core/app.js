@@ -584,6 +584,7 @@ function frame(t, dt) {
  // A cutscene (WS4) holds the camera and may carry the player (the ferry deck).
  const shotNow = cine?.update(t), cinePlate = shotNow?.plate || null;
  if (shotNow?.rider) {player.position.set(shotNow.rider.x, shotNow.rider.y, shotNow.rider.z); player.rotation.y = shotNow.rider.yaw ?? player.rotation.y}
+ lantern(t);
  const [a, b, e, d, y, h, l] = cinePlate || plate || [p.x, p.y + 1.17, p.z, zoom, yaw, pitch, 58];
  focus.set(a, b, e);
  const s0 = performance.now();
@@ -654,6 +655,27 @@ const cine = cutscenes({seat, atmosphere, locations: residents, send: op => live
  onStart: () => {talk?.hide(); ui.closeMenu(); ui.lessons.hide(true); ui.tip(null); drag = null},
  onEnd: () => {ui.lessons.hide(false); plate = null; if (heldSay) {const l = heldSay; heldSay = null; showSay(l)} else if (live.view?.talk && !talk.open) showTopics(live.view.talk)}});
 window.cine = cine;
+// Ansel's lantern in the nightfall scene (pt5: in the night light he could not be
+// seen). His own arrival line is "Lantern coming in!", so he carries one: a small
+// hand lantern at his side and a warm pooled light, only while that scene plays.
+const lanternReq = {position: new T.Vector3(), color: 0xffb262, distance: 9, intensity: 7, night: true, flicker: () => .9 + .1 * Math.sin(performance.now() * .011) * Math.sin(performance.now() * .0037)};
+let lanternMesh = null, lanternOn = false;
+function lantern() {
+ const a = cine?.active && cine.current?.id === 'landing_nightfall' ? live.figure('ansel') : null;
+ if (!a) {if (lanternOn) {pool.remove(lanternReq); lanternOn = false} lanternMesh?.removeFromParent(); return}
+ if (!lanternMesh) {
+  lanternMesh = new T.Group(); lanternMesh.name = 'Ansel lantern';
+  const iron = new T.MeshStandardMaterial({color: 0x2b2622, roughness: .7, metalness: .4}), glow = new T.MeshStandardMaterial({color: 0xffd38a, emissive: 0xffa040, emissiveIntensity: 2.2});
+  const cage = new T.Mesh(new T.CylinderGeometry(.075, .085, .16, 6, 1, true), iron), core = new T.Mesh(new T.CylinderGeometry(.055, .06, .12, 6), glow);
+  const cap = new T.Mesh(new T.ConeGeometry(.09, .07, 6), iron), ring = new T.Mesh(new T.TorusGeometry(.04, .008, 4, 10), iron);
+  cap.position.y = .115; ring.position.y = .17; cage.material.side = T.DoubleSide;
+  lanternMesh.add(cage, core, cap, ring);
+  lanternMesh.position.set(-.32, .9, .26);
+ }
+ if (lanternMesh.parent !== a) a.add(lanternMesh);
+ lanternMesh.getWorldPosition(lanternReq.position); lanternReq.position.y += .3;
+ if (!lanternOn) {pool.add(lanternReq); lanternOn = true}
+}
 const talk = makeDialogue({renderer: r, scene, clip: mat.clip, root: $('ui')});
 // Every spoken line also goes to the chatbox (WS5), once.
 {let lastLine = ''; talk.onLine = (name, text) => {const l = (name ? name + ': ' : '') + text; if (l !== lastLine) {lastLine = l; ui.chat(l, 'say')}}}
