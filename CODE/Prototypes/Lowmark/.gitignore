@@ -4,3 +4,4 @@ obj/
 node_modules/
 Host/bin/
 Host/obj/
+kit/substance/

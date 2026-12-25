@@ -4,6 +4,7 @@
 // seeded random source, tiles seamlessly where it repeats, and is near neutral
 // so vertex colours tint it. One cached material per finish.
 import * as T from 'three';
+import {substanceFinishes} from './substance.js';
 
 const {sin, cos, PI, abs, min, max, sqrt, floor} = Math, tau = PI * 2;
 export const seeded = n => {let s = (n * 2654435761) >>> 0 || 1; return (a = 0, b = 1) => {s = (Math.imul(1664525, s) + 1013904223) >>> 0; return a + (b - a) * s / 4294967296}};
@@ -158,6 +159,7 @@ export function finishes() {
   fire: mk('flame', null, {emissive: 0xff7a1c, emissiveIntensity: 1.6})
  };
  cache = {M, tex, letters: null};
+ cache.ready = substanceFinishes(M);   // swaps in local Substance tiles when present
  return cache;
 }
 // Night drives every kit lamp: call from a location's update().
