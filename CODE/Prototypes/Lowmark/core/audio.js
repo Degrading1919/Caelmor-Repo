@@ -169,6 +169,8 @@ export function sound() {
  const CUES = {
   start: () => tone({freq: 520, gain: .04, decay: .09}),
   done: () => {tone({freq: 660, gain: .05, decay: .3}); tone({freq: 990, gain: .035, decay: .45, at: .09})},
+  // Polish 4: a lesson step completed (a soft bell, under the journal's progress chime).
+  step: () => {tone({freq: 784, gain: .032, decay: .35}); tone({freq: 1175, gain: .024, decay: .55, at: .1})},
   swing: () => burst({freq: 900, q: .7, gain: .1, attack: .03, decay: .14, sweep: 2.4}),
   hit: () => {burst({type: 'lowpass', freq: 260, q: 1, gain: .24, decay: .12}); burst({freq: 1800, q: 1.5, gain: .06, decay: .05})},
   miss: () => burst({freq: 1300, q: .8, gain: .05, attack: .02, decay: .12, sweep: .5}),

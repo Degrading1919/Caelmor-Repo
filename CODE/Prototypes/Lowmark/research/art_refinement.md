@@ -325,3 +325,89 @@ reproduced).
 - No new line was written for Maelin. She had seemed to answer an unasked
   question because Talk-to auto-picked her only topic. The topic list now
   always shows, and the chosen question is echoed first.
+
+## Tutorial polish (polish 4, 25 December 2026)
+
+Director, 12/25: "My ideal vertical slice is the fully polished tutorial. As
+perfect, if not better than the RuneScape tutorials." The tutorial is the title
+screen through Whisperflow Landing and The True Line to Maelin's crossing.
+
+### Method
+
+A fresh character was played end to end in the real client with
+`tools/eye.mjs` (a scripted driver that clicks the tabs, presses through the
+dialogue and fights through the host), once with the lessons and once skipped.
+Stills are in `.work/polish4/shots/` (not committed). References, for structure
+only: runescape.wiki *Tutorial_Island* and its transcript page (the local copy in
+`00_ADMIN/Reference` is Jagex copyright, read for structure, nothing quoted),
+oldschool.runescape.wiki *Tutorial Island*, *Quest complete*, *Level up*, and
+the earlier notes in `research/onboarding_ws4.md`.
+
+### Moment by moment, ranked by the size of the gap
+
+| # | Moment | Pre-EoC Tutorial Island (and later onboarding) | Caelmor before this pass | Gap | Now |
+|---|---|---|---|---|---|
+| 1 | A tab to open | The new tab's icon keeps flashing until it is clicked | Flashed four times (4 s), then a still yellow outline that reads as "selected" | Large | Flashes until opened (`core/ui/lessons.js` `lhint`); the run orb flashes too when it is the lesson |
+| 2 | The tab is open, now what | The thing to use flashes inside the interface: the logs in the backpack, the dagger to wield, the quest to read | The arrow stayed on the open tab. With the Quest list open the player still had to guess to click The True Line, and the journal step never completed for anyone who only opened the tab | Large | The arrow and a pulsing box move into the panel: the started quest in the Quest list, the pack slot whose item the step names (the crew hatchet, the dried strips), and in the chest lesson the pack slot, then the stack in the chest |
+| 3 | A task done | The activity tracker steps on, the instructor's next line arrives, and milestones get a jingle | The next instruction simply replaced the last | Large | The finished step holds for a beat with a tick and a soft bell (`step` cue in `core/audio.js`), then the next one pops in |
+| 4 | Being handed something | An item box shows the item's picture ("X gives you a Y") | Only a chat line; nothing showed the item reaching the pack | Medium | Every item gained rises beside the side panel with its icon ("+1 Crew hatchet"), and the pack tab flashes if another tab is open (`core/ui/hud.js` `gains`). The bank is excluded |
+| 5 | The reward moment | The quest complete scroll comes up as soon as the closing dialogue ends | The scroll waited while Maelin's topic list reopened after "Good night", then behind first light, the warning and the crossing scene, so it appeared on the far bank | Medium | A reopened topic list gives way to a waiting quest scroll (`core/ui/notify.js`, `core/app.js` `yieldTalk`); the scroll still never interrupts a line, a level-up message or a cutscene (the quest's level-ups can arrive just before it; the scroll follows when they are dismissed) |
+| 6 | The hand-off | Arrival on the mainland with a last word on where to go | The panel just vanished after the crossing; only a chat line named the road | Medium | A closing "Lessons complete" panel stays for 16 s after the crossing and names the road to Brookhollow, the Quest list and the ferry back |
+| 7 | Skipping | The skip is confirmed and the player is left with the normal quest guidance | After skipping, nothing on screen at the start said what to do (only a small flag on the minimap) | Medium | With the lessons off, the compact "Your task" box shows the journal's current objective whenever no counted task applies |
+| 8 | People staying visible | NPCs are never hidden; only roofs and walls over the player are | Location bystanders and quest NPCs share one figure material; the camera cut for roofs was compiled into it, so anyone between the lens and a still player (at the chest, turning the camera) vanished | Medium | Figure materials are never cut (`core/residency.js`) |
+| 9 | Level up | Fireworks, a jingle, the new level and what it unlocks | Same, but "Progress 2 / 99" borrowed RuneScape's cap | Small | "Next level: N XP to go" from the host's own thresholds |
+| 10 | Offering what makes sense | Cooking is using the food on the fire, so it is never offered without food | The camp fire offered "Cook dried game strips" and "Eat dried game strips" from the first minute | Small | A make or use action with inputs is listed once the player holds at least one input (`Host/Resident.cs Options`); a missing second input is still explained on refusal |
+| 11 | Words that match the screen | Instructions describe what the player can see | "Night at the high landing" was shown in daylight after the nightfall scene (the open world never follows quest time, ruling L-1) | Small | Step renamed "The day's end" with neutral words; the nightfall cutscene is unchanged |
+
+Kept as it is (already at or near the reference): a titled instruction panel
+with "Step n of 28" and a bar; the hint arrow over people and things and its
+minimap counterpart; tabs revealed one at a time in teaching order; the
+instructor-style reminders when a person has nothing new to say; the protected
+fall; a confirmed skip; the warned point of no return with a travel scene; the
+chathead dialogue; level-up fireworks and the quest scroll.
+
+Gaps noted and not changed in this pass:
+
+* **No single guide character.** Tutorial Island has one instructor per station.
+  Caelmor teaches through The True Line's own people by design (WS4); the
+  reminders already restate the task.
+* **Long instructions.** A few steps run to four lines (the fight step). Shorter
+  wording would be a narrative change; proposals below.
+* **The silt swimmer is hard to see in the reeds** at the old footing; its health
+  bar and the reach ring are what a new player sees.
+* **The opening view** looks over the store's deck posts and sacks, because the
+  camera starts facing north (pt3 ruling).
+
+### Narrative proposals (not canon)
+
+* Step `night`: title "The day's end", text "The day's work is done and the camp
+  is settling by the fire. Tell Maelin what should become of the old stone, talk
+  to anyone by the fire if you like, then say "Good night, Maelin." to end the
+  day." Replaces the daylight "Night at the high landing" text in content.
+* Closing panel (client text, `core/ui/lessons.js`): "Lessons complete. You have
+  crossed the Whisperflow. The road on this bank runs to Brookhollow, and your
+  Quest list shows where other work begins. Maelin will ferry you back to the
+  Landing whenever you ask." If kept, it should move into content as an
+  instruction-set `finish` block (additive schema change).
+* Fight step, shorter: "Wade into the shallows at the old footing and click the
+  silt swimmer to attack. Others follow one at a time. When the water ripples
+  towards you, step aside. A fall here costs nothing." Not applied.
+* Bank window empty text says "vault" for a deposit chest; "The chest is empty"
+  would read better. Not applied.
+
+### Brookhollow roofs (polish 4)
+
+Reference: pre-EoC RuneScape hides the roof of the building the player stands
+in (the "Remove roofs" option; by default the roof over the player goes,
+runescape.wiki/w/Options). Brookhollow's roofs are merged per material into
+district clusters, so one roof could not be hidden alone. The shingle material
+now discards its fragments inside one footprint in town space (the clusters'
+geometry is in the town frame): the building whose footprint, plus 0.35 m, the
+player stands in, at ground level. One uniform, no extra draw calls or meshes
+(`locations/brookhollow/location.js` `hideRoof`, `underRoof`). Rafters, wall
+plates and ridge boards stay, as the room reads from above. The camera cut that
+opens a slim cylinder through anything between the lens and the player is
+unchanged.
+
+Not done in this pass (time went to the tutorial, as directed): forest
+understorey and ground cover, Brookhollow close-up z-fighting.

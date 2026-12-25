@@ -29,7 +29,14 @@ const css = `
 #lmodal .row{display:flex;gap:.6rem;justify-content:flex-end}
 #lmodal .row .ui-btn{padding:.5rem 1rem}
 #lmodal .row .no{background:linear-gradient(#5a4c3c,#3a3128);color:#f3e6c8}
-#tabs button.hint{box-shadow:inset 0 0 0 2px #ffd23a}
+#tabs button.hint{box-shadow:inset 0 0 0 2px #ffd23a;animation:lhint 1.1s steps(1,end) infinite}
+@keyframes lhint{0%{filter:none}50%{filter:brightness(1.9) saturate(1.3) drop-shadow(0 0 .45rem #ffd23a);box-shadow:inset 0 0 0 2px #fff3b0,inset 0 0 1.2rem #ffd23a99}}
+.orb.lhint .ball{animation:lorb 1.1s steps(1,end) infinite}
+@keyframes lorb{50%{filter:brightness(1.6) drop-shadow(0 0 .5rem #ffd23a)}}
+#lpoint{position:fixed;pointer-events:none;z-index:40;border:2px solid #ffd23a;border-radius:4px;box-shadow:0 0 .6rem #ffd23a,inset 0 0 .6rem #ffd23a66;animation:lpt 1.1s ease-in-out infinite}
+@keyframes lpt{50%{border-color:#fff3b0;box-shadow:0 0 1.1rem #ffd23a,inset 0 0 .9rem #ffd23a99}}
+#lesson.done .ttl{color:#3d6a1e}#lesson.done .ttl::before{content:'\\2714  ';color:#3d6a1e}
+#lesson.done .txt{opacity:.55}
 .lesson-hidden{display:none!important}
 @media (max-width:1100px){#lesson{width:min(28rem,48vw);bottom:10.1rem}}
 `;
@@ -40,11 +47,11 @@ export function lessons(o) {
  const st = document.createElement('style'); st.textContent = css; document.head.append(st);
  root.insertAdjacentHTML('beforeend', `
 <section id="lesson" class="frame parch" role="status" aria-live="polite" hidden><header><span class="cap"></span><button class="skip" hidden>Skip lessons</button></header><b class="ttl"></b><p class="txt"></p><div class="track" hidden><i><em></em></i><span></span></div><p class="opt" hidden></p><div class="bar"><em></em></div></section>
-<div id="larrow" hidden>${ARROW}</div>
+<div id="larrow" hidden>${ARROW}</div><div id="lpoint" hidden></div>
 <section id="lmodal" class="win frame" role="alertdialog" hidden><header><b></b></header><div class="page frame parch"><p></p><div class="row"><button class="ui-btn no"></button><button class="ui-btn yes"></button></div></div></section>`);
  const $ = s => root.querySelector(s);
- const panel = $('#lesson'), arrow = $('#larrow'), modal = $('#lmodal');
- let ls = null, shownKey = '', modalFor = null, dismissedCross = null, hidden = false, covered = false;
+ const panel = $('#lesson'), arrow = $('#larrow'), modal = $('#lmodal'), point = $('#lpoint');
+ let finale = 0, lastName = '', objective = null, ls = null, shownKey = '', modalFor = null, dismissedCross = null, hidden = false, covered = false;
  function modalShow(kind, p, yes, no) {
   modalFor = kind;
   modal.querySelector('header b').textContent = p.title;
@@ -60,10 +67,30 @@ export function lessons(o) {
   audio?.cue('click');
   modalShow('skip', ls.skip, () => send('lessons', '', 0));
  };
+ // Polish 4: a finished step holds for a beat, ticked, with a soft bell, before the next
+ // instruction replaces it (Tutorial Island moves on only once the last task visibly
+ // landed; here the tick is that acknowledgement).
+ let holdUntil = 0, lastStep = null;
  function render() {
+  if (performance.now() < holdUntil) return;
   const fell = ls?.fell, tk = ls?.track;
   // Lessons off (WS5): a compact counter only (no text, no skip), e.g. "Moving the camp · Carried 2 / 4".
-  const s = ls?.step || (tk ? {id: 'track:' + tk.title, title: tk.title, text: tk.text || '', count: tk.of > 0 ? {label: tk.label, done: tk.done, of: tk.of} : null, compact: true} : null);
+  // Polish 4: with the lessons off and no counted step, the journal's current objective
+  // stands in, so a player who skipped is never left with only a flag on the map.
+  const ob = !ls?.step && !tk && ls?.goal && objective ? {title: objective.title, text: objective.text} : null;
+  // Polish 4: the hand-off. Tutorial Island ends with a last word on where to go next once
+  // the player reaches the mainland; here a closing panel stays for a while after the crossing.
+  const fin = !ls?.step && finale && performance.now() < finale ? {id: 'finale', name: lastName || 'Whisperflow Landing', title: 'Lessons complete', text: 'You have crossed the Whisperflow. The road on this bank runs to Brookhollow, and your Quest list shows where other work begins. Maelin will ferry you back to the Landing whenever you ask.', n: 0, of: 0, done: 0, fin: true} : null;
+  const s = fin || ls?.step || (tk ? {id: 'track:' + tk.title, title: tk.title, text: tk.text || '', count: tk.of > 0 ? {label: tk.label, done: tk.done, of: tk.of} : null, compact: true} : ob ? {id: 'track:' + ob.title + ob.text, title: ob.title, text: ob.text, count: null, compact: true} : null);
+  const id = fell ? 'fell' : s?.id || null;
+  if (lastStep && id !== lastStep && lastStep !== 'fell' && !lastStep.startsWith('track:') && !panel.hidden && !hidden && !covered && ls?.teaching !== false) {
+   lastStep = id; holdUntil = performance.now() + 1100;
+   panel.classList.add('done'); panel.querySelector('.track').hidden = true; panel.querySelector('.opt').hidden = true;
+   audio?.cue('step');
+   setTimeout(() => {panel.classList.remove('done'); holdUntil = 0; shownKey = ''; render()}, 1100);
+   return;
+  }
+  if (id) lastStep = id;
   const show = !hidden && !covered && (fell || s);
   panel.hidden = !show;
   if (!show) {shownKey = ''; return}
@@ -79,7 +106,7 @@ export function lessons(o) {
    panel.querySelector('.bar em').style.width = '0';
   } else {
    panel.classList.toggle('compact', !!s.compact);
-   panel.querySelector('.cap').textContent = s.compact ? 'Your task' : s.name + ' · ' + (s.optional ? 'Optional' : 'Step ' + s.n + ' of ' + s.of);
+   panel.querySelector('.cap').textContent = s.compact ? 'Your task' : s.fin ? s.name + ' · Complete' : s.name + ' · ' + (s.optional ? 'Optional' : 'Step ' + s.n + ' of ' + s.of);
    panel.querySelector('.ttl').textContent = s.title;
    panel.querySelector('.txt').textContent = s.text;
    const tr = panel.querySelector('.track');
@@ -89,7 +116,7 @@ export function lessons(o) {
    op.hidden = !(s.optional && s.next); if (s.next) op.textContent = 'You can leave this and carry on to \u201c' + s.next + '\u201d.';
    panel.querySelector('.skip').hidden = !ls.skip || s.compact;
    panel.querySelector('.txt').hidden = !s.text;
-   panel.querySelector('.bar em').style.width = s.compact ? '0' : (100 * s.done / Math.max(1, s.of)).toFixed(0) + '%';
+   panel.querySelector('.bar em').style.width = s.compact ? '0' : s.fin ? '100%' : (100 * s.done / Math.max(1, s.of)).toFixed(0) + '%';
   }
   if (fresh) {panel.classList.remove('pop'); void panel.offsetWidth; panel.classList.add('pop'); audio?.cue('click')}
  }
@@ -102,8 +129,12 @@ export function lessons(o) {
   // Tutorial Island's instruction box gives way to the dialogue in the chat area.
   cover(on) {if (covered !== !!on) {covered = !!on; render()}},
   // The host view: the step, the tabs the tutorial has revealed, prompts.
-  update(view) {
+  update(view, j) {
+   const was = ls?.step;
    ls = view?.lessons || null;
+   if (was?.name) lastName = was.name;
+   if (was?.id === 'cross' && ls && !ls.teaching && !ls.step) {finale = performance.now() + 16000; setTimeout(render, 16100)}
+   objective = j?.objective && j.status !== 'Completed' ? {title: j.title || 'Your task', text: j.objective} : null;
    o.reveal?.(ls?.tabs || null, ls?.orbs || null, ls?.flash || null);
    render();
    // The crossing warning: shown once per ask; "Not yet" tells the host.
@@ -119,8 +150,37 @@ export function lessons(o) {
    // People walk about (WS3): follow the live figure when the target is one.
    const live = a?.target && locate?.(a.target);
    if (live) {a.x = live[0]; a.z = live[1]; a.h = live[2]}
-   if (a?.tab || a?.orb) {const r = tabRect(a.tab ? '[data-tab=' + a.tab + ']' : '.orb.' + a.orb); if (r) at = [r.left + r.width / 2, r.top - 2]}
-   else if (a && a.x != null) {
+   let box = null;
+   if (a?.tab || a?.orb) {
+    const r = tabRect(a.tab ? '[data-tab=' + a.tab + ']' : '.orb.' + a.orb); if (r) at = [r.left + r.width / 2, r.top - 2];
+    // Polish 4: once the named tab is open the arrow goes on into it, to the thing the step
+    // names: the started quest in the list, or the pack slot whose item the text names
+    // (Tutorial Island points at the item or interface element to use, not at an open tab).
+    const open = a.tab && root.querySelector('[data-tab=' + a.tab + '][aria-selected=true]') && !root.querySelector('#pane')?.hidden;
+    if (open) {
+     let el = null;
+     if (a.tab === 'quests' && root.querySelector('#qwin')?.hidden !== false) el = root.querySelector('#pane button.s1');
+     if (a.tab === 'inventory') {
+      const words = (ls?.step?.text || '').toLowerCase();
+      for (const d of root.querySelectorAll('#pane .slot.full[data-name]')) {const nm = d.dataset.name, last = nm.split(' ').pop(); if (words.includes(nm) || last.length > 3 && words.includes(last)) {el = d; break}}
+     }
+     const er = el?.getBoundingClientRect();
+     if (er?.width) {at = [er.left + er.width / 2, er.top - 2]; box = er}
+    }
+    if (a.orb) root.querySelector('.orb.' + a.orb)?.classList.add('lhint');
+   }
+   // The chest lesson with the chest open: the pack slot to put in, then the stack to take
+   // back out (Tutorial Island's bank lesson points at the bank interface itself).
+   const bw = /^bank:/.test(a?.target || '') && root.querySelector('#bankwin');
+   if (bw && !bw.hidden) {
+    const el = bw.querySelector('.bgrid .slot.full') || root.querySelector('#pane .slot.full');
+    const er = el?.getBoundingClientRect();
+    if (er?.width) {at = [er.left + er.width / 2, er.top - 2]; box = er}
+   }
+   if (!a?.orb) for (const o of root.querySelectorAll('.orb.lhint')) o.classList.remove('lhint');
+   point.hidden = !box;
+   if (box) Object.assign(point.style, {left: box.left - 3 + 'px', top: box.top - 3 + 'px', width: box.width + 6 + 'px', height: box.height + 6 + 'px'});
+   if (!box && !a?.tab && !a?.orb && a && a.x != null) {
     at = project(a.x, seatAt(a.x, a.z) + (a.h ? a.h + .35 : 2.2), a.z);
     // Off screen or under the side panel and minimap: the minimap arrow leads instead.
     const side = tabRect('#side'), map = tabRect('#mapbox'), chat = tabRect('#chat');

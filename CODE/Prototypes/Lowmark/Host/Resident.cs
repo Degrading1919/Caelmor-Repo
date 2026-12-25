@@ -408,6 +408,11 @@ sealed partial class Resident
         foreach(var i in Presentation.Actions(ti)){
             var a=D.actions[i];
             if(t.kind=="npc"&&Presentation.Topic(a)||!Offered(i))continue;
+            // Polish 4 (playtest 3): a fire offered "Cook dried game strips" before the player had
+            // anything to cook. Pre-EoC RuneScape cooks by using the food on the fire, so the choice
+            // only exists once you hold the food. A make or use action with inputs is listed once the
+            // player holds at least one of them; a missing other input is then explained on refusal.
+            if((a.kind=="craft"||a.kind=="consume")&&a.inputs.Length>0&&!a.inputs.Any(x=>Game.Quantity(x.id)>0))continue;
             // WS5: an enter volume is offered as a walk onto the spot ("Wade into the shallows"):
             // arriving there starts it, as before. A first-time player had nothing to click.
             if(a.kind=="enter"){if(string.IsNullOrEmpty(a.label))continue;var at=Game.CurrentTargetPosition(ti);o.Add(new{o=a.label,op="move",key="",x=MathF.Round(at.X,2),z=MathF.Round(at.Z,2)});continue;}

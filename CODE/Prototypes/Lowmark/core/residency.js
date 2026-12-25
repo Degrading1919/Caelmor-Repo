@@ -84,7 +84,11 @@ function cameraCut(group, clip) {
    if (!m || m.userData.cut !== undefined) continue;
    const lit = m.isMeshStandardMaterial || m.isMeshLambertMaterial || m.isMeshPhongMaterial;
    const prior = m.onBeforeCompile, src = prior ? prior.toString() : '';
-   if (!lit || m.transparent || src.includes('clipDistance')) {m.userData.cut = false; continue}
+   // Polish 4 (playtest 3, "NPCs vanish while the deposit chest is open"): people are never cut.
+   // The figure material is one shared material, so cutting it for a location's bystanders also
+   // cut every quest NPC standing between the lens and a player who stood still (at the chest,
+   // turning the camera). RuneScape hides roofs and walls over the player, never people.
+   if (!lit || m.transparent || src.includes('clipDistance') || /^Figure\b/.test(m.name || '')) {m.userData.cut = false; continue}
    const key = m.customProgramCacheKey();
    m.userData.cut = true;
    m.onBeforeCompile = function (s, r) {

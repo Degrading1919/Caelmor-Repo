@@ -87,6 +87,7 @@ export function hud(o) {
    if (s) {
     d.append(itemIcon(s.id, itemName(s.id)));
     if (s.count > 1) d.append(stackCount(s.count));
+    d.dataset.item = s.id; d.dataset.name = itemName(s.id).toLowerCase();   // polish 4: the lesson arrow finds the slot it names
     const name = itemName(s.id), opts = itemOpts(s.id), eq = G.eqOf(s.id);
     if (eq && !G.meets(eq)) d.classList.add('locked');
     if (banking) {
@@ -292,15 +293,40 @@ export function hud(o) {
  // ---- Gear, bank and milestones ----
  const K = {root, send, audio, esc, tip, tipMove, menu, cat: () => cat, view: () => view, itemName,
   chat: (t, c) => api.chat(t, c), keptWindow: () => N.kept(protectedNow()), onChange: () => {lastBag = ''; if (B?.open && tab !== 'inventory') {bankTab = tab; show('inventory')} else if (!B?.open && bankTab !== undefined) {const t = bankTab; bankTab = undefined; show(t)} else if (tab === 'inventory') inventory(true)},   // pt3: the pack opens beside the bank, as RuneScape's bank shows your inventory, and the tab you had comes back after
-  skillName: id => G.skillName(id), flash: id => flash(id), fireworks: () => o.fireworks?.(), talkOpen: () => o.talkOpen?.()};
+  skillName: id => G.skillName(id), flash: id => flash(id), fireworks: () => o.fireworks?.(), talkOpen: () => o.talkOpen?.(), yieldTalk: () => o.yieldTalk?.()};
  const G = makeGear(K), B = makeBank(K), N = makeNotify(K);
+ // ---- Polish 4: items received ----
+ // A new item rises over the side panel with its icon and name ("+1 Crew hatchet"), so a
+ // gift, a harvest or a cut stem is seen landing in the pack even with another tab open.
+ // Pre-EoC RuneScape shows an item box with the item's picture when someone hands you
+ // something (runescape.wiki/w/Tutorial_Island); this is the same acknowledgement, kept
+ // out of the way of the dialogue box. Not shown for the bank, which moves your own things.
+ let had = null;
+ const gainBox = document.createElement('div'); gainBox.id = 'gains'; root.append(gainBox);
+ function gains() {
+  if (!view?.bag && !j?.bag) return;
+  const now = new Map(); for (const s of bagSlots()) if (s) now.set(s.id, (now.get(s.id) || 0) + (s.count || 1));
+  const was = had; had = now;
+  if (!was || B.open) return;
+  for (const [id, n] of now) {
+   const d = n - (was.get(id) || 0); if (d <= 0) continue;
+   const e = document.createElement('div'); e.className = 'gain';
+   e.append(itemIcon(id, itemName(id)));
+   const t = document.createElement('span'); t.textContent = '+' + d.toLocaleString('en-GB') + ' ' + itemName(id); e.append(t);
+   gainBox.append(e); setTimeout(() => e.remove(), 2600);
+   if (tab !== 'inventory' && !tabs.querySelector('[data-tab=inventory]')?.classList.contains('lesson-hidden')) tabs.querySelector('[data-tab=inventory]')?.classList.add('flash');
+  }
+ }
  // ---- Lessons (WS4): the hint panel and progressive reveal of tabs and orbs ----
  let shownTabs = null;
  function reveal(list, orbs, flashTab) {
   const want = list ? new Set(list) : null;
+  // Polish 4: the hint now flashes until the tab is opened, so it marks only a tab revealed on
+  // its own (a lesson); skipping the lessons reveals every tab at once with one short flash.
+  const fresh = [...tabs.children].filter(b => (!want || want.has(b.dataset.tab)) && b.classList.contains('lesson-hidden')).length;
   for (const b of tabs.children) {
    const on = !want || want.has(b.dataset.tab);
-   if (on && b.classList.contains('lesson-hidden') && shownTabs) b.classList.add('flash', 'hint');
+   if (on && b.classList.contains('lesson-hidden') && shownTabs) b.classList.add(...(fresh > 1 ? ['flash'] : ['flash', 'hint']));
    b.classList.toggle('lesson-hidden', !on);
   }
   if (flashTab && tab !== flashTab) tabs.querySelector('[data-tab=' + flashTab + ']')?.classList.add('hint');
@@ -388,7 +414,8 @@ export function hud(o) {
    if (view?.me?.retaliate !== undefined && view.me.retaliate !== retaliate) api.setRetaliate(view.me.retaliate);
    if (view?.me?.cb != null && cbSeen == null) cbSeen = view.me.cb;
    B.update(view);
-   Lsn.update(view);
+   Lsn.update(view, j);
+   gains();
    render(false);
    // An open journal follows the quest as it moves on (WS5: the counter lagged).
    if (!qwin.hidden && openQ) {const q = questList().find(x => x.id === openQ), k = q ? q.status + '|' + q.stage : ''; if (k !== openKey) journal(openQ, true)}

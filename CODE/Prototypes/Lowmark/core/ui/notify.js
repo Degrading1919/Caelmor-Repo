@@ -26,6 +26,10 @@ export function notify(k) {
  let showing = null, until = 0;
  const busy = () => !!k.talkOpen?.() || document.body.classList.contains('cine');
  function pump() {
+  // Polish 4: a quest-complete scroll does not wait behind a topic list that reopened after
+  // the last line (the finished quest's giver still "talking"): the list gives way, as in
+  // RuneScape, where the scroll comes up the moment the closing dialogue ends.
+  if (quests.length && sc.hidden && !showing && !document.body.classList.contains('cine')) k.yieldTalk?.();
   if (busy() || !sc.hidden || showing) return;
   if (quests.length) {showQuest(...quests.shift()); return}
   if (queue.length) nextLevel();
@@ -39,7 +43,12 @@ export function notify(k) {
   lw.querySelector('.say').textContent = 'Well done! You have advanced ' + (s.level === 2 ? 'your first ' : 'a ') + s.name + ' level.';
   const extra = [];
   if (s.unlocks.length) extra.push('<span class="cap">Now available</span> ' + s.unlocks.map(esc).join(' · '));
-  else extra.push('<span class="cap">Progress</span> ' + s.level + ' / 99');
+  else {
+   // Polish 4 (playtest 3): "2 / 99" borrowed RuneScape's cap; Caelmor copies no caps, so the
+   // message shows the way to the next level from the host's own thresholds instead.
+   const v = k.view?.()?.skills?.find(x => x.id === s.id);
+   if (v?.next != null && v.xp != null) extra.push('<span class="cap">Next level</span> ' + fmt(Math.max(0, v.next - v.xp)) + ' XP to go');
+  }
   if (s.health) extra.push('Health now ' + s.health + '.');
   if (s.combat) extra.push('Combat level now <b>' + s.combat + '</b>.');
   lw.querySelector('.new').innerHTML = extra.join('<br>');

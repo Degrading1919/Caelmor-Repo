@@ -52,6 +52,10 @@ const css = `
 .orb:focus-visible .ball{outline:2px solid var(--hi);outline-offset:6px}
 /* ---- Side panel (right) ---- */
 #side{position:absolute;right:.6rem;top:13.3rem;width:16.2rem;pointer-events:auto;display:flex;flex-direction:column}
+#gains{position:absolute;right:17.4rem;top:14.2rem;display:flex;flex-direction:column;align-items:flex-end;gap:.3rem;pointer-events:none;z-index:4}
+#gains .gain{display:flex;align-items:center;gap:.45rem;padding:.2rem .7rem .2rem .3rem;background:linear-gradient(90deg,#0000,#1a120bcc 25%);border-right:2px solid #c9a24a;font:600 .9rem Palatino Linotype,Georgia,serif;color:#f6e7c1;text-shadow:0 1px 2px #000;animation:gain 2.6s ease-out forwards}
+#gains .gain canvas,#gains .gain svg{width:2.1rem;height:1.9rem}
+@keyframes gain{0%{opacity:0;transform:translateX(1rem)}10%{opacity:1;transform:none}75%{opacity:1}100%{opacity:0;transform:translateY(-.8rem)}}
 #tabs{display:flex;gap:1px;padding:2px 1px 3px;margin:0 -1px;background:linear-gradient(#0000 60%,#0006)}
 #tabs button{flex:1;height:2.55rem;padding:0;border:0;background:var(--h-tab0) center/100% 100% no-repeat;cursor:pointer;display:grid;place-items:center;filter:drop-shadow(0 1px 1px #000a)}
 #tabs button:nth-child(2){background-image:var(--h-tab1)}#tabs button:nth-child(3){background-image:var(--h-tab2)}#tabs button:nth-child(4){background-image:var(--h-tab3)}#tabs button:nth-child(5){background-image:var(--h-tab4)}#tabs button:nth-child(6){background-image:var(--h-tab5)}

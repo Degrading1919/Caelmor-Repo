@@ -9669,8 +9669,8 @@
         },
         {
           "id": "night",
-          "title": "Night at the high landing",
-          "text": "The camp settles for the night. Tell Maelin what should become of the old stone, talk to anyone by the fire if you like, then say good night to Maelin.",
+          "title": "The day's end",
+          "text": "The day's work is done and the camp is settling by the fire. Tell Maelin what should become of the old stone, talk to anyone by the fire if you like, then say \"Good night, Maelin.\" to end the day.",
           "when": {
             "stageFrom": "S10_night",
             "stageTo": "S10_night"

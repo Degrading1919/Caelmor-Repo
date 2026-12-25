@@ -609,7 +609,7 @@ live = connect({scene, player, seat, make, cam, follow, cue, actorFor: a => {con
 const ui = makeHud({root: $('ui'), send: (op, ...a) => {if (op === 'examine') examined = performance.now(); return live.send(op, ...a)}, audio, debug, renderer: r, scene, world, places, clip: mat.clip, go,
  hideForMap: () => [player, fx.group], busy: () => res.queue.length + places.pending.length + (lab.ghost || lab.focus || inspecting ? 1 : 0), setYaw: v => {yaw = v; plate = null},
  onRun: on => {localStorage.setItem('lowmark.run', on ? 'on' : 'off'); setSprint()}, onRetaliate: on => live.send('retaliate', '', on ? 1 : 0), onLogout: logout, chat: (t, k) => ui.chat(t, k),
- fireworks: () => fx.fireworks(), talkOpen: () => talk?.open, here: () => world.at(player.position.x, player.position.z)?.def.id, onLearn: ev => learn(ev)});
+ fireworks: () => fx.fireworks(), talkOpen: () => talk?.open, yieldTalk: () => {if (!talk?.open || !talk.state?.choices || talk.state?.text || cine?.active) return false; const t = live.view?.talk; talk.hide(); talkShown = t ? t.id : null; live.send('cancel'); return true}, here: () => world.at(player.position.x, player.position.z)?.def.id, onLearn: ev => learn(ev)});
 const cine = cutscenes({seat, atmosphere, locations: residents, send: op => live.send(op),
  onStart: () => {talk?.hide(); ui.closeMenu(); ui.lessons.hide(true); ui.tip(null); drag = null},
  onEnd: () => {ui.lessons.hide(false); plate = null; if (heldSay) {const l = heldSay; heldSay = null; showSay(l)}}});

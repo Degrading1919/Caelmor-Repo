@@ -80,6 +80,32 @@ const sitters = [];   // pt3: posed townsfolk (baked into shared meshes), [u, v,
  const braziers = (cl.braziers || []).slice(0, 2).map((_, i) => ({position: new T.Vector3(), color: 0xff8a3d, intensity: 2.1, distance: 8, flicker: flicker(.013 + i * .002, .0043)}));
  let group = null, frameG = null, households = [], casters = [], own = [], lit = false, live = [], glow = null, fireM = null, hearthAt = -1;
  const smoke = new Smoke();
+ // Polish 4 (playtest 3): roofs are merged per material in district clusters, so the one over
+ // the player could not be hidden on its own. Pre-EoC RuneScape hides the roof of the
+ // building you stand in (runescape.wiki/w/Options: "Remove roofs"; the default hides the roof
+ // over the player). The shingle material discards its fragments inside one footprint, the
+ // building the player is under, in town space (the clusters' geometry is in the town frame).
+ // One uniform, no extra draw calls; xy = centre (u, v), zw = half extents, zw = 0 hides nothing.
+ const roofHide = {value: new T.Vector4(0, 0, 0, 0)};
+ function hideRoof(m) {
+  if (m.userData.roofHide) return; m.userData.roofHide = roofHide;   // the uniform, for inspection
+  const prior = m.onBeforeCompile, key = m.customProgramCacheKey();
+  m.onBeforeCompile = function (sh, r) {
+   prior?.call(this, sh, r);
+   sh.uniforms.roofHide = roofHide;
+   sh.vertexShader = 'varying vec2 vTownRoof;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\nvTownRoof = position.xz;');
+   sh.fragmentShader = 'uniform vec4 roofHide;\nvarying vec2 vTownRoof;\n' + sh.fragmentShader.replace('#include <clipping_planes_fragment>', '#include <clipping_planes_fragment>\nif (roofHide.z > 0. && abs(vTownRoof.x - roofHide.x) < roofHide.z && abs(vTownRoof.y - roofHide.y) < roofHide.w) discard;');
+  };
+  m.customProgramCacheKey = () => key + '|roofHide';
+  m.needsUpdate = true;
+ }
+ function underRoof(focus) {
+  const [fu, fv] = toTown(focus.x, focus.z);
+  let hit = null;
+  for (const [u, v, w, d, top] of boxes) if (abs(fu - u) < w + .35 && abs(fv - v) < d + .35 && focus.y < top - 2.5) {hit = [u, v, w, d]; break}
+  // The eaves overhang the walls; the hidden area takes them in.
+  if (hit) roofHide.value.set(hit[0], hit[1], hit[2] + 1.2, hit[3] + 1.2); else roofHide.value.set(0, 0, 0, 0);
+ }
 
  function* build() {
   const r = rng(1931);
@@ -246,7 +272,7 @@ const sitters = [];   // pt3: posed townsfolk (baked into shared meshes), [u, v,
    if (low) tideBand([...P, P[0]].map(([x, z]) => [x + Math.sign(x) * .16, z + Math.sign(z) * .16]), (x, y, z) => R2(x, base + y, z), FLOOD - base, {out: tide, heights: [-.1, .35, .95, 1.5], alpha: [.92, .7, .3, 0]});
    if (++n % 3 === 0) yield;
   }
-  for (const o of clusters.build('Brookhollow')) {frame.add(o); own.push(o); o.castShadow = false}
+  for (const o of clusters.build('Brookhollow')) {frame.add(o); own.push(o); o.castShadow = false; if (/split shingles/.test(o.material.name)) hideRoof(o.material)}
   keep(pl.mesh(plainM, 'Plinths'), 'Plinths');
   own.push(Object.assign(contactShade(shades, {strength: .7, name: 'Contact shade'}), {}));
   frame.add(own[own.length - 1]);
@@ -756,6 +782,7 @@ const sitters = [];   // pt3: posed townsfolk (baked into shared meshes), [u, v,
   floors, build, hearth,
   update(t, dt, focus, cam) {
    for (const f of ticks) f(t, dt);
+   if (focus) underRoof(focus);
    const night = atmosphere.night;
    lamplight().emissiveIntensity = 1.25 * night; lamps(night);
    glow?.userData.set(night);
