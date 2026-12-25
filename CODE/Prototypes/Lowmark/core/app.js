@@ -170,7 +170,7 @@ function cue(name, d = {}) {
  }
  if (name === 'hit') {if (d.mine) audio.cue('swing'); audio.cue('hit'); if (at) fx.number('−' + d.amount, at.x, at.y + 1.3, at.z, 'enemy')}
  else if (name === 'hurt') {audio.cue('hurt'); fx.hurt(); fx.number('−' + d.amount, me.x, me.y + 2.1, me.z, 'me')}
- else if (name === 'heal') {audio.cue('heal'); fx.number('+' + d.amount, me.x, me.y + 2.1, me.z, 'heal')}
+ else if (name === 'heal') {audio.cue('heal'); if (d.amount > 1) fx.number('+' + d.amount, me.x, me.y + 2.1, me.z, 'heal')}   // polish 6: no stray "+1" from natural recovery
  else audio.cue(name);
 }
 let steps = 0, envAt = -1, lastDst = null, hostRun = undefined, walkOrder = false;
@@ -181,6 +181,7 @@ function present(t, dt, weights) {
  const me = live?.me, p = player.position;
  if (playing) hoverStep(t);
  if (heldChat.length && !talk?.open) for (const [m, k] of heldChat.splice(0)) ui.chat(m, k);
+ if (pendingCs && !talk?.open && !cine?.active) playPending();
  fx.update(t, dt, {me: me?.ready ? me : p, moving: !!me?.moving, sprint, speed: speed(player), channel: live?.channel, threat: live?.threat});
  // Polish 5 (r1b_103/104, r2_41/42; RuneScape keeps the fought NPC and the player readable):
  // scenery between the camera and the nearby enemy is cut away, and the player's figure
@@ -216,7 +217,7 @@ function present(t, dt, weights) {
   const packs = (live?.view?.packs || []).map(k => ({x: k.x, z: k.z, left: k.left - (performance.now() - (k.seen || performance.now())) / 100}));
   fx.pack(packs[0] || null);
   const packStatus = packs.length ? 'Recovery pack · ' + ui.clock(Math.min(...packs.map(k => k.left))) : '';
-  ui.frame(t, dt, {x: p.x, z: p.z, yaw, facing: player.rotation.y, dots, quests: questStarts(), packs, bars, project, seat, locate: id => {const h = live.pickables().find(q => q.id === id); return h ? [h.x, h.z, h.kind === 'npc' || h.kind === 'keeper' ? 1.85 : h.enemy ? .95 : Math.min(h.height, 1.25)] : null},
+  ui.frame(t, dt, {x: p.x, z: p.z, yaw, facing: player.rotation.y, dots, quests: questStarts(), packs, bars, project, seat, projectAny: (x, y, z) => {pv.set(x, y, z).project(cam); return [(pv.x + 1) * innerWidth / 2, (1 - pv.y) * innerHeight / 2, pv.z]}, locate: id => {const h = live.pickables().find(q => q.id === id); return h ? [h.x, h.z, h.kind === 'npc' || h.kind === 'keeper' ? 1.85 : h.enemy ? .95 : Math.min(h.height, 1.25)] : null},
   // Polish 5: the live creature nearest the player within 10 m of a lesson arrow's place (lessons.js).
   foe: (x, z) => {let b = null, bd = 1e9; for (const q of live.pickables()) if (q.enemy && !q.a.dead && Math.hypot(q.x - x, q.z - z) < 10) {const d = Math.hypot(q.x - p.x, q.z - p.z); if (d < bd) {bd = d; b = q}} return b ? [b.x, b.z, .95] : null}, energy: live?.me.energy ?? live?.view?.me?.energy, hp: live?.me.hp != null ? [live.me.hp, live.me.hpMax] : null,
    status: me?.wait && j ? j.activity : danger?.close ? 'In combat' : packStatus});
@@ -237,7 +238,9 @@ function questStarts() {
  return out;
 }
 function follow() {plate = making ? plate : null; inspecting = false; $('info').hidden = true}
-function go(x, z) {if (live?.send('move', '', x, z)) {walkOrder = true; fx.destination(x, z); lastDst = live.me.dst; talk?.hide()}}
+// Polish 6: a quiet moment the host holds (the river reading its mark) is watched to its end.
+const held = () => !!live?.view?.lessons?.hold && (live.me.wait > 0);
+function go(x, z) {if (held()) return; if (live?.send('move', '', x, z)) {walkOrder = true; fx.destination(x, z); lastDst = live.me.dst; talk?.hide()}}
 const spots = world.locations.flatMap(loc => (loc.spots || []).map(s => ({loc, label: s[0], x: s[1], z: s[2], text: s[3], plate: s[4]})));
 function nearestSpot() {
  const p = player.position, here = world.at(p.x, p.z);
@@ -354,6 +357,13 @@ function label(h) {
  }
  return '<span class="' + (h.kind === 'npc' ? 'c-npc' : h.peer ? 'c-peer' : 'c-obj') + '">' + esc(h.name) + '</span>';
 }
+// Polish 6 (pt5: "Pick up the weathered post Weathered post in the reeds"): an option that already
+// names its target ("Pick up the weathered post") is not followed by the name again; RuneScape's
+// hover text is the verb and the name once ("Pick-up Weathered post").
+function optText(o, h) {
+ const words = String(h.name || '').toLowerCase().replace(/^(the|a|an) /, '').split(/\s+/).slice(0, 2).join(' ');
+ return words && String(o.o).toLowerCase().includes(words) ? esc(o.o).replace(new RegExp('(' + words.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')', 'i'), '<span class="c-obj">$1</span>') : esc(o.o) + ' ' + label(h);
+}
 let hoverHtml = '', hovered = null;
 function hoverStep(t) {
  if (t - pointer.at < .08) return; pointer.at = t;
@@ -362,12 +372,12 @@ function hoverStep(t) {
  hovered = h;
  c.style.cursor = h ? 'pointer' : '';
  const n = h ? h.opts.length - 1 : 0;
- const html = h ? esc(h.opts[0].o) + ' ' + label(h) + (n > 1 ? ' <span class="more">/ ' + (n - 1) + ' more option' + (n > 2 ? 's' : '') + '</span>' : '') : '';
+ const html = h ? optText(h.opts[0], h) + (n > 1 ? ' <span class="more">/ ' + (n - 1) + ' more option' + (n > 2 ? 's' : '') + '</span>' : '') : '';
  if (html !== hoverHtml) {hoverHtml = html; ui.tip(html ? {clientX: pointer.x, clientY: pointer.y} : null, html)}
 }
 function contextMenu(px, py) {
  const hits = pickAll(px, py), point = ground(px, py), list = [];
- for (const h of hits) for (const o of h.opts) if (!/^examine/.test(o.op)) list.push({html: esc(o.o) + ' ' + label(h), fn: () => perform(o, h)});
+ for (const h of hits) for (const o of h.opts) if (!/^examine/.test(o.op)) list.push({html: optText(o, h), fn: () => perform(o, h)});
  if (point) list.push({html: 'Walk here', fn: () => go(point.x, point.z)});
  for (const h of hits) for (const o of h.opts) if (/^examine/.test(o.op)) list.push({html: 'Examine ' + label(h), fn: () => perform(o, h)});
  ui.menu(px, py, list);
@@ -381,7 +391,7 @@ function withChoice(lines) {
  if (!c || performance.now() - c.at > 15000 || lines[0]?.text === c.label) return lines;
  // Already on screen (the option shows as the player's line the moment it is picked): the
  // reply's first line follows it on the next click.
- if (talk.open && talk.state?.object === player && talk.state?.text === c.label) {const rest = lines; talk.show({...talk.state, next: () => showSay(rest)}); return null}
+ if (talk.open && talk.state?.object === player && talk.state?.text === c.label) {const rest = lines; talk.show({...talk.state, echo: false, next: () => showSay(rest)}); return null}
  return [{who: 'me', name: live.view?.me?.name || profile.name, text: c.label}, ...lines];
 }
 // pt3: unnamed townsfolk a location draws (Brookhollow's streets) as pickable figures.
@@ -399,6 +409,7 @@ function townsfolk() {
 const pickTmpV = new T.Vector3();
 function perform(o, h) {
  audio.cue('click');
+ if (held() && !/examine/.test(o.op)) return;
  if (!/^examine/.test(o.op)) {walkOrder = false; fx.clearDestination()}
  if (o.op === 'mark-examine') {ui.chat(h.ex, 'ex'); return}
  if (o.op === 'folk-examine') {ui.chat('A local of the town. ' + (h.folk.load ? 'Carrying a load through the town.' : folkWord[h.folk.role] || folkWord.street), 'ex'); return}
@@ -429,11 +440,16 @@ function headFigure(head) {
  for (const a of live.state.near) if ((a.id === head || a.id.startsWith(head + '_') || a.name.toLowerCase().startsWith(head)) && live.figure(a.id)) return live.figure(a.id);
  return null;
 }
-function afterSay() {const t = live.view?.talk; if (t) showTopics(t); else talk.hide()}
+function afterSay() {if (pendingCs) {talk.hide(); playPending(); return} const t = live.view?.talk; if (t) showTopics(t); else talk.hide()}
+// Polish 6 (pt5 r2_39): a story scene the host starts as a reply arrives (the night after the choice)
+// waits until the reply has been read, as RuneScape plays a cutscene after the dialogue that
+// triggers it. Crossings (scene hooks) are timed by the host and play at once.
+let pendingCs = null;
+function playPending() {const d = pendingCs; pendingCs = null; if (d) cine.play(d, sim)}
 function showTopics(t) {
  talkShown = t.id;
  const obj = live.figure(t.id);
- talk.show({name: t.name, object: obj, choices: t.topics.map(tp => ({label: tp.label, fn: () => {chosen = {label: tp.label, at: performance.now()}; talk.show({name: live.view?.me?.name || profile.name, object: player, text: tp.label}); talkShown = null; live.send('act', tp.key)}}))});
+ talk.show({name: t.name, object: obj, choices: t.topics.map(tp => ({label: tp.label, fn: () => {chosen = {label: tp.label, at: performance.now()}; talk.show({name: live.view?.me?.name || profile.name, object: player, text: tp.label, echo: true, next: () => afterSay()}); talkShown = null; live.send('act', tp.key)}}))});
 }
 function onView(j, near, v, closed) {
  if (closed) {ui?.chat('You have been disconnected. If the game is open in another tab, close it, then reload this page to carry on where you left off.', 'warn'); return}
@@ -444,7 +460,11 @@ function onView(j, near, v, closed) {
  const fresh = say && lastSay !== null && say.n !== lastSay;
  if (say) {if (lastSay === null) lastSay = say.n; else if (fresh) {lastSay = say.n; const lines = withChoice(say.lines || [{who: say.who, name: say.name, head: say.head, text: j.text}]); if (!lines) {} else if (cine?.active) heldSay = lines; else showSay(lines)}}
  else if (lastSay === null) lastSay = -1;
- if (v?.talk && !fresh && !cine?.active && talkShown !== v.talk.id && (!talk.open || !talk.state?.text || talk.state?.object === player)) showTopics(v.talk);
+ // Polish 6 (pt5 r2: "Put it in the keepers' record" and "Everyone who crosses here" got no reply): the
+ // topic list replaced the player's own line after the reply had been attached to it. Only a bare
+ // echo (no reply attached, none expected for 1.5 s) gives way; a queued line never does.
+ const bareEcho = talk.state?.echo === true && (!chosen || performance.now() - chosen.at > 1500);
+ if (v?.talk && !fresh && !cine?.active && !pendingCs && talkShown !== v.talk.id && (!talk.open || !talk.state?.text || bareEcho)) showTopics(v.talk);
  if (!v?.talk && talkShown && talk.open && talk.state?.choices) {talk.hide(); talkShown = null}
  if (!v?.talk) talkShown = null;
  // Feedback text: the speaker's line in the dialogue box (journal-only host), or the chatbox.
@@ -514,6 +534,7 @@ onkeydown = e => {
  if (e.target?.tagName === 'INPUT') return;
  if (e.repeat || !playing) return;
  if (cine?.active) {if (k === 'escape' || k === ' ' || k === 'enter') {e.preventDefault(); cine.skip()} return}
+ if (k.startsWith('arrow')) e.preventDefault();
  if (k === 'h') $('hud').hidden = !$('hud').hidden;
  if (k === 'e' && !talk.open) interactNearest();
  if (k === 'm') {audio.toggle(); ui?.refresh()}
@@ -521,7 +542,7 @@ onkeydown = e => {
   // An open menu closes first, on its own (the bank or a window behind it stays).
   if (ui.menuOpen) {ui.closeMenu(); return}
   const closed = talk.open || ui.windowOpen || ui.menuOpen;
-  talk.hide(); ui.closeWindows(); live?.send('cancel'); inspecting = false; $('list').hidden = true; plate = null;
+  talk.hide(); ui.closeWindows(); if (!held()) live?.send('cancel'); inspecting = false; $('list').hidden = true; plate = null;
   if (!closed) ui.toggleSettings();
  }
  if (debug && k === 'f3') {e.preventDefault(); wasd = !wasd}
@@ -552,6 +573,12 @@ function frame(t, dt) {
   making.spin += dt * .22; player.rotation.y = making.spin;
   const pp = player.position, rx = cos(making.yaw), rz = -sin(making.yaw);
   plate = [pp.x - rx * .78, pp.y + .92, pp.z - rz * .78, 5.4, making.yaw, 9, 34];
+ }
+ // Polish 6 (pt5): the arrow keys turn and tilt the camera, as RuneScape's do (left and right
+ // orbit, up and down pitch), alongside the right-drag.
+ if (playing && !making && !cine?.active && !wasd && document.activeElement?.tagName !== 'INPUT') {
+  const ty = (keys.arrowleft ? 1 : 0) - (keys.arrowright ? 1 : 0), tp = (keys.arrowup ? 1 : 0) - (keys.arrowdown ? 1 : 0);
+  if (ty || tp) {plate = null; yaw += ty * dt * 1.9; pitch = max(12, min(68, pitch + tp * dt * 60)); learn('camera')}
  }
  talk?.update(t);
  // A cutscene (WS4) holds the camera and may carry the player (the ferry deck).
@@ -610,7 +637,7 @@ function frame(t, dt) {
  if (progs && progs.length !== knownPrograms.n) {knownPrograms.n = progs.length; for (const pr of progs) if (!knownPrograms.seen.has(pr)) {knownPrograms.seen.add(pr); if (stats.frames > 2) res.event('program', pr.name || pr.cacheKey?.slice(0, 40) || '?')}}
  if (lab.trace) {const s5 = performance.now(); lab.trace.push([s0, s1 - s0, s2 - s1, s3 - s2, s4 - s3, s5 - s4, r.info.render.calls]); if (lab.trace.length > 20000) lab.trace.shift()}
 }
-live = connect({scene, player, seat, make, cam, follow, cue, actorFor: a => {const id = world.owner.get(a.id); return world.locations.find(l => l.def.id === id)?.actor?.(a)}});
+live = connect({scene, player, seat, make, cam, follow, cue, actorFor: a => {const id = world.owner.get(a.id); return world.locations.find(l => l.def.id === id)?.actor?.(a)}, standOff: (x, z) => {for (const l of world.locations) {const r = l.standOff?.(x, z); if (r) return r} return null}});
 // Shader programs for everything present at boot, drawn or not (carried load,
 // feedback rings), and for the creature kit before the first enemy appears:
 // one hidden specimen of each keeps those programs alive.
@@ -625,7 +652,7 @@ const ui = makeHud({root: $('ui'), send: (op, ...a) => {if (op === 'examine') ex
  fireworks: () => fx.fireworks(), talkOpen: () => talk?.open, yieldTalk: () => {if (!talk?.open || !talk.state?.choices || talk.state?.text || cine?.active) return false; const t = live.view?.talk; talk.hide(); talkShown = t ? t.id : null; live.send('cancel'); return true}, here: () => world.at(player.position.x, player.position.z)?.def.id, onLearn: ev => learn(ev)});
 const cine = cutscenes({seat, atmosphere, locations: residents, send: op => live.send(op),
  onStart: () => {talk?.hide(); ui.closeMenu(); ui.lessons.hide(true); ui.tip(null); drag = null},
- onEnd: () => {ui.lessons.hide(false); plate = null; if (heldSay) {const l = heldSay; heldSay = null; showSay(l)}}});
+ onEnd: () => {ui.lessons.hide(false); plate = null; if (heldSay) {const l = heldSay; heldSay = null; showSay(l)} else if (live.view?.talk && !talk.open) showTopics(live.view.talk)}});
 window.cine = cine;
 const talk = makeDialogue({renderer: r, scene, clip: mat.clip, root: $('ui')});
 // Every spoken line also goes to the chatbox (WS5), once.
@@ -654,7 +681,7 @@ live.onEvent((name, d) => {
    // Protected: the host says nothing was lost ("you keep everything"), or the tutorial rule from the catalogue.
    fallen({protected: /keep everything|nothing (is|was) lost/i.test(live.journal?.text || '') || ui.protectedNow(), kept: carried(v), lost: [], pack: null, respawn: respawnName(), hostSaid: hostSaid()});
   }, 1400);
- } else if (name === 'cs') {cine.play(d, sim);
+ } else if (name === 'cs') {if (!d.scene && (talk?.open && talk.state?.text || chosen && performance.now() - chosen.at < 2500)) pendingCs = d; else cine.play(d, sim);
  } else if (name === 'dd') {
   const v = live.view, pk = d.pack ? (v?.packs || []).find(p => p.id === d.pack) : null;
   fallen({protected: !!d.protected, kept: d.kept || carried(v), lost: pk?.items || [], pack: pk, place: pk ? placeName(pk.x, pk.z) : '', respawn: respawnName()});
@@ -703,7 +730,7 @@ const spawn = W.defs.find(d => d.spawn)?.spawn || [0, 0];
 player.position.set(spawn[0], seat(spawn[0], spawn[1]), spawn[1]);
 let last = performance.now();
 const samples = [];
-window.lab = {r, cam, scene, world, places, res, stats, pool, atmosphere, player, go, frame, live, fx, audio, floors, tiles, plants, samples, sun, hemi, ui, talk, freeze: false, streamBudget: 5,
+window.lab = {get cine() {return cine}, get pendingCs() {return pendingCs}, r, cam, scene, world, places, res, stats, pool, atmosphere, player, go, frame, live, fx, audio, floors, tiles, plants, samples, sun, hemi, ui, talk, freeze: false, streamBudget: 5,
  shot: v => {plate = v; still = 0}, follow, get yaw() {return yaw}, set yaw(v) {yaw = v}, get pitch() {return pitch}, set pitch(v) {pitch = max(12, min(68, v))}, get zoom() {return zoom}, set zoom(v) {zoom = max(ZOOM[0], min(ZOOM[1], v))}, overview, get plate() {return plate}, set focus(v) {this._f = v}, get focus() {return this._f}, pickAll, contextMenu, perform};
 function loop(now) {
  const dt = min(.067, (now - last) / 1000); last = now; sim += dt;

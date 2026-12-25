@@ -99,6 +99,9 @@ if not errors:
             w = f"instructions {s['id']}.{st['id']}"
             for k in ('when', 'done', 'until', 'quiet'):
                 if k in st: cond(st[k], w + '.' + k, s['quest'])
+            for i, va in enumerate(st.get('variants', [])):
+                cond(va['when'], f'{w}.variants[{i}]', s['quest'])
+                need('text' in va or 'task' in va, f'{w}.variants[{i}]: replaces the text or the task')
             for fl in st.get('progress', {}).get('flags', []): need(fl in known, f'{w}: progress flag {fl}')
             for ar in st.get('arrow', []):
                 need(sum(k in ar for k in ('target', 'tab', 'orb', 'bank', 'crossing')) == 1, f'{w}: an arrow names exactly one thing')

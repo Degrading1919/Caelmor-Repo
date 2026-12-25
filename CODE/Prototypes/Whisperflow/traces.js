@@ -4,7 +4,7 @@ export function traces(scene,block){
  let paint=new Field(),grass=new Field(),rail=new Field(),marsh=new Field();
  // Scarred posts have a missing slice above a charred shoe, cut on three sides.
  let stain=canvas(256,(c,n)=>{
- c.fillStyle='#e1dcce';c.fillRect(0,0,n,n);
+ c.fillStyle='#dcdedb';c.fillRect(0,0,n,n);
  for(let i=0;i<570;i++){
  c.fillStyle=R()<.64?'#483421':'#fff9e7';c.globalAlpha=R(.03,.44);let x=R(0,n),y=R(-45,n);
  c.fillRect(x,y,R(.37,3.3),R(2,154))}
@@ -12,7 +12,7 @@ export function traces(scene,block){
  });
  for(let i=0;i<6;i++){
  let x=-7+i*1.14,z=bank(x)+.57,Y=i===5?.125:-.054,s=R(-.063,.058);
- let k=color(i===5?0xffdf99:0xb3aa94),foot=color(0x251713);
+ let k=color(i===5?0xffdf99:0x8f9594),foot=color(0x251713); // polish 6: the old posts read grey, as Maelin calls them
  function end(c,y,t,b=0){
  let a=c*PI/4+.19;return [x+cos(a)*t+y*s,y+b,z+sin(a)*t+y*.041]}
  for(let j=0;j<8;j++){
@@ -32,7 +32,7 @@ export function traces(scene,block){
  if(x>2.76&&x<5.19)continue;
  for(let j of [-.12,.12]){
  let u=x+R(-.07,.07),v=z+j+R(-.065,.065),y=H(u,v)+.021;
- rail.tri([u,y,v-.029],[u+.22,y+.008,v+.046],[u-.026,y,v+.068],color(R()<.67?0x5e4833:0xc0a16a));
+ let k=color(R()<.6?0x4a3826:0x5a4430);rail.quad([u,y-.008,v-.036],[u+.3,y-.004,v-.026],[u+.3,y-.004,v+.026],[u,y-.008,v+.036],k,k); // polish 6: low dark scuffs, not pale jagged teeth
  }}
  // Layered banks. Dogwood and coppice create an uneven eyeline below the tall canopy.
  for(let i=0;i<320;i++){
@@ -89,7 +89,7 @@ export function traces(scene,block){
  rail.span([u,H(u,v)-.047,v],[u+.021,H(u,v)+.102,v],.142,.094,color(i%2?0x79533a:0x886043),6)
  }
  rail.span([X,Y-.088,Z],[X,Y+.028,Z],.346,.298,color(0x241c17),13);
- rail.span([X-.27,-.031,Z+.71],[X+.27,-.079,Z+1.18],.25,.198,color(0xe0c295),5);
+ rail.span([X-.27,-.2,Z+.71],[X+.27,-.25,Z+1.18],.25,.198,color(0x4b3b2b),5); // polish 6: a sunken, waterlogged timber (was a pale box floating on the water)
  // Long bent grass in pools of differing height, wildflower spikes.
  for(let i=0;i<620;i++){
  let x=R(-33,43),z=R(-34,3);

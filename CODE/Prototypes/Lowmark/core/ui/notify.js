@@ -23,7 +23,7 @@ export function notify(k) {
  // first, then the level-ups one by one (oldschool.runescape.wiki/w/Quest_complete,
  // .../w/Level_up: the level-up message replaces the chatbox dialogue, one at a time).
  const queue = [], quests = [];
- let showing = null, until = 0;
+ let showing = null, until = 0, expectUntil = 0;
  const busy = () => !!k.talkOpen?.() || document.body.classList.contains('cine');
  function pump() {
   // Polish 4: a quest-complete scroll does not wait behind a topic list that reopened after
@@ -87,6 +87,9 @@ export function notify(k) {
  }
  return {
   get open() {return !lw.hidden || !sc.hidden || !fw.hidden},
+  // Polish 6: a quest scroll is due or showing (the crossing warning waits for it).
+  get pending() {return quests.length > 0 || !sc.hidden || performance.now() < expectUntil},
+  expect() {expectUntil = performance.now() + 1500},
   close() {const any = !sc.hidden || !fw.hidden; sc.hidden = fw.hidden = true; if (any) setTimeout(pump, 0); return any},
   // A level gained: {id, name, level, unlocks:[text], health?, combat?}.
   level(s) {

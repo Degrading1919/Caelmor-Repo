@@ -19,7 +19,7 @@ const CONTROLS = [['Left-click', 'Walk, or the first option on a person, object 
 
 export function hud(o) {
  const {root, send, audio, debug} = o;
- {const st = document.createElement('style'); st.textContent = '#xpdrops{position:absolute;top:.4rem;right:19.6rem;width:7rem;height:6.5rem;pointer-events:none;overflow:hidden}#xpdrops div{position:absolute;right:0;bottom:0;display:flex;align-items:center;gap:.3rem;font:700 .95rem Georgia,serif;color:#fff3c4;text-shadow:0 1px 2px #000,0 0 4px #000;animation:xpup 1.9s ease-out forwards;white-space:nowrap}#xpdrops div img,#xpdrops div svg{width:1.2rem;height:1.2rem}@keyframes xpup{0%{transform:translateY(0);opacity:0}10%{opacity:1}75%{opacity:1}100%{transform:translateY(-5.2rem);opacity:0}}'; document.head.append(st)}
+ {const st = document.createElement('style'); st.textContent = '#xpdrops{position:absolute;top:2.2rem;right:19.6rem;width:9rem;height:9rem;pointer-events:none}#xpdrops div{position:absolute;right:0;bottom:0;display:flex;align-items:center;gap:.35rem;font:700 1.2rem Georgia,serif;color:#fff3c4;text-shadow:0 1px 2px #000,0 0 4px #000;animation:xpup 1.9s ease-out forwards;white-space:nowrap}#xpdrops div img,#xpdrops div svg,#xpdrops div canvas{width:1.6rem;height:1.6rem}@keyframes xpup{0%{transform:translateY(0);opacity:0}10%{opacity:1}75%{opacity:1}100%{transform:translateY(-6.4rem);opacity:0}}'; document.head.append(st)}
  let xpNext = 0;
  const xpDrop = (id, n) => {const box = root.querySelector('#xpdrops'); if (!box) return; const now = performance.now(), wait = Math.max(0, xpNext - now); xpNext = now + wait + 380; const e = document.createElement('div'); e.innerHTML = skillIcon(id) + '<span>+' + n + '</span>'; e.style.animationDelay = wait + 'ms'; e.style.opacity = 0; box.append(e); setTimeout(() => e.remove(), 2000 + wait)};
  root.insertAdjacentHTML('beforeend', `
@@ -170,9 +170,11 @@ export function hud(o) {
  function rewards(q) {
   const out = [];
   if (q.qp) out.push('<p class="qpt">' + q.qp + ' Quest Point' + (q.qp > 1 ? 's' : '') + '</p>');
+  // Polish 6 (pt5: Hollis "rewards 4,800 combat XP" while the scroll showed 2,550): an award paid
+  // partway through the quest is listed on its own line, so the page and the scroll agree.
   const xp = new Map();
-  for (const x of q.xp || []) xp.set(x.skill, (xp.get(x.skill) || 0) + x.amount);
-  for (const [sk, n] of xp) out.push('<p>' + fmt(n) + ' ' + (sk === 'combat' ? 'combat XP <small>(in the skill you fight with)</small>' : esc(G.skillName(sk)) + ' XP') + '</p>');
+  for (const x of q.xp || []) {const k = x.skill + (x.afterStage ? '|mid' : ''); xp.set(k, (xp.get(k) || 0) + x.amount)}
+  for (const [key, n] of xp) {const [sk, mid] = key.split('|'); out.push('<p>' + fmt(n) + ' ' + (sk === 'combat' ? 'combat XP <small>(in the skill you fight with' + (mid ? ', paid partway through' : '') + ')</small>' : esc(G.skillName(sk)) + ' XP' + (mid ? ' <small>(paid partway through)</small>' : '')) + '</p>')}
   for (const r of q.rewards || []) out.push('<p>' + esc(r) + '</p>');
   return out.length ? '<h4>Rewards</h4>' + out.join('') : '';
  }
@@ -341,7 +343,7 @@ export function hud(o) {
   runOrb.classList.toggle('lesson-hidden', !!orbs && !orbs.includes('run'));
   hpOrb.classList.toggle('lesson-hidden', !!orbs && !orbs.includes('hp'));
  }
- const Lsn = makeLessons({root, send, audio, esc, reveal});
+ const Lsn = makeLessons({root, send, audio, esc, reveal, scrollPending: () => N.pending});
  // The Landing's protection: The True Line active, or in its location before it is done.
  function protectedNow() {
   const t = cat?.tutorial; if (!t) return false;
@@ -393,7 +395,7 @@ export function hud(o) {
   // The quest-complete scroll, once per quest (host `qc`, or content for a host without it).
   questComplete(q) {
    if (!q?.id || doneQuests.has(q.id)) return; doneQuests.add(q.id);
-   setTimeout(() => N.quest(q, questPoints()), 700);
+   N.expect(); setTimeout(() => N.quest(q, questPoints()), 700);
   },
   protectedNow,
   clock: t => N.clock(t),
@@ -451,7 +453,7 @@ export function hud(o) {
     const b = bars[used++]; b.style.display = 'block'; b.style.left = p[0] + 'px'; b.style.top = p[1] + 'px'; b.firstChild.style.width = (100 * Math.max(0, e.hp) / (m || 1)).toFixed(0) + '%';
    }
    for (let i = used; i < bars.length; i++) bars[i].style.display = 'none';
-   Lsn.frame(s.project, s.seat || (() => 0), s.locate, sel => {const el = root.querySelector(sel); if (!el || el.classList.contains('lesson-hidden')) return null; const r = el.getBoundingClientRect(); return r.width ? r : null}, s.foe);
+   Lsn.frame(s.project, s.seat || (() => 0), s.locate, sel => {const el = root.querySelector(sel); if (!el || el.classList.contains('lesson-hidden')) return null; const r = el.getBoundingClientRect(); return r.width ? r : null}, s.foe, s.projectAny);
    s.hint = Lsn.hint;
    map.update(t, dt, s);
   }

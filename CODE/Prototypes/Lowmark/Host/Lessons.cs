@@ -19,7 +19,8 @@ static class Lessons
     public sealed class Arrow{public string? target,tab,orb,bank,crossing;public string[]? unless;public Cond? when;}
     public sealed class Count{public string? label;public string[] flags=Array.Empty<string>();}
     public sealed class Reveal{public string[]? tabs,orbs;}
-    public sealed class Step{public string id="",title="",text="";public string? task;public Cond when=new(),done=new();public Cond? until,quiet;public Count? progress;public Arrow[]? arrow;public Reveal? reveal;public bool optional;}
+    public sealed class Variant{public Cond when=new();public string? text,task;}
+    public sealed class Step{public string id="",title="",text="";public string? task;public Variant[]? variants;public Cond when=new(),done=new();public Cond? until,quiet;public Count? progress;public Arrow[]? arrow;public Reveal? reveal;public bool optional;}
     public sealed class Reminder{public string target="",text="";public Cond when=new();}
     public sealed class Prompt{public string title="",text="",confirm="",cancel="";public string? offer;}
     public sealed class Set{public string id="",quest="",name="";public bool tutorial;public string[]? initialTabs,initialOrbs;public Prompt? skip,death;public Step[] steps=Array.Empty<Step>();public Reminder[]? reminders;}
@@ -291,6 +292,18 @@ sealed partial class Resident
         say=new{n=++sayN,first.who,first.name,first.head,lines};
     }
 
+    // Polish 6: a step's wording follows where the player is inside it (content `variants`:
+    // the first whose condition holds replaces the text and/or the task line).
+    Lessons.Variant? VariantOf(Lessons.Step st,string quest)=>st.variants?.FirstOrDefault(v=>Holds(v.when,quest));
+    string TextOf(Lessons.Step st,string quest)=>VariantOf(st,quest)?.text??st.text;
+    string? TaskOf(Lessons.Step st,string quest)=>VariantOf(st,quest) is {} v?v.task??v.text??st.task:st.task;
+    // Polish 6: with the lessons off the task card is titled with the quest's current objective
+    // (what the journal says), not the lesson's name ("Walking" after arriving).
+    string TrackTitle(Lessons.Step st,string quest){
+        int q=Quest(quest);if(q<0||!Game.QuestAvailable(q))return st.title;int i=Game.Stage(q);
+        return i>0&&i<D.quests[q].stages.Length?D.quests[q].stages[i].objective:st.title;
+    }
+
     // ---- View: the hint panel, tabs, arrows, prompts ------------------------
     void LessonView(Dictionary<string,object?> v){
         Remind();
@@ -307,7 +320,10 @@ sealed partial class Resident
             if(!s.tutorial&&LessonsOff)continue;
             if(Current(s) is not {} cur)continue;
             var st=cur.step;
-            if(s.tutorial){foreach(var t in st.reveal?.tabs??Array.Empty<string>()){if(tabs.Add(t))flash??=t;}foreach(var o in st.reveal?.orbs??Array.Empty<string>())orbs.Add(o);}
+            // Polish 6 (pt5 "Wielding"): a newly revealed tab flashes unless the step's arrow points at
+            // another tab (the pack, where the item to use is), so two hints never compete.
+            var aim=ArrowFor(st);var aimTab=aim?.GetType().GetProperty("tab")?.GetValue(aim) as string;
+            if(s.tutorial){foreach(var t in st.reveal?.tabs??Array.Empty<string>()){if(tabs.Add(t)&&(aimTab==null||aimTab==t))flash??=t;}foreach(var o in st.reveal?.orbs??Array.Empty<string>())orbs.Add(o);}
             quiet=st.quiet!=null&&Holds(st.quiet,s.quest);
             object? count=st.progress==null?null:new{st.progress.label,done=st.progress.flags.Count(Game.Has),of=st.progress.flags.Length};
             string? next=null;
@@ -318,7 +334,7 @@ sealed partial class Resident
             // optional steps passed by undone drop out of the total, so the last step is "N of N".
             int passed=0;for(int i=0;i<cur.index;i++)if(s.steps[i].optional&&!LessonDone.Contains(s.id+"."+s.steps[i].id))passed++;
             int of=s.steps.Length-passed;
-            step=new{set=s.id,s.name,st.id,st.title,st.text,n=Math.Min(shown+1,of),of,done=shown,count,st.optional,next};
+            step=new{set=s.id,s.name,st.id,st.title,text=TextOf(st,s.quest),n=Math.Min(shown+1,of),of,done=shown,count,st.optional,next};
             arrow=ArrowFor(st);
             break;
         }
@@ -333,7 +349,8 @@ sealed partial class Resident
             foreach(var st in tut.steps){
                 if(LessonDone.Contains(tut.id+"."+st.id)||ClientOnly(st.done)||!Holds(st.when,tut.quest)||Holds(st.done,tut.quest))continue;
                 // WS5d: a step's `task` line names the next action (Settling the camp: the ring and its option).
-                if(track==null&&goal==null){if(st.progress is {} pg)track=new{quest=tut.quest,st.title,pg.label,done=pg.flags.Count(Game.Has),of=pg.flags.Length,text=st.task};else if(st.task!=null)track=new{quest=tut.quest,st.title,label=(string?)null,done=0,of=0,text=st.task};}
+                var task=TaskOf(st,tut.quest);var title=TrackTitle(st,tut.quest);
+                if(track==null&&goal==null){if(st.progress is {} pg)track=new{quest=tut.quest,title,pg.label,done=pg.flags.Count(Game.Has),of=pg.flags.Length,text=task};else if(task!=null)track=new{quest=tut.quest,title,label=(string?)null,done=0,of=0,text=task};}
                 if(goal==null&&ArrowFor(st,true) is {} g)goal=g;
                 if(goal!=null)break;
             }
@@ -347,7 +364,11 @@ sealed partial class Resident
             teaching,step=quiet?null:step,arrow=quiet?null:arrow,quiet,
             skip=teaching&&tut!.skip is {} sk?new{sk.title,sk.text,sk.confirm,sk.cancel,sk.offer}:null,
             fell=teaching&&nowTick<fellUntil&&tut!.death is {} dp?new{dp.title,dp.text}:null,
-            cross,ferry=OnFerry,track,goal};
+            cross,ferry=OnFerry,track,goal,
+            // Polish 6 (pt5 r2_27..29): a quiet moment (the river reading its mark) holds the player's
+            // input while it plays, lessons on or off, as RuneScape holds the player during a scripted
+            // moment; walking off used to break it with "You were interrupted. Nothing was used up."
+            hold=tut!=null&&Current(tut) is {} hc&&hc.step.quiet!=null&&Holds(hc.step.quiet,tut.quest)};
         v["carry"]=CarryView();
     }
     // WS5: what a carried load is and where it goes, and the loads waiting to be lifted

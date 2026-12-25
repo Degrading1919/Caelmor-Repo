@@ -291,14 +291,17 @@ function face(s, P) {
  const g = new T.SphereGeometry(1, 38, 26, -PI / 2), a = g.attributes.position, p = new T.Vector3(), dirs = [];
  for (let i = 0; i < a.count; i++) {const [x, y, z] = faceDir(a.getX(i), a.getY(i), a.getZ(i)); dirs.push([x, y, z]); H(x, y, z, p); a.setXYZ(i, p.x, p.y, p.z)}
  weld(g);
- const blush = new T.Color(0xc4604a), stub = skin.clone().lerp(hairC, .3), shadeC = skin.clone().multiplyScalar(.62);
+ const blush = new T.Color(0xc4604a), stub = skin.clone().lerp(hairC, .3), bristle = skin.clone().lerp(hairC, .62).multiplyScalar(.8), shadeC = skin.clone().multiplyScalar(.62);
  P.add(g, s.skin, 'flat', [.9, 1.03], (c, x, y, z, i) => {
   const [ux, uy, uz] = dirs[i], ax = abs(ux);
   const ck = exp(-(((ax - .55) / .22) ** 2) - (((uy + .12) / .2) ** 2)) * max(0, uz);
   c.lerp(blush, .16 * ck + .14 * exp(-((ax / .1) ** 2) - (((uy + .05) / .07) ** 2)) * max(0, uz));
   // Nostrils and the shadow under the tip.
   c.lerp(shadeC, .55 * exp(-(((ax - .075) / .045) ** 2) - (((uy + .125) / .03) ** 2)) * max(0, uz));
-  if (!s.fem && s.beard !== 'none' && uy < -.2 && uz > -.1) c.lerp(stub, .5 * ease((-.2 - uy) / .3));
+  // Polish 6 (blind playtest 5: "stubble barely visible"): stubble is a darker shadow over the jaw,
+  // chin and upper lip that reads from the gameplay camera, not the faint jaw tint every man has.
+  if (!s.fem && s.beard === 'stubble' && uz > -.15) c.lerp(bristle, .78 * max(ease((-.14 - uy) / .2) * ease((ax - .02) / .05 + .4), exp(-((ax / .16) ** 2) - (((uy + .27) / .05) ** 2)) * max(0, uz)));
+  else if (!s.fem && s.beard !== 'none' && uy < -.2 && uz > -.1) c.lerp(stub, .5 * ease((-.2 - uy) / .3));
   if (uz < -.2 && uy > -.3) c.multiplyScalar(.96);
  });
  const lip = skin.clone().lerp(new T.Color(0x8a3a30), s.fem ? .42 : .3).getHex(), lid = skin.clone().multiplyScalar(.8).getHex(), dark = hairC.clone().multiplyScalar(.55).getHex();
@@ -370,7 +373,21 @@ function hair(s, H, P) {
  if (st === 'bun') P.ball(c, 0, .23, -.12, .062, .055, .058, 10, null, 'hair');
  // Loose locks in front of the ears frame a woman's face when her hair is up.
  if (s.fem && (st === 'tied' || st === 'bun')) for (const k of [-1, 1]) {const a = at(H, k * .9, .45, .35, .004), b = at(H, k * .93, -.05, .3, .008); P.rod(c, [a.x, a.y, a.z], [b.x, b.y, b.z], .016, .009, 6, 'hair')}
- if (st === 'long') for (const k of [-1, 1]) P.rod(c, [k * .095, .13, .03], [k * .1, -.08, .0], .034, .026, 7, 'hair');
+ // Polish 6 (blind playtest 5: "Long hair is flat slabs"): long hair falls in separate locks, two
+ // shades, over the ears to the shoulders and in a fan down the back, so it has volume and edges
+ // from every side instead of one sheet behind and two plain rods in front.
+ if (st === 'long') {
+  const dk = new T.Color(c).multiplyScalar(.8).getHex();
+  for (const k of [-1, 1]) {
+   const a = at(H, k * .93, .32, .25, .012), b = at(H, k * .98, .05, -.12, .016);
+   P.rod(c, [a.x, a.y, a.z], [k * .112, -.1, .035], .03, .016, 7, 'hair');
+   P.rod(dk, [b.x, b.y, b.z], [k * .13, -.15, -.035], .036, .018, 7, 'hair');
+  }
+  for (let i = 0; i < 6; i++) {
+   const b = PI + (i / 5 - .5) * 2.3, a = at(H, sin(b) * .92, .12, cos(b) * .92, .014);
+   P.rod(i % 2 ? dk : c, [a.x, a.y, a.z], [a.x * 1.12, -.17 - .025 * (i % 3), a.z * 1.05 - .025], .036, .017, 7, 'hair');
+  }
+ }
  hairMore(s, H, P, st, c);
  if (st === 'braided') for (const k of [-1, 1]) {
   for (let i = 0; i < 5; i++) P.ball(c, k * (.1 + i * .006), .08 - i * .055, -.02 + i * .012, .027, .03, .027, 7, null, 'hair');

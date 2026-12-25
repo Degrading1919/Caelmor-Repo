@@ -9,16 +9,18 @@ def layout(L):
         'old_post': (32, -2), 'footing': (46, -.8), 'maelin_footing': (43, -2), 'coppice': (-33, -19),
         'timber': (-35, -20), 'skiff': (-15.4, -2), 'grain': (-9, -9), 'trunk': (-12, -7.5), 'stores_sacks': (-20.5, -17.5),
         'camp': (-23, -27), 'fire': (-24, -26), 'maelin_camp': (-22, -28), 'hollis_camp': (-21, -26),
-        'nan_camp': (-25, -26), 'tovin_camp': (-24, -28), 'ansel': (-20, -27), 'chalk_ring': (-22, -25),
+        'nan_camp': (-26.5, -25), 'tovin_camp': (-24, -28), 'ansel': (-20, -27), 'chalk_ring': (-22, -25),
         'crossing': (3, -1), 'silt1': (43, -1), 'silt2': (49, 0), 'silt3': (45, -5), 'leech': (50, -5),
         'goose1': (25, -3), 'goose2': (28, -4), 'boar': (-14, -23), 'wild_boar': (-37, -38),
         'wreck1': (-18, -2), 'wreck2': (-16, -5), 'wreck3': (-19, -6), 'maelin_return': (-2, -6),
         'dace_camp': (-25, -29), 'wynn_camp': (-22, -30), 'true_post': (46, -.6)}
+    # Polish 6 (blind playtest 5: "Nan stands in the flames"): her camp stand was 1 m from the fire's
+    # centre, inside the stone ring; it is now 2.7 m out on the west side, her trunk behind her.
     return dict(
         id='whisperflow', name='Whisperflow Landing', frame=L.Frame([0, 0], 0).json(),
         area=[-123, -98, 123, 22], residency='panel',
         quests=['lowmark.main.01_true_line'],
-        present=['quest_done', 'TL_STONE_KEPT', 'TL_STONE_PUBLIC', 'post_found', 'trunk_done'],
+        present=['quest_done', 'TL_STONE_KEPT', 'TL_STONE_PUBLIC', 'post_found', 'trunk_done', 'crossing_closed', 'sack1_done', 'sack2_done', 'sack3_done'],   # polish 6: the writ comes down, delivered sacks stay
         # LandingLive's baked 20 cm walk mask. Inside the claim box the mask alone decides.
         nav=dict(kind='mask', file='../LandingLive/walkable.bin', cols=521, rows=336, x0=-52, z0=-59, cell=.2, claim=[-52.1, -59.1, 52.1, 6]),
         points={k: list(v) for k, v in points.items()},

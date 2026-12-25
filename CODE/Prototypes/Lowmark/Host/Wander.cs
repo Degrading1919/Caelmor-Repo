@@ -30,7 +30,7 @@ static class Wander
     public static readonly Dictionary<string,(float half,string why)> Boxes=new(){
         ["dace"]=(0,"Seated at the crew fire: his scene is the bandaged deckhand by the fire, and his option is \"Sit by the fire\"."),
         ["dace_camp"]=(0,"Seated by the fire at the high landing camp, as at the crossing."),
-        ["maelin_camp"]=(1.6f,""),["hollis_camp"]=(1.6f,""),["nan_camp"]=(1.6f,""),["tovin_camp"]=(1.6f,""),["wynn_camp"]=(1.6f,""),["ansel"]=(1.8f,""),
+        ["maelin_camp"]=(1.6f,""),["hollis_camp"]=(1.6f,""),["nan_camp"]=(0,"Polish 6: stays by her trunk, clear of the fire ring."),["tovin_camp"]=(.8f,""),   // polish 6: Nan and Tovin stay out of the fire ring["wynn_camp"]=(1.6f,""),["ansel"]=(1.8f,""),
         ["maelin_footing"]=(2f,""),["fk_nan"]=(2f,""),["bw_tamsin"]=(3f,""),
         ["bw_upper"]=(1.2f,""),["bw_lower"]=(1.2f,""),
         ["fk_household1"]=(.9f,""),["fk_household2"]=(.9f,""),["fk_household3"]=(.9f,""),["fk_household4"]=(.9f,""),["fk_crew"]=(1f,""),["fk_family"]=(.9f,"")

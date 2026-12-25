@@ -1766,6 +1766,34 @@
           "minLength": 1,
           "description": "Optional short line shown with the lessons off (the compact task line and the journal), naming the next action when the step's title alone does not."
         },
+        "variants": {
+          "type": "array",
+          "description": "Optional wording for parts of the step: the first entry whose condition holds replaces the step's text and/or task while it holds (for example once one of two people has been heard). Additive (polish 6).",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "when"
+            ],
+            "properties": {
+              "when": {
+                "$ref": "#/$defs/lessonCondition"
+              },
+              "text": {
+                "type": "string",
+                "minLength": 1
+              },
+              "task": {
+                "type": "string",
+                "minLength": 1
+              },
+              "source": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        },
         "when": {
           "$ref": "#/$defs/lessonCondition"
         },

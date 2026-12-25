@@ -53,7 +53,7 @@ export default function whisperflow(ctx) {
  // The Landing after The True Line (layout client.settled): which yard actors
  // have gone, who stays at the camp and what the camp holds.
  const after = ctx.def?.client?.settled || null;
- let camp = null, gone = [], settledNow = null, built = false;
+ let camp = null, gone = [], settledNow = null, built = false, writs = null, delivered = [];
  let panel = null, plants, district, reflect, floor, ticks = [], flats = [], marker, rise, props = null;
  const walkers = [];
  // WS4 crossing cutscene: the ferry's position along the lane while a scene plays, and Maelin poling it.
@@ -137,9 +137,18 @@ export default function whisperflow(ctx) {
   // silt where the crawlers stir, so "wade into the shallows" reads as water.
   // The shallows (WS5): a ragged pool of still river water centred on the old
   // footing, about the reach of the wade (2.3 m), so standing in it is wading in.
-  const shallow = new T.Shape();
-  for (let i = 0; i < 18; i++) {const a = i / 18 * PI * 2, r = 2.5 + .45 * sin(i * 2.7) + .25 * sin(i * 5.1); const u = cos(a) * r, v = sin(a) * r * .85; i ? shallow.lineTo(u, v) : shallow.moveTo(u, v)}
-  const sheet = new T.Mesh(new T.ShapeGeometry(shallow, 4).rotateX(-PI / 2), ctx.water(.55));
+  // Polish 6 (blind playtest 5: "the shallows are a flat blue decal"): the water shader fades by the
+  // distance from the bank, which it reads from uv.x; the flat shape gave it the shape's own x, so
+  // one half vanished and the rest ended in a hard cut-out edge. The pool is now rings of vertices
+  // whose uv.x grows from 0 at the ragged rim to deep at the centre: it feathers into the mud at the
+  // edge like the river's own margin, murky with silt, and darkens towards the footing.
+  const N = 18, RING = [1, .78, .52, .26], pos = [], uvs = [], idx = [], rim = i => 2.5 + .45 * sin(i * 2.7) + .25 * sin(i * 5.1);
+  RING.forEach((f, j) => {for (let i = 0; i < N; i++) {const a = i / N * PI * 2, r = rim(i) * f; pos.push(cos(a) * r, 0, -sin(a) * r * .85); uvs.push(j * .62, 0)}});
+  pos.push(0, 0, 0); uvs.push(RING.length * .62, 0);
+  for (let j = 0; j < RING.length - 1; j++) for (let i = 0; i < N; i++) {const a = j * N + i, b = j * N + (i + 1) % N, c = a + N, d = b + N; idx.push(a, c, b, b, c, d)}
+  for (let i = 0; i < N; i++) idx.push((RING.length - 1) * N + i, RING.length * N, (RING.length - 1) * N + (i + 1) % N);
+  const pool = new T.BufferGeometry(); pool.setAttribute('position', new T.Float32BufferAttribute(pos, 3)); pool.setAttribute('uv', new T.Float32BufferAttribute(uvs, 2)); pool.setIndex(idx);
+  const sheet = new T.Mesh(pool, ctx.water(1)); sheet.material.side = T.DoubleSide;
   sheet.position.set(46, H(46, -.8) + .06, -.8); sheet.name = 'Footing shallows'; sheet.renderOrder = 1; panel.add(sheet);
   // Floors the pointer can land on: the panel terrain plus a plane over the ferry steps.
   const steps = new T.Mesh(new T.PlaneGeometry(3.4, 9).rotateX(-PI / 2), new T.MeshBasicMaterial({visible: false}));
@@ -171,6 +180,10 @@ export default function whisperflow(ctx) {
    camp = k.build('Settled camp'); camp.visible = false; panel.add(camp);
    for (const [x, z] of [...(after.bedrolls || []), ...(after.bundles || []), ...(after.sacks || [])]) block(x, z, .55, .55);
   }
+  // Polish 6 (blind playtest 5: "the sacks vanish when I set them down"): each load the player sets
+  // down at the camp ring stays there as two sacks by the ring, as Tutorial Island leaves what you
+  // make or bring where you put it; the settled camp (quest done) keeps its own pile.
+  delivered = [[-22, -27, .4], [-22.4, -26.2, 1.3], [-22.7, -25.6, 2.1]].map(([x, z, a], i) => {const k = new Mesher(7400 + i); sackPile(k, x, H(x, z), z, a, {n: 2, rows: 1, top: 0}); const m = k.build('Delivered sacks ' + (i + 1)); m.visible = false; panel.add(m); return m});
   built = true;
   return panel;
  }
@@ -197,6 +210,10 @@ export default function whisperflow(ctx) {
   // Quest consequences shown in the world: the weathered post is gone once picked up.
   present(flags) {
    if (props?.oldPost) props.oldPost.visible = !flags.has('post_found');
+   delivered.forEach((m, i) => {m.visible = flags.has('sack' + (i + 1) + '_done') && !flags.has('quest_done')});
+   // Polish 6 (pt5): the emergency writ ("OPEN") comes down from the tollpost once Hollis shuts the
+   // crossing, so the board shows only the chalked "CROSSING SHUT".
+   if (panel) {writs ??= []; if (!writs.length) panel.traverse(m => {if (m.isMesh && m.material?.map?.name === 'Emergency writ') writs.push(m)}); for (const m of writs) m.visible = !flags.has('crossing_closed')}
    // After The True Line the carts have crossed and the camp has settled.
    const settled = !!after && flags.has(after.flag);
    if (after && built && settled !== settledNow) {
@@ -211,7 +228,17 @@ export default function whisperflow(ctx) {
    }
    // WS5d: Nan's trunk stays by the high landing fire once carried up (also after a relog).
    const trunk = district?.actors?.[TRUNK];
-   if (trunk) {const [x, z, yaw] = flags.has('trunk_done') ? [-26.3, -26.4, 1.1] : [-12.3, -7.5, .3]; trunk.position.set(x, H(x, z), z); trunk.rotation.y = yaw}
+   // Polish 6: once carried up it stands behind Nan's new stand, not where people stop to talk.
+   if (trunk) {const [x, z, yaw] = flags.has('trunk_done') ? [-27.5, -26.2, 1.1] : [-12.3, -7.5, .3]; trunk.position.set(x, H(x, z), z); trunk.rotation.y = yaw}
+  },
+  // Polish 6: solid props the walk mask does not hold (the seated true post on its stone, the camp
+  // fire's ring, Nan's trunk once carried up): a player standing inside one is drawn at its edge.
+  standOff(x, z) {
+   const solids = [[-24, -26, 1.05]];
+   if (marker?.visible) solids.push([marker.position.x, marker.position.z, .62]);
+   const tr = district?.actors?.[TRUNK]; if (tr) solids.push([tr.position.x, tr.position.z, .75]);
+   for (const [cx, cz, r] of solids) {const dx = x - cx, dz = z - cz, d = hypot(dx, dz); if (d < r) {const k = d > .01 ? r / d : 1; return d > .01 ? [cx + dx * k, cz + dz * k] : [cx + r, cz]}}
+   return null;
   },
   haze: (x, z) => 1 - smooth(0, 70, outside(x, z) + max(0, z - 22)),
   // pt3: things drawn only by this location that can be examined (the far-bank signpost).
@@ -248,6 +275,9 @@ export default function whisperflow(ctx) {
     pilot ??= makePilot(); pilot.visible = true; pilot.rotation.set(0, near ? PI : 0, 0);
     pilot.position.set(4.7, .545 + flats[0].position.y, fz + (near ? 1.4 : -1.4));
    } else if (ride === null && pilot) pilot.visible = false;
+   // Polish 6 (pt5): she was drawn twice, on the deck and at the camp fire; while she waits on the
+   // ferry (or poles it) the camp-fire Maelin is not drawn.
+   if (waits || ride !== null) for (const a of st?.near || []) if (a.kind === 'npc' && a.id.startsWith('maelin')) {const o = live.figure?.(a.id); if (o) o.visible = false}
    const post = st?.near?.find(a => a.id === 'true_post');
    marker.visible = !!post; if (post) marker.position.set(post.x, world.seat(post.x, post.z), post.z);
    rise.visible = (st?.me?.rise || 0) > 0;

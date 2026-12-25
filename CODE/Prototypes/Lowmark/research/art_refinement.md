@@ -463,3 +463,69 @@ Not changed, with reasons:
   skip-mode task line and the gather step already say "behind the landing".
 * The crossing step could add "Maelin waits on the ferry at the steps below the
   tollpost." Not applied: Maelin now stands there, so the existing text agrees.
+
+## Tutorial polish (polish 6, 25 December 2026)
+
+Blind playtest 5 scored the tutorial 6.0/10 (screenshots in `.work/pt5/shots`, not
+committed). Each fix below was checked first against how pre-Evolution of Combat
+RuneScape handled the same moment. Sources: the Tutorial Island walkthrough
+transcript in `00_ADMIN/Reference/runescape_tutorial_island_transcript.txt`, the
+OSRS Wiki pages "Tutorial Island", "Chatbox", "Hitpoints bar", "Quest complete
+scroll" and "Run energy", and the 2006 to 2008 interface as remembered from play.
+No RuneScape text, names or art are used. Verified in the browser with `tools/eye.mjs`
+and two full replays from new characters (`.work/polish6/shots`, not committed).
+
+| # | Finding (pt5) | RuneScape | Change |
+|---|---|---|---|
+| A1 | Skip mode: "Heard 2/3" stuck; the second talk with Hollis was hidden | The quest journal names the next person to speak to, and the guide's line changes as you go | Lesson steps take `variants` (schema, additive): a condition that swaps the text or the task line. The talk step now says "Now talk to Hollis..." after one side and "You have heard both sides. Talk to Hollis Avery again and ask him how to settle it." after both (content, `Host/Lessons.cs`) |
+| A2 | After "Witness the river" nothing pointed at Maelin; "You were interrupted. Nothing was used up" | Cutscene moments lock input; the next step's guide is named at once | The quiet discovery step holds movement and actions while the channel runs (`core/app.js` `held`); the seat step's variant then sends the player to Maelin and the map flag moves to her; the interruption line is just "You were interrupted." (`Host/Presentation.cs`) |
+| A3 | Skip task card showed stale lesson wording | The journal shows the quest's current objective | With lessons off, the card's title is the quest stage objective and its line the step's task or variant (`Host/Lessons.cs` `TrackTitle`, `TaskOf`); the skip dialog text names the "Your task" box and the map flag |
+| A4 | Crossing warning came before the quest-complete scroll | The scroll shows the moment the quest ends, before anything else | The crossing warning waits while a quest scroll is due or open (`core/ui/notify.js` `pending`, `core/ui/lessons.js` `crossCheck`) |
+| B5 | Geese attacked before the fighting lesson | Tutorial Island's creatures are harmless until the combat instructor | Tutorial geese are passive (content `behaviour.role`), and the trail text says to leave them be. ws4 proves it |
+| B6/7 | Boar and swimmers slow, missy, long leash | The rat pen fight is short and readable | Tutorial boar level 3, 14 vitality, max hit 3, slower swing, low defence; swimmers and leech defence 1, leash 7 to 9 m, small roam (content). The wind ring (ripple and charge) fires and both lessons explain the step-aside |
+| B8 | Shallows a flat blue decal | Water margins fade into the bank | The pool is rings of vertices whose fade value grows from the rim, so the water shader feathers it into the mud, murky with silt (`locations/whisperflow/location.js`) |
+| C | White shards round the camp fire; jagged triangles and a floating pale box at the footing; stacked bars; upturned-bowl goose corpse | Hover highlights outline the thing, not the ground; one health bar over each fighter | Marked ground zones show only their ground ring (`core/feedback.js`); the silt track is low dark scuffs and the pale timber is sunk (`Whisperflow/traces.js`); bars only for live creatures near the player, each at its own height (`core/net.js`); a fallen goose's neck goes limp (`core/anim.js`) |
+| D | Player inside the post, fire and trunk; Nan in the fire; creatures inside the player | NPCs and players stand on separate tiles | A stopped player is drawn at the edge of the seated post, the fire ring and the trunk (`standOff`); creatures are drawn at least 0.7 m (boar 0.95 m) away; Nan's camp stand moved out of the fire ring with her trunk behind her; she now stands still there and Tovin's roam box is smaller (`layout.py`, `Host/Wander.cs`) |
+| E | Geese read as vases; the swimmer a slug | Each creature reads by silhouette at the game camera | New goose: long horizontal body, cocked tail, folded wings with dark crossed tips, S-neck. New silt swimmer: a long eel-like chain with an otter's flat head, fin ridge, barbels and tail paddle, rippling as it moves; the leech is the thin dark version (`kit/creatures.js`, `core/anim.js`) |
+| F | Two choices got no reply | Every dialogue option gets an answer | The player's own line no longer gets replaced by the topic list before the attached reply plays (`core/app.js` echo flag); a cutscene due during a reply waits until it is read. ws4 proves a reply for each choice |
+| G | Nightfall cutscene with the HUD up and daylight | Cutscenes hide the interface | The scene no longer starts under an open dialogue; it plays when the reply closes, with the interface hidden and the night camp light; its second shot frames Ansel as he speaks, from above head height so a camp walker cannot fill the lens |
+| I | No arrow in view; run arrow between orbs; Worn tab flashing during Wielding; drag marks invisible; arrow keys did nothing | The hint arrow points at the thing, or off screen the minimap flag leads; arrow keys turn the camera | Off-screen targets get the arrow at the view's edge, turned towards them; the run arrow points at the orb from its left; a revealed tab does not flash while the arrow points elsewhere; drag furrows are continuous dark strips; arrow keys orbit and tilt the camera |
+| J | XP drops tiny and clipped; "+1" floats; "+1 Marker stem" over the tabs; one-option "Select an option"; doubled option names; "The vault is empty"; OPEN writ after the crossing shut; tan "grey" posts; Hollis's "4,800 combat XP" | XP drops float down the right of the screen; one option is a click-through line; hover text names the thing once | Bigger, unclipped XP drops; heal numbers only above 1; gain toasts below the tab row; a single reply is a plain continue line; "Pick up the weathered post" names the post once; "The chest is empty."; the writ comes down once the crossing is shut; the sounding posts are grey; the journal lists the mid-quest combat XP on its own line ("paid partway through"); a held key no longer skips a line; the chat's clipped top line fades |
+| K | Long hair flat; hood never shows; stubble invisible | Character design shows each choice clearly | Long hair falls in separate locks; stubble is a darker shadow over jaw, chin and upper lip; the hood shows when the hair style "Hood up" is chosen, and the colour row is "Mantle" (it named a hood that only the style draws) (`kit/figure.js`, `core/ui/look.js`) |
+| L | Maelin twice (ferry and fire) | The guide is in one place | While she waits on or poles the ferry the camp-fire Maelin is not drawn |
+| H | Sacks vanish at the ring | Things you bring stay where you put them | Each delivered load stays as two sacks by the camp ring until the quest ends (flags presented to the client) |
+
+Not changed, with reasons:
+
+* **Footing (east) to coppice (west) to footing to camp**: the backtracking comes from the
+  quest's stage order and the coppice's place; reordering stages is a Director decision
+  (proposal below). The task lines already name "back past the tollpost".
+* **Removing sacks from the cart as carried**: the cart is part of the reviewed
+  Whisperflow panel and its sacks are one merged mesh.
+* **NPCs appearing at the camp**: the camp versions appear when the move uphill is done,
+  without a walk; a walk-up needs a host route per NPC. Left for a later pass.
+* **Lesson numbers 21 to 26**: steps done out of order are counted as done, by design
+  (pt3), so the count jumps when the player does the chain early.
+* **Melee level-up after the quest**: it comes from the quest's combat XP, paid at the
+  end like RuneScape's quest XP; the Melee skill icon is a blade whatever is wielded.
+* **Camera into buildings; minimap flag past the coppice**: not reproduced in this pass.
+
+### Narrative proposals (not canon; all marked provisional in content)
+
+* Trail lesson: "...past a pair of nesting geese. Leave them be and they will leave you be."
+* Talk variants: "Now talk to Hollis Avery at the tollpost and ask what the order says." /
+  "Now talk to Maelin Rowe at the tollpost and ask why she won't cross." / "You have heard
+  both sides. Talk to Hollis Avery again and ask him how to settle it."
+* Seat variants: "The river has read its mark. Talk to Maelin at the old footing and ask
+  her what that was." and the watching and seating lines.
+* Proof option label: "Go down to the bank and look for yourself, Hollis."
+* Skills lesson: "Your skills have improved..." (was "You have gained levels").
+* Firewood lesson: "Drying meat over the fire takes a piece of coppice timber."
+* Eating at full health: "at full health you keep them for later. Or give Nan a share."
+* Skip dialog: names the "Your task" box and the map flag.
+
+### Proposals for the Director
+
+* Teach woodcutting before the footing fight (coppice first, then the footing once), or
+  move the ribboned stool to the reed walk, to remove the east-west-east walk. Either
+  changes the quest's stage order or geography.

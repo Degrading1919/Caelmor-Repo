@@ -3332,7 +3332,7 @@
     {
       "id": "proof_walk",
       "target": "hollis",
-      "label": "Walk down to the bank and look for yourself.",
+      "label": "Go down to the bank and look for yourself, Hollis.",
       "text": "Hollis: The earth's fresh. No silt line. Fine. Fine.",
       "kind": "dialogue",
       "quest": "lowmark.main.01_true_line",
@@ -7976,14 +7976,15 @@
         "level": 2,
         "vitality": 8,
         "maxHit": 2,
-        "attackTicks": 50,
-        "style": "melee"
+        "attackTicks": 44,
+        "style": "melee",
+        "defenceLevel": 1
       },
       "behaviour": {
         "role": "aggressive",
-        "roamHalfSize": 2.5,
+        "roamHalfSize": 1.2,
         "threatRadius": 4,
-        "maxRange": 12,
+        "maxRange": 7,
         "unreachableTicks": 30
       }
     },
@@ -8012,14 +8013,15 @@
         "level": 2,
         "vitality": 8,
         "maxHit": 2,
-        "attackTicks": 50,
-        "style": "melee"
+        "attackTicks": 44,
+        "style": "melee",
+        "defenceLevel": 1
       },
       "behaviour": {
         "role": "aggressive",
-        "roamHalfSize": 2.5,
+        "roamHalfSize": 1.2,
         "threatRadius": 4,
-        "maxRange": 12,
+        "maxRange": 7,
         "unreachableTicks": 30
       }
     },
@@ -8048,14 +8050,15 @@
         "level": 2,
         "vitality": 8,
         "maxHit": 2,
-        "attackTicks": 50,
-        "style": "melee"
+        "attackTicks": 44,
+        "style": "melee",
+        "defenceLevel": 1
       },
       "behaviour": {
         "role": "aggressive",
-        "roamHalfSize": 2.5,
+        "roamHalfSize": 1.2,
         "threatRadius": 4,
-        "maxRange": 12,
+        "maxRange": 7,
         "unreachableTicks": 30
       }
     },
@@ -8085,13 +8088,14 @@
         "vitality": 6,
         "maxHit": 2,
         "attackTicks": 42,
-        "style": "melee"
+        "style": "melee",
+        "defenceLevel": 1
       },
       "behaviour": {
         "role": "aggressive",
-        "roamHalfSize": 2.5,
+        "roamHalfSize": 1.2,
         "threatRadius": 4,
-        "maxRange": 12,
+        "maxRange": 7,
         "unreachableTicks": 30
       }
     },
@@ -8128,9 +8132,9 @@
         }
       },
       "behaviour": {
-        "role": "defensive",
-        "roamHalfSize": 1.5,
-        "threatRadius": 2.3,
+        "role": "passive",
+        "roamHalfSize": 1.2,
+        "threatRadius": 0,
         "maxRange": 5,
         "unreachableTicks": 30
       }
@@ -8168,9 +8172,9 @@
         }
       },
       "behaviour": {
-        "role": "defensive",
-        "roamHalfSize": 1.5,
-        "threatRadius": 2.3,
+        "role": "passive",
+        "roamHalfSize": 1.2,
+        "threatRadius": 0,
         "maxRange": 5,
         "unreachableTicks": 30
       }
@@ -8194,22 +8198,23 @@
       "boundaryTarget": "",
       "boundaryRadius": 0,
       "stats": {
-        "level": 5,
-        "vitality": 20,
-        "maxHit": 4,
-        "attackTicks": 45,
+        "level": 3,
+        "vitality": 14,
+        "maxHit": 3,
+        "attackTicks": 48,
         "style": "melee",
         "defence": {
-          "melee": 8,
-          "ranged": 8,
-          "magic": 8
-        }
+          "melee": 2,
+          "ranged": 2,
+          "magic": 2
+        },
+        "defenceLevel": 1
       },
       "behaviour": {
         "role": "passive",
-        "roamHalfSize": 4,
+        "roamHalfSize": 2,
         "threatRadius": 0,
-        "maxRange": 14,
+        "maxRange": 9,
         "unreachableTicks": 30
       }
     },
@@ -8956,7 +8961,7 @@
       ],
       "skip": {
         "title": "Skip the lessons?",
-        "text": "The Landing teaches the controls step by step: walking, talking, your pack, fighting, skills, your journal, running and the deposit chest. If you know your way round a game like this, you can turn the lessons off. All tabs appear at once, the instruction panel and the yellow arrows stop, and a small flag on the map marks your next goal. The True Line itself stays: it is your first quest, and the people here are still waiting.",
+        "text": "The Landing teaches the controls step by step: walking, talking, your pack, fighting, skills, your journal, running and the deposit chest. If you know your way round a game like this, you can turn the lessons off. All tabs appear at once and the instruction panel and the yellow arrows stop. A small \"Your task\" box keeps naming your next step, and a flag on the map marks where it is. The True Line itself stays: it is your first quest, and the people here are still waiting.",
         "confirm": "Skip the lessons",
         "cancel": "Keep the lessons",
         "offer": "New to the vale? The lessons on the left will walk you through. Played before?"
@@ -9056,7 +9061,47 @@
               "target": "hollis"
             }
           ],
-          "source": "Caelmor_Lowmark_Quest_The_True_Line.md \u00a76 Beat 1"
+          "source": "Caelmor_Lowmark_Quest_The_True_Line.md \u00a76 Beat 1",
+          "variants": [
+            {
+              "when": {
+                "flags": [
+                  "heard_river",
+                  "heard_order"
+                ],
+                "none": [
+                  "heard_both"
+                ]
+              },
+              "text": "You have heard both of them. Talk to Hollis Avery again and ask him how to settle it.",
+              "task": "You have heard both sides. Talk to Hollis Avery again and ask him how to settle it.",
+              "source": "provisional: polish 6 (25 Dec 2026), research/art_refinement.md Polish 6"
+            },
+            {
+              "when": {
+                "flags": [
+                  "heard_river"
+                ],
+                "none": [
+                  "heard_order"
+                ]
+              },
+              "task": "Now talk to Hollis Avery at the tollpost and ask what the order says.",
+              "source": "provisional: polish 6 (25 Dec 2026), research/art_refinement.md Polish 6"
+            },
+            {
+              "when": {
+                "flags": [
+                  "heard_order"
+                ],
+                "none": [
+                  "heard_river"
+                ]
+              },
+              "task": "Now talk to Maelin Rowe at the tollpost and ask why she won't cross.",
+              "source": "provisional: polish 6 (25 Dec 2026), research/art_refinement.md Polish 6"
+            }
+          ]
         },
         {
           "id": "journal",
@@ -9085,7 +9130,7 @@
           "id": "examine",
           "title": "Examining",
           "text": "Right-click anything to see every option, including Examine. Right-click the yellow marker post on the bank and choose Examine.",
-          "task": "Right-click the yellow marker post on the bank by the tollpost and choose Examine.",
+          "task": "Examine the yellow marker post on the bank by the tollpost.",
           "when": {
             "stageFrom": "S02_read_post",
             "stageTo": "S02_read_post"
@@ -9134,7 +9179,7 @@
         {
           "id": "trail",
           "title": "Following a trail",
-          "text": "The drag marks run upstream along the reed bank. Geese guard a nest on the reed path: they defend it, but they will not chase you past the reeds. Find where the drag marks end.",
+          "text": "The drag marks run upstream along the reed bank, past a pair of nesting geese. Leave them be and they will leave you be. Find where the drag marks end.",
           "task": "Follow the drag marks upstream along the reed bank, past the geese, to where they end.",
           "when": {
             "stageFrom": "S03_find_old_post",
@@ -9150,7 +9195,7 @@
               "target": "old_post"
             }
           ],
-          "source": "Caelmor_Lowmark_Quest_The_True_Line.md \u00a76 Beat 3, \u00a77 E1"
+          "source": "Caelmor_Lowmark_Quest_The_True_Line.md \u00a76 Beat 3, \u00a77 E1; provisional: polish 6 (25 Dec 2026), research/art_refinement.md Polish 6 (geese no longer attack before the fighting lesson); provisional: polish 6 (25 Dec 2026), research/art_refinement.md Polish 6 (geese no longer attack before the fighting lesson)"
         },
         {
           "id": "inventory",
@@ -9264,7 +9309,7 @@
         {
           "id": "skills",
           "title": "Skills and levels",
-          "text": "You have gained levels. Open Skills, the flashing tab, to see them. Point at a skill to see how far you are from the next level.",
+          "text": "Your skills have improved. Open Skills, the flashing tab, to see your levels. Point at a skill to see how far you are from the next level.",
           "when": {
             "stageFrom": "S05_cut_post",
             "stageTo": "S06_seat_post"
@@ -9370,7 +9415,39 @@
               "target": "maelin_footing"
             }
           ],
-          "source": "Caelmor_Lowmark_Quest_The_True_Line.md \u00a76 Beat 6, \u00a78 (no interface during the discovery)"
+          "source": "Caelmor_Lowmark_Quest_The_True_Line.md \u00a76 Beat 6, \u00a78 (no interface during the discovery)",
+          "variants": [
+            {
+              "when": {
+                "flags": [
+                  "discovery_finished"
+                ]
+              },
+              "text": "The river has read its mark. Talk to Maelin at the old footing and ask her what that was.",
+              "task": "Talk to Maelin at the old footing and ask her what that was.",
+              "source": "provisional: polish 6 (25 Dec 2026), research/art_refinement.md Polish 6"
+            },
+            {
+              "when": {
+                "flags": [
+                  "discovery"
+                ]
+              },
+              "text": "The post is seated. Stand by the stone and watch the river.",
+              "task": "Stand by the stone at the old footing and watch the river.",
+              "source": "provisional: polish 6 (25 Dec 2026), research/art_refinement.md Polish 6"
+            },
+            {
+              "when": {
+                "flags": [
+                  "notch_cut"
+                ]
+              },
+              "text": "The notch is cut. Seat the post on the stone.",
+              "task": "Seat the post on the stone at the old footing.",
+              "source": "provisional: polish 6 (25 Dec 2026), research/art_refinement.md Polish 6"
+            }
+          ]
         },
         {
           "id": "prove",
@@ -9553,8 +9630,8 @@
         {
           "id": "firewood",
           "title": "Firewood",
-          "text": "Cooking needs fuel. Cut timber from the renewal coppice.",
-          "task": "Optional: cut timber at the renewal coppice, a short walk from the high landing fire.",
+          "text": "Drying meat over the fire takes a piece of coppice timber. Cut some at the renewal coppice.",
+          "task": "Optional: cut a piece of timber at the renewal coppice, a short walk from the high landing fire.",
           "when": {
             "stageFrom": "S09_choose",
             "stageTo": "S09_choose",
@@ -9662,7 +9739,17 @@
             }
           ],
           "optional": true,
-          "source": "CPF \u00a73.2 food and eating"
+          "source": "CPF \u00a73.2 food and eating",
+          "variants": [
+            {
+              "when": {
+                "healthFull": true
+              },
+              "text": "Food gives back health when you are hurt. Click the dried strips in your pack: at full health you keep them for later. Or give Nan a share for the camp.",
+              "task": "Optional: click the dried strips in your pack (at full health you keep them), or give Nan a share for the camp.",
+              "source": "provisional: polish 6 (25 Dec 2026), research/art_refinement.md Polish 6"
+            }
+          ]
         },
         {
           "id": "choose",
@@ -9996,21 +10083,21 @@
           "caption": "Household: Rivers carve stone by waiting. So do we, apparently."
         },
         {
-          "at": "fire",
+          "at": "ansel",
           "from": [
-            1.5,
-            3.2,
-            6
+            2.6,
+            3.4,
+            3.8
           ],
           "to": [
-            2.6,
-            2.9,
-            5
+            2.1,
+            3.0,
+            3.2
           ],
           "look": [
-            4,
+            0,
             1.3,
-            -1
+            0
           ],
           "seconds": 4.5,
           "caption": "Ansel: Lantern coming in! Wraithwatch. Nobody throw anything."

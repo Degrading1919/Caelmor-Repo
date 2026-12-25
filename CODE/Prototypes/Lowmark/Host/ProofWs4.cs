@@ -44,7 +44,7 @@ static partial class Host
         var results=new List<string>();
         void Ok(bool c,string name){results.Add((c?"PASS ":"FAIL ")+name);if(!c)Console.WriteLine("FAIL "+name);}
         // Every frame of the watched player: the latest view and every cutscene event.
-        Guid? watched=null;JsonNode? view=null;var scenes=new List<JsonNode>();var stepsSeen=new List<string>();var flashes=new List<string>();var quietSeen=false;JsonNode? wNow=null;
+        Guid? watched=null;JsonNode? view=null;var scenes=new List<JsonNode>();var stepsSeen=new List<string>();var flashes=new List<string>();var quietSeen=false;JsonNode? wNow=null;var says=new List<string>();
         FrameTap=(lk,bytes)=>{
             if(lk.Id!=watched)return;
             var f=JsonNode.Parse(bytes)!;
@@ -56,6 +56,8 @@ static partial class Host
                 if(ls?["step"]?["id"]?.GetValue<string>() is {} sid&&(stepsSeen.Count==0||stepsSeen[^1]!=sid))stepsSeen.Add(sid);
                 if(ls?["flash"]?.GetValue<string>() is {} fl&&(flashes.Count==0||flashes[^1]!=fl))flashes.Add(fl);
                 if(ls?["quiet"]?.GetValue<bool>()==true)quietSeen=true;
+                // Polish 6: every dialogue shown, so a choice can be checked for a reply.
+                if(view!["say"]?["lines"]?.AsArray() is {} sl){var t=string.Join(" / ",sl.Select(x=>x?["name"]?.GetValue<string>()+": "+x?["text"]?.GetValue<string>()));if(says.Count==0||says[^1]!=t)says.Add(t);}
             }
         };
         string[] Tabs()=>view?["lessons"]?["tabs"]?.AsArray().Select(t=>t!.GetValue<string>()).ToArray()??Array.Empty<string>();
@@ -92,7 +94,11 @@ static partial class Host
         Ok(Step()=="inspect"&&view?["lessons"]?["step"]?["count"]?["of"]?.GetValue<int>()==3,"examining the post moves to the closer look, with a 0/3 tracker");
         Drive(L,"notch earth drag",false);Settle();
         Ok(Step()=="trail","the three checks done, the trail lesson follows");
+        int hpTrail=p.Game.Health;
         Drive(L,"post_found",false);Settle();
+        // Polish 6 (blind playtest 5: geese attacked a player who had not been taught to fight):
+        // the nesting geese on the trail are passive and leave a passing player alone.
+        Ok(new[]{"goose1","goose2"}.All(g=>Data.enemies.FirstOrDefault(e=>e.id==g) is {} ge&&Encounters.RoleOf(ge)==Encounters.Role.Passive)&&p.Game.Health>=hpTrail,$"the geese on the trail are passive and the player passes them unhurt (health {hpTrail} -> {p.Game.Health})");
         Ok(Step()=="inventory"&&Tabs().Contains("inventory"),"finding the old post reveals the pack");
         Op(L,"learn","tab:inventory");Settle();
         Ok(Step()=="stance"&&Tabs().Contains("combat"),"combat options are revealed before the first fight");
@@ -149,7 +155,13 @@ static partial class Host
         Ok(Step()=="eat","then eating");
         p.Game.HostProofHeal();Op(L,"eat","dried_game_strips");Settle();
         Ok(Step()=="choose"&&(view?["journal"]?["text"]?.GetValue<string>()??"").Contains("not hurt"),$"trying to eat at full health is explained in plain words, and the lesson moves on (step {Step()}, hp {p.Game.Health}/{p.Game.MaxHealth}, text '{view?["journal"]?["text"]}')");
-        Drive(L,"TL_EVIDENCE_PLAYER TL_STONE_KEPT",false);Settle(4);
+        // Polish 6 (blind playtest 5: two choices got no reply): each choice is answered.
+        int s0=says.Count;Drive(L,"TL_EVIDENCE_PLAYER",false);Settle(2);
+        var r1=says.Skip(s0).ToArray();
+        int s1=says.Count;Drive(L,"TL_STONE_KEPT",false);Settle(4);
+        var r2=says.Skip(s1).ToArray();
+        bool Answered(string[] r)=>r.Any(t=>t.Split(" / ").Any(x=>!x.StartsWith(": ")&&!x.StartsWith("Traveller")&&!x.StartsWith("Ashe")&&x.Length>4));
+        Ok(Answered(r1)&&Answered(r2),$"each choice at the fire gets a spoken reply ('{string.Join(" | ",r1)}' then '{string.Join(" | ",r2)}')");
         Ok(scenes.Any(s=>s["id"]?.GetValue<string>()=="landing_nightfall"&&s["atmosphere"]?.GetValue<string>()=="nightcamp"),"nightfall is a cutscene with its own atmosphere (no clock trigger; the open world keeps its light)");
         Ok(Step()=="night","the night lesson follows the choice");
         Drive(L,"feed_camp quest_finish",false);for(int i=0;i<200&&!scenes.Any(s=>s["id"]?.GetValue<string>()=="landing_first_light");i++)Frame(true);Settle();
@@ -226,11 +238,24 @@ static partial class Host
         // must still start The True Line and offer her reply on the first talk.
         Op(S,"scene","");Settle();
         Ok(!Spawned(sp)&&sp.Game.Stage(tl)==0,$"after skipping, the player still stands up the road, away from the arrival point ({sp.X:F1},{sp.Z:F1})");
+        // Polish 6: Maelin roams 2.5 m about a stand 4.3 m from the arrival point, so standing beside her
+        // can be under 6 m from it; when this runs depends on how long the (retuned) earlier fights took.
+        // The check is that the talk did not put the player on the arrival point (within 2.5 m).
         Op(S,"talk","maelin");for(int i=0;i<400&&(sp.Moving||view?["talk"]==null);i++)Frame(true);
-        Ok(sp.Game.Stage(tl)==1&&!Spawned(sp)&&view?["talk"]?["topics"]?.AsArray().Any(t=>t?["key"]?.GetValue<string>()=="hear_river")==true,$"a player who skipped and walks straight to Maelin starts The True Line by talking to her, and her reply is offered on the first talk (stage {sp.Game.Stage(tl)}; notice '{sp.Notice}')");
+        Ok(sp.Game.Stage(tl)==1&&sp.Dist(Data.targets[Index("arrival")].x,Data.targets[Index("arrival")].z)>=2.5f&&view?["talk"]?["topics"]?.AsArray().Any(t=>t?["key"]?.GetValue<string>()=="hear_river")==true,$"a player who skipped and walks straight to Maelin starts The True Line by talking to her, and her reply is offered on the first talk (at {sp.X:F1},{sp.Z:F1}, arrived {sp.Game.Has("arrived")}, maelin {sp.Game.CurrentTargetPosition(Index("maelin")).X:F1},{sp.Game.CurrentTargetPosition(Index("maelin")).Z:F1}; stage {sp.Game.Stage(tl)}; notice '{sp.Notice}')");
         Op(S,"talk","hollis");for(int i=0;i<400&&(sp.Moving||view?["talk"]?["id"]?.GetValue<string>()!="hollis");i++)Frame(true);
         Ok(view?["talk"]?["topics"]?.AsArray().Any(t=>t?["key"]?.GetValue<string>()=="hear_order")==true,"Hollis offers his side on the first talk too");
-        {int cut=TrueLine.IndexOf("uphill_done")+11;Drive(S,TrueLine[..cut],false);Settle();
+        {int cut=TrueLine.IndexOf("uphill_done")+11,iSettle=TrueLine.IndexOf("settle"),iAfter=TrueLine.IndexOf("maelin_after");
+         // Polish 6 (blind playtest 5, skip path): having heard both sides, the task says to ask
+         // Hollis how to settle it (the second talk was invisible: "Heard 2/3" stuck).
+         Drive(S,"hear_order hear_river",false);Settle();
+         var talkBoth=Lessons.Sets[0].steps.First(x=>x.id=="talk").variants!.First(v=>v.when.flags?.Length==2).task;
+         Ok(view?["lessons"]?["track"]?["text"]?.GetValue<string>()==talkBoth,$"with the lessons off, both sides heard, the task says to ask Hollis how to settle it ('{view?["lessons"]?["track"]?["text"]}')");
+         Drive(S,TrueLine[iSettle..iAfter],false);
+         for(int i=0;i<600&&!sp.Game.Has("discovery_finished");i++)Frame(true);Settle();
+         var seatAfter=Lessons.Sets[0].steps.First(x=>x.id=="seat").variants!.First(v=>v.when.flags?.Contains("discovery_finished")==true).task;
+         Ok(sp.Game.Has("discovery_finished")&&view?["lessons"]?["track"]?["text"]?.GetValue<string>()==seatAfter&&view?["lessons"]?["goal"]?["target"]?.GetValue<string>()=="maelin_footing",$"after the river reads its mark, the task and map flag send the player to Maelin ('{view?["lessons"]?["track"]?["text"]}', flag {view?["lessons"]?["goal"]?["target"]})");
+         Drive(S,TrueLine[iAfter..cut],false);Settle();
          var bankTask=Lessons.Sets[0].steps.First(x=>x.id=="bank").task;
          Ok(Step()==null&&view?["lessons"]?["track"]?["text"]?.GetValue<string>()==bankTask&&view?["lessons"]?["goal"]?["target"]?.GetValue<string>()=="bank:landing_deposit_chest",$"with the lessons off, the task line and map flag name the deposit chest ('{view?["lessons"]?["track"]?["text"]}')");
          // Polish 5 (blind playtest 4, r2_45/46): the optional food chain on the skip path. The fire

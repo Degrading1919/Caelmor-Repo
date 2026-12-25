@@ -126,12 +126,16 @@ export function feedback({scene, cam, seat, hud, floors = [], figure = () => nul
   };
   const U = outlineMat.uniforms;
   if (o) {U.cyl.value.set(-1, 0, 0); o.traverse(m => {if (usable(m) && shown(m)) add(m)}); return}
+  // Polish 6 (pt5 r1_98: white shards round the camp fire): a marked zone on the ground (a set-down
+  // or work spot) is shown by its ground ring alone; outlining "whatever lies inside" caught the
+  // grass and litter there and drew them as jagged pale blades.
+  if (target.kind === 'camp' || target.kind === 'mark') return;
   // A prop in merged location meshes: what lies inside its pick cylinder.
   const y0 = seat(target.x, target.z), R = (target.r || .7) * 1.05, H = target.height || 1.5;
   U.center.value.set(target.x, y0, target.z); U.cyl.value.set(R, y0 - .3, y0 + H + .3);
   const no = new Set([...floors, ...skip()]), found = [];
   scene.traverse(m => {
-   if (!usable(m) || no.has(m) || /terrain|tile|ground|verge|grass|water/i.test(m.name)) return;
+   if (!usable(m) || no.has(m) || /terrain|tile|ground|verge|grass|water|plant|reed|weed|tuft|flower|fern|litter|pebble|scatter|decal|shade/i.test(m.name)) return;
    if (!m.geometry.boundingSphere) m.geometry.computeBoundingSphere();
    wsph.copy(m.geometry.boundingSphere).applyMatrix4(m.matrixWorld);
    if (Math.hypot(wsph.center.x - target.x, wsph.center.z - target.z) > wsph.radius + R || wsph.center.y - wsph.radius > y0 + H + .3 || wsph.center.y + wsph.radius < y0 - .3) return;

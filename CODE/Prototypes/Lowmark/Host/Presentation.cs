@@ -143,7 +143,7 @@ static class Presentation
         ("Explore the landing. Select a person or object, then approach to interact.","Welcome to Whisperflow Landing."),
         ("Checkpoint restored. Interrupted channels, combat and carries were cleared.","Welcome back."),
         ("Activity cancelled. Carried loads can be collected again.","You stop. Anything you were carrying can be picked up again."),
-        ("Action interrupted. No resources consumed.","You were interrupted. Nothing was used up."),
+        ("Action interrupted. No resources consumed.","You were interrupted."),   // polish 6: also said after a watch with nothing to use up
         ("Cannot do that here yet. Check the objective, reach, tool and materials.","You can't do that yet. Your quest journal says what comes next."),
         ("Action rejected: missing required inputs.","You don't have what that needs."),
         ("No healing food needed or available.","You are not hurt. Keep the food for when you are."),

@@ -53,7 +53,7 @@ const css = `
 /* ---- Side panel (right) ---- */
 #side{position:absolute;right:.6rem;top:13.3rem;width:16.2rem;pointer-events:auto;display:flex;flex-direction:column}
 #side.solo:has(> #pane[hidden]){width:3.6rem}
-#gains{position:absolute;right:17.4rem;top:14.2rem;display:flex;flex-direction:column;align-items:flex-end;gap:.3rem;pointer-events:none;z-index:4}
+#gains{position:absolute;right:18.6rem;top:19.5rem;display:flex;flex-direction:column;align-items:flex-end;gap:.3rem;pointer-events:none;z-index:4}
 #gains .gain{display:flex;align-items:center;gap:.45rem;padding:.2rem .7rem .2rem .3rem;background:linear-gradient(90deg,#0000,#1a120bcc 25%);border-right:2px solid #c9a24a;font:600 .9rem Palatino Linotype,Georgia,serif;color:#f6e7c1;text-shadow:0 1px 2px #000;animation:gain 2.6s ease-out forwards}
 #gains .gain canvas,#gains .gain svg{width:2.1rem;height:1.9rem}
 @keyframes gain{0%{opacity:0;transform:translateX(1rem)}10%{opacity:1;transform:none}75%{opacity:1}100%{opacity:0;transform:translateY(-.8rem)}}
@@ -135,7 +135,7 @@ table.bonus td{text-align:center;color:#d8c9a8;padding:.1rem .3rem;background:#0
 .dbg{max-height:7rem;overflow:auto;font-size:.72rem}.dbg button{display:block;width:100%;text-align:left;background:none;border:0;color:#bfe6d6;cursor:pointer;padding:.1rem}
 /* ---- Chatbox (bottom left) ---- */
 #chat{position:absolute;left:.6rem;bottom:.6rem;width:min(33rem,42vw);height:9.2rem;pointer-events:auto;display:flex;flex-direction:column;background:var(--h-oak) 0 0/256px,#2c1f13}
-#chat .log{flex:1;overflow:auto;padding:.45rem .7rem .2rem;font:.88rem/1.32 var(--serif);scrollbar-width:thin;scrollbar-color:#8c7047 #0000;
+#chat .log{flex:1;overflow:auto;padding:.45rem .7rem .2rem;-webkit-mask-image:linear-gradient(#0000 0,#000 1rem);mask-image:linear-gradient(#0000 0,#000 1rem);font:.88rem/1.32 var(--serif);scrollbar-width:thin;scrollbar-color:#8c7047 #0000;
  background:var(--h-vellum) 0 0/256px,#e4d3ac;color:#2a1f13;text-shadow:none;border-radius:1px;box-shadow:inset 0 0 1.4rem #7a4e1e80,inset 0 0 .25rem #3a220caa,0 0 0 1px #120a05}
 #chat .log p{margin:0 0 .08rem}#chat .log .game{color:#2a1f13}#chat .log .quest{color:#7a1f10}#chat .log .warn{color:#8c2a12}#chat .log .ex{color:#1d3d57}#chat .log .lvl{color:#235c12}#chat .log .say{color:#22307a}
 #chat .bar{display:flex;gap:3px;padding:4px 2px 1px;font:700 .72rem var(--serif)}

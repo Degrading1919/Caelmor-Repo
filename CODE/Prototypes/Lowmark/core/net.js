@@ -383,8 +383,12 @@ export function connect(ctx) {
    const out = [], recent = id => now - (fought.get(id) ?? -99) < 6;
    for (const a of near) if (a.kind === 'enemy') {
     const o = actors.get(a.id), e = live.get(a.id), hp = e?.hp ?? a.hp, mx = e?.max ?? a.max ?? seen.get(a.id)?.top;
-    if (!o?.visible || o.userData.motion?.defeat >= 0) continue;
-    if ((mx && hp < mx) || e?.state === 1 || recent(a.id)) out.push({id: a.id, o, hp, max: mx, height: 1.25});
+    if (!o?.visible || !attached(o) || a.dead || hp <= 0 || o.userData.motion?.defeat >= 0) continue;
+    // Polish 6 (pt5: stacked and orphaned bars): only creatures near this player, each bar just over
+    // its own body (a goose's is not a boar's), never one for a corpse.
+    if (Math.hypot(a.x - me.x, a.z - me.z) > 14) continue;
+    if (o.userData.barH == null) {const b = new T.Box3().setFromObject(o); o.userData.barH = Number.isFinite(b.max.y) ? Math.min(1.6, Math.max(.5, b.max.y - o.position.y + .3)) : 1.25}
+    if ((mx && hp < mx) || e?.state === 1 || recent(a.id)) out.push({id: a.id, o, hp, max: mx, height: o.userData.barH});
    }
    const fighting = !!view?.me?.fighting;
    const hp = me.hp ?? j?.hp;
@@ -437,6 +441,9 @@ export function connect(ctx) {
    const danger = threat(), drawnMoving = speedOf(player) > .35;
    const face = danger?.close && !drawnMoving ? Math.atan2(danger.x - player.position.x, danger.z - player.position.z) : undefined;
    pose(player, 'me', rt, dt, face);
+   // Polish 6 (pt5: the player stood inside the seated post, the fire and the trunk): a player who
+   // stops on a solid prop the host's walk grid does not know is drawn just clear of it.
+   if (!drawnMoving) {const so = ctx.standOff?.(player.position.x, player.position.z); if (so) {player.position.x = so[0]; player.position.z = so[1]; player.position.y = seat(so[0], so[1])}}
    anim.figure(player, t, dt, {channel: me.wait > 0, guard: !!danger?.close && !drawnMoving});
    // Art pass B5: the main-hand item in the fist (this player from the view, peers from pl).
    wield(player, view?.gear?.main_hand?.id);
@@ -450,6 +457,10 @@ export function connect(ctx) {
       const e = live.get(a.id), tgt = e?.tgt === me.key ? player.position : e?.tgt ? peers.get(e.tgt)?.o?.position : !ws2 ? player.position : null;
       const still = speedOf(o) < .3, f = still && tgt ? Math.atan2(tgt.x - o.position.x, tgt.z - o.position.z) : undefined;
       pose(o, a.id, rt, dt, f);
+      // Polish 6 (pt5: geese and the boar stood inside the player): a creature is drawn no closer
+      // than its body allows; RuneScape's NPCs fight from the next tile, never inside the player.
+      const sx = o.position.x - player.position.x, sz = o.position.z - player.position.z, sd = Math.hypot(sx, sz), keep = /boar/.test(a.id) ? .95 : .7;
+      if (sd < keep) {const ux = sd > .01 ? sx / sd : Math.sin(o.rotation.y + Math.PI), uz = sd > .01 ? sz / sd : Math.cos(o.rotation.y + Math.PI); o.position.x = player.position.x + ux * keep; o.position.z = player.position.z + uz * keep; o.position.y = seat(o.position.x, o.position.z)}
      }
      anim.creature(o, t, dt, {wind: a.wind, facing: o.rotation.y, events: ws2});
     } else if (!o.userData.owned && o.visible) {

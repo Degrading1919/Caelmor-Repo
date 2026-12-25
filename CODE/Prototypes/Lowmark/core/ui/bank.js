@@ -80,7 +80,7 @@ export function bank(k) {
    d.onpointermove = k.tipMove; d.onpointerleave = () => k.tip(null);
    cells.push(d);
   }
-  if (!cells.length) {const p = document.createElement('p'); p.className = 'empty'; p.textContent = query ? 'Nothing here matches “' + query + '”.' : 'The vault is empty. Click things in your pack to put them in.'; cells.push(p)}
+  if (!cells.length) {const p = document.createElement('p'); p.className = 'empty'; p.textContent = query ? 'Nothing here matches “' + query + '”.' : (withdraw ? 'Your bank is empty.' : 'The chest is empty.') + ' Click things in your pack to put them in.'; cells.push(p)}
   grid.replaceChildren(...cells);
  }
  buildQty();

@@ -203,6 +203,8 @@ export function creature(o, t, dt, cues = {}) {
    m.lift = Number.isFinite(b.min.x) ? min(.6, (b.max.x - b.min.x) * .5) : .2;
   }
   o.rotation.x = m.fallX * (1 - ease(d));
+  // Polish 6 (pt5: a fallen goose read as an upturned bowl): the neck and head go limp along the ground.
+  const rg = o.userData.rig; if (rg?.neck) {rg.neck.rotation.x = rg.neckX + 1.1 * ease(d); if (rg.head) rg.head.rotation.x = rg.headX - .3 * ease(d)}
   o.rotation.z = m.base.rz + ease(d) * PI * .5; o.position.y = m.fallY + (m.lift - .04) * ease(d) - (.4 + m.lift) * ease(sink);
   if (sink >= 1) o.visible = false;
   return m;
@@ -228,6 +230,8 @@ export function creature(o, t, dt, cues = {}) {
   if (rig.neck) rig.neck.rotation.x = rig.neckX + .06 * sin(t * 1.1 + rig.phase) + 1.05 * graze - .25 * m.wind + .12 * trot;
   if (rig.wings) for (const w of rig.wings) w.p.rotation.z = w.s * (.04 + .55 * m.wind * (.6 + .4 * abs(sin(t * 16))) + .1 * trot * abs(sin(m.bound)));
   if (rig.tail) rig.tail.rotation.y = .35 * sin(t * 4.5 + rig.phase) * (.4 + .6 * trot);
+  // Polish 6: a swimmer's body ripples down its length, faster and wider as it moves or winds up.
+  if (rig.segs) rig.segs.forEach((sg, i) => {sg.rotation.y = (.16 + .18 * trot + .2 * m.wind) * sin(t * (2.2 + 5 * trot + 6 * m.wind) - i * .85 + rig.phase); sg.rotation.x = .04 * sin(t * 1.7 - i * .6)})
  }
  const q = 1 + .025 * sin(t * 2.4) * (1 - m.wind) + .05 * m.wind * sin(t * 22);
  const b = m.base.scale; o.scale.set(b.x * (1 + .04 * m.wind), b.y * (q - .07 * m.wind), b.z * (1 + .04 * m.wind));

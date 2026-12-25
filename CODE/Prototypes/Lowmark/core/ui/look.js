@@ -30,7 +30,7 @@ export const LOOK = {
 export const BODY = {a: {label: 'Female', sex: 'f'}, b: {label: 'Male', sex: 'm'}};
 export const HAIR = {
  cropped: {label: 'Cropped'}, tied: {label: 'Tied back'}, long: {label: 'Long'}, braided: {label: 'Braided'},
- shaved: {label: 'Shaved'}, hooded: {label: 'Hooded'}, bald: {label: 'Bald', suits: 'm'}, bun: {label: 'Bun'},
+ shaved: {label: 'Shaved'}, hooded: {label: 'Hood up'}, bald: {label: 'Bald', suits: 'm'}, bun: {label: 'Bun'},
  swept: {label: 'Swept back'}, shaggy: {label: 'Shaggy'}, topknot: {label: 'Topknot'}, crown: {label: 'Braided crown'},
  loose: {label: 'Loose waves'}, plait: {label: 'Long plait'}
 };
@@ -44,7 +44,7 @@ export const SLOTS = [
  {key: 'beard', i: 7, kind: 'style', list: 'beard', names: BEARD, label: 'Facial hair', group: 'Head', view: 'head', suits: 'm'},
  {key: 'hairColour', i: 3, kind: 'colour', list: 'hairColour', label: 'Hair colour', group: 'Head', view: 'head'},
  {key: 'skin', i: 1, kind: 'colour', list: 'skin', label: 'Skin', group: 'Body', view: 'body'},
- {key: 'top', i: 4, kind: 'colour', list: 'cloth', label: 'Mantle and hood', group: 'Clothing', view: 'body'},
+ {key: 'top', i: 4, kind: 'colour', list: 'cloth', label: 'Mantle', group: 'Clothing', view: 'body'},
  {key: 'legs', i: 5, kind: 'colour', list: 'cloth', label: 'Breeches', group: 'Clothing', view: 'legs'},
  {key: 'feet', i: 6, kind: 'colour', list: 'cloth', label: 'Boots', group: 'Clothing', view: 'legs'}
 ];

@@ -44,7 +44,8 @@ export function dialogue({renderer: r, scene, clip, root}) {
   // same key press (buttons are never focused, so the key's release clicks nothing).
   // Polish 5 (blind playtest 4): a single reply needs no "1": Space or Enter takes it, as
   // RuneScape's one-option "Click here to continue" reply line does.
-  if (e.key === ' ' || e.key === 'Enter') {e.preventDefault(); e.stopPropagation(); if (performance.now() - shownAt > 250) {if (!more.hidden) more.click(); else if (opts.children.length === 1) opts.children[0].click()} return}
+  if (e.key === ' ' || e.key === 'Enter') {e.preventDefault(); e.stopPropagation(); if (!e.repeat && performance.now() - shownAt > 350) {   // polish 6: a held or doubled key never skips the line just shown
+   if (!more.hidden) more.click(); else if (opts.children.length === 1) opts.children[0].click()} return}
   const n = +e.key; if (n >= 1 && n <= 9 && opts.children[n - 1]) {e.preventDefault(); e.stopPropagation(); opts.children[n - 1].click()}
  }
  addEventListener('keydown', keys, true);
@@ -62,11 +63,15 @@ export function dialogue({renderer: r, scene, clip, root}) {
    if (s.choices) {line.textContent = s.text || 'Select an option'; line.style.flex = s.text ? '' : '0'} else line.style.flex = '';
    opts.replaceChildren(...(s.choices || []).map((ch, i) => {const b = document.createElement('button'); b.textContent = (s.choices.length > 1 ? (i + 1) + '. ' : '') + tidy(ch.label); b.setAttribute('role', 'listitem'); b.onclick = () => ch.fn(); return b}));
    more.hidden = !!s.choices?.length;
+   // Polish 6 (pt5): "Select an option" over a single option read as a menu of one. RuneScape
+   // shows a lone reply as a line to click through; it is offered as one here, with its words.
+   const single = s.choices?.length === 1 && !s.text ? s.choices[0] : null;
+   if (single) {line.textContent = tidy(single.label); line.style.flex = ''; opts.replaceChildren(); more.hidden = false}
    if (speaker?.userData.mouth) speaker.userData.mouth.visible = false;
    speaker = s.object ? headOf(s.object) || s.object : null; mouth = speaker?.name === 'Head' ? mouthFor(speaker) : null;
    face.classList.toggle('none', !s.object);
    talkUntil = s.text && !s.choices ? now + Math.min(4.5, .6 + s.text.length * .04) : now;
-   more.onclick = () => (s.next ? s.next() : api.hide());
+   more.onclick = () => (single ? single.fn() : s.next ? s.next() : api.hide());
    shownAt = performance.now(); box.focus({preventScroll: true});
   },
   hide() {box.hidden = true; state = null; if (mouth) mouth.visible = false; speaker = null},

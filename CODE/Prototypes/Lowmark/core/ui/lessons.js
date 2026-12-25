@@ -21,8 +21,8 @@ const css = `
 #lesson.compact{width:auto;min-width:15rem;max-width:min(30rem,40vw);padding:.4rem .8rem .5rem}#lesson.compact .ttl{font-size:.95rem}
 #lesson.pop{animation:lpop .45s ease-out}
 @keyframes lpop{from{transform:translateY(.6rem)}}
-#larrow{position:absolute;left:0;top:0;width:2.1rem;height:2.6rem;margin:-2.6rem 0 0 -1.05rem;pointer-events:none;z-index:6;filter:drop-shadow(0 2px 2px #000a)}
-#larrow svg{width:100%;height:100%;animation:lbob .9s ease-in-out infinite}
+#larrow{position:absolute;left:0;top:0;width:2.1rem;height:2.6rem;pointer-events:none;z-index:6;filter:drop-shadow(0 2px 2px #000a)}
+#larrow{transform-origin:0 0}#larrow svg{width:100%;height:100%;animation:lbob .9s ease-in-out infinite}
 @keyframes lbob{50%{transform:translateY(-.45rem)}}
 #lmodal{z-index:9;width:min(30rem,60vw)}
 #lmodal .page{padding:1rem 1.2rem}#lmodal p{margin:0 0 .9rem;line-height:1.45}
@@ -138,13 +138,19 @@ export function lessons(o) {
    o.reveal?.(ls?.tabs || null, ls?.orbs || null, ls?.flash || null);
    render();
    // The crossing warning: shown once per ask; "Not yet" tells the host.
+   api.crossCheck();
+  },
+  crossCheck() {
    const c = ls?.cross;
+   // Polish 6 (pt5 r2_45): the quest-complete scroll comes before the point of no return.
+   if (c && o.scrollPending?.()) return;
    if (c && modalFor !== 'cross' && dismissedCross !== c.id) modalShow('cross', c, () => send('cross', c.id, 1), () => {dismissedCross = c.id; send('cross', c.id, -1)});
    if (!c) {dismissedCross = null; if (modalFor === 'cross') {modal.hidden = true; modalFor = null}}
    if (ls && !ls.skip && modalFor === 'skip') {modal.hidden = true; modalFor = null}
   },
   // Per frame: the hint arrow over a thing in the world, a tab or an orb.
-  frame(project, seatAt, locate, tabRect, foe) {
+  frame(project, seatAt, locate, tabRect, foe, projectAny) {
+   if (ls?.cross && modalFor !== 'cross') api.crossCheck();
    const a = hidden || !ls?.arrow ? null : {...ls.arrow};
    let at = null;
    // People walk about (WS3): follow the live figure when the target is one.
@@ -155,9 +161,11 @@ export function lessons(o) {
    // the rat to attack; a live creature near the arrow's place takes the arrow.
    const f = a && a.x != null && !a.tab && !a.orb && foe?.(a.x, a.z);
    if (f) {a.x = f[0]; a.z = f[1]; a.h = f[2]}
-   let box = null;
+   let box = null, turn = 0;
    if (a?.tab || a?.orb) {
     const r = tabRect(a.tab ? '[data-tab=' + a.tab + ']' : '.orb.' + a.orb); if (r) at = [r.left + r.width / 2, r.top - 2];
+    // Polish 6 (pt5): over the run orb the arrow sat between the two orbs; it points at the orb from its left.
+    if (r && a.orb) {at = [r.left - 4, r.top + r.height / 2]; turn = -90}
     // Polish 4: once the named tab is open the arrow goes on into it, to the thing the step
     // names: the started quest in the list, or the pack slot whose item the text names
     // (Tutorial Island points at the item or interface element to use, not at an open tab).
@@ -193,9 +201,22 @@ export function lessons(o) {
     const side = tabRect('#side'), map = tabRect('#mapbox'), chat = tabRect('#chat');
     const under = r => r && at && at[0] > r.left - 20 && at[0] < r.right + 20 && at[1] > r.top - 40 && at[1] < r.bottom + 20;
     if (at && (at[0] < 24 || at[1] < 48 || at[0] > innerWidth - 24 || at[1] > innerHeight - 12 || under(side) || under(map) || under(chat) || under(panel.getBoundingClientRect()))) at = null;
+    // Polish 6 (pt5: "The arrow shows the way" with no arrow in view): a target off screen gets the
+    // arrow at the edge of the view, turned towards it, as well as the flag on the minimap.
+    if (!at && projectAny) {
+     const q = projectAny(a.x, seatAt(a.x, a.z) + 1, a.z), cx = innerWidth / 2, cy = innerHeight * .45;
+     let dx = q[0] - cx, dy = q[1] - cy; if (q[2] > 1) {dx = -dx; dy = -dy}
+     const onScreen = q[2] < 1 && q[0] > 24 && q[0] < innerWidth - 24 && q[1] > 48 && q[1] < innerHeight - 12;
+     if (!onScreen && Math.hypot(dx, dy) > 1) {
+      const L = Math.hypot(dx, dy), ux = dx / L, uy = dy / L, ex = innerWidth * .34, ey = innerHeight * .34;
+      const k = Math.min(ex / Math.max(1e-3, Math.abs(ux)), ey / Math.max(1e-3, Math.abs(uy)));
+      at = [cx + ux * k, cy + uy * k]; turn = Math.atan2(uy, ux) * 180 / Math.PI - 90;
+     }
+    }
    }
    arrow.hidden = !at;
-   if (at) arrow.style.transform = 'translate(' + at[0].toFixed(1) + 'px,' + at[1].toFixed(1) + 'px)';
+   // The tip stays on the point whichever way the arrow turns (the tip is the svg's bottom middle).
+   if (at) arrow.style.transform = 'translate(' + at[0].toFixed(1) + 'px,' + at[1].toFixed(1) + 'px) rotate(' + turn.toFixed(0) + 'deg) translate(-1.05rem,-2.6rem)';
   },
   // Minimap marker: the step's thing in the world.
   // With the lessons off the host still sends the step's place (`goal`): the minimap flags it.
