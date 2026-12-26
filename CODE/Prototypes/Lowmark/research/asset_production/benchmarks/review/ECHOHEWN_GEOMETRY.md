@@ -67,3 +67,9 @@ The woman's right shoulder scales are whole at five moments of the run, and the 
 - The pale lining of the tails is part of the look.
 
 Not tested: speed of this version, paint, live game lighting.
+
+## Woman's legs (9adab45)
+
+**Passes. The shapes are final for paint on both bodies.** No brown shows beside the apron in the walk or idle, and the run from behind is unchanged.
+
+In the run from the front, at 0.4 to 0.55 s, small brown spots still show beside the apron on both bodies, and a narrow brown gap above the man's belt. They cannot be seen at a normal distance. They stand out only because the trousers are brown, so paint can hide them: make the trousers dark violet from the waist to mid thigh, fading into brown below. No model change is needed.
