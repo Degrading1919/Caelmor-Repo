@@ -29,15 +29,21 @@ class Worn(Iron):
     def clear(s, R, o, cap=.045):
         """Push ring points out until they stand at least o metres off the skin, measured from the ring's own centre."""
         if not hasattr(s.b, 'tree'): from mathutils.bvhtree import BVHTree; s.b.tree = BVHTree.FromPolygons(s.b.V, s.b.F)
-        C = sum(R, Vector()) / len(R) if (R[0] - R[-1]).length < .08 else (R[0] + R[-1]) / 2; out = []
-        for p in R:
-            d = p - C; L = d.length; hit = s.b.tree.ray_cast(C, d.normalized()); need = (hit[3] or 0) + o - L; out.append(p + d.normalized() * need if 0 < need < cap else p)
-        return out
+        shut = (R[0] - R[-1]).length < .08; C = sum(R, Vector()) / len(R) if shut else (R[0] + R[-1]) / 2; n = len(R); D = [(p - C).normalized() for p in R]; need = []
+        for p, d in zip(R, D):
+            hit = s.b.tree.ray_cast(C, d); g = (hit[3] or 0) + o - (p - C).length; need.append(g if 0 < g < cap else 0.)
+        raw = need[:]; at = lambda q, i: q[i % n] if shut else q[max(0, min(n - 1, i))]
+        for _ in range(4): need = [max(raw[i], (at(need, i - 1) + need[i] + at(need, i + 1)) / 3) for i in range(n)]   # ease the push into its neighbours, so no single point spikes
+        return [p + d * g for p, d, g in zip(R, D, need)]
+    def band(s, zs, o, sq=2.8, n=32, lim=.2):
+        """One outline that clears the waist at every height in zs. Bands stacked on it cannot cut through each other."""
+        L = [s.clear(boxy(s.W(z, lim), o, sq, n), o) for z in zs]; cx = sum((sum((Vector((p.x, p.y, 0)) for p in R), Vector()) / n for R in L), Vector()) / len(L)
+        return cx, [max(((Vector((R[i].x, R[i].y, 0)) - cx) for R in L), key=lambda v: v.length) for i in range(n)]
     def ridge(s, R, amt, w): return [p + FR * amt * max(0, 1 - abs(p.x) / w) if p.y < sum(v.y for v in R) / len(R) else p for p in R]
     def plates(s, name, zs, os, m, sq=2.6, amt=(0,), w=.085, th=.007, lim=None, n=32):
         """Fitted torso plate: neighbouring sections are averaged so the profile runs in one sweep."""
         q = [s.W(z, lim) for z in zs]; q = [(*c[:3], tuple((q[max(0, i - 1)][3][j] + 2 * c[3][j] + q[min(len(q) - 1, i + 1)][3][j]) / 4 for j in range(4))) for i, c in enumerate(q)]
-        return shell(name, [s.ridge(s.clear(boxy(c, o, sq, n), .013), a, w) for c, o, a in zip(q, os, list(amt) + [amt[-1]] * len(q))], m, th, sharp=38)
+        return shell(name, [s.ridge(s.clear(boxy(c, o, sq, n), max(o, .019)), a, w) for c, o, a in zip(q, os, list(amt) + [amt[-1]] * len(q))], m, th, sharp=38)
     def head(s):
         b = s.b; top = b.H; Q = [b.V[i] for i in b.group('Head') if b.V[i].z > top - .10]; ya, yb = min(v.y for v in Q), max(v.y for v in Q); s.top, s.cy = top, (ya + yb) / 2; s.rx, s.ry = max(abs(v.x) for v in Q) + .010, (yb - ya) / 2 + .011
         return lambda z, k=1., o=0., sq=2.2, n=26, a0=0., a1=TAU, dy=0.: boxy((Vector((0, s.cy + dy, z)), XX, FR, (-s.rx * k, s.rx * k, -s.ry * k, s.ry * k)), o, sq, n, a0, a1)
@@ -55,13 +61,14 @@ class Worn(Iron):
     def yoke(s, m, sq=2.6, o=.015, th=.006, collar=True, wd=None, name='yoke'):
         q = s.W(s.hi); wid, d0, d1 = wd or q[3][1], q[3][2], q[3][3]; ny = .052 if not s.f else .034; nk = s.z(.072, .062)
         L = [(s.hi - .004, .99, .97, 0.), (s.hi + .030, .82, .86, .3), (s.neck - .058, .56, .74, .7), (s.neck - .034, .42, .62, 1.)]
-        shell(name, [boxy((Vector((0, .03 + (ny - .03) * u, z)), XX, FR, (-wid * a, wid * a, d0 * d, d1 * d)), o, sq, 28) for z, a, d, u in L], m, th, sharp=40)
+        L = [tuple(p + (q - p) * k / 3 for p, q in zip(a, b)) for a, b in zip(L, L[1:]) for k in range(3)] + [L[-1]]   # close rings follow the slope of the shoulder
+        shell(name, [s.clear(boxy((Vector((0, .03 + (ny - .03) * u, z)), XX, FR, (-wid * a, wid * a, d0 * d, d1 * d)), o, sq, 28), .017, .05) for z, a, d, u in L], m, th, sharp=40)
         s.ny, s.nk = ny, nk
         if collar: shell('collar', [boxy((Vector((0, ny - .012 * (z > s.neck - .02), z)), XX, FR, (-nk * k, nk * k, -nk * k * .95, nk * k * .95)), .012, 2.2, 24) for z, k in ((s.neck - .044, 1.10), (s.neck + s.z(-.018, .012), s.z(.96, 1.0)))], m, .006)
     def shoulder(s, side, q): h, t = s.b.B[side + 'Arm']; return h, t, (t - h).normalized(), Vector((q, 0, 0))
     def armring(s, side, t, o, sq=2.3, n=22): h, e = s.b.B[side + 'Arm']; return s.clear(boxy(s.b.section(h, e, t, s.b.group(side + 'Arm'), .02), o, sq, n), max(o, .012))
     def belt(s, m='softhide', buckle=None):
-        t = [s.W(z, .2) for z in (s.waist + .010, s.waist - .032)]; t = [(q[0], q[1], q[2], tuple((min if i in (0, 2) else max)(p[3][i] for p in t) for i in range(4))) for q in t]; shell('belt', [boxy(q, .022, 3., 28) for q in t], m, .008); return t[0][0].y - t[0][3][3] - .025
+        cx, O_ = s.band([s.waist + .014 - .012 * i for i in range(5)], .023); shell('belt', [[cx + v + UP * z for v in O_] for z in (s.waist + .010, s.waist - .032)], m, .008); return min((cx + v).y for v in O_) - .006
     def fore(s, side, k, o, sq=2.3, n=22, a0=0., a1=TAU): h, t = s.b.B[side + 'ForeArm']; return s.clear(boxy(s.b.section(h, t, k, s.b.group(side + 'ForeArm'), .018), o, sq, n, a0, a1), max(o, .011))
     def handframe(s, side, q, k=.52):
         b = s.b; hh, ht = b.B[side + 'Hand']; ax = (hh - ht).normalized(); hs = b.section(hh, ht, k, b.group(side + 'Hand'), .02); n = (Vector((q, 0, 0)) - ax * q * ax.x).normalized(); r = max([(v - hs[0]).dot(n) for v in [b.V[i] for i in b.group(side + 'Hand')] if abs((v - hs[0]).dot(ax)) < .02] + [0]); return hs[0] + n * r, n, ax
@@ -148,8 +155,9 @@ class Steel(Worn):
         shell('visor_dark', [V(brow - .040, 1.0, .001), V(brow - .008, 1.0, .001)], 'steel.dark', .002, closed=False)
         for q in (-1, 1): stud(Vector((q * (s.rx + .010), s.cy - .012, brow - .018)), Vector((q, 0, 0)), 'brass', .010); [slab('breath', (q * .026, s.cy - s.ry - s.z(.016, .016) + .003, T_ - .150 - i * .014), (1, q * .30, 0), UP, 'M -1.1,.22 L 1.1,.22 L 1.1,-.22 L -1.1,-.22', 'steel.dark', .003) for i in range(2)]
     def torso(s):
-        W = s.chest(); s.cloth(); w0 = s.waist; s.under('plate_base', s.m, .0105, .055, w0 + .05); s.plates('breast', [w0 + .052 + (s.hi - w0 - .052) * k for k in (0, .17, .34, .51, .67, .84, 1.)], (.013, .013, .015, .017, .018, .017, .013), s.m, 3.0, (.006, .010, .015, .019, .020, .014, .004))
-        for i in range(3): a, b_ = w0 + .064 - .030 * i, w0 + .020 - .030 * i; shell('fauld', [s.ridge(s.clear(boxy(W(z, .2), .0165 + .003 * i + e, 2.8, 30), .0165 + .003 * i), .006, .07) for z, e in ((a, 0), (b_, .002))], s.m, .005, sharp=36)
+        W = s.chest(); s.cloth(); w0 = s.waist; s.plates('breast', [w0 + .052 + (s.hi - w0 - .052) * k for k in (0, .17, .34, .51, .67, .84, 1.)], (.013, .013, .015, .017, .018, .017, .013), s.m, 3.0, (.006, .010, .015, .019, .020, .014, .004))
+        cx, O_ = s.band([w0 + .066 - .02 * i for i in range(7)], .017)
+        for i in range(3): shell('fauld', [s.ridge([cx + v + v.normalized() * (.0045 * i + d) + UP * z for v in O_], .006, .07) for z, d in ((w0 + .066 - .032 * i, 0), (w0 + .026 - .032 * i, .003))], s.m, .004, sharp=36)
         z = s.arm - .055; c = W(z); y = c[0].y - c[3][3] - .040
         for sg in (-1, 1): slab('chevron', (sg * .034, y + .010, z), (1, sg * .16, 0), (0, .10, 1), f'M {-sg * 3.4},-1.6 L {sg * 3.4},1.6 L {sg * 3.4},3.4 L {-sg * 3.4},.2', 'enamel', .0022, bev=.0006)
         s.yoke(s.m, 2.5); 
@@ -161,7 +169,7 @@ class Steel(Worn):
                 for a in [math.radians(-8 + 196 * j / 20) for j in range(21)]:   # each lame is an arched band over the arm
                     e = U * ru * f * math.cos(a) + N_ * (hh * f * math.sin(a) + .008); R.append(e)
                 w = rv * f; shell('lame', [[O + e * (.90 if i == 0 else .97) - A * w * .52 for e in R], [O + e * 1.0 - A * w * .1 for e in R], [O + e * 1.03 + A * w * .56 for e in R]][::1], s.m, .006, closed=False, sharp=36)
-            stud(h + out * .008 + UP * .006 + N0 * .066 * f, N0, 'brass', .009); shell('arm_plate', [s.armring(side, .34, .012), s.armring(side, .78, .010)], s.m, .005, sharp=40)
+            stud(h + out * .008 + UP * .006 + N0 * .066 * f, N0, 'brass', .009); shell('arm_plate', [s.armring(side, k, .015) for k in (.34, .45, .56, .67, .78)], s.m, .005, sharp=40)
     def gloves(s):
         for side, q in SIDES:
             s.gloveskin(side)
@@ -202,11 +210,11 @@ class Skirl(Worn):
             pl.data.update()
     def torso(s):
         W = s.chest(); s.cloth(); w0 = s.waist; zs = [w0 + .060, w0 + .12, s.arm - .11, s.arm - .035, s.hi]; q = [W(z) for z in zs]
-        s.under('plate_base', s.m, .0105, .055, w0 + .05); s.plates('breast', zs, (.013, .014, .016, .016, .013), s.m, 2.9, (.004, .008, .014, .012, .004), .045); s.yoke(s.m, 2.4)
+        s.plates('breast', [zs[0] + (s.hi - zs[0]) * k / 8 for k in range(9)], (.014, .014, .015, .016, .017, .017, .016, .015, .014), s.m, 2.9, (.004, .006, .008, .011, .014, .013, .011, .008, .004), .045); s.yoke(s.m, 2.4)
         # split waist: two long pointed plates sweep back round the ribs, laced at the front
-        t = [W(z, .2) for z in (w0 + .078, w0 + .030, w0 - .012)]; shell('waist_wool', [boxy(c, o, 2.5, 28) for c, o in zip(t, (.011, .012, .015))], 'wool', .006, sharp=60)
-        for z in (w0 + .062, w0 + .044, w0 + .026, w0 + .008): tube('wool_wrap', boxy(W(z, .2), .0175, 2.5, 28), .0068, 'wool', 6)
-        c = W(s.arm - .075); y = lambda x, z: W(z)[0].y - W(z)[3][3] - .017
+        cx, O_ = s.band([w0 + .078 - .018 * i for i in range(6)], .014); at = lambda z, d: [cx + v + v.normalized() * d + UP * z for v in O_]; shell('waist_wool', [at(w0 + .078, 0), at(w0 + .03, 0), at(w0 - .012, .002)], 'wool', .005, sharp=60)
+        for z in (w0 + .062, w0 + .044, w0 + .026, w0 + .008): tube('wool_wrap', at(z, .003), .0068, 'wool', 6)
+        c = W(s.arm - .075); y = lambda x, z: W(z)[0].y - W(z)[3][3] - .026
         for sg in (-1, 1):
             z1 = s.arm - .050; P_ = [Vector((sg * .016, y(0, z1) - .006, z1 - .075)), Vector((sg * .070, y(0, z1) - .012, z1 - .060)), Vector((sg * s.z(.130, .108), y(0, z1) + .012, z1 + .004)), Vector((sg * s.z(.176, .148), y(0, z1) + .060, z1 + .058))]; fin3('chest_fin', P_, (0, 0, 1), lambda t: .024 * (1 - t) ** .8 + .001, lambda t: .0065 * (1 - t) + .0012, s.m, 14)
             P_ = [p + Vector((0, .004, -.056)) for p in P_]; P_[3] += Vector((0, .02, -.01)); fin3('chest_fin', P_, (0, 0, 1), lambda t: .019 * (1 - t) ** .8 + .001, lambda t: .006 * (1 - t) + .0012, s.m, 14)
@@ -217,7 +225,7 @@ class Skirl(Worn):
             for i, (w, l, dz) in enumerate(((.030, 1., .040), (.024, .84, .006), (.019, .70, -.026))):   # three narrow fins, front to rear
                 B0 = O + FR * .058 * f + UP * dz * f + out * (.036 + .012 * i) * f; P_ = [B0, B0 + (FR * -.02 + UP * .030 + out * .040) * f, B0 + (FR * -.115 + UP * .046 + out * .050) * f, B0 + (FR * -.215 * l + UP * .095 * l + out * .056) * f]
                 fin3('shoulder_fin', P_, UP * .8 + out * -.45, lambda t, w=w: w * f * math.sin(math.pi * min(1, .28 + t * .72)) ** .8 + .001, lambda t: .0065 * (1 - t) + .0012, s.m, 16)
-            shell('arm_plate', [s.armring(side, .20, .014), s.armring(side, .58, .011)], s.m, .005, sharp=50); [tube('arm_tie', s.armring(side, k, .010), .0050, 'wool', 6) for k in (.63, .67)]
+            shell('arm_plate', [s.armring(side, k, .015) for k in (.20, .30, .39, .49, .58)], s.m, .005, sharp=50); [tube('arm_tie', s.armring(side, k, .010), .0050, 'wool', 6) for k in (.63, .67)]
     def gloves(s):
         for side, q in SIDES:
             s.gloveskin(side); shell('cuff', [s.fore(side, .40, .017), s.fore(side, .66, .015), s.fore(side, .97, .011)], s.m, .006, sharp=50); [tube('cuff_tie', s.fore(side, k, .0145, n=22), .0046, 'wool', 6) for k in (.78, .83)]
