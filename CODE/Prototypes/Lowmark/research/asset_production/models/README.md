@@ -20,7 +20,7 @@ py -3 tools/sheet.py compare <folder> <concept renders> <out.jpg> <ids>
 py -3 tools/status.py
 ```
 
-Worn pieces and hair use the same kernel through `tools/wear.py` and `tools/hairkit.py`. One script measures a fitting body and builds the piece around it, so a design is fitted twice rather than scaled. `items/armour.py` and `items/hair.py` hold the designs.
+Worn pieces and hair use the same kernel through `tools/wear.py`; hair is reduced from the concept locks by `tools/conhair.py`. One script measures a fitting body and builds the piece around it, so a design is fitted twice rather than scaled. `items/armour.py` holds the armor designs, and `tools/hair_sheet.py` makes the hair review sheets.
 
 ```
 blender -b --factory-startup -P tools/build_wear.py -- --fit <folder with the fitting bodies> --sets base --shots <folder> --save

@@ -124,6 +124,8 @@ class Worn(amk.Item):
     def grid(s, R, role, c, bind='skin', loop=False, lip=0., both=True, tone=0., lip_tone=.26, sides='tblr', deep=0., deep_side='t', back=False, **k):
         """Rows of points as an outward facing sheet round the centre c (point or function); lip folds the border inward so plates look thick."""
         n = len(R[0]); v = [Vector(p) for r in R for p in r]; I = lambda i, j: i * n + j % n; m = n if loop else n - 1; f = [[I(i, j), I(i, j + 1), I(i + 1, j + 1), I(i + 1, j)] for i in range(len(R) - 1) for j in range(m)]; cc = c if callable(c) else (lambda p, q=Vector(c): p - q); tn = [tone] * len(f) if not isinstance(tone, list) else list(tone)
+        if lip and back and callable(bind):              # a bending shell: both sides split along the same diagonal, so they cannot cross
+            tn = [t for t in tn for _ in (0, 1)]; f = [t for q in f for t in ([q[0], q[1], q[2]], [q[0], q[2], q[3]])]
         if lip:
             H = len(R) - 1; B = []
             if 't' in sides: B.append([I(0, j) for j in range(n)] + ([I(0, 0)] if loop else []))
@@ -154,6 +156,8 @@ class Worn(amk.Item):
                 ce = sum((v[i] for i in q), Vector()) / 4; nn = (v[q[1]] - v[q[0]]).cross(v[q[2]] - v[q[0]]); g.append(q if nn.dot(cc(ce)) < 0 else q[::-1]); tn.append(-.5)
             n0 = len(s.parts); p = s.put(v, g, role, bind, None, both, tone=tn, closed=False, **k)
             for q in s.parts[n0:]: q['front'] = nf
+            if callable(bind):                              # the inner side moves with its outer partner
+                for q in s.parts[n0:]: q.setdefault('over', {}).update({b: bind(q['v'][a]) for a, b in new.items()})
             return p
         return s.put(v, f, role, bind, cc, both, tone=tn, **k)
     def tuck(s, name, plates, margin=.004, reach=.03, bind=True, where=None):

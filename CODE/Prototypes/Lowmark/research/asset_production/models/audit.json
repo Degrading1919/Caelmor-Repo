@@ -605,38 +605,335 @@
   "concept": "",
   "glb_bytes": 37036
  },
- "beard_short_beard_male": {
-  "id": "beard_short_beard_male",
-  "name": "Short Beard",
+ "beard_braided_beard_male": {
+  "id": "beard_braided_beard_male",
+  "name": "Braided beard",
   "category": "beard",
   "family": "hair",
-  "tris": 188,
+  "tris": 1018,
   "budget": 1500,
-  "gpu_verts": 161,
-  "zones": 1,
+  "gpu_verts": 936,
+  "zones": 2,
   "draw_calls": 1,
   "open_edges": 0,
   "sliver_tris": 0,
   "size": [
-   0.14,
-   0.09,
-   0.117
+   0.15,
+   0.111,
+   0.264
   ],
   "min": [
-   -0.07,
-   -0.098,
-   1.488
+   -0.075,
+   -0.114,
+   1.367
   ],
   "max": [
-   0.07,
-   -0.008,
-   1.606
+   0.075,
+   -0.002,
+   1.631
   ],
   "anchors": {},
   "set": "beard_male",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 9300
+  "glb_bytes": 45296
+ },
+ "beard_chops_male": {
+  "id": "beard_chops_male",
+  "name": "Side whiskers",
+  "category": "beard",
+  "family": "hair",
+  "tris": 236,
+  "budget": 1500,
+  "gpu_verts": 214,
+  "zones": 1,
+  "draw_calls": 1,
+  "open_edges": 0,
+  "sliver_tris": 0,
+  "size": [
+   0.147,
+   0.054,
+   0.075
+  ],
+  "min": [
+   -0.074,
+   -0.056,
+   1.507
+  ],
+  "max": [
+   0.073,
+   -0.002,
+   1.582
+  ],
+  "anchors": {},
+  "set": "beard_male",
+  "painted_later": [],
+  "concept": "",
+  "glb_bytes": 11688
+ },
+ "beard_circle_male": {
+  "id": "beard_circle_male",
+  "name": "Moustache and goatee",
+  "category": "beard",
+  "family": "hair",
+  "tris": 488,
+  "budget": 1500,
+  "gpu_verts": 423,
+  "zones": 1,
+  "draw_calls": 1,
+  "open_edges": 0,
+  "sliver_tris": 0,
+  "size": [
+   0.091,
+   0.037,
+   0.078
+  ],
+  "min": [
+   -0.046,
+   -0.1,
+   1.484
+  ],
+  "max": [
+   0.045,
+   -0.064,
+   1.562
+  ],
+  "anchors": {},
+  "set": "beard_male",
+  "painted_later": [],
+  "concept": "",
+  "glb_bytes": 21576
+ },
+ "beard_curled_moustache_male": {
+  "id": "beard_curled_moustache_male",
+  "name": "Curled moustache",
+  "category": "beard",
+  "family": "hair",
+  "tris": 182,
+  "budget": 1500,
+  "gpu_verts": 144,
+  "zones": 1,
+  "draw_calls": 1,
+  "open_edges": 0,
+  "sliver_tris": 0,
+  "size": [
+   0.104,
+   0.048,
+   0.026
+  ],
+  "min": [
+   -0.052,
+   -0.1,
+   1.537
+  ],
+  "max": [
+   0.052,
+   -0.053,
+   1.563
+  ],
+  "anchors": {},
+  "set": "beard_male",
+  "painted_later": [],
+  "concept": "",
+  "glb_bytes": 7888
+ },
+ "beard_full_beard_male": {
+  "id": "beard_full_beard_male",
+  "name": "Full beard",
+  "category": "beard",
+  "family": "hair",
+  "tris": 1032,
+  "budget": 1500,
+  "gpu_verts": 955,
+  "zones": 1,
+  "draw_calls": 1,
+  "open_edges": 0,
+  "sliver_tris": 0,
+  "size": [
+   0.15,
+   0.101,
+   0.165
+  ],
+  "min": [
+   -0.076,
+   -0.104,
+   1.466
+  ],
+  "max": [
+   0.074,
+   -0.003,
+   1.631
+  ],
+  "anchors": {},
+  "set": "beard_male",
+  "painted_later": [],
+  "concept": "",
+  "glb_bytes": 46128
+ },
+ "beard_goatee_male": {
+  "id": "beard_goatee_male",
+  "name": "Goatee",
+  "category": "beard",
+  "family": "hair",
+  "tris": 214,
+  "budget": 1500,
+  "gpu_verts": 197,
+  "zones": 1,
+  "draw_calls": 1,
+  "open_edges": 0,
+  "sliver_tris": 0,
+  "size": [
+   0.064,
+   0.035,
+   0.044
+  ],
+  "min": [
+   -0.032,
+   -0.1,
+   1.484
+  ],
+  "max": [
+   0.032,
+   -0.066,
+   1.528
+  ],
+  "anchors": {},
+  "set": "beard_male",
+  "painted_later": [],
+  "concept": "",
+  "glb_bytes": 10872
+ },
+ "beard_long_beard_male": {
+  "id": "beard_long_beard_male",
+  "name": "Long beard",
+  "category": "beard",
+  "family": "hair",
+  "tris": 1040,
+  "budget": 1500,
+  "gpu_verts": 953,
+  "zones": 1,
+  "draw_calls": 1,
+  "open_edges": 0,
+  "sliver_tris": 0,
+  "size": [
+   0.152,
+   0.106,
+   0.239
+  ],
+  "min": [
+   -0.076,
+   -0.107,
+   1.392
+  ],
+  "max": [
+   0.076,
+   -0.001,
+   1.631
+  ],
+  "anchors": {},
+  "set": "beard_male",
+  "painted_later": [],
+  "concept": "",
+  "glb_bytes": 46096
+ },
+ "beard_long_moustache_male": {
+  "id": "beard_long_moustache_male",
+  "name": "Drooping moustache",
+  "category": "beard",
+  "family": "hair",
+  "tris": 212,
+  "budget": 1500,
+  "gpu_verts": 176,
+  "zones": 1,
+  "draw_calls": 1,
+  "open_edges": 0,
+  "sliver_tris": 0,
+  "size": [
+   0.077,
+   0.04,
+   0.057
+  ],
+  "min": [
+   -0.038,
+   -0.1,
+   1.506
+  ],
+  "max": [
+   0.038,
+   -0.06,
+   1.563
+  ],
+  "anchors": {},
+  "set": "beard_male",
+  "painted_later": [],
+  "concept": "",
+  "glb_bytes": 9216
+ },
+ "beard_moustache_male": {
+  "id": "beard_moustache_male",
+  "name": "Moustache",
+  "category": "beard",
+  "family": "hair",
+  "tris": 200,
+  "budget": 1500,
+  "gpu_verts": 156,
+  "zones": 1,
+  "draw_calls": 1,
+  "open_edges": 0,
+  "sliver_tris": 0,
+  "size": [
+   0.085,
+   0.033,
+   0.029
+  ],
+  "min": [
+   -0.043,
+   -0.1,
+   1.533
+  ],
+  "max": [
+   0.043,
+   -0.067,
+   1.563
+  ],
+  "anchors": {},
+  "set": "beard_male",
+  "painted_later": [],
+  "concept": "",
+  "glb_bytes": 8400
+ },
+ "beard_short_beard_male": {
+  "id": "beard_short_beard_male",
+  "name": "Trimmed beard",
+  "category": "beard",
+  "family": "hair",
+  "tris": 745,
+  "budget": 1500,
+  "gpu_verts": 652,
+  "zones": 1,
+  "draw_calls": 1,
+  "open_edges": 0,
+  "sliver_tris": 0,
+  "size": [
+   0.152,
+   0.097,
+   0.138
+  ],
+  "min": [
+   -0.075,
+   -0.1,
+   1.493
+  ],
+  "max": [
+   0.077,
+   -0.003,
+   1.631
+  ],
+  "anchors": {},
+  "set": "beard_male",
+  "painted_later": [],
+  "concept": "",
+  "glb_bytes": 32292
  },
  "cinderbrand_battleaxe": {
   "id": "cinderbrand_battleaxe",
@@ -2503,71 +2800,995 @@
   "concept": "",
   "glb_bytes": 34992
  },
- "hair_low_bun_female": {
-  "id": "hair_low_bun_female",
-  "name": "Low Bun",
+ "hair_bob_female": {
+  "id": "hair_bob_female",
+  "name": "Side-parted bob",
   "category": "hair",
   "family": "hair",
-  "tris": 988,
+  "tris": 1532,
+  "budget": 2000,
+  "gpu_verts": 1029,
+  "zones": 1,
+  "draw_calls": 1,
+  "open_edges": 0,
+  "sliver_tris": 0,
+  "size": [
+   0.196,
+   0.199,
+   0.185
+  ],
+  "min": [
+   -0.107,
+   -0.1,
+   1.494
+  ],
+  "max": [
+   0.088,
+   0.099,
+   1.678
+  ],
+  "anchors": {},
+  "set": "hair_female",
+  "painted_later": [],
+  "concept": "",
+  "glb_bytes": 47824
+ },
+ "hair_bowl_male": {
+  "id": "hair_bowl_male",
+  "name": "Bowl cut",
+  "category": "hair",
+  "family": "hair",
+  "tris": 1656,
+  "budget": 2000,
+  "gpu_verts": 1197,
+  "zones": 1,
+  "draw_calls": 1,
+  "open_edges": 0,
+  "sliver_tris": 0,
+  "size": [
+   0.192,
+   0.215,
+   0.177
+  ],
+  "min": [
+   -0.096,
+   -0.105,
+   1.542
+  ],
+  "max": [
+   0.096,
+   0.111,
+   1.719
+  ],
+  "anchors": {},
+  "set": "hair_male",
+  "painted_later": [],
+  "concept": "",
+  "glb_bytes": 54604
+ },
+ "hair_coiled_female": {
+  "id": "hair_coiled_female",
+  "name": "Tight coils",
+  "category": "hair",
+  "family": "hair",
+  "tris": 3098,
   "budget": 3500,
-  "gpu_verts": 848,
+  "gpu_verts": 2283,
   "zones": 1,
   "draw_calls": 1,
   "open_edges": 0,
   "sliver_tris": 0,
   "size": [
    0.21,
-   0.24,
-   0.233
+   0.218,
+   0.205
   ],
   "min": [
-   -0.122,
-   -0.108,
-   1.463
+   -0.114,
+   -0.097,
+   1.502
   ],
   "max": [
-   0.088,
-   0.132,
-   1.696
+   0.095,
+   0.121,
+   1.708
   ],
   "anchors": {},
   "set": "hair_female",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 38044
+  "glb_bytes": 102368
  },
- "hair_tousled_male": {
-  "id": "hair_tousled_male",
-  "name": "Tousled",
+ "hair_coiled_male": {
+  "id": "hair_coiled_male",
+  "name": "Tight coils",
   "category": "hair",
   "family": "hair",
-  "tris": 1020,
+  "tris": 1940,
   "budget": 2000,
-  "gpu_verts": 898,
+  "gpu_verts": 1323,
   "zones": 1,
   "draw_calls": 1,
   "open_edges": 0,
   "sliver_tris": 0,
   "size": [
-   0.2,
-   0.211,
-   0.226
+   0.164,
+   0.18,
+   0.176
   ],
   "min": [
-   -0.104,
-   -0.092,
-   1.539
+   -0.081,
+   -0.073,
+   1.544
   ],
   "max": [
-   0.096,
-   0.119,
-   1.765
+   0.083,
+   0.107,
+   1.721
   ],
   "anchors": {},
   "set": "hair_male",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 40028
+  "glb_bytes": 60856
+ },
+ "hair_crest_braid_male": {
+  "id": "hair_crest_braid_male",
+  "name": "Crest braid",
+  "category": "hair",
+  "family": "hair",
+  "tris": 1248,
+  "budget": 3500,
+  "gpu_verts": 1022,
+  "zones": 2,
+  "draw_calls": 1,
+  "open_edges": 0,
+  "sliver_tris": 0,
+  "size": [
+   0.166,
+   0.218,
+   0.307
+  ],
+  "min": [
+   -0.083,
+   -0.093,
+   1.437
+  ],
+  "max": [
+   0.083,
+   0.125,
+   1.744
+  ],
+  "anchors": {},
+  "set": "hair_male",
+  "painted_later": [],
+  "concept": "",
+  "glb_bytes": 45880
+ },
+ "hair_cropped_female": {
+  "id": "hair_cropped_female",
+  "name": "Cropped",
+  "category": "hair",
+  "family": "hair",
+  "tris": 1104,
+  "budget": 2000,
+  "gpu_verts": 873,
+  "zones": 1,
+  "draw_calls": 1,
+  "open_edges": 0,
+  "sliver_tris": 0,
+  "size": [
+   0.161,
+   0.186,
+   0.167
+  ],
+  "min": [
+   -0.088,
+   -0.103,
+   1.504
+  ],
+  "max": [
+   0.073,
+   0.083,
+   1.671
+  ],
+  "anchors": {},
+  "set": "hair_female",
+  "painted_later": [],
+  "concept": "",
+  "glb_bytes": 39636
+ },
+ "hair_cropped_male": {
+  "id": "hair_cropped_male",
+  "name": "Cropped",
+  "category": "hair",
+  "family": "hair",
+  "tris": 1104,
+  "budget": 2000,
+  "gpu_verts": 851,
+  "zones": 1,
+  "draw_calls": 1,
+  "open_edges": 0,
+  "sliver_tris": 0,
+  "size": [
+   0.166,
+   0.183,
+   0.167
+  ],
+  "min": [
+   -0.083,
+   -0.084,
+   1.546
+  ],
+  "max": [
+   0.083,
+   0.099,
+   1.713
+  ],
+  "anchors": {},
+  "set": "hair_male",
+  "painted_later": [],
+  "concept": "",
+  "glb_bytes": 38840
+ },
+ "hair_crown_braid_female": {
+  "id": "hair_crown_braid_female",
+  "name": "Braided crown",
+  "category": "hair",
+  "family": "hair",
+  "tris": 2328,
+  "budget": 3500,
+  "gpu_verts": 1811,
+  "zones": 1,
+  "draw_calls": 1,
+  "open_edges": 0,
+  "sliver_tris": 0,
+  "size": [
+   0.202,
+   0.224,
+   0.17
+  ],
+  "min": [
+   -0.109,
+   -0.114,
+   1.504
+  ],
+  "max": [
+   0.093,
+   0.11,
+   1.674
+  ],
+  "anchors": {},
+  "set": "hair_female",
+  "painted_later": [],
+  "concept": "",
+  "glb_bytes": 80776
+ },
+ "hair_crown_ring_male": {
+  "id": "hair_crown_ring_male",
+  "name": "Bald crown",
+  "category": "hair",
+  "family": "hair",
+  "tris": 938,
+  "budget": 2000,
+  "gpu_verts": 670,
+  "zones": 1,
+  "draw_calls": 1,
+  "open_edges": 0,
+  "sliver_tris": 0,
+  "size": [
+   0.188,
+   0.179,
+   0.139
+  ],
+  "min": [
+   -0.096,
+   -0.07,
+   1.546
+  ],
+  "max": [
+   0.093,
+   0.11,
+   1.685
+  ],
+  "anchors": {},
+  "set": "hair_male",
+  "painted_later": [],
+  "concept": "",
+  "glb_bytes": 31336
+ },
+ "hair_curly_female": {
+  "id": "hair_curly_female",
+  "name": "Curly",
+  "category": "hair",
+  "family": "hair",
+  "tris": 2686,
+  "budget": 3500,
+  "gpu_verts": 2228,
+  "zones": 1,
+  "draw_calls": 1,
+  "open_edges": 0,
+  "sliver_tris": 0,
+  "size": [
+   0.202,
+   0.219,
+   0.245
+  ],
+  "min": [
+   -0.111,
+   -0.107,
+   1.453
+  ],
+  "max": [
+   0.091,
+   0.111,
+   1.698
+  ],
+  "anchors": {},
+  "set": "hair_female",
+  "painted_later": [],
+  "concept": "",
+  "glb_bytes": 97908
+ },
+ "hair_curly_male": {
+  "id": "hair_curly_male",
+  "name": "Curly",
+  "category": "hair",
+  "family": "hair",
+  "tris": 1695,
+  "budget": 2000,
+  "gpu_verts": 1371,
+  "zones": 1,
+  "draw_calls": 1,
+  "open_edges": 0,
+  "sliver_tris": 0,
+  "size": [
+   0.185,
+   0.213,
+   0.189
+  ],
+  "min": [
+   -0.093,
+   -0.092,
+   1.546
+  ],
+  "max": [
+   0.091,
+   0.12,
+   1.735
+  ],
+  "anchors": {},
+  "set": "hair_male",
+  "painted_later": [],
+  "concept": "",
+  "glb_bytes": 61108
+ },
+ "hair_fringe_bob_female": {
+  "id": "hair_fringe_bob_female",
+  "name": "Bob with fringe",
+  "category": "hair",
+  "family": "hair",
+  "tris": 1693,
+  "budget": 2000,
+  "gpu_verts": 1182,
+  "zones": 1,
+  "draw_calls": 1,
+  "open_edges": 0,
+  "sliver_tris": 0,
+  "size": [
+   0.199,
+   0.215,
+   0.2
+  ],
+  "min": [
+   -0.109,
+   -0.116,
+   1.477
+  ],
+  "max": [
+   0.09,
+   0.098,
+   1.677
+  ],
+  "anchors": {},
+  "set": "hair_female",
+  "painted_later": [],
+  "concept": "",
+  "glb_bytes": 54320
+ },
+ "hair_high_tail_female": {
+  "id": "hair_high_tail_female",
+  "name": "High ponytail",
+  "category": "hair",
+  "family": "hair",
+  "tris": 2162,
+  "budget": 3500,
+  "gpu_verts": 1557,
+  "zones": 2,
+  "draw_calls": 1,
+  "open_edges": 0,
+  "sliver_tris": 0,
+  "size": [
+   0.161,
+   0.244,
+   0.231
+  ],
+  "min": [
+   -0.088,
+   -0.087,
+   1.463
+  ],
+  "max": [
+   0.073,
+   0.157,
+   1.693
+  ],
+  "anchors": {},
+  "set": "hair_female",
+  "painted_later": [],
+  "concept": "",
+  "glb_bytes": 70628
+ },
+ "hair_low_bun_female": {
+  "id": "hair_low_bun_female",
+  "name": "Swept low bun",
+  "category": "hair",
+  "family": "hair",
+  "tris": 1822,
+  "budget": 3500,
+  "gpu_verts": 1355,
+  "zones": 1,
+  "draw_calls": 1,
+  "open_edges": 0,
+  "sliver_tris": 0,
+  "size": [
+   0.182,
+   0.216,
+   0.223
+  ],
+  "min": [
+   -0.102,
+   -0.094,
+   1.456
+  ],
+  "max": [
+   0.08,
+   0.121,
+   1.679
+  ],
+  "anchors": {},
+  "set": "hair_female",
+  "painted_later": [],
+  "concept": "",
+  "glb_bytes": 61308
+ },
+ "hair_low_tail_female": {
+  "id": "hair_low_tail_female",
+  "name": "Low ponytail",
+  "category": "hair",
+  "family": "hair",
+  "tris": 2099,
+  "budget": 3500,
+  "gpu_verts": 1484,
+  "zones": 2,
+  "draw_calls": 1,
+  "open_edges": 0,
+  "sliver_tris": 0,
+  "size": [
+   0.173,
+   0.237,
+   0.237
+  ],
+  "min": [
+   -0.096,
+   -0.087,
+   1.433
+  ],
+  "max": [
+   0.076,
+   0.15,
+   1.67
+  ],
+  "anchors": {},
+  "set": "hair_female",
+  "painted_later": [],
+  "concept": "",
+  "glb_bytes": 67620
+ },
+ "hair_medium_female": {
+  "id": "hair_medium_female",
+  "name": "Medium layers",
+  "category": "hair",
+  "family": "hair",
+  "tris": 1961,
+  "budget": 3500,
+  "gpu_verts": 1389,
+  "zones": 1,
+  "draw_calls": 1,
+  "open_edges": 0,
+  "sliver_tris": 0,
+  "size": [
+   0.198,
+   0.193,
+   0.221
+  ],
+  "min": [
+   -0.109,
+   -0.088,
+   1.458
+  ],
+  "max": [
+   0.089,
+   0.104,
+   1.679
+  ],
+  "anchors": {},
+  "set": "hair_female",
+  "painted_later": [],
+  "concept": "",
+  "glb_bytes": 63364
+ },
+ "hair_medium_male": {
+  "id": "hair_medium_male",
+  "name": "Medium layers",
+  "category": "hair",
+  "family": "hair",
+  "tris": 2179,
+  "budget": 3500,
+  "gpu_verts": 1569,
+  "zones": 1,
+  "draw_calls": 1,
+  "open_edges": 0,
+  "sliver_tris": 0,
+  "size": [
+   0.194,
+   0.189,
+   0.204
+  ],
+  "min": [
+   -0.095,
+   -0.073,
+   1.518
+  ],
+  "max": [
+   0.099,
+   0.117,
+   1.721
+  ],
+  "anchors": {},
+  "set": "hair_male",
+  "painted_later": [],
+  "concept": "",
+  "glb_bytes": 71148
+ },
+ "hair_pixie_female": {
+  "id": "hair_pixie_female",
+  "name": "Short side sweep",
+  "category": "hair",
+  "family": "hair",
+  "tris": 1652,
+  "budget": 2000,
+  "gpu_verts": 1174,
+  "zones": 1,
+  "draw_calls": 1,
+  "open_edges": 0,
+  "sliver_tris": 0,
+  "size": [
+   0.189,
+   0.196,
+   0.181
+  ],
+  "min": [
+   -0.103,
+   -0.104,
+   1.501
+  ],
+  "max": [
+   0.086,
+   0.091,
+   1.682
+  ],
+  "anchors": {},
+  "set": "hair_female",
+  "painted_later": [],
+  "concept": "",
+  "glb_bytes": 53768
+ },
+ "hair_receding_male": {
+  "id": "hair_receding_male",
+  "name": "Receding",
+  "category": "hair",
+  "family": "hair",
+  "tris": 1610,
+  "budget": 2000,
+  "gpu_verts": 1106,
+  "zones": 1,
+  "draw_calls": 1,
+  "open_edges": 0,
+  "sliver_tris": 0,
+  "size": [
+   0.172,
+   0.163,
+   0.181
+  ],
+  "min": [
+   -0.086,
+   -0.059,
+   1.54
+  ],
+  "max": [
+   0.086,
+   0.104,
+   1.721
+  ],
+  "anchors": {},
+  "set": "hair_male",
+  "painted_later": [],
+  "concept": "",
+  "glb_bytes": 51064
+ },
+ "hair_short_swept_male": {
+  "id": "hair_short_swept_male",
+  "name": "Short swept",
+  "category": "hair",
+  "family": "hair",
+  "tris": 1687,
+  "budget": 2000,
+  "gpu_verts": 1244,
+  "zones": 1,
+  "draw_calls": 1,
+  "open_edges": 0,
+  "sliver_tris": 0,
+  "size": [
+   0.173,
+   0.192,
+   0.188
+  ],
+  "min": [
+   -0.085,
+   -0.088,
+   1.54
+  ],
+  "max": [
+   0.087,
+   0.104,
+   1.728
+  ],
+  "anchors": {},
+  "set": "hair_male",
+  "painted_later": [],
+  "concept": "",
+  "glb_bytes": 56508
+ },
+ "hair_shoulder_male": {
+  "id": "hair_shoulder_male",
+  "name": "Shoulder length",
+  "category": "hair",
+  "family": "hair",
+  "tris": 2592,
+  "budget": 3500,
+  "gpu_verts": 2100,
+  "zones": 1,
+  "draw_calls": 1,
+  "open_edges": 0,
+  "sliver_tris": 0,
+  "size": [
+   0.215,
+   0.195,
+   0.245
+  ],
+  "min": [
+   -0.105,
+   -0.073,
+   1.476
+  ],
+  "max": [
+   0.11,
+   0.123,
+   1.721
+  ],
+  "anchors": {},
+  "set": "hair_male",
+  "painted_later": [],
+  "concept": "",
+  "glb_bytes": 92748
+ },
+ "hair_side_braid_female": {
+  "id": "hair_side_braid_female",
+  "name": "Side braid",
+  "category": "hair",
+  "family": "hair",
+  "tris": 1479,
+  "budget": 3500,
+  "gpu_verts": 1076,
+  "zones": 2,
+  "draw_calls": 1,
+  "open_edges": 0,
+  "sliver_tris": 0,
+  "size": [
+   0.204,
+   0.23,
+   0.411
+  ],
+  "min": [
+   -0.1,
+   -0.139,
+   1.267
+  ],
+  "max": [
+   0.104,
+   0.091,
+   1.678
+  ],
+  "anchors": {},
+  "set": "hair_female",
+  "painted_later": [],
+  "concept": "",
+  "glb_bytes": 49212
+ },
+ "hair_side_part_male": {
+  "id": "hair_side_part_male",
+  "name": "Side part",
+  "category": "hair",
+  "family": "hair",
+  "tris": 1609,
+  "budget": 2000,
+  "gpu_verts": 1134,
+  "zones": 1,
+  "draw_calls": 1,
+  "open_edges": 0,
+  "sliver_tris": 0,
+  "size": [
+   0.175,
+   0.177,
+   0.185
+  ],
+  "min": [
+   -0.088,
+   -0.072,
+   1.54
+  ],
+  "max": [
+   0.087,
+   0.105,
+   1.725
+  ],
+  "anchors": {},
+  "set": "hair_male",
+  "painted_later": [],
+  "concept": "",
+  "glb_bytes": 52072
+ },
+ "hair_straight_female": {
+  "id": "hair_straight_female",
+  "name": "Long and straight",
+  "category": "hair",
+  "family": "hair",
+  "tris": 2628,
+  "budget": 3500,
+  "gpu_verts": 2111,
+  "zones": 1,
+  "draw_calls": 1,
+  "open_edges": 0,
+  "sliver_tris": 0,
+  "size": [
+   0.252,
+   0.2,
+   0.331
+  ],
+  "min": [
+   -0.12,
+   -0.088,
+   1.347
+  ],
+  "max": [
+   0.132,
+   0.113,
+   1.678
+  ],
+  "anchors": {},
+  "set": "hair_female",
+  "painted_later": [],
+  "concept": "",
+  "glb_bytes": 93368
+ },
+ "hair_swept_back_male": {
+  "id": "hair_swept_back_male",
+  "name": "Swept back",
+  "category": "hair",
+  "family": "hair",
+  "tris": 1677,
+  "budget": 2000,
+  "gpu_verts": 1187,
+  "zones": 1,
+  "draw_calls": 1,
+  "open_edges": 0,
+  "sliver_tris": 0,
+  "size": [
+   0.166,
+   0.176,
+   0.194
+  ],
+  "min": [
+   -0.083,
+   -0.071,
+   1.533
+  ],
+  "max": [
+   0.083,
+   0.105,
+   1.728
+  ],
+  "anchors": {},
+  "set": "hair_male",
+  "painted_later": [],
+  "concept": "",
+  "glb_bytes": 54392
+ },
+ "hair_tied_back_male": {
+  "id": "hair_tied_back_male",
+  "name": "Low ponytail",
+  "category": "hair",
+  "family": "hair",
+  "tris": 1857,
+  "budget": 3500,
+  "gpu_verts": 1320,
+  "zones": 2,
+  "draw_calls": 1,
+  "open_edges": 0,
+  "sliver_tris": 0,
+  "size": [
+   0.166,
+   0.235,
+   0.236
+  ],
+  "min": [
+   -0.083,
+   -0.071,
+   1.475
+  ],
+  "max": [
+   0.083,
+   0.165,
+   1.711
+  ],
+  "anchors": {},
+  "set": "hair_male",
+  "painted_later": [],
+  "concept": "",
+  "glb_bytes": 60260
+ },
+ "hair_topknot_male": {
+  "id": "hair_topknot_male",
+  "name": "Shaved sides, topknot",
+  "category": "hair",
+  "family": "hair",
+  "tris": 1559,
+  "budget": 3500,
+  "gpu_verts": 996,
+  "zones": 2,
+  "draw_calls": 1,
+  "open_edges": 0,
+  "sliver_tris": 0,
+  "size": [
+   0.166,
+   0.17,
+   0.216
+  ],
+  "min": [
+   -0.083,
+   -0.071,
+   1.546
+  ],
+  "max": [
+   0.083,
+   0.099,
+   1.762
+  ],
+  "anchors": {},
+  "set": "hair_male",
+  "painted_later": [],
+  "concept": "",
+  "glb_bytes": 46804
+ },
+ "hair_tousled_male": {
+  "id": "hair_tousled_male",
+  "name": "Tousled layers",
+  "category": "hair",
+  "family": "hair",
+  "tris": 1733,
+  "budget": 2000,
+  "gpu_verts": 1381,
+  "zones": 1,
+  "draw_calls": 1,
+  "open_edges": 0,
+  "sliver_tris": 0,
+  "size": [
+   0.18,
+   0.205,
+   0.212
+  ],
+  "min": [
+   -0.087,
+   -0.094,
+   1.528
+  ],
+  "max": [
+   0.093,
+   0.111,
+   1.74
+  ],
+  "anchors": {},
+  "set": "hair_male",
+  "painted_later": [],
+  "concept": "",
+  "glb_bytes": 61708
+ },
+ "hair_twin_braids_female": {
+  "id": "hair_twin_braids_female",
+  "name": "Twin braids",
+  "category": "hair",
+  "family": "hair",
+  "tris": 2024,
+  "budget": 3500,
+  "gpu_verts": 1602,
+  "zones": 2,
+  "draw_calls": 1,
+  "open_edges": 0,
+  "sliver_tris": 0,
+  "size": [
+   0.206,
+   0.218,
+   0.409
+  ],
+  "min": [
+   -0.107,
+   -0.129,
+   1.267
+  ],
+  "max": [
+   0.099,
+   0.089,
+   1.676
+  ],
+  "anchors": {},
+  "set": "hair_female",
+  "painted_later": [],
+  "concept": "",
+  "glb_bytes": 71424
+ },
+ "hair_waves_female": {
+  "id": "hair_waves_female",
+  "name": "Long waves",
+  "category": "hair",
+  "family": "hair",
+  "tris": 2666,
+  "budget": 3500,
+  "gpu_verts": 2186,
+  "zones": 1,
+  "draw_calls": 1,
+  "open_edges": 0,
+  "sliver_tris": 0,
+  "size": [
+   0.231,
+   0.2,
+   0.29
+  ],
+  "min": [
+   -0.125,
+   -0.088,
+   1.393
+  ],
+  "max": [
+   0.106,
+   0.112,
+   1.683
+  ],
+  "anchors": {},
+  "set": "hair_female",
+  "painted_later": [],
+  "concept": "",
+  "glb_bytes": 96280
  },
  "hollowglass_battleaxe": {
   "id": "hollowglass_battleaxe",
@@ -3496,7 +4717,7 @@
   "family": "iron",
   "tris": 1504,
   "budget": 2500,
-  "gpu_verts": 1564,
+  "gpu_verts": 1573,
   "zones": 2,
   "draw_calls": 1,
   "open_edges": 0,
@@ -3520,7 +4741,7 @@
   "set": "iron_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 110000
+  "glb_bytes": 110448
  },
  "iron_mace": {
   "id": "iron_mace",
@@ -3769,7 +4990,7 @@
   "family": "iron",
   "tris": 1486,
   "budget": 3500,
-  "gpu_verts": 1654,
+  "gpu_verts": 1658,
   "zones": 3,
   "draw_calls": 1,
   "open_edges": 0,
@@ -3793,7 +5014,7 @@
   "set": "iron_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 114700
+  "glb_bytes": 114924
  },
  "iron_torso_male": {
   "id": "iron_torso_male",
