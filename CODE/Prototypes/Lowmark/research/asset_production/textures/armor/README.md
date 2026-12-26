@@ -4,6 +4,15 @@ METHOD2 painting for the benchmark sets. 26 December 2026. **Steel, all five pie
 
 Pictures: [man](../review/steel_r3_male.jpg) and [woman](../review/steel_r3_female.jpg) (paint only, Landing, storm, close views; made with the reviewer's `lit.mjs`, reflection without sun), [casting at 3.84 s and 2.4 s](../review/steel_r3_cast.jpg) (man above, woman below), [the final body armor in motion](../review/steel_r4_motion.jpg), [cheap fallback](../review/steel_r2_fallback.jpg).
 
+## Stillwater Serpent: answers to the review of c1eafae
+
+[Pictures](../review/serpent_r4.jpg). The legs passed.
+
+- **Gloves**: cooler, darker brown, a sewn seam round thumb and little finger, creases at the wrist and thumb.
+- **Boots**: moved to the approved model d74bd22.
+- **Square patches on the woman's pale band**: her band tucks under the teal wrap, and the tucked triangles had almost no texture space, though a sliver of them shows. The band now keeps full density (`KEEP`) and its baked shadow is softer. Painted on bc22f58; it moves to her corrected model when that passes. The same settings will be used on the man.
+- **Upper mantle scales**: deeper teal, weaker streak.
+
 ## Stillwater Serpent: hands, legs and the woman's body armor (awaiting review)
 
 Built on commit bc22f58. [Pictures](../review/serpent_r3.jpg): woman above, man below, in neutral, Landing and storm light, then close up. **In the man's pictures the body armor is still the modeler's plain colors; its shape is not passed yet.** The boots are on the old model (bc90068).
