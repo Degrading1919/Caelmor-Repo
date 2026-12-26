@@ -1,17 +1,17 @@
 # Stillwater Serpent benchmark: untextured geometry
 
-26 December 2026. Second version, reworked after the first independent review (`../review/SERPENT_GEOMETRY.md`). Waiting for its recheck. Not approved, and not in the game.
+26 December 2026. Third version, after the second independent review (`../review/SERPENT_GEOMETRY_R2.md`). Waiting for its recheck. Not approved, and not in the game.
 Built by [serpent.py](serpent.py) with [hide.py](../tools/hide.py). Models: `../glb/stillwaterserpent_<head|torso|hands|legs|feet>_<male|female>.glb`.
 Picture: [both bodies and black outlines](serpent_geometry.jpg). Brief: [02_STILLWATER_SERPENT.md](../briefs/02_STILLWATER_SERPENT.md).
 
 | Piece | Triangles, male / female | GPU vertices | Where they went |
 |---|---|---|---|
 | head | 944 / 944 | 656 / 656 | Pointed hood with a rolled pale edge, a dark lining and a wrapped seam at the back |
-| torso | 6,630 / 6,458 | 6,150 / 6,095 | Two rows of separate scales over a soft under-mantle, neck folds, wrapped vest, shirt and sleeves |
-| hands | 4,072 / 4,070 | 3,402 / 3,539 | Wrapped bracer with crossed flat straps, scale layers, glove and hand guard |
-| legs | 4,580 / 4,580 | 3,951 / 3,941 | Belt and buckle, wrapped skirt, side scale tiers, hanging straps, trousers with a finished cuff |
-| feet | 3,534 / 3,534 | 2,870 / 2,866 | Leather shoe with toe and vamp, sole, wrapped shaft with a flat strap and pale edges |
-| Whole set | 19,760 / 19,586 | 17,029 / 17,097 | |
+| torso | 6,484 / 6,394 | 5,800 / 5,806 | Two rows of separate scales over a soft under-mantle, neck folds, wrapped vest, shirt and sleeves |
+| hands | 4,456 / 4,454 | 3,731 / 3,785 | Wrapped bracer with crossed flat straps, scale layers, glove and hand guard |
+| legs | 4,580 / 4,580 | 3,952 / 3,942 | Belt and buckle, wrapped skirt, side scale tiers, hanging straps, trousers with a finished cuff |
+| feet | 3,534 / 3,534 | 2,812 / 2,808 | Leather shoe with toe and vamp, sole, wrapped shaft with a flat strap and pale edges |
+| Whole set | 19,998 / 19,906 | 16,951 / 16,997 | |
 
 One mesh and one material per piece. The colors are placeholders for the painted textures.
 
@@ -21,13 +21,25 @@ The brief estimated 10,500 to 14,100 triangles for the set. Torso, hands and fee
 - Hands: the crossed straps and scale layers are modeled.
 - Feet: the shoe, sole, wrapped shaft, strap and two rims are separate shapes.
 
-The first version measured close to Steel in the speed test (`../../integration/BENCHMARK_TESTS.md`). This version is slightly larger and has not been measured.
+The second version (19,760 / 19,586 triangles) passed the movement and speed tests (`../../integration/BENCHMARK_TESTS.md`). This one is nearly the same size and has not been measured again.
 
-## Changes after the review
+## Changes after the second review
+| Point | Change |
+|---|---|
+| 1 | The pale panel is one band across the chest, with two teal panels above and one below. It goes on round the back as a pale band and narrows under the arm |
+| 2 | Man's armhole: the shirt now lies under the panels at the arm, as on the woman |
+| 3 | Bracer: the last scale ends in one clean edge above the pale rim, and the straps lie down at the back of the arm |
+| 4 | The hanging straps lie a little higher at the back, so the hem no longer cuts them |
+| 5 | The neck folds gather behind the brooch, and the scales beside it have no loose underside |
+| 6 | Run at 0.88 s: the shirt and sleeve sit lower at the top and back of the shoulder, under the mantle |
+| 7 | Casting: scales and the soft layer below them now use the same mix of chest, shoulder and arm, led by the chest in front |
+| Boots | The shoe goes in under a whole ankle rim, and the upper stays inside the sole, which shows as one line. Same parts, order and triangle count as before |
+
+## Changes after the first review
 | Point | Change |
 |---|---|
 | 1 | Front scales sweep out from the brooch to the shoulders, are shorter in the middle and have softer points. The scale beside the brooch has a whole rim |
-| 2 | Chest: broad, flat, tapering panels, with one lapped edge each. The pale one swells and narrows |
+| 2 | Chest: flat, tapering panels, with one lapped edge each (changed again above) |
 | 3 | The sleeve now shares its first edge with the shirt. The torn pieces were shirt left under the sleeve |
 | 4 | Ties are flat straps, about 1.5 to 2 cm wide, laid on whatever is beneath them |
 | 5, 6 | The pale wrist rim is the turned end of the bracer, and the hand guard comes out from under it |
@@ -44,13 +56,13 @@ Skin is found in 11 runs, all at the neck against the shirt collar: 2 to 7 mm in
 No skin was seen in the close views looked at.
 
 Looked at on both bodies, most on this build and the rest on the few builds before it: standing, run, walk, bow draw, crossbow, casting, chop, mining, one-handed and two-handed swings, fall, overhead, kneel, bend, twist, and head turned, down and back.
-Each piece was also looked at worn alone. The crouch was not looked at again.
+Each piece was also looked at worn alone. The crouch was looked at from the front only.
 
 ## Known faults
-- Layers still cross in many movements, by up to 34 mm: neighboring mantle scales, the vest at the belt and the sleeve against the vest. In casting and the one-handed swing a front scale edge can look cut.
-- Run, from the front: the raised thigh parts the skirt at the front, and the strap over it shows a cut edge at 0.1 s.
-- Man, run from behind: a shoulder scale shows a jagged edge beside the raised arm at 0.88 s.
-- Strap edges are slightly uneven where they cross. Close-up only.
-- The ankle rim dips into the shoe at the front. Close-up only.
-- Skirt and trousers overlap at the gap between the panels, which shows dark cloth.
-- Not checked: the mantle at 96 px in gray. The steps between the rows are only slightly deeper than before.
+- Layers still cross in many movements, by up to 35 mm: neighboring mantle scales, the vest at the belt and the side scales against the shirt.
+- In casting at 2.4 s the bracer cuts into the vest, which shows a pale fringe above the belt. The arm passes through the body there.
+- Run, from the front: the raised thigh parts the skirt, and the strap over it shows a cut edge at 0.1 s. The reviewer accepted this.
+- Some scale tips and strap edges are slightly uneven. Close-up only.
+- Small gap between the vamp and the toe on the sides of the shoe, seen from straight ahead.
+- Worn without the belt, the man's vest hem shows two small notches at the back.
+- Not checked: the mantle at 96 px in gray.

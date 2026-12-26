@@ -34,10 +34,10 @@ class Hull:
         return s.frame((s.w(h) + o) * math.copysign(abs(x) ** q, x), d * math.copysign(abs(y) ** q, y), h)
 
 def plate(it, S, a0, a1, top, bot, cols=(.25, .5, .75), rows=(.33, .67), off=0., rim='tblr', rw=.009, rise=.0028, bev=.0024, th=.0055, lip=.018, relief=None,
-          bind=None, role='metal', fill=None, center=False, both=True, bevel='', taper=None, fade=None, inside=False, keep=False, name='plate', smooth=38, tone=0., rim_tone=.10, edges='tblr', **k):
+          bind=None, role='metal', fill=None, center=False, both=True, bevel='', taper=None, fade=None, inside=False, keep=False, name='plate', smooth=38, tone=0., rim_tone=.10, edges='tblr', back=None, **k):
     """Outline: a runs a0(t)..a1(t), height runs top(s)..bot(s). center: draw the left half from a = a0 and mirror it into one piece.
     rim: sides with a raised border. edges: sides that get thickness (leave out sides hidden under another plate). fill: (role, options) for the field inside the rim.
-    bevel: sides with a small plain chamfer. taper(u): rim width along an edge as a share of rw. fade(s, t): rim height as a share of rise. inside: also close the hidden side."""
+    bevel: sides with a small plain chamfer. taper(u): rim width along an edge as a share of rw. fade(s, t): rim height as a share of rise. inside: also close the hidden side. back: (role, options) for the strip behind the edges."""
     c = lambda q: q if callable(q) else (lambda _: q); a0, a1, top, bot, off = c(a0), c(a1), c(top), c(bot), off if callable(off) else (lambda s, t, o=off: o)
     if center: rim, edges, bevel = rim.replace('l', ''), edges.replace('l', ''), bevel.replace('l', '')
     P = lambda s, t: S(mix(a0(t), a1(t), s), mix(top(s), bot(s), t), off(s, t))
@@ -66,7 +66,7 @@ def plate(it, S, a0, a1, top, bot, cols=(.25, .5, .75), rows=(.33, .67), off=0.,
             f = [I(i, j), I(i + 1, j), I(i + 1, j + 1), I(i, j + 1)]; f = f if sg > 0 else f[::-1]; a = (R[i][2] > 0 and R[i + 1][2] > 0) or (C[j][2] > 0 and C[j + 1][2] > 0); steep = not a and any(R[x][2] > 0 or C[y][2] > 0 for x in (i, i + 1) for y in (j, j + 1))
             if fill and not a and not steep: Ff.append(f); Tf.append(tone)
             else: F.append(f); T.append(tone + (rim_tone if a else -.05 if steep else 0))
-    B = []                     # thickness: the border folds in, then a strip of the inner side
+    Fb = []; Tb = []; B = []                     # thickness: the border folds in, then a strip of the inner side
     if 't' in edges: B.append([(0, j) for j in range(m)])
     if 'b' in edges: B.append([(n - 1, j) for j in range(m)][::-1])
     if 'l' in edges: B.append([(i, 0) for i in range(n)][::-1])
@@ -82,12 +82,12 @@ def plate(it, S, a0, a1, top, bot, cols=(.25, .5, .75), rows=(.33, .67), off=0.,
     for L in B:
         for a, b in zip(L, L[1:]):
             q = [I(*a), I(*b), inner(b), inner(a)]; F.append(q if sg > 0 else q[::-1]); T.append(.16)
-            if lip and not inside: q = [inner(a), inner(b), deep(b), deep(a)]; F.append(q if sg > 0 else q[::-1]); T.append(-.35)
+            if lip and not inside: q = [inner(a), inner(b), deep(b), deep(a)]; (Fb if back else F).append(q if sg > 0 else q[::-1]); (Tb if back else T).append(-.08 if back else -.35)
     if inside:
         A = [i for i, r in enumerate(R) if r[0] == 'm' or r[1] == 0]; D = [j for j, q in enumerate(C) if q[0] == 'm' or q[1] == 0]
         for i, i2 in zip(A, A[1:]):
             for j, j2 in zip(D, D[1:]): q = [inner((i, j)), inner((i, j2)), inner((i2, j2)), inner((i2, j))]; F.append(q if sg > 0 else q[::-1]); T.append(-.4)
-    sheets = [(F, T, role, k)] + ([(Ff, Tf, fill[0], {**k, **fill[1]})] if fill else []); r = []
+    sheets = [(F, T, role, k)] + ([(Ff, Tf, fill[0], {**k, **fill[1]})] if fill else []) + ([(Fb, Tb, back[0], {**k, **back[1]})] if back else []); r = []
     for f, t, ro, kk in sheets:
         if not f: continue
         if center: v2, f2 = wear.whole(v, f); t2 = t * 2; bo = False
