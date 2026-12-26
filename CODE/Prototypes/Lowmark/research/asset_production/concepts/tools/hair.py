@@ -55,10 +55,10 @@ class Head:
         for a, b in zip(R, R[1:]):
             for i in range(7): bm.faces.new((a[i], a[(i + 1) % 7], b[(i + 1) % 7], b[i]))
         bm.faces.new(R[0][::-1]); bm.faces.new(R[-1]); return finish(bm, 'lock', m or s.m, 62)
-    def fan(s, A, B, n, w, t, jit=(3, 3, 2), **k):
+    def fan(s, A, B, n, w, t, jit=(3, 3, 2), vary=None, **k):
         """n locks morphing from control list A to control list B."""
         for i in range(n):
-            f = i / max(1, n - 1); j = [s.R.uniform(-1, 1) for _ in range(3)]; q = s.R.uniform(.88, 1.12)
+            f = i / max(1, n - 1); j = [s.R.uniform(-1, 1) for _ in range(3)]; q = s.R.uniform(.88, 1.12) * (vary[i % len(vary)] if vary else 1)
             s.strand([tuple(a + (b - a) * f + jj * d * (c / max(1, len(A) - 1)) for a, b, jj, d in zip(p, p2, j, jit)) for c, (p, p2) in enumerate(zip(A, B))], w * q, t * q, **k)
     def both(s, A, B, n, w, t, **k):
         s.fan(A, B, n, w, t, **k); s.fan([(-a[0], *a[1:]) for a in A], [(-a[0], *a[1:]) for a in B], n, w, t, **k)
@@ -117,6 +117,17 @@ class Head:
     def w(s, x, y, d): return Vector((x / 100, s.C.y + y / 100, s.b.H - d / 100))     # cm from the head axis and below the crown
 
 # --- shared builders -------------------------------------------------------
+UNEVEN = (.8, 1.25, .7, 1.4, .95, 1.15, .75)
+def crown_over(h, off=8, n=5, w=2.3, t=1.0, front=62, low=22, spread=58):
+    """Broad locks from under the front sweep, over the crown and down the back, so no gap shows from behind."""
+    for i in range(n):
+        x = .8 * (-1 + 2 * i / (n - 1)) + h.R.uniform(-.06, .06); a = 180 - x * spread; P = [h.at((x * 80, front, -4))[0]]
+        for y, z in ((-.40, 1.), (.05, 1.), (.55, 1.)): d = Vector((x * .62, y, z)).normalized(); q = h.T.ray_cast(h.C + d * .22, -d)[0]; P.append(q + d * (off + 3) / 1000)
+        P += [h.at((a, 34, off + 1))[0], h.at((a - 7 * (1 if i % 2 else -1), low + h.R.uniform(-8, 8), off - 1))[0]]; h.strand(P, w * h.R.uniform(.85, 1.2), t, seg=18, root=.6, tip=3.5, world=True, crown=True)
+def back_leads(h, end, off=15, w=3.0, t=1.15, L=((148, 164, 0), (216, 202, -8), (180, 186, 10))):
+    """Three broad locks lying over the back, each leaning and ending differently."""
+    for i, (a, b, d) in enumerate(L):
+        o = off + 3 * (i == 2); h.strand([(a, 84, 4), (a, 64, 6 + o * .45), ((a * 2 + b) / 3, 40, o), (a + (b - a) * .3, 4, o + 4), (b, end * .45, o + 5), (b + (a - b) * .35, end * .78 + d * .4, o + 4), (b, end + d, off - 3)], w, t, seg=26, root=.5, tip=3.2)
 def back_short(h, w=1.7, t=.9, off=6, n=11, low=-50):
     """Layered back and sides that stop at the nape."""
     h.fan([(70, 34, off + 2), (92, 20, off + 4), (108, 8, off)], [(290, 34, off + 2), (268, 20, off + 4), (252, 8, off)], 2, w, t)
@@ -124,6 +135,7 @@ def back_short(h, w=1.7, t=.9, off=6, n=11, low=-50):
         for i in range(n - k):
             f = (i + .5) / (n - k); a = 92 + 176 * f; c = 1 if (i + r) % 3 else -1; q = h.R.uniform(-6, 6); far = 116 + 128 * f; j = h.R.uniform(.9, 1.15)
             h.strand([(180 + (a - 180) * (.75 if r == 0 else .95), e0, off - 1), (a, e1 + q, off + 3), ((a + far) / 2 + 3 * c, e2 + q, off + 4), (far + 9 * c, max(low - 4, e3 + q), off - 1)], w * 1.12 * j, t * .95, seg=16, root=.6, tip=3.)
+    crown_over(h, off + 8, low=2)
     return
     for e, k in ((62, 0), (36, 1), (8, 2)): h.fan([(84 if e > 10 else 116, e, off), (96 if e > 10 else 122, e - 22, off + 3), (104 if e > 10 else 128, max(low, e - 44), off - 2)], [(276 if e > 10 else 244, e, off), (264 if e > 10 else 238, e - 22, off + 3), (256 if e > 10 else 232, max(low, e - 44), off - 2)], n - k, w, t)
 def long_back(h, end, n=11, w=1.9, t=1.0, off=8, spread=78, wave=0., rows=2):
@@ -131,7 +143,8 @@ def long_back(h, end, n=11, w=1.9, t=1.0, off=8, spread=78, wave=0., rows=2):
     for r in range(rows):
         a = 180 - spread + r * 9; o = off + 7 * r
         P = lambda q: [(180 + (q - 180) * .8, 58, o), (q, 16, o + 4), (180 + (q - 180) * (.98 + wave * .05), -34, o + 5), (180 + (q - 180) * (.90 - wave * .06), end * .55 - 20, o + 6), (180 + (q - 180) * (.80 + wave * .05), end + 12 * r, o)]
-        h.fan(P(a), P(360 - a), n - r, w, t, seg=20, tip=5., jit=(3, 3, 2))
+        h.fan(P(a), P(360 - a), n - r, w, t, seg=20, tip=4., jit=(4, 5, 3), vary=UNEVEN[r:] + UNEVEN[:r])
+    back_leads(h, end + 4, off + 7 * rows, w * 1.5, t * 1.05)
 def side_front(h, end, az=62, w=1.7, t=1.0, off=10, n=3, part=0, wave=0):
     """Locks framing the face from a parting."""
     A = [(part + 3, 42, 0), (part + 12, 58, off + 1), (az - 14, 44, off + 5), (az + 4, 14, off + 6), (az + 6 + wave, end * .5, off + 5), (az + 8, end, off)]; B = [(part + 8, 80, off - 2), (part + 40, 74, off + 2), (az + 14, 48, off + 4), (az + 30, 12, off + 9), (az + 28 + wave, end * .5, off + 8), (az + 18, end - 4, off)]
@@ -159,7 +172,7 @@ def tousled(h):
     for a, e, d in ((-20, 74, 34), (25, 80, 40), (80, 70, 34), (140, 72, 30), (200, 74, -30), (-70, 66, -26)): h.strand([(a, e, 10), (a + d * .5, e - 16, 21), (a + d * .9, e - 32, 22), (a + d * 1.2, e - 48, 16)], 1.8, 1.0)
     h.both([(58, 34, 9), (72, 12, 14), (76, -12, 8)], [(80, 32, 9), (92, 10, 18), (100, -14, 16)], 3, 1.5, .9)
 def side_part(h): h.cap(6); back_short(h, 1.6, .75, 5, low=-46); h.fan([(38, 58, 6), (10, 62, 16), (-26, 46, 15), (-54, 24, 6)], [(60, 74, 6), (-60, 80, 14), (-78, 44, 13), (-92, 16, 6)], 8, 1.9, .95, seg=16); h.fan([(38, 58, 6), (52, 42, 11), (66, 20, 6)], [(66, 76, 6), (84, 46, 12), (98, 16, 7)], 5, 1.7, .8)
-def swept_back(h, end=-52, w=1.8): h.cap(6, top=2); h.fan([(100, 62, 6), (122, 20, 9), (148, end, 4)], [(260, 62, 6), (238, 20, 9), (212, end, 4)], 9, 1.8, .9, seg=16, tip=3.); h.fan([(-58, 26, 2), (-66, 44, 13), (-100, 48, 13), (-140, 10, 9), (-152, end, 4)], [(58, 26, 2), (66, 44, 13), (100, 48, 13), (140, 10, 9), (152, end, 4)], 2, w, .9); [h.fan([(-a, e, 1), (-a * 1.1, 66, o), (-180 + b, 60, o), (-180 + b * .8, 10, 9), (-180 + b * .7, end, 4)], [(a, e, 1), (a * 1.1, 66, o), (180 - b, 60, o), (180 - b * .8, 10, 9), (180 - b * .7, end, 4)], n, w, 1., seg=20, tip=3) if False else [h.strand([(x, h.line(x) + 1, 1), (x * 1.25, 62, o), (x * 1.9 if abs(x) < 60 else x * 1.5, 56 if abs(x) > 20 else 84, o), ((180 - abs(x) * .9) * (1 if x >= 0 else -1), 14, 9), ((180 - abs(x) * .75) * (1 if x >= 0 else -1), end, 4)], w, 1., seg=20, tip=3) for x in [(-a + 2 * a * i / (n - 1)) for i in range(n)] if abs(x) > 3] for a, e, b, o, n in ((52, 30, 40, 15, 8),)]; h.both([(74, 14, 2), (96, 18, 9), (124, 0, 9), (140, end + 4, 4)], [(66, 22, 2), (92, 34, 11), (128, 16, 10), (152, end, 4)], 4, 1.6, .8)
+def swept_back(h, end=-52, w=1.8): h.cap(6, top=2); crown_over(h, 16, 5, 2.4, 1., 62, 8, 44); h.fan([(100, 62, 6), (122, 20, 9), (148, end, 4)], [(260, 62, 6), (238, 20, 9), (212, end, 4)], 9, 1.8, .9, seg=16, tip=3.); h.fan([(-58, 26, 2), (-66, 44, 13), (-100, 48, 13), (-140, 10, 9), (-152, end, 4)], [(58, 26, 2), (66, 44, 13), (100, 48, 13), (140, 10, 9), (152, end, 4)], 2, w, .9); [h.fan([(-a, e, 1), (-a * 1.1, 66, o), (-180 + b, 60, o), (-180 + b * .8, 10, 9), (-180 + b * .7, end, 4)], [(a, e, 1), (a * 1.1, 66, o), (180 - b, 60, o), (180 - b * .8, 10, 9), (180 - b * .7, end, 4)], n, w, 1., seg=20, tip=3) if False else [h.strand([(x, h.line(x) + 1, 1), (x * 1.25, 62, o), (x * 1.9 if abs(x) < 60 else x * 1.5, 56 if abs(x) > 20 else 84, o), ((180 - abs(x) * .9) * (1 if x >= 0 else -1), 14, 9), ((180 - abs(x) * .75) * (1 if x >= 0 else -1), end, 4)], w, 1., seg=20, tip=3) for x in [(-a + 2 * a * i / (n - 1)) for i in range(n)] if abs(x) > 3] for a, e, b, o, n in ((52, 30, 40, 15, 8),)]; h.both([(74, 14, 2), (96, 18, 9), (124, 0, 9), (140, end + 4, 4)], [(66, 22, 2), (92, 34, 11), (128, 16, 10), (152, end, 4)], 4, 1.6, .8)
 def bowl(h): h.cap(9, top=3); h.fan([(0, 88, 6), (-75, 60, 15), (-76, 30, 16), (-76, 8, 11)], [(0, 88, 6), (75, 60, 15), (76, 30, 16), (76, 8, 11)], 12, 1.75, .8, tip=6); h.fan([(90, 80, 6), (86, 54, 15), (86, 20, 17), (88, 0, 12)], [(270, 80, 6), (274, 54, 15), (274, 20, 17), (272, 0, 12)], 14, 1.9, .8, tip=6); h.fan([(112, 34, 5), (118, 4, 9), (122, -20, 8), (126, -46, 3)], [(248, 34, 5), (242, 4, 9), (238, -20, 8), (234, -46, 3)], 10, 1.6, .7, seg=14, tip=3.)
 def curly(h): h.cap(9, top=5); h.curls(74, .95, 15, off=11)
 def coiled(h): h.cap(9, top=3); h.coils(170, .0125, off=6)
@@ -183,9 +196,9 @@ def low_bun(h):
     for x in range(-5, 6): a = x * 15; h.strand([(20 + (a - 20) * .9, h.line(a) + (3 if abs(a) > 30 else 6), 2), (a * 1.2 + 10, 64, 11), ((180 - abs(a) * .8) * (1 if a >= 0 else -1), 56, 14), (180 - a * .28, 6, 9), (180 - a * .10, -26, 8)], 1.9, .95, seg=20, tip=5) if abs(a) > 7 else None
     h.both([(76, 14, 2), (100, 16, 11), (138, -4, 12), (170, -26, 9)], [(66, 24, 2), (96, 38, 13), (140, 18, 13), (172, -20, 9)], 4, 1.7, .9, tip=5)
     h.fan([(24, 72, 6), (-2, 62, 20), (-34, 42, 20), (-56, 12, 13), (-54, -18, 15), (-60, -44, 10)], [(20, 66, 6), (-12, 56, 20), (-46, 34, 18), (-70, 10, 13), (-88, 0, 12), (-120, -8, 9)], 4, 1.6, .9, seg=22, tip=3.4); h.strand([(-50, 14, 14), (-50, -16, 20), (-58, -44, 13), (-50, -64, 18), (-56, -78, 14)], .8, .6, seg=18)
-def bob(h): h.cap(9, top=3); h.strand([(180, 84, 7), (180, 52, 13), (180, 14, 15), (180, -20, 15), (180, -46, 9)], 2.3, 1., seg=18, tip=5); h.both([(8, 82, 7), (52, 56, 17), (70, 20, 19), (74, -20, 17), (62, -52, 13)], [(170, 82, 7), (158, 52, 15), (156, 14, 17), (154, -20, 17), (152, -48, 10)], 9, 2.0, 1.0, seg=18, tip=5); h.fan([(8, 78, 8), (-24, 58, 18), (-46, 32, 16), (-60, 6, 12)], [(4, 72, 8), (-14, 50, 16), (-32, 34, 14), (-50, 14, 10)], 3, 1.6, .8)
+def bob(h): h.cap(9, top=3); h.strand([(180, 84, 7), (180, 52, 13), (180, 14, 15), (180, -20, 15), (180, -46, 9)], 2.3, 1., seg=18, tip=5); h.both([(8, 82, 7), (52, 56, 17), (70, 20, 19), (74, -20, 17), (62, -52, 13)], [(170, 82, 7), (158, 52, 15), (156, 14, 17), (154, -20, 17), (152, -48, 10)], 9, 2.0, 1.0, seg=18, tip=4, vary=UNEVEN); back_leads(h, -50, 18, 2.9, 1.05); h.fan([(8, 78, 8), (-24, 58, 18), (-46, 32, 16), (-60, 6, 12)], [(4, 72, 8), (-14, 50, 16), (-32, 34, 14), (-50, 14, 10)], 3, 1.6, .8)
 def fringe_bob(h): bob_sides(h); h.fan([(-6, 84, 7), (-40, 58, 18), (-42, 36, 16), (-44, 16, 9)], [(6, 84, 7), (40, 58, 18), (42, 36, 16), (44, 16, 9)], 8, 1.5, .75, tip=6)
-def bob_sides(h): h.cap(9, top=3); h.strand([(180, 84, 7), (180, 52, 13), (180, 14, 15), (180, -24, 15), (180, -58, 9)], 2.3, .9, seg=18, tip=6); h.both([(12, 84, 7), (60, 56, 17), (68, 20, 18), (70, -24, 15), (64, -62, 10)], [(172, 84, 7), (160, 52, 15), (156, 14, 17), (154, -24, 17), (152, -60, 10)], 10, 1.9, .9, seg=18, tip=6)
+def bob_sides(h): h.cap(9, top=3); h.strand([(180, 84, 7), (180, 52, 13), (180, 14, 15), (180, -24, 15), (180, -58, 9)], 2.3, .9, seg=18, tip=6); h.both([(12, 84, 7), (60, 56, 17), (68, 20, 18), (70, -24, 15), (64, -62, 10)], [(172, 84, 7), (160, 52, 15), (156, 14, 17), (154, -24, 17), (152, -60, 10)], 10, 1.9, .9, seg=18, tip=4, vary=UNEVEN); back_leads(h, -62, 18, 2.8, 1., ((144, 160, -4), (216, 204, 0), (182, 178, 5)))
 def f_medium(h): h.cap(8, top=3); long_back(h, -76, 11, 1.9, 1.05, 8, 86, 1); side_front(h, -58, 64, 1.8, 1.0, 12, 4, -14, 6)
 def waves(h):
     shoulder(h, -118, 1)

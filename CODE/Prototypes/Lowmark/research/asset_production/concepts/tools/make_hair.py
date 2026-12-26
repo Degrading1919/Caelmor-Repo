@@ -9,7 +9,7 @@ for d in dirs:
 V = [('front', 'Front'), ('side', 'Side'), ('three', 'Three-quarter'), ('rear', 'Rear')]
 LONG = {'medium', 'shoulder', 'tied_back', 'topknot', 'crest_braid', 'low_bun', 'f_medium', 'waves', 'straight', 'high_tail', 'low_tail', 'side_braid', 'twin_braids', 'crown_braid', 'f_curly', 'f_coiled'}
 T = {'male': ('Male Hair', 'Sixteen styles on the male head'), 'female': ('Female Hair', 'Sixteen styles on the female head'), 'facial': ('Facial Hair', 'Twelve styles on the male head')}[kind]
-s = Sheet(5760, 6000, T[0], T[1], 'Four views each, one scale; hair color is a palette swap', 1)
+s = Sheet(5760, 6000, T[0], T[1], 'Four views each, one scale; hair color is a palette swap', 1 if kind == 'facial' else 2)
 load = lambda i, v: (at[f'{kind}_{i}_{v}'], f'{kind}_{i}_{v}')
 def met(i, v): d, n = load(i, v); return json.load(open(f'{d}/meta.json'))[n]
 # the head axis sits at the same place in every cell
