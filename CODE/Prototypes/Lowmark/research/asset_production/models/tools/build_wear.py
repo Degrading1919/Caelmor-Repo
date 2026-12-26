@@ -4,9 +4,10 @@ import bpy, sys, os, json, math, traceback
 from mathutils import Vector, Quaternion, Matrix
 from mathutils.bvhtree import BVHTree
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE); sys.dont_write_bytecode = True; sys.path[:0] = [HERE, os.path.join(ROOT, 'items')]
+sys.path[:0] = [os.path.abspath(q) for q in (sys.argv[sys.argv.index('--with') + 1].split(',') if '--with' in sys.argv else [])]      # extra folders, for the benchmark sets
 import amk, wear, armour
 A = sys.argv[sys.argv.index('--') + 1:]; arg = lambda k, d=None: A[A.index(k) + 1] if k in A else d
-sets = arg('--sets', 'base').split(','); SH = arg('--shots'); genders = arg('--on', 'male,female').split(','); FIT = arg('--fit'); fp = os.path.join(ROOT, 'audit.json'); D = {}; res = {}
+sets = arg('--sets', 'base').split(','); SH = arg('--shots'); genders = arg('--on', 'male,female').split(','); FIT = arg('--fit'); OUT = arg('--out', ROOT); [__import__(m) for m in arg('--items', '').split(',') if m]; fp = os.path.join(OUT, 'audit.json'); D = {}; res = {}
 bpy.ops.wm.read_factory_settings(use_empty=True)
 bodies = {g: wear.Body(g, os.path.join(FIT, g + '_fit.blend')) for g in genders}
 for st in sets:
@@ -14,7 +15,7 @@ for st in sets:
         for slot, fn in armour.SETS[st].items():
             try:
                 it = fn(b); it.id = f'{st}_{slot}_{g}'; c = bpy.data.collections.new(it.id); bpy.context.scene.collection.children.link(c); it.build(c); a = it.audit(); a.update(set=st + '_armour' if st != 'base' else 'fitted_layers', category=slot, painted_later=[], concept='')
-                it.export(os.path.join(ROOT, 'glb', it.id + '.glb')); a['glb_bytes'] = os.path.getsize(os.path.join(ROOT, 'glb', it.id + '.glb')); D[it.id] = a; res[st, g, slot] = it
+                it.export(os.path.join(OUT, 'glb', it.id + '.glb')); a['glb_bytes'] = os.path.getsize(os.path.join(OUT, 'glb', it.id + '.glb')); D[it.id] = a; res[st, g, slot] = it
                 by = {}
                 for p in it.parts: by[p['name']] = by.get(p['name'], 0) + sum(max(1, len(f) - 2) for f in p['f'])
                 print('BUILT', it.id, a['tris'], 'max', a['budget'], a['size'], 'sliver', a['sliver_tris'], by, flush=True)
@@ -66,7 +67,7 @@ if SH:
             if not its: continue
             hid = set().union(*[covered(b, it) for it in its]); full = b.ob.data; cutm = full.copy(); import bmesh
             bm = bmesh.new(); bm.from_mesh(cutm); bm.verts.ensure_lookup_table(); bmesh.ops.delete(bm, geom=[v for v in bm.verts if v.index in hid and not edge(b, v.co, its)], context='VERTS'); bm.to_mesh(cutm); bm.free()
-            jobs = [('rest', v) for v in ('front', 'left', 'rear', 'three', 'game', 'wire')] + [(p, 'three') for p in ('overhead', 'run', 'reach')] + [('overhead', 'rear3'), ('rest', 'rear3'), ('reach', 'left'), ('run', 'left')] + [('windup', 'three'), ('windup', 'left3'), ('strike', 'left3'), ('draw', 'three'), ('draw', 'left3'), ('stride', 'left3'), ('stride2', 'three'), ('guard', 'three')]; CL = arg('--close'); jobs = [(CL.split(',')[1], v) for v in ('left3', 'three', 'top', 'rear3')] if CL else jobs; last = None
+            jobs = [('rest', v) for v in ('front', 'left', 'rear', 'three', 'game', 'wire')] + [(p, 'three') for p in ('overhead', 'run', 'reach')] + [('overhead', 'rear3'), ('rest', 'rear3'), ('reach', 'left'), ('run', 'left')] + [('windup', 'three'), ('windup', 'left3'), ('strike', 'left3'), ('draw', 'three'), ('draw', 'left3'), ('stride', 'left3'), ('stride2', 'three'), ('guard', 'three')]; CL = arg('--close'); jobs = [(CL.split(',')[1], v) for v in ('left3', 'three', 'top', 'rear3')] if CL else jobs; jobs = [tuple(q.split(':')) for q in arg('--jobs').split(',')] if arg('--jobs') else jobs; last = None
             for p, v in jobs:
                 if p != last: pose(b, p); last = p; rep[f'{st}_{g}_{p}'] = poke(b, its, hid)
                 b.ob.data = cutm; obs = [b.ob] + [it.obs[0] for it in its]; extra = []
@@ -77,7 +78,7 @@ if SH:
                         q.modifiers.new('t', 'TRIANGULATE'); t = q.modifiers.new('w', 'WIREFRAME'); t.thickness = .0016; t.offset = 1; t.use_even_offset = False; sc.collection.objects.link(q); extra.append(q)
                 for o in obs + extra: o.hide_render = False
                 d = Vector({'front': (0, -1, 0), 'wire': (-.5, -.85, .15), 'left': (1, 0, 0), 'rear': (0, 1, 0), 'three': (-.62, -.80, .28), 'rear3': (.62, .80, .30), 'left3': (.62, -.80, .28), 'top': (.35, -.45, .82), 'game': (-.45, -.72, .53)}[v]).normalized(); q = (-d).to_track_quat('-Z', 'Y'); R, U = q @ Vector((1, 0, 0)), q @ Vector((0, 1, 0))
-                W, H = (620, 1000) if p != 'overhead' else (620, 1100); ppm = 500; mid = 1.0 if p == 'overhead' else .88; sc.render.resolution_x, sc.render.resolution_y = W, H; cam.data.ortho_scale = max(W, H) / ppm; cam.rotation_euler = q.to_euler(); cam.location = Vector((0, 0, mid)) + d * 5
+                W, H = (620, 1000) if p != 'overhead' else (620, 1100); ppm = 500; big = float(arg('--big', 1));  mid = 1.0 if p == 'overhead' else .88; sc.render.resolution_x, sc.render.resolution_y = W, H; cam.data.ortho_scale = max(W, H) / ppm; sc.render.resolution_x, sc.render.resolution_y = int(W * big), int(H * big); cam.rotation_euler = q.to_euler(); cam.location = Vector((0, 0, mid)) + d * 5
                 if CL:      # close view of one bone, without the pieces named after it: --close Neck,windup,head
                     c = b.arm.matrix_world @ b.arm.pose.bones['mixamorig:' + CL.split(',')[0]].head; cam.location = c + d * 5; cam.data.ortho_scale = .42; sc.render.resolution_x = sc.render.resolution_y = 620
                     for it in its: it.obs[0].hide_render = it.id.split('_')[1] in CL.split(',')[2:]
@@ -92,5 +93,5 @@ if '--save' in A:
     for (s, g, _), it in res.items(): it.obs[0].hide_render = False
     for o in bpy.data.objects:
         if o.type in ('CAMERA', 'LIGHT'): bpy.data.objects.remove(o)
-    bpy.ops.outliner.orphans_purge(do_recursive=True); bpy.context.preferences.filepaths.save_version = 0; bpy.ops.wm.save_as_mainfile(filepath=os.path.join(ROOT, 'blend', '_'.join(sets) + '_armour.blend'), compress=True)
+    bpy.ops.outliner.orphans_purge(do_recursive=True); bpy.context.preferences.filepaths.save_version = 0; bpy.ops.wm.save_as_mainfile(filepath=os.path.join(OUT, 'blend', '_'.join(sets) + '_armour.blend'), compress=True)
 print('DONE', len(res))

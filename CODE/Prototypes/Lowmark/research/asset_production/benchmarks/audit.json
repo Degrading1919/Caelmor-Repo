@@ -1,0 +1,332 @@
+{
+ "steel_feet_female": {
+  "id": "steel_feet_female",
+  "name": "Steel Boots",
+  "category": "feet",
+  "family": "steel",
+  "tris": 1970,
+  "budget": 9000,
+  "gpu_verts": 2018,
+  "zones": 3,
+  "draw_calls": 1,
+  "open_edges": 0,
+  "sliver_tris": 0,
+  "size": [
+   0.56,
+   0.303,
+   0.221
+  ],
+  "min": [
+   -0.28,
+   -0.159,
+   -0.004
+  ],
+  "max": [
+   0.28,
+   0.144,
+   0.217
+  ],
+  "anchors": {},
+  "set": "steel_armour",
+  "painted_later": [],
+  "concept": "",
+  "glb_bytes": 137876
+ },
+ "steel_feet_male": {
+  "id": "steel_feet_male",
+  "name": "Steel Boots",
+  "category": "feet",
+  "family": "steel",
+  "tris": 2012,
+  "budget": 9000,
+  "gpu_verts": 2016,
+  "zones": 3,
+  "draw_calls": 1,
+  "open_edges": 0,
+  "sliver_tris": 0,
+  "size": [
+   0.553,
+   0.311,
+   0.217
+  ],
+  "min": [
+   -0.276,
+   -0.178,
+   -0.004
+  ],
+  "max": [
+   0.276,
+   0.134,
+   0.212
+  ],
+  "anchors": {},
+  "set": "steel_armour",
+  "painted_later": [],
+  "concept": "",
+  "glb_bytes": 138256
+ },
+ "steel_hands_female": {
+  "id": "steel_hands_female",
+  "name": "Steel Gauntlets",
+  "category": "hands",
+  "family": "steel",
+  "tris": 1778,
+  "budget": 9000,
+  "gpu_verts": 1556,
+  "zones": 2,
+  "draw_calls": 1,
+  "open_edges": 0,
+  "sliver_tris": 0,
+  "size": [
+   0.81,
+   0.225,
+   0.424
+  ],
+  "min": [
+   -0.405,
+   -0.1,
+   0.745
+  ],
+  "max": [
+   0.405,
+   0.125,
+   1.168
+  ],
+  "anchors": {},
+  "set": "steel_armour",
+  "painted_later": [],
+  "concept": "",
+  "glb_bytes": 110856
+ },
+ "steel_hands_male": {
+  "id": "steel_hands_male",
+  "name": "Steel Gauntlets",
+  "category": "hands",
+  "family": "steel",
+  "tris": 1780,
+  "budget": 9000,
+  "gpu_verts": 1532,
+  "zones": 2,
+  "draw_calls": 1,
+  "open_edges": 0,
+  "sliver_tris": 0,
+  "size": [
+   0.915,
+   0.225,
+   0.45
+  ],
+  "min": [
+   -0.458,
+   -0.096,
+   0.731
+  ],
+  "max": [
+   0.458,
+   0.129,
+   1.18
+  ],
+  "anchors": {},
+  "set": "steel_armour",
+  "painted_later": [],
+  "concept": "",
+  "glb_bytes": 109760
+ },
+ "steel_head_female": {
+  "id": "steel_head_female",
+  "name": "Steel Helmet",
+  "category": "head",
+  "family": "steel",
+  "tris": 1944,
+  "budget": 9000,
+  "gpu_verts": 1860,
+  "zones": 3,
+  "draw_calls": 1,
+  "open_edges": 0,
+  "sliver_tris": 0,
+  "size": [
+   0.242,
+   0.276,
+   0.314
+  ],
+  "min": [
+   -0.121,
+   -0.158,
+   1.398
+  ],
+  "max": [
+   0.121,
+   0.118,
+   1.712
+  ],
+  "anchors": {},
+  "set": "steel_armour",
+  "painted_later": [],
+  "concept": "",
+  "glb_bytes": 80252
+ },
+ "steel_head_male": {
+  "id": "steel_head_male",
+  "name": "Steel Helmet",
+  "category": "head",
+  "family": "steel",
+  "tris": 1944,
+  "budget": 9000,
+  "gpu_verts": 1867,
+  "zones": 3,
+  "draw_calls": 1,
+  "open_edges": 0,
+  "sliver_tris": 0,
+  "size": [
+   0.226,
+   0.279,
+   0.3
+  ],
+  "min": [
+   -0.113,
+   -0.138,
+   1.452
+  ],
+  "max": [
+   0.113,
+   0.141,
+   1.752
+  ],
+  "anchors": {},
+  "set": "steel_armour",
+  "painted_later": [],
+  "concept": "",
+  "glb_bytes": 80460
+ },
+ "steel_legs_female": {
+  "id": "steel_legs_female",
+  "name": "Steel Leg Armor",
+  "category": "legs",
+  "family": "steel",
+  "tris": 4550,
+  "budget": 9000,
+  "gpu_verts": 4875,
+  "zones": 2,
+  "draw_calls": 1,
+  "open_edges": 0,
+  "sliver_tris": 0,
+  "size": [
+   0.491,
+   0.36,
+   0.942
+  ],
+  "min": [
+   -0.245,
+   -0.132,
+   0.153
+  ],
+  "max": [
+   0.245,
+   0.228,
+   1.095
+  ],
+  "anchors": {},
+  "set": "steel_armour",
+  "painted_later": [],
+  "concept": "",
+  "glb_bytes": 313360
+ },
+ "steel_legs_male": {
+  "id": "steel_legs_male",
+  "name": "Steel Leg Armor",
+  "category": "legs",
+  "family": "steel",
+  "tris": 4550,
+  "budget": 9000,
+  "gpu_verts": 4909,
+  "zones": 2,
+  "draw_calls": 1,
+  "open_edges": 0,
+  "sliver_tris": 0,
+  "size": [
+   0.493,
+   0.382,
+   0.891
+  ],
+  "min": [
+   -0.246,
+   -0.146,
+   0.155
+  ],
+  "max": [
+   0.246,
+   0.236,
+   1.046
+  ],
+  "anchors": {},
+  "set": "steel_armour",
+  "painted_later": [],
+  "concept": "",
+  "glb_bytes": 315500
+ },
+ "steel_torso_female": {
+  "id": "steel_torso_female",
+  "name": "Steel Body Armor",
+  "category": "torso",
+  "family": "steel",
+  "tris": 3592,
+  "budget": 9000,
+  "gpu_verts": 3467,
+  "zones": 2,
+  "draw_calls": 1,
+  "open_edges": 0,
+  "sliver_tris": 0,
+  "size": [
+   0.707,
+   0.348,
+   0.505
+  ],
+  "min": [
+   -0.354,
+   -0.165,
+   0.948
+  ],
+  "max": [
+   0.354,
+   0.183,
+   1.452
+  ],
+  "anchors": {},
+  "set": "steel_armour",
+  "painted_later": [],
+  "concept": "",
+  "glb_bytes": 228764
+ },
+ "steel_torso_male": {
+  "id": "steel_torso_male",
+  "name": "Steel Body Armor",
+  "category": "torso",
+  "family": "steel",
+  "tris": 3568,
+  "budget": 9000,
+  "gpu_verts": 3445,
+  "zones": 2,
+  "draw_calls": 1,
+  "open_edges": 0,
+  "sliver_tris": 0,
+  "size": [
+   0.849,
+   0.381,
+   0.614
+  ],
+  "min": [
+   -0.424,
+   -0.173,
+   0.913
+  ],
+  "max": [
+   0.424,
+   0.208,
+   1.527
+  ],
+  "anchors": {},
+  "set": "steel_armour",
+  "painted_later": [],
+  "concept": "",
+  "glb_bytes": 227624
+ }
+}
