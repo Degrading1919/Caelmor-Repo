@@ -1,7 +1,6 @@
 # Steel benchmark: untextured geometry
 
-26 December 2026. Fourth version. Legs, hands and the man's torso are as passed in 97e43b6, feet and the man's head as passed in 9611b2b.
-The woman's mail collar is higher at the nape and her helmet's mail is fuller under the chin; both need a look. Not approved, and not in the game.
+26 December 2026. Fifth version: only the torso changed, after the fitted review (`../review/STEEL_FITTED.md`). It still needs its recheck and new paint. Not approved, and not in the game.
 Built by [steel.py](steel.py) with [plate.py](../tools/plate.py). Models: `../glb/steel_<head|torso|hands|legs|feet>_<male|female>.glb`.
 Pictures: [grey views and black outlines](steel_geometry.jpg), [both rear plate lengths in hard poses](steel_rear_plate_lengths.jpg)
 (top half full length, bottom half 8 cm shorter; made before the last clearance changes at the hips).
@@ -9,11 +8,11 @@ Pictures: [grey views and black outlines](steel_geometry.jpg), [both rear plate 
 | Piece | Triangles, male / female | GPU vertices | Where they went |
 |---|---|---|---|
 | head | 2,144 / 2,144 | 2,029 / 2,007 | Round dome, brow, ridged face plate with cheek planes, neck guard and mail drape |
-| torso | 4,172 / 4,168 | 3,952 / 3,995 | Three domed shoulder plates a side with closed undersides, two-tier collar, V plates, shaped waist with side panels |
+| torso | 4,172 / 4,168 | 3,956 / 3,995 | Three domed shoulder plates a side with closed undersides, two-tier collar, V plates, shaped waist with side panels |
 | hands | 2,228 / 2,226 | 1,970 / 1,994 | One long shaped forearm plate, closed inside, a wide hand plate and a knuckle plate |
 | legs | 4,406 / 4,406 | 4,741 / 4,707 | Three plate rows a side, full rear, bordered navy panels, knee shields, shin and calf plates |
 | feet | 2,634 / 2,610 | 2,457 / 2,432 | A closed mail shoe with toe, two foot plates, heel plate and ankle collar over it |
-| Whole set | 15,584 / 15,554 | 15,149 / 15,135 | Prototype Steel: 5,743 / 5,679 triangles |
+| Whole set | 15,584 / 15,554 | 15,153 / 15,135 | Prototype Steel: 5,743 / 5,679 triangles |
 
 One mesh and one material per piece. The colors are placeholders for the painted textures.
 
@@ -31,7 +30,13 @@ One mesh and one material per piece. The colors are placeholders for the painted
   the cap whenever the arm swung forward (casting, bow, hit). Sharing the turn between the plates bent them. Checked by eye in casting, bow, run, walk, hit, swings, chop, mining and overhead.
 - The extra triangles since the first version went into the closed boots, knuckles, waist and helmet.
 
+- The navy band on the back runs down inside the waist plate, and the plate's top edge turns in. When the chest leans forward in the run, the band slides out instead of tearing open.
+- The back plate stands up to 1 cm further out toward its arm edge, so the mail no longer breaks over that edge in the run.
+
 ## Motion test
+Run again on the fifth torso, before a last change of a few millimetres to the hidden lower edge of the band: 88 runs, nothing stretches, and skin in the same number of runs (six) as before.
+The run, walk, bend, chop, cast, twist and two-handed swing were looked at from behind; the last change was looked at in the run and the bend. The results below are from the fourth version.
+
 The character thread's test (`lab_suite.mjs test`), 44 movements and poses on each body, run again on this version: no metal plate stretches in any of the 88 runs.
 Skin is found in six runs, 1 to 3 points each: 2 to 3 mm at the neck in five, 20 mm in the casting pose. The casting close-up shows no visible skin; the 2 to 3 mm ones were not looked at.
 

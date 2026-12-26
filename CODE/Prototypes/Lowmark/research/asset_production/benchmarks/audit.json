@@ -633,7 +633,7 @@
   "family": "steel",
   "tris": 4172,
   "budget": 9000,
-  "gpu_verts": 3952,
+  "gpu_verts": 3956,
   "zones": 2,
   "draw_calls": 1,
   "open_edges": 0,
@@ -657,7 +657,7 @@
   "set": "steel_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 259644
+  "glb_bytes": 259868
  },
  "stillwaterserpent_feet_female": {
   "id": "stillwaterserpent_feet_female",
