@@ -34,6 +34,27 @@ A flagged item is a place to look, not a verdict. Every problem is then labelled
 There is no clip for crouch, kneel, an overhead hold, lunge or head turns. Those are hand-set stills and every
 picture says STRESS POSE. Hit reaction and defeat are real clips; the hit is laid over the idle, as in the game.
 
+## Casting clip: the left arm went through the body
+
+Cause: animation. On the bare body the left forearm is inside the trunk at 1.04 to 1.2 s, 2.32 to 2.56 s and 3.76 to 4.0 s, up to 189 mm behind the
+front of the skin on the male and 152 mm on the female. Earlier notes only had the moment at 2.4 s.
+
+`lab_suite.mjs armfix` makes a corrected copy, `cast_clear`, for each body. It swings only the left upper arm forward, at most 35 to 36 degrees, blended in and out. Every
+other bone and the length are unchanged. The original clip and the live game are untouched. The copy is lab data in `.work`; the command rebuilds it.
+
+- Bare body: at least 60 mm clear at every moment measured, both bodies.
+- Steel (67360e5) and Serpent (bc22f58): gauntlets, bracers and hands stay outside vest, belt and buckle in the close views, both bodies.
+- No stretching, and crossings are the same within 5 points (Steel) or equal (Serpent), so the shoulders did not get worse.
+- The right arm was checked too: it passes beside the body, not through it.
+- Not judged: the clip playing at full speed; these are stills. For the live game it needs approval and the same change in the game's own clip.
+
+## Painted Steel, final torso and ring mail (67360e5)
+
+Full movement run repeated because the torso's shape changed (5b0fa2d). No stretching; skin as before (single points on the male, up to 3 in casting; none on the
+female). The male's mail no longer breaks through the backplate at the armhole in the run; the female's plate edge there still looks slightly
+dented. Mail on top of the shoulder reads as mail. The comparison sheets were remade from this commit. Speed was not measured again: same triangles, about 2 percent
+more GPU vertices.
+
 ## Stillwater Serpent, third build (bc22f58, untextured)
 
 Passes the movement test on both bodies: 44 movements and poses, no stretching, skin as in the second build (one or two points on the male, none on the
@@ -42,7 +63,8 @@ female). Crossing points fell again, to 2,433 on the male and 2,316 on the femal
 
 - **Open, animation:** cast 2.4 s, the left bracer cuts into the vest and belt, both bodies. Without the bracer the bare forearm sinks into the vest at the
   same place, so the clip puts the arm inside the body. A slimmer bracer would only shrink the mark; the arm needs moving outward in the clip.
-- Mixed outfits ran without errors, but their pictures were not looked at for this build. The hair check was not repeated.
+- Mixed outfits (numbers for both bodies, pictures of the male) show nothing new: the Ridge Wool tunic's hem through the skirt, and its hood in the front scales. Hair is as
+  before, hidden under the hood; the hood did not change.
 
 ## Stillwater Serpent, second build (bc90068, untextured)
 

@@ -4,6 +4,8 @@
 //   near --mark-skin   bare skin in flat pink, and nothing but green behind the figure, so holes show
 //   any mode also takes --rev <commit>: use the benchmark and painted pieces from that commit instead of the working files
 //   painted sets: --from painted (or painted:steel_head), and --finish reflect|flat; cost takes --paint steel --kinds bare,pieces,p_flat,p_reflect,merged,m_flat,m_reflect
+//   ... arms --clips cast,cast_clear   how far the arms stay in front of the bare body
+//   ... armfix --clip cast --side L --margin .06   a corrected copy of a clip (cast_clear), kept in .work and usable by near
 //   ... mix --sets models:steel,models:boarhide,models:ridgewool   nine outfits in which every neighbouring pair of pieces meets once
 //   ... hair --heads models:steel_head,...   every hairstyle and beard under each head piece
 //   ... board --sets models:steel,benchmarks:steel --out steel [--concept research/.../sheet.png] [--notes "line|line"]   matched before-and-after views and counts
@@ -25,7 +27,7 @@ const BODIES = arg('--bodies', 'ref5k,reff5k2').split(',');
 const page = async (b, w = 400, h = 400) => {
  const p = await (await b.newContext({viewport: {width: w, height: h}})).newPage(); p.setDefaultTimeout(0); p.on('pageerror', e => console.log('ERR', String(e))); p.on('console', m => m.type() === 'error' && !/404/.test(m.text()) && console.log('console', m.text().slice(0, 200)));
  for (let k = 0; ; k++) try {await p.goto(`http://127.0.0.1:${srv.address().port}/tools/char/lab/lab.html?d=lab2&n=${BODIES}`, {timeout: 30000}); await p.waitForFunction(() => window.ready, null, {timeout: 30000}); break} catch (e) {if (k === 2) throw e}
- await p.evaluate(async () => {window.S = await import('/tools/char/lab/lab_suite.js')}); return p;
+ await p.evaluate(async () => {window.S = await import('/tools/char/lab/lab_suite.js')}); if (existsSync(OUT + 'clip_copies.json')) await p.evaluate(c => {Object.assign(S.COPIES, c); for (const k of Object.keys(Object.values(c)[0] ?? {})) S.MOVES.magic[k] = [k]}, JSON.parse(readFileSync(OUT + 'clip_copies.json', 'utf8'))); return p;
 };
 const MARK = 'caelmor-cost-' + Date.now(), GPU = arg('--gpu', 'high-performance'), b = await launch({gpu: GPU, extra: mode === 'cost' ? ['--disable-gpu-vsync', '--disable-frame-rate-limit', '--' + MARK] : []});
 try {
@@ -66,9 +68,17 @@ const seen = {}, stamp = u => createHash('md5').update(readFileSync('.' + u)).di
  const save = (f, url) => writeFile(OUT + f, Buffer.from(url.split(',')[1], 'base64'));
  if (mode === 'near') {
   const p = await page(b, 400, 400), wear = arg('--wear', 'steel'), spots = arg('--spots', '').split(',');
-  for (const n of BODIES) await save(`near_${arg('--out', 'x')}_${n}.jpg`, await p.evaluate(async ([n, urls, spots, fin, mark]) => {const Z = 330, C = 4, cv = document.createElement('canvas'); cv.width = Z * C; cv.height = Z * Math.ceil(spots.length / C); const g = cv.getContext('2d'), h = S.body(n); L.r.setSize(Z, Z); L.cam.aspect = 1; L.r.toneMappingExposure = 1.5; await S.dress(h, urls); if (fin) S.finish(h, fin); if (mark) {h.userData.body.body.material = new L.T.MeshBasicMaterial({color: 0xff00ff, side: L.T.DoubleSide}); L.floor.visible = false; L.s.background = new L.T.Color(0x00ff00)}
+  for (const n of BODIES) await save(`near_${arg('--out', 'x')}_${n}.jpg`, await p.evaluate(async ([n, urls, spots, fin, mark]) => {const Z = 330, C = spots.length > 24 ? 12 : 4, cv = document.createElement('canvas'); cv.width = Z * C; cv.height = Z * Math.ceil(spots.length / C); const g = cv.getContext('2d'), h = S.body(n); L.r.setSize(Z, Z); L.cam.aspect = 1; L.r.toneMappingExposure = 1.5; await S.dress(h, urls); if (fin) S.finish(h, fin); if (mark) {h.userData.body.body.material = new L.T.MeshBasicMaterial({color: 0xff00ff, side: L.T.DoubleSide}); L.floor.visible = false; L.s.background = new L.T.Color(0x00ff00)}
    for (const [i, x] of spots.entries()) {const [m, r] = x.split('@'), [t, bone, deg = 0, zoom = 1] = r.split(':'); S.setPose(h, m, +t); const c = h.userData.body.bones[bone].getWorldPosition(new L.T.Vector3()), a = deg * Math.PI / 180, d = 2.2 / zoom; view([c.x + Math.sin(a) * d, c.y + .35 * d, c.z + Math.cos(a) * d], c.toArray(), 17); L.r.render(L.s, L.cam); g.drawImage(L.r.domElement, (i % C) * Z, Math.floor(i / C) * Z); g.fillStyle = '#fff'; g.font = '13px Arial'; g.fillText(`${m.startsWith('STRESS') ? 'STRESS POSE ' + m.slice(7) : m} ${t}s, ${bone}`, (i % C) * Z + 5, Math.floor(i / C) * Z + 15)}
    for (const o of h.worn) o.removeFromParent(); h.removeFromParent(); return cv.toDataURL('image/jpeg', .88)}, [n, urls(wear, n), spots, FIN, process.argv.includes('--mark-skin')]));
+ }
+ // How far the forearms and hands stay in front of the bare body through a clip; `armfix` saves a corrected copy for the lab.
+ if (mode === 'arms' || mode === 'armfix') {
+  const p = await page(b), out = {}, from = arg('--clip', 'cast'), name = arg('--name', from + '_clear'), side = arg('--side', 'L');
+  for (const n of BODIES) {
+   if (mode === 'armfix') {const f = await p.evaluate(([n, from, side, m]) => S.clearArm(globalThis[n] ??= S.body(n), from, side, m), [n, from, side, +arg('--margin', .06)]); out[n] = {[name]: f.copy}; console.log(n, 'largest turn', f.most.toFixed(0), 'degrees; by frame', f.turn.join(' '))}
+   else for (const k of arg('--clips', from).split(',')) console.log(n, k, 'mm in front of the skin, L/R:', (await p.evaluate(([n, k]) => {const h = globalThis[n] ??= S.body(n), D = S.length(h, k), o = []; for (let t = 0; t < D; t += .08) {S.setPose(h, k, t); const f = s => {const g = S.armGap(h, s).gap; return g > 1 ? '-' : Math.round(g * 1000)}; o.push(t.toFixed(2) + ':' + f('L') + '/' + f('R'))} return o}, [n, k])).join(' '))}
+  if (mode === 'armfix') await writeFile(OUT + 'clip_copies.json', JSON.stringify(out));
  }
  if (mode === 'mix') {
   const p = await page(b, 300, 300), sets = arg('--sets', 'models:steel,models:boarhide,models:ridgewool').split(','), L9 = [[0, 0, 0, 0], [0, 1, 1, 1], [0, 2, 2, 2], [1, 0, 1, 2], [1, 1, 2, 0], [1, 2, 0, 1], [2, 0, 2, 1], [2, 1, 0, 2], [2, 2, 1, 0]], all = {};

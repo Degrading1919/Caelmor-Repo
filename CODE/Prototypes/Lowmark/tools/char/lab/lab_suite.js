@@ -51,7 +51,10 @@ export function setPose(h, key, t) {
  const w = c.bones.hips.getWorldPosition(V()); if (key !== 'fall') {h.position.set(-w.x, 0, -w.z); h.updateMatrixWorld(true)}
 }
 export const length = (h, key) => key.startsWith('STRESS ') ? 0 : h.userData.body.acts[key.split('+')[0]].getClip().duration;
-export function body(n) {const h = L.make(n); h.updateMatrixWorld(true); L.restOf(h); L.prep(h); L.seats(h); h.hip0 = h.userData.body.bones.hips.position.clone(); return h}
+export function body(n) {const h = L.make(n); h.updateMatrixWorld(true); L.restOf(h); L.prep(h); L.seats(h); h.hip0 = h.userData.body.bones.hips.position.clone(); for (const [k, c] of Object.entries(COPIES[n] ?? {})) addCopy(h, k, c); return h}
+// Corrected copies of clips, for the lab only: {body: {name: {from, bone, times, values}}}. The original clip is never changed.
+export const COPIES = {};
+function addCopy(h, name, c) {const A = h.userData.body.acts, K = A[c.from].getClip(), tr = K.tracks.map(x => x.name === c.bone + '.quaternion' ? new T.QuaternionKeyframeTrack(x.name, c.times, c.values) : x.clone()), clip = new T.AnimationClip(name, K.duration, tr); A[name] = {getClip: () => clip, setEffectiveWeight() {}}}
 
 // ---- Posed positions -------------------------------------------------------------------------------------------------------
 export function posed(o, extra = 0) { // extra: distance along the rest normal, for outward directions
@@ -221,3 +224,28 @@ export async function board(n, versions, W = 400, concept = '', notes = []) {
  return {out, urls: [page(0, 3, concept || null, []), page(3, 9, null, notes)]};
 }
 const S0 = n => body(n);
+
+// ---- Arms that sink into the body -----------------------------------------------------------------------------------------
+// How far a forearm and hand lie behind the front of the bare trunk, in the trunk's own axes. `gap` is metres in front of the skin;
+// negative means inside. Points beside the trunk, where there is nothing in front of or behind them, do not count.
+function armSets(h) {
+ if (h.arms) return h.arms; const M = h.userData.body.body, g = M.geometry, J = g.attributes.skinIndex, W = g.attributes.skinWeight, B = h.userData.body.bones, names = M.skeleton.bones.map(b => Object.keys(B).find(k => B[k] === b) ?? b.name), a = {trunk: [], L: [], R: []};
+ for (let i = 0; i < J.count; i++) {let w = 0, s = '', arm = 0; for (let k = 0; k < 4; k++) {const x = W.getComponent(i, k), nm = names[J.getComponent(i, k)]; if (/arm|hand|shoulder|finger|thumb/i.test(nm)) arm += x; if (x > w) {w = x; s = nm}}
+  if (/^(hips|spine|chest)/.test(s) && arm < .05) a.trunk.push(i); const m = /^(forearm|hand)\w*_([LR])$/.exec(s); if (m && w > .6) a[m[2]].push(i)}
+ setPose(h, 'STRESS rest0', 0); h.trunk0 = B.spine.getWorldQuaternion(Q()).invert(); return h.arms = a;
+}
+const trunkQ = h => h.userData.body.bones.spine.getWorldQuaternion(Q()).multiply(h.trunk0);
+export function armGap(h, side) {
+ const A = armSets(h), P = posed(h.userData.body.body), q = trunkQ(h).invert(), loc = i => V().set(P[i * 3], P[i * 3 + 1], P[i * 3 + 2]).applyQuaternion(q), tr = A.trunk.map(loc), R = .035; let best = {gap: 9, p: null};
+ for (const i of A[side]) {const v = loc(i); let front = -9, back = 9; for (const t of tr) if (Math.abs(t.x - v.x) < R && Math.abs(t.y - v.y) < R) {front = Math.max(front, t.z); back = Math.min(back, t.z)} if (front < -8 || v.z < back - .02) continue; const gap = v.z - front; if (gap < best.gap) best = {gap, p: V().set(P[i * 3], P[i * 3 + 1], P[i * 3 + 2])}}
+ return best;
+}
+// Swing the upper arm forward just enough to leave `margin` in front of the skin, spread over time so that nothing jumps.
+export function clearArm(h, from, side, margin, spread = .09, fps = 30) {
+ armSets(h); const B = h.userData.body.bones, up = B['upperarm_' + side], n = Math.round(length(h, from) * fps), D = [...Array(n + 1)].map(V), time = f => Math.min(f / fps, length(h, from) - 1e-4), turn = r => {const a = r.length(); if (a < 1e-6) return; const w = Q().setFromAxisAngle(r.clone().divideScalar(a).applyQuaternion(trunkQ(h)), a), p = up.parent.getWorldQuaternion(Q()); up.quaternion.copy(p.clone().invert().multiply(w).multiply(p).multiply(up.quaternion)); h.updateMatrixWorld(true)};
+ const smooth = X => X.map((_, f) => {const o = V(); let s = 0; const k = spread * fps; for (let g = Math.max(0, Math.floor(f - 3 * k)); g <= Math.min(n, f + 3 * k); g++) {const w = Math.exp(-.5 * ((g - f) / k) ** 2); o.addScaledVector(X[g], w); s += w} return o.divideScalar(s)});
+ for (let pass = 0; pass < 14; pass++) {const E = D.map(V); let any = 0; for (let f = 0; f <= n; f++) {setPose(h, from, time(f)); turn(D[f]); const g = armGap(h, side); if (g.gap >= margin) continue; any++; const c = up.getWorldPosition(V()), r = g.p.clone().sub(c), z = AX.z.clone().applyQuaternion(trunkQ(h)), ax = r.clone().cross(z); const lever = ax.length(); if (lever < .02) continue; E[f] = ax.divideScalar(lever).applyQuaternion(trunkQ(h).invert()).multiplyScalar(Math.min(.35, (margin - g.gap) / lever))}
+  if (!any) break; const S = smooth(E), peak = Math.max(...E.map(x => x.length())), sp = Math.max(...S.map(x => x.length())), k = Math.min(3, peak / (sp || 1)); D.forEach((d, f) => {d.addScaledVector(S[f], k * .8); if (d.length() > 1.3) d.setLength(1.3)})}
+ const times = [], values = []; let prev = null, most = 0; for (let f = 0; f <= n; f++) {setPose(h, from, time(f)); turn(D[f]); const q = up.quaternion.clone(); if (prev && prev.dot(q) < 0) q.set(-q.x, -q.y, -q.z, -q.w); prev = q; times.push(f / fps); values.push(...q.toArray().map(x => +x.toFixed(5))); most = Math.max(most, D[f].length())}
+ return {copy: {from, bone: 'upperarm_' + side, times, values}, most: most * 180 / Math.PI, turn: D.map(d => Math.round(d.length() * 180 / Math.PI))};
+}
