@@ -4,6 +4,15 @@ METHOD2 painting for the benchmark sets. 26 December 2026. **Steel, all five pie
 
 Pictures: [man](../review/steel_r3_male.jpg) and [woman](../review/steel_r3_female.jpg) (paint only, Landing, storm, close views; made with the reviewer's `lit.mjs`, reflection without sun), [casting at 3.84 s and 2.4 s](../review/steel_r3_cast.jpg) (man above, woman below), [the final body armor in motion](../review/steel_r4_motion.jpg), [cheap fallback](../review/steel_r2_fallback.jpg).
 
+## Stillwater Serpent: complete set, checked in movement
+
+Pictures: [man](../review/serpent_r5_male.jpg), [woman](../review/serpent_r5_female.jpg), [in movement](../review/serpent_r5_motion.jpg) (man left, woman right). Torsos on 60c1d1c; all ten pieces match their approved models (`verify.py`).
+
+- **Movement**: the whole test (`lab_suite.mjs test --from painted`) on both bodies, then close views of twelve moments. Found and fixed: the mantle's baked shadow showed as a dark swirl on the side of the body when the mantle lifts in the chop.
+- **Model, not paint** (the same on the unpainted model): on the woman a small dark corner of the undershirt comes through her left front shoulder scale, in the run at .4 s and with the arms overhead.
+- **Shimmer** was measured on the drafts (next section); the paint has changed since only by that shadow.
+- **Not checked**: the live game.
+
 ## Stillwater Serpent: small refinements, shimmer and what is open
 
 - **Gloves**: shorter, thinner stitches. **Boots**: the wrap's narrow end inside the leg is dark teal, no longer a pale line. Both match their reviewed models (`verify.py`).

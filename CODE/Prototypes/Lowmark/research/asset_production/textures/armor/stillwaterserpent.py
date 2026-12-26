@@ -35,7 +35,8 @@ def panel(s, i, line, streak=.5, base=0., tip=None, lean=.25, grow=1., scale=Non
     e = belly(p, x, -.03); return p, [(None, (v, pal, r, m), []), (soft_, (np.full(len(v), .83, F) + .06 * p.N[:, 2] - shade(p, .30, .18), SERPENT, np.full(len(v), .60, F), np.zeros(len(v), F)), []), (pale, e, [])]
 def sash(s, i, face, pale=False, streak=.6, scales_=False, base=0.):
     """A diagonal chest wrap: smooth, with one streak along it. The pale one carries two or three long soft belly folds instead."""
-    Q = Line(s.P, np.array([0, 0, -1.])); Q.m = np.array([0, 0, 0]); p = Plate(s, [i], Q, face, 'round'); soft(p, .62); z = p.P[:, 2]; w = z + .65 * p.u; lo, hi = np.percentile(w, (2, 98)); k = (w - lo) / (hi - lo); al = (p.u - .65 * z) / 1.19; a0, a1 = np.percentile(al, (2, 98)); g = (al - a0) / (a1 - a0); bend = .05 * np.sin(g * 5 + i) + .03 * noise(P3(al / .08, al * 0, i), 5)
+    Q = Line(s.P, np.array([0, 0, -1.])); Q.m = np.array([0, 0, 0]); p = Plate(s, [i], Q, face, 'round'); soft(p, .62); back = .62 + .32 * step(-.07, -.01, p.P[:, 1]); p.ao, p.al = np.maximum(p.ao, back), np.maximum(p.al, back)      # the mantle's baked shadow on side and back would show as a swirl once the mantle lifts
+    z = p.P[:, 2]; w = z + .65 * p.u; lo, hi = np.percentile(w, (2, 98)); k = (w - lo) / (hi - lo); al = (p.u - .65 * z) / 1.19; a0, a1 = np.percentile(al, (2, 98)); g = (al - a0) / (a1 - a0); bend = .05 * np.sin(g * 5 + i) + .03 * noise(P3(al / .08, al * 0, i), 5)
     if pale:
         v = .425 + .10 * p.N[:, 2] + .05 * noise(p.P / .09, 62) + .02 * noise(p.P / .02, 63) - shade(p, .36, .24)
         for at, amt in ((.24, .8), (.50, 1.), (.76, .8)): x = (k - at - bend) * (hi - lo) / 1.19; fade = step(.0, .25, g) * step(1., .7, g + .15 * np.sin(at * 40)); v = v + amt * fade * (.055 * gauss(x - .006, .006) - .105 * gauss(x + .003, .0055))
