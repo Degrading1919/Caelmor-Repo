@@ -34,6 +34,15 @@ A flagged item is a place to look, not a verdict. Every problem is then labelled
 There is no clip for crouch, kneel, an overhead hold, lunge or head turns. Those are hand-set stills and every
 picture says STRESS POSE. Hit reaction and defeat are real clips; the hit is laid over the idle, as in the game.
 
+## Steel, fourth build (commit ce74fa1): woman's neck closed
+
+Movement test rerun on the committed files, 26 December. Her chin speck with the head back is gone. No plate stretches; skin counts as before.
+With the head fully down (stress pose only) a small spot of skin still shows high on the man's nape and slivers at both sides of hers,
+seen from behind under the helmet's rim (geometry, minor).
+**Correction:** the ragged edge in the cast at 3.84 s, on both bodies, is the second shoulder plate cutting up through the shoulder cap. It is not
+the sleeve or the chest plate, as the tables below say. Label: weighting and clearance, cap on the shoulder bone, second plate on the upper arm.
+The dark patch in the same moment is separate: the breastplate's arm opening, uncovered when the shoulder plate swings away.
+
 ## Steel, third build (commit 9611b2b): feet and helmet changed
 
 Movement test rerun on the committed files, 26 December. **The heel is fixed on both bodies**: close views in idle, chop, crouch, run and the
