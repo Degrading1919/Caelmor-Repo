@@ -14,11 +14,12 @@ Pictures in `../review/`: [male, unlit and neutral](../review/steel_armor_male_n
 
 | Piece | Map | Detail, px per cm | GPU vertices, before to after (male / female) |
 |---|---|---|---|
-| Helmet | 512 | 6.3 / 5.9 | 2,029 to 2,707 / 2,007 to 2,763 |
+| Helmet | 512 | 6.3 / 5.9 | 2,029 to 2,707 / 2,007 to 2,754 |
 | Hands | 512 | about 3.9 | 1,970 to 3,698 / 1,994 to 3,526 |
 | Legs | 1024 | 3.4 | 4,741 to 6,227 / 4,707 to 6,235 |
 | Boots | 512 | 3.5 / 3.7 | 2,457 to 4,200 / 2,432 to 4,126 |
 
+- The woman's helmet follows its ce74fa1 mesh, whose changed chin mail the geometry reviewer had not yet accepted when it was painted.
 - `verify.py`: positions, normals, joints, weights and skeleton data identical to the reviewed models at every triangle corner, 8 of 8.
 - Open steel averages OKLab lightness .69 to .74; the standard #9aa5ae is .716, the review criteria name #929ca5 at .690.
 - UV overlap: none on helmet, hands, legs. On the boots 4 texels at 512, inside single strips on the mail shoe's top edge where both spots are within 0.6 mm of each other, so nothing shows.
