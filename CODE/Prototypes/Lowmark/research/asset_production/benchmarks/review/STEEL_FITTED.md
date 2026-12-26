@@ -35,3 +35,14 @@ The mail no longer breaks over the backplate's edge at the armhole in the run. T
 - Correction to point 1: the painter measured the patch as dark blue-gray. It has no visible links, so it looks plain, and brown in warm light.
 - For the painter: the band sits deep and looks almost black unpainted. Check that it still reads as navy from behind.
 - Optional: a thin dark slit in the mail at the front of the man's left armhole in the two-handed swing. Close up only.
+
+## Final check (paint commit 5b0fa2d, torso 4c12726)
+
+**Steel passes on both bodies: shape, paint and movement. No required fixes are left. Collin decides whether it is approved.**
+
+![Standing in Landing light, running, and the two-handed swing](steel_final.jpg)
+
+- The shoulder top reads as mail in the two-handed swing.
+- The back band is whole and reads as navy in the run, close up and at gameplay size. In storm light it goes nearly black, like the rest of the set.
+- A small piece of steel lip shows at the point of the band at 0.4 s of the run, close up only. Accepted.
+- Not tested: the live game's lighting, which needs the shared reflection or a matte fallback first.
