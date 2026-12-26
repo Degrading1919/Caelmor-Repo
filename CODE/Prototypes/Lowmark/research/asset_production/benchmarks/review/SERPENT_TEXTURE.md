@@ -69,3 +69,21 @@ Must fix:
 Optional: the upper mantle scales turn slightly gray in neutral light. A touch more teal would match the lower row.
 
 Movement: 12 lab views of the woman, with nothing stretched or swimming in the paint. The dark marks on the big back scale in the run come from the model, not the paint; see SERPENT_GEOMETRY_R3.md. Shimmer was not checked.
+
+## Recheck (paint e6ec170; boots on d74bd22, the rest on bc22f58)
+
+**Pass: hands, boots and legs on both bodies, and the paint of the woman's torso.**
+
+![Recheck](serpent_texture_round4.jpg)
+
+- The square patches on the pale band are gone. Look at the same place on the man's band when it is painted.
+- The gloves now read as dark leather gloves, clearly apart from skin, in neutral and Landing light.
+- The boot paint sits well on the final model, and the lower wrap is smooth.
+- The upper mantle scales are closer to the lower row. The remaining gray in neutral light is small; accepted.
+
+Optional:
+- Glove stitches look a little like round studs close up. Shorter, thinner strokes would read more as sewing.
+- Boots: the narrow edge of the wrap on the inside of the leg shows as a thin pale line. Paint it dark teal.
+- Model, woman: the thumb ends in a flat cut instead of a rounded tip.
+
+Still open: the woman's torso moves to a corrected model, the man's torso is not painted, and shimmer is unchecked.
