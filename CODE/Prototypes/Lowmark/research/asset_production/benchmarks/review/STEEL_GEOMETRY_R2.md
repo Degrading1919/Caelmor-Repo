@@ -106,3 +106,9 @@ Feet are now 2,634 / 2,610 triangles, down from 2,888. The head is 2,144 on both
 collar when her head bends fully down (a test pose, visible even in the far view), and a thin sliver shows at one moment of casting. The other thirteen
 game moments I viewed from behind were covered. The man showed none. A slightly taller mail collar at her nape would close it. That sits on the torso,
 so it is cheapest to do now, with the sleeve.
+
+## Torso opening and collar (commit ce74fa1)
+
+**Passes on both bodies; the torso can be painted.** The dark chest patch in casting is the breastplate's own arm opening, uncovered when the shoulder plate swings away. The sleeve does not come through the plate. The opening's edge sits about 2 cm inside the shoulder joint, so making it smaller would put steel in the arm's path when the arms cross. It reads as a hole mainly because the mail is one flat dark tone. The paint must show clear mail there, and I will check cast@2.4 and cast@3.84 again on the painted torso.
+
+The woman's higher mail collar and the fuller mail under her helmet's chin also pass, with and without the helmet.
