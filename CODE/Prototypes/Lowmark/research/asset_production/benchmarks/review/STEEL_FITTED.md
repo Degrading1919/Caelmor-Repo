@@ -1,0 +1,25 @@
+# Steel worn and moving: review
+
+26 December 2026. Meshes 079a7af with paint 3eeeae9, both bodies. This follows the movement test in
+`integration/BENCHMARK_TESTS.md`. It is advice. Collin alone approves art.
+
+**Verdict: Pass after two small fixes. The set moves well, the plates stay rigid and the shoulders stay stacked. It can be shown to Collin now, with these two named.**
+
+![Evidence](steel_fitted_review.jpg)
+
+## Must fix
+1. **Mail on top of the shoulder (paint).** It is plain brown, and in the two-handed swing it can pass for bare skin close up. Paint it as dark mail. I missed this in my final paint check, where I said nothing was left.
+2. **Navy band across the back in the run (geometry).** The waist plate pushes up through it in jagged pieces at 0.4 and 0.88 s. It is clearest on the man and still shows faintly at the gameplay camera, from behind, which is the most common view.
+
+## Ruling on the ragged mail at the backplate's armhole
+It does not show at the gameplay camera on either body, straight from behind or 30 degrees to the side. It is plain only in close views. **Not a must-fix by itself.** Point 2 opens the torso anyway, so clean this edge in the same pass.
+
+## Accepted
+- Hip rows cutting each other in the one-handed swing at 0.64 s: brief, and not visible at the gameplay camera. Fix it if the hips are opened again.
+- Bare mail at the front of the shoulder in the two-handed swing and casting: it reads as mail.
+- Collar and shoulder cap folding together beside the neck in casting, stretched mail links and light specks at the armpit: close up only.
+- Dark undersides of the shoulder plates in the run: they read as the inside of a plate.
+- Belt, buckle and row ends in the deep crouch: the game has no crouch. Look again if one is added.
+
+## Method
+32 views per body in the movement lab: close, middle distance, and about gameplay size. I looked at stills, not at every frame. The live game's lighting was not tested here.

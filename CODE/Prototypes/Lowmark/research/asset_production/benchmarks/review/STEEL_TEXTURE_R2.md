@@ -54,3 +54,5 @@ The live game needs the shared reflection or the matte fallback (`textures/armor
 - Optional lining tip: now dark. A tiny point remains on the woman's back, visible only close up. Accepted.
 
 Left for the fitted review: on the man in casting, mail links stretch at the front of the armpit and one or two tiny light specks show close up. I saw the specks on the unpainted model too, so they come from the geometry, not the paint.
+
+**Correction, later the same day:** one paint fix was left that I missed. The mail on top of the shoulder is plain brown and can pass for bare skin in the two-handed swing. See [STEEL_FITTED.md](STEEL_FITTED.md).
