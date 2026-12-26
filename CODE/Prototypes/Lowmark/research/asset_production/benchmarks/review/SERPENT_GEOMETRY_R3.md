@@ -38,3 +38,15 @@ view.py close views of both bodies, and 16 lab views per body in motion. Speed w
 ![Woman, run at 0.2 and 0.3 s: painted above, model below](serpent_run_back_scale.jpg)
 
 - The man's front armhole is still open; no new torso was committed at the time of this check.
+
+## Final shape check (torso 3c008c7)
+
+**Pass on both bodies. All Stillwater Serpent shapes have now passed.**
+
+![Man: chest, back of the arm. Woman: run at 0.2 and 0.27 s](serpent_geometry_final.jpg)
+
+- **Woman's back scale:** fixed. Clean from behind at six moments of the run, two of the walk, and in mining, chopping and bow shots.
+- **Man's armhole:** the pale panel now ends in one curve. A small notch under the teal panel remains in the three-quarter view. It is plain only close up; accepted.
+- **Dark shirt edge behind the man's arms:** dark on dark, not noticeable in the run or walk. Accepted, because moving it lets skin through.
+
+Optional: on the outer shoulder scales, small slivers of pale rim from a covered scale poke through the scale above. They show on the man at rest and on both bodies in the walk, close up. Painting the covered part of those rims teal would hide them without changing the model.
