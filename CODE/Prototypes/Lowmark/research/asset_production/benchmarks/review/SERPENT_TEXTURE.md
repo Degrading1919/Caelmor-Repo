@@ -53,3 +53,19 @@ For the other pieces:
 - Bracers: scales on the largest piece only.
 
 The boots need a short recheck after the cleaned model. Movement and shimmer are still unchecked.
+
+## Hands, legs and the woman's torso, round 1 (paint c1eafae, models bc22f58)
+
+**The legs pass. The hands and the woman's torso each need one small fix.** The man's torso was not painted yet.
+
+![Round 3](serpent_texture_round3.jpg)
+
+What works: the mantle and skirt scales stay plain, with one soft streak and very faint growth lines. The pale band has long, soft belly folds and is quieter than the edges. The bracers carry scales on the upper plate only. The straps read as woven reed. Belt, buckle and brooch are clear without taking over. In the lab at gameplay size the set reads as deep blue-green with a pale diagonal.
+
+Must fix:
+1. **Woman's pale band:** along its upper edge, next to the teal wrap, there are small square patches in a slightly different shade, with hard straight borders. They look like a paint or shadow error. Check the man's band for the same fault when it is painted.
+2. **Gloves, both bodies:** plain brown with no seam on the thumb side, so they read as bare brown hands, most of all below the cuff. Steel had the same fault. Add a stitched seam along the thumb and side of the hand and a few creases, and move the color a little away from any skin tone.
+
+Optional: the upper mantle scales turn slightly gray in neutral light. A touch more teal would match the lower row.
+
+Movement: 12 lab views of the woman, with nothing stretched or swimming in the paint. The dark marks on the big back scale in the run come from the model, not the paint; see SERPENT_GEOMETRY_R3.md. Shimmer was not checked.

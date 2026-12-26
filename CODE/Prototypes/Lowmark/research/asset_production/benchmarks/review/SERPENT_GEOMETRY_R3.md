@@ -29,3 +29,12 @@ The bracer still cuts into the vest and belt in casting. The movement test found
 
 ## Method
 view.py close views of both bodies, and 16 lab views per body in motion. Speed was not measured here; the movement thread's quiet run is in `integration/BENCHMARK_TESTS.md`.
+
+## Recheck: boots d74bd22, and a correction
+
+- **Boots pass on both bodies.** The slit beside the toe is closed. Optional, man only: from behind, a thin slit still shows light between the heel and the side piece.
+- **Correction: the woman's torso needs one fix.** I passed it at bc22f58 without checking this view. In the run, at 0.2 and 0.3 s, dark pieces of a layer underneath break through the big scale in the middle of the back. It is in the model as well as the painted copy, and it shows at middle distance. The man is clean at the moments checked (0.2, 0.3, 0.4 and 0.6 s).
+
+![Woman, run at 0.2 and 0.3 s: painted above, model below](serpent_run_back_scale.jpg)
+
+- The man's front armhole is still open; no new torso was committed at the time of this check.
