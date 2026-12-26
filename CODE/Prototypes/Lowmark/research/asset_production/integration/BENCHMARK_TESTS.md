@@ -33,7 +33,27 @@ A flagged item is a place to look, not a verdict. Every problem is then labelled
 There is no clip for crouch, kneel, an overhead hold, lunge or head turns. Those are hand-set stills and every
 picture says STRESS POSE. Hit reaction and defeat are real clips; the hit is laid over the idle, as in the game.
 
-## Steel: overnight set against the revised, untextured set
+## Steel, second build (commit 97e43b6), untextured
+
+Full run, 26 December, no file changed during it. 15,742 / 15,736 triangles and 15,256 / 15,266 GPU vertices (male / female), 5 meshes, 5 materials.
+No plate stretches in any of the 44 movements and poses. Skin shows in 2 / 0 movements, at most 3 points.
+
+| Problem | Where seen | Label |
+|---|---|---|
+| **Heel: the soft inner boot comes through the heel plate in ragged patches** | both bodies, already visible standing, worst in chop and crouch; about 20 movements | weighting: the inner boot follows the shin 70% and the heel plate follows the foot. Below the ankle it should follow the foot only |
+| Side hip row through the first row and rear plate, 24 to 35 mm | male 15 movements, female 7 | weighting: hips against thigh |
+| Buckle and belt front sink between the thighs | male crouch (stress); female is clean | geometry |
+| Dark corners where the hip rows meet the belt at the back | crouch (stress), both | geometry |
+| Sleeve and shoulder plate against the chest plate, 35 mm | cast 3.84 s, overhead | geometry and attachment |
+| Knee cap leaves the inner knee bare at the deepest bend; kneeling is covered | crouch (stress) | geometry, minor: much better than before |
+| Helmet against collar, up to 28 mm (chin into collar) | 3 movements each | geometry, minor |
+| Hammer and shield carry poses | carry, run, block | animation, not the armor |
+
+Fixed since the first build: waist plate over the belt, slit beside the buckle, toe and foot plates through the sole.
+Hair fits better but the helmet must still hide it (male shoulder 28%, female coiled 66%). Beards are unchanged.
+Mixed outfits have the same weak places as before: Ridge Wool hood on Steel's collar, and Steel hips under the other sets' coats.
+
+## Steel, first build: overnight set against the revised, untextured set
 
 Full run on commit efd7a9b (files saved 9:47 AM Eastern, 26 December; none changed during the run). The independent review
 (`benchmarks/review/STEEL_GEOMETRY.md`) asks for shape changes, so the next build needs this run again.
@@ -78,34 +98,33 @@ Collar height and waist need one shared limit across sets.
 
 Not tested yet: anything textured, Serpent and Echohewn.
 
-## Speed (provisional)
+## Speed
 
-**Every run below is flagged.** A hidden browser left running by earlier work used about 25% of the main card and 7% of the
-integrated one throughout, and all other programs together took 14 to 33% of the processor (up to 44% in the revised Steel run).
-Repeated runs of the overnight set mostly agree within a few percent, so comparisons between rows hold better than the absolute times. Repeat when the PC is quiet.
-A run is flagged when other programs average over 15% processor or 8% of the card under test, or when it is 25% slower
-than the median of its own kind. Power plan: Silent. Male body, sword, shadows, 1600 by 900, median frame in ms.
+Clean baseline, 26 December 12:26 to 12:32 PM Eastern, after the leftover hidden browser was gone. It replaces the morning's flagged runs.
+Three shuffled rounds a row, background load recorded, rounds flagged when other programs average over 15% processor or 8% of the card under
+test, or when a round is 25% slower than its own kind. Every row has at least one clean round and most have three; the figures use clean rounds only.
+Windows power plan: Silent. Male body, sword, shadows, 1600 by 900, untextured, median frame in ms. The two sets were run one after the other, not mixed in one shuffle, so
+differences between them under about 1 ms are noise. The revised files were saved again during the RTX run; triangle counts match the Radeon run.
 
-Overnight Steel:
+| Build | Draws per character | RTX 5070: 25 / 50 / 100 characters | Radeon 780M: 25 / 50 / 100 |
+|---|---|---|---|
+| No armor (two runs) | 2 | 2.6 to 2.8 / 6.0 to 6.3 / 12.2 to 12.5 | 3.9 / 6.8 to 7.1 / 12.4 to 14.8 |
+| Overnight Steel, five pieces and sword | 14 | 6.6 / 11.6 / 21.7 | 6.7 / 12.0 / 23.7 |
+| Revised Steel, five pieces and sword | 14 | 6.7 / 11.6 / 20.7 | 6.9 / 11.8 / 25.0 |
+| Overnight Steel, merged into one mesh | 6 | 4.2 / 8.6 / 16.0 | 4.9 / 8.8 / 18.2 |
+| Revised Steel, merged | 6 | 4.0 / 8.9 / 15.5 | 6.0 / 9.8 / 19.5 |
+| Revised, merged, twice the triangles | 6 | 4.2 / 8.8 / 15.7 | 6.8 / 11.4 / 24.2 |
+| Revised, merged, four times the triangles | 6 | 4.9 / 9.9 / 16.8 | 8.8 / 15.2 / 30.0 |
+| Revised, merged, no shadows | 4 | 3.0 / 7.1 / 13.5 | 4.6 / 8.0 / 15.9 |
 
-| Build | Draws per character | Triangles worn | RTX 5070: 25 / 50 / 100 | Radeon 780M: 25 / 50 / 100 |
-|---|---|---|---|---|
-| No armour | 2 | 0 | 3.3 / 6.2 / 12.7 | 5.1 / 8.4 / 16.2 |
-| Five separate pieces and sword | 14 | 5,743 | 6.8 / 12.2 / 23.0 | 8.4 / 14.4 / 26.6 |
-| Pieces merged into one mesh | 6 | 5,743 | 4.4 / 8.6 / 17.0 | 6.3 / 11.3 / 20.5 |
-| Merged, twice the triangles | 6 | 11,486 | 4.4 / 9.0 / 17.3 | 6.6 / 11.9 / 22.5 |
-| Merged, four times the triangles | 6 | 22,972 | 4.5 / 8.7 / 17.9 | 7.5 / 13.5 / 25.5 |
-| Merged, no shadows | 4 | 5,743 | 3.5 / 6.8 / 14.3 | 5.2 / 8.7 / 17.2 |
+What this shows:
+- The revised set has almost three times the overnight set's triangles and costs about the same: no measurable difference on the RTX 5070, and
+  at most about 1 ms at 50 characters on the Radeon.
+- Separate pieces cost more than triangles. Merging saves 2 to 3 ms at 50 characters on both cards.
+- Triangles do matter on the Radeon beyond this: four times the revised count adds about 5 ms at 50 characters.
+- At 50 characters most of the frame is processor work preparing draws and skeletons.
+- Suggested provisional budget: up to about 16,000 triangles a set, one mesh and one material per piece, merged when worn. Pieces can only
+  merge with one draw when they share a texture sheet or array, so decide the texture layout with that in mind.
+- For distance, a merged low version without its own shadow should save most. Untested.
 
-Revised Steel (13,490 triangles, an earlier build), Radeon 780M only: separate pieces 8.8 / 14.8 / 28.7, merged 6.5 / 13.2 / 24.4.
-This run was the least steady, with up to 20% between repeats.
-
-What this shows so far:
-- The number of separate meshes costs more than triangles. At 50 characters, separate pieces add 3 to 4 ms over
-  merged ones (one mesh for all five pieces). Four times the triangles adds 0.1 ms on the RTX 5070 and 2.2 ms on the Radeon.
-- Most of a frame is processor work, preparing draws and skeletons, not the graphics card.
-- So 11,000 to 14,000 triangles a set looks affordable on this evidence if pieces are merged when worn. Textured pieces can
-  only be merged when they share one texture sheet or array, so decide the texture layout with that in mind.
-- For distance, a merged low version without its own shadow should save more than thinning triangles alone. Untested.
-
-Baseline figures still missing: textures, and low versions for distance.
+Still missing: textured sets, low versions for distance, phones or older laptops.
