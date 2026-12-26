@@ -80,6 +80,15 @@ def mantle(it, b, f, C, CN):
     def bone(a, h):          # share of chest, shoulder and arm at an angle; h runs 0 at the neck to 1 at the hem. It changes slowly, so neighbours and layers stay together. In front the chest leads.
         q, c = abs(math.sin(rad(a))), math.cos(rad(a)); k = soft(c / .4); w = mix(soft((q - mix(.50, .60, h)) / .45), .70 * soft((q - .55) / .45), k); u = mix(.10, mix(.50, .12, k), h) * soft((q - .80) / .20); o = {'Spine2': 1 - w, SH(a) + 'Shoulder': w * (1 - u), SH(a) + 'Arm': w * u}; return {n: x for n, x in o.items() if x > .02}
     ub = lambda p: bone(math.degrees(math.atan2(p.x, C.cy - p.y)), soft((Z(b, 1.445, 1.39) - p.z) / .10))
+    for p in it.parts:          # behind, the shirt under the mantle moves with it, so it stays under the scales
+        if p['name'] == 'shirt':
+            sb = calm(b)
+            def under_back(v):
+                k = soft((v.y - C.cy + .010) / .04) * soft((v.z - Z(b, 1.27, 1.225)) / .05) * (1 - soft((abs(v.x) - b.J['LeftArm'].x - .010) / .05)); o = {}
+                for m, q in ((sb(v), 1 - k), (ub(v), k)):
+                    for n, x in m.items(): o[n] = o.get(n, 0) + x * q
+                return o
+            p['bind'] = under_back
     # flexible layer under the scales
     N = 32; fr = lambda a: mix(.50, 1, soft((abs((a + 180) % 360 - 180) - 25) / 55)); R = [[CN(360 * j / N, h * fr(360 * j / N), o) for j in range(N)] for h, o in ((.06, -.008), (.20, -.010), (.34, -.010), (.48, -.010), (.60, -.012), (.72, -.030))]; c = Vector((0, C.cy, Z(b, 1.25, 1.21))); it.grid(R, 'wrap', lambda p: p - c, ub, True, .004, False, name='undermantle', ramp=HIDE, smooth=64); it.clear(A.covers(b, 'torso'), .004, only=('undermantle',))
     fold_a = lambda a: abs((a + 180) % 360 - 180)
@@ -87,11 +96,11 @@ def mantle(it, b, f, C, CN):
     sweep = lambda a: 20 * (1 - soft((fold_a(a) - 45) / 95)) * (1 if math.sin(rad(a)) > 0 else -1); out = lambda q, a, k=1.: (lambda t: q + k * sweep(a) * t ** 1.15); pointed = leaf(.24, 1.75, 1.35)
     for i in range(1, 11):
         t = .5 + (i - 5) * .0845; w = .056 + .010 * (i == 5); a0, a1, a = sl(t - w), sl(t + w), sl(t); d = 0 if i == 5 else 1 if i < 5 else -1; tip = low(fold_a(a)) if i else .40
-        scale(it, CN, out(a0, a), out(a1, a), .12 if i in (0, 1, 10) else .34, tip, bone(a, 1), HIDE, PALE, shape=pointed if i in (0, 1, 9, 10) else leaf(.20, 2., 1.7), belly=.007, lift=(.001, .015 + .003 * (i == 5)), twist=.008 * d, rw=.0085, rise=.003, off=.003 * (i == 5) + .004 * (i == 0), lip=0 if i in (1, 9, 10) else .022, tuck=.012 * (i in (0, 1, 9, 10)))
+        scale(it, CN, out(a0, a), out(a1, a), .12 if i in (0, 1, 10) else .34, tip, ub if 2 <= i <= 8 else bone(a, 1), HIDE, PALE, shape=pointed if i in (0, 1, 9, 10) else leaf(.20, 2., 1.7), belly=.007, lift=(.001, .015 + .003 * (i == 5)), twist=.008 * d, rw=.0085, rise=.003, off=.003 * (i == 5) + .004 * (i == 0), lip=0 if i in (1, 9, 10) else .022, tuck=.012 * (i in (0, 1, 9, 10)))
     for i in range(10):
         t = .5 + (i - 4.5) * .0905; w = .058; a0, a1, a = su(t - w), su(t + w), su(t); d = 1 if i < 5 else -1
         if i < 2: continue                    # the large scale by the brooch takes this place
-        scale(it, CN, out(a0, a, .8), out(a1, a, .8), .10, up(fold_a(a)), bone(a, 0), HIDE, LIT, shape=pointed if i in (1, 9) else leaf(.22, 2., 1.7), belly=.007, rw=.0046, rise=.0016, lift=(.012, .020) if i < 8 else (.015, .027 - .003 * b.k), lip=0 if i > 7 else .022, twist=.007 * d)
+        scale(it, CN, out(a0, a, .8), out(a1, a, .8), .10, up(fold_a(a)), ub if 2 <= i <= 7 else bone(a, 0), HIDE, LIT, shape=pointed if i in (1, 9) else leaf(.22, 2., 1.7), belly=.007, rw=.0046, rise=.0016, lift=(.012, .020) if i < 8 else (.015, .027 - .003 * b.k), lip=0 if i > 7 else .022, twist=.007 * d)
     a0, a1 = su(.012), su(.135); scale(it, CN, lambda t: a0 + 22 * t ** 1.15, lambda t: a1 + 20 * t ** 1.15, .10, .60, {'Spine2': 1}, HIDE, PALE, shape=leaf(.24, 1.75, 1.35, .1), belly=.009, lift=(.017, .029), twist=.002, tuck=.020, lip=0, rw=.0075, rows=(.25, .5, .75))
 
 def cowl(it, b, f, C, CN):

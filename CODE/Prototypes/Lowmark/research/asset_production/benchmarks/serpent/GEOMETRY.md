@@ -1,6 +1,6 @@
 # Stillwater Serpent benchmark: untextured geometry
 
-26 December 2026. Fourth version, after the third independent review (`../review/SERPENT_GEOMETRY_R3.md`), which passed everything but two spots on the torso. Those are corrected here and wait for a recheck. Not approved, and not in the game.
+26 December 2026. Fourth version, after the third independent review (`../review/SERPENT_GEOMETRY_R3.md`), which passed all shapes. It was then reopened for how the shoulder scales move; that is corrected here and waits for a recheck. Not approved, and not in the game.
 Built by [serpent.py](serpent.py) with [hide.py](../tools/hide.py). Models: `../glb/stillwaterserpent_<head|torso|hands|legs|feet>_<male|female>.glb`.
 Picture: [both bodies and black outlines](serpent_geometry.jpg). Brief: [02_STILLWATER_SERPENT.md](../briefs/02_STILLWATER_SERPENT.md).
 
@@ -28,6 +28,7 @@ The second version (19,760 / 19,586 triangles) passed the movement and speed tes
 |---|---|
 | Boots | The slit beside the toe is closed, on both bodies |
 | Man's front armhole | The pale panel has more columns there and the shirt stays behind it, so its edge is one curve |
+| Shoulder scales, walk and idle | Rims of the lower row came through the upper row. The scales behind and beside the shoulder now share one smooth set of weights with the layer below them, and the shirt under the mantle's back follows it too. Only weights changed: points, faces and colors are the same as before |
 | Woman's back, run at 0.2 and 0.3 s | The vest lies up to 12 mm lower under the big middle scale and no longer comes through it. No other part changed, and the triangle count is the same |
 
 ## Changes after the second review
@@ -67,6 +68,7 @@ Each piece was also looked at worn alone. The crouch was looked at from the fron
 
 ## Known faults
 - Layers still cross in many movements, by up to 35 mm: neighboring mantle scales, the vest at the belt and the side scales against the shirt.
+- In casting and the bow draw, seen from behind, a pale line crosses a shoulder scale on the drawn-in side, and small dark nicks show at some lower scale edges on the woman.
 - In casting at 2.4 s the bracer cuts into the vest, which shows a pale fringe above the belt. The animation causes it: a bare forearm enters the body at the same moment.
 - Run, from the front: the raised thigh parts the skirt, and the strap over it shows a cut edge at 0.1 s. The reviewer accepted this.
 - Some scale tips and strap edges are slightly uneven. Close-up only.
