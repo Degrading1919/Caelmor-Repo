@@ -29,6 +29,7 @@ The second version (19,760 / 19,586 triangles) passed the movement and speed tes
 | Boots | The slit beside the toe is closed, on both bodies |
 | Man's front armhole | The pale panel has more columns there and the shirt stays behind it, so its edge is one curve |
 | Shoulder scales, walk and idle | Rims of the lower row came through the upper row. The scales behind and beside the shoulder now share one smooth set of weights with the layer below them, and the shirt under the mantle's back follows it too. Only weights changed: points, faces and colors are the same as before |
+| Woman's left front shoulder scale, run and arms overhead | The hidden edge of the next scale came through it. That edge now moves with the front scale. Only the woman's torso weights changed |
 | Woman's back, run at 0.2 and 0.3 s | The vest lies up to 12 mm lower under the big middle scale and no longer comes through it. No other part changed, and the triangle count is the same |
 
 ## Changes after the second review
