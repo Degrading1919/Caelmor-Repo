@@ -34,6 +34,25 @@ A flagged item is a place to look, not a verdict. Every problem is then labelled
 There is no clip for crouch, kneel, an overhead hold, lunge or head turns. Those are hand-set stills and every
 picture says STRESS POSE. Hit reaction and defeat are real clips; the hit is laid over the idle, as in the game.
 
+## Stillwater Serpent, first build (1d2ac76, untextured)
+
+Superseded: it is being revised after `benchmarks/review/SERPENT_GEOMETRY.md`. 44 movements and poses on both bodies: no stretching, at most one skin
+point in any of them. Faults sent to the modeler for the same pass:
+
+| Problem | Where seen | Label |
+|---|---|---|
+| Skirt scales sink into each other and leave jagged wedges | walk and run 0.88 s from behind, one-handed swing 0.64 s, both | weighting |
+| Front mantle scales leave with the arms and bare the plain under-mantle | cast 2.4 s, both | weighting |
+| Outer shoulder scale stands off the raised arm | mine 0.56 s, both | weighting |
+| Sleeve and shirt break through each other | two-handed swing 0.6 s, cast 3.84 s, run 0.88 s, male | geometry |
+| Neck folds cut each other under the chin | cast 2.4 and 3.84 s, clearest on the male | geometry |
+| Small dark hole in a rear mantle scale | run 0.88 s, female | geometry |
+| Small gap between skirt and belt at the hip | fall 1.52 s, both | geometry |
+| Skin at the nape | head fully down (stress), female | geometry |
+
+Hair must be hidden under the hood (coiled up to 71 percent outside it); beards sit in the opening. Mixed: the Ridge Wool tunic's hem comes through
+the skirt, and the Ridge Wool hood cuts the neck folds.
+
 ## Painted Steel (paint commit ea7f15a, meshes of 079a7af)
 
 Full run on both bodies, 26 December: 29 movements, 15 stress poses, nine mixed outfits, all hair and beards, close views in neutral light with the
