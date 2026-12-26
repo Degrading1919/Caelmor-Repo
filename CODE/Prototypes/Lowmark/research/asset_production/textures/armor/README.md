@@ -4,6 +4,18 @@ METHOD2 painting for the benchmark sets. 26 December 2026. **Steel, all five pie
 
 Pictures: [man](../review/steel_r3_male.jpg) and [woman](../review/steel_r3_female.jpg) (paint only, Landing, storm, close views; made with the reviewer's `lit.mjs`, reflection without sun), [casting at 3.84 s and 2.4 s](../review/steel_r3_cast.jpg) (man above, woman below), [the final body armor in motion](../review/steel_r4_motion.jpg), [cheap fallback](../review/steel_r2_fallback.jpg).
 
+## Stillwater Serpent: hands, legs and the woman's body armor (awaiting review)
+
+Built on commit bc22f58. [Pictures](../review/serpent_r3.jpg): woman above, man below, in neutral, Landing and storm light, then close up. **In the man's pictures the body armor is still the modeler's plain colors; its shape is not passed yet.** The boots are on the old model (bc90068).
+
+- **Mantle and skirt**: no painted scales. Each modeled scale gets its own direction from its edge, darker at the root and lighter at the tip, one soft streak and faint growth lines (`panel()`).
+- **Chest**: smooth teal wraps with one streak each and one faint patch of scales on the upper one. The pale band has long soft belly folds and is a step darker than the edges (`sash()`).
+- **Bracers**: scales only on the big upper plate. **Straps**: the flat reed weave, on 1.6 times the texel density.
+- **Cloth and leather**: charcoal shirt and trousers, dark brown gloves and belt, pale metal buckle and brooch, a green glass stone.
+- **Moving parts**: the sleeves near the armpit and the cloth under the mantle keep full texel density (`KEEP`), because they show in motion.
+- Hide averages OKLab lightness .41 (hands), .45 (legs and body armor); the standard is .451. `verify.py`: all pieces match their reviewed models.
+- **Not checked yet**: motion and shimmer, planned for the whole set.
+
 ## Stillwater Serpent: hood and boots (paint passed by the reviewer)
 
 Built on commit bc90068, both bodies. The boots move to the cleaned model when it is committed. Torso, hands and legs wait. [Pictures](../review/serpent_r2.jpg): paint close up, then neutral, Landing and storm light, man above and woman below. The last two columns are gameplay size. The unpainted pieces there show the modeler's plain colors. [First round](../review/serpent_r1.jpg).

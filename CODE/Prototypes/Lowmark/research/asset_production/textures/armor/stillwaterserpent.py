@@ -1,8 +1,9 @@
 """Stillwater Serpent: which recipe each named part gets, and the hand-placed marks. Marks are (kind, strength, width in mm, points...) in the part's own space: across -1..1 (+ is to the viewer's left when facing the plate), down 0..1.
 Pale belly skin belongs only on the edges the modeler colored pale; the vertex colors say where."""
 from paint_armor import *
+from steel import glove, soft
 SIZE = dict(legs=1024, torso=1024, hands=512, feet=512, head=512); TARGET = ('main hide', '#2c5f60')
-HIDE_IDS = dict(head=[0], feet=[8, 9, 10, 11, 12, 13])
+HIDE_IDS = dict(head=[0], feet=[8, 9, 10, 11, 12, 13], hands=[2, 3, 4, 5, 6, 7, 8, 9, 18, 19], legs=[*range(9, 21)], torso=[2, 3, 5, 6, *range(8, 27)])
 HEAD = {'hood': [('dusk', .6, 50, (.45, .90)), ('dusk', .5, 60, (-.55, .85))]}
 FEET = {
  'wrap_r': [('cut', .6, 1.3, (-.18, .48), (-.05, .54))],
@@ -17,6 +18,36 @@ def near(P, pts, every=1):
 def curve(x, y, n=60, period=None, top=False):
     """y as a smooth function of x, from scattered texels."""
     b = np.linspace(x.min(), x.max(), n + 1); k = np.digitize(x, b[1:-1]); ok = np.array([(k == j).sum() > 3 for j in range(n)]); m = (b[1:] + b[:-1]) / 2; v = np.array([(np.percentile(y[k == j], 99) if top else np.median(y[k == j])) if o else 0 for j, o in enumerate(ok)]); return lambda q: np.interp(q, m[ok], v[ok], period=period)
+
+
+def edges(s, p):
+    """The modeler's edge colors: pale belly skin, and the soft teal of inner edges."""
+    k = s.K[p.i]; r = k[:, 0] / k[:, 1].clip(1e-5); return (r > .60) & (k[:, 0] > .03), (r > .30) & (r <= .60) & (k[:, 1] > .14)
+def panel(s, i, line, streak=.5, base=0., tip=None, lean=.25, grow=1., scale=None):
+    """One modeled scale or panel: darker at the root, lighter toward its tip, one long soft streak, faint growth lines that follow its edge. No small scales on it, unless scale asks for one patch.
+    The tip is where the modeled edge is, so every scale on the mantle and skirt gets its own direction."""
+    p = Plate(s, [i], line, (0, -1, 0), 'round'); soft(p, .45); base = base - .045; pale, soft_ = edges(s, p); on = pale | soft_; n = p.N.mean(0); c0 = p.P.mean(0); a = np.array(tip, F) if tip is not None or not on.any() else p.P[on].mean(0) - c0
+    if tip is None and not on.any(): a = np.array([0, 0, -1.], F)
+    n = n / max(np.linalg.norm(n), 1e-6); a = a - n * (a @ n) * (np.linalg.norm(p.N.mean(0)) > .5); a /= np.linalg.norm(a); c = np.cross(n, a); c /= max(np.linalg.norm(c), 1e-6); q = p.P - c0; t = q @ a; lo, hi = np.percentile(t, (1, 99)); L = hi - lo; t = (t - lo) / L; x = q @ c; x = x - np.median(x); b = x / np.percentile(np.abs(x), 98); p.t = t.clip(0, 1)
+    D = near(p.P, p.P[on], 20) if on.any() else np.full(len(p.i), 1., F); st = gauss(b + .22 - lean * (t - .5), .20) * step(.12, .40, t) * step(.95, .62, t) * step(.004, .014, D); fc, show = scale(p, t * L, x, D) if scale else (None, 0.)
+    v, pal, r, m = serpent(p, fc, show, base=base, grad=-.27, streak=1.6 * streak * st, lift=1.4, seed=i); v = v - .055 * b.clip(-1.2, 1.2) ** 2 - .09 * gauss(D - .003, .004); f = grow * step(.1, .4, t)
+    for d in (.014, .028): v = v - .035 * f * gauss(D - d, .0032) + .025 * f * gauss(D - d - .005, .003)
+    e = belly(p, x, -.03); return p, [(None, (v, pal, r, m), []), (soft_, (np.full(len(v), .83, F) + .06 * p.N[:, 2] - shade(p, .30, .18), SERPENT, np.full(len(v), .60, F), np.zeros(len(v), F)), []), (pale, e, [])]
+def sash(s, i, face, pale=False, streak=.6, scales_=False, base=0.):
+    """A diagonal chest wrap: smooth, with one streak along it. The pale one carries two or three long soft belly folds instead."""
+    Q = Line(s.P, np.array([0, 0, -1.])); Q.m = np.array([0, 0, 0]); p = Plate(s, [i], Q, face, 'round'); z = p.P[:, 2]; w = z + .65 * p.u; lo, hi = np.percentile(w, (2, 98)); k = (w - lo) / (hi - lo); al = (p.u - .65 * z) / 1.19; a0, a1 = np.percentile(al, (2, 98)); g = (al - a0) / (a1 - a0); bend = .05 * np.sin(g * 5 + i) + .03 * noise(P3(al / .08, al * 0, i), 5)
+    if pale:
+        v = .425 + .10 * p.N[:, 2] + .05 * noise(p.P / .09, 62) + .02 * noise(p.P / .02, 63) - shade(p, .36, .24)
+        for at, amt in ((.24, .8), (.50, 1.), (.76, .8)): x = (k - at - bend) * (hi - lo) / 1.19; fade = step(.0, .25, g) * step(1., .7, g + .15 * np.sin(at * 40)); v = v + amt * fade * (.055 * gauss(x - .006, .006) - .105 * gauss(x + .003, .0055))
+        return p, [(None, (v, BELLY, np.full(len(v), .64, F), np.zeros(len(v), F)), [])]
+    st = gauss(k - .58 - bend, .10) * step(.12, .4, g) * step(.92, .6, g); fc, show = (rows(al - a0, (w - lo) / 1.19, .030, .15, .2), step(.42, .22, k + .06 * noise(p.P / .05, 57)) * step(.04, .12, k) * step(.05, .2, g) * step(.98, .8, g)) if scales_ else (None, 0.)
+    return p, [(None, serpent(p, fc, show, base=base, grad=.14, streak=streak * st, seed=i), [])]
+def strap(s, ids_line, i, side=False):
+    """A reed strap. Round a limb it is measured from its own middle height; a hanging strap from its own middle line."""
+    p = Plate(s, [i], ids_line, (0, -1, 0), 'round')
+    if side: y = 1 if p.P[:, 1].mean() > 0 else -1; mid = curve(p.P[:, 2], p.P[:, 0], 24); a = p.P[:, 0] - mid(p.P[:, 2]); return p, [(None, reed(p, p.P[:, 2], a, np.percentile(np.abs(a), 95), .0155), [])]
+    th = p.u / p.R; h = p.v; mid = curve(th, h, 48); a = (h - mid(th)) * .85; return p, [(None, reed(p, p.u * 1.1, a, np.percentile(np.abs(a), 95), .0115), [])]
+def flat(p, v, stops, r, m=0.): n = len(p.i); return np.broadcast_to(np.asarray(v, F), n).copy(), stops, np.full(n, r, F), np.full(n, m, F)
 
 
 def plates(s):
@@ -43,3 +74,23 @@ def plates(s):
             p = Plate(s, [14 + k], leg, out, 'round'); th = p.u / p.R; mid = curve(th, p.P[:, 2], 48); w = p.P[:, 2] - mid(th); yield p, [(None, reed(p, p.u * 1.15, w * .85, np.percentile(np.abs(w * .85), 96)), [])]
             for i, n, l, f in ((0, 'toe_' + e, al, (0, 0, 1)), (4, 'vamp_' + e, al, (0, 0, 1)), (2, 'heel', foot, (0, 1, 0))): p = Plate(s, [i + k], l, f, n if i != 2 else 'round'); v, pal, r, m = leather(p, BOOT, False, .60, .55); yield p, [(None, (v - .10, pal, r + .08, m), FEET.get(n, []))]
             p = Plate(s, [6 + k], foot, (0, -1, 0), 'round'); c = leather(p, TAN, False, .82, .6); yield p, [(None, (c[0] - .12, *c[1:]), [])]
+    elif s.slot == 'hands':
+        for k in (0, 1):
+            arm = limb(s.P[s.C == 4 + k]); sx = 1 if k == 0 else -1; p = Plate(s, [k], arm, (sx, 0, 0), 'round'); yield p, [(None, glove(s, p, k, 18, GLOVE), [])]
+            patch = lambda p, f, x, D: (rows(f.max() - f, x, .025, .15, .1), step(.050, .024, D + .008 * noise(p.P / .04, 57)) * step(.0, .008, D))      # the one patch of small scales on the hands: the big upper plate, under its pale edge
+            yield panel(s, 4 + k, arm, .5, scale=patch); yield panel(s, 2 + k, arm, 0., -.05); yield panel(s, 6 + k, arm, .4); yield panel(s, 8 + k, arm, .3); yield panel(s, 10 + k, arm, 0.); yield panel(s, 18 + k, arm, .5)
+            for i in (12, 14, 16): yield strap(s, arm, i + k)
+    elif s.slot == 'legs':
+        Q = Line(s.P, np.array([0, 0, -1.])); Q.m = np.array([0, .01, 0])
+        for i in (0, 1, 2, 7, 8, 25, 26): p = Plate(s, [i], limb(s.P[s.C == i]) if i in (25, 26, 1, 2) else Q, (0, -1, 0), 'round'); soft(p, .72); yield p, [(None, cloth(p, CHARCOAL), [])]
+        for i in (3, 6): p = Plate(s, [i], Q, (0, -1, 0), 'round'); c = leather(p, BROWN, True, .58); yield p, [(None, c, [])]
+        for i in (4, 5): p = Plate(s, [i], Q, (0, -1, 0), 'round'); yield p, [(None, steel(p, base=.08), [])]
+        for i in range(9, 21): yield panel(s, i, Q, {9: .2, 12: .2, 11: .4, 14: .4, 10: .7, 13: .7, 15: .5, 16: .5, 17: .6, 18: .6, 19: .7, 20: .7}[i], base=-.08 if i in (9, 12) else -.02)
+        for i in range(21, 25): yield strap(s, Q, i, True)
+    elif s.slot == 'torso':
+        Q = Line(s.P, np.array([0, 0, -1.])); Q.m = np.array([0, .0, 0]); fr, bk = (0, -1, 0), (0, 1, 0); p = Plate(s, [0], Q, fr, 'round'); soft(p, .72); yield p, [(None, cloth(p, CHARCOAL), [])]
+        yield sash(s, 1, fr, True); yield sash(s, 4, bk, True); yield sash(s, 2, fr, streak=.7, scales_=True); yield sash(s, 3, fr, streak=.3, base=-.03); yield sash(s, 5, bk if s.P[s.C == 5][:, 1].mean() > .02 else fr, streak=.5)
+        for i in (6, 27, 28, 29, 30, 7): p = Plate(s, [i], Q, fr, 'round'); v, pal, r, m = serpent(p, base=-.09 if i == 7 else -.02, grad=.08); f = noise(P3(p.u / .16, p.v / .010, i), 21); v = v + (.05 * f if i != 7 else 0.) + .06 * gauss(p.d, .003); yield p, [(None, (v, pal, r + .05, m), [])]
+        for i in range(8, 27): yield panel(s, i, Q, {12: .6, 26: .5}.get(i, .32), grow=.8)
+        p = Plate(s, [31], Q, fr, 'round'); yield p, [(None, steel(p, base=.12), [])]
+        p = Plate(s, [32], Q, fr, 'round'); q = p.P - p.P.mean(0); h = q[:, 2] / np.abs(q[:, 2]).max(); x = q[:, 0] / np.abs(q[:, 0]).max(); yield p, [(None, flat(p, .60 - .20 * h + .10 * x + .42 * gauss(np.hypot(x + .35, h - .45), .28) + .10 * gauss(np.hypot(x - .3, h + .5), .35), GLASS, .28), [])]

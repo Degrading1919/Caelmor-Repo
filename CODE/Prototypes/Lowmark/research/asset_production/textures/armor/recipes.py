@@ -42,6 +42,7 @@ def leather(p, stops=BELT, stitch=True, sheen=.50, edge=1.):
 
 # ---- Stillwater Serpent: hide, belly, reed. Colors are the approved standard's: #2c5f60 main, #1e4346 second, #b9c9a8 belly, #0d2225 shadow, #7db0aa highlight.
 SERPENT = ('#0d2225', '#1e4346', '#2c5f60', '#52898a', '#8fc0b9'); BELLY = ('#2f3b30', '#74866a', '#b2c2a1', '#d3dfc6', '#eef4e4'); REED = ('#231a10', '#544127', '#877044', '#bba677', '#e6d8b0'); BOOT = ('#0a0e0f', '#192021', '#2b3535', '#56625f', '#939f9a'); LINING = ('#06080a', '#0e1316', '#1a2327', '#34424a', '#5a6a70')
+CHARCOAL = ('#0a0c0c', '#171a1a', '#282c2b', '#4a504e', '#7d8481'); GLOVE = ('#0f0b09', '#201712', '#38291f', '#5e4838', '#8f7864'); BROWN = ('#150d09', '#2c1b12', '#4a3021', '#7b5940', '#b08f70'); GLASS = ('#12302f', '#2f6a63', '#6fae9f', '#b4dccb', '#f0fbf4')
 def rows(f, c, size, grade=0., reach=.2, wander=.10):
     """Turn metres along the flow (f) and across it (c) into scale units, so that scales get smaller along the flow. grade: how much smaller they are after `reach` metres."""
     k = grade / reach; g = (1 - k * np.clip(f, -reach, reach * 1.6)).clip(.35, 1.6); F_ = np.where(k > 0, -np.log(g) / max(k, 1e-6), f) / size; C_ = c / (size * g); q = P3(F_ * .35, C_ * .35, 3.3)
