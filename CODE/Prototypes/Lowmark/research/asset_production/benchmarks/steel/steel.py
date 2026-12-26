@@ -60,7 +60,7 @@ def shoulders(it, b, f):
     g = (1., 1.)[b.k]; G = Sweep(P, ((0, .088 * g), (.25, .096 * g), (.5, .090 * g), (1, .072 * g)), ((0, .040 * f), (.12, .052 * f), (.30, .072 * f), (.5, .088 * f), (1, .078 * f)), ((0, h.y - .004), (.5, h.y - .006), (1, e.y + (h.y - e.y) * .3)))
     sw = lambda mid, end: curve((0, end), (.22, mix(end, mid, .52)), (.5, mid), (.78, mix(end, mid, .52)), (1, end)); C = (.10, .22, .36, .5, .64, .78, .90)
     plate(it, G, -50, 50, .12, .40, cols=(.3, .5, .7), rows=(.25, .6), off=lambda s, t: -.060 + .036 * soft(t / .3), rim='', edges='', bind={'LeftShoulder': 1}, role='wrap', ramp=MAIL, name='pad', smooth=60)      # mail under the cap
-    for (n, w, a, z, bn) in ((2, 86, (.62, .42), (.955, .72), 'LeftArm'), (1, 88, (.47, .26), (.775, .55), 'LeftArm'), (0, 90, None, (.585, .34), 'LeftShoulder')):
+    for (n, w, a, z, bn) in ((2, 86, (.62, .42), (.955, .72), 'LeftArm'), (1, 88, (.47, .26), (.775, .55), 'LeftArm'), (0, 90, None, (.585, .34), 'LeftArm')):      # all three ride on the upper arm: with the cap on the shoulder bone, the second plate cut through it whenever the arm swung forward
         tp = sw(*a) if a else 0.; fl = lambda s, t, n=n: (.001, .007, .018 * soft(t / .22 + .15))[2 - n] * 1. + .010 * t * t - (.004 if n < 2 and t < .01 else 0)
         plate(it, G, -w if n else line((0, -46), (.18, -60), (.5, -w), (1, -w)), w if n else line((0, 46), (.18, 60), (.5, w), (1, w)), tp, sw(*z), cols=C, rows=(.17, .36, .66) if n == 0 else (.5,), off=fl, rim='b', bevel='tlr' if n == 0 else 'lr', edges='tblr' if n == 0 else 'blr', bind={bn: 1}, name='pauldron', rw=.0105 if n == 0 else .0058, rise=.0034 if n == 0 else .0026, taper=PEAK if n == 0 else None, fade=None if n == 0 else MID, inside=True, **PL)
 

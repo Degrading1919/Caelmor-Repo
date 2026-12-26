@@ -27,6 +27,8 @@ One mesh and one material per piece. The colors are placeholders for the painted
 - The mail behind the plates is drawn in, and mail that can never be seen under the chest plate is removed.
 - The mail shoe follows the foot up to the top of the heel plate and only then blends into the shin. Mail always hidden by a boot plate is removed.
 - The helmet's mail widens at the neck and ends under the neck guard at the back, with a finished edge.
+- All three shoulder plates follow the upper arm. `integration/BENCHMARK_LIMITS.md` puts the top plate on the shoulder bone, but then the second plate cut through
+  the cap whenever the arm swung forward (casting, bow, hit). Sharing the turn between the plates bent them. Checked by eye in casting, bow, run, walk, hit, swings, chop, mining and overhead.
 - The extra triangles since the first version went into the closed boots, knuckles, waist and helmet.
 
 ## Motion test
