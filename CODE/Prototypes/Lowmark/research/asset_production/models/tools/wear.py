@@ -131,7 +131,7 @@ class Worn(amk.Item):
                 g += [q] if not bent else [[q[0], q[1], q[2]], [q[0], q[2], q[3]]] if (a - c_).length < (b_ - d).length - 1e-6 else [[q[0], q[1], q[3]], [q[1], q[2], q[3]]]; t2 += [t] * (2 if bent else 1)
             f, tn = g, t2
         if lip and back and callable(bind):              # a bending shell: both sides split along the same diagonal, so they cannot cross
-            tn = [t for t in tn for _ in (0, 1)]; f = [t for q in f for t in ([q[0], q[1], q[2]], [q[0], q[2], q[3]])]
+            tn = [t for t, q in zip(tn, f) for _ in range(len(q) - 2)]; f = [t for q in f for t in (([q[0], q[1], q[2]], [q[0], q[2], q[3]]) if len(q) == 4 else (q,))]
         if lip:
             H = len(R) - 1; B = []
             if 't' in sides: B.append([I(0, j) for j in range(n)] + ([I(0, 0)] if loop else []))

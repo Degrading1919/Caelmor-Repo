@@ -80,10 +80,10 @@ def round_cap(it, b, rows, role='metal', m=7, name='pauldron', lip=.006, smooth=
         R.append(r)
     R[0] = [p + Vector((.024, 0, 0)) * (p.y > O.y) for p in R[0]]
     it.grid(R, role, lambda p: p - (O + Vector((-.02, 0, -.05))), cap, False, lip, True, back=True, name=name, smooth=smooth, **k); return O, ww, dd, cap
-def yoke_top(it, b, role='metal', low=.050, wide=.030, lift=.003, name='yoke', **k):
+def yoke_top(it, b, role='metal', low=.050, wide=.030, lift=.003, name='yoke', arm=0., **k):
     """The top of the shirt becomes the plate over the shoulder slope: same surface, same weights, so nothing can push through it."""
-    h = b.J['LeftArm']; p = next(q for q in it.parts if q['name'] == 'shirt'); neck = b.cut['neck']
-    up = lambda q: (lambda c: c.z > h.z - low and abs(c.x) < h.x + wide and c.z < neck - .004)(sum((p['v'][i] for i in q), Vector()) / len(q)); hit = [up(q) for q in p['f']]; ix = {}; v = []; f = []
+    h = b.J['LeftArm']; ad = (b.E['LeftArm'] - h).normalized(); p = next(q for q in it.parts if q['name'] == 'shirt'); neck = b.cut['neck']
+    up = lambda q: (lambda c: c.z > h.z - low and abs(c.x) < h.x + wide and c.z < neck - .004 or (arm and abs(c.x) > h.x - .05 and (Vector((abs(c.x), c.y, c.z)) - h).dot(ad) < arm))(sum((p['v'][i] for i in q), Vector()) / len(q)); hit = [up(q) for q in p['f']]; ix = {}; v = []; f = []
     for q, y in zip(p['f'], hit):
         if y: f.append([ix.setdefault(i, len(ix)) for i in q])
     v = [None] * len(ix)
@@ -217,3 +217,30 @@ def fin(it, P, W, w, th, bind, both=True, n=7, role='metal', name='fin', tone=.0
     for i in range(n - 2): q += [[i * 4 + j, i * 4 + (j + 1) % 4, i * 4 + 4 + (j + 1) % 4, i * 4 + 4 + j] for j in range(4)]; T += [tone, tone - .05, tone - .05, tone]
     q += [[m - 4 + j, m - 4 + (j + 1) % 4, m] for j in range(4)] + [[3, 2, 1, 0]]; T += [tone] * 5; cs = [f(i / 24) for i in range(25)]
     return it.put(v, q, role, bind, lambda p: p - min(cs, key=lambda c: (c - p).length), both, tone=T, name=name, smooth=smooth, **k)
+
+def boxed(sec, off, g, sq):
+    """One point of a rounded box at g degrees (0 side, 90 front)."""
+    c, x, y, e = sec; rx, ry = (e[1] - e[0]) / 2 + off, (e[3] - e[2]) / 2 + off; q, d = math.cos(math.radians(g)), math.sin(math.radians(g)); return c + x * ((e[0] + e[1]) / 2 + rx * math.copysign(abs(q) ** (2 / sq), q)) + y * ((e[2] + e[3]) / 2 + ry * math.copysign(abs(d) ** (2 / sq), d))
+
+
+# ---- hide and cloth ----
+def cross(it, P, N, up, w=.015, h=.012, bind='skin', both=True, ramp=None, role='accent', t=.0034, name='stitch'):
+    """Wide cross stitch: two thin strips, slightly raised where they meet."""
+    N = Vector(N).normalized(); u = Vector(up); u = (u - N * u.dot(N)).normalized(); r = u.cross(N); P = Vector(P)
+    for d in (-1, 1): g = (r * w + u * d * h); l = g.length; g = g / l; q = N.cross(g); it.grid([[P + g * a * l + q * e + N * (.0035 if a == 0 else 0) for a in (-1, 0, 1)] for e in (-t, t)], role, lambda p: N, bind, False, 0, both, ramp=ramp, tone=.08, name=name)
+def halves(R, g=.014, s=.012):
+    """Splits full 12-point rings into an open left front slab and a back slab, with a gap down the front and at the sides."""
+    g = g if callable(g) else (lambda i, q=g: q); f = [[r[0] + F * s, r[1], r[2], Vector((g(i), r[3].y, r[3].z))] for i, r in enumerate(R)]; k = [[r[6] - F * s, *r[7:12], r[0] - F * s] for r in R]; return f, k
+def skirt_bind(b, w0, top=.03, deep=.10, share=.55):
+    """Short skirt under a belt: rigid at the belt, then the outer parts swing with the thighs."""
+    sp = b.spine()
+    def f(p):
+        if p.z > w0 - top: return sp(p)
+        t = share * clamp((w0 - top - p.z) / deep) * clamp(abs(p.x) / .08); return {'Hips': 1 - t, ('Left' if p.x > 0 else 'Right') + 'UpLeg': t}
+    return f
+def panel_bind(b, zt, zb):
+    """Long front or back panel: hangs from the hips, each half carried by its own leg, and falls again below the knee."""
+    kz = b.J['LeftLeg'].z
+    def f(p):
+        a = clamp((zt - p.z) / (zt - zb)); a = .92 * a * a * (3 - 2 * a); g = .75 * clamp((kz + .06 - p.z) / .14); s = .5 + .5 * clamp(p.x / .09, -1, 1); w = {'Hips': 1 - a, 'LeftUpLeg': a * s * (1 - g), 'LeftLeg': a * s * g, 'RightUpLeg': a * (1 - s) * (1 - g), 'RightLeg': a * (1 - s) * g}; return {k: v for k, v in w.items() if v > 0}
+    return f
