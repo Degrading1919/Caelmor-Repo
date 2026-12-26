@@ -206,6 +206,7 @@ def ribbon(it, land, P, w, role, bind, off=.004, both=True, name='strap', n=5, l
         d = (S[min(n - 1, i + 1)] - S[max(0, i - 1)]).normalized(); q = Vector((-d.y, d.x)); h = mix(w, w if w1 is None else w1, i / (n - 1)); A_ = [(1, off), (0, off + crest * (1 - .6 * i / (n - 1))), (-1, off)] if crest else [(1, off), (-1, off)]
         for r, (s, o) in zip(rows, A_): r.append(land(*(p + q * h * s), o))
     c = sum((p for r in rows for p in r), Vector()) / sum(map(len, rows)); return it.grid(rows, role, lambda p: F, bind, False, lip, both, name=name, **k)
+swell = lambda w, a=.10, b=.88, p=.9: (lambda t: w * max(0, math.sin(math.pi * min(1, a + t * b))) ** p + .001)
 def bez(P):
     P = [Vector(p) for p in P]; return lambda t: P[0] * (1 - t) ** 3 + P[1] * 3 * (1 - t) ** 2 * t + P[2] * 3 * (1 - t) * t * t + P[3] * t ** 3
 def fin(it, P, W, w, th, bind, both=True, n=7, role='metal', name='fin', tone=.06, smooth=30, **k):

@@ -23,7 +23,7 @@ def hands(b):
     plaque(it, P(2.7, 1.2, -1.6, -3.4), p + n * .004 - u * .010, (x, n, u), .0048, bind=H, curve=1.6, name='hand_plate'); plaque(it, P(2.9, 2.6, -.4, -2.1), p + n * .0075 + u * .016, (x, n, u), .0050, bind=H, curve=1.6, tone=.12, name='hand_plate'); it.clear(A.covers(b, 'hands'), .002, only=('glove',)); return it
 
 def head(b):
-    it = Worn(b, 'x', 'Steel Helmet', 'head', 'steel', 1500); H = Head(b, .010); B = H.B; k = b.k; br = .078; low = (.186, .176)[k]
+    it = Worn(b, 'x', 'Steel Helmet', 'head', 'steel', 1500); H = Head(b, .010); B = H.B; k = b.k; br = .078; low = (.186, .198)[k]
     H.dome(it, [H.r(d, q, 0, rd=r, both=True) for d, q, r in ((br + .010, 1., .008), (.045, .985, .010), (.012, .84, .010), (-.010, .56, .008))], -.021, smooth=30); it.stud(H.C + U * (H.top + .0195), U, .011, .006, 6, bind=B, both=False)
     a = (118, 422); H.guard(it, [lambda o, d=d, q=q: H.r(d, q, .003 + o, a=a) for d, q in ((br + .002, 1.), (.145, 1.), (low, 1.06))])
     # hinged visor: brow plate, straight eye slit, ridged lower plate

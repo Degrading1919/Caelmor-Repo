@@ -147,4 +147,4 @@ def iron_feet(b):
     v = [p for r in so for p in r]; f = [[i * 4 + j, i * 4 + (j + 1) % 4, i * 4 + 4 + (j + 1) % 4, i * 4 + 4 + j] for i in range(5) for j in (0, 1, 3)] + [[0, 1, 2, 3], [20, 21, 22, 23]]; cc = D * (d0 + d1) / 2 + W * c0.dot(W) + U * .008; it.put(v, f, 'dark', 'skin', lambda p: p - (D * max(d0 + .02, min(d1 - .02, p.dot(D))) + W * cc.dot(W) + U * .008), True, ramp=LEATHER, shift=-.1, smooth=30, name='sole'); it.tuck('boot', ('shin_plate',), .010, .03); it.tuck('boot', ('instep', 'toe_cap'), .005, .03); return it
 SETS['iron'] = dict(head=iron_head, torso=iron_torso, hands=iron_hands, legs=iron_legs, feet=iron_feet)
 
-import steel, copper, skirl, boarhide, homespun      # later sets live in their own files and add themselves to SETS
+import steel, copper, skirl, boarhide, homespun, cinderbrand, stillsilver, mirewrought      # later sets live in their own files and add themselves to SETS

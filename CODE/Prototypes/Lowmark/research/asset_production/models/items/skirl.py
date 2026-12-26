@@ -3,7 +3,6 @@ import armour as A
 from plates import *
 from wear import Worn, shirt, trousers
 SLATE = ('#161b23', '#2c343f', '#434d5a', '#6d7885'); WOOL = ('#6d6550', '#b5aa8c', '#e6dcc2', '#f6f0de')
-swell = lambda w, a=.10, b=.88, p=.9: (lambda t: w * max(0, math.sin(math.pi * min(1, a + t * b))) ** p + .001)
 
 def torso(b):
     it = Worn(b, 'x', 'Skirl Body Armor', 'torso', 'skirl', 3500); shirt(it, ramp=SLATE, hem=.028, collar=.006); J = b.J; f = (1., .88)[b.k]; w0, hi, arm = b.cut['waist'], J['LeftArm'].z + .022, J['LeftArm'].z; sp = b.spine(); S = trunk(b); Z = [mix(w0 + .062, hi, k) for k in (0, .22, .46, .72, 1.)]
