@@ -1,0 +1,17 @@
+{
+ "skirl_warhammer": {
+  "match": "94%"
+ },
+ "iron_sword": {
+  "match": "98%"
+ },
+ "steel_greatsword": {
+  "match": "94%"
+ },
+ "timber_bow": {
+  "match": "94%"
+ },
+ "iron_shield": {
+  "match": "100%"
+ }
+}
