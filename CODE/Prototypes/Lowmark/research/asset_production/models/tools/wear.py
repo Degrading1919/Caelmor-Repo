@@ -156,12 +156,13 @@ class Worn(amk.Item):
             for q in s.parts[n0:]: q['front'] = nf
             return p
         return s.put(v, f, role, bind, cc, both, tone=tn, **k)
-    def tuck(s, name, plates, margin=.004, reach=.03, bind=True):
+    def tuck(s, name, plates, margin=.004, reach=.03, bind=True, where=None):
         """Pull an inner layer behind the plates that cover it. The skin below is hidden when worn, so the layer may sink."""
         for q in [q for q in s.parts if q['name'] in plates]:
             T = BVHTree.FromPolygons(q['v'], [(f[0], f[i], f[i + 1]) for f in q['f'][:q.get('front')] for i in range(1, len(f) - 1)])
             for p in [p for p in s.parts if p['name'] == name]:
                 for i, x in enumerate(p['v']):
+                    if where and not where(x): continue
                     c, n, _, _ = T.find_nearest(x, reach)
                     if c is None: continue
                     h = (x - c).dot(n); near = (x - c - n * h).length < .004
@@ -289,7 +290,7 @@ def shirt(it, off=.008, role='wrap', sleeve='wrist', hem=.055, collar=.018, name
     axis = lambda p: p - (Vector((0, mix(J['Spine'].y, J['Neck'].y, .5), min(p.z, nz - .06))) if abs(p.x) < abs(sh.x) - .02 else min((geometry.intersect_point_line(p, *q)[0] for q in ((sh, fa), (fa, fb))), key=lambda c: (c - p).length))
     k.setdefault('smooth', 60); V, F = whole(V, F); ax = lambda p: (lambda q: Vector((q.x * (1 if p.x >= 0 else -1), q.y, q.z)))(axis(Vector((abs(p.x), p.y, p.z)))); return it.put(V, F, role, 'skin', ax, False, name=name, **k)
 
-def trousers(it, off=.007, role='wrap', top=.018, end='ankle', name='trousers', **k):
+def trousers(it, off=.007, low=None, role='wrap', top=.018, end='ankle', name='trousers', **k):
     """Trousers: 18 columns at the waist, 11 round each leg, with a crotch gusset."""
     b = it.b; J = b.J; hj, kn, an = J['LeftUpLeg'], J['LeftLeg'], b.E['LeftLeg']; h = b.tree.ray_cast(Vector((.001, hj.y, .45)), Vector((0, 0, 1)), 1); zc = h[0].z; V, F = [], []
     def level(z):
@@ -305,6 +306,6 @@ def trousers(it, off=.007, role='wrap', top=.018, end='ankle', name='trousers', 
     for z in [zc - .035, mix(zc, kn.z, .5), kn.z + .055, kn.z, kn.z - .055, mix(kn.z, an.z, .42), ze]:
         if z >= ze: S.append(('LeftUpLeg', t(z, hj, kn)) if z > kn.z else ('LeftLeg', t(z, kn, an)))
     for bn, u in S:
-        c, w, f, d = b.frame(bn, u, (-1, 0, 0)); cur = [len(V) + q for q in range(11)]; V += b.ring(c, w, f, 11, off, 0, .13, .003); F += [[prev[q], prev[(q + 1) % 11], cur[(q + 1) % 11], cur[q]] for q in range(11)]; prev = cur
+        c, w, f, d = b.frame(bn, u, (-1, 0, 0)); cur = [len(V) + q for q in range(11)]; V += b.ring(c, w, f, 11, off if low is None or bn == 'LeftUpLeg' or u < .25 else low, 0, .13, .003); F += [[prev[q], prev[(q + 1) % 11], cur[(q + 1) % 11], cur[q]] for q in range(11)]; prev = cur
     axis = lambda p: p - (Vector((0, J['Hips'].y, p.z)) if p.z > zc + .01 else min((geometry.intersect_point_line(p, *q)[0] for q in ((hj, kn), (kn, an))), key=lambda c: (c - p).length))
     k.setdefault('smooth', 60); V, F = whole(V, F); ax = lambda p: (lambda q: Vector((q.x * (1 if p.x >= 0 else -1), q.y, q.z)))(axis(Vector((abs(p.x), p.y, p.z)))); return it.put(V, F, role, 'skin', ax, False, name=name, **k)

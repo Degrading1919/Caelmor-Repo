@@ -10,6 +10,11 @@ def deep_string(it, d=.02):
     """Bend the limbs a little further back so the resting string clears the wrist (x .15 instead of .13)."""
     top = max(abs(v.z) for p in it.parts for v in p['v'] if p['node'] == 'string')
     for p in it.parts: p['v'] = [Vector((v.x + d * (1 if p['node'] == 'string' else min(1.1, abs(v.z) / top) ** 2), v.y, v.z)) for v in p['v']]
+SHAFT = ('haft', 'grip_wrap', 'lower', 'column', 'core', 'ivory')
+def big_head(it, k=1.18):
+    """Review note: spear heads read small at game size. Enlarge everything above the shaft from the point where it sits on the shaft."""
+    P = [p for p in it.parts if p['name'] not in SHAFT and min(v.z for v in p['v']) > .5]; z0 = min(v.z for p in P for v in p['v'])
+    for p in P: p['v'] = [Vector((v.x * k, v.y * (1 + (k - 1) * .5), z0 + (v.z - z0) * k)) for v in p['v']]
 def two_hand_ring(it):
     """One unbroken wrap for both fists, the ring in the gap between them (hands at 0 and -.18), and a blade at least 9.8 cm wide."""
     w = [p for p in it.parts if p['name'] == 'grip_wrap']; z = [v.z for p in w for v in p['v']]; r = max(abs(v.y) for p in w for v in p['v']); m = w[0]['mat']; ring = [v.z for p in it.parts if p['name'] == 'mid_ring' for v in p['v']]
@@ -51,6 +56,7 @@ def finish_item(it):
     """Anchors measured from the finished mesh, and the arm fittings a shield needs."""
     if it.cat == 'shield': it.shield_back(); return
     if it.cat in ('sword', 'curved_sword'): short_grip(it)
+    if it.cat == 'spear': big_head(it)
     top = max((v for p in it.parts for v in p['v']), key=lambda v: v.z); it.empties['tip'] = (0, 0, top.z); g = CATS[it.cat][2]
     if isinstance(g, float): it.empties['grip_L'] = (0, 0, g)
     if it.cat == 'greatsword' and any(p['name'] == 'grip_wrap' for p in it.parts): two_hand_ring(it)
@@ -63,3 +69,4 @@ TUNE.update({
 })
 for c in CATS: TUNE.setdefault(f'stillsilver_{c}', {}).update(sides={'swirl': 3}); TUNE.setdefault(f'cinderbrand_{c}', {}).update(fin_tol=.0045)
 for c in CATS: TUNE.setdefault(f'mirewrought_{c}', {}).update(stroke_w=2.4)
+TUNE['mirewrought_dagger'].update(sides={'stone': 6})

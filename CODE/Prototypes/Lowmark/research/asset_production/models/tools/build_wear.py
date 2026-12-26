@@ -64,7 +64,7 @@ if SH:
             if not its: continue
             hid = set().union(*[covered(b, it) for it in its]); full = b.ob.data; cutm = full.copy(); import bmesh
             bm = bmesh.new(); bm.from_mesh(cutm); bm.verts.ensure_lookup_table(); bmesh.ops.delete(bm, geom=[v for v in bm.verts if v.index in hid and not edge(b, v.co, its)], context='VERTS'); bm.to_mesh(cutm); bm.free()
-            jobs = [('rest', v) for v in ('front', 'left', 'rear', 'three', 'game', 'wire')] + [(p, 'three') for p in ('overhead', 'run', 'reach')] + [('overhead', 'rear3'), ('run', 'left')]; last = None
+            jobs = [('rest', v) for v in ('front', 'left', 'rear', 'three', 'game', 'wire')] + [(p, 'three') for p in ('overhead', 'run', 'reach')] + [('overhead', 'rear3'), ('rest', 'rear3'), ('reach', 'left'), ('run', 'left')]; last = None
             for p, v in jobs:
                 if p != last: pose(b, p); last = p; rep[f'{st}_{g}_{p}'] = poke(b, its, hid)
                 b.ob.data = cutm; obs = [b.ob] + [it.obs[0] for it in its]; extra = []
