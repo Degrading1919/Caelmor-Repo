@@ -29,9 +29,11 @@ POSES = {
  'run': {'LeftUpLeg': [(X, -62)], 'LeftLeg': [(X, 78)], 'RightUpLeg': [(X, 32)], 'RightLeg': [(X, 42)], 'LeftArm': [(X, 42), (Y, 14)], 'LeftForeArm': [(X, -80)], 'RightArm': [(X, -38), (Y, -14)], 'RightForeArm': [(X, -85)], 'Spine1': [(Z, 12)]},
  'reach': {'LeftArm': [(X, -78)], 'RightArm': [(X, -78)], 'LeftForeArm': [(X, -18)], 'RightForeArm': [(X, -18)], 'Spine': [(X, 14)], 'Spine1': [(X, 10)], 'LeftUpLeg': [(X, -40)], 'RightUpLeg': [(X, -12)], 'LeftLeg': [(X, 40)], 'RightLeg': [(X, 30)]},
 }
+CLIPS = json.load(open(os.path.join(HERE, 'poses.json')))      # frames from the game's own clips (tools/clip_poses.py)
 def pose(b, name):
     ar = b.arm; [setattr(p, 'matrix_basis', Matrix()) for p in ar.pose.bones]
-    for bn, rs in POSES[name].items():
+    for bn, q in CLIPS.get(name, {}).items(): p = ar.pose.bones['mixamorig:' + bn]; m = p.bone.matrix_local.to_3x3(); p.rotation_mode = 'QUATERNION'; p.rotation_quaternion = (m.inverted() @ Quaternion(q).to_matrix() @ m).to_quaternion()
+    for bn, rs in POSES.get(name, {}).items():
         p = ar.pose.bones['mixamorig:' + bn]; m = p.bone.matrix_local.to_3x3(); q = Matrix.Identity(3)
         for ax, deg in rs: q = Matrix.Rotation(math.radians(deg), 3, ax) @ q
         p.rotation_mode = 'QUATERNION'; p.rotation_quaternion = (m.inverted() @ q @ m).to_quaternion()
@@ -64,7 +66,7 @@ if SH:
             if not its: continue
             hid = set().union(*[covered(b, it) for it in its]); full = b.ob.data; cutm = full.copy(); import bmesh
             bm = bmesh.new(); bm.from_mesh(cutm); bm.verts.ensure_lookup_table(); bmesh.ops.delete(bm, geom=[v for v in bm.verts if v.index in hid and not edge(b, v.co, its)], context='VERTS'); bm.to_mesh(cutm); bm.free()
-            jobs = [('rest', v) for v in ('front', 'left', 'rear', 'three', 'game', 'wire')] + [(p, 'three') for p in ('overhead', 'run', 'reach')] + [('overhead', 'rear3'), ('rest', 'rear3'), ('reach', 'left'), ('run', 'left')]; last = None
+            jobs = [('rest', v) for v in ('front', 'left', 'rear', 'three', 'game', 'wire')] + [(p, 'three') for p in ('overhead', 'run', 'reach')] + [('overhead', 'rear3'), ('rest', 'rear3'), ('reach', 'left'), ('run', 'left')] + [('windup', 'three'), ('windup', 'left3'), ('strike', 'left3'), ('draw', 'three'), ('draw', 'left3'), ('stride', 'left3'), ('stride2', 'three'), ('guard', 'three')]; CL = arg('--close'); jobs = [(CL.split(',')[1], v) for v in ('left3', 'three', 'top', 'rear3')] if CL else jobs; last = None
             for p, v in jobs:
                 if p != last: pose(b, p); last = p; rep[f'{st}_{g}_{p}'] = poke(b, its, hid)
                 b.ob.data = cutm; obs = [b.ob] + [it.obs[0] for it in its]; extra = []
@@ -74,9 +76,12 @@ if SH:
                         for pp in q.data.polygons: pp.material_index = 0
                         q.modifiers.new('t', 'TRIANGULATE'); t = q.modifiers.new('w', 'WIREFRAME'); t.thickness = .0016; t.offset = 1; t.use_even_offset = False; sc.collection.objects.link(q); extra.append(q)
                 for o in obs + extra: o.hide_render = False
-                d = Vector({'front': (0, -1, 0), 'wire': (-.5, -.85, .15), 'left': (1, 0, 0), 'rear': (0, 1, 0), 'three': (-.62, -.80, .28), 'rear3': (.62, .80, .30), 'game': (-.45, -.72, .53)}[v]).normalized(); q = (-d).to_track_quat('-Z', 'Y'); R, U = q @ Vector((1, 0, 0)), q @ Vector((0, 1, 0))
+                d = Vector({'front': (0, -1, 0), 'wire': (-.5, -.85, .15), 'left': (1, 0, 0), 'rear': (0, 1, 0), 'three': (-.62, -.80, .28), 'rear3': (.62, .80, .30), 'left3': (.62, -.80, .28), 'top': (.35, -.45, .82), 'game': (-.45, -.72, .53)}[v]).normalized(); q = (-d).to_track_quat('-Z', 'Y'); R, U = q @ Vector((1, 0, 0)), q @ Vector((0, 1, 0))
                 W, H = (620, 1000) if p != 'overhead' else (620, 1100); ppm = 500; mid = 1.0 if p == 'overhead' else .88; sc.render.resolution_x, sc.render.resolution_y = W, H; cam.data.ortho_scale = max(W, H) / ppm; cam.rotation_euler = q.to_euler(); cam.location = Vector((0, 0, mid)) + d * 5
-                sc.render.filepath = os.path.join(SH, f'{st}_{g}_{p}_{v}.png'); bpy.ops.render.render(write_still=True)
+                if CL:      # close view of one bone, without the pieces named after it: --close Neck,windup,head
+                    c = b.arm.matrix_world @ b.arm.pose.bones['mixamorig:' + CL.split(',')[0]].head; cam.location = c + d * 5; cam.data.ortho_scale = .42; sc.render.resolution_x = sc.render.resolution_y = 620
+                    for it in its: it.obs[0].hide_render = it.id.split('_')[1] in CL.split(',')[2:]
+                sc.render.filepath = os.path.join(SH, f'{"close_" if CL else ""}{st}_{g}_{p}_{v}.png'); bpy.ops.render.render(write_still=True)
                 for o in obs: o.hide_render = True
                 for o in extra: bpy.data.objects.remove(o)
                 b.ob.data = full

@@ -44,7 +44,7 @@ def legs(b):
     g = (-22, 202); it.grid([T(.265, .0065, g, .004), T(.42, .0115, g, .008), T(.60, .0120, g, .009), T(.77, .0100, g, .007)], 'metal', ax, L, False, .0065, True, back=True, name='thigh_plate', smooth=30); [back_strap(it, b, q, NAVY) for q in (.34, .60)]
     kz = J['LeftLeg'].z; K = knee_ring(b, 2.8); kb = knee_bind(b); it.grid([K(.064, .0125, rd=.004), K(.034, .0195, rd=.011), K(.0, .0215, rd=.018), K(-.034, .0195, rd=.011), K(-.062, .0125, rd=.002)], 'metal', leg_axis(b, kz, up=.4), kb, False, .006, True, back=True, name='knee', smooth=30); knee_strap(it, b, NAVY)
     c, x, y, q = A.level(b, ('LeftUpLeg', 'LeftLeg'), kz); plaque(it, [(0, 3.4), (2.6, 0), (0, -3.4), (-2.6, 0)], c + x * (q[1] + .0225) + y * .012, (y, x, U), .005, bind=kb, name='knee_wing')
-    it.clear(A.covers(b, 'legs'), only=('trousers',)); it.tuck('trousers', ('knee',), .012, .04); it.tuck('trousers', ('hip_band',), .009); it.tuck('trousers', ('thigh_plate',), .006, bind=False); return it
+    it.clear(A.covers(b, 'legs'), only=('trousers',)); it.tuck('trousers', ('knee',), .012, .04); it.tuck('trousers', ('hip_band',), .009); under_hip(it); it.tuck('trousers', ('thigh_plate',), .006, bind=False); return it
 
 def feet(b):
     it = Worn(b, 'x', 'Steel Boots', 'feet', 'steel', 1200); f = Foot(it, b, BOOT); S = f.shin(); t = f.top; it.grid([S(t + .040, .0165, rd=.008), S(t - .02, .0175, rd=.012), S(.215, .0165, rd=.010), S(.158, .0140, rd=.005)], 'metal', f.ax(), f.LG, False, .006, True, back=True, name='shin_plate', smooth=30)

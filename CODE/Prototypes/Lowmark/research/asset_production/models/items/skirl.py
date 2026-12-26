@@ -47,7 +47,7 @@ def legs(b):
     kz = J['LeftLeg'].z; kb = knee_bind(b); lv = lambda z: A.level(b, ('LeftUpLeg', 'LeftLeg'), kz + z, .014)
     def kr(z, o, w, rd=0.): c = lv(z); R = [boxed(c, o, 90 + w * q, 2.5) for q in (-1, -.55, 0, .55, 1)]; R[2] = R[2] + F * rd; return R
     it.grid([kr(.104, .0165, 12, .001), kr(.066, .0165, 58, .006), kr(.020, .0195, 88, .013), kr(-.030, .0195, 74, .012), kr(-.066, .0165, 42, .006), kr(-.098, .0135, 8, .001)], 'metal', leg_axis(b, kz, up=.3), kb, False, .006, True, back=True, tone=[t for t in (.12, .08, 0, -.02, .02) for _ in range(4)], name='knee', smooth=36); knee_strap(it, b, WOOL, (.012, -.012), 'accent', a=(172, 368), off=.0170)
-    it.clear(A.covers(b, 'legs'), only=('trousers',)); it.tuck('trousers', ('hip_band',), .009); it.tuck('trousers', ('knee',), .012, .04); it.tuck('trousers', ('thigh_plate',), .006, bind=False); return it
+    it.clear(A.covers(b, 'legs'), only=('trousers',)); it.tuck('trousers', ('hip_band',), .009); under_hip(it, 'hip_blade'); it.tuck('trousers', ('knee',), .012, .04); it.tuck('trousers', ('thigh_plate',), .006, bind=False); return it
 def feet(b):
     it = Worn(b, 'x', 'Skirl Boots', 'feet', 'skirl', 1200); f = Foot(it, b, SLATE); t = f.top; ax = f.ax(); lv = lambda z: A.level(b, f.leg, z, .016)
     def sr(z, o, w, rd): c = lv(z); R = [boxed(c, o, 90 + w * q, 2.6) for q in (-1, -.5, 0, .5, 1)]; R[2] = R[2] + F * rd; return R

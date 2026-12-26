@@ -188,6 +188,72 @@
   "concept": "",
   "glb_bytes": 18000
  },
+ "ashsteel_feet_female": {
+  "id": "ashsteel_feet_female",
+  "name": "Ashsteel Boots",
+  "category": "feet",
+  "family": "ashsteel",
+  "tris": 764,
+  "budget": 1200,
+  "gpu_verts": 780,
+  "zones": 3,
+  "draw_calls": 1,
+  "open_edges": 0,
+  "sliver_tris": 0,
+  "size": [
+   0.561,
+   0.322,
+   0.378
+  ],
+  "min": [
+   -0.281,
+   -0.177,
+   -0.008
+  ],
+  "max": [
+   0.281,
+   0.145,
+   0.37
+  ],
+  "anchors": {},
+  "set": "ashsteel_armour",
+  "painted_later": [],
+  "concept": "",
+  "glb_bytes": 61316
+ },
+ "ashsteel_feet_male": {
+  "id": "ashsteel_feet_male",
+  "name": "Ashsteel Boots",
+  "category": "feet",
+  "family": "ashsteel",
+  "tris": 764,
+  "budget": 1200,
+  "gpu_verts": 740,
+  "zones": 3,
+  "draw_calls": 1,
+  "open_edges": 0,
+  "sliver_tris": 0,
+  "size": [
+   0.569,
+   0.327,
+   0.406
+  ],
+  "min": [
+   -0.284,
+   -0.194,
+   -0.008
+  ],
+  "max": [
+   0.284,
+   0.133,
+   0.398
+  ],
+  "anchors": {},
+  "set": "ashsteel_armour",
+  "painted_later": [],
+  "concept": "",
+  "glb_bytes": 59312
+ },
  "ashsteel_greatsword": {
   "id": "ashsteel_greatsword",
   "name": "Ashsteel Greatsword",
@@ -234,6 +300,72 @@
   "concept": "",
   "glb_bytes": 22836
  },
+ "ashsteel_hands_female": {
+  "id": "ashsteel_hands_female",
+  "name": "Ashsteel Gauntlets",
+  "category": "hands",
+  "family": "ashsteel",
+  "tris": 642,
+  "budget": 1000,
+  "gpu_verts": 630,
+  "zones": 2,
+  "draw_calls": 1,
+  "open_edges": 0,
+  "sliver_tris": 0,
+  "size": [
+   0.794,
+   0.214,
+   0.34
+  ],
+  "min": [
+   -0.398,
+   -0.1,
+   0.745
+  ],
+  "max": [
+   0.396,
+   0.114,
+   1.084
+  ],
+  "anchors": {},
+  "set": "ashsteel_armour",
+  "painted_later": [],
+  "concept": "",
+  "glb_bytes": 52188
+ },
+ "ashsteel_hands_male": {
+  "id": "ashsteel_hands_male",
+  "name": "Ashsteel Gauntlets",
+  "category": "hands",
+  "family": "ashsteel",
+  "tris": 644,
+  "budget": 1000,
+  "gpu_verts": 600,
+  "zones": 2,
+  "draw_calls": 1,
+  "open_edges": 0,
+  "sliver_tris": 0,
+  "size": [
+   0.899,
+   0.219,
+   0.358
+  ],
+  "min": [
+   -0.45,
+   -0.096,
+   0.731
+  ],
+  "max": [
+   0.45,
+   0.122,
+   1.089
+  ],
+  "anchors": {},
+  "set": "ashsteel_armour",
+  "painted_later": [],
+  "concept": "",
+  "glb_bytes": 50752
+ },
  "ashsteel_hatchet": {
   "id": "ashsteel_hatchet",
   "name": "Ashsteel Hatchet",
@@ -274,6 +406,138 @@
   "set": "hatchet",
   "concept": "",
   "glb_bytes": 19708
+ },
+ "ashsteel_head_female": {
+  "id": "ashsteel_head_female",
+  "name": "Ashsteel Helmet",
+  "category": "head",
+  "family": "ashsteel",
+  "tris": 176,
+  "budget": 1500,
+  "gpu_verts": 263,
+  "zones": 1,
+  "draw_calls": 1,
+  "open_edges": 0,
+  "sliver_tris": 0,
+  "size": [
+   0.243,
+   0.258,
+   0.222
+  ],
+  "min": [
+   -0.122,
+   -0.156,
+   1.457
+  ],
+  "max": [
+   0.122,
+   0.102,
+   1.679
+  ],
+  "anchors": {},
+  "set": "ashsteel_armour",
+  "painted_later": [],
+  "concept": "",
+  "glb_bytes": 12120
+ },
+ "ashsteel_head_male": {
+  "id": "ashsteel_head_male",
+  "name": "Ashsteel Helmet",
+  "category": "head",
+  "family": "ashsteel",
+  "tris": 176,
+  "budget": 1500,
+  "gpu_verts": 269,
+  "zones": 1,
+  "draw_calls": 1,
+  "open_edges": 0,
+  "sliver_tris": 0,
+  "size": [
+   0.219,
+   0.253,
+   0.2
+  ],
+  "min": [
+   -0.11,
+   -0.136,
+   1.521
+  ],
+  "max": [
+   0.11,
+   0.117,
+   1.721
+  ],
+  "anchors": {},
+  "set": "ashsteel_armour",
+  "painted_later": [],
+  "concept": "",
+  "glb_bytes": 12328
+ },
+ "ashsteel_legs_female": {
+  "id": "ashsteel_legs_female",
+  "name": "Ashsteel Leg Armor",
+  "category": "legs",
+  "family": "ashsteel",
+  "tris": 1500,
+  "budget": 2500,
+  "gpu_verts": 1338,
+  "zones": 2,
+  "draw_calls": 1,
+  "open_edges": 0,
+  "sliver_tris": 0,
+  "size": [
+   0.45,
+   0.306,
+   0.925
+  ],
+  "min": [
+   -0.225,
+   -0.132,
+   0.154
+  ],
+  "max": [
+   0.225,
+   0.174,
+   1.079
+  ],
+  "anchors": {},
+  "set": "ashsteel_armour",
+  "painted_later": [],
+  "concept": "",
+  "glb_bytes": 96992
+ },
+ "ashsteel_legs_male": {
+  "id": "ashsteel_legs_male",
+  "name": "Ashsteel Leg Armor",
+  "category": "legs",
+  "family": "ashsteel",
+  "tris": 1500,
+  "budget": 2500,
+  "gpu_verts": 1343,
+  "zones": 2,
+  "draw_calls": 1,
+  "open_edges": 0,
+  "sliver_tris": 0,
+  "size": [
+   0.469,
+   0.307,
+   0.877
+  ],
+  "min": [
+   -0.234,
+   -0.141,
+   0.155
+  ],
+  "max": [
+   0.234,
+   0.166,
+   1.032
+  ],
+  "anchors": {},
+  "set": "ashsteel_armour",
+  "painted_later": [],
+  "concept": "",
+  "glb_bytes": 97508
  },
  "ashsteel_mace": {
   "id": "ashsteel_mace",
@@ -520,6 +784,72 @@
   "set": "sword",
   "concept": "",
   "glb_bytes": 18332
+ },
+ "ashsteel_torso_female": {
+  "id": "ashsteel_torso_female",
+  "name": "Ashsteel Body Armor",
+  "category": "torso",
+  "family": "ashsteel",
+  "tris": 1744,
+  "budget": 3500,
+  "gpu_verts": 2138,
+  "zones": 3,
+  "draw_calls": 1,
+  "open_edges": 0,
+  "sliver_tris": 0,
+  "size": [
+   0.71,
+   0.312,
+   0.521
+  ],
+  "min": [
+   -0.355,
+   -0.142,
+   0.947
+  ],
+  "max": [
+   0.355,
+   0.17,
+   1.468
+  ],
+  "anchors": {},
+  "set": "ashsteel_armour",
+  "painted_later": [],
+  "concept": "",
+  "glb_bytes": 143320
+ },
+ "ashsteel_torso_male": {
+  "id": "ashsteel_torso_male",
+  "name": "Ashsteel Body Armor",
+  "category": "torso",
+  "family": "ashsteel",
+  "tris": 1798,
+  "budget": 3500,
+  "gpu_verts": 2173,
+  "zones": 3,
+  "draw_calls": 1,
+  "open_edges": 0,
+  "sliver_tris": 0,
+  "size": [
+   0.851,
+   0.327,
+   0.62
+  ],
+  "min": [
+   -0.426,
+   -0.142,
+   0.913
+  ],
+  "max": [
+   0.426,
+   0.186,
+   1.533
+  ],
+  "anchors": {},
+  "set": "ashsteel_armour",
+  "painted_later": [],
+  "concept": "",
+  "glb_bytes": 145780
  },
  "ashsteel_warhammer": {
   "id": "ashsteel_warhammer",
@@ -3432,6 +3762,72 @@
   "concept": "",
   "glb_bytes": 11560
  },
+ "dawnmetal_feet_female": {
+  "id": "dawnmetal_feet_female",
+  "name": "Dawnmetal Boots",
+  "category": "feet",
+  "family": "dawnmetal",
+  "tris": 1148,
+  "budget": 1200,
+  "gpu_verts": 1090,
+  "zones": 3,
+  "draw_calls": 1,
+  "open_edges": 0,
+  "sliver_tris": 0,
+  "size": [
+   0.559,
+   0.332,
+   0.592
+  ],
+  "min": [
+   -0.28,
+   -0.186,
+   -0.008
+  ],
+  "max": [
+   0.28,
+   0.145,
+   0.584
+  ],
+  "anchors": {},
+  "set": "dawnmetal_armour",
+  "painted_later": [],
+  "concept": "",
+  "glb_bytes": 80992
+ },
+ "dawnmetal_feet_male": {
+  "id": "dawnmetal_feet_male",
+  "name": "Dawnmetal Boots",
+  "category": "feet",
+  "family": "dawnmetal",
+  "tris": 1148,
+  "budget": 1200,
+  "gpu_verts": 1047,
+  "zones": 3,
+  "draw_calls": 1,
+  "open_edges": 0,
+  "sliver_tris": 0,
+  "size": [
+   0.567,
+   0.337,
+   0.58
+  ],
+  "min": [
+   -0.283,
+   -0.204,
+   -0.008
+  ],
+  "max": [
+   0.283,
+   0.133,
+   0.571
+  ],
+  "anchors": {},
+  "set": "dawnmetal_armour",
+  "painted_later": [],
+  "concept": "",
+  "glb_bytes": 78820
+ },
  "dawnmetal_greatsword": {
   "id": "dawnmetal_greatsword",
   "name": "Dawnmetal Greatsword",
@@ -3476,6 +3872,72 @@
   "concept": "",
   "glb_bytes": 16016
  },
+ "dawnmetal_hands_female": {
+  "id": "dawnmetal_hands_female",
+  "name": "Dawnmetal Gauntlets",
+  "category": "hands",
+  "family": "dawnmetal",
+  "tris": 632,
+  "budget": 1000,
+  "gpu_verts": 516,
+  "zones": 2,
+  "draw_calls": 1,
+  "open_edges": 0,
+  "sliver_tris": 0,
+  "size": [
+   0.793,
+   0.207,
+   0.34
+  ],
+  "min": [
+   -0.398,
+   -0.1,
+   0.745
+  ],
+  "max": [
+   0.395,
+   0.108,
+   1.085
+  ],
+  "anchors": {},
+  "set": "dawnmetal_armour",
+  "painted_later": [],
+  "concept": "",
+  "glb_bytes": 45748
+ },
+ "dawnmetal_hands_male": {
+  "id": "dawnmetal_hands_male",
+  "name": "Dawnmetal Gauntlets",
+  "category": "hands",
+  "family": "dawnmetal",
+  "tris": 634,
+  "budget": 1000,
+  "gpu_verts": 478,
+  "zones": 2,
+  "draw_calls": 1,
+  "open_edges": 0,
+  "sliver_tris": 0,
+  "size": [
+   0.897,
+   0.212,
+   0.355
+  ],
+  "min": [
+   -0.449,
+   -0.096,
+   0.731
+  ],
+  "max": [
+   0.449,
+   0.115,
+   1.086
+  ],
+  "anchors": {},
+  "set": "dawnmetal_armour",
+  "painted_later": [],
+  "concept": "",
+  "glb_bytes": 43868
+ },
  "dawnmetal_hatchet": {
   "id": "dawnmetal_hatchet",
   "name": "Dawnmetal Hatchet",
@@ -3514,6 +3976,138 @@
   "set": "hatchet",
   "concept": "",
   "glb_bytes": 21656
+ },
+ "dawnmetal_head_female": {
+  "id": "dawnmetal_head_female",
+  "name": "Dawnmetal Helmet",
+  "category": "head",
+  "family": "dawnmetal",
+  "tris": 318,
+  "budget": 1500,
+  "gpu_verts": 298,
+  "zones": 1,
+  "draw_calls": 1,
+  "open_edges": 0,
+  "sliver_tris": 0,
+  "size": [
+   0.217,
+   0.255,
+   0.277
+  ],
+  "min": [
+   -0.109,
+   -0.139,
+   1.449
+  ],
+  "max": [
+   0.109,
+   0.116,
+   1.726
+  ],
+  "anchors": {},
+  "set": "dawnmetal_armour",
+  "painted_later": [],
+  "concept": "",
+  "glb_bytes": 14236
+ },
+ "dawnmetal_head_male": {
+  "id": "dawnmetal_head_male",
+  "name": "Dawnmetal Helmet",
+  "category": "head",
+  "family": "dawnmetal",
+  "tris": 318,
+  "budget": 1500,
+  "gpu_verts": 298,
+  "zones": 1,
+  "draw_calls": 1,
+  "open_edges": 0,
+  "sliver_tris": 0,
+  "size": [
+   0.192,
+   0.25,
+   0.261
+  ],
+  "min": [
+   -0.096,
+   -0.119,
+   1.507
+  ],
+  "max": [
+   0.096,
+   0.131,
+   1.768
+  ],
+  "anchors": {},
+  "set": "dawnmetal_armour",
+  "painted_later": [],
+  "concept": "",
+  "glb_bytes": 14232
+ },
+ "dawnmetal_legs_female": {
+  "id": "dawnmetal_legs_female",
+  "name": "Dawnmetal Leg Armor",
+  "category": "legs",
+  "family": "dawnmetal",
+  "tris": 1128,
+  "budget": 2500,
+  "gpu_verts": 885,
+  "zones": 2,
+  "draw_calls": 1,
+  "open_edges": 0,
+  "sliver_tris": 0,
+  "size": [
+   0.436,
+   0.348,
+   0.925
+  ],
+  "min": [
+   -0.218,
+   -0.146,
+   0.154
+  ],
+  "max": [
+   0.218,
+   0.202,
+   1.079
+  ],
+  "anchors": {},
+  "set": "dawnmetal_armour",
+  "painted_later": [],
+  "concept": "",
+  "glb_bytes": 69388
+ },
+ "dawnmetal_legs_male": {
+  "id": "dawnmetal_legs_male",
+  "name": "Dawnmetal Leg Armor",
+  "category": "legs",
+  "family": "dawnmetal",
+  "tris": 1128,
+  "budget": 2500,
+  "gpu_verts": 882,
+  "zones": 2,
+  "draw_calls": 1,
+  "open_edges": 0,
+  "sliver_tris": 0,
+  "size": [
+   0.447,
+   0.367,
+   0.877
+  ],
+  "min": [
+   -0.224,
+   -0.159,
+   0.155
+  ],
+  "max": [
+   0.224,
+   0.208,
+   1.032
+  ],
+  "anchors": {},
+  "set": "dawnmetal_armour",
+  "painted_later": [],
+  "concept": "",
+  "glb_bytes": 69456
  },
  "dawnmetal_mace": {
   "id": "dawnmetal_mace",
@@ -3753,6 +4347,72 @@
   "concept": "",
   "glb_bytes": 11948
  },
+ "dawnmetal_torso_female": {
+  "id": "dawnmetal_torso_female",
+  "name": "Dawnmetal Body Armor",
+  "category": "torso",
+  "family": "dawnmetal",
+  "tris": 1712,
+  "budget": 3500,
+  "gpu_verts": 1576,
+  "zones": 3,
+  "draw_calls": 1,
+  "open_edges": 0,
+  "sliver_tris": 0,
+  "size": [
+   0.71,
+   0.271,
+   0.521
+  ],
+  "min": [
+   -0.355,
+   -0.129,
+   0.947
+  ],
+  "max": [
+   0.355,
+   0.143,
+   1.468
+  ],
+  "anchors": {},
+  "set": "dawnmetal_armour",
+  "painted_later": [],
+  "concept": "",
+  "glb_bytes": 111600
+ },
+ "dawnmetal_torso_male": {
+  "id": "dawnmetal_torso_male",
+  "name": "Dawnmetal Body Armor",
+  "category": "torso",
+  "family": "dawnmetal",
+  "tris": 1776,
+  "budget": 3500,
+  "gpu_verts": 1575,
+  "zones": 3,
+  "draw_calls": 1,
+  "open_edges": 0,
+  "sliver_tris": 0,
+  "size": [
+   0.851,
+   0.311,
+   0.62
+  ],
+  "min": [
+   -0.426,
+   -0.129,
+   0.913
+  ],
+  "max": [
+   0.426,
+   0.182,
+   1.533
+  ],
+  "anchors": {},
+  "set": "dawnmetal_armour",
+  "painted_later": [],
+  "concept": "",
+  "glb_bytes": 112164
+ },
  "dawnmetal_warhammer": {
   "id": "dawnmetal_warhammer",
   "name": "Dawnmetal Warhammer",
@@ -3981,6 +4641,72 @@
   "concept": "",
   "glb_bytes": 24160
  },
+ "deepwrought_feet_female": {
+  "id": "deepwrought_feet_female",
+  "name": "Deepwrought Boots",
+  "category": "feet",
+  "family": "deepwrought",
+  "tris": 836,
+  "budget": 1200,
+  "gpu_verts": 808,
+  "zones": 3,
+  "draw_calls": 1,
+  "open_edges": 0,
+  "sliver_tris": 0,
+  "size": [
+   0.564,
+   0.318,
+   0.356
+  ],
+  "min": [
+   -0.282,
+   -0.167,
+   -0.008
+  ],
+  "max": [
+   0.282,
+   0.151,
+   0.348
+  ],
+  "anchors": {},
+  "set": "deepwrought_armour",
+  "painted_later": [],
+  "concept": "",
+  "glb_bytes": 63668
+ },
+ "deepwrought_feet_male": {
+  "id": "deepwrought_feet_male",
+  "name": "Deepwrought Boots",
+  "category": "feet",
+  "family": "deepwrought",
+  "tris": 836,
+  "budget": 1200,
+  "gpu_verts": 759,
+  "zones": 3,
+  "draw_calls": 1,
+  "open_edges": 0,
+  "sliver_tris": 0,
+  "size": [
+   0.57,
+   0.334,
+   0.384
+  ],
+  "min": [
+   -0.285,
+   -0.185,
+   -0.008
+  ],
+  "max": [
+   0.285,
+   0.149,
+   0.376
+  ],
+  "anchors": {},
+  "set": "deepwrought_armour",
+  "painted_later": [],
+  "concept": "",
+  "glb_bytes": 61440
+ },
  "deepwrought_greatsword": {
   "id": "deepwrought_greatsword",
   "name": "Deepwrought Greatsword",
@@ -4025,6 +4751,72 @@
   "concept": "",
   "glb_bytes": 27724
  },
+ "deepwrought_hands_female": {
+  "id": "deepwrought_hands_female",
+  "name": "Deepwrought Gauntlets",
+  "category": "hands",
+  "family": "deepwrought",
+  "tris": 654,
+  "budget": 1000,
+  "gpu_verts": 615,
+  "zones": 2,
+  "draw_calls": 1,
+  "open_edges": 0,
+  "sliver_tris": 0,
+  "size": [
+   0.793,
+   0.216,
+   0.339
+  ],
+  "min": [
+   -0.398,
+   -0.1,
+   0.745
+  ],
+  "max": [
+   0.395,
+   0.116,
+   1.083
+  ],
+  "anchors": {},
+  "set": "deepwrought_armour",
+  "painted_later": [],
+  "concept": "",
+  "glb_bytes": 51436
+ },
+ "deepwrought_hands_male": {
+  "id": "deepwrought_hands_male",
+  "name": "Deepwrought Gauntlets",
+  "category": "hands",
+  "family": "deepwrought",
+  "tris": 656,
+  "budget": 1000,
+  "gpu_verts": 577,
+  "zones": 2,
+  "draw_calls": 1,
+  "open_edges": 0,
+  "sliver_tris": 0,
+  "size": [
+   0.9,
+   0.22,
+   0.357
+  ],
+  "min": [
+   -0.45,
+   -0.096,
+   0.731
+  ],
+  "max": [
+   0.45,
+   0.124,
+   1.088
+  ],
+  "anchors": {},
+  "set": "deepwrought_armour",
+  "painted_later": [],
+  "concept": "",
+  "glb_bytes": 49608
+ },
  "deepwrought_hatchet": {
   "id": "deepwrought_hatchet",
   "name": "Deepwrought Hatchet",
@@ -4066,6 +4858,138 @@
   "set": "hatchet",
   "concept": "",
   "glb_bytes": 30840
+ },
+ "deepwrought_head_female": {
+  "id": "deepwrought_head_female",
+  "name": "Deepwrought Helmet",
+  "category": "head",
+  "family": "deepwrought",
+  "tris": 252,
+  "budget": 1500,
+  "gpu_verts": 255,
+  "zones": 2,
+  "draw_calls": 1,
+  "open_edges": 0,
+  "sliver_tris": 0,
+  "size": [
+   0.225,
+   0.24,
+   0.23
+  ],
+  "min": [
+   -0.113,
+   -0.138,
+   1.451
+  ],
+  "max": [
+   0.113,
+   0.102,
+   1.681
+  ],
+  "anchors": {},
+  "set": "deepwrought_armour",
+  "painted_later": [],
+  "concept": "",
+  "glb_bytes": 12304
+ },
+ "deepwrought_head_male": {
+  "id": "deepwrought_head_male",
+  "name": "Deepwrought Helmet",
+  "category": "head",
+  "family": "deepwrought",
+  "tris": 252,
+  "budget": 1500,
+  "gpu_verts": 258,
+  "zones": 2,
+  "draw_calls": 1,
+  "open_edges": 0,
+  "sliver_tris": 0,
+  "size": [
+   0.201,
+   0.232,
+   0.221
+  ],
+  "min": [
+   -0.101,
+   -0.115,
+   1.502
+  ],
+  "max": [
+   0.101,
+   0.117,
+   1.723
+  ],
+  "anchors": {},
+  "set": "deepwrought_armour",
+  "painted_later": [],
+  "concept": "",
+  "glb_bytes": 12404
+ },
+ "deepwrought_legs_female": {
+  "id": "deepwrought_legs_female",
+  "name": "Deepwrought Leg Armor",
+  "category": "legs",
+  "family": "deepwrought",
+  "tris": 1566,
+  "budget": 2500,
+  "gpu_verts": 1422,
+  "zones": 2,
+  "draw_calls": 1,
+  "open_edges": 0,
+  "sliver_tris": 0,
+  "size": [
+   0.458,
+   0.306,
+   0.925
+  ],
+  "min": [
+   -0.229,
+   -0.132,
+   0.154
+  ],
+  "max": [
+   0.229,
+   0.174,
+   1.079
+  ],
+  "anchors": {},
+  "set": "deepwrought_armour",
+  "painted_later": [],
+  "concept": "",
+  "glb_bytes": 102104
+ },
+ "deepwrought_legs_male": {
+  "id": "deepwrought_legs_male",
+  "name": "Deepwrought Leg Armor",
+  "category": "legs",
+  "family": "deepwrought",
+  "tris": 1566,
+  "budget": 2500,
+  "gpu_verts": 1426,
+  "zones": 2,
+  "draw_calls": 1,
+  "open_edges": 0,
+  "sliver_tris": 0,
+  "size": [
+   0.47,
+   0.307,
+   0.877
+  ],
+  "min": [
+   -0.235,
+   -0.141,
+   0.155
+  ],
+  "max": [
+   0.235,
+   0.166,
+   1.032
+  ],
+  "anchors": {},
+  "set": "deepwrought_armour",
+  "painted_later": [],
+  "concept": "",
+  "glb_bytes": 102564
  },
  "deepwrought_mace": {
   "id": "deepwrought_mace",
@@ -4305,6 +5229,72 @@
   "concept": "",
   "glb_bytes": 25044
  },
+ "deepwrought_torso_female": {
+  "id": "deepwrought_torso_female",
+  "name": "Deepwrought Body Armor",
+  "category": "torso",
+  "family": "deepwrought",
+  "tris": 2354,
+  "budget": 3500,
+  "gpu_verts": 2374,
+  "zones": 4,
+  "draw_calls": 1,
+  "open_edges": 0,
+  "sliver_tris": 0,
+  "size": [
+   0.71,
+   0.295,
+   0.55
+  ],
+  "min": [
+   -0.355,
+   -0.145,
+   0.947
+  ],
+  "max": [
+   0.355,
+   0.149,
+   1.497
+  ],
+  "anchors": {},
+  "set": "deepwrought_armour",
+  "painted_later": [],
+  "concept": "",
+  "glb_bytes": 160264
+ },
+ "deepwrought_torso_male": {
+  "id": "deepwrought_torso_male",
+  "name": "Deepwrought Body Armor",
+  "category": "torso",
+  "family": "deepwrought",
+  "tris": 2492,
+  "budget": 3500,
+  "gpu_verts": 2497,
+  "zones": 4,
+  "draw_calls": 1,
+  "open_edges": 0,
+  "sliver_tris": 0,
+  "size": [
+   0.851,
+   0.343,
+   0.664
+  ],
+  "min": [
+   -0.426,
+   -0.148,
+   0.913
+  ],
+  "max": [
+   0.426,
+   0.195,
+   1.577
+  ],
+  "anchors": {},
+  "set": "deepwrought_armour",
+  "painted_later": [],
+  "concept": "",
+  "glb_bytes": 168216
+ },
  "deepwrought_warhammer": {
   "id": "deepwrought_warhammer",
   "name": "Deepwrought Warhammer",
@@ -4526,6 +5516,336 @@
   "set": "staff",
   "concept": "",
   "glb_bytes": 23840
+ },
+ "goatleather_feet_female": {
+  "id": "goatleather_feet_female",
+  "name": "Goat Leather Boots",
+  "category": "feet",
+  "family": "iron",
+  "tris": 1076,
+  "budget": 1200,
+  "gpu_verts": 914,
+  "zones": 3,
+  "draw_calls": 1,
+  "open_edges": 0,
+  "sliver_tris": 0,
+  "size": [
+   0.56,
+   0.318,
+   0.34
+  ],
+  "min": [
+   -0.28,
+   -0.173,
+   -0.008
+  ],
+  "max": [
+   0.28,
+   0.145,
+   0.332
+  ],
+  "anchors": {},
+  "set": "goatleather_armour",
+  "painted_later": [],
+  "concept": "",
+  "glb_bytes": 70704
+ },
+ "goatleather_feet_male": {
+  "id": "goatleather_feet_male",
+  "name": "Goat Leather Boots",
+  "category": "feet",
+  "family": "iron",
+  "tris": 1076,
+  "budget": 1200,
+  "gpu_verts": 869,
+  "zones": 3,
+  "draw_calls": 1,
+  "open_edges": 0,
+  "sliver_tris": 0,
+  "size": [
+   0.565,
+   0.342,
+   0.368
+  ],
+  "min": [
+   -0.282,
+   -0.19,
+   -0.008
+  ],
+  "max": [
+   0.282,
+   0.152,
+   0.36
+  ],
+  "anchors": {},
+  "set": "goatleather_armour",
+  "painted_later": [],
+  "concept": "",
+  "glb_bytes": 68420
+ },
+ "goatleather_hands_female": {
+  "id": "goatleather_hands_female",
+  "name": "Goat Leather Bracers",
+  "category": "hands",
+  "family": "iron",
+  "tris": 714,
+  "budget": 1000,
+  "gpu_verts": 514,
+  "zones": 2,
+  "draw_calls": 1,
+  "open_edges": 0,
+  "sliver_tris": 0,
+  "size": [
+   0.793,
+   0.216,
+   0.342
+  ],
+  "min": [
+   -0.398,
+   -0.1,
+   0.745
+  ],
+  "max": [
+   0.395,
+   0.116,
+   1.087
+  ],
+  "anchors": {},
+  "set": "goatleather_armour",
+  "painted_later": [],
+  "concept": "",
+  "glb_bytes": 46132
+ },
+ "goatleather_hands_male": {
+  "id": "goatleather_hands_male",
+  "name": "Goat Leather Bracers",
+  "category": "hands",
+  "family": "iron",
+  "tris": 716,
+  "budget": 1000,
+  "gpu_verts": 476,
+  "zones": 2,
+  "draw_calls": 1,
+  "open_edges": 0,
+  "sliver_tris": 0,
+  "size": [
+   0.89,
+   0.22,
+   0.361
+  ],
+  "min": [
+   -0.445,
+   -0.096,
+   0.731
+  ],
+  "max": [
+   0.445,
+   0.124,
+   1.092
+  ],
+  "anchors": {},
+  "set": "goatleather_armour",
+  "painted_later": [],
+  "concept": "",
+  "glb_bytes": 44244
+ },
+ "goatleather_head_female": {
+  "id": "goatleather_head_female",
+  "name": "Goat Leather Cap",
+  "category": "head",
+  "family": "iron",
+  "tris": 352,
+  "budget": 1500,
+  "gpu_verts": 281,
+  "zones": 2,
+  "draw_calls": 1,
+  "open_edges": 0,
+  "sliver_tris": 0,
+  "size": [
+   0.236,
+   0.248,
+   0.202
+  ],
+  "min": [
+   -0.118,
+   -0.14,
+   1.483
+  ],
+  "max": [
+   0.118,
+   0.108,
+   1.685
+  ],
+  "anchors": {},
+  "set": "goatleather_armour",
+  "painted_later": [],
+  "concept": "",
+  "glb_bytes": 13828
+ },
+ "goatleather_head_male": {
+  "id": "goatleather_head_male",
+  "name": "Goat Leather Cap",
+  "category": "head",
+  "family": "iron",
+  "tris": 352,
+  "budget": 1500,
+  "gpu_verts": 281,
+  "zones": 2,
+  "draw_calls": 1,
+  "open_edges": 0,
+  "sliver_tris": 0,
+  "size": [
+   0.212,
+   0.243,
+   0.194
+  ],
+  "min": [
+   -0.106,
+   -0.121,
+   1.533
+  ],
+  "max": [
+   0.106,
+   0.122,
+   1.727
+  ],
+  "anchors": {},
+  "set": "goatleather_armour",
+  "painted_later": [],
+  "concept": "",
+  "glb_bytes": 13824
+ },
+ "goatleather_legs_female": {
+  "id": "goatleather_legs_female",
+  "name": "Goat Leather Leggings",
+  "category": "legs",
+  "family": "iron",
+  "tris": 904,
+  "budget": 2500,
+  "gpu_verts": 718,
+  "zones": 1,
+  "draw_calls": 1,
+  "open_edges": 0,
+  "sliver_tris": 0,
+  "size": [
+   0.436,
+   0.289,
+   0.925
+  ],
+  "min": [
+   -0.218,
+   -0.115,
+   0.154
+  ],
+  "max": [
+   0.218,
+   0.174,
+   1.079
+  ],
+  "anchors": {},
+  "set": "goatleather_armour",
+  "painted_later": [],
+  "concept": "",
+  "glb_bytes": 58692
+ },
+ "goatleather_legs_male": {
+  "id": "goatleather_legs_male",
+  "name": "Goat Leather Leggings",
+  "category": "legs",
+  "family": "iron",
+  "tris": 904,
+  "budget": 2500,
+  "gpu_verts": 719,
+  "zones": 1,
+  "draw_calls": 1,
+  "open_edges": 0,
+  "sliver_tris": 0,
+  "size": [
+   0.447,
+   0.285,
+   0.877
+  ],
+  "min": [
+   -0.224,
+   -0.119,
+   0.155
+  ],
+  "max": [
+   0.224,
+   0.166,
+   1.032
+  ],
+  "anchors": {},
+  "set": "goatleather_armour",
+  "painted_later": [],
+  "concept": "",
+  "glb_bytes": 58984
+ },
+ "goatleather_torso_female": {
+  "id": "goatleather_torso_female",
+  "name": "Goat Leather Coat",
+  "category": "torso",
+  "family": "iron",
+  "tris": 1890,
+  "budget": 3500,
+  "gpu_verts": 1626,
+  "zones": 4,
+  "draw_calls": 1,
+  "open_edges": 0,
+  "sliver_tris": 0,
+  "size": [
+   0.71,
+   0.338,
+   0.598
+  ],
+  "min": [
+   -0.355,
+   -0.144,
+   0.899
+  ],
+  "max": [
+   0.355,
+   0.194,
+   1.497
+  ],
+  "anchors": {},
+  "set": "goatleather_armour",
+  "painted_later": [],
+  "concept": "",
+  "glb_bytes": 115580
+ },
+ "goatleather_torso_male": {
+  "id": "goatleather_torso_male",
+  "name": "Goat Leather Coat",
+  "category": "torso",
+  "family": "iron",
+  "tris": 1942,
+  "budget": 3500,
+  "gpu_verts": 1628,
+  "zones": 4,
+  "draw_calls": 1,
+  "open_edges": 0,
+  "sliver_tris": 0,
+  "size": [
+   0.851,
+   0.357,
+   0.725
+  ],
+  "min": [
+   -0.426,
+   -0.155,
+   0.852
+  ],
+  "max": [
+   0.426,
+   0.201,
+   1.577
+  ],
+  "anchors": {},
+  "set": "goatleather_armour",
+  "painted_later": [],
+  "concept": "",
+  "glb_bytes": 116352
  },
  "goatwillow_bow": {
   "id": "goatwillow_bow",
@@ -5831,6 +7151,72 @@
   "concept": "",
   "glb_bytes": 25816
  },
+ "hollowglass_feet_female": {
+  "id": "hollowglass_feet_female",
+  "name": "Hollowglass Boots",
+  "category": "feet",
+  "family": "hollowglass",
+  "tris": 708,
+  "budget": 1200,
+  "gpu_verts": 633,
+  "zones": 3,
+  "draw_calls": 1,
+  "open_edges": 0,
+  "sliver_tris": 0,
+  "size": [
+   0.56,
+   0.315,
+   0.36
+  ],
+  "min": [
+   -0.28,
+   -0.17,
+   -0.008
+  ],
+  "max": [
+   0.28,
+   0.145,
+   0.352
+  ],
+  "anchors": {},
+  "set": "hollowglass_armour",
+  "painted_later": [],
+  "concept": "",
+  "glb_bytes": 54164
+ },
+ "hollowglass_feet_male": {
+  "id": "hollowglass_feet_male",
+  "name": "Hollowglass Boots",
+  "category": "feet",
+  "family": "hollowglass",
+  "tris": 708,
+  "budget": 1200,
+  "gpu_verts": 580,
+  "zones": 3,
+  "draw_calls": 1,
+  "open_edges": 0,
+  "sliver_tris": 0,
+  "size": [
+   0.567,
+   0.32,
+   0.388
+  ],
+  "min": [
+   -0.283,
+   -0.188,
+   -0.008
+  ],
+  "max": [
+   0.283,
+   0.133,
+   0.38
+  ],
+  "anchors": {},
+  "set": "hollowglass_armour",
+  "painted_later": [],
+  "concept": "",
+  "glb_bytes": 51600
+ },
  "hollowglass_greatsword": {
   "id": "hollowglass_greatsword",
   "name": "Hollowglass Greatsword",
@@ -5877,6 +7263,72 @@
   "concept": "",
   "glb_bytes": 32908
  },
+ "hollowglass_hands_female": {
+  "id": "hollowglass_hands_female",
+  "name": "Hollowglass Gauntlets",
+  "category": "hands",
+  "family": "hollowglass",
+  "tris": 622,
+  "budget": 1000,
+  "gpu_verts": 506,
+  "zones": 2,
+  "draw_calls": 1,
+  "open_edges": 0,
+  "sliver_tris": 0,
+  "size": [
+   0.793,
+   0.211,
+   0.335
+  ],
+  "min": [
+   -0.398,
+   -0.1,
+   0.745
+  ],
+  "max": [
+   0.395,
+   0.111,
+   1.08
+  ],
+  "anchors": {},
+  "set": "hollowglass_armour",
+  "painted_later": [],
+  "concept": "",
+  "glb_bytes": 45136
+ },
+ "hollowglass_hands_male": {
+  "id": "hollowglass_hands_male",
+  "name": "Hollowglass Gauntlets",
+  "category": "hands",
+  "family": "hollowglass",
+  "tris": 624,
+  "budget": 1000,
+  "gpu_verts": 468,
+  "zones": 2,
+  "draw_calls": 1,
+  "open_edges": 0,
+  "sliver_tris": 0,
+  "size": [
+   0.894,
+   0.215,
+   0.354
+  ],
+  "min": [
+   -0.447,
+   -0.096,
+   0.731
+  ],
+  "max": [
+   0.447,
+   0.119,
+   1.084
+  ],
+  "anchors": {},
+  "set": "hollowglass_armour",
+  "painted_later": [],
+  "concept": "",
+  "glb_bytes": 43256
+ },
  "hollowglass_hatchet": {
   "id": "hollowglass_hatchet",
   "name": "Hollowglass Hatchet",
@@ -5917,6 +7369,138 @@
   "set": "hatchet",
   "concept": "",
   "glb_bytes": 31044
+ },
+ "hollowglass_head_female": {
+  "id": "hollowglass_head_female",
+  "name": "Hollowglass Helmet",
+  "category": "head",
+  "family": "hollowglass",
+  "tris": 400,
+  "budget": 1500,
+  "gpu_verts": 463,
+  "zones": 3,
+  "draw_calls": 1,
+  "open_edges": 0,
+  "sliver_tris": 0,
+  "size": [
+   0.221,
+   0.239,
+   0.24
+  ],
+  "min": [
+   -0.11,
+   -0.14,
+   1.449
+  ],
+  "max": [
+   0.11,
+   0.099,
+   1.689
+  ],
+  "anchors": {},
+  "set": "hollowglass_armour",
+  "painted_later": [],
+  "concept": "",
+  "glb_bytes": 20968
+ },
+ "hollowglass_head_male": {
+  "id": "hollowglass_head_male",
+  "name": "Hollowglass Helmet",
+  "category": "head",
+  "family": "hollowglass",
+  "tris": 400,
+  "budget": 1500,
+  "gpu_verts": 464,
+  "zones": 3,
+  "draw_calls": 1,
+  "open_edges": 0,
+  "sliver_tris": 0,
+  "size": [
+   0.197,
+   0.229,
+   0.233
+  ],
+  "min": [
+   -0.099,
+   -0.116,
+   1.498
+  ],
+  "max": [
+   0.099,
+   0.113,
+   1.731
+  ],
+  "anchors": {},
+  "set": "hollowglass_armour",
+  "painted_later": [],
+  "concept": "",
+  "glb_bytes": 21144
+ },
+ "hollowglass_legs_female": {
+  "id": "hollowglass_legs_female",
+  "name": "Hollowglass Leg Armor",
+  "category": "legs",
+  "family": "hollowglass",
+  "tris": 1519,
+  "budget": 2500,
+  "gpu_verts": 1319,
+  "zones": 2,
+  "draw_calls": 1,
+  "open_edges": 0,
+  "sliver_tris": 0,
+  "size": [
+   0.449,
+   0.303,
+   0.925
+  ],
+  "min": [
+   -0.225,
+   -0.129,
+   0.154
+  ],
+  "max": [
+   0.225,
+   0.174,
+   1.079
+  ],
+  "anchors": {},
+  "set": "hollowglass_armour",
+  "painted_later": [],
+  "concept": "",
+  "glb_bytes": 96336
+ },
+ "hollowglass_legs_male": {
+  "id": "hollowglass_legs_male",
+  "name": "Hollowglass Leg Armor",
+  "category": "legs",
+  "family": "hollowglass",
+  "tris": 1519,
+  "budget": 2500,
+  "gpu_verts": 1308,
+  "zones": 2,
+  "draw_calls": 1,
+  "open_edges": 0,
+  "sliver_tris": 0,
+  "size": [
+   0.468,
+   0.301,
+   0.877
+  ],
+  "min": [
+   -0.234,
+   -0.135,
+   0.155
+  ],
+  "max": [
+   0.234,
+   0.166,
+   1.032
+  ],
+  "anchors": {},
+  "set": "hollowglass_armour",
+  "painted_later": [],
+  "concept": "",
+  "glb_bytes": 96012
  },
  "hollowglass_mace": {
   "id": "hollowglass_mace",
@@ -6163,6 +7747,72 @@
   "set": "sword",
   "concept": "",
   "glb_bytes": 27392
+ },
+ "hollowglass_torso_female": {
+  "id": "hollowglass_torso_female",
+  "name": "Hollowglass Body Armor",
+  "category": "torso",
+  "family": "hollowglass",
+  "tris": 2168,
+  "budget": 3500,
+  "gpu_verts": 2228,
+  "zones": 4,
+  "draw_calls": 1,
+  "open_edges": 0,
+  "sliver_tris": 0,
+  "size": [
+   0.71,
+   0.307,
+   0.55
+  ],
+  "min": [
+   -0.355,
+   -0.149,
+   0.947
+  ],
+  "max": [
+   0.355,
+   0.158,
+   1.497
+  ],
+  "anchors": {},
+  "set": "hollowglass_armour",
+  "painted_later": [],
+  "concept": "",
+  "glb_bytes": 152316
+ },
+ "hollowglass_torso_male": {
+  "id": "hollowglass_torso_male",
+  "name": "Hollowglass Body Armor",
+  "category": "torso",
+  "family": "hollowglass",
+  "tris": 2243,
+  "budget": 3500,
+  "gpu_verts": 2244,
+  "zones": 4,
+  "draw_calls": 1,
+  "open_edges": 0,
+  "sliver_tris": 0,
+  "size": [
+   0.851,
+   0.334,
+   0.664
+  ],
+  "min": [
+   -0.426,
+   -0.151,
+   0.913
+  ],
+  "max": [
+   0.426,
+   0.183,
+   1.577
+  ],
+  "anchors": {},
+  "set": "hollowglass_armour",
+  "painted_later": [],
+  "concept": "",
+  "glb_bytes": 154516
  },
  "hollowglass_warhammer": {
   "id": "hollowglass_warhammer",
@@ -8440,6 +10090,336 @@
   "set": "tools",
   "concept": "",
   "glb_bytes": 8956
+ },
+ "ridgewool_feet_female": {
+  "id": "ridgewool_feet_female",
+  "name": "Ridge Wool Boots",
+  "category": "feet",
+  "family": "iron",
+  "tris": 1028,
+  "budget": 1200,
+  "gpu_verts": 770,
+  "zones": 2,
+  "draw_calls": 1,
+  "open_edges": 0,
+  "sliver_tris": 0,
+  "size": [
+   0.56,
+   0.318,
+   0.324
+  ],
+  "min": [
+   -0.28,
+   -0.173,
+   -0.008
+  ],
+  "max": [
+   0.28,
+   0.145,
+   0.316
+  ],
+  "anchors": {},
+  "set": "ridgewool_armour",
+  "painted_later": [],
+  "concept": "",
+  "glb_bytes": 62340
+ },
+ "ridgewool_feet_male": {
+  "id": "ridgewool_feet_male",
+  "name": "Ridge Wool Boots",
+  "category": "feet",
+  "family": "iron",
+  "tris": 1028,
+  "budget": 1200,
+  "gpu_verts": 726,
+  "zones": 2,
+  "draw_calls": 1,
+  "open_edges": 0,
+  "sliver_tris": 0,
+  "size": [
+   0.565,
+   0.332,
+   0.352
+  ],
+  "min": [
+   -0.283,
+   -0.19,
+   -0.008
+  ],
+  "max": [
+   0.283,
+   0.142,
+   0.344
+  ],
+  "anchors": {},
+  "set": "ridgewool_armour",
+  "painted_later": [],
+  "concept": "",
+  "glb_bytes": 60112
+ },
+ "ridgewool_hands_female": {
+  "id": "ridgewool_hands_female",
+  "name": "Ridge Wool Wraps",
+  "category": "hands",
+  "family": "iron",
+  "tris": 714,
+  "budget": 1000,
+  "gpu_verts": 509,
+  "zones": 1,
+  "draw_calls": 1,
+  "open_edges": 0,
+  "sliver_tris": 0,
+  "size": [
+   0.793,
+   0.212,
+   0.339
+  ],
+  "min": [
+   -0.398,
+   -0.1,
+   0.745
+  ],
+  "max": [
+   0.395,
+   0.113,
+   1.084
+  ],
+  "anchors": {},
+  "set": "ridgewool_armour",
+  "painted_later": [],
+  "concept": "",
+  "glb_bytes": 45840
+ },
+ "ridgewool_hands_male": {
+  "id": "ridgewool_hands_male",
+  "name": "Ridge Wool Wraps",
+  "category": "hands",
+  "family": "iron",
+  "tris": 716,
+  "budget": 1000,
+  "gpu_verts": 471,
+  "zones": 1,
+  "draw_calls": 1,
+  "open_edges": 0,
+  "sliver_tris": 0,
+  "size": [
+   0.89,
+   0.217,
+   0.359
+  ],
+  "min": [
+   -0.445,
+   -0.096,
+   0.731
+  ],
+  "max": [
+   0.445,
+   0.121,
+   1.089
+  ],
+  "anchors": {},
+  "set": "ridgewool_armour",
+  "painted_later": [],
+  "concept": "",
+  "glb_bytes": 43956
+ },
+ "ridgewool_head_female": {
+  "id": "ridgewool_head_female",
+  "name": "Ridge Wool Hood",
+  "category": "head",
+  "family": "iron",
+  "tris": 888,
+  "budget": 1500,
+  "gpu_verts": 819,
+  "zones": 1,
+  "draw_calls": 1,
+  "open_edges": 0,
+  "sliver_tris": 0,
+  "size": [
+   0.305,
+   0.316,
+   0.371
+  ],
+  "min": [
+   -0.151,
+   -0.167,
+   1.326
+  ],
+  "max": [
+   0.154,
+   0.149,
+   1.697
+  ],
+  "anchors": {},
+  "set": "ridgewool_armour",
+  "painted_later": [],
+  "concept": "",
+  "glb_bytes": 36408
+ },
+ "ridgewool_head_male": {
+  "id": "ridgewool_head_male",
+  "name": "Ridge Wool Hood",
+  "category": "head",
+  "family": "iron",
+  "tris": 888,
+  "budget": 1500,
+  "gpu_verts": 809,
+  "zones": 1,
+  "draw_calls": 1,
+  "open_edges": 0,
+  "sliver_tris": 0,
+  "size": [
+   0.351,
+   0.331,
+   0.331
+  ],
+  "min": [
+   -0.174,
+   -0.147,
+   1.408
+  ],
+  "max": [
+   0.177,
+   0.184,
+   1.739
+  ],
+  "anchors": {},
+  "set": "ridgewool_armour",
+  "painted_later": [],
+  "concept": "",
+  "glb_bytes": 36044
+ },
+ "ridgewool_legs_female": {
+  "id": "ridgewool_legs_female",
+  "name": "Ridge Wool Robe skirt",
+  "category": "legs",
+  "family": "iron",
+  "tris": 1424,
+  "budget": 2500,
+  "gpu_verts": 1204,
+  "zones": 2,
+  "draw_calls": 1,
+  "open_edges": 0,
+  "sliver_tris": 0,
+  "size": [
+   0.541,
+   0.406,
+   0.925
+  ],
+  "min": [
+   -0.271,
+   -0.18,
+   0.154
+  ],
+  "max": [
+   0.271,
+   0.226,
+   1.079
+  ],
+  "anchors": {},
+  "set": "ridgewool_armour",
+  "painted_later": [],
+  "concept": "",
+  "glb_bytes": 96592
+ },
+ "ridgewool_legs_male": {
+  "id": "ridgewool_legs_male",
+  "name": "Ridge Wool Robe skirt",
+  "category": "legs",
+  "family": "iron",
+  "tris": 1424,
+  "budget": 2500,
+  "gpu_verts": 1207,
+  "zones": 2,
+  "draw_calls": 1,
+  "open_edges": 0,
+  "sliver_tris": 0,
+  "size": [
+   0.552,
+   0.434,
+   0.877
+  ],
+  "min": [
+   -0.276,
+   -0.194,
+   0.155
+  ],
+  "max": [
+   0.276,
+   0.241,
+   1.032
+  ],
+  "anchors": {},
+  "set": "ridgewool_armour",
+  "painted_later": [],
+  "concept": "",
+  "glb_bytes": 96884
+ },
+ "ridgewool_torso_female": {
+  "id": "ridgewool_torso_female",
+  "name": "Ridge Wool Tunic",
+  "category": "torso",
+  "family": "iron",
+  "tris": 1939,
+  "budget": 3500,
+  "gpu_verts": 1665,
+  "zones": 3,
+  "draw_calls": 1,
+  "open_edges": 0,
+  "sliver_tris": 0,
+  "size": [
+   0.71,
+   0.334,
+   0.58
+  ],
+  "min": [
+   -0.355,
+   -0.154,
+   0.917
+  ],
+  "max": [
+   0.355,
+   0.18,
+   1.497
+  ],
+  "anchors": {},
+  "set": "ridgewool_armour",
+  "painted_later": [],
+  "concept": "",
+  "glb_bytes": 118836
+ },
+ "ridgewool_torso_male": {
+  "id": "ridgewool_torso_male",
+  "name": "Ridge Wool Tunic",
+  "category": "torso",
+  "family": "iron",
+  "tris": 1995,
+  "budget": 3500,
+  "gpu_verts": 1661,
+  "zones": 3,
+  "draw_calls": 1,
+  "open_edges": 0,
+  "sliver_tris": 0,
+  "size": [
+   0.851,
+   0.365,
+   0.707
+  ],
+  "min": [
+   -0.426,
+   -0.16,
+   0.87
+  ],
+  "max": [
+   0.426,
+   0.205,
+   1.577
+  ],
+  "anchors": {},
+  "set": "ridgewool_armour",
+  "painted_later": [],
+  "concept": "",
+  "glb_bytes": 118904
  },
  "riverash_bow": {
   "id": "riverash_bow",

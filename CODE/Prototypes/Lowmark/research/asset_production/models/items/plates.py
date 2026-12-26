@@ -28,6 +28,12 @@ def plaque(it, pts, c, axes, th, role='metal', bind='skin', both=True, inset=.00
         a, b, d = P[i - 1], P[i], P[(i + 1) % n]; e, f = (b - a).normalized(), (d - b).normalized(); q = Vector((-e.y - f.y, e.x + f.x)); s = 1 if sum(P[j].cross(P[(j + 1) % n]) for j in range(n)) > 0 else -1; q = q.normalized() * s; g = clamp(1 / max(.35, abs(q.dot(Vector((-e.y, e.x))))), 1, 2.2); I.append(b + q * inset * g)
     v = [at(p, 0) for p in P] + [at(p, th * .62) for p in P] + [at(p, th) for p in I]; f = [list(range(2 * n, 3 * n))] + [[r * n + i, r * n + (i + 1) % n, r * n + n + (i + 1) % n, r * n + n + i] for r in (0, 1) for i in range(n)]
     k.setdefault('smooth', 24); return it.put(v, f, role, bind, lambda p: p - (c - o * .05), both, tone=[tone] + [tone - .06] * n + [tone + .2] * n, closed=False, **k)
+def shard(it, pts, land, th, role='metal', bind='skin', off=.001, inset=.005, both=False, seg=.07, tone=.06, name='slab', edge=.16, smooth=24, **k):
+    """A slab laid on a curved plate: (x, z) corners in metres, chamfered edge, and a middle point so the face follows the plate."""
+    P = [Vector(p) for p in pts]; P = [a.lerp(b, i / n) for a, b in zip(P, P[1:] + P[:1]) for n in [max(1, round((b - a).length / seg))] for i in range(n)]; n = len(P); m = sum(P, Vector((0, 0))) / n; I = [p + (m - p).normalized() * inset * 1.25 for p in P]
+    v = [land(*p, off - .003) for p in P] + [land(*p, off + th * .6) for p in P] + [land(*p, off + th) for p in I] + [land(*m, off + th)]; o = sum((v[i] for i in range(n)), Vector()) / n; d = (land(*m, .1) - land(*m, 0.)).normalized(); t = sum(v[2 * n:3 * n], Vector()) / n; v[-1] += d * max(0, (t - v[-1]).dot(d) + .002)      # never hollow
+    f = [[r * n + i, r * n + (i + 1) % n, r * n + n + (i + 1) % n, r * n + n + i] for r in (0, 1) for i in range(n)] + [[2 * n + i, 2 * n + (i + 1) % n, 3 * n] for i in range(n)]
+    return it.put(v, f, role, bind, lambda p: p - (o - d.normalized() * .05), both, tone=[tone - .16] * n + [tone + edge] * n + [tone] * n, closed=False, name=name, smooth=smooth, **k)
 def onto(it, *name, d=F, far=.6):
     """Function that lands (x, z) on the front of a named part."""
     T = [A.BVH(it, q) for q in name]
@@ -97,6 +103,10 @@ def yoke_top(it, b, role='metal', low=.050, wide=.030, lift=.003, name='yoke', a
 def dress(it, b, waist, front=('breast',), low=('lame',), edge=(.146, .150), top=None):
     """Tucks the shirt behind the plates and drops the faces nobody can see."""
     e = edge[b.k]; it.clear(A.covers(b, 'torso'), only=('shirt',)); it.tuck('shirt', front + low, .015, where=lambda p: abs(p.x) < e or p.z < waist + .09); it.tuck('shirt', front, .002, bind=False, where=lambda p: abs(p.x) >= e and p.z >= waist + .09); it.tuck('shirt', ('arm_band', 'pauldron', 'collar'), .005, bind=False); it.cull('shirt', front + low, .06, 1)
+    for p in it.parts:      # the neck ring stays with the collar, so a raised shoulder cannot push it through
+        if p['name'] == 'shirt':
+            for i, v in enumerate(p['v']):
+                if v.z > b.cut['neck'] - .050 and abs(v.x) < (.092, .082)[b.k]: p.setdefault('over', {})[i] = {'Spine2': 1}
     if top is not None: yoke_top(it, b, **top)
 
 # ---- hands ----
@@ -118,6 +128,14 @@ def knee_bind(b):
 HB = ('Hips', 'Spine', 'LeftUpLeg', 'RightUpLeg')
 def hip_band(it, b, role='metal', sq=3., off=.0125, tone=.04, **k):
     w = b.cut['waist']; q = [A.slice_(b, w + z, .015, .3, HB) for z in (.010, .80 * (b.J['LeftUpLeg'].z - w))]; return it.grid([wear.box_ring(s, off, 3, sq) for s in q], role, lambda p: Vector((p.x, p.y - .02, 0)), {'Hips': 1}, True, .006, False, tone=tone, deep=(.008, .008), name='hip_band', smooth=40, **k)
+def under_hip(it, plate='hip_plate', gap=.012):
+    """Trousers behind a hip plate swing with it and stay inside, so a raised thigh cannot show through."""
+    q = next(p for p in it.parts if p['name'] == plate); T = [wear.BVHTree.FromPolygons(p['v'], [(f[0], f[i], f[i + 1]) for f in p['f'] for i in range(1, len(f) - 1)]) for p in it.parts if p['name'] == plate]; t = next(p for p in it.parts if p['name'] == 'trousers'); ax = axis(it.b, 'LeftUpLeg')
+    for i, v in enumerate(t['v']):
+        o = ax(Vector((abs(v.x), v.y, v.z))); o = Vector((math.copysign(o.x, v.x * o.x) if o.x else 0, o.y, o.z)).normalized()
+        for tree in T:
+            h = tree.ray_cast(v - o * .05, o, .16)[0]
+            if h and (h.x > 0) == (v.x > 0): t.setdefault('over', {})[i] = q['bind']; g = (h - v).dot(o); t['v'][i] = v - o * max(0, gap - g); break
 def front_tab(b, top=.070, low=.200, off=.026):
     """Middle and directions of the plate that hangs from the front of the hip band."""
     w = b.cut['waist']; y = [min(v.y for v, d in zip(b.V, b.dom) if d in HB and abs(v.x) < .06 and abs(v.z - z) < .02) for z in (w - .07, w - .19)]; a, e = Vector((0, y[0] - off, w - top)), Vector((0, min(y) - off + .006, w - low)); u = (a - e).normalized(); o = X.cross(u); o = o if o.y < 0 else -o; return a, e, u, o

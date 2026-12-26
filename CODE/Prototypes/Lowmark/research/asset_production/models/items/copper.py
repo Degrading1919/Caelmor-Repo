@@ -47,7 +47,7 @@ def legs(b):
     [tie(it, T, k, .017, 'wrap', ax, L, .0045, .0110, ramp=RAW) for k in (.48, .62)]
     kz = J['LeftLeg'].z; kb = knee_bind(b); K = knee_ring(b, 2.4); c, x, y, e = A.level(b, ('LeftUpLeg', 'LeftLeg'), kz); w = (e[1] - e[0]) / 2; m = c + x * (e[0] + e[1]) / 2 + y * (e[3] - .020); lathe(it, m + U * .002, (0, -1, .04), [(1.05, .004), (1.08, .010), (1.0, .016), (.90, .028), (.58, .047), (.10, .056), (.05, .062), (0, .066)], 14, 'metal', kb, True, U, [-.1, .16, .06, .0, .05, .1, .2], 60, w + .012, w + .022, name='knee')
     [knee_strap(it, b, RAW, (z + .009, z - .009), off=.0185 + (z < 0) * .004, a=(158, 382)) for z in (.034, -.030)]
-    it.clear(A.covers(b, 'legs'), only=('trousers',)); it.tuck('trousers', ('hip_band',), .009); it.tuck('trousers', ('knee',), .010, .045); return it
+    it.clear(A.covers(b, 'legs'), only=('trousers',)); it.tuck('trousers', ('hip_band',), .009); under_hip(it); it.tuck('trousers', ('knee',), .010, .045); return it
 def onto_dir(it, name, n, far=.5): T = A.BVH(it, name); return lambda c: (lambda h: (h[0], h[1] if h[1].dot(n) > 0 else -h[1]) if h[0] else (c + n * .1, n))(T.ray_cast(c + n * far, -n))
 
 def feet(b):
