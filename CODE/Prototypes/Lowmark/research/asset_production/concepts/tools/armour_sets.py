@@ -58,11 +58,11 @@ class Worn(Iron):
         b.skin(name, m, lambda v, g: lo < v.z < s.neck + high and 'ForeArm' not in g and 'Hand' not in g and g != 'Head' and not ('Arm' in g and any((v - b.B[S_ + 'Arm'][0]).dot((b.B[S_ + 'Arm'][1] - b.B[S_ + 'Arm'][0]).normalized()) > reach for S_ in ('Left', 'Right') if g.startswith(S_))), off, grow=grow)
     def cloth(s, low=0.):
         b = s.b; b.skin('shirt', s.shirt, lambda v, g: v.z > s.waist - .10 and v.z < s.neck - .004 and 'Hand' not in g and g != 'Head' and not ('ForeArm' in g and v.z < s.z(.985, .985)), .007)
-    def yoke(s, m, sq=2.6, o=.015, th=.006, collar=True, wd=None, name='yoke'):
+    def yoke(s, m, sq=2.6, o=.015, th=.006, collar=True, wd=None, name='yoke', n=28, sharp=40):
         q = s.W(s.hi); wid, d0, d1 = wd or q[3][1], q[3][2], q[3][3]; ny = .052 if not s.f else .034; nk = s.z(.072, .062)
         L = [(s.hi - .004, .99, .97, 0.), (s.hi + .030, .82, .86, .3), (s.neck - .058, .56, .74, .7), (s.neck - .034, .42, .62, 1.)]
         L = [tuple(p + (q - p) * k / 3 for p, q in zip(a, b)) for a, b in zip(L, L[1:]) for k in range(3)] + [L[-1]]   # close rings follow the slope of the shoulder
-        shell(name, [s.clear(boxy((Vector((0, .03 + (ny - .03) * u, z)), XX, FR, (-wid * a, wid * a, d0 * d, d1 * d)), o, sq, 28), .017, .05) for z, a, d, u in L], m, th, sharp=40)
+        shell(name, [s.clear(boxy((Vector((0, .03 + (ny - .03) * u, z)), XX, FR, (-wid * a, wid * a, d0 * d, d1 * d)), o, sq, n), .017, .05) for z, a, d, u in L], m, th, sharp=sharp)
         s.ny, s.nk = ny, nk
         for side, sg in SIDES:   # a fitted strip over the shoulder slope, tucked under yoke and cap
             h_ = s.b.B[side + 'Arm'][0]; R = []

@@ -100,10 +100,11 @@ class Homespun(Soft):
     def helmet(s):
         R = s.head(); T_ = s.top; brow = T_ - .040; F = lambda z, k, o, dy=0.: R(z, k, o, 2.0, N72, dy=dy); neck = s.z(1.521, 1.439); ny, nk = (.034 if s.f else .052), s.z(.072, .062); s.b.section
         low = [Vector((p.x, p.y, brow - .120 * (.5 - .5 * math.sin(math.radians(5 * j))) ** 1.5)) for j, p in enumerate(F(brow, 1.17, .019, -.002))]   # the crown cloth falls to the nape in one piece
+        arch = lambda P: [p + UP * (.010 - .026 * min(1, abs(p.x) / (s.rx * .95)) ** 2) if p.y < s.cy else p for p in P]; low = arch(low)   # soft arched brow, not a straight rim
         shell('hood_top', [low] + [F(z, k, o, dy) for z, k, dy, o in ((brow + .012, 1.10, -.004, .016), (T_ - .012, 1.05, .006, .016), (T_ + .014, .88, .024, .014), (T_ + .034, .60, .048, .010), (T_ + .041, .34, .074, .006), (T_ + .034, .15, .098, .002), (T_ + .018, .01, .114, 0.))], s.m, .006, sharp=80)
         dome('hood_tip', Vector((0, s.cy + .110, T_ + .017)), Vector((0, .5, .86)), XX, .020, .020, .012, s.m, .004, 16, 5)
         L = ((neck + .004, 1.16, .020), (neck + .034, 1.04, .016), ((neck + T_ - .140) / 2 + .02, 1.05, .012), (T_ - .140, 1.05, .004), (T_ - .090, 1.06, -.002), (brow + .003, 1.06, -.006)); G = [arc(F(z, k, .016, dy), 136, 404, 2) for z, k, dy in L]; shell('hood_side', G, s.m, .006, closed=False, sharp=80)
-        E = [q[0] for q in G] + arc(F(brow, 1.10, .019, -.006), 48, 132, 2)[::-1] + [q[-1] for q in G][::-1]; tube('hood_edge', E, .0100, s.m, 8, False)
+        E = [q[0] for q in G] + arch(arc(F(brow, 1.12, .020, -.004), 48, 132, 2))[::-1] + [q[-1] for q in G][::-1]; tube('hood_edge', E, .0100, s.m, 8, False)
         if not hasattr(s.b, 'tree'): s.clear(G[0], .001)
         def drape(z, kx, ky, up, o, fold):   # cowl: a loose ring that settles on the shoulders
             P = []

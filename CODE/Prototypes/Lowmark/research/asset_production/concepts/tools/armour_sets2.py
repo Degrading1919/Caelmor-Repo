@@ -87,6 +87,7 @@ class Stillsilver(Plate):
             tube('cuff_curl', P, .0062, s.m, 8, False); P_, n, ax = s.handframe(side, q, .42); slab('hand_plate', P_ + n * .006, ax.cross(n), ax, 'M -2.4,3.0 Q 0,3.9 2.4,2.6 Q 2.6,-.6 .8,-3.4 Q -2.4,-1.8 -2.4,3.0', s.m, .005, curve=2.2)
     def legs(s):
         s.legskin(); w0 = s.waist; shell('hip_band', [s.hipring(w0 + .012, .014), s.hipring(w0 - .046, .016)], s.m, .006, sharp=60)
+        fy = min(p.y for z in (w0 - .06, w0 - .12) for p in s.hipring(z, .014)); slab('wave_panel', (0, fy - .008, w0 - .115), XX, UP, 'M -6.6,8.4 L 6.6,8.4 L 7.0,-5.0 Q 4.2,-11.0 0,-8.0 Q -3.8,-5.2 -7.0,-9.0', s.m, .006, curve=1.1)
         for side, sg in SIDES:
             a = s.outer(sg, 116); R = [s.leg(side, k, o, 2.2, a, 24) for k, o in ((-.15, .018), (.04, .024), (.20, .028), (.34, .030))]; n = len(R[0]); R[-1] = [p + UP * .034 * math.sin((j if sg > 0 else n - 1 - j) / (n - 1) * math.pi * 1.5 + .4) for j, p in enumerate(R[-1])]; shell('hip_plate', R, s.m, .006, closed=False, sharp=60); tube('hip_edge', R[-1], .0050, s.m, 6, False)
             shell('thigh_plate', [s.leg(side, k, .012, 2.2, (-14, 194)) for k in (.22, .36, .50, .64, .76, .87)], s.m, .006, closed=False, sharp=60); s.straps(side, (.44, .70), 'reed')
@@ -97,33 +98,33 @@ class Stillsilver(Plate):
             shell('shin', [s.shinring(side, z, o, 2.2, (-6, 186), 25) for z, o in ((top + .050, .015), (top - .02, .012), (.230, .011), (.140, .014))], s.m, .006, closed=False, sharp=60); s.toecap(cross, d1, .068, .013, .120); [tube('boot_reed', s.shinring(side, z, .0150, a=(0, 359)), .0050, 'reed', 6) for z in (.222, .209)]
 
 class Mirewrought(Plate):
-    """Low, broad and heavy: wide terraced shoulders are the signature. The brow, cuffs and skirt widen downward in the same thick steps."""
+    """Low, broad and heavy: wide terraced shoulders are the signature. Only the belt repeats the steps; brow, cuffs and skirt are plain and thick."""
     m = 'mirewrought'; shirt = 'bogcloth'; glove = 'peathide'; trousers = 'bogcloth'; boot = 'peathide'
     def helmet(s):
-        R = s.head(); T_ = s.top; b_ = T_ - .076; F = lambda z, k, o=0.: R(z, k, o, 2.7, 34); L = [F(b_, 1.0, .017), F(b_ + .026, 1.0, .015), F(b_ + .028, 1.0, .007), F(b_ + .050, .985, .005), F(b_ + .052, .95, .002), F(T_ + .004, .84), F(T_ + .013, .62), F(T_ + .015, .02)]; shell('stepped_helm', L, s.m, .007, sharp=34); [tube('seam_rust', L[i], .0034, 'bogrust', 6) for i in (2, 4)]
+        R = s.head(); T_ = s.top; b_ = T_ - .076; F = lambda z, k, o=0.: R(z, k, o, 2.7, 34); L = [F(b_, 1.0, .018), F(b_ + .022, 1.0, .015), F(T_ - .024, .99, .004), F(T_ - .002, .88), F(T_ + .013, .62), F(T_ + .016, .30), F(T_ + .017, .02)]; shell('low_helm', L, s.m, .007, sharp=34)
         A = (math.radians(124), math.radians(416)); G = [R(z, 1.0, o, 2.7, 30, *A) for z, o in ((T_ - s.z(.186, .176), .024), (T_ - .150, .016), (b_ + .004, .006))]; shell('neck_guard', G, s.m, .008, closed=False, sharp=40)
     def torso(s):
         W = s.chest(); s.cloth(); w0 = s.waist; s.plates('breast', [w0 + .050 + (s.hi - w0 - .050) * k / 7 for k in range(8)], (.022, .021, .020, .020, .020, .019, .017, .015), s.m, 3.3, th=.009); s.yoke(s.m, 3.0, th=.008)
-        cx, O_ = s.band([w0 + .070 - .02 * i for i in range(8)], .024, 3.2, 40); at = lambda z, d: [cx + v + v.normalized() * d + UP * z for v in O_]; B = [at(w0 + .070, 0), at(w0 + .036, .001), at(w0 + .034, .009), at(w0 - .004, .010), at(w0 - .006, .018), at(w0 - .052, .020)]; shell('stepped_belt', B, s.m, .007, sharp=30); [tube('seam_rust', B[i], .0034, 'bogrust', 6) for i in (1, 3)]
+        cx, O_ = s.band([w0 + .070 - .02 * i for i in range(8)], .024, 3.2, 40); at = lambda z, d: [cx + v + v.normalized() * d + UP * z for v in O_]; B = [at(w0 + .070, 0), at(w0 + .036, .001), at(w0 + .034, .009), at(w0 - .004, .010), at(w0 - .006, .018), at(w0 - .052, .020)]; shell('stepped_belt', B, s.m, .007, sharp=30)
         f = min(p.y for p in B[3]); dome('mudstone', Vector((0, f - .006, w0 + .012)), FR, XX, .034, .030, .018, 'mudstone', .006, 20, 5, sq=2.6); tube('stone_band', [Vector((.036 * math.cos(a), f - .007, w0 + .012 + .032 * math.sin(a))) for a in [j * TAU / 24 for j in range(24)]], .0058, s.m, 6)
         for side, sg in SIDES:
             h, t, A, out = s.shoulder(side, sg); g = s.z(1., .88); N_ = (out * .52 + UP * .86).normalized(); s.stepped('terraced_shoulder', h + out * .026 * g - UP * .004, N_, FR, .108 * g, .112 * g, ((1., -.012), (.98, .018), (.80, .020), (.78, .044), (.58, .046), (.55, .064), (.30, .070), (.01, .071)), 3.2, seam=(2, 4))
-            shell('arm_plate', [s.armring(side, k, o, 2.7) for k, o in ((.20, .015), (.40, .017), (.41, .024), (.62, .026))], s.m, .006, sharp=34)
+            shell('arm_plate', [s.armring(side, k, o, 2.7) for k, o in ((.20, .015), (.34, .017), (.48, .019), (.62, .022))], s.m, .006, sharp=34)
     def gloves(s):
         for side, q in SIDES:
-            s.gloveskin(side); L = [s.fore(side, k, o, 2.8, 28) for k, o in ((.38, .013), (.58, .014), (.59, .021), (.77, .022), (.78, .029), (.98, .031))]; shell('stepped_cuff', L, s.m, .007, sharp=34); [tube('seam_rust', L[i], .0032, 'bogrust', 6) for i in (1, 3)]
+            s.gloveskin(side); L = [s.fore(side, k, o, 2.8, 28) for k, o in ((.40, .014), (.60, .017), (.80, .022), (.98, .029))]; shell('cuff', L, s.m, .008, sharp=34)
             P_, n, ax = s.handframe(side, q); slab('hand_plate', P_ + n * .006, ax.cross(n), ax, 'M -2.4,2.8 L 2.4,2.8 L 3.1,-2.6 L -3.1,-2.6', s.m, .007, curve=2.4)
     def legs(s):
         s.legskin(); w0 = s.waist; shell('hip_band', [s.hipring(w0 + .012, .014, 3.), s.hipring(w0 - .046, .016, 3.)], s.m, .007, sharp=50); fy = min(p.y for z in (w0 - .06, w0 - .12) for p in s.hipring(z, .014))
-        for i, (z, w) in enumerate(((w0 - .070, 4.2), (w0 - .135, 5.2))): slab('front_plate', (0, fy - .014 + .006 * i, z), XX, UP, f'M {-w},4.4 L {w},4.4 L {w+.8},-3.6 L {-w-.8},-3.6', s.m, .007, curve=1.)
+        for i, (z, w) in enumerate(((w0 - .070, 5.6), (w0 - .140, 6.6))): slab('front_plate', (0, fy - .014 + .006 * i, z), XX, UP, f'M {-w},4.4 L {w},4.4 L {w+.8},-4.4 L {-w-.8},-4.4', s.m, .007, curve=1.)
         for side, sg in SIDES:
-            L = [s.leg(side, k, o, 2.8, s.outer(sg, 100), 24) for k, o in ((-.15, .018), (.03, .021), (.035, .029), (.19, .032), (.195, .040), (.37, .044))]; shell('skirt_plate', L, s.m, .008, closed=False, sharp=34); [tube('seam_rust', L[i], .0034, 'bogrust', 6, False) for i in (1, 3)]
+            L = [s.leg(side, k, o, 2.8, s.outer(sg, 100), 24) for k, o in ((-.15, .018), (.03, .025), (.20, .033), (.37, .042))]; shell('skirt_plate', L, s.m, .009, closed=False, sharp=34)
             shell('thigh_plate', [s.leg(side, k, .013, 2.8, (-10, 190)) for k in (.30, .46, .62, .76, .87)], s.m, .007, closed=False, sharp=40); s.straps(side, (.50, .72), 'peathide')
-            K, w, kn = s.knee(side); shell('knee', [boxy(s.level(side, kn.z + d), o, 3.0, 19, math.radians(0), math.radians(180)) for d, o in ((.064, .013), (.004, .017), (.002, .025), (-.060, .026))], s.m, .007, closed=False, sharp=34); shell('knee_strap', [boxy(s.level(side, kn.z + e), .0105, 3, 14, math.radians(178), math.radians(362)) for e in (-.013, .013)], 'peathide', .003, closed=False)
+            K, w, kn = s.knee(side); shell('knee', [boxy(s.level(side, kn.z + d), o, 3.0, 19, math.radians(0), math.radians(180)) for d, o in ((.064, .013), (.026, .020), (-.018, .023), (-.060, .020))], s.m, .007, closed=False, sharp=34); shell('knee_strap', [boxy(s.level(side, kn.z + e), .0105, 3, 14, math.radians(178), math.radians(362)) for e in (-.013, .013)], 'peathide', .003, closed=False)
     def boots(s):
         for side, q in SIDES:
             top = s.z(.335, .325); s.bootskin(side, top); cross, D, S_, d0, d1 = s.foot(side); s.D_ = D
-            shell('shin', [s.shinring(side, z, o, 2.8, (-8, 188), 25) for z, o in ((top + .040, .014), (.245, .016), (.243, .023), (.130, .027))], s.m, .007, closed=False, sharp=34); shell('foot_plate', [cross(d1 - .165, .016, .045), cross(d1 - .075, .016, .0165)], s.m, .006, closed=False); s.toecap(cross, d1, .048, .018)
+            shell('shin', [s.shinring(side, z, o, 2.8, (-8, 188), 25) for z, o in ((top + .040, .014), (.245, .016), (.190, .019), (.130, .026))], s.m, .007, closed=False, sharp=34); shell('foot_plate', [cross(d1 - .165, .016, .045), cross(d1 - .075, .016, .0165)], s.m, .006, closed=False); s.toecap(cross, d1, .048, .018)
 
 SETS.update(cinderbrand=Cinderbrand, stillsilver=Stillsilver, mirewrought=Mirewrought)
 if __name__ == '__main__': run()

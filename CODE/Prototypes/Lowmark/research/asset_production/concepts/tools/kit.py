@@ -75,10 +75,12 @@ def paint(name):
     if base in ('iron', 'mirewrought', 'copper'): p.update(scale=13 if base != 'copper' else 11, streak=(1, 1, 1), amp=.08 if base != 'copper' else .07)
     if base == 'deepwrought': p.update(amp=.06, light=.6)
     if base in ('linen', 'softhide', 'darkhide', 'mannequin'): p.update(amp=.035, scale=7, base=.30, light=.42)
-    if base in ('boarhide', 'homespun', 'mossdye', 'undermoss', 'pondcloth', 'cindercloth', 'poolcloth', 'bogcloth'): p.update(amp=.045, scale=8, base=.32, light=.44)
+    if base in ('boarhide', 'homespun', 'mossdye', 'undermoss', 'pondcloth', 'cindercloth', 'poolcloth', 'bogcloth', 'charcloth', 'sootcloth', 'stonecloth', 'duskcloth'): p.update(amp=.045, scale=8, base=.32, light=.44)
     if base.startswith('hair'): p.update(amp=.03, scale=30, streak=(1, 1, .3), base=.26, light=.46, edge=.30, ao=.75)
     if base == 'mirewrought': p.update(edge=.80, amp=.045, scale=2.6, patina=.34)      # broad soft shifts that lighten toward the edges
-    if base == 'cinderbrand' and DAB < 1: p.update(amp=.07)
+    if base == 'stillsilver' and DAB < 1: p.update(base=.17, light=.56, ao=.95)   # large plates need the blue-gray shadow side
+    if base == 'dawnmetal' and DAB < 1: p.update(base=.43, light=.46, amp=.02)   # pale, not yellow gold
+    if base in ('cinderbrand', 'hollowglass') and DAB < 1: p.update(amp=.07)
     if base == 'steel': p.update(streak=(9, 1, .8), scale=4, amp=.08)
     if base == 'stormwood': p.update(amp=.07, light=.30, base=.42)
     if base in ('stave_stormwood', 'stave_stillwillow', 'stave_goatwillow'): p.update(amp=.08, light=.36, base=.38)
