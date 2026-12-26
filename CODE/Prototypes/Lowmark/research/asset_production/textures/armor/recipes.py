@@ -4,7 +4,7 @@ import sys, os
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'tools')); from brush import *
 gauss = lambda x, w: np.exp(-(x / w) ** 2)
 P3 = lambda u, v, k=0: np.stack([u, v, np.full(len(u), k, F)], 1)
-STEEL = ('#20272f', '#535e6a', '#8f99a2', '#c5ced4', '#eff4f7'); MAIL = ('#0b0d12', '#20242b', '#474e57', '#8a939b', '#cfd7dc'); NAVY = ('#0b101c', '#19263f', '#2c3f62', '#536e97', '#93a8c6'); BELT = ('#0b0d14', '#1a2030', '#2d384c', '#66748a', '#b4bcc8'); HIDE = ('#0e0c0c', '#262120', '#403835', '#71665f', '#a89c92'); TAN = ('#14110f', '#2e2620', '#51453a', '#7f7162', '#b3a594')
+STEEL = ('#20272f', '#535e6a', '#8f99a2', '#c5ced4', '#eff4f7'); MAIL = ('#0b0d12', '#20242b', '#474e57', '#8a939b', '#cfd7dc'); NAVY = ('#0b101c', '#19263f', '#2c3f62', '#536e97', '#93a8c6'); BELT = ('#0b0d14', '#1a2030', '#2d384c', '#66748a', '#b4bcc8'); HIDE = ('#090a0c', '#17181b', '#292a2e', '#55565b', '#8f8f93'); TAN = ('#14110f', '#2e2620', '#51453a', '#7f7162', '#b3a594')
 POS = [.03, .27, .53, .82, 1.]
 def tone(v, stops, warm=.008): L = ramp(v.clip(0, 1), stops, POS); L[:, 2] += warm * (v - .5) * 2; return L      # shadows lean blue, lights lean warm
 def shade(p, s=.32, l=.20): return s * (1 - p.ao) ** 1.15 + l * (1 - p.al)

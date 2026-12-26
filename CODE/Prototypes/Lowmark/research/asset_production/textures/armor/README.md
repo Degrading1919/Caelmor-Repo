@@ -1,8 +1,18 @@
 # Benchmark armor textures
 
-METHOD2 painting for the benchmark sets. 26 December 2026. **Steel, all five pieces on both bodies, second version, ready for the second independent texture review.** Built on the models of commit 079a7af. Not in the live game. The final texture standard is Collin's to approve.
+METHOD2 painting for the benchmark sets. 26 December 2026. **Steel, all five pieces on both bodies, third version, ready for the last check of four small fixes. Helmet and boots passed texture review 2.** Built on the models of commit 079a7af. Not in the live game. The final texture standard is Collin's to approve.
 
-Pictures: [man](../review/steel_r2_male.jpg) and [woman](../review/steel_r2_female.jpg) (paint only, Landing, storm, close views; made with the reviewer's `lit.mjs`, reflection without sun), [casting at 3.84 s and 2.4 s](../review/steel_r2_cast.jpg) (man above, woman below), [cheap fallback](../review/steel_r2_fallback.jpg).
+Pictures: [man](../review/steel_r3_male.jpg) and [woman](../review/steel_r3_female.jpg) (paint only, Landing, storm, close views; made with the reviewer's `lit.mjs`, reflection without sun), [casting at 3.84 s and 2.4 s](../review/steel_r2_cast.jpg) (man above, woman below; version 2, before the fixes below), [cheap fallback](../review/steel_r2_fallback.jpg).
+
+## Answers to texture review 2
+
+| Point | Change |
+|---|---|
+| Gloves look like bare hands | Dark charcoal leather with a hint of warmth. Knuckle light, creases and seam kept |
+| Level line across the knee plates | Planes now fan from the center point to the plate's side corners |
+| Dark ticks under the collar | The broken baked shadow is replaced by a painted one, front and back |
+| Paired cuts | No pairs left on plates. Several plates have none, the rest one short cut, each with its own place and angle |
+| Lining tip at the arm opening (optional) | Painted as dark mail. The small modeled points can still be seen on the woman's back, close up |
 
 ## Answers to texture review 1
 
@@ -13,7 +23,7 @@ Pictures: [man](../review/steel_r2_male.jpg) and [woman](../review/steel_r2_fema
 | Shins and knees plain | Bright center ridge, darker side planes, a raised upper section on the shin, a cross ridge on the knee. No new scratches |
 | White glare | Sun removed from our preview reflection; lowest roughness raised, most on upward plates. Pure white in Landing light is now 0.2% of the figure or less, front and back, by my own rough count |
 | Helmet ticks | Gone. The broken baked shadow above the brow band is replaced by a painted one, also at the pivots |
-| Gloves flat | Dark brown leather with light on knuckles and thumb, finger gaps, joint folds and a stitched seam |
+| Gloves flat | Leather with light on knuckles and thumb, finger gaps, joint folds and a stitched seam |
 | Steel target | #929ca5, checked in the approved material standard. The old value came from a superseded file |
 | Arm opening black in casting | Mid-dark mail with visible links, soft shadow near the plate, worn light edge on the steel |
 
@@ -42,7 +52,7 @@ Optional points done: softer marks where shin and calf join, more dark in boot o
 ## Known weak points
 
 - In storm light, navy, belt and mail still sit close together on the sunlit side.
-- On the woman, small dark points show at the top of the arm opening from behind. I think they are modeled parts poking through, not paint.
+- On the woman, small dark points show at the top of the arm opening from behind. The reviewer confirmed they are modeled: a corner of the shoulder cap's lining.
 - Not yet judged in the live game or through every movement; I checked casting only.
 
 ## Run
