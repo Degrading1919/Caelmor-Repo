@@ -280,16 +280,37 @@ if (mode === 'worn') {
  const b = await launch(), p = await go(b, ALL, 420, 420), G = '/research/asset_production/models/glb/';
  for (const n of arg('--bodies', 'ref5k').split(',')) {
   const sex = n.includes('reff') ? '_female' : '_male', urls = arg('--wear', '').split(',').map(x => G + x + sex + '.glb');
-  const res = await p.evaluate(async ([n, urls, set, head, fwd]) => {
+  const res = await p.evaluate(async ([n, urls, set, head, fwd, zoom, hold, light]) => {
    const T = L.T, W = 400, C = set.split(','), cv = document.createElement('canvas'); cv.width = W * 4; cv.height = W * C.length; const g = cv.getContext('2d'); L.r.setSize(W, W); L.cam.aspect = 1; const h = L.make(n); h.updateMatrixWorld(true); L.restOf(h); L.prep(h); L.seats(h);
    h.headFwd = fwd; const out = {lost: await L.wear(h, urls)}; out.cover = L.cover(h, true); out.boxes = h.worn.map(o => o.name + ' ' + new T.Box3().setFromObject(o, true).getSize(new T.Vector3()).toArray().map(x => x.toFixed(2)));
-   for (const [j, e] of C.entries()) {const [clips, at] = e.split('@'); if (clips === 'rest') {const c = h.userData.body; for (const [k, q] of Object.entries(c.bind)) c.bones[k].quaternion.copy(q); h.updateMatrixWorld(true)} else L.pose(h, clips.split('+').map(x => [x, +at])); out[e] = L.poke(h);
+   for (const [j, e] of C.entries()) {const [clips, at] = e.split('@'); if (hold) {const [R, Lf] = (hold.split(',')[j] ?? hold.split(',')[0]).split('+'); await L.equip(h, R ? 'glb:/research/asset_production/models/glb/' + R + '.glb' : '', Lf ? 'glb:/research/asset_production/models/glb/' + Lf + '.glb' : '')} L.r.toneMappingExposure = light; if (clips === 'rest') {const c = h.userData.body; for (const [k, q] of Object.entries(c.bind)) c.bones[k].quaternion.copy(q); h.updateMatrixWorld(true)} else L.pose(h, clips.split('+').map(x => [x, +at])); out[e] = L.poke(h);
     const c = h.userData.body.bones, hd = c.head.getWorldPosition(new T.Vector3()), m = head ? hd.clone().add(new T.Vector3(0, .06, 0)) : new T.Vector3(hd.x * .6, .92, hd.z * .6), V = head ? [[-.9, .15, 1.6], [1.7, .1, .1], [.5, .3, -1.7], [0, 1.6, .9]] : [[-1.7, .5, 3.4], [3.6, .4, .5], [1.2, .6, -3.6], [-3, 1.4, 1.4]];
-    for (const [q, d] of V.entries()) {view([m.x + d[0], m.y + d[1], m.z + d[2]], [m.x, m.y, m.z], head ? 15 : 30); L.r.render(L.s, L.cam); g.drawImage(L.r.domElement, q * W, j * W)} g.fillStyle = '#fff'; g.font = '16px Arial'; g.fillText(`${L.LAB[n]}  ${e}s`, 8, j * W + 20);
+    if (zoom) {const [k, up] = {chest: ['chest', .1], hips: ['hips', -.12], feet: ['shin_L', -.15]}[zoom]; m.copy(c[k].getWorldPosition(new T.Vector3())); m.y += up; V.splice(0, 4, [-1.5, .5, 2], [1.7, .4, 1.8], [2.4, .3, -.5], [-1, .7, -2.2])}
+    for (const [q, d] of V.entries()) {view([m.x + d[0], m.y + d[1], m.z + d[2]], [m.x, m.y, m.z], head ? 15 : zoom ? 19 : 30); L.r.render(L.s, L.cam); g.drawImage(L.r.domElement, q * W, j * W)} g.fillStyle = '#fff'; g.font = '16px Arial'; g.fillText(`${L.LAB[n]}  ${e}s`, 8, j * W + 20);
    }
    h.removeFromParent(); return {url: cv.toDataURL('image/jpeg', .87), out};
-  }, [n, urls, arg('--set', 'rest@0'), process.argv.includes('--head'), +arg('--headfwd', 0)]);
+  }, [n, urls, arg('--set', 'rest@0'), process.argv.includes('--head'), +arg('--headfwd', 0), arg('--zoom', ''), arg('--hold', ''), +arg('--light', 1)]);
   await writeFile(OUT + `worn_${arg('--out', 'x')}_${n}.jpg`, Buffer.from(res.url.split(',')[1], 'base64')); console.log(n, JSON.stringify(res.out));
+ }
+ await b.close(); srv.close();
+}
+// Crowd cost of a full iron set and a sword: bare, five separate pieces, and the pieces merged into one mesh. `gear --gpu high-performance|low-power`.
+if (mode === 'gear') {
+ const gpu = arg('--gpu', 'high-performance'), b = await launch({gpu, extra: ['--disable-gpu-vsync', '--disable-frame-rate-limit']}), n = arg('--bodies', 'ref5k'), sex = n.includes('reff') ? '_female' : '_male', G = '/research/asset_production/models/glb/', urls = ['iron_head', 'iron_torso', 'iron_legs', 'iron_feet', 'iron_hands'].map(x => G + x + sex + '.glb');
+ for (const kind of ['bare', 'pieces', 'merged']) {
+  const p = await go(b, n, 1600, 900), res = await p.evaluate(async ([n, kind, urls, sword]) => {
+   const T = L.T, gl = L.r.getContext(), e = gl.getExtension('WEBGL_debug_renderer_info'), o = {gpu: gl.getParameter(e.UNMASKED_RENDERER_WEBGL).slice(0, 60)}, hs = [], px = new Uint8Array(4), med = a => a.sort((x, y) => x - y)[a.length >> 1]; let t = 0, skinGeo, wornGeo;
+   Object.assign(L.sun.shadow.camera, {left: -14, right: 14, top: 14, bottom: -14}); L.sun.shadow.camera.updateProjectionMatrix(); L.sun.position.set(6, 14, 10); view([0, 9, 17], [0, .6, 0], 50);
+   for (const N of [1, 25, 50, 100]) {
+    while (hs.length < N) {const i = hs.length, h = L.make(n); h.updateMatrixWorld(true); L.restOf(h); L.prep(h); L.seats(h);
+     if (kind !== 'bare') {await L.wear(h, urls); const M = h.userData.body.body; if (!skinGeo) {L.cover(h, true); skinGeo = M.geometry} else M.geometry = skinGeo; if (kind === 'merged') wornGeo = L.mergeWorn(h, wornGeo); await L.equip(h, sword, '')}
+     h.position.set((i % 10 - 4.5) * 1.5, 0, (Math.floor(i / 10) - 4.5) * 1.5); h.m = {v: 0, strike: -9, hurt: -9, defeat: -1, steps: 0}; h.v = [0, 3, 5.5][i % 3]; hs.push(h)}
+    const A = [], R = [], F = []; for (let f = 0; f < 110; f++) {t += 1 / 60; const a = performance.now(); for (const h of hs) h.userData.body.drive(h.m, h.v, t, 1 / 60); const b = performance.now(); L.r.render(L.s, L.cam); const c = performance.now(); gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, px); const d = performance.now(); if (f > 30) {A.push(b - a); R.push(c - b); F.push(d - a)} if (f % 10 === 0) await new Promise(r => setTimeout(r))}
+    o[N] = {anim: +med(A).toFixed(2), submit: +med(R).toFixed(2), frame: +med(F).toFixed(2), p95: +F[Math.floor(F.length * .95)].toFixed(2), tris: L.r.info.render.triangles, calls: L.r.info.render.calls};
+   }
+   return {o, url: L.r.domElement.toDataURL('image/jpeg', .8)};
+  }, [n, kind, urls, 'glb:' + G + 'iron_sword.glb']);
+  console.log(kind, JSON.stringify(res.o)); await writeFile(OUT + `gear_${kind}.jpg`, Buffer.from(res.url.split(',')[1], 'base64')); await p.close();
  }
  await b.close(); srv.close();
 }

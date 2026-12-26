@@ -90,6 +90,9 @@ Centre heights in the A-pose, in metres. Each skin zone hides as a whole when a 
    body's own loops, so weights transfer cleanly.
 6. Model on the male, then fit to the female. Do not just scale: her waist is higher and narrower.
 
+7. Gloves hide the whole hand.
+8. Two plates that cross a joint share one weight blend, or keep 1.5 cm clearance at full bend.
+
 ## Head pieces
 
 | | Male | Female |
@@ -106,7 +109,7 @@ Centre heights in the A-pose, in metres. Each skin zone hides as a whole when a 
 - Facial hair: split what sits on the jaw from what sits on the upper lip (vertex group `jaw`), so a
   dialogue head can move the jaw later.
 - Hair visibility under a helmet: `full` (circlets, open hoods), `compressed` (a low version for open
-  helmets), `hidden` (closed helmets). Name the low version `<id>_low`.
+  helmets), `hidden` (closed helmets). Name the low version `<id>_low`. Beards stay visible in every case.
 
 ## Colour
 

@@ -114,9 +114,9 @@ const jointOf = (n, bones) => {const k = n.replace(/^mixamorig:?/, ''), m = k.ma
 async function wear(h, urls) {
  const c = h.userData.body, M = c.body, raw = {}; for (const [k, b] of Object.entries(c.bones)) raw[k] = b; for (const o of h.worn || []) o.removeFromParent(); h.worn = []; h.updateMatrixWorld(true);
  for (const u of urls) {const g = (glbs[u] ??= (await gl.loadAsync(u)).scene); const ms = []; g.updateMatrixWorld(true); g.traverse(m => {if (m.isMesh) ms.push(m)});
-  for (const m of ms) {const mat = m.material.clone(); mat.side = T.DoubleSide; let o;
+  for (const m of ms) {const mat = (m.userData.wornMat ??= m.material.clone()); mat.side = T.DoubleSide; let o;
    if (m.isSkinnedMesh) {const lost = [], bs = m.skeleton.bones.map(b => {const t = jointOf(b.name.replace('mixamorig', ''), raw); if (!t) lost.push(b.name); return t ?? (/Spine1/.test(b.name) ? raw.spine : raw.hips)}), inv = bs.map(b => {const i = M.skeleton.bones.indexOf(b); return i >= 0 ? M.skeleton.boneInverses[i].clone() : b.matrixWorld.clone().invert()}); // The fitting files' origin is about 2 cm off the runtime's: line the pieces up by the hip joint.
-    const hp = m.skeleton.bones.find(b => /Hips$/.test(b.name)), off = raw.hips.getWorldPosition(new T.Vector3()).sub(h.position).sub(hp.getWorldPosition(new T.Vector3())), geo = m.geometry.clone(); if (off.length() < .06) geo.translate(off.x, off.y, off.z); o = new T.SkinnedMesh(geo, mat); o.shift = off; M.parent.add(o); o.bind(new T.Skeleton(bs, inv), M.bindMatrix.clone()); o.lost = lost; o.frustumCulled = false}
+    const hp = m.skeleton.bones.find(b => /Hips$/.test(b.name)), off = raw.hips.getWorldPosition(new T.Vector3()).sub(h.position).sub(hp.getWorldPosition(new T.Vector3())), geo = (m.userData.wornGeo ??= (() => {const x = m.geometry.clone(); if (off.length() < .06) x.translate(off.x, off.y, off.z); return x})()); o = new T.SkinnedMesh(geo, mat); o.shift = off; M.parent.add(o); o.bind(new T.Skeleton(bs, inv), M.bindMatrix.clone()); o.lost = lost; o.frustumCulled = false}
    else {const s = c.bones.socket_head; o = new T.Mesh(m.geometry, mat); o.quaternion.copy(s.getWorldQuaternion(new T.Quaternion()).invert()); o.position.copy(new T.Vector3(0, 0, h.headFwd || 0).applyQuaternion(o.quaternion)); s.add(o)}
    o.castShadow = o.receiveShadow = true; o.name = u.split('/').pop().replace('.glb', ''); h.worn.push(o)}}
  h.updateMatrixWorld(true); return h.worn.flatMap(o => o.lost || []);
@@ -132,14 +132,23 @@ const fresh = o => {if (o.isSkinnedMesh) {o.skeleton.update(); o.computeBounding
 function cover(h, hide = true) {
  const S = skin(h), M = h.userData.body.body, I = M.geometry.index, near = h.weld.map(() => new Set()), cov = new Uint8Array(S.length); for (const o of h.worn) fresh(o); for (let f = 0; f < I.count; f += 3) {const t = [0, 1, 2].map(k => h.weldOf[I.getX(f + k)]); for (const a of t) for (const b of t) near[a].add(b)}
  for (const o of h.worn) if (o.isSkinnedMesh || /hair|beard|helm/.test(o.name)) {const bx = new T.Box3().setFromObject(o, true).expandByScalar(.01); S.forEach((s, i) => {if (!cov[i] && bx.containsPoint(s.p) && hitAt(o, s.p.clone().addScaledVector(s.n, -.012), s.n, .07) !== null) cov[i] = 1})}
- const deep = cov.map((c, i) => c && [...near[i]].every(j => cov[j] && [...near[j]].every(k => cov[k])) ? 1 : 0); h.cov = cov; h.deep = deep;
+ const deep = cov.map((c, i) => c && [...near[i]].every(j => cov[j] && [...near[j]].every(k => cov[k])) ? 1 : 0); if (h.worn.some(o => /_hands_|glove/.test(o.name))) {const hb = new Set(M.skeleton.bones.flatMap((b, i) => /^(hand|index|thumb|mitten|finger)|Hand/.test(b.name) ? [i] : [])), J = M.geometry.attributes.skinIndex, Q = M.geometry.attributes.skinWeight; h.weld.forEach(({i}, k) => {let s = 0; for (let q = 0; q < 4; q++) if (hb.has(J.getComponent(i, q))) s += Q.getComponent(i, q); if (s > .6) deep[k] = cov[k] = 1})} h.cov = cov; h.deep = deep;
  if (hide && !h.fullIndex) {h.fullIndex = I; const keep = []; for (let f = 0; f < I.count; f += 3) if (![0, 1, 2].every(k => deep[h.weldOf[I.getX(f + k)]])) keep.push(I.getX(f), I.getX(f + 1), I.getX(f + 2)); M.geometry = M.geometry.clone(); M.geometry.setIndex(keep)} return {covered: cov.reduce((a, b) => a + b, 0), hidden: deep.reduce((a, b) => a + b, 0), of: S.length};
 }
 // After posing: covered skin that has come out through a piece. `seen` counts only skin that is still drawn.
 function poke(h) {
  const S = skin(h), out = {all: 0, seen: 0, worst_mm: 0, at: null}; for (const o of h.worn) fresh(o); S.forEach((s, i) => {if (!h.cov[i]) return; let up = null, dn = null; for (const o of h.worn) {const a = hitAt(o, s.p, s.n, .09), b = hitAt(o, s.p, s.n.clone().negate(), .03); if (a !== null) up = Math.min(up ?? 9, a); if (b !== null) dn = Math.min(dn ?? 9, b)} if (up === null && dn !== null && dn > .001) {out.all++; if (!h.deep[i]) {out.seen++; if (dn * 1000 > out.worst_mm) {out.worst_mm = Math.round(dn * 1000); out.at = s.p.toArray().map(x => +x.toFixed(2))}}}}); return out;
 }
-window.L = {wear, cover, poke, overlap, drawBow, item, equip, seats, pose, PROXY, bowProps, prep, hold, reach, haftOf, T, s, r, cam, floor, tex, names, make, at, zero, labGrip, restOf, verts, label, wield, LAB, B, sun};
+// All worn pieces of one body as a single mesh on the body's own skeleton (one draw instead of one per piece). Call in the bind pose; `ready` reuses a merged geometry.
+function mergeWorn(h, ready) {
+ const M = h.userData.body.body, S = M.skeleton, mat = h.worn[0].material, P = [], N = [], C = [], J = [], W = [], I = [], v = new T.Vector3(), toM = M.matrixWorld.clone().invert();
+ if (!ready) {for (const o of h.worn) {const g = o.geometry, A = g.attributes, base = P.length / 3, X = o.isSkinnedMesh ? new T.Matrix4() : toM.clone().multiply(o.matrixWorld), R = new T.Matrix3().getNormalMatrix(X), head = S.bones.indexOf(h.userData.body.bones.head), map = o.isSkinnedMesh ? o.skeleton.bones.map(b => S.bones.indexOf(b)) : null;
+   for (let i = 0; i < A.position.count; i++) {P.push(...v.fromBufferAttribute(A.position, i).applyMatrix4(X)); N.push(...v.fromBufferAttribute(A.normal, i).applyMatrix3(R).normalize()); C.push(A.color.getX(i), A.color.getY(i), A.color.getZ(i)); for (let q = 0; q < 4; q++) {J.push(map ? Math.max(0, map[A.skinIndex.getComponent(i, q)]) : q ? 0 : head); W.push(map ? A.skinWeight.getComponent(i, q) : q ? 0 : 1)}}
+   for (let i = 0; i < g.index.count; i++) I.push(base + g.index.getX(i))}
+  ready = new T.BufferGeometry(); ready.setAttribute('position', new T.Float32BufferAttribute(P, 3)); ready.setAttribute('normal', new T.Float32BufferAttribute(N, 3)); ready.setAttribute('color', new T.Float32BufferAttribute(C, 3)); ready.setAttribute('skinIndex', new T.Uint16BufferAttribute(J, 4)); ready.setAttribute('skinWeight', new T.Float32BufferAttribute(W, 4)); ready.setIndex(I)}
+ const o = new T.SkinnedMesh(ready, mat); M.parent.add(o); o.bind(S, M.bindMatrix.clone()); o.castShadow = o.receiveShadow = true; o.frustumCulled = false; for (const x of h.worn) x.removeFromParent(); h.worn = [o]; return ready;
+}
+window.L = {mergeWorn, wear, cover, poke, overlap, drawBow, item, equip, seats, pose, PROXY, bowProps, prep, hold, reach, haftOf, T, s, r, cam, floor, tex, names, make, at, zero, labGrip, restOf, verts, label, wield, LAB, B, sun};
 window.view = (p, l, fov = 28) => {cam.fov = fov; cam.position.set(...p); cam.lookAt(...l); cam.updateProjectionMatrix()};
 window.ready = true;
 </script>
