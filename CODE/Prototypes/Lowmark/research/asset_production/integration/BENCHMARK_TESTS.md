@@ -34,6 +34,19 @@ A flagged item is a place to look, not a verdict. Every problem is then labelled
 There is no clip for crouch, kneel, an overhead hold, lunge or head turns. Those are hand-set stills and every
 picture says STRESS POSE. Hit reaction and defeat are real clips; the hit is laid over the idle, as in the game.
 
+## Stillwater Serpent, second build (bc90068, untextured)
+
+Passes the movement test, with two flaws for the modeler to fix or accept. Full run on both bodies: 44 movements and poses, nine mixed outfits, all hair,
+close views with skin marked and a bright background. No stretching. Skin: one point in 10 movements and two in the bow draw on the male, none on the female.
+Crossing points fell from 4,296 to 3,003 on the male and from 3,900 to 2,823 on the female.
+
+- **Fixed in the views taken:** skirt in walk, run and swings; sleeves in the two-handed swing; shoulder scale in mining; the middle of the chest in casting; the gap at the hip in
+  the fall; the nape with the head down. The hole in the female's rear scale is down to a dot of a few pixels.
+- **Open, weighting:** cast 2.4 and 3.84 s, a front mantle scale is cut off by the cloth and neck folds over it, clearest on the male.
+- **Open, geometry:** run 0.88 s from behind, the male's sleeve pushes a jagged point into the mantle at the armhole.
+- **Minor, geometry:** the tips of the hanging straps look nibbled where the skirt edge cuts them, seen from behind.
+- Hair must still be hidden under the hood. In mixed outfits the Ridge Wool tunic's hem still comes through the skirt, and its hood cuts the front scales.
+
 ## Stillwater Serpent, first build (1d2ac76, untextured)
 
 Superseded: it is being revised after `benchmarks/review/SERPENT_GEOMETRY.md`. 44 movements and poses on both bodies: no stretching, at most one skin
@@ -212,13 +225,17 @@ Flagged rounds: 9 of 256; the figures use clean rounds only.
   uncompressed (calculated from the map sizes); many different sets on screen will need compressed textures.
 - Serpent does not need trimming on this evidence.
 
+**Serpent, second build (19,760 triangles)**, 2:11 to 2:14 PM. Possibly contaminated: 32 of 80 rounds were flagged, mostly for Blender and Python work in other
+threads. Clean rounds only: RTX 5070 pieces 6.5 / 10.4 / 21.6, merged 3.8 / 8.2 / 15.6; Radeon pieces 8.0 / 13.6 / 27.4 (one clean round at 100), merged
+5.9 / 11.4 / 22.1. That is within about 0.3 ms of the first build at 50 characters, except where it was faster, so it needs no trimming either.
+
 What this shows:
 - The revised set has almost three times the overnight set's triangles and costs about the same: no measurable difference on the RTX 5070, and
   at most about 1 ms at 50 characters on the Radeon.
 - Separate pieces cost more than triangles. Merging saves 2 to 3 ms at 50 characters on both cards.
 - Triangles do matter on the Radeon beyond this: four times the revised count adds about 5 ms at 50 characters.
 - At 50 characters most of the frame is processor work preparing draws and skeletons.
-- Suggested provisional budget: up to about 19,000 triangles a set (16,000 before Serpent was measured), one mesh and one material per piece, merged when worn. Pieces can only
+- Suggested provisional budget: up to about 20,000 triangles a set (16,000 before Serpent was measured), one mesh and one material per piece, merged when worn. Pieces can only
   merge with one draw when they share a texture sheet or array, so decide the texture layout with that in mind.
 - For distance, a merged low version without its own shadow should save most. Untested.
 
