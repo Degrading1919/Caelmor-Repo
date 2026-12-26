@@ -12,6 +12,8 @@ Pictures: [all views](../review/spz_steel_trial.jpg), [close-up](../review/spz_s
 
 ## What was tried
 
+**Correction, added later the same day:** in this trial METHOD2 was painted without its plate borders. The imported test copy had lost its hard-edge marks, so no rims or edge light were drawn, and this makes METHOD2 (versions 2, 3 and 4) look plainer and weaker at the ridges than it really is. The ranking against the plain-gray versions does not depend on this, but "a little plain" and "the center ridge weakens" should not be used to judge METHOD2 or the size of the generator's gain. Any repeat must use the armor pipeline in [../armor](../armor/README.md), which has the borders.
+
 Eight matched views in two sheets, sent to img2img, projected back onto the UVs, blended by facing angle. One seed each. 26 to 55 seconds of generation per version.
 
 | Version | Result |
@@ -38,8 +40,8 @@ Needs a download, so Collin's yes: `control_v11f1p_sd15_depth`, fp16, 723 MB, fr
 | Part | License | For the game |
 |---|---|---|
 | StableProjectorz (GitHub source), Forge | AGPL-3.0 | Covers the programs. We use them as tools and ship neither. |
-| Realistic Vision 5.1 | Model page: CreativeML OpenRAIL-M | Section 6 of the standard text: the licensor claims no rights in the output; use restrictions apply. Civitai's own permission settings not checked. |
-| Depth ControlNet | Model page: openrail | Same family; full text not read. |
+| Realistic Vision 5.1 | CreativeML OpenRAIL-M on its Hugging Face page. Civitai's settings for the model allow selling generated images and **require crediting the author** (SG161222) | Usable, with a credit. The licensor claims no rights in the output (section 6). The installed file's hash matches none of the files Civitai lists for 5.1, so it is a re-saved copy from elsewhere, probably the one Forge fetches; its origin is not proven. |
+| Depth ControlNet 1.1 | CreativeML OpenRAIL-M, named on its model page; the ControlNet code is Apache 2.0 | Same terms and same list of banned uses (harm, deception, discrimination and similar). Nothing in it bars game art. No non-commercial clause found. |
 | TRELLIS add-on | Mostly MIT, some parts under own terms | Its README says work to remove non-commercial dependencies is in progress. Avoid for shipped assets until checked. |
 
 Open points for Collin: whether AI-assisted textures are acceptable for the game at all, since some stores ask for disclosure and copyright in generated parts can be limited.

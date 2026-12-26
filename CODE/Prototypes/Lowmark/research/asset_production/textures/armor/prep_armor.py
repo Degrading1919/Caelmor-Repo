@@ -1,0 +1,30 @@
+"""Armor textures, step 1 (Blender, background): author UVs for reviewed benchmark GLBs and write per-texel buffers.
+blender -b --factory-startup -P prep_armor.py -- <work folder> <size> <glb> [glb ...]        The GLB is only read. UVs go to <name>_uv.npy, one pair per triangle corner, in the GLB's own index order; finish.py puts them into a copy."""
+import bpy, sys, os, math, json, time
+import numpy as np
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'tools')); import prep
+A = sys.argv[sys.argv.index('--') + 1:]; W = os.path.abspath(A[0]); S = int(A[1])
+for path in A[2:]:
+    t0 = time.time(); name = os.path.basename(path)[:-4]; bpy.ops.wm.read_factory_settings(use_empty=True); bpy.ops.import_scene.gltf(filepath=os.path.abspath(path)); o = bpy.data.objects[name]
+    for x in list(bpy.data.objects):
+        if x is not o: bpy.data.objects.remove(x)
+    o.parent = None; o.modifiers.clear(); o.vertex_groups.clear(); n0 = len(o.data.polygons); raw = np.array([[o.data.vertices[i].co[:] for i in p.vertices] for p in o.data.polygons])
+    cn0 = np.array([c.vector[:] for c in o.data.corner_normals])
+    bpy.context.view_layer.objects.active = o; o.select_set(True); bpy.ops.object.mode_set(mode='EDIT'); bpy.ops.mesh.select_all(action='SELECT'); bpy.ops.mesh.remove_doubles(threshold=1e-5); bpy.ops.object.mode_set(mode='OBJECT'); me = o.data; new = np.array([[me.vertices[i].co[:] for i in p.vertices] for p in me.polygons]); assert len(me.polygons) == n0 and np.abs(new - raw).max() < 3e-5, 'corner order changed'
+    # welding loses which edges are hard: read it back from the reviewed normals, then restore those normals
+    at = {}
+    for p in me.polygons:
+        ls = list(p.loop_indices)
+        for i, l in enumerate(ls): m = ls[(i + 1) % len(ls)]; at.setdefault(me.loops[l].edge_index, []).append({me.loops[l].vertex_index: cn0[l], me.loops[m].vertex_index: cn0[m]})
+    for e in me.edges: q = at[e.index]; e.use_edge_sharp = bool(len(q) == 2 and min(q[0][v] @ q[1][v] for v in q[0]) < .996)
+    me.normals_split_custom_set([tuple(x) for x in cn0]); me.update(); print('hard edges', sum(e.use_edge_sharp for e in me.edges), 'normals off by', round(float(np.abs(np.array([c.vector[:] for c in me.corner_normals]) - cn0).max()), 3))
+    comp = prep.components(me); tw, th = prep.unwrap(o, comp, 8 / 2048, S, tubes=False); B, clash = prep.rasterise(o, comp, tw, th)
+    for lim in (45, 33, 22):
+        if clash: tw, th = prep.unwrap(o, comp, 8 / 2048, S, lim, False); B, clash = prep.rasterise(o, comp, tw, th)
+    B.update(prep.bake_ao([o], o, tw, th)); C = np.array(comp); co = np.array([v.co[:] for v in me.vertices]); col = me.color_attributes[0]; pz = np.array([d.value for d in me.attributes['_PART'].data]); parts = []
+    for c in range(C.max() + 1):
+        f = np.nonzero(C == c)[0]; vs = sorted({v for i in f for v in me.polygons[i].vertices}); p = co[vs]; parts.append(dict(id=c, zone=int(round(np.median(pz[vs]))), col=[round(float(x), 3) for x in np.median([col.data[i].color[:3] for k in f for i in me.polygons[k].loop_indices], 0)], lo=p.min(0).round(3).tolist(), hi=p.max(0).round(3).tolist(), mid=p.mean(0).round(3).tolist(), n=len(f)))
+    tri = B.pop('tri'); m = tri >= 0; me.calc_loop_triangles(); T = np.array([t.vertices[:] for t in me.loop_triangles])[tri[m]]; Lp = np.array([t.loops[:] for t in me.loop_triangles])[tri[m]]; cc = np.array([c.color[:3] for c in col.data], np.float32); a, b, c_ = (co[T[:, k]] for k in range(3)); q = B['P'][m]; n = np.cross(b - a, c_ - a); d = (n * n).sum(1).clip(1e-18); v = (np.cross(q - a, c_ - a) * n).sum(1) / d; w = (np.cross(b - a, q - a) * n).sum(1) / d; B['K'] = np.zeros(m.shape + (3,), np.float32); B['K'][m] = cc[Lp[:, 0]] * (1 - v - w)[:, None] + cc[Lp[:, 1]] * v[:, None] + cc[Lp[:, 2]] * w[:, None]      # the modeler's placeholder colours: they mark rims, fields and navy
+    uv = np.array([d.uv[:] for d in me.uv_layers[0].data], np.float32).reshape(-1, 3, 2); np.save(f'{W}/{name}_uv.npy', uv); area = sum(p.area for p in me.polygons)
+    np.savez(f'{W}/{name}.npz', mask=m, edges=prep.edges(o, comp), parts=json.dumps(parts), **{k: v[m] for k, v in B.items() if k != 'Z'}); print('PIECE', name, tw, th, 'overlap', clash, 'px/cm', round(math.sqrt(m.sum() / area / 1e4), 1), 'parts', len(parts), round(time.time() - t0), 's', flush=True)
+    for p in parts: print('PART', name.split('_', 1)[1], p['id'], p['zone'], p['col'], p['lo'], p['hi'], p['n'])
