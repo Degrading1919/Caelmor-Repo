@@ -18,7 +18,7 @@ function reflection(c) {const e = new T.Scene(), sky = new T.Color(c.sky).multip
  const t = pm.fromScene(e, 0, .1, 100, {size: 64}).texture; return t}
 const load = async (u, srgb) => tex[u] ??= tl.loadAsync(D + u).then(t => {t.flipY = false; t.colorSpace = srgb ? T.SRGBColorSpace : T.NoColorSpace; t.anisotropy = 4; return t});
 // q: {id, x, z, turn, size, mode} mode: matte | gloss | reflect | normal | plain
-async function mat(q) {const m = new T.MeshStandardMaterial({map: await load(`${q.id}_c${q.size}.png`, true), roughness: .62, metalness: 0});
+async function mat(q) {if (q.mode === 'unlit') return new T.MeshBasicMaterial({map: await load(`${q.id}_c${q.size}.png`, true)}); const m = new T.MeshStandardMaterial({map: await load(`${q.id}_c${q.size}.png`, true), roughness: .62, metalness: 0});
  if (q.mode === 'packed') {m.map = await load(`${q.id}_p${q.size}.png`, true); m.roughness = 1; m.metalness = q.metal ?? .75}
  else if (q.mode !== 'matte') {const o = await load(`${q.id}_r${q.rsize || q.size}.png`); m.roughnessMap = m.metalnessMap = o; m.roughness = 1; m.metalness = q.mode === 'gloss' ? .0 : q.metal ?? .75}
  if (/reflect|normal|packed/.test(q.mode)) {m.envMap = env; m.envMapIntensity = q.env ?? 1;      // reflections only: the hemisphere light already gives the soft light, so cloth and leather keep their brightness
