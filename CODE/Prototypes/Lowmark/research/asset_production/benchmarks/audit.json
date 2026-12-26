@@ -270,7 +270,7 @@
   "family": "steel",
   "tris": 4168,
   "budget": 9000,
-  "gpu_verts": 3996,
+  "gpu_verts": 3995,
   "zones": 2,
   "draw_calls": 1,
   "open_edges": 0,
@@ -278,7 +278,7 @@
   "size": [
    0.707,
    0.361,
-   0.505
+   0.531
   ],
   "min": [
    -0.354,
@@ -288,13 +288,13 @@
   "max": [
    0.354,
    0.196,
-   1.452
+   1.479
   ],
   "anchors": {},
   "set": "steel_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 261848
+  "glb_bytes": 261792
  },
  "steel_torso_male": {
   "id": "steel_torso_male",

@@ -1,6 +1,7 @@
 # Steel benchmark: untextured geometry
 
-26 December 2026. Third version. Torso, legs and hands passed the recheck of 97e43b6 and are unchanged since; feet and head are corrected and need a second look. Not approved, and not in the game.
+26 December 2026. Fourth version. Legs, hands and the man's torso are as passed in 97e43b6, feet and the man's head as passed in 9611b2b.
+The woman's mail collar is higher at the nape and her helmet's mail is fuller under the chin; both need a look. Not approved, and not in the game.
 Built by [steel.py](steel.py) with [plate.py](../tools/plate.py). Models: `../glb/steel_<head|torso|hands|legs|feet>_<male|female>.glb`.
 Pictures: [grey views and black outlines](steel_geometry.jpg), [both rear plate lengths in hard poses](steel_rear_plate_lengths.jpg)
 (top half full length, bottom half 8 cm shorter; made before the last clearance changes at the hips).
@@ -8,11 +9,11 @@ Pictures: [grey views and black outlines](steel_geometry.jpg), [both rear plate 
 | Piece | Triangles, male / female | GPU vertices | Where they went |
 |---|---|---|---|
 | head | 2,144 / 2,144 | 2,029 / 2,007 | Round dome, brow, ridged face plate with cheek planes, neck guard and mail drape |
-| torso | 4,172 / 4,168 | 3,952 / 3,996 | Three domed shoulder plates a side with closed undersides, two-tier collar, V plates, shaped waist with side panels |
+| torso | 4,172 / 4,168 | 3,952 / 3,995 | Three domed shoulder plates a side with closed undersides, two-tier collar, V plates, shaped waist with side panels |
 | hands | 2,228 / 2,226 | 1,970 / 1,994 | One long shaped forearm plate, closed inside, a wide hand plate and a knuckle plate |
 | legs | 4,406 / 4,406 | 4,741 / 4,707 | Three plate rows a side, full rear, bordered navy panels, knee shields, shin and calf plates |
 | feet | 2,634 / 2,610 | 2,457 / 2,432 | A closed mail shoe with toe, two foot plates, heel plate and ankle collar over it |
-| Whole set | 15,584 / 15,554 | 15,149 / 15,136 | Prototype Steel: 5,743 / 5,679 triangles |
+| Whole set | 15,584 / 15,554 | 15,149 / 15,135 | Prototype Steel: 5,743 / 5,679 triangles |
 
 One mesh and one material per piece. The colors are placeholders for the painted textures.
 
@@ -40,7 +41,10 @@ Crossings counted by the test, first version of these changes against this build
 Each body piece was also looked at worn alone on the bare body, both bodies: no torn edges, no open slots and no skin inside a boot. The helmet worn alone was checked for this version, standing, walking, running, drawing a bow and turning the head: no skin breaks through the mail.
 
 ## Known faults
-- Arm pulled right across the chest (casting, some swings): the mail sleeve still bulges over the chest plate, and the shoulder plate crosses it.
+- Arm pulled right across the chest (casting, some swings): the shoulder plate swings away and uncovers the breastplate's arm opening, so a dark patch of mail shows on the chest.
+  The mail lies inside the opening's steel edge and does not come through the plate: slimming the sleeve left the outline of the patch unchanged.
+  Tying the sleeve to the chest or slimming it made other poses worse (tears in the shoulder plate, bare skin), so the mail is unchanged.
+  A smaller patch needs a smaller arm opening, which is a change to the breastplate. The shoulder plate also crosses the breastplate in these moments.
 - Deep crouch: small dark slits remain at the back of the belt, clearest on the female and seen from the side. On the male, the buckle tilts.
 - Casting, leg swung back: the thigh still touches the rear plates, up to 35 mm by the test's measure.
 - The waist plate can cross the chest plate by about 25 mm in 10 movements when the body leans.

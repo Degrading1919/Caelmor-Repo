@@ -16,7 +16,7 @@ def chest_hull(b):
     H = Hull(r); H.keel = lambda a, h: .0145 * max(0, 1 - abs(a) / 13) + .010 * max(0, 1 - abs(180 - a) / 11); return H
 
 def torso(b):
-    it = new(b, 'Body Armor', 'torso'); shirt(it, ramp=MAIL, hem=.028, collar=.006); H = chest_hull(b); f = (1., .88)[b.k]
+    it = new(b, 'Body Armor', 'torso'); shirt(it, ramp=MAIL, hem=.028, collar=.006); nape(it, b); H = chest_hull(b); f = (1., .88)[b.k]
     hem, tip, navy, top = Z(b, 1.034, 1.080), Z(b, 1.24, 1.22), Z(b, 1.17, 1.18), Z(b, 1.462, 1.396)
     WB = {'Spine': 1}; rise = lambda a: navy + .100 * f * math.sin(math.radians(min(a, 180 - a))) ** .86
     for back in (0, 1):
@@ -36,6 +36,15 @@ def slim(it, b, name, pad=.0065):
     """The sleeve lies close to the forearm, so that it fits under the long gauntlet."""
     J, e = b.J['LeftForeArm'], b.E['LeftForeArm']; L = (e - J).length; Limb(b, ('LeftForeArm', 'LeftArm'), J, e - J, (1, 0, .3), [(h, pad) for h in (-.03, .02, .07, .12, .17, L - .01)]).tuck(it, name, .0, L + .03, 0., lambda v: v.x > b.J['LeftArm'].x + .03)
     J, e = b.J['LeftArm'], b.E['LeftArm']; L = (e - J).length; Limb(b, ('LeftForeArm', 'LeftArm', 'LeftShoulder'), J, e - J, (1, 0, .3), [(h, .003) for h in (.05, .09, .13, .17, L - .03)]).tuck(it, name, .035, L - .02, 0., lambda v: v.x > b.J['LeftArm'].x + .02)
+
+def nape(it, b, up=.037):
+    """Her mail collar stands a little higher behind, so that no skin shows under the helmet when she looks down."""
+    if b.k == 0: return
+    top = b.cut['neck'] + .006; y = b.J['Neck'].y
+    for p in it.parts:
+        if p['name'] != 'shirt': continue
+        for v in p['v']:
+            if abs(v.z - top) < .002 and v.y > y - .06: v.z += up * soft((v.y - y + .06) / .10); v.y += .002
 
 def gorget(it, b, f):
     H = chest_hull(b); H.keel = lambda a, h: .010 * max(0, 1 - abs(a) / 16) + .006 * max(0, 1 - abs(180 - a) / 13); z0, v = Z(b, 1.480, 1.416), Z(b, 1.392, 1.342)
@@ -155,7 +164,7 @@ def head(b):
     c = S(88, eye + .030, .0035); disc(it, c, (c - Vector((0, cy, c.z))).normalized(), .019 * f, dish=.004, rim=.005, bind=HD, name='boss', n=12)
     plate(it, S, 180, 98, lambda s: bz(180 - 82 * s) + .012, curve((0, chin + (.026, .010)[b.k]), (.45, chin + (.029, .014)[b.k]), (1, chin + .038)), cols=(.10, .25, .45, .65, .85), rows=(.3, .55, .8), off=lambda s, t: .0055 + .034 * f * soft((t - .30) / .70) ** 1.1, rim='', bevel='tbr', edges='tbr', bind=HD, center=True, name='neck_guard', lip=.03, **PL)
     z1, z0 = chin + .070, q(1.452, 1.398); wn = (.088, .076)[b.k]; N = Hull([(z0, wn * 1.06, .068 * f, (.114, .104)[b.k], 2.1), (chin, wn, .074 * f, (.108, .098)[b.k], 2.1)])
-    zi = chin + .030; drape = lambda a, z, o=0.: N(a, z, o).lerp(S(a, z, o - .0065), soft((z - chin + .004) / (zi - chin + .004)))
+    zi = chin + .030; chn = lambda a, z: .016 * b.k * soft(1 - abs(a) / 45) * soft((z - chin + .025) / .02); drape = lambda a, z, o=0.: N(a, z, o + chn(a, z)).lerp(S(a, z, o - .0065), soft((z - chin + .004) / (zi - chin + .004)))
     plate(it, drape, 0, 180, z1, curve((0, z0), (.32, z0 + .006), (.52, mix(z0, chin, .8)), (.70, chin + (.020, .005)[b.k]), (1, chin + (.022, .007)[b.k])), cols=(.08, .18, .30, .42, .55, .68, .84), rows=(.27, .44, .58, .76), off=0., rim='', bevel='b', edges='b', th=.005, lip=.01, bind=lambda v: (lambda w: {'Head': w, 'Neck': 1 - w} if w > 0 else {'Neck': 1})(clamp((v.z - chin + .01) / .04)), center=True, role='wrap', ramp=MAIL, name='aventail', smooth=60)
     return it
 
