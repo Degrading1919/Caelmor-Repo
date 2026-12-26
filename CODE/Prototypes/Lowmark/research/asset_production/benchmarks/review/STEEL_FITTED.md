@@ -23,3 +23,15 @@ It does not show at the gameplay camera on either body, straight from behind or 
 
 ## Method
 32 views per body in the movement lab: close, middle distance, and about gameplay size. I looked at stills, not at every frame. The live game's lighting was not tested here.
+
+## Recheck of the torso (commit 4c12726)
+
+**The back band passes on both bodies.** It is unbroken in the run at 0.1, 0.4 and 0.88 s, in the bend, overhead, mining and the swings.
+The mail no longer breaks over the backplate's edge at the armhole in the run. The standing shape still passes from the front and back.
+
+![Back band, run and standing](steel_back_band.jpg)
+
+- The shoulder paint is the only required fix left. Its preview looks right; I will check it on the final torso.
+- Correction to point 1: the painter measured the patch as dark blue-gray. It has no visible links, so it looks plain, and brown in warm light.
+- For the painter: the band sits deep and looks almost black unpainted. Check that it still reads as navy from behind.
+- Optional: a thin dark slit in the mail at the front of the man's left armhole in the two-handed swing. Close up only.
