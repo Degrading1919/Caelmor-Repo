@@ -42,3 +42,7 @@ Accepted, close up only:
 - Woman, run at 0.28 s: one pale speck on a left scale.
 
 I checked the shoulder on the unpainted model and the paint on the older torso, not yet both together.
+
+## Last look (5de92d1)
+
+**The finished set passes on both bodies and is ready for Collin.** The woman's paint is on the final model, 033cd29. I looked at paint and shape together in 12 views of the body that changed: idle, walk, run, bow and casting. Both shoulders stay whole and the paint sits where it should. The man's torso and the other pieces have not changed since dbb0578. For Collin to judge: the three differences from the sheet listed above.
