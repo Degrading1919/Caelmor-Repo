@@ -204,7 +204,7 @@
   "family": "steel",
   "tris": 5188,
   "budget": 12000,
-  "gpu_verts": 3833,
+  "gpu_verts": 3834,
   "zones": 2,
   "draw_calls": 1,
   "open_edges": 0,
@@ -228,7 +228,7 @@
   "set": "echohewn_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 258904
+  "glb_bytes": 258960
  },
  "echohewn_legs_male": {
   "id": "echohewn_legs_male",

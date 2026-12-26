@@ -83,7 +83,7 @@ def legs(b):
     y = B(0, m, .0255).y; P = [Vector((.036 * f * math.copysign(abs(math.cos(a)) ** .35, math.cos(a)), y - .003, m + .031 * f * math.copysign(abs(math.sin(a)) ** .35, math.sin(a)))) for a in [math.tau * (i + .5) / 16 for i in range(16)]]
     cord(it, P, .0066, HORN, HP, 'buckle', loop=True, n=6, up=lambda p: (0, -1, 0), role='metal'); cord(it, [Vector((-.034 * f, y - .005, m)), Vector((.036 * f, y - .010, m))], .0038, HORN, HP, 'buckle', n=5, role='metal')
     # trousers move with the cloth above the hem, so a raised knee cannot come through
-    it.clear(A.covers(b, 'legs'), only=('trousers',)); under(it, 'trousers', C.H, Z(b, .66, .66), 1.2, lambda a, z: False, share=.74, wide=1.6)
+    it.clear(A.covers(b, 'legs'), only=('trousers',)); under(it, 'trousers', C.H, Z(b, .66, .66), 1.2, lambda a, z: False, share=(.74, .66)[b.k], wide=1.6)
     for p in it.parts:
         if p['name'] == 'trousers':
             def tb(v):

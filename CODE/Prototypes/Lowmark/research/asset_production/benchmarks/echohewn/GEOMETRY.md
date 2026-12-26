@@ -1,6 +1,6 @@
 # Echohewn Mantle benchmark: untextured geometry
 
-26 December 2026. Second version, after the first independent review (`../review/ECHOHEWN_GEOMETRY.md`). Waits for a second review. Not approved, and not in the game.
+26 December 2026. Second version, passed by the independent review (`../review/ECHOHEWN_GEOMETRY.md`, round 2). One small fix followed on the woman's legs piece: the trousers sit further in, so no brown corner shows beside the apron in the walk. Not approved, and not in the game.
 Built by [echohewn.py](echohewn.py) with [hide.py](../tools/hide.py) and [plate.py](../tools/plate.py). Models: `../glb/echohewn_<head|torso|hands|legs|feet>_<male|female>.glb`.
 Picture: [both bodies and black outlines](echohewn_geometry.jpg). Brief: [03_ECHOHEWN.md](../briefs/03_ECHOHEWN.md).
 
@@ -9,9 +9,9 @@ Picture: [both bodies and black outlines](echohewn_geometry.jpg). Brief: [03_ECH
 | head | 882 / 882 | 568 / 568 | Pointed hood that leans back and widens toward the collar, cream edge, dark lining |
 | torso | 5,042 / 5,050 | 3,798 / 3,836 | Stiff mantle with an inside, open collar, two horns with loops, robe body, cream column, full sleeves with outer flaps |
 | hands | 1,712 / 1,712 | 1,402 / 1,402 | Wraps from wrist to knuckles in overlapping bands, bare fingers |
-| legs | 5,188 / 5,188 | 3,831 / 3,834 | Belt and buckle, apron, outer sweep, split back tails, pleated underskirt, trousers |
+| legs | 5,188 / 5,188 | 3,831 / 3,835 | Belt and buckle, apron, outer sweep, split back tails, pleated underskirt, trousers |
 | feet | 2,572 / 2,572 | 2,014 / 2,008 | Ankle boot with folded cuff, strap, toe piece and sole |
-| Whole set | 15,396 / 15,404 | 11,613 / 11,648 | |
+| Whole set | 15,396 / 15,404 | 11,613 / 11,649 | |
 
 One mesh and one material per piece. The colors are placeholders for the painted textures.
 
@@ -50,6 +50,7 @@ Looked at closely on both bodies, some on this build and the rest on the few bui
 - Casting, from behind: a nick of a few millimetres in the woman's mantle below the collar. At 1.8 s, with the arm across the back, a corner of the sleeve comes through beside the mantle.
 - Casting at 1.2 s, from the front: a small dark nick and a light speck on the man's mantle near the front hem.
 - Run at 0.19 and 0.85 s, from behind: on the woman a small tip of brown shows through the underskirt's hem above the boot.
+- Run at 0.45 to 0.55 s, from the front: small brown spots of trouser show beside the apron on both bodies. On the man, brown also shows in a narrow gap above the belt from 0.4 to 0.55 s.
 - Run at 0.5 s: the underskirt's hem is stepped between the tails, and small dark slits show at the edge of the outer sweep on the man's right hip.
 - Run at 0.3 and 0.4 s: a small uneven fold of shirt behind the woman's arm.
 - Bow draw and deep crouch from behind: uneven pieces, accepted by the reviewer.
