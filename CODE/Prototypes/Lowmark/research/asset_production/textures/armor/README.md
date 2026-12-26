@@ -2,7 +2,7 @@
 
 METHOD2 painting for the benchmark sets. 26 December 2026. **Steel, all five pieces on both bodies, third version, ready for the last check of four small fixes. Helmet and boots passed texture review 2.** Built on the models of commit 079a7af. Not in the live game. The final texture standard is Collin's to approve.
 
-Pictures: [man](../review/steel_r3_male.jpg) and [woman](../review/steel_r3_female.jpg) (paint only, Landing, storm, close views; made with the reviewer's `lit.mjs`, reflection without sun), [casting at 3.84 s and 2.4 s](../review/steel_r2_cast.jpg) (man above, woman below; version 2, before the fixes below), [cheap fallback](../review/steel_r2_fallback.jpg).
+Pictures: [man](../review/steel_r3_male.jpg) and [woman](../review/steel_r3_female.jpg) (paint only, Landing, storm, close views; made with the reviewer's `lit.mjs`, reflection without sun), [casting at 3.84 s and 2.4 s](../review/steel_r3_cast.jpg) (man above, woman below), [cheap fallback](../review/steel_r2_fallback.jpg).
 
 ## Answers to texture review 2
 
@@ -53,6 +53,7 @@ Optional points done: softer marks where shin and calf join, more dark in boot o
 
 - In storm light, navy, belt and mail still sit close together on the sunlit side.
 - On the woman, small dark points show at the top of the arm opening from behind. The reviewer confirmed they are modeled: a corner of the shoulder cap's lining.
+- In casting the man's mail stretches at the front of the armpit, so its links look long there, and one or two tiny light specks show on it at 3.84 s. I have not found what causes the specks.
 - Not yet judged in the live game or through every movement; I checked casting only.
 
 ## Run
