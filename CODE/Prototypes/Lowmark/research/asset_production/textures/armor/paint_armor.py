@@ -7,7 +7,7 @@ import sys, os, json, time, io, importlib
 import numpy as np
 from PIL import Image
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from recipes import *; import finish
-HERE = os.path.dirname(os.path.abspath(__file__)); GLB = os.path.join(HERE, '..', '..', 'benchmarks', 'glb')
+HERE = os.path.dirname(os.path.abspath(__file__)); GLB = os.environ.get('GLB') or os.path.join(HERE, '..', '..', 'benchmarks', 'glb')      # GLB=<folder>: paint an approved copy while the working files are being edited
 
 
 def chains(E, lim):
@@ -97,7 +97,8 @@ def run(W, S, name):
     packed, col, orm = I(np.concatenate([c, a[..., None]], 2)), I(c), I(np.stack([me * 0 + 1, ro, me], 2)); packed.save(f'{out}/{name}_packed.png', optimize=True); I(to_srgb(small(to_lin(unoklab(base))))).save(f'{out}/{name}_foundation.png', optimize=True)
     n = finish.put(f'{GLB}/{name}.glb', f'{W}/{name}_uv.npy', f'{out}/{name}.glb', png(col), png(orm.resize((S // 2, S // 2), 1)))
     T = os.path.join(W, '..', 'smp'); finish.put(f'{GLB}/{name}.glb', f'{W}/{name}_uv.npy', f'{T}/{name}.glb', strip=True); col.save(f'{T}/{name}_c{S}.png'); packed.save(f'{T}/{name}_p{S}.png'); orm.save(f'{T}/{name}_r{S}.png')
-    st = np.isin(s.C, art.STEEL_IDS[s.slot]) & ~s.navy & (s.al > .6); print(name, round(time.time() - t0, 1), 's  GPU vertices', n, 'open steel mean Lab', oklab(rgb[st]).mean(0).round(3).tolist(), 'standard #929ca5 .690', flush=True)
+    goal = getattr(art, 'TARGET', ('open steel', '#929ca5')); ids = art.HIDE_IDS if hasattr(art, 'HIDE_IDS') else art.STEEL_IDS; st = np.isin(s.C, ids[s.slot]) & (s.al > .6) & (~s.navy if ids is not getattr(art, 'HIDE_IDS', 0) else s.K[:, 0] < .1)
+    print(name, round(time.time() - t0, 1), 's  GPU vertices', n, goal[0], 'mean Lab', oklab(rgb[st]).mean(0).round(3).tolist(), 'standard', oklab(hexc(goal[1])[None])[0].round(3).tolist(), flush=True)
 
 
 if __name__ == '__main__':

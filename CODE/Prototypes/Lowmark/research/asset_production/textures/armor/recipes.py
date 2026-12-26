@@ -38,3 +38,39 @@ def leather(p, stops=BELT, stitch=True, sheen=.50, edge=1.):
     cre = gauss(noise(P3(p.u / .034, p.v / .010, p.k), 12), .07) * step(.0, .5, noise(P3(p.u / .06, p.v / .05, p.k), 13)) * step(.006, .014, p.d); v -= .07 * cre; r = np.full(len(v), sheen, F) - .10 * step(.45, .7, v)
     if stitch: a = p.along * .01 / .0095; a = a - np.floor(a); th = gauss(p.d - .0085, .0013) * step(.06, .14, a) * step(.80, .72, a); v += .20 * th - .11 * gauss(p.d - .0085, .0032); r += .2 * th
     return v - shade(p), stops, r, np.zeros(len(v), F)
+
+
+# ---- Stillwater Serpent: hide, belly, reed. Colors are the approved standard's: #2c5f60 main, #1e4346 second, #b9c9a8 belly, #0d2225 shadow, #7db0aa highlight.
+SERPENT = ('#0d2225', '#1e4346', '#2c5f60', '#52898a', '#8fc0b9'); BELLY = ('#2f3b30', '#74866a', '#b2c2a1', '#d3dfc6', '#eef4e4'); REED = ('#231a10', '#544127', '#877044', '#bba677', '#e6d8b0'); BOOT = ('#0a0e0f', '#192021', '#2b3535', '#56625f', '#939f9a'); LINING = ('#06080a', '#0e1316', '#1a2327', '#34424a', '#5a6a70')
+def scales(p, size, long=1.25, flow=(0, .45, -1.)):
+    """Skin scales as a living animal has them: rounded, uneven in size, each lapping the one below, and fading out in places. Cut from a solid pattern, so there is no seam and no two rows line up.
+    Returns the light on each scale's lower lip, the shadow it drops on the next one, a tone of its own, and where scales show at all."""
+    s = np.broadcast_to(np.asarray(size, F), len(p.i)); f = np.array(flow, F); f /= np.linalg.norm(f); q = p.P / s[:, None]; q = q + .22 * np.stack([noise(q * .6, 51 + k) for k in range(3)], 1); i = np.floor(q).astype(np.int32); n = len(q)
+    top = np.full(n, 99., F); e1 = np.full(n, 1., F); rnd = np.zeros(n, F); C = []
+    for o in np.ndindex(3, 3, 3):
+        c = i + np.array(o) - 1; h = c.astype(np.uint32); h = h[:, 0] * np.uint32(73856093) ^ h[:, 1] * np.uint32(19349663) ^ h[:, 2] * np.uint32(83492791) ^ np.uint32(9001); h = (h ^ (h >> 15)) * np.uint32(2246822519); h ^= h >> 13
+        j = np.stack([h & 1023, h >> 10 & 1023, h >> 20 & 1023], 1).astype(F) / 1023 - .5; w = q - (c + .5 + .62 * j); g = w @ f; side = np.sqrt(((w * w).sum(1) - g * g).clip(0)); own = (h % 997) / 997.; e = np.hypot(side, g / long) / (.74 + .26 * own); C.append((e, g)); m = (e < 1) & ((top > 90) | (g > top)); top = np.where(m, g, top); e1 = np.where(m, e, e1); rnd = np.where(m, own, rnd)
+    cast = np.zeros(n, F)      # a scale higher up on the body lies on top; just past its lip the next one is in shadow
+    for e, g in C: cast = np.maximum(cast, step(1.32, 1., e) * (e >= 1) * step(.1, .6, g))
+    show = step(-.50, .35, noise(p.P / .085, 57)); lip = step(.62, .95, e1) * step(-.1, .5, top); return lip, cast * (1 - lip), rnd - .5, .30 + .70 * show
+
+
+def serpent(p, size=.026, base=0., grad=.17, rim=0., sheen=None, lift=1.):
+    """Serpent hide: a quiet teal form first, soft uneven scales inside it, one long wet highlight (sheen: 0..1 mask), and an optional soft teal edge. Hide, so no metal and no center ridge."""
+    big = noise(p.P / .10, 3) + .4 * noise(p.P / .04, 4); lip, cast, own, show = scales(p, size); k = lift * show
+    v = .52 + base + grad * (.45 - p.t) + .13 * p.N[:, 2] + .035 * big + k * (.070 * lip - .100 * cast + .045 * own); v += rim * p.fade * (.16 * gauss(p.d, .0022) + .05 * step(.010, .003, p.d))
+    r = .52 + .05 * big + .12 * k * cast - .04 * k * lip + .15 * (1 - p.al)
+    if sheen is not None: v += .15 * sheen; r -= .07 * sheen
+    return v - shade(p, .42, .28), SERPENT, r.clip(.44, .9), np.zeros(len(v), F)
+
+
+def belly(p, along, base=0., seg=.017):
+    """Belly skin on a rolled edge: pale and matte, crossed by soft uneven folds like the plates under a snake. along: metres along the edge."""
+    a = along / seg + .8 * noise(P3(along / .05, along * 0, p.k), 61); f = np.abs(a - np.floor(a) - .5) * 2; v = .56 + base + .15 * p.N[:, 2] - .10 * step(.80, 1., f) + .05 * noise(P3(along / .045, along * 0, p.k), 62) + .02 * p.brush(.006, .006, 9)
+    return v - shade(p, .34, .22), BELLY, .58 + .12 * step(.8, 1., f), np.zeros(len(v), F)
+
+
+def reed(p, along, across, half, band=.011):
+    """Plain diagonal weave of split reed: broad flat strands that turn at the middle, a darker gap between them, a bound edge."""
+    a = (along + np.abs(across) * .9) / band; r0 = np.floor(a); f = np.abs(a - r0 - .5) * 2; rnd = noise(P3(r0 * .73, np.sign(across) * 3.1, p.k), 71); e = np.abs(across) / half; v = .52 + .13 * p.N[:, 2] + .10 * rnd + .09 * (1 - f ** 2) - .20 * step(.68, 1., f) - .10 * gauss(across, .0011) + .10 * gauss(e - .93, .10) + .03 * noise(P3(a * 5, across / .004, p.k), 72)
+    return v - shade(p, .36, .22), REED, np.full(len(v), .72, F), np.zeros(len(v), F)

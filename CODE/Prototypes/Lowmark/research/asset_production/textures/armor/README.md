@@ -4,6 +4,18 @@ METHOD2 painting for the benchmark sets. 26 December 2026. **Steel, all five pie
 
 Pictures: [man](../review/steel_r3_male.jpg) and [woman](../review/steel_r3_female.jpg) (paint only, Landing, storm, close views; made with the reviewer's `lit.mjs`, reflection without sun), [casting at 3.84 s and 2.4 s](../review/steel_r3_cast.jpg) (man above, woman below), [the final body armor in motion](../review/steel_r4_motion.jpg), [cheap fallback](../review/steel_r2_fallback.jpg).
 
+## Stillwater Serpent: hood and boots (awaiting review)
+
+Built on commit bc90068, both bodies. Torso, hands and legs wait for their shapes. [Pictures](../review/serpent_r1.jpg): paint close up, then neutral, Landing and storm light, man above and woman below. The last two columns are gameplay size. The unpainted pieces there show the modeler's plain colors.
+
+- **Colors** come from the approved standard: hide #2c5f60 and #1e4346, belly edges #b9c9a8, shadow #0d2225, highlight #7db0aa.
+- **Hide** (`serpent()` in `recipes.py`): rounded scales of uneven size, each lapping the one below, with soft lips. They fade out in places, so the form reads first. They are cut from a solid pattern, so there are no seams and no even rows. Average size is about 34 mm at the top of the hood, falling to about 10 to 18 mm at its hem, 26 and 19 mm on the boots.
+- **Edges**: pale belly skin only where the modeler marked it, crossed by soft folds. The hood has two painted folds that follow its leading edge, and one long highlight.
+- **Boots**: reed band with a plain diagonal weave, matte charcoal shoe, brown sole.
+- **To adjust**: `SERPENT` (five color stops), `lift` (strength of the scales), `size`, and `sheen` in `stillwaterserpent.py`.
+- **Limits**: at gameplay size single scales are not readable; the pieces read by color, edges and band. The reed weave looks a little like rope close up. In storm light the hide is dark and its highlight turns orange with the sun. Not checked in motion or for shimmer.
+- `GLB=<folder> py paint_armor.py ...` paints an approved copy while the working files are being edited; `verify.py <folder> stillwaterserpent` checks one set. All 4 pieces match bc90068.
+
 ## Mail as rings
 
 After the pass, the reviewer asked for mail that reads as linked rings instead of scales. Each link now has a dark center and a ring-shaped light, at the same size and darkness. Mail gets 1.5 times the texel density (`GROW` in `../tools/prep.py`), which leaves the plates on the legs about 13% less. Map sizes are unchanged. [Pictures](../review/steel_r5_mail.jpg) (man in the top two rows).
