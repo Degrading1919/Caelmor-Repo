@@ -56,7 +56,13 @@ def iron_torso(b):
     for s in (-1, 1): it.stud(O + Vector((ww * .5, s * dd * 1.05, -.018)), (0, s, 0), .0075, .0045, bind=cap)
     it.stud(O + Vector((ww + .009, 0, -.055)), (1, 0, .1), .0075, .0045, bind=cap); A = (t - h).normalized()
     s1, s2 = [b.sect(('LeftArm',), h.lerp(t, k), A, .02) for k in (.225, .47)]; it.grid([wear.box_ring(s1, .0145, 3, 4.4), wear.box_ring(s2, .014, 3, 4.4)], 'metal', lambda p: p - (h + A * (p - h).dot(A)), {'LeftArm': 1}, True, .006, True, tone=-.03, back=True, name='arm_band', smooth=34)
-    it.clear(covers(b, 'torso'), only=('shirt',)); edge = (.146, .150)[f]; it.tuck('shirt', ('breast', 'lame', 'belt'), .015, where=lambda p: abs(p.x) < edge or p.z < waist + .09); it.tuck('shirt', ('breast',), .002, bind=False, where=lambda p: abs(p.x) >= edge and p.z >= waist + .09); it.tuck('shirt', ('arm_band', 'pauldron', 'collar'), .005, bind=False); it.cull('shirt', ('breast', 'lame', 'belt'), .06, 1); return it
+    it.clear(covers(b, 'torso'), only=('shirt',)); edge = (.146, .150)[f]; it.tuck('shirt', ('breast', 'lame', 'belt'), .015, where=lambda p: abs(p.x) < edge or p.z < waist + .09); it.tuck('shirt', ('breast',), .002, bind=False, where=lambda p: abs(p.x) >= edge and p.z >= waist + .09); it.tuck('shirt', ('arm_band', 'pauldron', 'collar'), .005, bind=False); it.cull('shirt', ('breast', 'lame', 'belt'), .06, 1); neck_stays(it, b); return it
+def neck_stays(it, b):
+    """The shirt's neck ring stays with the collar, so a raised shoulder cannot push it through."""
+    for p in it.parts:
+        if p['name'] == 'shirt':
+            for i, v in enumerate(p['v']):
+                if v.z > b.cut['neck'] - .050 and abs(v.x) < (.092, .082)[b.k]: p.setdefault('over', {})[i] = {'Spine2': 1}
 def throat(b, z, off=.0125, dip=.024, rise=0.):
     """Collar rim round the neck, lower at the front so the chin stays free."""
     n, h = b.J['Neck'], b.E['Neck']; c = Vector((0, mix(n.y, h.y, max(0, min(1, (z - n.z) / (h.z - n.z)))), z)); r = [min(b.ray(c, d, .12) or .06, m) for d, m in ((Vector((1, 0, 0)), .075), (Vector((0, -1, 0)), .066), (Vector((0, 1, 0)), .080))]

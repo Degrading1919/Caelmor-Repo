@@ -9906,7 +9906,7 @@
   "family": "mirewrought",
   "tris": 1642,
   "budget": 3500,
-  "gpu_verts": 1607,
+  "gpu_verts": 1608,
   "zones": 3,
   "draw_calls": 1,
   "open_edges": 0,
@@ -9930,7 +9930,7 @@
   "set": "mirewrought_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 113264
+  "glb_bytes": 113320
  },
  "mirewrought_torso_male": {
   "id": "mirewrought_torso_male",

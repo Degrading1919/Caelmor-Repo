@@ -7,10 +7,10 @@ def flat(T, n): return [t for t in T for _ in range(n)]
 
 class Body:
     """Shirt, breastplate, collar and waist outline, with the measures the other plates need."""
-    def __init__(s, it, b, cloth, z0, off, sq, rd=(0,) * 5, tone=(-.04, 0, .03, .05, -.14, .08, .06), smooth=45, sleeve=2.6, neck=.006, ctop=.012):
+    def __init__(s, it, b, cloth, z0, off, sq, rd=(0,) * 5, tone=(-.04, 0, .03, .05, -.14, .08, .06), smooth=45, sleeve=2.6, neck=.006, ctop=.012, wide=0.):
         s.it, s.b = it, b; shirt(it, ramp=cloth, hem=.028, collar=neck); J = b.J; s.w0, hi = b.cut['waist'], J['LeftArm'].z + .022; s.arm = J['LeftArm'].z; s.sp = b.spine(); S = trunk(b); s.f = (1., .88)[b.k]
         s.Z = [mix(s.w0 + z0, hi, k) for k in (0, .22, .46, .72, 1.)]; s.q = q = [S(z) for z in s.Z]; up = lambda p: Vector((p.x, p.y - .03, max(0, (p.z - hi + .01) * 2.2))); R = [ring(c, o, 3, g, rd=r, w=.42) for c, o, r, g in zip(q, off, rd, sq)] + yoke_rings(b, hi, q[-1])
-        it.grid(R, 'metal', up, s.sp, True, .007, False, sides='b', name='breast', smooth=smooth, tone=flat(tone, len(R[0]))); collar(it, b, top=ctop); s.W = waist_ring(b, [s.w0 + z for z in (.074, .048, .020, -.008, -.034, -.054)], sq[0]); s.land = onto(it, 'breast')
+        it.grid(R, 'metal', up, s.sp, True, .007, False, sides='b', name='breast', smooth=smooth, tone=flat(tone, len(R[0]))); collar(it, b, top=ctop, wide=wide); s.W = waist_ring(b, [s.w0 + z for z in (.074, .048, .020, -.008, -.034, -.054)], sq[0]); s.land = onto(it, 'breast')
         h, t = J['LeftArm'], b.E['LeftArm']; d = (t - h).normalized(); s.at = lambda k, o: wear.box_ring(b.sect(('LeftArm',), h.lerp(t, k), d, .02), o, 3, sleeve); s.al = axis(b, 'LeftArm'); s.L = {'LeftArm': 1}
     def waist(s, rows, tone=0., smooth=40, name='lame', role='metal', **k):
         R = [s.W(s.w0 + z, o) for z, o in rows]; s.it.grid(R, role, ax0, s.sp, True, .006, False, tone=flat(tone, len(R[0])) if isinstance(tone, (list, tuple)) else tone, name=name, smooth=smooth, **k); return R

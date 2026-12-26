@@ -67,9 +67,9 @@ def yoke_rings(b, hi, S, off=.013, sq=3.4, n=3):
     """Closes the breastplate over the shoulder slope up to the neck."""
     neck = b.cut['neck']; nk = (.072, .062)[b.k]; ny = b.J['Neck'].y - .010; w, y0, y1 = S[3][1], S[3][2], S[3][3]; box = lambda z, kx, ky, cy, o: wear.box_ring((Vector((0, cy, z)), X, F, (-w * kx, w * kx, y0 * ky, y1 * ky)), o, n, sq)
     return [box(hi + .004, 1., .985, .030, off + .005), box(hi + .036, .90, .86, .036, off + .004), wear.box_ring((Vector((0, mix(.036, ny, .7), neck - .055)), X, F, (-nk * 1.3, nk * 1.3, -nk * 1.3, nk * 1.25)), .012, n, 2.3)]
-def collar(it, b, role='metal', top=.012, **k):
+def collar(it, b, role='metal', top=.012, wide=0., **k):
     neck = b.cut['neck']; nk = (.072, .062)[b.k]; ny = b.J['Neck'].y - .010; c = Vector((0, mix(ny, b.E['Neck'].y, .15), 0)); k.setdefault('tone', .06)
-    return it.grid([wear.box_ring((c + U * (neck - .062), X, F, (-nk * 1.14, nk * 1.14, -nk * 1.08, nk * 1.08)), .012, 2, 2.5), A.throat(b, neck + top, rise=.017 * b.k)], role, lambda p: p - Vector((0, ny, p.z)), {'Spine2': 1}, True, .007, False, deep=(.02, .012), name='collar', smooth=40, **k)
+    return it.grid([wear.box_ring((c + U * (neck - .062), X, F, (-nk * 1.14, nk * 1.14, -nk * 1.08, nk * 1.08)), .012 + wide, 2, 2.5), A.throat(b, neck + top, .0125 + wide, rise=.017 * b.k)], role, lambda p: p - Vector((0, ny, p.z)), {'Spine2': 1}, True, .007, False, deep=(.02, .012), name='collar', smooth=40, **k)
 def cap_bind(b, ww=None, dd=None):
     """Shoulder caps: the inner edge stays with the shoulder and the outer edge follows the arm (tested on the Iron set)."""
     h = b.J['LeftArm']; O = h + Vector((.004, -.004, .020)); ww = ww or (.078, .066)[b.k]; dd = dd or (.082, .072)[b.k]
@@ -103,10 +103,7 @@ def yoke_top(it, b, role='metal', low=.050, wide=.030, lift=.003, name='yoke', a
 def dress(it, b, waist, front=('breast',), low=('lame',), edge=(.146, .150), top=None):
     """Tucks the shirt behind the plates and drops the faces nobody can see."""
     e = edge[b.k]; it.clear(A.covers(b, 'torso'), only=('shirt',)); it.tuck('shirt', front + low, .015, where=lambda p: abs(p.x) < e or p.z < waist + .09); it.tuck('shirt', front, .002, bind=False, where=lambda p: abs(p.x) >= e and p.z >= waist + .09); it.tuck('shirt', ('arm_band', 'pauldron', 'collar'), .005, bind=False); it.cull('shirt', front + low, .06, 1)
-    for p in it.parts:      # the neck ring stays with the collar, so a raised shoulder cannot push it through
-        if p['name'] == 'shirt':
-            for i, v in enumerate(p['v']):
-                if v.z > b.cut['neck'] - .050 and abs(v.x) < (.092, .082)[b.k]: p.setdefault('over', {})[i] = {'Spine2': 1}
+    A.neck_stays(it, b)
     if top is not None: yoke_top(it, b, **top)
 
 # ---- hands ----

@@ -4,7 +4,7 @@ BOG = ('#15171a', '#2a2e33', '#40464d', '#6b737b'); PEAT = ('#1c130d', '#3a281c'
 new = lambda b, n, slot, t: Worn(b, 'x', 'Mirewrought ' + n, slot, 'mirewrought', t)
 
 def torso(b):
-    it = new(b, 'Body Armor', 'torso', 3500); s = Body(it, b, BOG, .050, (.018, .020, .021, .020, .015), (3.3, 3.3, 3.6, 4.2, 4.2), smooth=45, sleeve=2.8); f = s.f; w0 = s.w0; s.waist([(.070, .0205), (.036, .0215), (.034, .0285), (-.004, .0295), (-.006, .0365), (-.050, .0385)], [.0, .14, .02, .14, .03], 30)
+    it = new(b, 'Body Armor', 'torso', 3500); s = Body(it, b, BOG, .050, (.018, .020, .021, .020, .015), (3.3, 3.3, 3.6, 4.2, 4.2), smooth=45, sleeve=2.8, wide=.006 * b.k); f = s.f; w0 = s.w0; s.waist([(.070, .0205), (.036, .0215), (.034, .0285), (-.004, .0295), (-.006, .0365), (-.050, .0385)], [.0, .14, .02, .14, .03], 30)
     y = min(p.y for p in s.W(w0 + .010, .0290)); c = Vector((0, y + .001, w0 + .012)); lathe(it, c, F, [(.0400, 0), (.0390, .0085), (.0320, .0095)], 10, 'metal', s.sp, False, tone=[.05, .16], smooth=30, sy=.90, up=U, name='stone_band'); lathe(it, c + F * .006, F, [(.0325, 0), (.0240, .0100), (0, .0135)], 10, 'accent', s.sp, False, tone=[0, .12], smooth=60, sy=.90, up=U, ramp=MUD, name='mudstone')
     O, ww, dd, cap = cap_bind(b); superdisc(it, b.J['LeftArm'] + Vector((.022 * f, 0, .004)), (.50, 0, .87), F, .102 * f, .104 * f, ((1., -.022), (.98, .016), (.80, .019), (.78, .041), (.58, .044), (.55, .062)), 3.2, cap, seams=(2, 4), rust=RUST, name='pauldron')
     s.sleeve([(.215, .0140), (.40, .0195), (.62, .0235)], 40); return s.done()
