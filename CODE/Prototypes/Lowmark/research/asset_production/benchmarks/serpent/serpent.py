@@ -94,18 +94,20 @@ def mantle(it, b, f, C, CN):
     fold_a = lambda a: abs((a + 180) % 360 - 180)
     low = curve((0, .52), (30, .60), (60, .84), (90, 1.0), (120, .93), (150, .86), (165, .88), (180, 1.02)); up = curve((0, .40), (45, .50), (90, .66), (135, .60), (180, .60)); sl, su = C.share(.72), C.share(.42)
     sweep = lambda a: 20 * (1 - soft((fold_a(a) - 45) / 95)) * (1 if math.sin(rad(a)) > 0 else -1); out = lambda q, a, k=1.: (lambda t: q + k * sweep(a) * t ** 1.15); pointed = leaf(.24, 1.75, 1.35)
-    def tucked(p):           # the edge of the woman's left shoulder scale that lies under the front one moves with that front scale, so it cannot come through it
-        t = .5 - 4 * .0845; e = sl(t + .056); k = 1 - soft((math.degrees(math.atan2(p.x, C.cy - p.y)) - e - 6) / 22); o = {}
-        for m, q in ((bone(sl(t), 1), k), (ub(p), 1 - k)):
-            for n, x in m.items(): o[n] = o.get(n, 0) + x * q
-        return o
+    def tucked(a, e, h):     # the edge of a shoulder scale that lies under its neighbour in front (middle a, outer edge e) moves with that neighbour, so it cannot come through it
+        def w(p):
+            k = 1 - soft((abs(math.degrees(math.atan2(p.x, C.cy - p.y))) - fold_a(e) - 6) / 22); o = {}
+            for m, q in ((bone(a, h), k), (ub(p), 1 - k)):
+                for n, x in m.items(): o[n] = o.get(n, 0) + x * q
+            return o
+        return w
     for i in range(1, 11):
         t = .5 + (i - 5) * .0845; w = .056 + .010 * (i == 5); a0, a1, a = sl(t - w), sl(t + w), sl(t); d = 0 if i == 5 else 1 if i < 5 else -1; tip = low(fold_a(a)) if i else .40
-        scale(it, CN, out(a0, a), out(a1, a), .12 if i in (0, 1, 10) else .34, tip, tucked if i == 2 and b.k else ub if 2 <= i <= 8 else bone(a, 1), HIDE, PALE, shape=pointed if i in (0, 1, 9, 10) else leaf(.20, 2., 1.7), belly=.007, lift=(.001, .015 + .003 * (i == 5)), twist=.008 * d, rw=.0085, rise=.003, off=.003 * (i == 5) + .004 * (i == 0), lip=0 if i in (1, 9, 10) else .022, tuck=.012 * (i in (0, 1, 9, 10)))
+        scale(it, CN, out(a0, a), out(a1, a), .12 if i in (0, 1, 10) else .34, tip, tucked(sl(t - .0845), sl(t - .0845 + w), 1) if i == 2 and b.k else tucked(sl(t + .0845), sl(t + .0845 - w), 1) if i == 8 and b.k else ub if 2 <= i <= 8 else bone(a, 1), HIDE, PALE, shape=pointed if i in (0, 1, 9, 10) else leaf(.20, 2., 1.7), belly=.007, lift=(.001, .015 + .003 * (i == 5)), twist=.008 * d, rw=.0085, rise=.003, off=.003 * (i == 5) + .004 * (i == 0), lip=0 if i in (1, 9, 10) else .022, tuck=.012 * (i in (0, 1, 9, 10)))
     for i in range(10):
         t = .5 + (i - 4.5) * .0905; w = .058; a0, a1, a = su(t - w), su(t + w), su(t); d = 1 if i < 5 else -1
         if i < 2: continue                    # the large scale by the brooch takes this place
-        scale(it, CN, out(a0, a, .8), out(a1, a, .8), .10, up(fold_a(a)), ub if 2 <= i <= 7 else bone(a, 0), HIDE, LIT, shape=pointed if i in (1, 9) else leaf(.22, 2., 1.7), belly=.007, rw=.0046, rise=.0016, lift=(.012, .020) if i < 8 else (.015, .027 - .003 * b.k), lip=0 if i > 7 else .022, twist=.007 * d)
+        scale(it, CN, out(a0, a, .8), out(a1, a, .8), .10, up(fold_a(a)), tucked(su(t + .0905), su(t + .0905 - w), 0) if i == 7 and b.k else ub if 2 <= i <= 7 else bone(a, 0), HIDE, LIT, shape=pointed if i in (1, 9) else leaf(.22, 2., 1.7), belly=.007, rw=.0046, rise=.0016, lift=(.012, .020) if i < 8 else (.015, .027 - .003 * b.k), lip=0 if i > 7 else .022, twist=.007 * d)
     a0, a1 = su(.012), su(.135); scale(it, CN, lambda t: a0 + 22 * t ** 1.15, lambda t: a1 + 20 * t ** 1.15, .10, .60, {'Spine2': 1}, HIDE, PALE, shape=leaf(.24, 1.75, 1.35, .1), belly=.009, lift=(.017, .029), twist=.002, tuck=.020, lip=0, rw=.0075, rows=(.25, .5, .75))
 
 def cowl(it, b, f, C, CN):
