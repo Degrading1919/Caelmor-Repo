@@ -42,7 +42,8 @@ RAMPS = {  # grips, woods and small materials: shadow, dark, body, light
  'riverglass': ('#1f5a52', '#3f8c7f', '#5fb0a0', '#c9efe6'), 'seam': ('#8a3208', '#c44f12', '#e0641e', '#ff9a4a'),
  'ember': ('#7a3a08', '#c96a18', '#e8892c', '#ffd08a'), 'enamel': ('#161c25', '#222b38', '#2f3a4a', '#55657c'),
  'boarhide': ('#2a1a11', '#4e3221', '#6b4630', '#a5764f'), 'homespun': ('#5f5239', '#a39472', '#cbbd9e', '#e9dfc6'),
- 'goatleather': ('#4f3a21', '#8d6b40', '#b8935f', '#dfc08e'), 'fleece': ('#8f8266', '#cfc3a6', '#ece2cc', '#fffaf0'), 'ridgewool': ('#342d26', '#665b4f', '#8c7f70', '#bdb1a1'), 'wovenstripe': ('#4a2616', '#7f4629', '#a5653f', '#cf9468'), 'nightwool': ('#15181d', '#2a3038', '#414a55', '#6d7783'),
+ 'goatleather': ('#4f3a21', '#8d6b40', '#b8935f', '#dfc08e'), 'fleece': ('#8f8266', '#cfc3a6', '#ece2cc', '#fffaf0'), 'ridgewool': ('#342d26', '#665b4f', '#8c7f70', '#bdb1a1'), 'wovenstripe': ('#4a2616', '#7f4629', '#955835', '#b57a50'), 'nightwool': ('#141416', '#27282b', '#3d3f43', '#606368'),
+ 'glassworn': ('#3a0a13', '#5c101c', '#8a1d29', '#a83a3a'), 'glassdull': ('#5c101c', '#7d2430', '#9c4446', '#b06a60'),
  'string': ('#6d6250', '#a99b80', '#d1c5aa', '#f3ecdb'), 'innerlight': ('#e9d7a4', '#fff2cc', '#fffaf0', '#ffffff'),
 }
 WOODS = {'timber', 'riverash', 'charwood', 'stillwillow', 'stormwood', 'bogoak', 'ventpine', 'glasswood'}
@@ -82,6 +83,7 @@ def paint(name):
     if base == 'stillsilver' and DAB < 1: p.update(base=.17, light=.56, ao=.95)   # large plates need the blue-gray shadow side
     if base == 'dawnmetal' and DAB < 1: p.update(base=.36, light=.60, amp=.015, ao=.8)   # near-white gold on top, warm shadow below
     if base in ('cinderbrand', 'hollowglass') and DAB < 1: p.update(amp=.07)
+    if base == 'deepwrought' and DAB < 1: p.update(base=.21, light=.50, amp=.055, scale=7, edge=.5)   # old stone-like metal, darker and mottled
     if base == 'steel': p.update(streak=(9, 1, .8), scale=4, amp=.08)
     if base == 'stormwood': p.update(amp=.07, light=.30, base=.42)
     if base in ('stave_stormwood', 'stave_stillwillow', 'stave_goatwillow'): p.update(amp=.08, light=.36, base=.38)

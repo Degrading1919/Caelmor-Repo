@@ -3,6 +3,9 @@ import sys, os; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from armour_sets3 import *
 
 OldGlass = Hollowglass
+def _plain(s):
+    for side, q in SIDES: s.gloveskin(side); shell('cuff', [s.fore(side, k, o, 2.4) for k, o in ((.40, .020), (.66, .015), (.97, .012))], s.m, .006, sharp=50); P_, n, ax = s.handframe(side, q, .42); slab('hand_plate', P_ + n * .006, ax.cross(n), ax, 'M -2.6,3.0 L 2.6,3.0 L 2.2,-2.8 L -2.2,-2.8', s.m, .005, curve=2.3)
+OldGlass.gloves_plain = _plain
 class Surf:
     """A smooth surface through a stack of closed rings, read by angle (degrees, 0 = the character's left, 90 = front) and by row height v."""
     def __init__(s, rows, vs): s.R = [r[:-1] if (r[0] - r[-1]).length < 1e-6 else r for r in rows]; s.v = vs; s.c = [sum(r, Vector()) / len(r) for r in s.R]
@@ -37,7 +40,7 @@ def mesh(name, rings, m, cap=True, back=False, sharp=22, out=None):
     if back: bm.faces.new(R[0][::-1])
     return finish(bm, name, m, sharp)
 
-def pane(name, S, poly, h, ch, m, edge=None, sub=4, flat=.4, sink=.004, back=False, gap=0., sharp=22, drop=.75):
+def pane(name, S, poly, h, ch, m, edge=None, sub=4, flat=.4, sink=.004, back=False, gap=0., sharp=22, drop=.75, worn=0.):
     """Thick plate cut to a polygon on a surface. ch is the chamfer width in metres; flat pulls the face toward one plane."""
     cu, cv = sum(p[0] for p in poly) / len(poly), sum(p[1] for p in poly) / len(poly); su, sv = S.scale(cu, cv); Q = [Vector((p[0] * su, p[1] * sv)) for p in poly]
     if sum(a.x * b.y - b.x * a.y for a, b in zip(Q, Q[1:] + Q[:1])) < 0: Q = Q[::-1]
@@ -48,6 +51,10 @@ def pane(name, S, poly, h, ch, m, edge=None, sub=4, flat=.4, sink=.004, back=Fal
         return out
     div = lambda Q: [a.lerp(b, k / sub) for a, b in zip(Q, Q[1:] + Q[:1]) for k in range(sub)]
     if gap: Q = inset(Q, gap)
+    if worn:   # corners rubbed round, worn metres back from each point
+        W = []
+        for a, b, c in zip(Q[-1:] + Q[:-1], Q, Q[1:] + Q[:1]): d1, d2 = min(worn, (a - b).length * .4), min(worn, (c - b).length * .4); p, q = b + (a - b).normalized() * d1, b + (c - b).normalized() * d2; W += [p, (p + b * 2 + q) / 4, q]
+        Q = W
     O, I = div(Q), div(inset(Q, ch)); c = sum(I, Vector((0, 0))) / len(I); at = lambda q, o: S.P(q.x / su, q.y / sv) + S.N(q.x / su, q.y / sv) * o
     lv = [I] + [[c + (q - c) * k for q in I] for k in (.66, .33)]; T = [[at(q, h) for q in L] for L in lv]; n0 = sum((S.N(q.x / su, q.y / sv) for q in I), Vector()).normalized(); top = max(p.dot(n0) for L in T for p in L)
     sh = [n0 * (top - p.dot(n0)) * flat for p in T[0]]; T = [[p + n0 * (top - p.dot(n0)) * flat for p in L] for L in T]; A = [at(q, -sink) for q in O]; B = [at(q, h - ch * drop) + d for q, d in zip(O, sh)]
@@ -129,73 +136,75 @@ class Ashsteel(Top):
             C = lambda d, o, z: cross(d, o, z, n=6); R = [C(d1 - .165, .020, .045), C(d1 - .085, .018, .0165), C(d1 - .030, .016, .0165)]; e = s.toe(R[2]); R += [[p.lerp(e, k) + D * d for p in R[2]] for k, d in ((.34, .050), (.95, .058))]; shell('wedge_toe', R, s.m, .006, closed=False, sharp=8)
 
 class Hollowglass(Top):
-    """One fractured pane of thick red glass runs over the chest and left shoulder and down the left side. The rest is plain blackened steel."""
+    """One fractured pane of thick red glass over the chest and left shoulder, held by rough black claws. The rest is plain blackened steel."""
     m = 'hollowglass'; shirt = glove = trousers = boot = 'sootcloth'
     def glass(s, S, poly, seeds, kx, h, ch=.011, flat=.45, gap=.0022, lit=(0, 2)):
-        for i, c in enumerate(shatter(poly, seeds, kx)): pane('glass', S, c, h * (1 + (.36, -.12, .16, -.24, .28, 0, -.16, .20)[i % 8]), ch, 'glass', 'glassedge' if i in lit else None, sub=3, flat=flat, gap=gap, sharp=14)
+        for i, c in enumerate(shatter(poly, seeds, kx)): pane('glassworn', S, c, h * (1 + (.36, -.12, .16, -.24, .28, 0, -.16, .20)[i % 8]), ch, 'glassworn', 'glassdull' if i in lit else None, sub=3, flat=flat, gap=gap, sharp=14)
+    def claws(s, S, poly, at, h, r=.0095, L=.030):
+        """A rough black rim round the glass and hammered claws bent over its edge."""
+        P = []
+        for (u, v), (x, y) in zip(poly, poly[1:] + poly[:1]):
+            for k in range(6): a, b = u + (x - u) * k / 6, v + (y - v) * k / 6; P.append(S.P(a, b) + S.N(a, b) * .004)
+        n = len(P); P = [(P[i - 1] + P[i] * 2 + P[(i + 1) % n]) / 4 + (P[i] - sum(P, Vector()) / n).normalized() * .003 * math.sin(i * 2.4) for i in range(n)]; tube('rough_rim', P, r, s.m, 7); C = sum(P, Vector()) / n
+        for i, k in enumerate(at):
+            e = k * 6; p = P[e % n]; t = (P[(e + 1) % n] - P[e - 1]).normalized(); q = ((C - p) - t * (C - p).dot(t)); u, v = min(((u, v) for u in range(0, 360, 6) for v in S.v), key=lambda c: (S.P(*c) - p).length); N_ = S.N(u, v); q = (q - N_ * q.dot(N_)).normalized(); l = L * (1.2, .85, 1.05, .95)[i % 4]
+            fin3('claw', [p - q * .012 - N_ * .004, p - q * .010 + N_ * (h + .014), p + q * l * .5 + N_ * (h + .012), p + q * l + N_ * (h + .004)], t, lambda x: .021 * (1 - x * .35), lambda x: .0070 * (1 - x * .3), s.m, 12, .6)
     def helmet(s):
         R = s.head(); T_ = s.top; brow = T_ - .078; zs = (brow - .012, T_ - .042, T_ - .010, T_ + .012, T_ + .019, T_ + .020); ks = (1.0, .985, .85, .56, .22, .001); shell('skull', [R(z, k, 0., 2.3, 32) for z, k in zip(zs, ks)], s.m, .006, sharp=50); A = (math.radians(128), math.radians(412)); shell('neck_guard', [R(z, k, .003, 2.3, 26, *A) for z, k in ((T_ - s.z(.188, .178), 1.05), (T_ - .150, 1.0), (brow - .004, 1.0))], s.m, .006, closed=False)
         V = lambda z, k, o: R(z, k, o, 2.3, 23, math.radians(2), math.radians(178)); shell('visor_brow', [V(brow - .018, 1.0, .011), V(brow + .018, .99, .009)], s.m, .007, closed=False); shell('visor', [V(T_ - s.z(.202, .198), .78, .005), V(T_ - .165, 1.0, .010), V(brow - .036, 1.0, .013)], s.m, .006, closed=False); shell('visor_dark', [V(brow - .042, 1.0, .001), V(brow - .010, 1.0, .001)], 'hollowglass.dark', .002, closed=False)
-        S = s.headS(R, .0, 2.3, zs[:5], ks[:5]); s.glass(S, [(112, brow + .004), (124, brow + .046), (92, T_ + .006), (20, T_ + .006), (-34, brow + .040), (-30, brow + .002)], [(78, brow + .036), (14, brow + .030)], .0016, .015, .007)
+        S = s.headS(R, .0, 2.3, zs[:5], ks[:5]); s.glass(S, [(112, brow + .004), (124, brow + .046), (92, T_ + .006), (20, T_ + .006), (-34, brow + .040), (-30, brow + .002)], [(78, brow + .036), (14, brow + .030)], .0016, .015, .007); s.claws(S, [(112, brow + .006), (124, brow + .046), (92, T_ + .004), (20, T_ + .004), (-34, brow + .040), (-30, brow + .006)], (1, 3), .012, .006, .024)
     def torso(s):
         s.chest(); s.cloth(); w0, a = s.waist, s.arm; s.plates('breast', [w0 + .046 + (s.hi - w0 - .046) * k / 8 for k in range(9)], (.014, .014, .015, .017, .018, .018, .016, .015, .014), s.m, 2.8, (.002, .004, .006, .008, .009, .008, .005), .05); s.yoke(s.m, 2.5); cx, O_ = s.low_waist(w0, .018, 2.8, s.m); tube('wire_belt', [cx + v * 1.04 + UP * (w0 + .008) for v in O_], .0085, 'greyhide', 8)
         S = s.trunk(.018); t = s.hi - .002; k = (t - w0 - .07) / .37; Z = lambda d: t - d * k
         s.glass(S, [(4, t), (118, t), (152, Z(.075)), (128, Z(.21)), (84, Z(.345)), (34, Z(.30)), (6, Z(.17))], [(58, Z(.085)), (118, Z(.075)), (92, Z(.235)), (22, Z(.215))], .0029, .024, .016, lit=(0,))
+        s.claws(S, [(4, t), (118, t), (152, Z(.075)), (128, Z(.21)), (84, Z(.345)), (34, Z(.30)), (6, Z(.17))], (1, 2, 3, 4, 5), .026)
         s.glass(S, [(286, t), (354, t), (350, Z(.17)), (312, Z(.25)), (282, Z(.12))], [(306, Z(.05)), (338, Z(.12))], .0029, .020, .011, lit=())
+        s.claws(S, [(286, t), (354, t), (350, Z(.17)), (312, Z(.25)), (282, Z(.12))], (0, 3, 4), .022)
         for side, sg in SIDES:
             O, N_, out, A, f = s.cap(side, sg, 1.10, h=.054); shell('arm_plate', [s.armring(side, k_, .015) for k_ in (.12, .24, .36, .48, .62)], s.m, .006, sharp=50)
             if sg > 0:   # thick slabs seated on the shoulder, broken off square at the top
-                B = O + N_ * .046 * f; F_ = lambda C, X, Y, P, h: pane('glass_slab', Flat(C, X, Y), [(x * f, y * f) for x, y in P], h * f, .013 * f, 'glass', 'glassedge', sub=2, flat=0, sink=h * .8 * f, back=True, sharp=14)
+                B = O + N_ * .046 * f; F_ = lambda C, X, Y, P, h: pane('glass_slab', Flat(C, X, Y), [(x * f, y * f) for x, y in P], h * f, .013 * f, 'glassworn', 'glassdull', sub=2, flat=0, sink=h * .8 * f, back=True, sharp=14)
                 n1 = (FR * .80 + out * .55 + UP * .10).normalized(); y1 = (UP * .80 + out * .60 - FR * .10).normalized(); y1 = (y1 - n1 * y1.dot(n1)).normalized(); F_(B - (FR * .030 + out * .012) * f, y1.cross(n1), y1, [(-.082, -.060), (.074, -.066), (.090, .050), (.040, .128), (-.012, .100), (-.066, .112), (-.094, .020)], .022)
                 n2 = (FR * .60 + out * .45 + UP * .66).normalized(); y2 = (out * .9 + UP * .1); y2 = (y2 - n2 * y2.dot(n2)).normalized(); F_(B + (FR * .034 + out * .004 - UP * .012) * f, y2.cross(n2), y2, [(-.074, -.050), (.080, -.054), (.092, .030), (.044, .060), (-.030, .084), (-.086, .034)], .021)
-                G = s.armS(side, .018); u = s.outU(G, sg, .45); s.glass(G, [(u - 70, .24), (u + 66, .20), (u + 52, .62), (u - 10, .76), (u - 58, .58)], [(u - 30, .36), (u + 34, .40), (u - 4, .62)], .0013 * 3, .016, .009, gap=.0025) if 0 else [pane('glass', G, P, h, .008, 'glass', 'glassedge', sub=3, flat=.4, sharp=14) for P, h in (([(u - 68, .24), (u + 4, .20), (u - 6, .66), (u - 56, .56)], .018), ([(u + 10, .20), (u + 66, .24), (u + 52, .60), (u + 2, .74)], .013))]
-    def gloves(s):
-        for side, q in SIDES:
-            s.gloveskin(side); shell('cuff', [s.fore(side, k, o, 2.4) for k, o in ((.40, .020), (.66, .015), (.97, .012))], s.m, .006, sharp=50); P_, n, ax = s.handframe(side, q, .42); slab('hand_plate', P_ + n * .006, ax.cross(n), ax, 'M -2.6,3.0 L 2.6,3.0 L 2.2,-2.8 L -2.2,-2.8', s.m, .005, curve=2.3)
-            if q > 0: G = s.foreS(side, .018); u = s.outU(G, q, .6); [pane('glass', G, P, h, .008, 'glass', 'glassedge', sub=3, flat=.4, sharp=14) for P, h in (([(u - 74, .42), (u + 6, .34), (u + 14, .70), (u - 20, .92), (u - 62, .80)], .020), ([(u + 13, .36), (u + 70, .46), (u + 58, .74), (u + 21, .72)], .013))]
-    def legs(s):
-        s.legskin(); w0 = s.waist; shell('hip_band', [s.hipring(w0 + .012, .014), s.hipring(w0 - .046, .016)], s.m, .006, sharp=50); slab('front_plate', (0, s.front_y(w0) - .008, w0 - .115), XX, UP, 'M -6.8,8.2 L 6.8,8.2 L 7.2,-8.6 L 2.0,-10.4 L -7.2,-6.8', s.m, .006, curve=1.)
-        for side, sg in SIDES:
-            shell('hip_plate', [s.leg(side, k, o, 2.4, s.outer(sg, 104)) for k, o in ((-.16, .018), (.06, .024), (.28, .027))], s.m, .006, closed=False, sharp=40); shell('thigh_plate', [s.leg(side, k, .012, 2.4, (-14, 194)) for k in (.24, .40, .56, .72, .86)], s.m, .006, closed=False, sharp=40); s.straps(side, (.42, .70), 'greyhide'); K, w, kn = s.knee(side); shell('knee', [boxy(s.level(side, kn.z + d), o, 2.3, 19, math.radians(-8), math.radians(188)) for d, o in ((.066, .011), (.026, .019), (-.022, .019), (-.064, .011))], s.m, .006, closed=False, sharp=40); s.kneestrap(side, kn, 'greyhide')
-            if sg > 0:
-                S = s.thigh(side, .020); [pane('glass', S, P, h, .011, 'glass', 'glassedge', sub=3, flat=.4, sharp=14) for P, h in (([(-30, -.10), (30, -.13), (46, .14), (10, .30), (-34, .20)], .024), ([(36, -.13), (76, -.11), (84, .10), (52, .13)], .016), ([(30, .40), (92, .34), (112, .60), (76, .76), (26, .66)], .018))]
-                pane('glass', s.kneeS(side, .020), [(48, .056), (118, .064), (142, .004), (104, -.066), (44, -.046), (30, .010)], .018, .011, 'glass', 'glassedge', sub=3, flat=.4, sharp=14)
+                for a_, L_ in ((.2, .056), (1.3, .064), (2.4, .056), (3.6, .050), (4.9, .058)):   # claws rising from the shoulder cap to grip the slabs
+                    U_ = (FR - N_ * FR.dot(N_)).normalized(); V_ = N_.cross(U_); d_ = U_ * math.cos(a_) + V_ * math.sin(a_); b_ = O + N_ * .020 * f + d_ * .078 * f; fin3('claw', [b_, b_ + (N_ * .7 + d_ * .35) * L_ * .5 * f, b_ + (N_ * .95 + d_ * .1) * L_ * .9 * f, b_ + (N_ * 1.15 - d_ * .35) * L_ * f], N_.cross(d_), lambda x: .024 * f * (1 - x * .35), lambda x: .0085 * f * (1 - x * .3), s.m, 12, .6)
+                G = s.armS(side, .018); u = s.outU(G, sg, .45); s.glass(G, [(u - 70, .24), (u + 66, .20), (u + 52, .62), (u - 10, .76), (u - 58, .58)], [(u - 30, .36), (u + 34, .40), (u - 4, .62)], .0013 * 3, .016, .009, gap=.0025) if 0 else [pane('glassworn', G, P, h, .008, 'glassworn', 'glassdull', sub=3, flat=.4, sharp=14) for P, h in (([(u - 68, .24), (u + 4, .20), (u - 6, .66), (u - 56, .56)], .018), ([(u + 10, .20), (u + 66, .24), (u + 52, .60), (u + 2, .74)], .013))]
+    gloves = OldGlass.gloves_plain; legs = OldGlass.legs
     boots = OldGlass.boots
 
 class Deepwrought(Top):
-    """Heavy tapering blocks with deep chamfers, cut to lock into each other like masonry. One brass key sits in the chest keystone."""
-    m = 'deepwrought'; shirt = glove = trousers = boot = 'stonecloth'; ch = .014
+    """A few large blocks notched into each other like old masonry, corners worn round, over dark leather. One brass keystone locks the chest."""
+    m = 'deepwrought'; shirt = trousers = 'stonecloth'; glove = boot = 'darkhide'
+    def stone(s, S, P, h, f=.2, ch=.012, worn=.014, sub=3): pane('block', S, P, h, ch, s.m, sub=sub, flat=f, worn=worn, sharp=28)
     def helmet(s):
-        R = s.head(); T_ = s.top; sl = T_ - .098; F = lambda z, k, o=.012, dy=0.: R(z, k, o, 4.6, 48, dy=dy); lo = T_ - s.z(.206, .198)
-        shell('jaw_block', [F(lo, .90, .006, .006), F(lo + .012, .97, .012, .004), F(sl - .026, 1.02, .016, -.006), F(sl - .014, .99, .010, -.004)], s.m, .008, sharp=20); shell('slot_dark', [F(z, 1., .004) for z in (sl - .030, sl + .020)], s.m + '.dark', .003); A = (math.radians(152), math.radians(388)); shell('slot_wall', [R(z, 1., .013, 4.6, 34, *A) for z in (sl - .020, sl + .016)], s.m, .005, closed=False, sharp=24)
-        zs, P = (sl + .004, sl + .014, sl + .036, T_ + .008, T_ + .024, T_ + .0245), ((1.02, .014, -.016), (1.05, .018, -.020), (1.05, .018, -.014), (.84, .012, .004), (.68, .008, .008), (.001, 0, .008)); shell('crown_block', [F(z, *p) for z, p in zip(zs, P)], s.m, .008, sharp=20)
-        S = Surf([F(z, *p) for z, p in zip(zs[:5], P[:5])], zs[:5]); pane('brow_key', S, [(68, sl + .012), (112, sl + .012), (106, T_ + .014), (74, T_ + .014)], .011, .009, s.m, sub=4, flat=.1); J = Surf([F(lo + .012, .97, .012, .004), F(sl - .026, 1.02, .016, -.006)], (lo + .012, sl - .026)); pane('chin_key', J, [(72, sl - .030), (108, sl - .030), (100, lo + .016), (80, lo + .016)], .009, .008, s.m, sub=3, flat=.1)
+        R = s.head(); T_ = s.top; sl = T_ - .102; F = lambda z, k, o=.010: R(z, k, o, 3.4, 44); lo = T_ - s.z(.206, .198)
+        shell('lower_block', [F(lo, .99, .008), F(lo + .010, 1.01, .013), F(sl - .020, 1.02, .013), F(sl - .010, 1.01, .008)], s.m, .008, sharp=28); shell('slit_dark', [F(z, 1., .003) for z in (sl - .026, sl + .016)], s.m + '.dark', .003); shell('slit_wall', [R(z, 1.01, .008, 3.4, 34, math.radians(152), math.radians(388)) for z in (sl - .016, sl + .008)], s.m, .005, closed=False, sharp=28)
+        shell('upper_block', [F(sl + .002, 1.01, .008), F(sl + .012, 1.02, .013), F(T_ - .020, 1.00, .013), F(T_ + .004, .93, .011), F(T_ + .018, .76, .008), F(T_ + .022, .40, .004), F(T_ + .0225, .001, 0)], s.m, .008, sharp=28)
     def torso(s):
-        s.chest(); s.cloth(); w0, a, t = s.waist, s.arm, s.hi - .004; d = s.m + '.dark'; c = s.ch; s.plates('base', [w0 + .040 + (s.hi - w0 - .040) * k / 8 for k in range(9)], (.014,) * 9, d, 3.0, n=40); s.yoke(s.m, 3.2, th=.008, n=36); S = s.trunk(.014, 3.0); b = w0 + .070; k = (t - b) / .31; Z = lambda q: t - q * k; B = lambda P, h=.025, f=.25: pane('block', S, P, h, c, s.m, sub=4, flat=f)
-        B([(68, t), (112, t), (101, Z(.150)), (79, Z(.150))], .032, .15)
-        for g in (lambda u: u, lambda u: 180 - u):
-            B([(g(u), z) for u, z in ((6, t), (66, t), (76, Z(.150)), (54, Z(.150)), (54, Z(.200)), (12, Z(.200)), (-4, Z(.10)))]); B([(g(u), z) for u, z in ((12, Z(.207)), (52, Z(.207)), (52, b), (22, b))], .021)
-        B([(56, Z(.158)), (124, Z(.158)), (124, Z(.23)), (112, b), (68, b), (56, Z(.23))], .024, .15)
-        B([(250, t), (290, t), (283, Z(.17)), (257, Z(.17))], .028, .15); [B([(g(u), z) for u, z in ((292, t), (342, t), (352, Z(.12)), (338, Z(.20)), (300, Z(.20)), (300, Z(.177)), (286, Z(.177)))], .022) for g in (lambda u: u, lambda u: 540 - u)]; B([(242, Z(.184)), (298, Z(.184)), (298, Z(.207)), (326, Z(.207)), (318, b), (222, b), (214, Z(.207)), (242, Z(.207))], .020, .15)
-        q = S.P(90, Z(.062)); y = q.y - .032; f = s.z(1., .88); s.taper('brass_key', (0, y + .001, q.z), XX, UP, .025 * f, .025 * f, .012, 'brass', .004, .8); s.taper('ember_core', (0, y - .010, q.z), XX, UP, .011 * f, .011 * f, .006, 'ember', .002, .8)
-        cx, O_ = s.band([w0 + .066 - .02 * i for i in range(7)], .022, 3.6, 72); W = Surf([[cx + v * e + UP * z for v in O_] for z, e in ((w0 - .066, 1.04), (w0, 1.01), (w0 + .066, 1.))], (w0 - .066, w0, w0 + .066)); s.sheet('waist', W, 0, 360, lambda u: w0 - .050, lambda u: w0 + .060, d, 72, 4, closed=True)
-        for u in range(0, 360, 60): pane('waist_block', W, [(u + 1, w0 + .062), (u + 59, w0 + .062), (u + 59, w0 + .004), (u + 1, w0 + .004)], .013, .010, s.m, sub=9, flat=0); pane('waist_block', W, [(u + 31, w0), (u + 89, w0), (u + 89, w0 - .056), (u + 31, w0 - .056)], .016, .010, s.m, sub=9, flat=0)
+        s.chest(); s.cloth(); w0, a, t = s.waist, s.arm, s.hi - .004; f = s.z(1., .88); d = s.m + '.dark'; s.plates('base', [w0 + .040 + (s.hi - w0 - .040) * k / 8 for k in range(9)], (.014,) * 9, d, 2.8, n=40); s.yoke(s.m, 2.8, th=.008, n=36, sharp=60); S = s.trunk(.014, 2.8); b = w0 + .072; k = (t - b) / .31; Z = lambda q: t - q * k
+        m_ = Z(.128); pane('keystone', S, [(77, t + .002), (103, t + .002), (98, m_), (82, m_)], .036, .009, 'brass', sub=3, flat=.3, worn=.008, sharp=28); pane('key_face', S, [(83, Z(.024)), (97, Z(.024)), (95, Z(.098)), (85, Z(.098))], .041, .005, 'brass', sub=2, flat=.3, worn=.005, sharp=28)
+        s.stone(S, [(4, t), (75.5, t), (80.5, m_), (6, m_)], .027); s.stone(S, [(176, t), (104.5, t), (99.5, m_), (174, m_)], .027)   # upper course either side of the keystone
+        c_ = m_ - .007; s.stone(S, [(14, c_), (82, c_), (74, b), (22, b)], .024); s.stone(S, [(166, c_), (83.6, c_), (75.6, b), (158, b)], .024)   # lower course, joint off centre
+        s.stone(S, [(190, t), (283, t), (283, m_), (188, m_)], .024); s.stone(S, [(350, t), (284.6, t), (284.6, m_), (352, m_)], .024); s.stone(S, [(192, c_), (256, c_), (256, b), (204, b)], .022); s.stone(S, [(348, c_), (257.6, c_), (257.6, b), (336, b)], .022)
+        cx, O_ = s.band([w0 + .066 - .02 * i for i in range(7)], .020, 2.8, 48); shell('leather_belt', [[cx + v * e + UP * (w0 + z) for v in O_] for z, e in ((.064, .99), (.052, 1.02), (-.034, 1.03), (-.046, 1.0))], 'darkhide', .007, sharp=60); [tube('belt_edge', [cx + v * 1.03 + UP * (w0 + z) for v in O_], .0055, 'darkhide', 6) for z in (.050, -.032)]
         for side, sg in SIDES:
-            h, tt, A, out = s.shoulder(side, sg); D = (UP * .94 + out * .34).normalized(); X = FR if sg > 0 else -FR; Y = D.cross(X); X, Y = FR, D.cross(FR); o_ = Y.dot(out); O = h + out * .030 * f - UP * .002 * f
-            s.taper('shoulder_block', O, X, Y, .112 * f, .098 * f, .070 * f, s.m, .016 * f, .66, (0, -.012 * f * math.copysign(1, o_))); s.taper('shoulder_key', O + D * .060 * f - out * .008 * f, X, Y, .050 * f, .046 * f, .026 * f, s.m, .009 * f, .74)
-            [s.taper('shoulder_tooth', O + D * .012 * f + FR * e * .098 * f, X, Y, .026 * f, .036 * f, .040 * f, s.m, .009 * f, .74) for e in (1, -1)]; shell('arm_block', [s.armring(side, k_, o, 3.6, 40) for k_, o in ((.12, .014), (.18, .023), (.52, .023), (.60, .014))], s.m, .008, sharp=20)
+            h, tt, A, out = s.shoulder(side, sg); D = (UP * .90 + out * .44).normalized(); Y = D.cross(FR); g = math.copysign(1, Y.dot(out)); O = h + out * .026 * f - UP * .002 * f
+            for nm, C, a_, b_, c_, kk in (('shoulder_block', O, .112, .102, .046, .80), ('shoulder_top', O + D * .044 * f - out * .012 * f, .082, .070, .034, .72)):
+                P2 = [(a_ * f, b_ * f), (-a_ * f, b_ * f), (-a_ * f, -b_ * f), (a_ * f, -b_ * f)]; rd = lambda q, w=.032 * f: [p for i in range(4) for p in (lambda u, v, x: [v + (u - v).normalized() * w, (v * 2 + u.lerp(v, 1 - w / (u - v).length) + x.lerp(v, 1 - w / (x - v).length)) / 4, v + (x - v).normalized() * w])(q[i - 1], q[i], q[(i + 1) % 4])]; B_ = rd([Vector(p) for p in P2]); lay = lambda e, z: [C + FR * p.x * e + Y * p.y * e + D * z * f for p in B_]; loft(nm, [lay(.95, 0), lay(1, .008), lay(.98, c_ * .5), lay((1 + kk) / 2, c_ * .86), lay(kk, c_)], s.m, 28)
+            shell('arm_block', [s.armring(side, k_, o, 2.9, 40) for k_, o in ((.14, .014), (.20, .022), (.50, .022), (.57, .014))], s.m, .008, sharp=28); [tube('leather_wrap', s.armring(side, k_, .013, 2.2, 28), .010, 'darkhide', 8) for k_ in (.66, .76, .86)]
     def gloves(s):
-        for side, q in SIDES:
-            s.gloveskin(side); shell('cuff', [s.fore(side, k, o, 3.8, 40) for k, o in ((.34, .018), (.42, .032), (.60, .028), (.64, .018))], s.m, .008, sharp=20); shell('cuff', [s.fore(side, k, o, 3.8, 40) for k, o in ((.64, .016), (.69, .025), (.91, .021), (.97, .012))], s.m, .008, sharp=20); P_, n, ax = s.handframe(side, q, .42); s.taper('hand_block', P_ + n * .002, ax.cross(n), ax, .030, .034, .016, s.m, .006, .72)
+        for side, q in SIDES: s.gloveskin(side); shell('cuff', [s.fore(side, k, o, 3., 40) for k, o in ((.36, .018), (.42, .029), (.88, .021), (.94, .012))], s.m, .008, sharp=28); P_, n, ax = s.handframe(side, q, .42); pane('hand_block', Flat(P_ + n * .002, ax.cross(n), ax), [(.028, .032), (-.028, .032), (-.024, -.034), (.024, -.034)], .012, .008, s.m, sub=2, worn=.010, sharp=28)
     def legs(s):
-        s.legskin(); w0 = s.waist; d = s.m + '.dark'; shell('hip_band', [s.hipring(w0 + .012, .014, 3.4), s.hipring(w0 - .046, .016, 3.4)], d, .007, sharp=30); y = s.front_y(w0); s.taper('front_block', (0, y - .004, w0 - .108), XX, UP, .078, .086, .022, s.m, .010, .80)
+        s.legskin(); w0 = s.waist; shell('hip_band', [s.hipring(w0 + .012, .014, 2.8), s.hipring(w0 - .046, .016, 2.8)], 'darkhide', .006, sharp=60); H = Surf([s.hipring(w0 - .02 - .03 * i, .012 + .002 * i, 2.6, n=72) for i in range(8)], [w0 - .02 - .03 * i for i in range(8)])
+        for i in range(11): c = 90 + (i - 5) * 15.5; pane('leather_strip', H, [(c - 7, w0 - .034), (c + 7, w0 - .034), (c + 7.4, w0 - .180), (c, w0 - .196), (c - 7.4, w0 - .180)], .008, .004, 'darkhide', sub=3, flat=0, worn=.004, sharp=50)
+        y = s.front_y(w0); pane('front_block', Flat((0, y - .018, w0 - .110), XX, UP), [(-.062, .080), (.062, .080), (.056, -.074), (-.056, -.074)], .016, .012, s.m, sub=2, sink=.006, back=True, worn=.018, sharp=28)
         for side, sg in SIDES:
-            S = s.thigh(side, .015, 2.9); shell('thigh_base', [s.leg(side, k, .010, 2.6, (-24, 204)) for k in (.2, .4, .6, .84)], d, .005, closed=False, sharp=60); pane('hip_block', S, s.mir(sg, [(-44, -.13), (68, -.13), (80, .12), (56, .12), (56, .30), (-36, .30)]), .030, .015, s.m, sub=5, flat=.2); pane('thigh_block', S, s.mir(sg, [(60, .16), (128, .16), (158, .36), (146, .80), (34, .80), (12, .36), (60, .335)]), .020, .013, s.m, sub=4, flat=.2)
-            K = s.kneeS(side, .016, 2.8); pane('knee_block', K, [(34, .066), (146, .066), (128, -.076), (52, -.076)], .026, .015, s.m, sub=5, flat=.4); s.straps(side, (.46, .70), 'stonecloth'); s.kneestrap(side, s.b.B[side + 'Leg'][0], 'stonecloth')
+            S = s.thigh(side, .016, 2.7); shell('thigh_base', [s.leg(side, k, .010, 2.6, (-24, 204)) for k in (.24, .4, .6, .82)], 'darkhide', .005, closed=False, sharp=60); s.stone(S, s.mir(sg, [(-46, -.12), (58, -.12), (74, .29), (-38, .29)]), .032, .15, .015); s.stone(S, s.mir(sg, [(34, .27), (146, .27), (160, .42), (146, .80), (32, .80), (18, .42)]), .021, .2)
+            K = s.kneeS(side, .018, 2.6); s.stone(K, [(30, .070), (150, .070), (142, -.078), (38, -.078)], .023, .35, .013, .026); s.straps(side, (.46, .70), 'darkhide'); s.kneestrap(side, s.b.B[side + 'Leg'][0], 'darkhide')
     def boots(s):
         for side, q in SIDES:
-            top = s.z(.335, .325); s.bootskin(side, top + .02); cross, D, S_, d0, d1 = s.foot(side); s.D_ = D; shell('shin_block', [s.shinring(side, z, o, 3.4, (0, 359), 40) for z, o in ((top + .034, .012), (top + .022, .024), (.262, .021), (.252, .012))], s.m, .008, sharp=20); shell('shin_block', [s.shinring(side, z, o, 3.4, (0, 359), 40) for z, o in ((.252, .011), (.240, .019), (.146, .022), (.134, .013))], s.m, .008, sharp=20); Z = s.shinS(side, top + .02, .14, .016, 3.4); pane('shin_key', Z, [(62, top + .012), (118, top + .012), (106, .170), (74, .170)], .017, .011, s.m, sub=4, flat=.2)
-            shell('foot_block', [cross(d1 - .165, .018, .045), cross(d1 - .062, .017, .0165)], s.m, .006, closed=False, sharp=24); R = [cross(d1 - .088, .014, .0165), cross(d1 - .078, .024, .0165), cross(d1 - .016, .021, .0165)]; e = s.toe(R[2]); R += [[p.lerp(e, k) + D * d for p in R[2]] for k, d in ((.20, .024), (.42, .036), (.95, .038))]; shell('toe_block', R, s.m, .006, closed=False, sharp=20)
+            top = s.z(.335, .325); s.bootskin(side, top + .02); cross, D, S_, d0, d1 = s.foot(side); s.D_ = D; shell('shin_block', [s.shinring(side, z, o, 2.8, (0, 351), 40) for z, o in ((top + .026, .012), (top + .012, .024), (.160, .019), (.146, .010))], s.m, .008, sharp=28); tube('leather_roll', s.shinring(side, top + .034, .013, 2.3, (0, 351), 32), .011, 'darkhide', 8)
+            R = [cross(d1 - .100, .012, .0165), cross(d1 - .088, .020, .0165), cross(d1 - .024, .018, .0165)]; e = s.toe(R[2]); R += [[p.lerp(e, k) + D * d for p in R[2]] for k, d in ((.10, .022), (.32, .036), (.95, .040))]; shell('toe_block', R, s.m, .006, closed=False, sharp=28)
 
 class Dawnmetal(Top):
     """Poured, not built. Long unbroken plates taper to points, and one arc runs from the helmet through the shoulders into the chest."""
