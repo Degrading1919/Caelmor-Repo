@@ -125,7 +125,7 @@ class Iron:
 
 SETS = dict(iron=Iron); PIECES = ('helmet', 'torso', 'gloves', 'legs', 'boots')
 kit.VIEWS.update(wfront=(0, -1, 0), wside=(-1, 0, 0), wback=(0, -1, 0), wthree=(-.62, -.74, .26), wgame=(-.25, -.81, .53))
-if __name__ == '__main__':   # -- out  families  sexes  ppm  views  samples  pieces(1/0)  [blend]
+def run():   # -- out  families  sexes  ppm  views  samples  pieces(1/0)  [blend]
     import traceback
     A = sys.argv[sys.argv.index('--') + 1:]; reset(); every = []; alone = []
     for sex in A[2].split(','):
@@ -153,3 +153,4 @@ if __name__ == '__main__':   # -- out  families  sexes  ppm  views  samples  pie
         for c in every: bpy.data.collections.remove(c)     # never store the body meshes
         for o in [o for o in bpy.data.objects if o.name.startswith(('mannequin', 'body', 'Armature'))]: bpy.data.objects.remove(o)
         bpy.data.orphans_purge(do_recursive=True); save(os.path.abspath(A[7]))
+if __name__ == '__main__': run()
