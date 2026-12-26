@@ -46,7 +46,9 @@ other bone and the length are unchanged. The original clip and the live game are
 - Steel (67360e5) and Serpent (bc22f58): gauntlets, bracers and hands stay outside vest, belt and buckle in the close views, both bodies.
 - No stretching, and crossings are the same within 5 points (Steel) or equal (Serpent), so the shoulders did not get worse.
 - The right arm was checked too: it passes beside the body, not through it.
-- Not judged: the clip playing at full speed; these are stills. For the live game it needs approval and the same change in the game's own clip.
+- Smoothness at 60 frames a second (`smooth`), every frame from 2.2 to 2.58 s also viewed: the hand peaks at 3.2 m/s against 2.7 on the male and 2.7 against 2.3
+  on the female. The largest change of speed between two frames is 1.4 against 1.6 m/s on the male and .91 against .88 on the female, so the copy adds no jolt.
+- Reviewed: passes from stills (`benchmarks/review/CASTING_CLIP.md`). No person has watched it play yet. For the live game it needs approval and the same change in the game's own clip.
 
 ## Painted Steel, final torso and ring mail (67360e5)
 
