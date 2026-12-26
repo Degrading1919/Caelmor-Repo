@@ -118,16 +118,26 @@ def knees(it, b, f):
 
 def feet(b):
     it = new(b, 'Boots', 'feet'); f = (1., .94)[b.k]; ank, J = b.J['LeftFoot'], b.J['LeftLeg']; dn = (ank - J).normalized(); L = (ank - J).length; FT, TO = {'LeftFoot': 1}, {'LeftToeBase': 1}; top = Z(b, .176, .174)
-    F, Q, hq, arch0 = shoe(it, b, MAIL, ('#100d0b', '#241b14', '#3a2b1f', '#5a4532'), top, finish=True, snug=.004, grow=.0105); D, d0, d1 = F.D, F.d0, F.d1; toe = d1 - .078 * f; mid = toe - .056 * f; kd = line((d0 + .09, .004), (d0 + .15, .010), (d1 - .03, .008), (d1 + .012, .003))
+    F, Q, hq, arch0 = shoe(it, b, MAIL, ('#100d0b', '#241b14', '#3a2b1f', '#5a4532'), top, finish=True, snug=.004, grow=.0105, nose=True); D, d0, d1 = F.D, F.d0, F.d1; toe = d1 - .078 * f; mid = toe - .056 * f; kd = line((d0 + .09, .004), (d0 + .15, .010), (d1 - .03, .008), (d1 + .012, .003))
     def arch(a, d, o=0.): p = arch0(a, d, o + .0085); p.z = max(p.z, .0172) + kd(d) * max(0, 1 - abs(a) / 26); return p
     vee = lambda c, k: (lambda s: c - k * abs(2 * s - 1) ** 1.2); C = (.10, .20, .30, .40, .46, .5, .54, .60, .70, .80, .90)
-    plate(it, arch, -118, 118, toe - .014, d1 + .0075, cols=C, rows=(.22, .44, .62, .78, .90), off=0., rim='', edges='lr', bevel='', bind=TO, name='toe', lip=.012, smooth=54); nose = [arch(a, d1 + .0075) for a in [-118 + 236 * c for c in (0,) + C + (1,)]]; it.put(nose, [list(range(13))], 'metal', TO, lambda p: D, True, tone=[.04], closed=False, name='toe', smooth=54)
-    plate(it, arch, -118, 118, mid - .014, vee(toe + .018, .018), cols=C, rows=(.5,), off=lambda s, t: .003 + .003 * t, rim='', bevel='b', edges='blr', bind=FT, name='lame', inside=True, **PL)
-    plate(it, arch, -116, 116, d0 + .102 * f, vee(mid + .016, .018), cols=C, rows=(.5,), off=lambda s, t: .0065 + .003 * t, rim='', bevel='tb', edges='tblr', bind=FT, name='lame', inside=True, **PL)
+    plate(it, arch, -118, 118, toe - .014, d1 + .010, cols=C, rows=(.20, .40, .58, .74, .86, .95), off=lambda s, t: -.0065 * (1 - soft(t / .34)), rim='', edges='lr', bevel='', bind=TO, name='toe', lip=.012, smooth=54); nose = [arch(a, d1 + .010) for a in [-118 + 236 * c for c in (0,) + C + (1,)]]; it.put(nose, [list(range(13))], 'metal', TO, lambda p: D, True, tone=[.04], closed=False, name='toe', smooth=54)
+    plate(it, arch, -118, 118, mid - .014, vee(toe + .018, .018), cols=C, rows=(.5,), off=lambda s, t: .0058 + .0025 * t, rim='', bevel='b', edges='blr', bind=FT, name='lame', inside=True, **PL)
+    plate(it, arch, -116, 116, d0 + .102 * f, vee(mid + .016, .018), cols=C, rows=(.5,), off=lambda s, t: .0122 + .0025 * t, rim='', bevel='tb', edges='tblr', bind=FT, name='lame', inside=True, **PL)
     zt = Z(b, .100, .096); hl = lambda s: hq(zt - .034 * abs(2 * s - 1) ** 1.6)      # heel plate, forward to the instep plates
     plate(it, Q, line((0, 96), (1, 62)), line((0, 264), (1, 298)), hl, hq(.012), cols=(.12, .25, .38, .5, .62, .75, .88), rows=(.4, .75), off=.0045, relief=lambda s, t: .005 * max(0, 1 - abs(s - .5) / .12), keep=True, rim='t', bevel='lr', edges='tlr', bind=FT, name='heel', lip=.014, rw=.0055, rise=.0024, smooth=40)
     N = Limb(b, ('LeftLeg', 'LeftFoot'), J, dn, (0, -1, 0), [(L - .10, .0165), (L - .06, .0175), (L - .03, .019)], second=(1, 0, 0), pick=lambda v: v.z > .085); N.keel = crease(20, .009); hz = lambda z: (J.z - z) / -dn.z
-    plate(it, N, 0, 360, line((0, hz(Z(b, .182, .180))), (.16, hz(Z(b, .160, .158))), (.5, hz(Z(b, .165, .163))), (.84, hz(Z(b, .160, .158))), (1, hz(Z(b, .182, .180)))), hz(Z(b, .118, .116)), cols=(.05, .11, .2, .3, .4, .5, .6, .7, .8, .89, .95), rows=(), off=lambda s, t: .003 + .010 * t, rim='', bevel='tb', edges='tb', bind={'LeftLeg': 1}, name='ankle', lip=.012, **PL); return it
+    plate(it, N, 0, 360, line((0, hz(Z(b, .182, .180))), (.16, hz(Z(b, .160, .158))), (.5, hz(Z(b, .165, .163))), (.84, hz(Z(b, .160, .158))), (1, hz(Z(b, .182, .180)))), hz(Z(b, .118, .116)), cols=(.05, .11, .2, .3, .4, .5, .6, .7, .8, .89, .95), rows=(), off=lambda s, t: .003 + .010 * t, rim='', bevel='tb', edges='tb', bind={'LeftLeg': 1}, name='ankle', lip=.012, **PL)
+    # the mail shoe moves with the foot up to the heel plate's top edge, then blends into the shin; mail that a plate always covers is left out
+    for p in it.parts:
+        if p['name'] == 'sole': p.setdefault('over', {}).update({i: {('Left' if v.x > 0 else 'Right') + 'Foot': 1} for i, v in enumerate(p['v']) if Vector((abs(v.x), v.y, v.z)).dot(D) < d0 + .10})
+        if p['role'] != 'wrap' or p['name'] not in ('toe', 'vamp', 'quarter'): continue
+        LR = 'Left' if sum(v.x for v in p['v']) > 0 else 'Right'; w = lambda v: soft((v.z - zt - .008) / (top - zt - .010))
+        if p['name'] == 'quarter': p.setdefault('over', {}).update({i: {LR + 'Foot': 1 - w(v), LR + 'Leg': w(v)} if 0 < w(v) < 1 else {LR + ('Leg' if w(v) else 'Foot'): 1} for i, v in enumerate(p['v'])})
+        far = lambda v: Vector((abs(v.x), v.y, v.z)).dot(D); back = lambda v: v.z < zt - .030 and far(v) < d0 + .030
+        hid = lambda q: p['name'] == 'toe' or (p['name'] == 'vamp' and all(far(p['v'][x]) > d0 + .125 * f for x in q)) or (p['name'] == 'quarter' and all(back(p['v'][x]) for x in q))
+        keep = [i for i, q in enumerate(p['f']) if not hid(q)]; p['tone'] = [p['tone'][i] for i in keep]; p['f'] = [p['f'][i] for i in keep]
+    it.parts = [p for p in it.parts if p['f']]; return it
 
 def head(b):
     it = new(b, 'Helmet', 'head'); H = Head(b, .010); f = (1., .95)[b.k]; HD = {'Head': 1}; q = lambda m, f_: Z(b, m, f_); ap = q(1.752, 1.712); eye = q(1.590, 1.550); chin = q(1.480, 1.432); rx, rf, rb, cy = H.rx, H.ry, H.ry, H.cy; top = H.top
@@ -144,9 +154,9 @@ def head(b):
     plate(it, S, line((0, 54), (.6, 46), (1, 36)), line((0, 112), (1, 104)), curve((0, slit(.70) + .000), (.45, eye + .026), (1, eye + .012)), curve((0, chin + .036), (.5, chin + .022), (1, chin + .036)), cols=(.25, .5, .75), rows=(.35, .62, .82), off=lambda s, t: .0030 + .016 * soft((t - .62) / .38) * soft((s - .12) / .4), rim='', bevel='tbr', edges='tblr', bind=HD, name='cheek', lip=.02, **PL)
     c = S(88, eye + .030, .0035); disc(it, c, (c - Vector((0, cy, c.z))).normalized(), .019 * f, dish=.004, rim=.005, bind=HD, name='boss', n=12)
     plate(it, S, 180, 98, lambda s: bz(180 - 82 * s) + .012, curve((0, chin + (.026, .010)[b.k]), (.45, chin + (.029, .014)[b.k]), (1, chin + .038)), cols=(.10, .25, .45, .65, .85), rows=(.3, .55, .8), off=lambda s, t: .0055 + .034 * f * soft((t - .30) / .70) ** 1.1, rim='', bevel='tbr', edges='tbr', bind=HD, center=True, name='neck_guard', lip=.03, **PL)
-    z1, z0 = chin + .070, q(1.452, 1.398); wn = (.088, .076)[b.k]; N = Hull([(z0, wn, .068 * f, .098 * f, 2.1), (chin, wn * .96, .074 * f, .094 * f, 2.1)])
+    z1, z0 = chin + .070, q(1.452, 1.398); wn = (.088, .076)[b.k]; N = Hull([(z0, wn * 1.06, .068 * f, (.114, .104)[b.k], 2.1), (chin, wn, .074 * f, (.108, .098)[b.k], 2.1)])
     zi = chin + .030; drape = lambda a, z, o=0.: N(a, z, o).lerp(S(a, z, o - .0065), soft((z - chin + .004) / (zi - chin + .004)))
-    plate(it, drape, 0, 180, z1, z0, cols=(.08, .18, .30, .42, .55, .68, .84), rows=(.27, .44, .58, .76), off=0., rim='', edges='', bind=lambda v: (lambda w: {'Head': w, 'Neck': 1 - w} if w > 0 else {'Neck': 1})(clamp((v.z - chin + .01) / .04)), center=True, role='wrap', ramp=MAIL, name='aventail', smooth=60)
+    plate(it, drape, 0, 180, z1, curve((0, z0), (.32, z0 + .006), (.52, mix(z0, chin, .8)), (.70, chin + (.020, .005)[b.k]), (1, chin + (.022, .007)[b.k])), cols=(.08, .18, .30, .42, .55, .68, .84), rows=(.27, .44, .58, .76), off=0., rim='', bevel='b', edges='b', th=.005, lip=.01, bind=lambda v: (lambda w: {'Head': w, 'Neck': 1 - w} if w > 0 else {'Neck': 1})(clamp((v.z - chin + .01) / .04)), center=True, role='wrap', ramp=MAIL, name='aventail', smooth=60)
     return it
 
 A.SETS['steel'] = dict(torso=torso, hands=hands, legs=legs, feet=feet, head=head)

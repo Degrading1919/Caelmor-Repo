@@ -4,21 +4,21 @@
   "name": "Steel Boots",
   "category": "feet",
   "family": "steel",
-  "tris": 2888,
+  "tris": 2610,
   "budget": 9000,
-  "gpu_verts": 2642,
+  "gpu_verts": 2431,
   "zones": 2,
   "draw_calls": 1,
   "open_edges": 0,
   "sliver_tris": 0,
   "size": [
    0.569,
-   0.31,
+   0.308,
    0.177
   ],
   "min": [
    -0.284,
-   -0.158,
+   -0.156,
    -0.002
   ],
   "max": [
@@ -30,32 +30,32 @@
   "set": "steel_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 178336
+  "glb_bytes": 164904
  },
  "steel_feet_male": {
   "id": "steel_feet_male",
   "name": "Steel Boots",
   "category": "feet",
   "family": "steel",
-  "tris": 2888,
+  "tris": 2634,
   "budget": 9000,
-  "gpu_verts": 2649,
+  "gpu_verts": 2456,
   "zones": 2,
   "draw_calls": 1,
   "open_edges": 0,
-  "sliver_tris": 0,
+  "sliver_tris": 2,
   "size": [
-   0.573,
-   0.317,
+   0.578,
+   0.315,
    0.181
   ],
   "min": [
-   -0.286,
-   -0.177,
+   -0.289,
+   -0.174,
    -0.002
   ],
   "max": [
-   0.286,
+   0.289,
    0.141,
    0.179
   ],
@@ -63,7 +63,7 @@
   "set": "steel_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 179020
+  "glb_bytes": 166680
  },
  "steel_hands_female": {
   "id": "steel_hands_female",
@@ -136,9 +136,9 @@
   "name": "Steel Helmet",
   "category": "head",
   "family": "steel",
-  "tris": 2048,
+  "tris": 2144,
   "budget": 9000,
-  "gpu_verts": 1926,
+  "gpu_verts": 2004,
   "zones": 3,
   "draw_calls": 1,
   "open_edges": 0,
@@ -162,16 +162,16 @@
   "set": "steel_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 83252
+  "glb_bytes": 86708
  },
  "steel_head_male": {
   "id": "steel_head_male",
   "name": "Steel Helmet",
   "category": "head",
   "family": "steel",
-  "tris": 2048,
+  "tris": 2144,
   "budget": 9000,
-  "gpu_verts": 1943,
+  "gpu_verts": 2028,
   "zones": 3,
   "draw_calls": 1,
   "open_edges": 0,
@@ -179,12 +179,12 @@
   "size": [
    0.226,
    0.287,
-   0.3
+   0.299
   ],
   "min": [
    -0.113,
    -0.146,
-   1.452
+   1.453
   ],
   "max": [
    0.113,
@@ -195,7 +195,7 @@
   "set": "steel_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 83820
+  "glb_bytes": 87492
  },
  "steel_legs_female": {
   "id": "steel_legs_female",
@@ -328,5 +328,335 @@
   "painted_later": [],
   "concept": "",
   "glb_bytes": 259644
+ },
+ "stillwaterserpent_feet_female": {
+  "id": "stillwaterserpent_feet_female",
+  "name": "Stillwater Serpent Boots",
+  "category": "feet",
+  "family": "steel",
+  "tris": 3330,
+  "budget": 12000,
+  "gpu_verts": 2568,
+  "zones": 1,
+  "draw_calls": 1,
+  "open_edges": 0,
+  "sliver_tris": 0,
+  "size": [
+   0.558,
+   0.308,
+   0.478
+  ],
+  "min": [
+   -0.279,
+   -0.157,
+   -0.002
+  ],
+  "max": [
+   0.279,
+   0.152,
+   0.476
+  ],
+  "anchors": {},
+  "set": "stillwaterserpent_armour",
+  "painted_later": [],
+  "concept": "",
+  "glb_bytes": 176892
+ },
+ "stillwaterserpent_feet_male": {
+  "id": "stillwaterserpent_feet_male",
+  "name": "Stillwater Serpent Boots",
+  "category": "feet",
+  "family": "steel",
+  "tris": 3330,
+  "budget": 12000,
+  "gpu_verts": 2568,
+  "zones": 1,
+  "draw_calls": 1,
+  "open_edges": 0,
+  "sliver_tris": 0,
+  "size": [
+   0.556,
+   0.322,
+   0.468
+  ],
+  "min": [
+   -0.278,
+   -0.175,
+   -0.002
+  ],
+  "max": [
+   0.278,
+   0.147,
+   0.466
+  ],
+  "anchors": {},
+  "set": "stillwaterserpent_armour",
+  "painted_later": [],
+  "concept": "",
+  "glb_bytes": 177128
+ },
+ "stillwaterserpent_hands_female": {
+  "id": "stillwaterserpent_hands_female",
+  "name": "Stillwater Serpent Bracers",
+  "category": "hands",
+  "family": "steel",
+  "tris": 3774,
+  "budget": 12000,
+  "gpu_verts": 3187,
+  "zones": 1,
+  "draw_calls": 1,
+  "open_edges": 0,
+  "sliver_tris": 0,
+  "size": [
+   0.804,
+   0.218,
+   0.418
+  ],
+  "min": [
+   -0.402,
+   -0.097,
+   0.745
+  ],
+  "max": [
+   0.402,
+   0.12,
+   1.163
+  ],
+  "anchors": {},
+  "set": "stillwaterserpent_armour",
+  "painted_later": [],
+  "concept": "",
+  "glb_bytes": 214220
+ },
+ "stillwaterserpent_hands_male": {
+  "id": "stillwaterserpent_hands_male",
+  "name": "Stillwater Serpent Bracers",
+  "category": "hands",
+  "family": "steel",
+  "tris": 3776,
+  "budget": 12000,
+  "gpu_verts": 3045,
+  "zones": 1,
+  "draw_calls": 1,
+  "open_edges": 0,
+  "sliver_tris": 0,
+  "size": [
+   0.908,
+   0.221,
+   0.448
+  ],
+  "min": [
+   -0.454,
+   -0.095,
+   0.731
+  ],
+  "max": [
+   0.454,
+   0.126,
+   1.178
+  ],
+  "anchors": {},
+  "set": "stillwaterserpent_armour",
+  "painted_later": [],
+  "concept": "",
+  "glb_bytes": 206520
+ },
+ "stillwaterserpent_head_female": {
+  "id": "stillwaterserpent_head_female",
+  "name": "Stillwater Serpent Hood",
+  "category": "head",
+  "family": "steel",
+  "tris": 944,
+  "budget": 12000,
+  "gpu_verts": 656,
+  "zones": 1,
+  "draw_calls": 1,
+  "open_edges": 0,
+  "sliver_tris": 0,
+  "size": [
+   0.287,
+   0.259,
+   0.291
+  ],
+  "min": [
+   -0.143,
+   -0.133,
+   1.416
+  ],
+  "max": [
+   0.144,
+   0.126,
+   1.707
+  ],
+  "anchors": {},
+  "set": "stillwaterserpent_armour",
+  "painted_later": [],
+  "concept": "",
+  "glb_bytes": 30908
+ },
+ "stillwaterserpent_head_male": {
+  "id": "stillwaterserpent_head_male",
+  "name": "Stillwater Serpent Hood",
+  "category": "head",
+  "family": "steel",
+  "tris": 944,
+  "budget": 12000,
+  "gpu_verts": 656,
+  "zones": 1,
+  "draw_calls": 1,
+  "open_edges": 0,
+  "sliver_tris": 0,
+  "size": [
+   0.302,
+   0.271,
+   0.295
+  ],
+  "min": [
+   -0.151,
+   -0.117,
+   1.452
+  ],
+  "max": [
+   0.151,
+   0.155,
+   1.747
+  ],
+  "anchors": {},
+  "set": "stillwaterserpent_armour",
+  "painted_later": [],
+  "concept": "",
+  "glb_bytes": 30904
+ },
+ "stillwaterserpent_legs_female": {
+  "id": "stillwaterserpent_legs_female",
+  "name": "Stillwater Serpent Leg Armor",
+  "category": "legs",
+  "family": "steel",
+  "tris": 3892,
+  "budget": 12000,
+  "gpu_verts": 3384,
+  "zones": 1,
+  "draw_calls": 1,
+  "open_edges": 0,
+  "sliver_tris": 0,
+  "size": [
+   0.503,
+   0.338,
+   0.988
+  ],
+  "min": [
+   -0.251,
+   -0.146,
+   0.112
+  ],
+  "max": [
+   0.251,
+   0.192,
+   1.1
+  ],
+  "anchors": {},
+  "set": "stillwaterserpent_armour",
+  "painted_later": [],
+  "concept": "",
+  "glb_bytes": 226748
+ },
+ "stillwaterserpent_legs_male": {
+  "id": "stillwaterserpent_legs_male",
+  "name": "Stillwater Serpent Leg Armor",
+  "category": "legs",
+  "family": "steel",
+  "tris": 3892,
+  "budget": 12000,
+  "gpu_verts": 3383,
+  "zones": 1,
+  "draw_calls": 1,
+  "open_edges": 0,
+  "sliver_tris": 0,
+  "size": [
+   0.501,
+   0.356,
+   0.936
+  ],
+  "min": [
+   -0.25,
+   -0.157,
+   0.115
+  ],
+  "max": [
+   0.25,
+   0.2,
+   1.051
+  ],
+  "anchors": {},
+  "set": "stillwaterserpent_armour",
+  "painted_later": [],
+  "concept": "",
+  "glb_bytes": 226980
+ },
+ "stillwaterserpent_torso_female": {
+  "id": "stillwaterserpent_torso_female",
+  "name": "Stillwater Serpent Body Armor",
+  "category": "torso",
+  "family": "steel",
+  "tris": 6634,
+  "budget": 12000,
+  "gpu_verts": 6175,
+  "zones": 2,
+  "draw_calls": 1,
+  "open_edges": 0,
+  "sliver_tris": 0,
+  "size": [
+   0.71,
+   0.306,
+   0.508
+  ],
+  "min": [
+   -0.355,
+   -0.16,
+   0.947
+  ],
+  "max": [
+   0.355,
+   0.146,
+   1.456
+  ],
+  "anchors": {},
+  "set": "stillwaterserpent_armour",
+  "painted_later": [],
+  "concept": "",
+  "glb_bytes": 398716
+ },
+ "stillwaterserpent_torso_male": {
+  "id": "stillwaterserpent_torso_male",
+  "name": "Stillwater Serpent Body Armor",
+  "category": "torso",
+  "family": "steel",
+  "tris": 6756,
+  "budget": 12000,
+  "gpu_verts": 6183,
+  "zones": 2,
+  "draw_calls": 1,
+  "open_edges": 0,
+  "sliver_tris": 0,
+  "size": [
+   0.851,
+   0.366,
+   0.612
+  ],
+  "min": [
+   -0.426,
+   -0.158,
+   0.913
+  ],
+  "max": [
+   0.426,
+   0.209,
+   1.525
+  ],
+  "anchors": {},
+  "set": "stillwaterserpent_armour",
+  "painted_later": [],
+  "concept": "",
+  "glb_bytes": 400132
  }
 }

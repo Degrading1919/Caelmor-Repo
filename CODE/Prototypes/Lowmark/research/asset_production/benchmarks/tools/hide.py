@@ -79,16 +79,16 @@ def strip(it, S, a0, a1, z0, z1, w, ramp, bind, name='reed', off=.012, n=9, both
     f = (lambda s: mix(z0, z1, s)) if not callable(z0) else z0; inner = tuple(i / (n - 1) for i in range(1, n - 1))
     return plate(it, S, a0, a1, lambda s: f(s) + w / 2, lambda s: f(s) - w / 2, cols=inner, rows=(.5,), off=off if callable(off) else (lambda s, t: off), relief=lambda s, t: .0012, rim='', bevel='tb', edges=k.pop('edges', 'tblr'), lip=0, th=th, bind=bind, role='wrap', ramp=ramp, both=both, name=name, smooth=50, **k)
 
-def shoe(it, b, ramp, sole, top, smooth=58, finish=False, snug=.0085, grow=.005):
+def shoe(it, b, ramp, sole, top, smooth=58, finish=False, snug=.0085, grow=.005, nose=False):
     """A plain leather boot foot: rounded toe, a vamp laid over the toe part, a quarter round the heel, a flat sole with a low heel. top: height where the shaft takes over."""
     F = Foot(it, b, ramp, b.cut['ankle'] + .055); D, W, d0, d1 = F.D, F.W, F.d0, F.d1; FT, TO = {'LeftFoot': 1}, {'LeftToeBase': 1}; f = (1., .94)[b.k]; H0 = .017
-    it.parts = [p for p in it.parts if p['name'] != 'boot']; end = d1 - .026; T = Limb(b, F.fb, U * .030, D, U, [(d, .0075) for d in (d0 + .07, d0 + .115, d0 + .16, d1 - .075, end)], second=W, half=.026, pick=lambda v: v.z < .13); cl = curve((0, 1), (.010, .95), (.020, .82), (.029, .62), (.034, .40))
+    it.parts = [p for p in it.parts if p['name'] != 'boot']; end = d1 - .026; T = Limb(b, F.fb, U * .030, D, U, [(d, .0075) for d in (d0 + .07, d0 + .115, d0 + .16, d1 - .075, end)], second=W, half=.026, pick=lambda v: v.z < .13); cl = curve((0, 1), (.010, .95), (.020, .82), (.029, .62), (.034, .40), *(((.0365, .05),) if nose else ())); tip = .0095 if nose else .007
     def arch(a, d, o=0.):
         h = min(d, end); p = T(clamp(a, -90, 90), h, o)
         if d > end: c = T(90, h).lerp(T(-90, h), .5); c = c - D * c.dot(D) + D * end; p = c + (p - c) * cl(d - end) + D * (d - end)
         e = clamp((abs(a) - 90) / 30); p.z = mix(p.z, H0 - .006, e); return p
     C = (.125, .25, .375, .5, .625, .75, .875); k = dict(role='wrap', ramp=ramp, smooth=smooth); toe = d1 - .078 * f
-    plate(it, arch, -120, 120, toe - .014, d1 + .007, cols=C, rows=(.25, .5, .7, .86), off=0., rim='', edges='', bind=TO, name='toe', **k); nose = [arch(a, d1 + .007) for a in [-120 + 240 * c for c in (0,) + C + (1,)]]; it.put(nose, [list(range(9))], 'wrap', TO, lambda p: D, True, ramp=ramp, closed=False, name='toe', smooth=smooth)
+    plate(it, arch, -120, 120, toe - .014, d1 + tip, cols=C, rows=(.25, .5, .7, .84, .95) if nose else (.25, .5, .7, .86), off=0., rim='', edges='', bind=TO, name='toe', **k); cap = [arch(a, d1 + tip) for a in [-120 + 240 * c for c in (0,) + C + (1,)]]; it.put(cap, [list(range(9))], 'wrap', TO, lambda p: D, True, ramp=ramp, closed=False, name='toe', smooth=smooth)
     plate(it, arch, -120, 120, d0 + .085, lambda s: toe + .012 - .016 * abs(2 * s - 1) ** 1.6, cols=C, rows=(.3, .6), off=lambda s, t: .0045 + .002 * t, rim='', bevel='b', edges='b', lip=.012, bind=FT, name='vamp', **k)
     N = Limb(b, ('LeftLeg', 'LeftFoot'), b.J['LeftFoot'] * 1., U, D, [(z - b.J['LeftFoot'].z, .0085 if z < .1 else snug) for z in (.030, .055, .080, .105, .135, max(.165, top))], second=W, half=.016, pick=lambda v: v.z > .012 and v.dot(D) < d0 + (.150 if v.z < .07 else .40)); hz = lambda z: z - b.J['LeftFoot'].z
     plate(it, N, 0, 360, hz(top), lambda s: hz(mix(.075, H0 - .006, soft((1 - abs(2 * s - 1) - .17) / .16))), cols=(.07, .14, .21, .28, .36, .44, .5, .56, .64, .72, .79, .86, .93), rows=(.2, .4, .6, .8), off=.0, rim='', bevel='t' if finish else '', edges='t' if finish else '', lip=.015, bind='skin', name='quarter', **k)

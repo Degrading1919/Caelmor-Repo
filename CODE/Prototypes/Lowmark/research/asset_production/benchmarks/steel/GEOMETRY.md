@@ -1,18 +1,18 @@
 # Steel benchmark: untextured geometry
 
-26 December 2026. Second version, after the first independent review. Ready for the recheck. Not approved, and not in the game.
+26 December 2026. Third version. Torso, legs and hands passed the recheck of 97e43b6 and are unchanged since; feet and head are corrected and need a second look. Not approved, and not in the game.
 Built by [steel.py](steel.py) with [plate.py](../tools/plate.py). Models: `../glb/steel_<head|torso|hands|legs|feet>_<male|female>.glb`.
 Pictures: [grey views and black outlines](steel_geometry.jpg), [both rear plate lengths in hard poses](steel_rear_plate_lengths.jpg)
 (top half full length, bottom half 8 cm shorter; made before the last clearance changes at the hips).
 
 | Piece | Triangles, male / female | GPU vertices | Where they went |
 |---|---|---|---|
-| head | 2,048 / 2,048 | 1,943 / 1,927 | Round dome, brow, ridged face plate with cheek planes, neck guard and mail drape |
+| head | 2,144 / 2,144 | 2,029 / 2,007 | Round dome, brow, ridged face plate with cheek planes, neck guard and mail drape |
 | torso | 4,172 / 4,168 | 3,952 / 3,996 | Three domed shoulder plates a side with closed undersides, two-tier collar, V plates, shaped waist with side panels |
 | hands | 2,228 / 2,226 | 1,970 / 1,994 | One long shaped forearm plate, closed inside, a wide hand plate and a knuckle plate |
 | legs | 4,406 / 4,406 | 4,741 / 4,707 | Three plate rows a side, full rear, bordered navy panels, knee shields, shin and calf plates |
-| feet | 2,888 / 2,888 | 2,650 / 2,642 | A closed mail shoe with toe, two foot plates, heel plate and ankle collar over it |
-| Whole set | 15,742 / 15,736 | 15,256 / 15,266 | Prototype Steel: 5,743 / 5,679 triangles |
+| feet | 2,634 / 2,610 | 2,457 / 2,432 | A closed mail shoe with toe, two foot plates, heel plate and ankle collar over it |
+| Whole set | 15,584 / 15,554 | 15,149 / 15,136 | Prototype Steel: 5,743 / 5,679 triangles |
 
 One mesh and one material per piece. The colors are placeholders for the painted textures.
 
@@ -24,10 +24,12 @@ One mesh and one material per piece. The colors are placeholders for the painted
 - The first hip row and the rear plate flare at the hem, so the lower rows swing under them.
 - The bottom of the tail plate stands further out again. Set closer, the thigh came through it when a leg swung back.
 - The mail behind the plates is drawn in, and mail that can never be seen under the chest plate is removed.
+- The mail shoe follows the foot up to the top of the heel plate and only then blends into the shin. Mail always hidden by a boot plate is removed.
+- The helmet's mail widens at the neck and ends under the neck guard at the back, with a finished edge.
 - The extra triangles since the first version went into the closed boots, knuckles, waist and helmet.
 
 ## Motion test
-The character thread's test (`lab_suite.mjs test`), 44 movements and poses on each body, run on this build: no metal plate stretches in any of the 88 runs.
+The character thread's test (`lab_suite.mjs test`), 44 movements and poses on each body, run again on this version: no metal plate stretches in any of the 88 runs.
 Skin is found in six runs, 1 to 3 points each: 2 to 3 mm at the neck in five, 20 mm in the casting pose. The casting close-up shows no visible skin; the 2 to 3 mm ones were not looked at.
 
 Crossings counted by the test, first version of these changes against this build:
@@ -35,7 +37,7 @@ Crossings counted by the test, first version of these changes against this build
 - Right hip rows through the first row: from 18 movements to 15 on the male, and no longer in the female list. Close-ups of the sword swing show the rows staying in order, with thin edges still meeting.
 - Right hip rows or thigh parts through the rear plates: from 7 movements to 4 on the male, 6 to 3 on the female.
 
-Each body piece was also looked at worn alone on the bare body, both bodies: no torn edges, no open slots and no skin inside a boot. The helmet was not part of that check.
+Each body piece was also looked at worn alone on the bare body, both bodies: no torn edges, no open slots and no skin inside a boot. The helmet worn alone was checked for this version, standing, walking, running, drawing a bow and turning the head: no skin breaks through the mail.
 
 ## Known faults
 - Arm pulled right across the chest (casting, some swings): the mail sleeve still bulges over the chest plate, and the shoulder plate crosses it.
@@ -43,6 +45,7 @@ Each body piece was also looked at worn alone on the bare body, both bodies: no 
 - Casting, leg swung back: the thigh still touches the rear plates, up to 35 mm by the test's measure.
 - The waist plate can cross the chest plate by about 25 mm in 10 movements when the body leans.
 - Overhead: the lower two shoulder plates flip up beside the helmet.
-- Head bent fully down: the chin meets the collar in 3 movements on each body, 26 to 28 mm.
+- Head bent down: the face plate meets the collar in 3 to 4 movements, up to 28 mm. The helmet's mail also crosses the mail at the neck in up to 16 movements;
+  in the six moments looked at this was dark mail against dark mail and did not show.
 - The hammer and shield carry poses cut the armor. That is a pose fault, also present on the prototype.
 - Beards come through the closed face plate. Hiding them is Collin's decision.
