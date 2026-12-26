@@ -5,8 +5,10 @@
   "For approval: spear heads are 18% larger than the sheets so they read at game size.",
   "For approval: bows bend 2 cm or more deeper than the sheets so the resting string clears the wrist. The loosed string still grazes the male wrist.",
   "For approval: the Skirl shoulder fins swing a long way with the arm.",
-  "Ashsteel, Dawnmetal, Hollowglass, Deepwrought, Goat Leather and Ridge Wool are first passes. They were viewed in still frames taken from the game clips, not run as animation.",
-  "The shared female collar and the front hip plates were changed after the character thread tested the first eight sets, so chop and run need one more look.",
+  "To fix, Goat Leather: dark brown patches come through the coat over the seat in the run, largest on the female. Small ones show through the boots.",
+  "To fix, collar with the left arm raised: Copper female shows a skin patch and Mirewrought female a dark wedge. Iron shows blue undershirt on both bodies.",
+  "To fix, Dawnmetal: the top of the shin plate stands clear of a bent knee, and the pale chest piece folds up in the run.",
+  "To fix, Ridge Wool: in the bow draw the mantle stands up in stiff points and undershirt shows under the arm. The male has a small dark patch on the back in the chop.",
   "In a wide run stride the trousers can show at one or two narrow slits in the Homespun and Ridge Wool skirts.",
   "The undershirt edge under the armpit looks jagged in the bow draw on the plate sets. Low priority.",
   "Goat Leather quilting is left to the texture thread. The coat is modelled smooth.",
@@ -204,12 +206,12 @@
  },
  "copper_feet_female": {
   "state": "modelled",
-  "fit": "passed as a set",
+  "fit": "passed as a set; rerun in chop and run (7add017)",
   "still": "viewed"
  },
  "copper_feet_male": {
   "state": "modelled",
-  "fit": "passed as a set",
+  "fit": "passed as a set; rerun in chop and run (7add017)",
   "still": "viewed"
  },
  "copper_greatsword": {
@@ -219,12 +221,12 @@
  },
  "copper_hands_female": {
   "state": "modelled",
-  "fit": "passed as a set",
+  "fit": "passed as a set; rerun in chop and run (7add017)",
   "still": "viewed"
  },
  "copper_hands_male": {
   "state": "modelled",
-  "fit": "passed as a set",
+  "fit": "passed as a set; rerun in chop and run (7add017)",
   "still": "viewed"
  },
  "copper_hatchet": {
@@ -233,22 +235,22 @@
  },
  "copper_head_female": {
   "state": "modelled",
-  "fit": "passed as a set",
+  "fit": "passed as a set; rerun in chop and run (7add017)",
   "still": "viewed"
  },
  "copper_head_male": {
   "state": "modelled",
-  "fit": "passed as a set",
+  "fit": "passed as a set; rerun in chop and run (7add017)",
   "still": "viewed"
  },
  "copper_legs_female": {
   "state": "modelled",
-  "fit": "passed as a set; this export changed since, retest",
+  "fit": "passed as a set; rerun in chop and run (7add017)",
   "still": "viewed"
  },
  "copper_legs_male": {
   "state": "modelled",
-  "fit": "passed as a set; this export changed since, retest",
+  "fit": "passed as a set; rerun in chop and run (7add017)",
   "still": "viewed"
  },
  "copper_mace": {
@@ -280,12 +282,13 @@
  },
  "copper_torso_female": {
   "state": "modelled",
-  "fit": "passed as a set; this export changed since, retest",
-  "still": "viewed"
+  "fit": "passed as a set; rerun in chop and run (7add017)",
+  "still": "viewed",
+  "notes": "defect: skin patch at the collar in the chop wind-up"
  },
  "copper_torso_male": {
   "state": "modelled",
-  "fit": "passed as a set; this export changed since, retest",
+  "fit": "passed as a set; rerun in chop and run (7add017)",
   "still": "viewed"
  },
  "copper_warhammer": {
@@ -628,11 +631,11 @@
  },
  "iron_feet_female": {
   "state": "modelled",
-  "fit": "yes, in motion on this body (character thread)"
+  "fit": "passed as a set; rerun in chop and run (7add017)"
  },
  "iron_feet_male": {
   "state": "modelled",
-  "fit": "yes, in motion on this body (character thread)"
+  "fit": "passed as a set; rerun in chop and run (7add017)"
  },
  "iron_greatsword": {
   "match": "97%",
@@ -640,11 +643,11 @@
  },
  "iron_hands_female": {
   "state": "modelled",
-  "fit": "yes, in motion on this body (character thread)"
+  "fit": "passed as a set; rerun in chop and run (7add017)"
  },
  "iron_hands_male": {
   "state": "modelled",
-  "fit": "yes, in motion on this body (character thread)"
+  "fit": "passed as a set; rerun in chop and run (7add017)"
  },
  "iron_hatchet": {
   "match": "93%",
@@ -652,19 +655,19 @@
  },
  "iron_head_female": {
   "state": "modelled",
-  "fit": "yes, in motion on this body (character thread)"
+  "fit": "passed as a set; rerun in chop and run (7add017)"
  },
  "iron_head_male": {
   "state": "modelled",
-  "fit": "yes, in motion on this body (character thread)"
+  "fit": "passed as a set; rerun in chop and run (7add017)"
  },
  "iron_legs_female": {
   "state": "modelled",
-  "fit": "yes, in motion on this body (character thread)"
+  "fit": "passed as a set; rerun in chop and run (7add017)"
  },
  "iron_legs_male": {
   "state": "modelled",
-  "fit": "yes, in motion on this body (character thread)"
+  "fit": "passed as a set; rerun in chop and run (7add017)"
  },
  "iron_mace": {
   "match": "92%",
@@ -693,11 +696,13 @@
  },
  "iron_torso_female": {
   "state": "modelled",
-  "fit": "yes, in motion on this body (character thread)"
+  "fit": "passed as a set; rerun in chop and run (7add017)",
+  "notes": "defect: undershirt through the collar in the chop wind-up"
  },
  "iron_torso_male": {
   "state": "modelled",
-  "fit": "yes, in motion on this body (character thread)"
+  "fit": "passed as a set; rerun in chop and run (7add017)",
+  "notes": "defect: undershirt through the collar in the chop wind-up"
  },
  "iron_warhammer": {
   "match": "95%",
@@ -802,12 +807,12 @@
  },
  "skirl_feet_female": {
   "state": "modelled",
-  "fit": "passed as a set",
+  "fit": "passed as a set; rerun in chop and run (7add017)",
   "still": "viewed"
  },
  "skirl_feet_male": {
   "state": "modelled",
-  "fit": "passed as a set",
+  "fit": "passed as a set; rerun in chop and run (7add017)",
   "still": "viewed"
  },
  "skirl_greatsword": {
@@ -816,12 +821,12 @@
  },
  "skirl_hands_female": {
   "state": "modelled",
-  "fit": "passed as a set",
+  "fit": "passed as a set; rerun in chop and run (7add017)",
   "still": "viewed"
  },
  "skirl_hands_male": {
   "state": "modelled",
-  "fit": "passed as a set",
+  "fit": "passed as a set; rerun in chop and run (7add017)",
   "still": "viewed"
  },
  "skirl_hatchet": {
@@ -830,22 +835,22 @@
  },
  "skirl_head_female": {
   "state": "modelled",
-  "fit": "passed as a set",
+  "fit": "passed as a set; rerun in chop and run (7add017)",
   "still": "viewed"
  },
  "skirl_head_male": {
   "state": "modelled",
-  "fit": "passed as a set",
+  "fit": "passed as a set; rerun in chop and run (7add017)",
   "still": "viewed"
  },
  "skirl_legs_female": {
   "state": "modelled",
-  "fit": "passed as a set; this export changed since, retest",
+  "fit": "passed as a set; rerun in chop and run (7add017)",
   "still": "viewed"
  },
  "skirl_legs_male": {
   "state": "modelled",
-  "fit": "passed as a set; this export changed since, retest",
+  "fit": "passed as a set; rerun in chop and run (7add017)",
   "still": "viewed"
  },
  "skirl_mace": {
@@ -876,12 +881,12 @@
  },
  "skirl_torso_female": {
   "state": "modelled",
-  "fit": "passed as a set; this export changed since, retest",
+  "fit": "passed as a set; rerun in chop and run (7add017)",
   "still": "viewed"
  },
  "skirl_torso_male": {
   "state": "modelled",
-  "fit": "passed as a set; this export changed since, retest",
+  "fit": "passed as a set; rerun in chop and run (7add017)",
   "still": "viewed"
  },
  "skirl_warhammer": {
@@ -907,12 +912,12 @@
  },
  "steel_feet_female": {
   "state": "modelled",
-  "fit": "passed as a set",
+  "fit": "passed as a set; rerun in chop and run (7add017)",
   "still": "viewed"
  },
  "steel_feet_male": {
   "state": "modelled",
-  "fit": "passed as a set",
+  "fit": "passed as a set; rerun in chop and run (7add017)",
   "still": "viewed"
  },
  "steel_greatsword": {
@@ -922,12 +927,12 @@
  },
  "steel_hands_female": {
   "state": "modelled",
-  "fit": "passed as a set",
+  "fit": "passed as a set; rerun in chop and run (7add017)",
   "still": "viewed"
  },
  "steel_hands_male": {
   "state": "modelled",
-  "fit": "passed as a set",
+  "fit": "passed as a set; rerun in chop and run (7add017)",
   "still": "viewed"
  },
  "steel_hatchet": {
@@ -936,22 +941,22 @@
  },
  "steel_head_female": {
   "state": "modelled",
-  "fit": "passed as a set",
+  "fit": "passed as a set; rerun in chop and run (7add017)",
   "still": "viewed"
  },
  "steel_head_male": {
   "state": "modelled",
-  "fit": "passed as a set",
+  "fit": "passed as a set; rerun in chop and run (7add017)",
   "still": "viewed"
  },
  "steel_legs_female": {
   "state": "modelled",
-  "fit": "passed as a set; this export changed since, retest",
+  "fit": "passed as a set; rerun in chop and run (7add017)",
   "still": "viewed"
  },
  "steel_legs_male": {
   "state": "modelled",
-  "fit": "passed as a set; this export changed since, retest",
+  "fit": "passed as a set; rerun in chop and run (7add017)",
   "still": "viewed"
  },
  "steel_mace": {
@@ -981,12 +986,12 @@
  },
  "steel_torso_female": {
   "state": "modelled",
-  "fit": "passed as a set; this export changed since, retest",
+  "fit": "passed as a set; rerun in chop and run (7add017)",
   "still": "viewed"
  },
  "steel_torso_male": {
   "state": "modelled",
-  "fit": "passed as a set; this export changed since, retest",
+  "fit": "passed as a set; rerun in chop and run (7add017)",
   "still": "viewed"
  },
  "steel_warhammer": {
@@ -1082,585 +1087,562 @@
  "ashsteel_feet_female": {
   "state": "first pass",
   "still": "viewed",
-  "fit": "no"
+  "fit": "run in chop, block, bow draw, run and walk (7add017)"
  },
  "ashsteel_feet_male": {
   "state": "first pass",
   "still": "viewed",
-  "fit": "no"
+  "fit": "run in chop, block, bow draw, run and walk (7add017)"
  },
  "ashsteel_hands_female": {
   "state": "first pass",
   "still": "viewed",
-  "fit": "no"
+  "fit": "run in chop, block, bow draw, run and walk (7add017)"
  },
  "ashsteel_hands_male": {
   "state": "first pass",
   "still": "viewed",
-  "fit": "no"
+  "fit": "run in chop, block, bow draw, run and walk (7add017)"
  },
  "ashsteel_head_female": {
   "state": "first pass",
   "still": "viewed",
-  "fit": "no"
+  "fit": "run in chop, block, bow draw, run and walk (7add017)"
  },
  "ashsteel_head_male": {
   "state": "first pass",
   "still": "viewed",
-  "fit": "no"
+  "fit": "run in chop, block, bow draw, run and walk (7add017)"
  },
  "ashsteel_legs_female": {
   "state": "first pass",
   "still": "viewed",
-  "fit": "no"
+  "fit": "run in chop, block, bow draw, run and walk (7add017)"
  },
  "ashsteel_legs_male": {
   "state": "first pass",
   "still": "viewed",
-  "fit": "no"
+  "fit": "run in chop, block, bow draw, run and walk (7add017)"
  },
  "ashsteel_torso_female": {
   "state": "first pass",
   "still": "viewed",
-  "fit": "no"
+  "fit": "run in chop, block, bow draw, run and walk (7add017)"
  },
  "ashsteel_torso_male": {
   "state": "first pass",
   "still": "viewed",
-  "fit": "no"
+  "fit": "run in chop, block, bow draw, run and walk (7add017)"
  },
  "boarhide_feet_female": {
   "state": "modelled",
   "still": "viewed",
-  "fit": "passed as a set"
+  "fit": "passed as a set; rerun in chop and run (7add017)"
  },
  "boarhide_feet_male": {
   "state": "modelled",
   "still": "viewed",
-  "fit": "passed as a set"
+  "fit": "passed as a set; rerun in chop and run (7add017)"
  },
  "boarhide_hands_female": {
   "state": "modelled",
   "still": "viewed",
-  "fit": "passed as a set"
+  "fit": "passed as a set; rerun in chop and run (7add017)"
  },
  "boarhide_hands_male": {
   "state": "modelled",
   "still": "viewed",
-  "fit": "passed as a set"
+  "fit": "passed as a set; rerun in chop and run (7add017)"
  },
  "boarhide_head_female": {
   "state": "modelled",
   "still": "viewed",
-  "fit": "passed as a set"
+  "fit": "passed as a set; rerun in chop and run (7add017)"
  },
  "boarhide_head_male": {
   "state": "modelled",
   "still": "viewed",
-  "fit": "passed as a set"
+  "fit": "passed as a set; rerun in chop and run (7add017)"
  },
  "boarhide_legs_female": {
   "state": "modelled",
   "still": "viewed",
-  "fit": "passed as a set"
+  "fit": "passed as a set; rerun in chop and run (7add017)"
  },
  "boarhide_legs_male": {
   "state": "modelled",
   "still": "viewed",
-  "fit": "passed as a set"
+  "fit": "passed as a set; rerun in chop and run (7add017)"
  },
  "boarhide_torso_female": {
   "state": "modelled",
   "still": "viewed",
-  "fit": "passed as a set; this export changed since, retest"
+  "fit": "passed as a set; rerun in chop and run (7add017)"
  },
  "boarhide_torso_male": {
   "state": "modelled",
   "still": "viewed",
-  "fit": "passed as a set; this export changed since, retest"
+  "fit": "passed as a set; rerun in chop and run (7add017)"
  },
  "cinderbrand_feet_female": {
   "state": "modelled",
   "still": "viewed",
-  "fit": "passed as a set"
+  "fit": "passed as a set; rerun in chop and run (7add017)"
  },
  "cinderbrand_feet_male": {
   "state": "modelled",
   "still": "viewed",
-  "fit": "passed as a set"
+  "fit": "passed as a set; rerun in chop and run (7add017)"
  },
  "cinderbrand_hands_female": {
   "state": "modelled",
   "still": "viewed",
-  "fit": "passed as a set"
+  "fit": "passed as a set; rerun in chop and run (7add017)"
  },
  "cinderbrand_hands_male": {
   "state": "modelled",
   "still": "viewed",
-  "fit": "passed as a set"
+  "fit": "passed as a set; rerun in chop and run (7add017)"
  },
  "cinderbrand_head_female": {
   "state": "modelled",
   "still": "viewed",
-  "fit": "passed as a set"
+  "fit": "passed as a set; rerun in chop and run (7add017)"
  },
  "cinderbrand_head_male": {
   "state": "modelled",
   "still": "viewed",
-  "fit": "passed as a set"
+  "fit": "passed as a set; rerun in chop and run (7add017)"
  },
  "cinderbrand_legs_female": {
   "state": "modelled",
   "still": "viewed",
-  "fit": "passed as a set; this export changed since, retest"
+  "fit": "passed as a set; rerun in chop and run (7add017)"
  },
  "cinderbrand_legs_male": {
   "state": "modelled",
   "still": "viewed",
-  "fit": "passed as a set; this export changed since, retest"
+  "fit": "passed as a set; rerun in chop and run (7add017)"
  },
  "cinderbrand_torso_female": {
   "state": "modelled",
   "still": "viewed",
-  "fit": "passed as a set; this export changed since, retest"
+  "fit": "passed as a set; rerun in chop and run (7add017)"
  },
  "cinderbrand_torso_male": {
   "state": "modelled",
   "still": "viewed",
-  "fit": "passed as a set; this export changed since, retest"
+  "fit": "passed as a set; rerun in chop and run (7add017)"
  },
  "dawnmetal_feet_female": {
   "state": "first pass",
   "still": "viewed",
-  "fit": "no"
+  "fit": "run in chop, block, bow draw, run and walk (7add017)",
+  "notes": "defect: shin plate top stands clear of a bent knee"
  },
  "dawnmetal_feet_male": {
   "state": "first pass",
   "still": "viewed",
-  "fit": "no"
+  "fit": "run in chop, block, bow draw, run and walk (7add017)",
+  "notes": "defect: shin plate top stands clear of a bent knee"
  },
  "dawnmetal_hands_female": {
   "state": "first pass",
   "still": "viewed",
-  "fit": "no"
+  "fit": "run in chop, block, bow draw, run and walk (7add017)"
  },
  "dawnmetal_hands_male": {
   "state": "first pass",
   "still": "viewed",
-  "fit": "no"
+  "fit": "run in chop, block, bow draw, run and walk (7add017)"
  },
  "dawnmetal_head_female": {
   "state": "first pass",
   "still": "viewed",
-  "fit": "no"
+  "fit": "run in chop, block, bow draw, run and walk (7add017)"
  },
  "dawnmetal_head_male": {
   "state": "first pass",
   "still": "viewed",
-  "fit": "no"
+  "fit": "run in chop, block, bow draw, run and walk (7add017)"
  },
  "dawnmetal_legs_female": {
   "state": "first pass",
   "still": "viewed",
-  "fit": "no"
+  "fit": "run in chop, block, bow draw, run and walk (7add017)"
  },
  "dawnmetal_legs_male": {
   "state": "first pass",
   "still": "viewed",
-  "fit": "no"
+  "fit": "run in chop, block, bow draw, run and walk (7add017)"
  },
  "dawnmetal_torso_female": {
   "state": "first pass",
   "still": "viewed",
-  "fit": "no"
+  "fit": "run in chop, block, bow draw, run and walk (7add017)",
+  "notes": "defect: pale chest piece folds up in the run"
  },
  "dawnmetal_torso_male": {
   "state": "first pass",
   "still": "viewed",
-  "fit": "no"
+  "fit": "run in chop, block, bow draw, run and walk (7add017)",
+  "notes": "defect: pale chest piece folds up in the run"
  },
  "deepwrought_feet_female": {
   "state": "first pass",
   "still": "viewed",
-  "fit": "no"
+  "fit": "run in chop, block, bow draw, run and walk (7add017)"
  },
  "deepwrought_feet_male": {
   "state": "first pass",
   "still": "viewed",
-  "fit": "no"
+  "fit": "run in chop, block, bow draw, run and walk (7add017)"
  },
  "deepwrought_hands_female": {
   "state": "first pass",
   "still": "viewed",
-  "fit": "no"
+  "fit": "run in chop, block, bow draw, run and walk (7add017)"
  },
  "deepwrought_hands_male": {
   "state": "first pass",
   "still": "viewed",
-  "fit": "no"
+  "fit": "run in chop, block, bow draw, run and walk (7add017)"
  },
  "deepwrought_head_female": {
   "state": "first pass",
   "still": "viewed",
-  "fit": "no"
+  "fit": "run in chop, block, bow draw, run and walk (7add017)"
  },
  "deepwrought_head_male": {
   "state": "first pass",
   "still": "viewed",
-  "fit": "no"
+  "fit": "run in chop, block, bow draw, run and walk (7add017)"
  },
  "deepwrought_legs_female": {
   "state": "first pass",
   "still": "viewed",
-  "fit": "no"
+  "fit": "run in chop, block, bow draw, run and walk (7add017)"
  },
  "deepwrought_legs_male": {
   "state": "first pass",
   "still": "viewed",
-  "fit": "no"
+  "fit": "run in chop, block, bow draw, run and walk (7add017)"
  },
  "deepwrought_torso_female": {
   "state": "first pass",
   "still": "viewed",
-  "fit": "no"
+  "fit": "run in chop, block, bow draw, run and walk (7add017)"
  },
  "deepwrought_torso_male": {
   "state": "first pass",
   "still": "viewed",
-  "fit": "no"
+  "fit": "run in chop, block, bow draw, run and walk (7add017)"
  },
  "goatleather_feet_female": {
   "state": "first pass",
   "still": "viewed",
-  "fit": "no"
+  "fit": "run in chop, block, bow draw, run and walk (7add017)",
+  "notes": "defect: small patches through the boots in the run"
  },
  "goatleather_feet_male": {
   "state": "first pass",
   "still": "viewed",
-  "fit": "no"
+  "fit": "run in chop, block, bow draw, run and walk (7add017)",
+  "notes": "defect: small patches through the boots in the run"
  },
  "goatleather_hands_female": {
   "state": "first pass",
   "still": "viewed",
-  "fit": "no"
+  "fit": "run in chop, block, bow draw, run and walk (7add017)"
  },
  "goatleather_hands_male": {
   "state": "first pass",
   "still": "viewed",
-  "fit": "no"
+  "fit": "run in chop, block, bow draw, run and walk (7add017)"
  },
  "goatleather_head_female": {
   "state": "first pass",
   "still": "viewed",
-  "fit": "no"
+  "fit": "run in chop, block, bow draw, run and walk (7add017)"
  },
  "goatleather_head_male": {
   "state": "first pass",
   "still": "viewed",
-  "fit": "no"
+  "fit": "run in chop, block, bow draw, run and walk (7add017)"
  },
  "goatleather_legs_female": {
   "state": "first pass",
   "still": "viewed",
-  "fit": "no"
+  "fit": "run in chop, block, bow draw, run and walk (7add017)"
  },
  "goatleather_legs_male": {
   "state": "first pass",
   "still": "viewed",
-  "fit": "no"
+  "fit": "run in chop, block, bow draw, run and walk (7add017)"
  },
  "goatleather_torso_female": {
   "state": "first pass",
   "still": "viewed",
-  "fit": "no"
+  "fit": "run in chop, block, bow draw, run and walk (7add017)",
+  "notes": "defect: brown patches through the coat over the seat in the run"
  },
  "goatleather_torso_male": {
   "state": "first pass",
   "still": "viewed",
-  "fit": "no"
+  "fit": "run in chop, block, bow draw, run and walk (7add017)",
+  "notes": "defect: brown patches through the coat over the seat in the run"
  },
  "hollowglass_feet_female": {
   "state": "first pass",
   "still": "viewed",
-  "fit": "no"
+  "fit": "run in chop, block, bow draw, run and walk (7add017)"
  },
  "hollowglass_feet_male": {
   "state": "first pass",
   "still": "viewed",
-  "fit": "no"
+  "fit": "run in chop, block, bow draw, run and walk (7add017)"
  },
  "hollowglass_hands_female": {
   "state": "first pass",
   "still": "viewed",
-  "fit": "no"
+  "fit": "run in chop, block, bow draw, run and walk (7add017)"
  },
  "hollowglass_hands_male": {
   "state": "first pass",
   "still": "viewed",
-  "fit": "no"
+  "fit": "run in chop, block, bow draw, run and walk (7add017)"
  },
  "hollowglass_head_female": {
   "state": "first pass",
   "still": "viewed",
-  "fit": "no"
+  "fit": "run in chop, block, bow draw, run and walk (7add017)"
  },
  "hollowglass_head_male": {
   "state": "first pass",
   "still": "viewed",
-  "fit": "no"
+  "fit": "run in chop, block, bow draw, run and walk (7add017)"
  },
  "hollowglass_legs_female": {
   "state": "first pass",
   "still": "viewed",
-  "fit": "no"
+  "fit": "run in chop, block, bow draw, run and walk (7add017)"
  },
  "hollowglass_legs_male": {
   "state": "first pass",
   "still": "viewed",
-  "fit": "no"
+  "fit": "run in chop, block, bow draw, run and walk (7add017)"
  },
  "hollowglass_torso_female": {
   "state": "first pass",
   "still": "viewed",
-  "fit": "no"
+  "fit": "run in chop, block, bow draw, run and walk (7add017)"
  },
  "hollowglass_torso_male": {
   "state": "first pass",
   "still": "viewed",
-  "fit": "no"
+  "fit": "run in chop, block, bow draw, run and walk (7add017)"
  },
  "homespun_feet_female": {
   "state": "modelled",
   "still": "viewed",
-  "fit": "passed as a set"
+  "fit": "passed as a set; rerun in chop and run (7add017)"
  },
  "homespun_feet_male": {
   "state": "modelled",
   "still": "viewed",
-  "fit": "passed as a set"
+  "fit": "passed as a set; rerun in chop and run (7add017)"
  },
  "homespun_hands_female": {
   "state": "modelled",
   "still": "viewed",
-  "fit": "passed as a set"
+  "fit": "passed as a set; rerun in chop and run (7add017)"
  },
  "homespun_hands_male": {
   "state": "modelled",
   "still": "viewed",
-  "fit": "passed as a set"
+  "fit": "passed as a set; rerun in chop and run (7add017)"
  },
  "homespun_head_female": {
   "state": "modelled",
   "still": "viewed",
-  "fit": "passed as a set"
+  "fit": "passed as a set; rerun in chop and run (7add017)"
  },
  "homespun_head_male": {
   "state": "modelled",
   "still": "viewed",
-  "fit": "passed as a set"
+  "fit": "passed as a set; rerun in chop and run (7add017)"
  },
  "homespun_legs_female": {
   "state": "modelled",
   "still": "viewed",
-  "fit": "passed as a set"
+  "fit": "passed as a set; rerun in chop and run (7add017)"
  },
  "homespun_legs_male": {
   "state": "modelled",
   "still": "viewed",
-  "fit": "passed as a set"
+  "fit": "passed as a set; rerun in chop and run (7add017)"
  },
  "homespun_torso_female": {
   "state": "modelled",
   "still": "viewed",
-  "fit": "passed as a set; this export changed since, retest"
+  "fit": "passed as a set; rerun in chop and run (7add017)"
  },
  "homespun_torso_male": {
   "state": "modelled",
   "still": "viewed",
-  "fit": "passed as a set; this export changed since, retest"
+  "fit": "passed as a set; rerun in chop and run (7add017)"
  },
  "mirewrought_feet_female": {
   "state": "modelled",
   "still": "viewed",
-  "fit": "passed as a set"
+  "fit": "passed as a set; rerun in chop and run (7add017)"
  },
  "mirewrought_feet_male": {
   "state": "modelled",
   "still": "viewed",
-  "fit": "passed as a set"
+  "fit": "passed as a set; rerun in chop and run (7add017)"
  },
  "mirewrought_hands_female": {
   "state": "modelled",
   "still": "viewed",
-  "fit": "passed as a set"
+  "fit": "passed as a set; rerun in chop and run (7add017)"
  },
  "mirewrought_hands_male": {
   "state": "modelled",
   "still": "viewed",
-  "fit": "passed as a set"
+  "fit": "passed as a set; rerun in chop and run (7add017)"
  },
  "mirewrought_head_female": {
   "state": "modelled",
   "still": "viewed",
-  "fit": "passed as a set"
+  "fit": "passed as a set; rerun in chop and run (7add017)"
  },
  "mirewrought_head_male": {
   "state": "modelled",
   "still": "viewed",
-  "fit": "passed as a set"
+  "fit": "passed as a set; rerun in chop and run (7add017)"
  },
  "mirewrought_legs_female": {
   "state": "modelled",
   "still": "viewed",
-  "fit": "passed as a set; this export changed since, retest"
+  "fit": "passed as a set; rerun in chop and run (7add017)"
  },
  "mirewrought_legs_male": {
   "state": "modelled",
   "still": "viewed",
-  "fit": "passed as a set; this export changed since, retest"
+  "fit": "passed as a set; rerun in chop and run (7add017)"
  },
  "mirewrought_torso_female": {
   "state": "modelled",
   "still": "viewed",
-  "fit": "passed as a set; this export changed since, retest"
+  "fit": "passed as a set; rerun in chop and run (7add017)",
+  "notes": "defect: dark wedge at the collar in the chop wind-up"
  },
  "mirewrought_torso_male": {
   "state": "modelled",
   "still": "viewed",
-  "fit": "passed as a set; this export changed since, retest"
+  "fit": "passed as a set; rerun in chop and run (7add017)"
  },
  "ridgewool_feet_female": {
   "state": "first pass",
   "still": "viewed",
-  "fit": "no"
+  "fit": "run in chop, block, bow draw, run and walk (7add017)"
  },
  "ridgewool_feet_male": {
   "state": "first pass",
   "still": "viewed",
-  "fit": "no"
+  "fit": "run in chop, block, bow draw, run and walk (7add017)"
  },
  "ridgewool_hands_female": {
   "state": "first pass",
   "still": "viewed",
-  "fit": "no"
+  "fit": "run in chop, block, bow draw, run and walk (7add017)"
  },
  "ridgewool_hands_male": {
   "state": "first pass",
   "still": "viewed",
-  "fit": "no"
+  "fit": "run in chop, block, bow draw, run and walk (7add017)"
  },
  "ridgewool_head_female": {
   "state": "first pass",
   "still": "viewed",
-  "fit": "no"
+  "fit": "run in chop, block, bow draw, run and walk (7add017)"
  },
  "ridgewool_head_male": {
   "state": "first pass",
   "still": "viewed",
-  "fit": "no"
+  "fit": "run in chop, block, bow draw, run and walk (7add017)"
  },
  "ridgewool_legs_female": {
   "state": "first pass",
   "still": "viewed",
-  "fit": "no"
+  "fit": "run in chop, block, bow draw, run and walk (7add017)"
  },
  "ridgewool_legs_male": {
   "state": "first pass",
   "still": "viewed",
-  "fit": "no"
+  "fit": "run in chop, block, bow draw, run and walk (7add017)"
  },
  "ridgewool_torso_female": {
   "state": "first pass",
   "still": "viewed",
-  "fit": "no"
+  "fit": "run in chop, block, bow draw, run and walk (7add017)",
+  "notes": "defect: mantle stands in stiff points and undershirt shows in the bow draw"
  },
  "ridgewool_torso_male": {
   "state": "first pass",
   "still": "viewed",
-  "fit": "no"
+  "fit": "run in chop, block, bow draw, run and walk (7add017)",
+  "notes": "defect: mantle stands in stiff points and undershirt shows in the bow draw"
  },
  "stillsilver_feet_female": {
   "state": "modelled",
   "still": "viewed",
-  "fit": "passed as a set"
+  "fit": "passed as a set; rerun in chop and run (7add017)"
  },
  "stillsilver_feet_male": {
   "state": "modelled",
   "still": "viewed",
-  "fit": "passed as a set"
+  "fit": "passed as a set; rerun in chop and run (7add017)"
  },
  "stillsilver_hands_female": {
   "state": "modelled",
   "still": "viewed",
-  "fit": "passed as a set"
+  "fit": "passed as a set; rerun in chop and run (7add017)"
  },
  "stillsilver_hands_male": {
   "state": "modelled",
   "still": "viewed",
-  "fit": "passed as a set"
+  "fit": "passed as a set; rerun in chop and run (7add017)"
  },
  "stillsilver_head_female": {
   "state": "modelled",
   "still": "viewed",
-  "fit": "passed as a set"
+  "fit": "passed as a set; rerun in chop and run (7add017)"
  },
  "stillsilver_head_male": {
   "state": "modelled",
   "still": "viewed",
-  "fit": "passed as a set"
+  "fit": "passed as a set; rerun in chop and run (7add017)"
  },
  "stillsilver_legs_female": {
   "state": "modelled",
   "still": "viewed",
-  "fit": "passed as a set; this export changed since, retest"
+  "fit": "passed as a set; rerun in chop and run (7add017)"
  },
  "stillsilver_legs_male": {
   "state": "modelled",
   "still": "viewed",
-  "fit": "passed as a set; this export changed since, retest"
+  "fit": "passed as a set; rerun in chop and run (7add017)"
  },
  "stillsilver_torso_female": {
   "state": "modelled",
   "still": "viewed",
-  "fit": "passed as a set; this export changed since, retest"
+  "fit": "passed as a set; rerun in chop and run (7add017)"
  },
  "stillsilver_torso_male": {
   "state": "modelled",
   "still": "viewed",
-  "fit": "passed as a set; this export changed since, retest"
- },
- "_changed": {
-  "note": "Commit c91e2ac is the baseline. The collar, shirt neck and hip plate fixes changed these exports. Each one needs the chop and run again on its body. The Iron set and the base shirt last changed in c91e2ac, and no rerun is recorded for them.",
-  "files": [
-   "boarhide_torso_female",
-   "boarhide_torso_male",
-   "cinderbrand_legs_female",
-   "cinderbrand_legs_male",
-   "cinderbrand_torso_female",
-   "cinderbrand_torso_male",
-   "copper_legs_female",
-   "copper_legs_male",
-   "copper_torso_female",
-   "copper_torso_male",
-   "homespun_torso_female",
-   "homespun_torso_male",
-   "mirewrought_legs_female",
-   "mirewrought_legs_male",
-   "mirewrought_torso_female",
-   "mirewrought_torso_male",
-   "skirl_legs_female",
-   "skirl_legs_male",
-   "skirl_torso_female",
-   "skirl_torso_male",
-   "steel_legs_female",
-   "steel_legs_male",
-   "steel_torso_female",
-   "steel_torso_male",
-   "stillsilver_legs_female",
-   "stillsilver_legs_male",
-   "stillsilver_torso_female",
-   "stillsilver_torso_male",
-   "All pieces of Ashsteel, Dawnmetal, Hollowglass, Deepwrought, Goat Leather and Ridge Wool (new, never motion tested)"
-  ]
+  "fit": "passed as a set; rerun in chop and run (7add017)"
  }
 }
