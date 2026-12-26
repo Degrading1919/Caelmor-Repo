@@ -1,17 +1,17 @@
 # Stillwater Serpent benchmark: untextured geometry
 
-26 December 2026. Third version, after the second independent review (`../review/SERPENT_GEOMETRY_R2.md`). Waiting for its recheck. Not approved, and not in the game.
+26 December 2026. Fourth version, after the third independent review (`../review/SERPENT_GEOMETRY_R3.md`), which passed everything but two spots on the torso. Those are corrected here and wait for a recheck. Not approved, and not in the game.
 Built by [serpent.py](serpent.py) with [hide.py](../tools/hide.py). Models: `../glb/stillwaterserpent_<head|torso|hands|legs|feet>_<male|female>.glb`.
 Picture: [both bodies and black outlines](serpent_geometry.jpg). Brief: [02_STILLWATER_SERPENT.md](../briefs/02_STILLWATER_SERPENT.md).
 
 | Piece | Triangles, male / female | GPU vertices | Where they went |
 |---|---|---|---|
 | head | 944 / 944 | 656 / 656 | Pointed hood with a rolled pale edge, a dark lining and a wrapped seam at the back |
-| torso | 6,484 / 6,394 | 5,800 / 5,806 | Two rows of separate scales over a soft under-mantle, neck folds, wrapped vest, shirt and sleeves |
+| torso | 6,564 / 6,394 | 5,853 / 5,806 | Two rows of separate scales over a soft under-mantle, neck folds, wrapped vest, shirt and sleeves |
 | hands | 4,456 / 4,454 | 3,731 / 3,785 | Wrapped bracer with crossed flat straps, scale layers, glove and hand guard |
 | legs | 4,580 / 4,580 | 3,952 / 3,942 | Belt and buckle, wrapped skirt, side scale tiers, hanging straps, trousers with a finished cuff |
 | feet | 3,534 / 3,534 | 2,812 / 2,808 | Leather shoe with toe and vamp, sole, wrapped shaft with a flat strap and pale edges |
-| Whole set | 19,998 / 19,906 | 16,951 / 16,997 | |
+| Whole set | 20,078 / 19,906 | 17,004 / 16,997 | |
 
 One mesh and one material per piece. The colors are placeholders for the painted textures.
 
@@ -21,7 +21,14 @@ The brief estimated 10,500 to 14,100 triangles for the set. Torso, hands and fee
 - Hands: the crossed straps and scale layers are modeled.
 - Feet: the shoe, sole, wrapped shaft, strap and two rims are separate shapes.
 
-The second version (19,760 / 19,586 triangles) passed the movement and speed tests (`../../integration/BENCHMARK_TESTS.md`). This one is nearly the same size and has not been measured again.
+The second version (19,760 / 19,586 triangles) passed the movement and speed tests (`../../integration/BENCHMARK_TESTS.md`). So did the third (19,998 / 19,906). This one adds 80 triangles to the man's torso and has not been measured again.
+
+## Changes after the third review
+| Point | Change |
+|---|---|
+| Boots | The slit beside the toe is closed, on both bodies |
+| Man's front armhole | The pale panel has more columns there and the shirt stays behind it, so its edge is one curve |
+| Woman's back, run at 0.2 and 0.3 s | The vest lies up to 12 mm lower under the big middle scale and no longer comes through it. No other part changed, and the triangle count is the same |
 
 ## Changes after the second review
 | Point | Change |
@@ -60,9 +67,10 @@ Each piece was also looked at worn alone. The crouch was looked at from the fron
 
 ## Known faults
 - Layers still cross in many movements, by up to 35 mm: neighboring mantle scales, the vest at the belt and the side scales against the shirt.
-- In casting at 2.4 s the bracer cuts into the vest, which shows a pale fringe above the belt. The arm passes through the body there.
+- In casting at 2.4 s the bracer cuts into the vest, which shows a pale fringe above the belt. The animation causes it: a bare forearm enters the body at the same moment.
 - Run, from the front: the raised thigh parts the skirt, and the strap over it shows a cut edge at 0.1 s. The reviewer accepted this.
 - Some scale tips and strap edges are slightly uneven. Close-up only.
-- Small gap between the vamp and the toe on the sides of the shoe, seen from straight ahead.
+- Man, from behind: a ragged edge of dark shirt shows beside the vest at the back of the armhole. Moving the shirt further in let skin through in the run.
+- Man, from behind: a thin slit shows light between the heel and the side piece of the boot. The reviewer called it optional.
 - Worn without the belt, the man's vest hem shows two small notches at the back.
 - Not checked: the mantle at 96 px in gray.

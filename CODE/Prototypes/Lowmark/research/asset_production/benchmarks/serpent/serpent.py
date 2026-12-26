@@ -35,8 +35,8 @@ def torso(b):
         seg = [(a0, a1, ramp)] if i != 3 else [(a0, -96, BELLY), (-96, a1, HIDE)]      # the pale band comes round the back and narrows under the arm
         for s0, s1, rp in seg:
             if s1 - s0 < 25: continue
-            n = max(4, round((s1 - s0) / 20)); at = lambda s, s0=s0, s1=s1: mix(s0, s1, s); edge = False
-            plate(it, H, s0, s1, lambda s: T(at(s)), lambda s: L(at(s)), cols=tuple(q / n for q in range(1, n)), rows=(.2, .4, .6, .8), off=lambda s, t: .0025 + .0080 * t, relief=lambda s, t: .0012 * math.sin(math.pi * clamp(t)), keep=True, rim='b' if edge else '', bevel='' if edge else 'b', edges='b', th=.0065, lip=.012, rw=.007, rise=.0025, bind=calm(b), role='wrap', both=False, name='vest', smooth=64, **(pale() if edge else dict(ramp=rp)))
+            n = max(4, round((s1 - s0) / (14 if b.k == 0 and i == 0 else 20))); at = lambda s, s0=s0, s1=s1: mix(s0, s1, s); edge = False
+            plate(it, H, s0, s1, lambda s: T(at(s)), lambda s: L(at(s)), cols=tuple(q / n for q in range(1, n)), rows=(.2, .4, .6, .8), off=lambda s, t: .0025 + .0080 * t - .012 * b.k * soft((-math.cos(rad(at(s))) - .80) / .14) * soft((mix(T(at(s)), L(at(s)), t) - 1.225) / .025), relief=lambda s, t: .0012 * math.sin(math.pi * clamp(t)), keep=True, rim='b' if edge else '', bevel='' if edge else 'b', edges='b', th=.0065, lip=.012, rw=.007, rise=.0025, bind=calm(b), role='wrap', both=False, name='vest', smooth=64, **(pale() if edge else dict(ramp=rp)))
     plate(it, H, 0, 180, lambda s: hem + (.026 + .006 * math.cos(rad(s * 360))) * f, hem - .022, cols=(.12, .26, .38, .5, .62, .74, .88), rows=(.4, .7), off=lambda s, t: .0165 - .0165 * soft((t - .30) / .45), relief=lambda s, t: .002, rim='', bevel='t', edges='tb', lip=.012, th=.006, bind='skin', center=True, role='wrap', ramp=HIDE, name='waistband', smooth=60)      # a hide band above the belt
     for p in it.parts:
         if p['name'] == 'shirt': p['bind'] = calm(b)
@@ -52,7 +52,7 @@ def torso(b):
     d = (e - J).normalized(); cut = .32 * (e - J).length
     for p in it.parts:
         if p['name'] == 'shirt': g = lambda q: all((Vector((abs(p['v'][x].x), p['v'][x].y, p['v'][x].z)) - J).dot(d) > cut - .008 and abs(p['v'][x].x) > J.x - .05 for x in q); keep = [i for i, q in enumerate(p['f']) if not g(q)]; p['tone'] = [p['tone'][i] for i in keep]; p['f'] = [p['f'][i] for i in keep]
-    seam = weld(it, 'sleeve', 'shirt', J, d, cut); it.clear(A.covers(b, 'torso'), only=('shirt', 'sleeve')); zu = Z(b, 1.285, 1.245); under(it, 'shirt', H, hem - .09, zu, lambda a, z: hem + .03 < z < Z(b, 1.23, 1.19), share=.86, wide=1.5, reach=J_x + .014 * b.k); under(it, 'shirt', H, zu, Z(b, 1.40, 1.345), lambda a, z: z < Z(b, 1.33, 1.28), share=.86, wide=1.5, reach=J_x - (.035, .008)[b.k])
+    seam = weld(it, 'sleeve', 'shirt', J, d, cut); it.clear(A.covers(b, 'torso'), only=('shirt', 'sleeve')); zu = Z(b, 1.285, 1.245); under(it, 'shirt', H, hem - .09, zu, lambda a, z: hem + .03 < z < Z(b, 1.23, 1.19), share=.86, wide=1.5, reach=J_x + (.005, .014)[b.k]); under(it, 'shirt', H, zu, Z(b, 1.40, 1.345), lambda a, z: z < Z(b, 1.33, 1.28), share=.86, wide=1.5, reach=J_x - (.004, .008)[b.k])
     for p in it.parts:
         if p['name'] == 'shirt': keep = [i for i, q in enumerate(p['f']) if not all(p['v'][x].z < hem + .012 and abs(p['v'][x].x) < .21 for x in q)]; p['tone'] = [p['tone'][i] for i in keep]; p['f'] = [p['f'][i] for i in keep]
     for p in it.parts:          # the top of the shoulder sits a little lower, so it stays under the scales when the arm swings back
