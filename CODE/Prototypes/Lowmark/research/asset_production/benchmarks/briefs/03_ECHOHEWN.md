@@ -43,7 +43,7 @@ Nothing was modeled. Reuse from the toolset: shirt, body measuring, skin clearin
 - **Front:** pointed at 1.74 / 1.70, with a clean cream edge. Two short slots beside the center seam.
 - **Side:** crown leans back. The hood gathers at the neck and drops **inside** the collar.
 - **Back:** one long center seam with a flute each side, soft swell at the nape. The middle is quiet.
-- Lower drape follows neck and chest. Hair as in the Serpent brief: `compressed`, or hidden.
+- Lower drape follows neck and chest. Hair as in the Serpent brief: head hair hidden, beard kept, lining down to the hairline.
 
 ### Mantle, collar and robe body (torso)
 - **Collar:** rises from the neck base and leans outward to sharp corners at 1.51 / 1.47. It runs unbroken round the back, slightly lower there.

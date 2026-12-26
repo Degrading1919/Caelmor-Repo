@@ -42,7 +42,7 @@ Nothing was modeled, so there is no geometry to keep. Reuse from the toolset: sh
 - **Side:** the crown leans back a little, then the hood swells and tucks in at the nape. Not a cone.
 - **Back:** one leading edge starts at the point, sweeps right, and curls down to the lower left. Two softer folds follow it. Model the leading edge, paint the folds.
 - The lower drape follows neck and chest. Face and beard stay visible.
-- **Hair:** use the existing `compressed` hair state, so a little fringe shows as on the sheet. If a style has no compressed version, hide its hair. The lining is dark, so this holds at game distance.
+- **Hair:** hide head hair and keep beards. No compressed hair versions exist yet. Bring the dark lining down to the hairline and close in at the temples, so no bare scalp shows from the front, the side or the game camera. The fringe on the sheet can return if compressed hair is modeled later.
 
 ### Cowl, mantle and vest (torso)
 - **Cowl:** a wrapped cloth-soft hide collar with three or four broad folds, crossing right over left to an oval brooch at 1.40 / 1.34, about 3 cm left of center.
