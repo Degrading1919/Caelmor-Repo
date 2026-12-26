@@ -3,7 +3,7 @@ ranged and magic users the same head, body, legs, hands and feet slots in leathe
 import sys, os; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from armour_sets import *
 RAMPS.update({'boaredge': ('#4e3221', '#75513a', '#946a49', '#bd9468'), 'thread': ('#6b5636', '#a78a5c', '#c9ab7c', '#ead4aa'), 'bristle': ('#0d0805', '#1d120b', '#2f1f14', '#6f5238'), 'pondcloth': ('#1a2628', '#30464a', '#48656a', '#7c9a9d'),
- 'mossdye': ('#2f3722', '#566340', '#7c8a5c', '#aab788'), 'rope': ('#4f3f26', '#8a7046', '#b89a66', '#e0c898'), 'barkcloth': ('#1c1611', '#3a2f26', '#574839', '#83705c')})
+ 'mossdye': ('#2f3722', '#566340', '#7c8a5c', '#aab788'), 'rope': ('#4f3f26', '#8a7046', '#b89a66', '#e0c898'), 'undermoss': ('#1a2018', '#333d2e', '#4b5742', '#77846a')})
 N72 = 72
 def arc(R, a0, a1, step=2): k = [int(round(a / 5)) for a in (a0, a1)]; return [R[j % N72] for j in range(k[0], k[1] + 1, step)] if (k[1] - k[0]) % step == 0 else [R[j % N72] for j in range(k[0], k[1], step)] + [R[k[1] % N72]]
 
@@ -27,9 +27,14 @@ class Soft(Worn):
             out.append(R)
         return out
 
+    def smooth(s, G, o, it=8):
+        """Relax a stack of rings round and down, so loose cloth has no hard fold lines, then keep it off the skin."""
+        for _ in range(it): n = len(G[0]); G = [[(G[i][j - 1] + G[i][j] * 2 + G[i][(j + 1) % n]) / 4 for j in range(n)] for i in range(len(G))]; G = [G[0]] + [[Vector(((a.x + 2 * p.x + c.x) / 4, (a.y + 2 * p.y + c.y) / 4, p.z)) for a, p, c in zip(G[i - 1], G[i], G[i + 1])] for i in range(1, len(G) - 1)] + [G[-1]]
+        return [s.clear(R, o[min(i, len(o) - 1)] if isinstance(o, tuple) else o, .03) for i, R in enumerate(G)]
+
 class Boarhide(Soft):
     """Few large slabs with raw pale edges, wide cross stitches, wooden toggles, and a low bristle ridge on each shoulder."""
-    m = 'boarhide'; shirt = 'pondcloth'; glove = 'softhide'; trousers = 'barkcloth'; boot = 'darkhide'
+    m = 'boarhide'; shirt = 'pondcloth'; glove = 'softhide'; trousers = 'softhide'; boot = 'darkhide'
     def helmet(s):
         R = s.head(); T_ = s.top; brow = T_ - .066; full = lambda z, k, o=0.: R(z, k, o, 2.5, N72)
         L = [full(z, k, .003) for z, k in ((brow, 1.0), (T_ - .040, .985), (T_ - .008, .84), (T_ + .010, .56), (T_ + .017, .22))]; shell('lining', [full(z, k, -.004) for z, k in ((brow + .004, 1.), (T_ - .040, .985), (T_ - .008, .84), (T_ + .008, .5), (T_ + .010, .02))], 'softhide', .003, sharp=60)
@@ -40,7 +45,7 @@ class Boarhide(Soft):
             s.edged('flap', [arc(R(z, k, .006, 2.5, N72), a, b) for z, k in ((T_ - s.z(.170, .166), 1.0), (T_ - .115, .99), (brow - .002, 1.0))], s.m, 'boaredge', .007)
         for z in (T_ - .100, T_ - .145): P, d = s.out(R(z, 1., .010, 2.5, N72), 54); s.cross(P, d, XX)
     def torso(s):
-        s.chest(); s.cloth(); w0 = s.waist; s.under('jerkin', 'softhide', .009, .03, grow=lambda v: .006 * max(0, (w0 + .02 - v.z) / .1))
+        s.chest(); s.cloth(); w0 = s.waist; s.under('jerkin', 'softhide', .009, .03, w0 - .006, grow=lambda v: .006 * max(0, (w0 + .02 - v.z) / .1))
         zs = [w0 + .014 + (s.hi - w0 - .014) * k / 7 for k in range(8)]; R = [s.body_ring(z, .020, 3.0) for z in zs]
         for a, b in ((10, 85), (95, 170)): s.edged('front_slab', [arc(q, a, b, 1) for q in R], s.m, 'boaredge')
         s.edged('back_slab', [arc(q, 190, 350, 2) for q in R], s.m, 'boaredge')
@@ -52,6 +57,10 @@ class Boarhide(Soft):
         top = R[-1]; ring = lambda z, k, dy: [Vector((0, ny - dy, z)) + XX * nk * k * math.cos(math.radians(5 * j)) + FR * nk * k * .95 * math.sin(math.radians(5 * j)) for j in range(N72)]; Y = [top, s.clear([a.lerp(b, .5) + UP * .008 for a, b in zip(top, ring(s.neck - .050, 1.28, 0))], .018, .05), s.clear(ring(s.neck - .044, 1.30, 0), .014)]
         for a, b in ((10, 85), (95, 170)): s.edged('yoke_front', [arc(q, a, b, 1) for q in Y], s.m, 'boaredge', .007)
         s.edged('yoke_back', [arc(q, 190, 350, 2) for q in Y], s.m, 'boaredge', .007)
+        cx, O2 = s.band([w0 - .02 * i for i in range(8)], .030, 3.0, N72); low = [[cx + v * k + UP * z for v in O2] for z, k in ((w0 - .012, .97), (w0 - .070, 1.03), (w0 - .135, 1.09))]   # the vest hangs past the belt as a short split skirt
+        for a, b in ((12, 85), (95, 168)): s.edged('front_skirt', [arc(q, a, b, 1) for q in low], s.m, 'boaredge', .007)
+        s.edged('back_skirt', [arc(q, 192, 348, 2) for q in low], s.m, 'boaredge', .007)
+        for j in (0, 36): P, d = s.out(low[1], j); s.cross(P + d * .002, d, FR, .024, .017)
         f = s.belt('softhide'); slab('buckle', (0, f - .002, w0 - .011), XX, UP, 'M -3.0,2.4 L 3.0,2.4 L 3.0,-2.4 L -3.0,-2.4', 'copper', .006); slab('buckle_in', (0, f - .0065, w0 - .011), XX, UP, 'M -1.7,1.2 L 1.7,1.2 L 1.7,-1.2 L -1.7,-1.2', 'copper.dark', .003)
         for side, sg in SIDES:
             h, t, A, out = s.shoulder(side, sg); f = s.z(1., .88); N_ = (out * .72 + UP * .70).normalized(); O = h + out * .012 + UP * .004; dome('shoulder_slab', O, N_, FR, .092 * f, .104 * f, .058 * f, s.m, .009, 28, 6, sq=3.2)
@@ -67,14 +76,11 @@ class Boarhide(Soft):
             P_, n, ax = s.handframe(side, q); slab('hand_slab', P_ + n * .006, ax.cross(n), ax, 'M -2.7,2.7 L 2.7,2.7 L 2.5,-2.7 L -2.5,-2.7', s.m, .006, curve=2.4)
     def legs(s):
         s.legskin(); w0 = s.waist; shell('hip_band', [s.hipring(w0 + .012, .014), s.hipring(w0 - .050, .016)], 'softhide', .006, sharp=60)
-        for side, sg in SIDES:
-            for n_, (a0, a1), k1 in (('hip_front', (52, 108), .36), ('hip_side', (-40, 44), .30)):
-                m0, m1 = (a0, a1) if sg > 0 else (180 - a1, 180 - a0); s.edged(n_, [s.leg(side, k, o, 2.8, (m0, m1), 13) for k, o in ((-.15, .020), (.02, .025), (.18, .028), (k1, .030))], s.m, 'boaredge', .008)
-            a = 48 if sg > 0 else 132
-            for k in (-.02, .16): P = s.leg(side, k, .033, 2.8, (a, a + 1), 2)[0]; c = s.leg(side, k, .036, 2.8, (0, 359), 36); C = sum(c, Vector()) / 36; d = P - C; d.z = 0; s.cross(P, d.normalized(), UP.cross(d.normalized()), .020, .016)
-            s.edged('thigh_slab', [s.leg(side, k, .014, 2.6, (12, 168), 21) for k in (.40, .54, .68, .82)], s.m, 'boaredge', .007); s.straps(side, (.48, .72), 'softhide', .010)
-            K, w, kn = s.knee(side); s.edged('knee_slab', [boxy(s.level(side, kn.z + dz), o, 2.8, 17, math.radians(8), math.radians(172)) for dz, o in ((.062, .014), (.022, .024), (-.022, .024), (-.060, .014))], s.m, 'boaredge', .007)
-            shell('knee_strap', [boxy(s.level(side, kn.z + e), .0105, 3, 14, math.radians(180), math.radians(360)) for e in (-.013, .013)], 'softhide', .003, closed=False)
+        for side, sg in SIDES:   # laced hide leggings with one thigh slab; no knee plates, so the set stays light
+            s.edged('thigh_slab', [s.leg(side, k, .014, 2.6, (22, 158), 21) for k in (.36, .50, .64, .74)], s.m, 'boaredge', .007); s.straps(side, (.42, .62), 'darkhide', .010)
+            a = 0 if sg > 0 else 180
+            for k in (.46, .60, .74, .88): P = s.leg(side, k, .012, 2.4, (a, a + 1), 2)[0]; s.cross(P, Vector((sg, 0, 0)), FR, .020, .015)
+            for z in (.43, .37): c = s.level(side, z, 'Leg'); P = boxy(c, .012, 2.4, 2, math.radians(a), math.radians(a + 1))[0]; s.cross(P, Vector((sg, 0, 0)), FR, .018, .014)
     def boots(s):
         for side, q in SIDES:
             top = s.z(.335, .325); s.bootskin(side, top); cross, D, S_, d0, d1 = s.foot(side)
@@ -85,26 +91,35 @@ class Boarhide(Soft):
 
 class Homespun(Soft):
     """Loose oatmeal cloth: a straight tunic with a rope belt, front and back panels with an uneven hem, one square patch, a slack hood."""
-    m = 'homespun'; shirt = 'barkcloth'; glove = 'softhide'; trousers = 'barkcloth'; boot = 'softhide'
+    m = 'homespun'; shirt = 'undermoss'; glove = 'softhide'; trousers = 'undermoss'; boot = 'softhide'
     def hem(s, R, a=.012, seed=0.): return [p + UP * a * (math.sin(j * TAU / len(R) * 3 + seed) + .6 * math.sin(j * TAU / len(R) * 7 + 2 * seed)) for j, p in enumerate(R)]
     def patch(s, P, N_, U, w=3.0, m='mossdye'):
         N_ = Vector(N_).normalized(); U = (Vector(U) - N_ * Vector(U).dot(N_)).normalized(); V_ = N_.cross(U); slab('patch', P + N_ * .002, U, V_, f'M {-w},{w * .92} L {w * .94},{w} L {w},{-w * .94} L {-w * .95},{-w}', m, .005)
         for x, y, d in ((0, 1, V_), (0, -1, V_), (1, 0, U), (-1, 0, U)):
             for e in (-.5, .5): c = P + N_ * .006 + (U * (x or e) + V_ * (y or e)) * w / 100; tube('stitch', [c - d * .008, c + N_ * .003, c + d * .008], .0024, 'thread', 6, False)
     def helmet(s):
-        R = s.head(); T_ = s.top; brow = T_ - .050; F = lambda z, k, o, dy=0.: R(z, k, o, 2.0, N72, dy=dy)
-        shell('hood_top', [F(z, k, .014, dy) for z, k, dy in ((brow, 1.03, .008), (T_ - .022, 1.0, .014), (T_ + .006, .86, .024), (T_ + .026, .62, .042), (T_ + .041, .34, .062), (T_ + .050, .12, .078), (T_ + .051, .004, .084))], s.m, .006, sharp=80)
-        dome('hood_tip', Vector((0, s.cy + .084, T_ + .046)), UP, XX, .017, .017, .010, s.m, .004, 14, 4)
-        neck = s.z(1.521, 1.439); G = [arc(F(z, k, .014, dy), 118, 422, 2) for z, k, dy in ((neck - .002, 1.10, .022), (neck + .024, 1.02, .022), ((neck + T_ - .150) / 2 + .01, 1.0, .022), (T_ - .150, 1.06, .024), (T_ - .100, 1.09, .020), (brow + .003, 1.03, .008))]; shell('hood_side', G, s.m, .006, closed=False, sharp=80)
-        E = [q[0] for q in G] + arc(F(brow, 1.03, .017, .008), 60, 120, 2)[::-1] + [q[-1] for q in G][::-1]; tube('hood_roll', E, .0095, s.m, 8, False)
-        P, d = s.out(F(T_ - .110, 1.085, .019, .021), 38); s.patch(P, d, UP.cross(d), 2.3)
+        R = s.head(); T_ = s.top; brow = T_ - .040; F = lambda z, k, o, dy=0.: R(z, k, o, 2.0, N72, dy=dy); neck = s.z(1.521, 1.439); ny, nk = (.034 if s.f else .052), s.z(.072, .062); s.b.section
+        low = [Vector((p.x, p.y, brow - .120 * (.5 - .5 * math.sin(math.radians(5 * j))) ** 1.5)) for j, p in enumerate(F(brow, 1.17, .019, -.002))]   # the crown cloth falls to the nape in one piece
+        shell('hood_top', [low] + [F(z, k, o, dy) for z, k, dy, o in ((brow + .012, 1.10, -.004, .016), (T_ - .012, 1.05, .006, .016), (T_ + .014, .88, .024, .014), (T_ + .034, .60, .048, .010), (T_ + .041, .34, .074, .006), (T_ + .034, .15, .098, .002), (T_ + .018, .01, .114, 0.))], s.m, .006, sharp=80)
+        dome('hood_tip', Vector((0, s.cy + .110, T_ + .017)), Vector((0, .5, .86)), XX, .020, .020, .012, s.m, .004, 16, 5)
+        L = ((neck + .004, 1.16, .020), (neck + .034, 1.04, .016), ((neck + T_ - .140) / 2 + .02, 1.05, .012), (T_ - .140, 1.05, .004), (T_ - .090, 1.06, -.002), (brow + .003, 1.06, -.006)); G = [arc(F(z, k, .016, dy), 136, 404, 2) for z, k, dy in L]; shell('hood_side', G, s.m, .006, closed=False, sharp=80)
+        E = [q[0] for q in G] + arc(F(brow, 1.10, .019, -.006), 48, 132, 2)[::-1] + [q[-1] for q in G][::-1]; tube('hood_edge', E, .0100, s.m, 8, False)
+        if not hasattr(s.b, 'tree'): s.clear(G[0], .001)
+        def drape(z, kx, ky, up, o, fold):   # cowl: a loose ring that settles on the shoulders
+            P = []
+            for j in range(N72):
+                a = math.radians(5 * j); w = 1 + fold * math.cos(a * 5 + .6); p = Vector((nk * kx * w * math.cos(a), ny - nk * ky * w * math.sin(a), z + up * math.cos(a) ** 2)); h = s.b.tree.ray_cast(p + UP * .055, -UP); p.z -= .030 * max(0, math.sin(a)); P.append(Vector((p.x, p.y, max(p.z, h[0].z + o))) if h[0] and math.sin(a) < .3 and h[0].z < neck + .02 else p)
+            return s.clear(P, o * .8, .05) if z < neck - .015 else P
+        C = [drape(neck + .040, 1.42, 1.42, 0, .02, .0), drape(neck + .012, 1.72, 1.66, 0, .032, .02), drape(neck - .024, 2.02, 1.82, .006, .034, .03), drape(neck - .064, 2.34, 1.98, .024, .034, .035), drape(neck - .104, 2.62, 2.10, .046, .034, .04)]; C = [[(R_[j - 1] + 2 * R_[j] + R_[(j + 1) % N72]) / 4 for j in range(N72)] for R_ in C]
+        shell('cowl', C, s.m, .007, sharp=80); tube('cowl_hem', C[-1], .0075, s.m, 8); tube('cowl_roll', C[0], .0130, s.m, 8)
+        P, d = s.out(C[3], 28); s.patch(P, (d + UP * .8), UP.cross(d), 2.3)
     def torso(s):
         W = s.chest(); s.cloth(); w0 = s.waist; b = s.b
         s.under('tunic_top', s.m, .015, .10, s.arm - .10, -.016); zs = [s.hi + .004, s.arm - .035, s.arm - .09, s.arm - .14]; U = s.loose(zs, (.018, .020, .022, .022))
         cx, O_ = s.band([w0 + .012 - .012 * i for i in range(4)], .024, 2.6, N72); at = lambda z, k: [cx + v * k + UP * z for v in O_]
-        z0 = zs[-1]; low = [[p.lerp(q, e) + UP * (z0 + (w0 + .020 - z0) * k - p.lerp(q, e).z) for p, q in zip(U[-1], at(w0 + .020, 1.0))] for k, e in ((.35, .22), (.65, .50), (.88, .78), (1., 1.))]; low = [s.clear(q, .018) for q in low]; shell('tunic', U + low + [at(w0 - .004, 1.0)], s.m, .006, sharp=80)
+        z0 = zs[-1]; low = [[p.lerp(q, e) + UP * (z0 + (w0 + .020 - z0) * k - p.lerp(q, e).z) for p, q in zip(U[-1], at(w0 + .020, 1.0))] for k, e in ((.35, .22), (.65, .50), (.88, .78), (1., 1.))]; G = s.smooth(U + low + [at(w0 - .004, 1.0)], (.026, .026, .025, .024, .018, .014)); shell('tunic', G, s.m, .006, sharp=80)
         cy, O2 = s.band([w0 - .02 - .02 * i for i in range(6)], .046, 2.6, N72); lower = lambda z, k, e: [(cx + v).lerp(cy + u * k, e) + UP * z for v, u in zip(O_, O2)]
-        shell('tunic_skirt', [at(w0 - .006, 1.0), lower(w0 - .030, 1.0, .85), lower(w0 - .080, 1.02, 1.), s.hem(lower(w0 - .125, 1.05, 1.), .007, 1.)], s.m, .006, sharp=80)
+        K_ = s.smooth([at(w0 - .006, 1.0), lower(w0 - .030, 1.02, .85), lower(w0 - .080, 1.09, 1.), s.hem(lower(w0 - .125, 1.16, 1.), .007, 1.)], .020); shell('tunic_skirt', K_, s.m, .006, sharp=80)
         for z in (w0 + .013, w0 - .003): tube('rope', at(z, 1.035), .0085, 'rope', 8)
         f = min(p.y for p in at(w0, 1.035)); c = Vector((.020, f - .010, w0 + .004)); dome('knot', c, FR, XX, .018, .015, .014, 'rope', .004, 14, 4)
         for x, l in ((-.012, .120), (.014, .155)): tube('rope_end', [c + Vector((x * .3, -.004, -.006)), c + Vector((x, -.016, -.05)), c + Vector((x * 1.5, -.024, -l))], .0068, 'rope', 7, False); dome('end_knot', c + Vector((x * 1.5, -.024, -l + .004)), -UP, XX, .0105, .0105, .016, 'rope', .003, 10, 4)
@@ -123,10 +138,15 @@ class Homespun(Soft):
             R = s.clear(boxy(b.section(Vector((0, .02, z)), Vector((0, .02, z + 1)), 0, ids, .02), .016, 2.6, N72), .022, .06)
             if out: R = [Vector((p.x if abs(p.x) > abs(q.x) else q.x, p.y if abs(p.y - .02) > abs(q.y - .02) else q.y, z)) for p, q in zip(R, out[-1])]
             out.append(R)
-        out[-1] = s.hem([Vector((p.x * 1.05, .02 + (p.y - .02) * 1.08, p.z)) for p in out[-1]], .013, .7)
-        for n_, a, e in (('front_panel', 10, 170), ('back_panel', 190, 350)): shell(n_, [arc(R, a, e, 1) for R in out], s.m, .006, closed=False, sharp=70)
+        out = s.smooth(out, .018, 5); n = len(out)
+        for i, R in enumerate(out):   # three broad folds per panel, opening toward a slight flare at the hem
+            t = (i / (n - 1)) ** 1.2; out[i] = [Vector((p.x * (1 + .10 * t), .02 + (p.y - .02) * (1 + .16 * t), p.z)) + Vector((p.x, p.y - .02, 0)).normalized() * (.050 * t * abs(math.cos(math.radians(5 * j - 90) * 3.375)) ** .8) for j, p in enumerate(R)]
+        out[-1] = s.hem(out[-1], .009, .7)
+        for n_, a, e in (('front_panel', 10, 170), ('back_panel', 190, 350)):
+            me = shell(n_, [arc(R, a, e, 1) for R in out], s.m, .006, closed=False, sharp=70).data; tn = me.attributes.get('tone') or me.attributes.new('tone', 'FLOAT', 'POINT'); zt, zb = out[0][0].z, lo
+            for i, v in enumerate(me.vertices): q = math.atan2(-(v.co.y - .02), v.co.x); tn.data[i].value = -.30 * max(0, min(1, (zt - v.co.z) / (zt - zb))) * (1 - abs(math.cos((q - math.pi / 2) * 3.375))) ** 2   # painted shade in the fold valleys
         for n_, a, e in (('front_hem', 10, 170), ('back_hem', 190, 350)): tube(n_, arc(out[-1], a, e, 2), .0065, s.m, 6, False)
-        P, d = s.out(out[9], 23); s.patch(P + d * .001, d, UP.cross(d), 3.8, 'barkcloth')
+        P, d = s.out(out[9], 23); s.patch(P + d * .001, d, UP.cross(d), 3.8, 'undermoss')
     def boots(s):
         for side, q in SIDES:
             top = s.z(.300, .290); s.bootskin(side, top); cross, D, S_, d0, d1 = s.foot(side)
