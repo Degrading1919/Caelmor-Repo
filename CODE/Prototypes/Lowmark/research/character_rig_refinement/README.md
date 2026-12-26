@@ -158,6 +158,35 @@ The boundaries sit at matching places, but the point counts differ, so a garment
 ![Female tunic](female_tunic.jpg)
 ![Both bodies](both_footage_frames.jpg)
 
+## Female 5k, reworked on a copy
+
+The Director asked to try the hands and face on a copy. `tools/char/lab/lab_sculpt.py` reads
+`5k_poly_female.fbx` and writes a new file; the original is never written to.
+
+![Face before and after](female_face_rework.jpg)
+![Hands before and after](female_hand_rework.jpg)
+![Fists and grips: male, female before, female after](female_grip_rework.jpg)
+
+- **Face.** The brows, eyeballs and lids were eight loose sheets over the skin. Each now has a hidden
+  back and is fused with the skin where it lay, and the opening behind the lips is closed. Her
+  original shading is carried across. A first attempt that stretched the skin to meet the sheets
+  changed her expression and was dropped.
+- **Hands.** The facing sides of the fingers meet halfway, moving at most 5.3 mm. The outline stays.
+- **Fist and grip.** Both are now solved for her own hand; the old fist used the male's angles.
+
+| | Before | After |
+|---|---|---|
+| Separate pieces, open edges | 4 pieces, 160 edges | 1 piece, 0 edges |
+| Triangles | 10,556 | 10,768 |
+| Haft enclosed, mean gap (20 mm radius) | 67%, 9.8 mm | 75%, 8.8 mm |
+| Stretched, 14 poses | 69 | 27 |
+| Crushed, 14 poses | 498 | 487 |
+| Surface crossings, 14 poses | 2,185 | 1911 |
+
+Largest measured surface shift on the head is 2.4 mm, at the sockets and seams. Still imperfect: her thumb lies along the haft instead of
+wrapping round it, the fist is not as tight as the male's, and the brow seams added small triangles
+to the forehead that a hand retopology would clean up.
+
 ## Files
 
 `tools/char/lab/`: `lab_rig.py` (weights), `lab_topo.py` (hole and cut lines), `lab_grip.py` (grip fitting), `lab_import.py` (the shipped importer with the fitted grip), `lab_clips.py` (second hand and bow draw), `body_patch.mjs` (clip fix), `lab_run.mjs` (`hands`, `dropin`, `tpose`, `measure`, `strip`, `near`, `film`). Models stay on the Director's PC.

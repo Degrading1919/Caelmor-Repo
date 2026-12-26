@@ -41,7 +41,7 @@ def pose(q, group=0.):
     return Y
 hand_c = X[(W[:, 1:4].sum(1) > .5)].mean(0)
 def axis(u): d = fwd + np.array([u[2], 0, u[3]]); return np.array([J[1][0] + .03 + u[0], hand_c[1], J[1][2] - .02 + u[1]]), d / np.linalg.norm(d)
-SEC = 18; lim = np.array([[-.25, 1.35], [-.1, 1.5], [-.1, 1.4], [-.3, 1.1], [-.6, .6], [-.1, 1.0]])
+THUMB = float(a[a.index('--thumb') + 1]) if '--thumb' in a else 0.; SEC = 18; lim = np.array([[-.25, 1.35], [-.1, 1.5], [-.1, 1.4], [-.3, 1.4], [-1., 1.], [-.1, 1.2]])
 fin, thu, f2, f3 = W[:, 2:4].sum(1) > .6, W[:, 5] > .6, W[:, 2] > .6, W[:, 3] > .6
 def score(p, r, group, full=False):
     q = np.clip(p[:6], lim[:, 0], lim[:, 1]); g = max(0, p[10]) if group else 0; Y = pose(q, g); c, d = axis(p[6:10]); v = Y - c; t = v @ d; k = np.abs(t) < .052
@@ -51,7 +51,7 @@ def score(p, r, group, full=False):
     gaps = np.full((4, SEC), .03); np.minimum.at(gaps, (np.clip(((t[k] + .044) / .022).astype(int), 0, 3), s), np.clip(D, 0, .03))
     a, c2 = Y[thu], Y[fin]; dd = np.linalg.norm(a[::3, None] - c2[None, ::3], axis=2).min(1); clash = np.maximum(.007 - dd, 0).sum()
     rad = lambda m: np.percentile(np.linalg.norm((Y[m] - c) - np.outer((Y[m] - c) @ d, d), axis=1), 10) - r      # inner skin of one segment to the haft
-    wrap = abs(rad(thu)); fing = abs(rad(f2)) + 1.5 * abs(rad(f3))
+    wrap = abs(rad(thu)) + THUMB * abs(np.percentile(np.linalg.norm((Y[thu] - c) - np.outer((Y[thu] - c) @ d, d), axis=1), 45) - r - .004); fing = abs(rad(f2)) + 1.5 * abs(rad(f3))
     loss = (wrap + fing) * 35 + gaps.mean() * 100 + (pen ** 2).sum() * 4000 + clash * 60 + .12 * (q ** 2).sum() * .3 + (np.abs(p[:6] - q)).sum() * 5 + 4 * (p[8] ** 2 + p[9] ** 2) + (.05 * g if group else 0)
     if full: return {'mean_gap_mm': round(float(gaps.mean()) * 1000, 1), 'enclosed_pct': round(float((gaps < .012).mean()) * 100), 'deepest_mm': round(float(-pen.min()) * 1000, 1)}, q, g, c, d
     return loss
@@ -63,15 +63,22 @@ def solve(r, group, seed):
         m = C[o].mean(0); s = np.maximum(C[o].std(0) * 1.15, [.004] * 6 + [.0004] * 2 + [.004] * 3)
     return best
 def fist():
-    """Fingers rolled right in (the shipped curl suits an empty hand); the thumb is laid on them."""
+    """The fingers roll in until their pads meet this hand's own palm; the thumb is then laid across them."""
+    palm = (W[:, 0] > .8) & (X[:, 2] < J[4][2]); fg = W[:, 1:4].sum(1) > .5; lo, hi = np.array([.2, .6, .3, -.3, -1., -.1]), np.array([1.6, 1.9, 1.6, 1.4, 1., 1.3])
+    def near(A, B): return np.linalg.norm(A[:, None] - B[None], axis=2).min(1)
+    out = lambda Y, c, n: (Y - c) @ n
     def f(u):
-        u = np.clip(u, [-.3, -.8, -.1], [1.3, .8, 1.3]); Y = pose(np.r_[1.0, 1.35, 1.2, u]); dd = np.linalg.norm(Y[thu][::2, None] - Y[W[:, 1:4].sum(1) > .5][None, ::2], axis=2).min(1); front = Y[thu].mean(0)[1] - Y[f2].mean(0)[1]
-        return (np.maximum(.010 - dd, 0)).sum() * 3 + np.percentile(dd, 40) * 60 + abs(front + .02) * 15 + .05 * (u ** 2).sum(), u
+        u = np.clip(u, lo, hi); Y = pose(u); d3 = near(Y[f3][::2], Y[palm]); dt = near(Y[thu][::2], Y[fg][::2]); front = Y[thu].mean(0)[1] - Y[f2].mean(0)[1]
+        inn = np.maximum(.0 - (Y[f3][:, 0] - Y[palm][:, 0].min()), 0).sum()                       # nothing passes out through the back of the hand
+        return (np.percentile(d3, 25) * 60 + np.maximum(.005 - d3, 0).sum() * 4 + inn * 20 + np.maximum(.008 - dt, 0).sum() * 3 + np.percentile(dt, 50) * 60 + abs(front + .01) * 12 + .04 * ((u[0] - 1.1) ** 2 + (u[1] - 1.4) ** 2 + (u[2] - 1.) ** 2) + .05 * (u[3:] ** 2).sum()), u
     best = None
-    for s in range(4):
-        rng = np.random.default_rng(s); m, sd = np.array([.4, [0, .4, -.4, 0][s], .4]), np.array([.4, .4, .4])
-        for _ in range(30): C = m + rng.normal(size=(32, 3)) * sd; L = np.array([f(c)[0] for c in C]); o = L.argsort()[:8]; best = min(best or (9e9,), (float(L[o[0]]), *map(float, f(C[o[0]])[1]))); m, sd = C[o].mean(0), np.maximum(C[o].std(0) * 1.15, .005)
-    return {'loss': round(best[0], 3), 'q': [1.0, 1.35, 1.2] + [round(x, 4) for x in best[1:]], 'group': 0.}
+    for s in range(6):
+        rng = np.random.default_rng(s); m, sd = np.r_[1.1, 1.4, 1., .5, [0, .5, -.5, 0, .8, -.8][s], .5], np.array([.3] * 3 + [.4] * 3)
+        for _ in range(40):
+            C = m + rng.normal(size=(48, 6)) * sd; L = np.array([f(c)[0] for c in C]); o = L.argsort()[:9]
+            if best is None or L[o[0]] < best[0]: best = (float(L[o[0]]), f(C[o[0]])[1])
+            m, sd = C[o].mean(0), np.maximum(C[o].std(0) * 1.15, .005)
+    Y = pose(best[1]); return {'loss': round(best[0], 3), 'pad_to_palm_mm': round(float(np.percentile(near(Y[f3], Y[palm]), 25)) * 1000, 1), 'thumb_to_fingers_mm': round(float(np.percentile(near(Y[thu], Y[fg]), 50)) * 1000, 1), 'q': [round(float(x), 4) for x in best[1]], 'group': 0.}
 
 
 res = {'haft_radius': R}
