@@ -13,7 +13,7 @@ Judged as in round 1, with my own renders before the painter's notes: paint only
 | Helmet | **Pass** | None | None |
 | Torso | Pass after two small fixes | Dark ticks along the seam under the collar plate, clearest on the man. The long pairs of cuts on chest and back (below) | Paint the lining tip at the arm opening dark like the mail (below) |
 | Hands | One fix | Gloves read as bare hands (below) | None |
-| Legs | Pass after one small fix | A level line crosses each knee plate, with everything below it darker. It looks like a see-through overlay | Fewer paired cuts on the knee, shin and back hip plate |
+| Legs | Pass after two small fixes | A level line crosses each knee plate, with everything below it darker. It looks like a see-through overlay. Paired cuts on the knee, shin and hip plate (item 4) | None |
 | Boots | **Pass** | None | None |
 
 ## Must fix
