@@ -6,6 +6,7 @@ BLEND: working copy with the 2048 px maps linked as switchable materials.
 """
 import bpy, sys, os, json, shutil
 import numpy as np
+from mathutils import Matrix
 A = sys.argv[sys.argv.index('--') + 1:]; W, out, id, v, size = os.path.abspath(A[0]), os.path.abspath(A[1]), A[2], A[3], int(A[4]); bpy.ops.wm.open_mainfile(filepath=f'{W}/{id}.blend'); obs = [o for o in bpy.data.objects if o.type == 'MESH']; root = bpy.data.objects[id]
 
 
@@ -17,17 +18,22 @@ def use(o, m):
 before = [tuple(x.co) for x in root.data.vertices]
 for d in ('glb', 'blend', 'maps'): os.makedirs(f'{out}/{d}', exist_ok=True)
 png = f'{out}/maps/{id}_basecolor_{size}.png'; shutil.copy(f'{W}/{id}_{v}_{size}.png', png); full = f'{out}/maps/{id}_basecolor_2048.png'; shutil.copy(f'{W}/{id}_{v}.png', full)
-for o in obs: use(o, mat('Caelmor item', png)) if o is root else None
+shared = mat('Caelmor item', png); [use(o, shared) for o in obs]      # a bow's string uses a swatch on the same sheet
 keep = {}
 for o in obs:
     for a in [c.name for c in o.data.color_attributes]: o.data.color_attributes.remove(o.data.color_attributes[a])
     if 'part' in o.data.attributes: o.data.attributes.remove(o.data.attributes['part'])
 bpy.ops.object.select_all(action='DESELECT')
-for o in [root] + list(root.children): o.select_set(True)
+HEAD = {'male': (0, -.004, 1.612), 'female': (0, -.027, 1.568)}.get(id.rsplit('_', 1)[-1]) if '_head_' in id else None      # helmets hang on the head socket, unskinned (integration/CONVENTIONS.md)
+if HEAD: root.modifiers.clear(); root.vertex_groups.clear(); root.parent = None; root.data.transform(Matrix.Translation([-x for x in HEAD]))
+rig = [m.object for m in root.modifiers if getattr(m, 'object', None)]
+for o in [root] + list(root.children) + rig: o.select_set(True)
+for m in root.modifiers: m.show_viewport = m.show_render = True
 names = {o: o.name for o in root.children}
 for o in names: o.name = o['anchor'] if 'anchor' in o else o.name.split('__')[-1]
 bpy.ops.export_scene.gltf(filepath=f'{out}/glb/{id}.glb', export_format='GLB', use_selection=True, export_yup=True, export_animations=False, export_vertex_color='NONE', export_attributes=True, export_extras=True, export_texcoords=True, export_image_format='AUTO')
 for o, n in names.items(): o.name = n
-use(root, mat(f'{id} painted 2048', full)); assert before == [tuple(x.co) for x in root.data.vertices]
+if HEAD: root.data.transform(Matrix.Translation(HEAD))
+big = mat(f'{id} painted 2048', full); [use(o, big) for o in obs]; assert np.abs(np.array(before) - np.array([tuple(x.co) for x in root.data.vertices])).max() < 1e-6
 bpy.context.preferences.filepaths.save_version = 0; bpy.ops.wm.save_as_mainfile(filepath=f'{out}/blend/{id}.blend', compress=True); bpy.ops.file.make_paths_relative(); bpy.ops.wm.save_mainfile()
 print('EXPORT', id, v, size, 'glb', os.path.getsize(f'{out}/glb/{id}.glb'), 'tris', sum(len(p.vertices) - 2 for o in obs for p in o.data.polygons))

@@ -57,6 +57,23 @@ def edge_distance(P, comp, E, convex=True, need_sharp=False):
     return D, S, U, T
 
 
+def corners(P, comp, E):
+    """Distance to the nearest real corner of the same part (firm outer edges that meet at an angle), and the angle of the nearest outer edge."""
+    D = np.full(len(P), 1., F); K = np.zeros(len(P), F); E = E[(E[:, 6] > 14) & (E[:, 8] > 0)]
+    for c in np.unique(comp):
+        e = E[E[:, 7] == c]; ix = np.nonzero(comp == c)[0]
+        if not len(e): continue
+        at = {}
+        for q in e:
+            for a, b in ((q[:3], q[3:6]), (q[3:6], q[:3])): at.setdefault(tuple(np.round(a, 5)), []).append((b - a) / max(np.linalg.norm(b - a), 1e-9))
+        v = np.array([k for k, d in at.items() if len(d) > 2 or len(d) == 2 and d[0] @ d[1] > -.80], F).reshape(-1, 3); a, ab = e[:, :3], e[:, 3:6] - e[:, :3]; L2 = (ab * ab).sum(1).clip(1e-12)
+        for k in range(0, len(ix), 40000):
+            j = ix[k:k + 40000]; p = P[j]
+            if len(v): D[j] = np.sqrt(sum((p[:, x:x + 1] - v[None, :, x]) ** 2 for x in range(3)).min(1))
+            t = (((p @ ab.T) - (a * ab).sum(1)) / L2).clip(0, 1); K[j] = e[sum((p[:, x:x + 1] - a[:, x] - t * ab[:, x]) ** 2 for x in range(3)).argmin(1), 6]
+    return D, K
+
+
 def slope(H, P, N, C):
     """Tilt the normals by a painted height field (metres). Works in UV space with real 3D texel steps, inside each part only."""
     S = H.shape[0]; g = np.zeros_like(P)
@@ -69,10 +86,10 @@ def slope(H, P, N, C):
 def pad(img, mask, passes=None):
     """Fill everything outside the islands from the nearest island colour (mip pyramid), so no seam shows at any mip."""
     lv = [(img * mask[..., None], mask.astype(F))]
-    while lv[-1][1].shape[0] > 1:
-        c, w = lv[-1]; s = w.shape[0] // 2; lv.append((c.reshape(s, 2, s, 2, -1).sum((1, 3)), w.reshape(s, 2, s, 2).sum((1, 3))))
+    while min(lv[-1][1].shape) > 1:
+        c, w = lv[-1]; s, t = w.shape[0] // 2, w.shape[1] // 2; lv.append((c.reshape(s, 2, t, 2, -1).sum((1, 3)), w.reshape(s, 2, t, 2).sum((1, 3))))
         c, w = lv[-1]; k = w > 0; c[k] /= w[k][:, None]; lv[-1] = (c * k[..., None], k.astype(F))
-    up = lv[-1][0]
+    up, w = lv[-1]; up = np.where((w > 0)[..., None], up, up[w > 0].mean(0))
     for c, w in lv[-2::-1]: up = np.repeat(np.repeat(up, 2, 0), 2, 1); up = np.where((w > 0)[..., None], c, up)
     return up
 def grow(img, mask, px):
@@ -84,4 +101,4 @@ def grow(img, mask, px):
             for s in (1, -1): q = np.roll(m, s, ax); acc += np.roll(img, s, ax) * q[..., None]; w += q
         new = ~m & (w > 0); img[new] = acc[new] / w[new][:, None]; m |= new
     return img, m
-def shrink(img, k): s = img.shape[0] // k; return img.reshape(s, k, s, k, -1).mean((1, 3))
+def shrink(img, k): s, t = img.shape[0] // k, img.shape[1] // k; return img.reshape(s, k, t, k, -1).mean((1, 3))

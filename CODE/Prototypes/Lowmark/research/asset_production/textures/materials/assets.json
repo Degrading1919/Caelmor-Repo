@@ -1,9 +1,9 @@
 {
- "skirl_warhammer": {"zones": {"0": "skirl", "1": "stormwood", "2": "wool"}, "seed": 3, "twist_from_cm": 24.5,
+ "skirl_warhammer": {"zones": {"0": "skirl", "1": "stormwood", "2": "wool"}, "seed": 3, "twist_from_cm": 24.5, "strike": [-20, -15],
   "flutes": [{"curve": [[3.6, 66.2], [11.5, 66.0], [19.5, 68.6], [26.8, 74.6]], "offsets": [1.0, 0, -1.0], "from": [0.10, 0.06, 0.10], "to": [0.46, 0.60, 0.52], "width_cm": 0.56},
              {"curve": [[3.6, 58.8], [9.5, 57.6], [15.0, 58.2], [20.2, 61.4]], "offsets": [0.48, -0.48], "from": [0.10, 0.10], "to": [0.50, 0.56], "width_cm": 0.44}]},
  "iron_shield": {"zones": {"0": "iron", "1": "timber", "2": "brownleather"}, "seed": 5, "stains": true},
- "iron_sword": {"zones": {"0": "iron", "1": "timber", "2": "brownleather"}, "seed": 7},
+ "iron_sword": {"zones": {"0": "iron", "1": "timber", "2": "brownleather"}, "seed": 7, "tone": {"11": 0.36, "12": -0.03}},
  "steel_greatsword": {"zones": {"0": "steel", "1": "riverash", "2": "navyleather", "3": "enamel"}, "seed": 9},
- "timber_bow": {"zones": {"0": "iron", "1": "timber", "2": "brownleather", "3": "horn"}, "seed": 11}
+ "timber_bow": {"zones": {"0": "iron", "1": "timber", "2": "brownleather", "3": "horn"}, "parts": {"2": "rawhide", "3": "rawhide", "6": "rawhide", "7": "rawhide"}, "seed": 11}
 }

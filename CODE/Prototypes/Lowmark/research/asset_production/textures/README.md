@@ -12,7 +12,9 @@ Paints finished, hand-painted-looking base colour maps for Caelmor's equipment m
 
 ## Steps
 
-Run from `asset_production/`. `W` is a scratch folder outside git, such as `../../.work/tex/full`.
+**Usual run, approach B:** `bash textures/tools/run.sh W 2048 512 <ids...>` copies, unwraps, paints, reduces and exports each item. Then `py textures/tools/verify.py` checks every painted GLB against its delivered model.
+
+Single steps, run from `asset_production/`. `W` is a scratch folder outside git, such as `../../.work/tex/full`.
 
 ```
 blender -b --factory-startup -P textures/tools/prep.py -- W 2048 <ids>            # copy, UVs, geometry buffers
@@ -26,6 +28,14 @@ blender -b --factory-startup -P textures/tools/export.py -- W textures <id> B 51
 ```
 
 `export.py` and `study.py` need the smaller sizes (`<id>_B_512.png`), a plain box reduction of the 2048 px map. `sizes.py` needs renders of B with suffixes `_1024`, `_512`, `_256` in `W/r1024` and so on, and variant N in `W/rN`.
+
+`reduce.py` makes the smaller sizes, `set_sheet.py` a before and after sheet for several items. Long items get a half-width sheet (1024 x 2048 working, 256 x 512 in game). Helmets come from the armour .blend and are exported unskinned with the origin at the head socket, like the delivered ones.
+
+## Three.js check and recoloring
+
+From the Lowmark folder: `node research/asset_production/textures/tools/three/check.mjs <output folder>`. It loads the GLBs in a separate page with the game's own light presets and final color pass. It does not touch the live game.
+
+`tools/three/recolour.js` recolors a painted item without a second map. Each pixel's lightness is looked up in a small table, one row per `_PART` zone, that maps the painted palette onto another material's palette from `library.json`.
 
 ## Changing a look
 

@@ -15,22 +15,37 @@ MM = .001
 
 class Asset:
     def __init__(s, W, id):
-        z = np.load(f'{W}/{id}.npz'); s.id = id; s.info = json.loads(str(z['info'])); s.S = s.info['size']; s.mask = z['tri'] >= 0; s.cfg = ASSETS.get(id) or auto(id)
-        s.P2, s.N2, s.C2 = z['P'], z['N'], z['C'].astype(int); m = s.mask; s.P, s.N, s.G, s.C, s.Z = z['P'][m], z['N'][m], z['G'][m], s.C2[m], z['Z'][m]; s.aos, s.aol = z['ao_s'][m].clip(0, 1), z['ao_l'][m].clip(0, 1); s.E = z['edges']; s.n = len(s.P); s.seed = s.cfg.get('seed', 1)
+        z = np.load(f'{W}/{id}.npz'); s.id = id; s.info = json.loads(str(z['info'])); s.shape = z['tri'].shape; s.S = max(s.shape); s.mask = z['tri'] >= 0; s.cfg = ASSETS.get(id) or auto(id)
+        s.P2, s.N2, s.C2 = z['P'], z['N'], z['C'].astype(int); m = s.mask; s.P, s.N, s.G, s.C, s.Z = z['P'][m], z['N'][m], z['G'][m], s.C2[m], z['Z'][m]; s.aos, s.aol = z['ao_s'][m].clip(0, 1), z['ao_l'][m].clip(0, 1); s.worn = 'ao_x' in z.files; s.aox = z['ao_x'][m].clip(0, 1) if s.worn else np.ones(int(m.sum()), F); q = np.zeros(s.shape, F); q[m] = (s.aos <= .004) & (s.aol <= .004); w = 9; c = np.pad(np.pad(q, w // 2).cumsum(0).cumsum(1), ((1, 0), (1, 0))); d = np.pad(np.pad(m.astype(F), w // 2).cumsum(0).cumsum(1), ((1, 0), (1, 0))); box = lambda c: c[w:, w:] - c[:-w, w:] - c[w:, :-w] + c[:-w, :-w]; k = (box(c) > .8 * box(d))[m]      # pressed flat against another surface: not a shadow
+        s.aos[k] = s.aol[k] = .75; s.aox[k] = 1; s.E = z['edges']; s.n = len(s.P); s.seed = s.cfg.get('seed', 1)
         s.parts = {p['id']: dict(p, lo=np.array(p['lo']), hi=np.array(p['hi'])) for p in s.info['parts']}; s.lo = np.min([p['lo'] for p in s.parts.values()], 0); s.hi = np.max([p['hi'] for p in s.parts.values()], 0)
         for p in s.parts.values(): d = p['hi'] - p['lo']; p['size'] = d; p['mid'] = (p['hi'] + p['lo']) / 2; p['rivet'] = p['zone'] == 0 and p['n'] <= 6 and d.max() < .04; s.rivet_frame(p) if p['rivet'] else None
+        for c, p in s.parts.items():
+            p['spine'] = None; m = s.mat(c); k = s.C == c; ax = int(np.argmax(p['size'])); o = [j for j in range(3) if j != ax]
+            if not m or LIB[m]['kind'] != 'wood' or k.sum() < 400 or p['size'][ax] < 2.5 * p['size'][o].max(): continue
+            t = (s.P[k][:, ax] - p['mid'][ax]) / p['size'][ax]; q = [np.polyfit(t, s.P[k][:, j], 4) for j in o]; e = [np.ptp(s.P[k][:, j] - np.polyval(w, t)) for j, w in zip(o, q)]
+            if max(e) < .62 * p['size'][o].max(): p['spine'] = q; p['size'] = p['size'].copy(); p['size'][o] = e; s.tubes = getattr(s, 'tubes', []) + [c]
         s.R = s.N.copy(); tw = [p for c, p in s.parts.items() if s.mat(c) and LIB[s.mat(c)].get('twist')]; s.haft = max(tw, key=lambda p: p['size'][2]) if tw else None      # a haft built from several pieces is one length of wood
         for p in s.parts.values():
             z = p['size']; k = s.C == p['id']
             if s.mat(p['id']) and LIB[s.mat(p['id'])]['kind'] in ('wood', 'cord', 'leather') and z[2] > 5 * max(z[0], z[1]) and max(z[0], z[1]) < 2 * min(z[0], z[1]):
-                q = s.P[k] - p['mid']; q[:, 2] = 0; q /= np.linalg.norm(q, axis=1, keepdims=True).clip(1e-6); side = np.abs(s.G[k][:, 2]) < .8; n = np.where(side[:, None], q + np.array([0, 0, 1.]) * s.N[k][:, 2:3], s.N[k]); s.R[k] = n / np.linalg.norm(n, axis=1, keepdims=True)
+                q = s.P[k] - p['mid']
+                if p['spine']: q[:, 0] = s.P[k][:, 0] - np.polyval(p['spine'][0], q[:, 2] / z[2]); q[:, 1] = s.P[k][:, 1] - np.polyval(p['spine'][1], q[:, 2] / z[2])
+                q[:, 2] = 0; q /= np.linalg.norm(q, axis=1, keepdims=True).clip(1e-6); side = np.abs(s.G[k][:, 2]) < .8; n = np.where(side[:, None], q + np.array([0, 0, 1.]) * s.N[k][:, 2:3], s.N[k]); s.R[k] = n / np.linalg.norm(n, axis=1, keepdims=True)
         s.N2 = np.zeros_like(s.N2); s.N2[s.mask] = s.R; s.Nflat = s.N; s.N = s.R
         s.H = np.zeros(s.n, F); s.tone = np.zeros(s.n, F); s.lab = np.zeros((s.n, 3), F); s.rough = np.full(s.n, .7, F); s.metal = np.zeros(s.n, F)
-        s.dx, s.sx, s.ux, s.tx = edge_distance(s.P, s.C, s.E, True); s.dc, s.sc, _, _ = edge_distance(s.P, s.C, s.E, False)
+        s.dx, s.sx, s.ux, s.tx = edge_distance(s.P, s.C, s.E, True); s.dc, s.sc, _, _ = edge_distance(s.P, s.C, s.E, False); s.corner, s.keen = corners(s.P, s.C, s.E)
     def rivet_frame(s, p):
         k = s.C == p['id']; q = s.G[k].mean(0); p['ax'] = q / np.linalg.norm(q); h = s.P[k] @ p['ax']; low = s.P[k][h < h.min() + .0012]; p['base'] = float(h.min()); p['c'] = low.mean(0); p['r'] = float(np.linalg.norm(s.P[k] - p['mid'] - ((s.P[k] - p['mid']) @ p['ax'])[:, None] * p['ax'], axis=1).max())
     def mat(s, c): return s.cfg.get('parts', {}).get(str(c)) or s.cfg['zones'].get(str(s.parts[c]['zone']))
-    def img(s, a): o = np.zeros((s.S, s.S) + a.shape[1:], F); o[s.mask] = a; return o
+    def img(s, a): o = np.zeros(s.shape + a.shape[1:], F); o[s.mask] = a; return o
+
+
+def exposure(a, i, c, s, m):
+    """Where a hand or a blow would rub the metal bright: corners, ground edges, the striking end, and a few chance stretches. 0..1"""
+    p = a.parts[c]; t = np.stack([a.tx[i] * .33, a.tx[i] * 0 + c * 1.7, a.tx[i] * 0], 1); n = noise(t, s + 11) + .35 * noise(t * 4.1, s + 12); q = np.exp(-(a.corner[i] / .011) ** 2) * (.70 + .30 * step(-.5, .3, n)); keen = step(75, 105, a.keen[i]) * (.62 + .38 * step(-.55, .25, n)); hit = 0
+    if a.cfg.get('strike'): lo, hi = a.cfg['strike']; x = a.P[i][:, 0] * 100; hit = step(hi, lo, x) * step(-.35, .30, n) * .85
+    return np.clip(np.maximum.reduce([q, keen, hit * np.ones(len(i), F), m.get('stray', .40) * step(.22, .55, n)]), 0, 1)
 
 
 def auto(id):
@@ -46,7 +61,7 @@ def height_metal(a, i, m, p):
         q = P / (m['hammer_mm'] * MM); q = q + .35 * np.stack([noise(q * .7, s + k) for k in (1, 2, 3)], 1); d, _, r, _ = cells(q, s); h -= m['hammer'] * (.45 + .55 * r) * .00055 * (1 - np.clip(d / .72, 0, 1) ** 2)
         h += m['hammer'] * .00007 * noise(P * 150, s + 9)
     if m['nicks']:                                    # a few worn bites out of the edges
-        d, _, r, _ = cells(np.stack([a.tx[i] * .42, a.C[i] * 1., np.zeros(len(i))], 1), s + 5); bite = (r > 1 - .30 * m['nicks']) * step(.34, .10, d); h -= bite * np.exp(-(a.dx[i] / .0022) ** 2) * .0009 * a.sx[i]
+        d, _, r, _ = cells(np.stack([a.tx[i] * .42, a.C[i] * 1., np.zeros(len(i))], 1), s + 5); bite = (r > 1 - .30 * m['nicks']) * step(.34, .10, d); h -= bite * np.exp(-(a.dx[i] / .0018) ** 2) * .0004 * a.sx[i] * step(.0, .012, a.corner[i])
     return h
 def flutes(a):
     """Long carved grooves with a crisp floor, from curves in the asset file (centimetres, side view). Returns groove depth 0..1."""
@@ -64,6 +79,7 @@ def flutes(a):
 def wood_coords(a, i, m, p):
     """Board space: grain along the longest side, or spiralling round a twisted haft."""
     P = a.P[i]; p = a.haft if m['twist'] else p; ax = int(np.argmax(p['size'])); o = [k for k in range(3) if k != ax]; x, y, z = P[:, o[0]] - p['mid'][o[0]], P[:, o[1]] - p['mid'][o[1]], P[:, ax] - p['mid'][ax]; th = None
+    if p['spine']: x = P[:, o[0]] - np.polyval(p['spine'][0], z / p['size'][ax]); y = P[:, o[1]] - np.polyval(p['spine'][1], z / p['size'][ax])
     if m['twist']:
         fr = np.clip((P[:, ax] * 100 - a.cfg.get('twist_from_cm', 0)) / 6, 0, 1); an = m['twist'] * fr * (P[:, ax] * 100 - a.cfg.get('twist_from_cm', 0)); c, s = np.cos(an), np.sin(an); x, y = c * x - s * y, s * x + c * y; th = np.arctan2(y, x)
     return x, y, z, th
@@ -79,12 +95,12 @@ def height_wood(a, i, m, p, keep):
         # drying splits run in from the board ends
         cr = np.zeros(len(i), F)
         if m['cracks'] and board:
-            for k in range(R.integers(2, 4)):
-                e = R.choice([-1, 1]); u0 = R.uniform(-.36, .36) * wide; ln = R.uniform(.025, .085) * m['cracks']; t = (L / 2 - e * z) / ln; line = u0 + .0022 * noise(np.stack([z * 45, z * 0 + k, z * 0], 1), s + 20 + k); w = .00105 * np.clip(1 - t, 0, 1) ** .7 + 1e-6; cr = np.maximum(cr, step(1.3, .55, np.abs(u - line) / w) * (t < 1))
+            for k in range(int(R.choice([0, 1, 1, 2, 3]))):
+                e = R.choice([-1, 1]); u0 = R.uniform(-.36, .36) * wide; ln = R.choice([R.uniform(.012, .035), R.uniform(.05, .13)]) * m['cracks']; t = (L / 2 - e * z) / ln; line = u0 + .0022 * noise(np.stack([z * 45, z * 0 + k, z * 0], 1), s + 20 + k); w = .00105 * np.clip(1 - t, 0, 1) ** .7 + 1e-6; cr = np.maximum(cr, step(1.3, .55, np.abs(u - line) / w) * (t < 1))
         h -= ring * .00028 + cr * .0011 + kc * .0003; keep[p['id']] = dict(ring=ring, knot=kc, crack=cr, end=np.abs(a.G[i][:, int(np.argmax(p['size']))]) > .7)
     else:               # wind-twisted wood: ropey ridges and dark creases that spiral with the grain
-        r = np.hypot(x, y); q = np.stack([np.cos(th) * 1.25, np.sin(th) * 1.25, z * 5.5], 1); w = .55 * noise(q, s) + .25 * noise(q * 2.2, s + 1); lobe = np.sin(3 * th + w * 2.6); crease = np.exp(-((lobe + .82) / .20) ** 2) * step(-.25, .30, noise(np.stack([np.cos(th) * .8, np.sin(th) * .8, z * 9], 1), s + 4)); rid = np.exp(-((lobe - .90) / .16) ** 2)
-        lines = np.sin(11 * th + w * 7 + 2.2 * noise(np.stack([np.cos(th), np.sin(th), z * 7], 1) * 1.6, s + 7)); ring = step(.25, .95, lines); h += .0007 * lobe - .0012 * crease - .00022 * ring; keep[p["id"]] = dict(ring=ring, knot=crease * 0, crack=crease * .62, ridge=rid, end=np.abs(a.G[i][:, 2]) > .8)
+        ring3 = lambda k, f: np.stack([np.cos(th) * k, np.sin(th) * k, z * f], 1); w = noise(ring3(1.1, 2.2), s); lobe = np.sin(3 * th + w * .75); crease = np.exp(-((lobe + .84) / .17) ** 2) * step(-.30, .30, noise(ring3(.8, 5), s + 4)); rid = np.exp(-((lobe - .90) / .18) ** 2)
+        g = noise(ring3(4.6, 2.6), s + 7) + .55 * noise(ring3(10.5, 3.6), s + 8); ring = step(.12, .62, g); h += .0007 * lobe - .0010 * crease - .00022 * ring; keep[p["id"]] = dict(ring=ring, knot=crease * 0, crack=crease * .50, ridge=rid, end=np.abs(a.G[i][:, 2]) > .8)
     return h
 def rng_field(k, s): q = (k.astype(np.int64) * 7919 + s * 104729) % 9973; return ((q * q * 31 + q * 17) % 9973 / 9973).astype(F)
 
@@ -96,7 +112,7 @@ def height_cord(a, i, m, p, keep):
         x, y, z = P[:, 0] - p['mid'][0], P[:, 1] - p['mid'][1], P[:, 2]; th = np.arctan2(y, x); R0 = np.hypot(sz[0], sz[1]) / 2.83; wob = .05 * noise(np.stack([np.cos(th), np.sin(th), z * 30], 1), s); f = z / coil - th / (2 * np.pi) + wob; k = np.floor(f); c = 2 * (f - k) - 1; al = (th / (2 * np.pi) + k) * 2 * np.pi * R0; up = c
     else:
         C = P - P.mean(0); w, V = np.linalg.eigh(C.T @ C); ax = V[:, 2]; al = C @ ax; sd = np.cross(ax, np.array([0, 1., 0])); sd /= np.linalg.norm(sd); c = np.clip(C @ sd / max(np.abs(C @ sd).max(), 1e-5), -1, 1) * .9; k = np.zeros(len(i)); up = c * np.sign(sd[2] or 1)
-    body = np.sqrt(np.clip(1 - c * c, 0, 1)); ply = al / (coil * .62) + c * .62 + k * .37; g = np.abs(np.sin(np.pi * ply)); gap = np.exp(-(g / .22) ** 2) * body; fib = noise(np.stack([(al + c * coil * .5) / .0011, c * coil / .0045 * 1., k * 3.1], 1) * np.array([.55, 1, 1]), s + 2)
+    sf = m.get('soft', 0); body = (1 - sf) * np.sqrt(np.clip(1 - c * c, 0, 1)) + sf * (.5 + .5 * np.cos(np.pi * c)); ply = al / (coil * .62) + c * .62 + k * .37; g = np.abs(np.sin(np.pi * ply)); gap = np.exp(-(g / .22) ** 2) * body; fib = noise(np.stack([(al + c * coil * .5) / .0011, c * coil / .0045 * 1., k * 3.1], 1) * np.array([.55, 1, 1]), s + 2)
     keep[p['id']] = dict(body=body, gap=gap, fib=fib, up=up); return body * coil * .30 - gap * coil * .045 * (m['ply'] > .1) + fib * .00006
 
 
@@ -118,6 +134,8 @@ def sky(z):
 def paint_b(a, extra=None):
     """Procedural layers. `extra` (Approach C) supplies tone from the concept and how much to trust it."""
     keep = {}; ids = {c: np.nonzero(a.C == c)[0] for c in a.parts}; fl, lip = flutes(a); H = np.zeros(a.n, F)
+    if a.haft:
+        k = np.isin(a.C, [c for c in a.parts if LIB[a.mat(c)].get('twist')]) & (a.G[:, 2] < .8); a.aos[k], a.aol[k] = (broad(a, x, k, .014, True)[k].clip(0, 1) for x in (a.aos, a.aol))
     for c, i in ids.items():
         if not len(i): continue
         m = LIB[a.mat(c)]; p = a.parts[c]; H[i] = {'metal': lambda: height_metal(a, i, m, p), 'wood': lambda: height_wood(a, i, m, p, keep), 'cord': lambda: height_cord(a, i, m, p, keep), 'leather': lambda: height_leather(a, i, m, p, keep), 'smooth': lambda: np.zeros(len(i), F)}[m['kind']]()
@@ -125,7 +143,7 @@ def paint_b(a, extra=None):
     reach = np.abs(a.P[:, 0]) / max(abs(a.lo[0]), a.hi[0]); rel = (a.P[:, 2] - a.lo[2]) / span[2]; riv = [p for p in a.parts.values() if p['rivet']]
     for c, i in ids.items():
         if not len(i): continue
-        name = a.mat(c); m = LIB[name]; p = a.parts[c]; P, N, G, n = a.P[i], a.N[i], a.G[i], Nh[i]; s = a.seed * 131 + c; occ_s, occ_l = a.aos[i], a.aol[i]; bend = 1 - np.abs(G).max(1); v = np.full(len(i), m.get('base', .50), F); acc = np.zeros(len(i), F); open_ = step(.35, .95, occ_l)
+        name = a.mat(c); m = LIB[name]; p = a.parts[c]; P, N, G, n = a.P[i], a.N[i], a.G[i], Nh[i]; s = a.seed * 131 + c; occ_s, occ_l = a.aos[i], a.aol[i]; bend = 1 - np.abs(G).max(1); v = np.full(len(i), m.get('base', .50) + a.cfg.get('tone', {}).get(str(c), 0), F); acc = np.zeros(len(i), F); open_ = step(.35, .95, occ_l)
         v += m['gradient'] * (.95 * N[:, 2] + .55 * (np.abs(N[:, 1]) - .55)) + .10 * m['gradient'] / .13 * ((reach[i] - .45) * .40 + (rel[i] - .6) * .35)      # sky above, and lighter toward the working end
         relief = (n[:, 2] - N[:, 2]) * 1.0 + (np.abs(n[:, 1]) - np.abs(N[:, 1])) * .35
         if m['kind'] == 'metal':
@@ -133,13 +151,13 @@ def paint_b(a, extra=None):
             if end.any(): e2 = np.array([0, .82, .57], F); a2 = P @ e2; q2 = (P - a2[:, None] * e2) * fr[1] * .8 + (a2 * fr[0])[:, None] * e2 + c * 3.7; big = big * (1 - end) + .7 * noise(q2, s) * end
             tilt = n[:, 2] + .62 * big + .10; v += m['reflect'] * (sky(tilt) - .10) * (.45 + .55 * open_); v += .45 * relief * (.8 if m['hammer'] > .3 else 1)
             st = noise(ac * 420 + (al * 14)[:, None] * sw, s + 3) + .6 * noise(ac * 190 + (al * 8)[:, None] * sw, s + 4); v += m['streak'] * st * step(-.4, .5, big + .2); v += m['grain'] * noise(P * 520, s + 5)
-            v += .10 * step(.06, .26, bend) * (.6 + .4 * np.sign(N[:, 2]))      # bevel planes catch light
+            if not a.worn: v += .10 * step(.06, .26, bend) * (.6 + .4 * np.sign(N[:, 2]))      # bevel planes catch light
             if m['accent_wear'] and not p['rivet']:      # rust only creeps in where water sits
                 wet = (1 - occ_s) * .9 + np.exp(-a.dc[i] / .004) * .35 + .35 * (1 - occ_l); acc = m['accent_wear'] * step(.42, .86, wet + .42 * fbm(P * 75, s + 8, 3)) * (1 - step(.9, 1, 1 - occ_l))
             f = fl[i]; v += -.40 * f + .20 * lip[i] * (.35 + .65 * step(-.2, .3, -relief + .1))
         elif m['kind'] == 'wood':
-            k = keep[c]; x, y, z, th = wood_coords(a, i, m, p); s = a.seed * 131 + a.haft['id'] if m['twist'] else s; R = rng(s, 5); q = np.stack([x * 150, y * 150, z * 4.2], 1) if th is None else np.stack([np.cos(th) * 3.2, np.sin(th) * 3.2, z * 5], 1); st = fbm(q, s + 1, 2); soft = step(-.42, .42, st) * 2 - 1
-            v += (R.random() - .5) * 2 * m['variation'] - m['ring'] * (k['ring'] - .32) + m['streak'] * soft * .62; v += m['fibre'] * noise(np.stack([x * 900, y * 900, z * 16], 1) if th is None else np.stack([np.cos(th) * 15, np.sin(th) * 15, z * 14], 1), s + 2)
+            k = keep[c]; x, y, z, th = wood_coords(a, i, m, p); s = a.seed * 131 + a.haft['id'] if m['twist'] else s; R = rng(s, 5); q = np.stack([x * 150, y * 150, z * 4.2], 1) if th is None else np.stack([np.cos(th) * 3.6, np.sin(th) * 3.6, z * 2.2], 1); st = fbm(q, s + 1, 2); soft = step(-.42, .42, st) * 2 - 1
+            v += (R.random() - .5) * 2 * m['variation'] - m['ring'] * (k['ring'] - .32) + m['streak'] * soft * .62; v += m['fibre'] * noise(np.stack([x * 900, y * 900, z * 16], 1) if th is None else np.stack([np.cos(th) * 22, np.sin(th) * 22, z * 6], 1), s + 2)
             v += .10 * noise(np.stack([x * 14, y * 14, z * 5], 1), s + 6); v -= .34 * k['knot'] + .46 * k['crack']; v += .30 * relief
             if 'ridge' in k: v += .15 * k['ridge']
             v -= .10 * k['end']
@@ -148,18 +166,21 @@ def paint_b(a, extra=None):
                     if b['zone'] or b['rivet'] or b['size'][0] < .1: continue
                     dz = b['lo'][2] - P[:, 2]; w = (dz > -.004) & (P[:, 0] > b['lo'][0]) & (P[:, 0] < b['hi'][0]) & (P[:, 1] < p['mid'][1]); acc = np.maximum(acc, w * step(-.004, .010, dz) * step(0, .012, np.minimum(P[:, 0] - b['lo'][0], b['hi'][0] - P[:, 0])) * .55 * np.exp(-np.clip(dz, 0, 1) / .030) * step(-.25, .55, noise(np.stack([P[:, 0] * 130, P[:, 0] * 0, dz * 7], 1), s + 9)))
         elif m['kind'] == 'cord':
-            k = keep[c]; v += m['round'] * (k['body'] ** .8 - .72) + .13 * k['up'] * k['body'] - m['ply'] * k['gap'] + m['fibre'] * k['fib'] + .05 * noise(P * 45, s + 1)
+            k = keep[c]; v += m['round'] * (k['body'] ** .8 - .72 + .14 * m.get('soft', 0)) + .13 * k['up'] * k['body'] - m['ply'] * k['gap'] + m['fibre'] * k['fib'] + .05 * noise(P * 45, s + 1)
         elif m['kind'] == 'leather':
             k = keep[c]; v += .20 * k['lip'] - .42 * k['lap'] - m['crease'] * k['crease'] - m['grain'] * k['pore'] + .09 * (k['var'] - .5) + .10 * fbm(P * 38, s + 1, 2) + .35 * relief
         else: v += m['streak'] * fbm(P * np.array([160, 160, 9]), s + 1, 2)
         # edges: a crisp worn line inside a soft halo, broken up by hand
-        e = m['edge']; w = m['edge_mm'] * MM; along = np.stack([a.tx[i] * .9, a.tx[i] * 0 + c, a.tx[i] * 0], 1); br = m.get('edge_break', .4); live = 1 - br * step(.10, -.45, noise(along * .55, s + 11) + .35 * noise(along * 2.1, s + 12)); ww = w * (.72 + .55 * step(-.5, .6, noise(along * 1.3, s + 13))); d = a.dx[i]; lit = (.62 + .38 * a.ux[i]) * a.sx[i] * step(.25, .75, occ_s) * (.35 + .65 * open_)
-        if not p['rivet']: v += e * lit * (live * np.exp(-(d / ww) ** 2) + .24 * np.exp(-d / (w * 3.2)))
+        e = m['edge']; w = m['edge_mm'] * MM; along = np.stack([a.tx[i] * .9, a.tx[i] * 0 + c, a.tx[i] * 0], 1); br = m.get('edge_break', .4); live = 1 - br * step(.10, -.45, noise(along * .55, s + 11) + .35 * noise(along * 2.1, s + 12)); ww = w * (.72 + .55 * step(-.5, .6, noise(along * 1.3, s + 13)))
+        if m['kind'] in ('metal', 'wood') and not m.get('twist'): ex = exposure(a, i, c, s, m); live = m.get('edge_floor', .06) + (1 - m.get('edge_floor', .06)) * ex; ww = ww * (.75 + .75 * ex)
+        d = a.dx[i]; lit = (.62 + .38 * a.ux[i]) * a.sx[i] * step(.25, .75, occ_s) * (.35 + .65 * open_)
+        if not p['rivet']: v += e * lit * (live * np.exp(-(d / ww) ** 2) + .24 * (.30 + .70 * live) * np.exp(-d / (w * 3.2)))
         dc = a.dc[i] if not m.get('twist') else np.ones(len(i), F)
         if m.get('twist'): occ_s = np.maximum(occ_s, .55 + .45 * occ_l)      # a twisted low-poly haft pinches between rings; do not paint that
         v -= .30 * m['recess'] * a.sc[i] * np.exp(-(dc / .0016) ** 2) + .12 * m['recess'] * a.sc[i] * np.exp(-dc / .007)
         # contact shadow: tight where parts meet, soft around them
         v -= m['recess'] * (.52 * (1 - occ_s) ** 1.25 + .34 * (1 - occ_l) ** 1.15)
+        if a.worn: v -= .60 * step(.80, .30, a.aox[i]); acc *= step(.2, .6, a.aox[i])      # the inside of a worn piece falls into shadow
         over = None
         for b in riv:
             if p['rivet'] and b is not p or p['zone'] == 2: continue
@@ -172,7 +193,9 @@ def paint_b(a, extra=None):
         tone[i] = v; v = np.where(v > .9, .9 + .1 * np.tanh((v - .9) / .1 * .7), v); v = np.where(v < .1, .1 * np.exp((v - .1) / .1 * .8), v); L = ramp(v, m['ramp'], m['pos'])
         L += mix_accent(L, m['accent'], acc) if acc.any() else 0
         if over is not None: rm = LIB[a.cfg['zones']['0']]; L = L + (ramp(v, rm['ramp'], rm['pos']) - L) * over[:, None]
-        warm = fbm(P * (16 if m['kind'] != 'wood' else 22) + c * 2.3, s + 21, 2); L[:, 1] += m['temperature'] * warm * .55; L[:, 2] += m['temperature'] * (warm + .35 * (v - .5)); lab[i] = L
+        warm = fbm(P * (16 if m['kind'] != 'wood' else 22) + (a.haft['id'] if m.get('twist') else c) * 2.3, s + 21, 2); L[:, 1] += m['temperature'] * warm * .55; L[:, 2] += m['temperature'] * (warm + .35 * (v - .5))
+        if m.get('board_hue') and not m['twist']: R = rng(s, 77); h = R.uniform(-1, 1); L[:, 1] += h * .45 * m['board_hue']; L[:, 2] += (h * .55 + R.uniform(-.5, .5)) * m['board_hue']      # each board came from a different tree
+        lab[i] = L
         a.rough[i] = np.clip(m['rough'] - .22 * (v - .5) * (m['kind'] == 'metal') + .25 * acc, .2, 1); a.metal[i] = m['kind'] == 'metal'
     a.tone = tone; a.lab = lab; return lab
 def mix_accent(L, h, t): return (oklab(hexc(h)) * np.array([.92, 1, 1]) + (L[:, :1] - .45) * np.array([[.75, 0, 0]]) - L) * t[:, None]
@@ -211,10 +234,10 @@ def paint_a(a, W):
         s = s[:: max(1, len(s) // 1200)]
         for q in range(0, len(u), 20000): j = u[q:q + 20000]; d = ((a.P[j][:, None] - a.P[s][None]) ** 2).sum(2); near = np.argpartition(d, 6, 1)[:, :6]; lab[j] = lab[s][near].mean(1)
     return lab, seen
-def broad(a, t, seen, cell=.009):
+def broad(a, t, seen, cell=.009, merge=False):
     """Average the projected tone in 9 mm blocks of each part: keeps the sheet's large light and dark, drops its pixels, silhouettes and gaps."""
     q = a.P / cell; i = np.floor(q).astype(np.int64); f = q - i; top = 0; w = np.zeros(a.n, F); K = []
-    for c in range(8): o = np.array([c & 1, c >> 1 & 1, c >> 2 & 1]); g = i + o + 512; K.append((((a.C.astype(np.int64) << 10 | g[:, 0]) << 10 | g[:, 1]) << 10 | g[:, 2], np.prod(np.where(o, f, 1 - f), axis=1)))
+    for c in range(8): o = np.array([c & 1, c >> 1 & 1, c >> 2 & 1]); g = i + o + 512; K.append(((((a.C * (not merge)).astype(np.int64) << 10 | g[:, 0]) << 10 | g[:, 1]) << 10 | g[:, 2], np.prod(np.where(o, f, 1 - f), axis=1)))
     u, inv = np.unique(np.concatenate([k for k, _ in K]), return_inverse=True); wt = np.concatenate([x for _, x in K]); inv = inv.reshape(8, -1); S = np.bincount(inv.ravel(), wt * np.tile(t * seen, 8), len(u)); D = np.bincount(inv.ravel(), wt * np.tile(seen.astype(F), 8), len(u)); A = np.bincount(inv.ravel(), wt, len(u)); m = S / np.maximum(D, 1e-3); conf = np.clip(D / np.maximum(A, 1e-6) * 1.6, 0, 1)
     return sum(x * (m * conf)[inv[k]] for k, (_, x) in enumerate(K)).astype(F)
 def paint_c(a, W):
@@ -235,7 +258,9 @@ def paint_c(a, W):
 
 
 def finish(a, lab, fp):
-    img, m = grow(a.img(unoklab(lab)), a.mask, 6); img = pad(img, m); Image.fromarray((np.clip(img, 0, 1)[::-1] * 255 + .5).astype(np.uint8)).save(fp, optimize=False)
+    img, m = grow(a.img(unoklab(lab)), a.mask, 6); img = pad(img, m)
+    if a.info.get('swatch'): x, y, n = a.info['swatch']; g = n // 4; img[y - g:y + n + g, x - g:x + n + g] = hexc(a.cfg.get('string', '#d9cba6'))
+    Image.fromarray((np.clip(img, 0, 1)[::-1] * 255 + .5).astype(np.uint8)).save(fp, optimize=False)
 def maps(a, fp):
     """Tangent normal, roughness, metal and occlusion from the same height field, for testing whether they earn their memory."""
     t, b = (x[a.mask] for x in a.tb); n = a.Nh; N = a.N; t = t - (t * N).sum(1, keepdims=True) * N; t /= np.linalg.norm(t, axis=1, keepdims=True).clip(1e-5); q = np.cross(N, t); q *= np.sign((q * b).sum(1, keepdims=True)) + (np.abs((q * b).sum(1, keepdims=True)) < 1e-9); v = np.stack([(n * t).sum(1), (n * q).sum(1), (n * N).sum(1)], 1); v /= np.linalg.norm(v, axis=1, keepdims=True).clip(1e-5)
