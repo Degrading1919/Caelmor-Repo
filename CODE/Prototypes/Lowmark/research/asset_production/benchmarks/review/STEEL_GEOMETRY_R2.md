@@ -103,6 +103,6 @@ The torso is being changed to solve the mail sleeve, so its pass covers the 97e4
 Feet are now 2,634 / 2,610 triangles, down from 2,888. The head is 2,144 on both, up from 2,048.
 
 **For the fitted review:** the helmet mail now ends higher at the back. With the full set on, a strip of the woman's bare neck shows between helmet and
-collar when her head bends fully down (a test pose, visible even in the far view), and a thin sliver shows at one moment of casting. The other twelve
+collar when her head bends fully down (a test pose, visible even in the far view), and a thin sliver shows at one moment of casting. The other thirteen
 game moments I viewed from behind were covered. The man showed none. A slightly taller mail collar at her nape would close it. That sits on the torso,
 so it is cheapest to do now, with the sleeve.
