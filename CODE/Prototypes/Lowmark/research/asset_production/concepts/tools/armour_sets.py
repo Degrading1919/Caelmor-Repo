@@ -31,7 +31,7 @@ class Worn(Iron):
         if not hasattr(s.b, 'tree'): from mathutils.bvhtree import BVHTree; s.b.tree = BVHTree.FromPolygons(s.b.V, s.b.F)
         shut = (R[0] - R[-1]).length < .08; C = sum(R, Vector()) / len(R) if shut else (R[0] + R[-1]) / 2; n = len(R); D = [(p - C).normalized() for p in R]; need = []
         for p, d in zip(R, D):
-            hit = s.b.tree.ray_cast(C, d); g = (hit[3] or 0) + o - (p - C).length; need.append(g if 0 < g < cap else 0.)
+            hit = s.b.tree.ray_cast(C, d); g = (hit[3] or 0) + o - (p - C).length; need.append(max(0., min(g, 2 * cap - g)))   # fades out past the cap, so an arm or leg in the way leaves no crease
         raw = need[:]; at = lambda q, i: q[i % n] if shut else q[max(0, min(n - 1, i))]
         for _ in range(4): need = [max(raw[i], (at(need, i - 1) + need[i] + at(need, i + 1)) / 3) for i in range(n)]   # ease the push into its neighbours, so no single point spikes
         return [p + d * g for p, d, g in zip(R, D, need)]

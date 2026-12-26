@@ -41,6 +41,7 @@ RAMPS = {  # grips, woods and small materials: shadow, dark, body, light
  'bogrust': ('#5a2a14', '#94482a', '#b85c34', '#e39a68'), 'brand': ('#2e120d', '#592419', '#7d3a2c', '#a8604f'),
  'riverglass': ('#1f5a52', '#3f8c7f', '#5fb0a0', '#c9efe6'), 'seam': ('#8a3208', '#c44f12', '#e0641e', '#ff9a4a'),
  'ember': ('#7a3a08', '#c96a18', '#e8892c', '#ffd08a'), 'enamel': ('#161c25', '#222b38', '#2f3a4a', '#55657c'),
+ 'boarhide': ('#2a1a11', '#4e3221', '#6b4630', '#a5764f'), 'homespun': ('#5f5239', '#a39472', '#cbbd9e', '#e9dfc6'),
  'string': ('#6d6250', '#a99b80', '#d1c5aa', '#f3ecdb'), 'innerlight': ('#e9d7a4', '#fff2cc', '#fffaf0', '#ffffff'),
 }
 WOODS = {'timber', 'riverash', 'charwood', 'stillwillow', 'stormwood', 'bogoak', 'ventpine', 'glasswood'}
@@ -74,6 +75,7 @@ def paint(name):
     if base in ('iron', 'mirewrought', 'copper'): p.update(scale=13 if base != 'copper' else 11, streak=(1, 1, 1), amp=.08 if base != 'copper' else .07)
     if base == 'deepwrought': p.update(amp=.06, light=.6)
     if base in ('linen', 'softhide', 'darkhide', 'mannequin'): p.update(amp=.035, scale=7, base=.30, light=.42)
+    if base in ('boarhide', 'homespun', 'mossdye', 'barkcloth', 'pondcloth'): p.update(amp=.045, scale=8, base=.32, light=.44)
     if base.startswith('hair'): p.update(amp=.03, scale=30, streak=(1, 1, .3), base=.26, light=.46, edge=.30, ao=.75)
     if base == 'mirewrought': p.update(edge=.80, amp=.045, scale=2.6, patina=.34)      # broad soft shifts that lighten toward the edges
     if base == 'steel': p.update(streak=(9, 1, .8), scale=4, amp=.08)

@@ -7,6 +7,8 @@ R, B, MONO, SER = 'segoeui.ttf', 'segoeuib.ttf', 'consola.ttf', 'constanb.ttf'
 
 FAM = {  # title, band line, swatches, kit shapes, construction, supporting materials
  'copper': ('Copper', 'Ordinary band', 'Rounded, hammered, tied on', [('Rounded wedge', 'M 80,20 L 80,50 C 60,60 40,85 15,80 C 0,60 0,10 15,-10 C 40,-15 60,10 80,20'), ('Flat disc', 'M 80,35 C 80,95 0,95 0,35 C 0,-25 80,-25 80,35'), ('Teardrop', 'M 40,85 C 55,55 80,45 72,15 C 65,-15 15,-15 8,15 C 0,45 25,55 40,85')], 'One cast piece, hammered cold, lashed in an X with rawhide'),
+ 'boarhide': ('Boarhide', 'Hide set, ordinary band', 'Thick slabs, big stitches', [('Rounded slab', 'M 5,14 L 5,66 L 14,75 L 66,75 L 75,66 L 75,14 L 66,5 L 14,5'), ('Bristle wedge', 'M 5,10 L 24,62 L 34,14 L 50,68 L 58,14 L 74,58 L 78,10')], 'Few large slabs joined with wide cross stitches'),
+ 'homespun': ('Homespun', 'Cloth set, ordinary band', 'Loose, patched, simple', [('Rectangle', 'M 12,2 L 12,78 L 68,78 L 68,2'), ('Square patch', 'M 18,18 L 16,64 L 64,66 L 66,16')], 'Two flat panels tied with a rope belt'),
  'iron': ('Iron', 'Ordinary band', 'Square, riveted, mended', [('Rectangle', 'M 5,5 L 5,75 L 75,75 L 75,5'), ('Square block', 'M 18,15 L 18,65 L 68,65 L 68,15'), ('L bracket', 'M 5,0 L 5,80 L 32,80 L 32,28 L 80,28 L 80,0')], 'Bars and plates folded, overlapped and riveted; every joint shows'),
  'steel': ('Steel', 'Ordinary band', 'Straight, beveled, exact', [('Narrow taper', 'M 28,-10 L 40,90 L 52,-10'), ('Diamond section', 'M 0,40 L 40,62 L 80,40 L 40,18'), ('Slim chevron', 'M 5,15 L 40,60 L 75,15 L 75,35 L 40,80 L 5,35')], 'Fitted socket, two side straps and flush pins'),
  'cinderbrand': ('Cinderbrand', 'Touched band', 'Hooked backward, branded, soot-black', [('Back hook', 'M 0,70 C 40,85 80,60 78,0 C 60,35 40,45 0,40'), ('Narrow spike', 'M 30,-10 L 40,90 L 50,-10'), ('Sunken brand', 'M 10,10 L 10,70 L 70,70 L 70,10')], 'Heavy one-piece forging; collars clamp shut like shackles'),
@@ -64,7 +66,7 @@ class Sheet:
             x += 40
         return x
     def shapes(s, fam, x, y, size=190, gap=235):
-        bd, ln = K['METALS'][fam][2], K['METALS'][fam][0]
+        G_ = K['METALS'].get(fam) or K['RAMPS'][fam]; bd, ln = G_[2], G_[0]
         if fam == 'hollowglass': bd = '#8e1c29'
         if fam == 'cinderbrand': bd = '#3b3842'
         for n, o in FAM[fam][3]:
