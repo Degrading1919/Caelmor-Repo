@@ -34,6 +34,16 @@ A flagged item is a place to look, not a verdict. Every problem is then labelled
 There is no clip for crouch, kneel, an overhead hold, lunge or head turns. Those are hand-set stills and every
 picture says STRESS POSE. Hit reaction and defeat are real clips; the hit is laid over the idle, as in the game.
 
+## Stillwater Serpent, third build (bc22f58, untextured)
+
+Passes the movement test on both bodies: 44 movements and poses, no stretching, skin as in the second build (one or two points on the male, none on the
+female). Crossing points fell again, to 2,433 on the male and 2,316 on the female. Both must-fix flaws are gone in the views taken: the front mantle scales in casting
+(2.4 and 3.84 s) and the male's sleeve in the run (0.88 s). The strap tips are clean in the walk and run.
+
+- **Open, animation:** cast 2.4 s, the left bracer cuts into the vest and belt, both bodies. Without the bracer the bare forearm sinks into the vest at the
+  same place, so the clip puts the arm inside the body. A slimmer bracer would only shrink the mark; the arm needs moving outward in the clip.
+- Mixed outfits ran without errors, but their pictures were not looked at for this build. The hair check was not repeated.
+
 ## Stillwater Serpent, second build (bc90068, untextured)
 
 Passes the movement test, with two flaws for the modeler to fix or accept. Full run on both bodies: 44 movements and poses, nine mixed outfits, all hair,
@@ -228,6 +238,10 @@ Flagged rounds: 9 of 256; the figures use clean rounds only.
 **Serpent, second build (19,760 triangles)**, 2:11 to 2:14 PM. Possibly contaminated: 32 of 80 rounds were flagged, mostly for Blender and Python work in other
 threads. Clean rounds only: RTX 5070 pieces 6.5 / 10.4 / 21.6, merged 3.8 / 8.2 / 15.6; Radeon pieces 8.0 / 13.6 / 27.4 (one clean round at 100), merged
 5.9 / 11.4 / 22.1. That is within about 0.3 ms of the first build at 50 characters, except where it was faster, so it needs no trimming either.
+
+**Serpent, third build (19,998 triangles)**, 2:33 to 2:35 PM, other threads paused, 1 of 80 rounds flagged. RTX 5070: no armor 2.8 / 5.4 / 11.3, pieces
+6.7 / 11.2 / 20.8, merged 3.7 / 8.9 / 16.7. Radeon: no armor 3.6 / 6.1 / 11.4, pieces 7.3 / 12.9 / 25.9, merged 5.7 / 10.6 / 20.5. This is the clean
+figure to use for Serpent; no trimming needed.
 
 What this shows:
 - The revised set has almost three times the overnight set's triangles and costs about the same: no measurable difference on the RTX 5070, and
