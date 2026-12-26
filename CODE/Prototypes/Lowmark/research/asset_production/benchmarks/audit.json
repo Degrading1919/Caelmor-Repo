@@ -6,23 +6,23 @@
   "family": "steel",
   "tris": 2572,
   "budget": 12000,
-  "gpu_verts": 2066,
+  "gpu_verts": 2008,
   "zones": 2,
   "draw_calls": 1,
   "open_edges": 0,
   "sliver_tris": 0,
   "size": [
-   0.554,
-   0.299,
+   0.555,
+   0.298,
    0.279
   ],
   "min": [
-   -0.277,
+   -0.278,
    -0.156,
    -0.002
   ],
   "max": [
-   0.277,
+   0.278,
    0.142,
    0.277
   ],
@@ -30,7 +30,7 @@
   "set": "echohewn_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 144192
+  "glb_bytes": 140944
  },
  "echohewn_feet_male": {
   "id": "echohewn_feet_male",
@@ -39,23 +39,23 @@
   "family": "steel",
   "tris": 2572,
   "budget": 12000,
-  "gpu_verts": 2072,
+  "gpu_verts": 2014,
   "zones": 2,
   "draw_calls": 1,
   "open_edges": 0,
   "sliver_tris": 2,
   "size": [
-   0.562,
-   0.304,
+   0.558,
+   0.303,
    0.28
   ],
   "min": [
-   -0.281,
-   -0.174,
+   -0.279,
+   -0.173,
    -0.002
   ],
   "max": [
-   0.281,
+   0.279,
    0.13,
    0.278
   ],
@@ -63,32 +63,32 @@
   "set": "echohewn_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 144764
+  "glb_bytes": 141516
  },
  "echohewn_hands_female": {
   "id": "echohewn_hands_female",
   "name": "Echohewn Hand Wraps",
   "category": "hands",
   "family": "steel",
-  "tris": 1568,
+  "tris": 1712,
   "budget": 12000,
-  "gpu_verts": 1272,
+  "gpu_verts": 1402,
   "zones": 1,
   "draw_calls": 1,
   "open_edges": 0,
   "sliver_tris": 0,
   "size": [
-   0.773,
-   0.134,
-   0.186
+   0.784,
+   0.14,
+   0.188
   ],
   "min": [
-   -0.387,
-   -0.062,
-   0.844
+   -0.392,
+   -0.068,
+   0.842
   ],
   "max": [
-   0.387,
+   0.392,
    0.073,
    1.03
   ],
@@ -96,32 +96,32 @@
   "set": "echohewn_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 93704
+  "glb_bytes": 101848
  },
  "echohewn_hands_male": {
   "id": "echohewn_hands_male",
   "name": "Echohewn Hand Wraps",
   "category": "hands",
   "family": "steel",
-  "tris": 1568,
+  "tris": 1712,
   "budget": 12000,
-  "gpu_verts": 1272,
+  "gpu_verts": 1402,
   "zones": 1,
   "draw_calls": 1,
   "open_edges": 0,
   "sliver_tris": 0,
   "size": [
-   0.883,
-   0.152,
-   0.187
+   0.892,
+   0.157,
+   0.188
   ],
   "min": [
-   -0.442,
-   -0.083,
-   0.829
+   -0.446,
+   -0.088,
+   0.828
   ],
   "max": [
-   0.442,
+   0.446,
    0.069,
    1.016
   ],
@@ -129,7 +129,7 @@
   "set": "echohewn_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 93936
+  "glb_bytes": 102084
  },
  "echohewn_head_female": {
   "id": "echohewn_head_female",
@@ -202,25 +202,25 @@
   "name": "Echohewn Robe Skirt",
   "category": "legs",
   "family": "steel",
-  "tris": 4972,
+  "tris": 5188,
   "budget": 12000,
-  "gpu_verts": 3726,
+  "gpu_verts": 3833,
   "zones": 2,
   "draw_calls": 1,
   "open_edges": 0,
   "sliver_tris": 0,
   "size": [
-   0.695,
+   0.703,
    0.498,
    0.946
   ],
   "min": [
-   -0.347,
+   -0.351,
    -0.16,
    0.154
   ],
   "max": [
-   0.347,
+   0.351,
    0.338,
    1.1
   ],
@@ -228,32 +228,32 @@
   "set": "echohewn_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 251616
+  "glb_bytes": 258904
  },
  "echohewn_legs_male": {
   "id": "echohewn_legs_male",
   "name": "Echohewn Robe Skirt",
   "category": "legs",
   "family": "steel",
-  "tris": 4972,
+  "tris": 5188,
   "budget": 12000,
-  "gpu_verts": 3722,
+  "gpu_verts": 3829,
   "zones": 2,
   "draw_calls": 1,
   "open_edges": 0,
   "sliver_tris": 0,
   "size": [
-   0.704,
+   0.712,
    0.524,
    0.897
   ],
   "min": [
-   -0.352,
+   -0.356,
    -0.17,
    0.155
   ],
   "max": [
-   0.352,
+   0.356,
    0.354,
    1.052
   ],
@@ -261,28 +261,28 @@
   "set": "echohewn_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 251680
+  "glb_bytes": 258972
  },
  "echohewn_torso_female": {
   "id": "echohewn_torso_female",
   "name": "Echohewn Mantle",
   "category": "torso",
   "family": "steel",
-  "tris": 5030,
+  "tris": 5122,
   "budget": 12000,
-  "gpu_verts": 3797,
+  "gpu_verts": 3845,
   "zones": 2,
   "draw_calls": 1,
   "open_edges": 0,
   "sliver_tris": 0,
   "size": [
    0.729,
-   0.32,
+   0.327,
    0.542
   ],
   "min": [
    -0.364,
-   -0.154,
+   -0.161,
    0.947
   ],
   "max": [
@@ -294,28 +294,28 @@
   "set": "echohewn_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 255884
+  "glb_bytes": 259124
  },
  "echohewn_torso_male": {
   "id": "echohewn_torso_male",
   "name": "Echohewn Mantle",
   "category": "torso",
   "family": "steel",
-  "tris": 5026,
+  "tris": 5118,
   "budget": 12000,
-  "gpu_verts": 3779,
+  "gpu_verts": 3841,
   "zones": 2,
   "draw_calls": 1,
   "open_edges": 0,
   "sliver_tris": 0,
   "size": [
    0.851,
-   0.396,
+   0.403,
    0.618
   ],
   "min": [
    -0.426,
-   -0.157,
+   -0.164,
    0.913
   ],
   "max": [
@@ -327,7 +327,7 @@
   "set": "echohewn_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 255084
+  "glb_bytes": 259108
  },
  "steel_feet_female": {
   "id": "steel_feet_female",
@@ -666,7 +666,7 @@
   "family": "steel",
   "tris": 3534,
   "budget": 12000,
-  "gpu_verts": 2805,
+  "gpu_verts": 2803,
   "zones": 1,
   "draw_calls": 1,
   "open_edges": 0,
@@ -699,7 +699,7 @@
   "family": "steel",
   "tris": 3534,
   "budget": 12000,
-  "gpu_verts": 2807,
+  "gpu_verts": 2803,
   "zones": 1,
   "draw_calls": 1,
   "open_edges": 0,
@@ -961,9 +961,9 @@
   "name": "Stillwater Serpent Body Armor",
   "category": "torso",
   "family": "steel",
-  "tris": 6484,
+  "tris": 6564,
   "budget": 12000,
-  "gpu_verts": 5799,
+  "gpu_verts": 5852,
   "zones": 2,
   "draw_calls": 1,
   "open_edges": 0,
@@ -987,6 +987,6 @@
   "set": "stillwaterserpent_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 377052
+  "glb_bytes": 380500
  }
 }

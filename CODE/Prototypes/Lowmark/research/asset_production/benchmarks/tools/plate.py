@@ -37,7 +37,7 @@ def plate(it, S, a0, a1, top, bot, cols=(.25, .5, .75), rows=(.33, .67), off=0.,
           bind=None, role='metal', fill=None, center=False, both=True, bevel='', taper=None, fade=None, inside=False, keep=False, name='plate', smooth=38, tone=0., rim_tone=.10, edges='tblr', back=None, dip=0., **k):
     """Outline: a runs a0(t)..a1(t), height runs top(s)..bot(s). center: draw the left half from a = a0 and mirror it into one piece.
     rim: sides with a raised border. edges: sides that get thickness (leave out sides hidden under another plate). fill: (role, options) for the field inside the rim.
-    bevel: sides with a small plain chamfer. taper(u): rim width along an edge as a share of rw. fade(s, t): rim height as a share of rise. inside: also close the hidden side. back: (role, options) for the strip behind the edges. dip: how much deeper that strip goes behind the lower edge, to close a gap to the piece below."""
+    bevel: sides with a small plain chamfer. taper(u): rim width along an edge as a share of rw. fade(s, t): rim height as a share of rise. inside: also close the hidden side (2: with the rim's inner line, for plates that bend). back: (role, options) for the strip behind the edges. dip: how much deeper that strip goes behind the lower edge, to close a gap to the piece below."""
     c = lambda q: q if callable(q) else (lambda _: q); a0, a1, top, bot, off = c(a0), c(a1), c(top), c(bot), off if callable(off) else (lambda s, t, o=off: o)
     if center: rim, edges, bevel = rim.replace('l', ''), edges.replace('l', ''), bevel.replace('l', '')
     P = lambda s, t: S(mix(a0(t), a1(t), s), mix(top(s), bot(s), t), off(s, t))
@@ -84,9 +84,9 @@ def plate(it, S, a0, a1, top, bot, cols=(.25, .5, .75), rows=(.33, .67), off=0.,
             q = [I(*a), I(*b), inner(b), inner(a)]; F.append(q if sg > 0 else q[::-1]); T.append(.16)
             if lip and not inside: q = [inner(a), inner(b), deep(b), deep(a)]; (Fb if back else F).append(q if sg > 0 else q[::-1]); (Tb if back else T).append(-.08 if back else -.35)
     if inside:
-        A = [i for i, r in enumerate(R) if r[0] == 'm' or r[1] == 0]; D = [j for j, q in enumerate(C) if q[0] == 'm' or q[1] == 0]
+        A = [i for i, r in enumerate(R) if r[0] == 'm' or r[1] == 0 or inside == 2 and r[2] == 0]; D = [j for j, q in enumerate(C) if q[0] == 'm' or q[1] == 0 or inside == 2 and q[2] == 0]
         for i, i2 in zip(A, A[1:]):
-            for j, j2 in zip(D, D[1:]): q = [inner((i, j)), inner((i, j2)), inner((i2, j2)), inner((i2, j))]; F.append(q if sg > 0 else q[::-1]); T.append(-.4)
+            for j, j2 in zip(D, D[1:]): q = [inner((i, j)), inner((i, j2)), inner((i2, j2)), inner((i2, j))]; (Fb if back else F).append(q if sg > 0 else q[::-1]); (Tb if back else T).append(-.08 if back else -.4)
     sheets = [(F, T, role, k)] + ([(Ff, Tf, fill[0], {**k, **fill[1]})] if fill else []) + ([(Fb, Tb, back[0], {**k, **back[1]})] if back else []); r = []
     for f, t, ro, kk in sheets:
         if not f: continue
