@@ -19,10 +19,11 @@ Every file ran in its own ready stance and strikes on both bodies (`lab_run.mjs 
 | battleaxe, warhammer, greatsword, polearm, spear, hatchet, dagger, mace | 11 each | pass; at most 4 stray points |
 | sword, curved sword | 11 each | pass; up to 3 points touch the wrist on some |
 | pickaxe | 11 | pass, after its own ready and carry poses (the back point touched her cheek in the axe stance) |
-| iron_shield | 1 | pass in ready, block, walk and run |
-| timber_bow | 1 | pass; the string follows the hand and the limbs bend (male 48 cm draw, female 36 cm). The loosed string still grazes the male wrist |
-| crossbow | 0 | aim, ready and run tested with a stand-in only |
-| staff | 0 | walk tested with a stand-in only |
+| shield | 11 | pass in ready and block; iron also walk and run. Mirewrought, Steel and Stillsilver count 12 to 50 skin points in the ready stance. Close views at the hip show no visible contact, so these look like false counts from open backs |
+| bow | 9 | pass; the string follows the hand and the limbs bend (male 48 cm draw, female 36 cm). The loosed string still grazes the male wrist on all nine |
+| crossbow | 11 | pass in ready and aim, at most 3 stray points; iron also in walk and run. The Skirl stock fin clears the cheek |
+| staff | 9 | pass in ready and cast, no overlap; Stormwood also in walk and run |
+| gathering tools | 6 | knife, prybar and hammer sit right in the hand; rod and sickle pass in their own moves; the net needs its bag on the other side (tested with a flipped copy, which passes) |
 
 The 24 weapons whose files changed in 25551be were rerun on both bodies, overlap check and pictures: all pass.
 
@@ -66,15 +67,15 @@ Recommended, not done: let the lower part of straight, shoulder and waves follow
 | two-handed impact | impact_2h | works; shoulder corner at the wind-up removed |
 | thrust | thrust | works with spears and polearms |
 | close combat | stab | works; wrist now straight |
-| archery | bow | works with a bending string |
-| crossbow | crossbow | aim and shoot, tested with a stand-in |
-| spellcasting | cast_staff | works with a stand-in staff |
+| archery | bow | works with a bending string on all nine bows |
+| crossbow | crossbow | works with all 11 models |
+| spellcasting | cast_staff | works with all nine staves; stands more upright so the foot clears the thigh |
 | shield | block | works; lowered so the eyes stay clear |
-| gathering | mine, impact_1h | works |
+| gathering | mine, impact_1h, rod_cast, rod_wait, net_scoop, reap | works on both bodies; wrists peak at 61 degrees or less in the four new moves. Prybar and hammer use impact_1h, the knife has only a stance |
 | ready stances | nine ready_* | done |
 | carrying over walk and run | carry_1h, 2h, pick, great, spear, staff, xbow, shield | viewed on both bodies. Carry clips move the arms only |
 
-Weapon class coverage was checked against pre-Evolution of Combat RuneScape's stab, slash and crush split by weapon type (oldschool.runescape.wiki, Attack types and Weapons/Categories). No timings or animations were taken from it. A search for how its helmets treat hair and beards found no source, so the helmet rule here is our own.
+Weapon class coverage was checked against pre-Evolution of Combat RuneScape's stab, slash and crush split by weapon type (oldschool.runescape.wiki, Attack types and Weapons/Categories). No timings or animations were taken from it. Its fishing wiki page lists separate net, rod and harpoon animations (runescape.wiki/w/Fishing), which is the grouping used here; nothing was found for sickles. A search for how its helmets treat hair and beards found no source, so the helmet rule here is our own.
 
 ## Crowd cost (1600 x 900, shadows on, male body)
 

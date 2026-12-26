@@ -10,7 +10,7 @@ const TYPES = {'.html': 'text/html', '.js': 'text/javascript', '.json': 'applica
 const srv = createServer(async (q, a) => {const p = '.' + normalize(decodeURIComponent(new URL(q.url, 'http://x').pathname)).replace(/\\/g, '/'); try {let b = await readFile(p); if (PATCH && p === './kit/body.js') b = patch(b.toString()); a.writeHead(200, {'content-type': TYPES[extname(p)] || 'application/octet-stream'}); a.end(b)} catch {a.writeHead(404); a.end()}});
 await new Promise(r => srv.listen(0, '127.0.0.1', r));
 const BASE = `http://127.0.0.1:${srv.address().port}/tools/char/lab/lab.html`, DIR = arg('--dir', 'lab'), OUT = `.work/char/${DIR}/`, mode = process.argv[2];
-const go = async (b, n, w = 1500, h = 800) => {const p = await (await b.newContext({viewport: {width: w, height: h}})).newPage(); p.on('pageerror', e => console.log('ERR', String(e))); p.on('console', m => m.type() !== 'log' && m.type() !== 'debug' && console.log('console', m.text().slice(0, 200))); await p.goto(BASE + `?d=${DIR}&n=` + n); await p.waitForFunction(() => window.ready, null, {timeout: 60000}); return p};
+const go = async (b, n, w = 1500, h = 800) => {const p = await (await b.newContext({viewport: {width: w, height: h}})).newPage(); p.on('pageerror', e => console.log('ERR', String(e))); p.on('console', m => m.type() !== 'log' && m.type() !== 'debug' && console.log('console', m.text().slice(0, 200))); for (let k = 0; ; k++) try {await p.goto(BASE + `?d=${DIR}&n=` + n); await p.waitForFunction(() => window.ready, null, {timeout: 20000}); return p} catch (e) {if (k === 2) throw e}}; // a local request sometimes times out on this PC
 const ALL = arg('--bodies', 'own5k,own10k,tripo5k');
 
 if (mode === 'measure') {

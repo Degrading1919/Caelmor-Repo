@@ -27,6 +27,10 @@ SPEAR = dict(STAND, R=(.24, .00, -.46), dir=(-.20, .95, .20), edge=(-.35, .3, -.
 PICK = dict(TWO, R=(.20, .27, -.42), dir=(-.40, .56, .73), edge=(-.2, .78, -.6))  # the back point of a pick needs room by the cheek
 XBOW = dict(STAND, R=(.15, .24, -.36), dir=(.10, .45, .88), edge=(-.35, .82, -.42), on=0, xbow=(.27, .055), turn=(-24, -34), pv=(.75, .5, -.55))
 
+# Gathering tools. RuneScape reference for the grouping only: one looping action per tool while the player gathers. The moves are Caelmor's own.
+ROD = dict(TWO, R=(.15, .34, -.33), dir=(-.02, .80, .60), edge=(0, .60, -.80), on=-.20, turn=(-10, -8), lean=(3, 0))
+NET = dict(TWO, R=(0.12, 0.36, -.34), dir=(-.10, .92, .32), edge=(-0.95, 0, 0.2), on=-0.18, turn=(-14, -14), lean=(6, 0), hip=(0, 0, -.06))
+
 MOVES = {
  'crossbow': dict(base=XBOW, end=1.35, impact=.62, keys=[
    (0, {}), (.40, dict(R=(.12, .30, -.07), dir=(.02, -.06, 1), edge=(-.08, 1, .05), turn=(-30, -42), lean=(3, 0), hip=(0, 0, -.05))),
@@ -67,10 +71,26 @@ MOVES = {
    (.62, dict(R=(.10, .30, -.06), dir=(.05, .35, .93), edge=(0, .94, -.35), on=.18, turn=(-8, -8), lean=(6, 0), hip=(0, .02, -.06))),
    (.72, dict(R=(.17, .30, -.38), dir=(-.12, .95, .20), edge=(0, .2, -.98), on=.16, turn=(-2, 2), lean=(18, 0), hip=(0, .05, -.11))),
    (.88, dict(R=(.17, .29, -.39), dir=(-.12, .95, .16))), (1.5, 'base')]),
+ 'rod_cast': dict(base=ROD, end=1.6, impact=.74, keys=[
+   (0, {}), (.46, dict(R=(.20, .16, -.02), dir=(.16, -.50, .85), edge=(.05, .85, .5), turn=(-22, -30), lean=(-4, 3), hip=(.02, -.05, -.03))),
+   (.62, dict(R=(.14, .36, -.02), dir=(.06, .40, .92), edge=(0, .92, -.40), turn=(-10, -10), lean=(4, 0), hip=(0, .02, -.05))),
+   (.74, dict(R=(.14, .44, -.20), dir=(0, .90, .42), edge=(0, .42, -.90), turn=(-6, -4), lean=(9, 0), hip=(0, .05, -.08))),
+   (.92, dict(R=(.14, .42, -.24), dir=(0, .93, .36), edge=(0, .36, -.93))), (1.6, 'base')]),
+ 'rod_wait': dict(base=ROD, end=3.0, impact=0, loop=True, keys=[
+   (0, {}), (.9, dict(R=(.15, .36, -.32), hip=(0, .01, -.055))), (1.9, dict(R=(.15, .34, -.33), dir=(-.02, .78, .62))), (2.15, dict(R=(.15, .32, -.29), dir=(-.02, .68, .73), edge=(0, .73, -.68), lean=(0, 0))), (2.45, dict(R=(.15, .34, -.33), dir=(-.02, .80, .60))), (3.0, 'base')]),
+ 'net_scoop': dict(base=NET, end=1.9, impact=.80, loop=True, keys=[
+   (0, {}), (.42, dict(R=(0.14, 0.32, -.32), dir=(-.08, .97, .05), turn=(-18, -22), lean=(8, 0), hip=(.02, -.03, -.08))),
+   (.80, dict(R=(0.10, 0.44, -.42), dir=(-.08, .84, -.54), turn=(-10, -6), lean=(24, 0), hip=(0, .06, -.16))),
+   (1.05, dict(R=(0.09, 0.48, -.40), dir=(-.10, .92, -.36), lean=(24, 0))),
+   (1.35, dict(R=(0.11, 0.40, -.29), dir=(-.10, .90, .40), turn=(-12, -10), lean=(8, 0), hip=(0, .01, -.08))), (1.9, 'base')]),
+ 'reap': dict(base=dict(STAND, pv=(.9, .45, .1), R=(.34, .30, -.50), dir=(.10, .95, -.10), edge=(-.85, .1, -.5), L=(-.16, .42, -.52), Ldir=(.5, .8, 0), Ledge=(.5, -.2, -.8), lean=(20, 0), hip=(0, .02, -.14)), end=1.3, impact=.56, loop=True, keys=[
+   (0, {}), (.32, dict(R=(.46, .20, -.50), dir=(.55, .82, -.10), edge=(-.80, .55, -.2), turn=(-20, -28), lean=(18, 3))),
+   (.56, dict(R=(.18, .46, -.60), dir=(-.15, .97, -.16), edge=(-.98, -.13, -.1), turn=(-6, 4), lean=(26, 0), hip=(0, .05, -.17))),
+   (.72, dict(R=(.00, .38, -.58), dir=(-.62, .76, -.14), edge=(-.76, -.62, -.1), turn=(2, 14), L=(-.22, .36, -.46))), (1.3, 'base')]),
  'cast_staff': dict(base=dict(STAND, R=(.30, .26, -.30), dir=(-.05, .12, .99), edge=(-.25, .95, 0)), end=1.5, impact=.72, keys=[
    (0, {}), (.42, dict(R=(.26, .14, -.06), dir=(.10, -.25, .96), turn=(-24, -34), lean=(-4, 2), hip=(.02, -.05, -.04), L=(-.16, .36, -.14), Ldir=(.6, 0, .8), Ledge=(.1, .95, .3))),
-   (.72, dict(R=(.14, .48, -.06), dir=(-.05, .62, .78), edge=(-.1, .78, -.62), turn=(-4, 8), lean=(8, 0), hip=(0, .07, -.07), L=(-.32, .10, -.28))),
-   (.98, dict(R=(.14, .47, -.07))), (1.5, 'base')]),
+   (.72, dict(R=(.20, .48, -.08), dir=(-.12, .40, .91), edge=(-.1, .91, -.40), turn=(-4, 8), lean=(8, 0), hip=(0, .07, -.07), L=(-.32, .10, -.28))),
+   (.98, dict(R=(.20, .47, -.09))), (1.5, 'base')]),
 }
 # Standing loops. `carry_*` keeps only the arm tracks, to lay over any walk or run.
 READY = {'ready_1h': STAND, 'ready_2h': TWO, 'ready_great': GREAT, 'ready_spear': SPEAR, 'ready_dagger': MOVES['stab']['base'], 'ready_shield': MOVES['block']['base'], 'ready_staff': MOVES['cast_staff']['base'], 'ready_xbow': XBOW, 'ready_pick': PICK}
