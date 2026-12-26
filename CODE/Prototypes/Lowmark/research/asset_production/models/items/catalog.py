@@ -69,4 +69,4 @@ TUNE.update({
 })
 for c in CATS: TUNE.setdefault(f'stillsilver_{c}', {}).update(sides={'swirl': 3}); TUNE.setdefault(f'cinderbrand_{c}', {}).update(fin_tol=.0045)
 for c in CATS: TUNE.setdefault(f'mirewrought_{c}', {}).update(stroke_w=2.4)
-TUNE['mirewrought_dagger'].update(sides={'stone': 6})
+TUNE['mirewrought_dagger'].update(sides={'stone': 5})

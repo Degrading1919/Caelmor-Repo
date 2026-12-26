@@ -260,42 +260,42 @@
   "match": "95%"
  },
  "iron_feet_female": {
-  "state": "modelled, second fit",
-  "fit": "first fit tested by the character thread (rest, walk, run, chop, thrust, draw, block): four fixes applied, retest pending"
+  "state": "modelled, third fit",
+  "fit": "first fit tested by the character thread (rest, walk, run, chop, thrust, draw, block): second fit retested, third fit has only small touch-ups"
  },
  "iron_feet_male": {
-  "state": "modelled, second fit",
-  "fit": "first fit tested by the character thread (rest, walk, run, chop, thrust, draw, block): four fixes applied, retest pending"
+  "state": "modelled, third fit",
+  "fit": "first fit tested by the character thread (rest, walk, run, chop, thrust, draw, block): second fit retested, third fit has only small touch-ups"
  },
  "iron_greatsword": {
   "match": "97%"
  },
  "iron_hands_female": {
-  "state": "modelled, second fit",
-  "fit": "first fit tested by the character thread (rest, walk, run, chop, thrust, draw, block): four fixes applied, retest pending"
+  "state": "modelled, third fit",
+  "fit": "first fit tested by the character thread (rest, walk, run, chop, thrust, draw, block): second fit retested, third fit has only small touch-ups"
  },
  "iron_hands_male": {
-  "state": "modelled, second fit",
-  "fit": "first fit tested by the character thread (rest, walk, run, chop, thrust, draw, block): four fixes applied, retest pending"
+  "state": "modelled, third fit",
+  "fit": "first fit tested by the character thread (rest, walk, run, chop, thrust, draw, block): second fit retested, third fit has only small touch-ups"
  },
  "iron_hatchet": {
   "match": "93%"
  },
  "iron_head_female": {
-  "state": "modelled, second fit",
-  "fit": "first fit tested by the character thread (rest, walk, run, chop, thrust, draw, block): four fixes applied, retest pending"
+  "state": "modelled, third fit",
+  "fit": "first fit tested by the character thread (rest, walk, run, chop, thrust, draw, block): second fit retested, third fit has only small touch-ups"
  },
  "iron_head_male": {
-  "state": "modelled, second fit",
-  "fit": "first fit tested by the character thread (rest, walk, run, chop, thrust, draw, block): four fixes applied, retest pending"
+  "state": "modelled, third fit",
+  "fit": "first fit tested by the character thread (rest, walk, run, chop, thrust, draw, block): second fit retested, third fit has only small touch-ups"
  },
  "iron_legs_female": {
-  "state": "modelled, second fit",
-  "fit": "first fit tested by the character thread (rest, walk, run, chop, thrust, draw, block): four fixes applied, retest pending"
+  "state": "modelled, third fit",
+  "fit": "first fit tested by the character thread (rest, walk, run, chop, thrust, draw, block): second fit retested, third fit has only small touch-ups"
  },
  "iron_legs_male": {
-  "state": "modelled, second fit",
-  "fit": "first fit tested by the character thread (rest, walk, run, chop, thrust, draw, block): four fixes applied, retest pending"
+  "state": "modelled, third fit",
+  "fit": "first fit tested by the character thread (rest, walk, run, chop, thrust, draw, block): second fit retested, third fit has only small touch-ups"
  },
  "iron_mace": {
   "match": "92%"
@@ -319,12 +319,12 @@
   "fit": "passed, both bodies"
  },
  "iron_torso_female": {
-  "state": "modelled, second fit",
-  "fit": "first fit tested by the character thread (rest, walk, run, chop, thrust, draw, block): four fixes applied, retest pending"
+  "state": "modelled, third fit",
+  "fit": "first fit tested by the character thread (rest, walk, run, chop, thrust, draw, block): second fit retested, third fit has only small touch-ups"
  },
  "iron_torso_male": {
-  "state": "modelled, second fit",
-  "fit": "first fit tested by the character thread (rest, walk, run, chop, thrust, draw, block): four fixes applied, retest pending"
+  "state": "modelled, third fit",
+  "fit": "first fit tested by the character thread (rest, walk, run, chop, thrust, draw, block): second fit retested, third fit has only small touch-ups"
  },
  "iron_warhammer": {
   "match": "95%"

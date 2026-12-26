@@ -3176,9 +3176,9 @@
   "name": "Iron Boots",
   "category": "feet",
   "family": "iron",
-  "tris": 968,
+  "tris": 1016,
   "budget": 1200,
-  "gpu_verts": 1021,
+  "gpu_verts": 1095,
   "zones": 3,
   "draw_calls": 1,
   "open_edges": 0,
@@ -3202,16 +3202,16 @@
   "set": "iron_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 76192
+  "glb_bytes": 80624
  },
  "iron_feet_male": {
   "id": "iron_feet_male",
   "name": "Iron Boots",
   "category": "feet",
   "family": "iron",
-  "tris": 968,
+  "tris": 1016,
   "budget": 1200,
-  "gpu_verts": 998,
+  "gpu_verts": 1070,
   "zones": 3,
   "draw_calls": 1,
   "open_edges": 0,
@@ -3235,7 +3235,7 @@
   "set": "iron_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 75084
+  "glb_bytes": 79404
  },
  "iron_greatsword": {
   "id": "iron_greatsword",
@@ -3405,12 +3405,12 @@
   "size": [
    0.225,
    0.24,
-   0.254
+   0.224
   ],
   "min": [
    -0.113,
    -0.138,
-   1.433
+   1.463
   ],
   "max": [
    0.113,
@@ -3438,12 +3438,12 @@
   "size": [
    0.201,
    0.235,
-   0.204
+   0.206
   ],
   "min": [
    -0.101,
    -0.118,
-   1.525
+   1.523
   ],
   "max": [
    0.101,
@@ -3496,7 +3496,7 @@
   "family": "iron",
   "tris": 1504,
   "budget": 2500,
-  "gpu_verts": 1565,
+  "gpu_verts": 1564,
   "zones": 2,
   "draw_calls": 1,
   "open_edges": 0,
@@ -3520,7 +3520,7 @@
   "set": "iron_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 110056
+  "glb_bytes": 110000
  },
  "iron_mace": {
   "id": "iron_mace",
@@ -3769,7 +3769,7 @@
   "family": "iron",
   "tris": 1486,
   "budget": 3500,
-  "gpu_verts": 1651,
+  "gpu_verts": 1654,
   "zones": 3,
   "draw_calls": 1,
   "open_edges": 0,
@@ -3793,7 +3793,7 @@
   "set": "iron_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 114532
+  "glb_bytes": 114700
  },
  "iron_torso_male": {
   "id": "iron_torso_male",
@@ -3802,7 +3802,7 @@
   "family": "iron",
   "tris": 1494,
   "budget": 3500,
-  "gpu_verts": 1592,
+  "gpu_verts": 1596,
   "zones": 3,
   "draw_calls": 1,
   "open_edges": 0,
@@ -3826,7 +3826,7 @@
   "set": "iron_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 111456
+  "glb_bytes": 111680
  },
  "iron_warhammer": {
   "id": "iron_warhammer",
@@ -3964,9 +3964,9 @@
   "name": "Mirewrought Dagger",
   "category": "dagger",
   "family": "mirewrought",
-  "tris": 508,
+  "tris": 492,
   "budget": 500,
-  "gpu_verts": 722,
+  "gpu_verts": 714,
   "zones": 4,
   "draw_calls": 1,
   "open_edges": 12,
@@ -3996,7 +3996,7 @@
   "painted_later": [],
   "set": "dagger",
   "concept": "",
-  "glb_bytes": 30808
+  "glb_bytes": 30424
  },
  "mirewrought_greatsword": {
   "id": "mirewrought_greatsword",
