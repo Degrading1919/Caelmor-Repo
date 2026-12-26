@@ -24,7 +24,7 @@ Every file ran in its own ready stance and strikes on both bodies (`lab_run.mjs 
 | crossbow | 0 | aim, ready and run tested with a stand-in only |
 | staff | 0 | walk tested with a stand-in only |
 
-Several blades and heads were rebuilt in 25551be after this run. Their grips are unchanged, but the new shapes have not been rerun.
+The 24 weapons whose files changed in 25551be were rerun on both bodies, overlap check and pictures: all pass.
 
 ## Worn pieces (both bodies)
 
@@ -36,7 +36,7 @@ Several blades and heads were rebuilt in 25551be after this run. Their grips are
 | hair_tousled, hair_low_bun, short beard | rest, run (bow draw and chop before the socket correction) | fit at hairline, ears and nape. The long bun touches nothing in these poses |
 | helmet over hair | rest, run | beard works; tall hair and the bun break through, so closed helmets must hide hair |
 
-Pictures: `iron_set_both_bodies.jpg`, `weapon_fit_both_bodies.jpg`.
+Pictures: `iron_set_game_camera.jpg` (game's default camera and closer), `iron_set_both_bodies.jpg`, `weapon_fit_both_bodies.jpg`.
 
 ## Movement families (`tools/char/lab/lab_moves.py`)
 
@@ -58,17 +58,23 @@ Pictures: `iron_set_both_bodies.jpg`, `weapon_fit_both_bodies.jpg`.
 
 Weapon class coverage was checked against pre-Evolution of Combat RuneScape's stab, slash and crush split by weapon type (oldschool.runescape.wiki, Attack types and Weapons/Categories). No timings or animations were taken from it. A search for how its helmets treat hair and beards found no source, so the helmet rule here is our own.
 
-## Crowd cost (1600 x 900, shadows on, median frame in ms, male body)
+## Crowd cost (1600 x 900, shadows on, male body)
 
-| Characters | RTX 5070: bare / armour in pieces / merged | Radeon 780M: bare / pieces / merged |
-|---|---|---|
-| 25 | 3.0 / 6.2 / 5.7 | 6.0 / 11.2 / 6.1 |
-| 50 | 5.3 / 11.1 / 8.8 | 10.6 / 19.8 / 11.9 |
-| 100 | 10.6 / 21.8 / 15.8 | 19.3 / 29.2 / 23.6 |
+Middle of four runs, with the lowest and highest run in brackets. Milliseconds per frame.
 
+| Characters | Card | Bare | Armour in five pieces | Armour merged into one mesh |
+|---|---|---|---|---|
+| 25 | RTX 5070 | 3.6 (3.0-5.4) | 7.8 (6.5-10.0) | 5.2 (3.9-5.8) |
+| 50 | RTX 5070 | 6.7 (5.8-9.2) | 13.6 (10.8-17.4) | 9.3 (7.0-10.4) |
+| 100 | RTX 5070 | 14.0 (11.1-17.1) | 25.6 (19.6-31.3) | 16.7 (13.8-20.4) |
+| 25 | Radeon 780M | 5.3 (4.5-6.7) | 8.8 (7.6-9.8) | 6.3 (5.7-8.9) |
+| 50 | Radeon 780M | 8.6 (7.6-11.0) | 13.9 (13.1-15.6) | 11.1 (9.8-14.4) |
+| 100 | Radeon 780M | 15.3 (14.6-16.9) | 27.9 (22.3-30.5) | 22.4 (18.6-23.1) |
+
+- Merging saves about a third on the RTX 5070 and about a fifth to a quarter on the Radeon. At 25 and 50 characters the Radeon ranges overlap.
 - Triangles go down with armour on (18,982 against 21,346 per character, shadow pass included) because covered skin is dropped. The cost is draw calls: 2 per bare character, 14 in armour and a sword, 6 when the five pieces are merged into one mesh.
 - Priorities: merge worn pieces when equipment changes, hide covered skin, then fewer shadow casters at a distance.
-- Measured in the lab with other programs running, one run per case. It is not the live game.
+- Measured in the lab with the browser and Blender running (processor 23 to 53% busy), always in the order bare, pieces, merged. It is not the live game, and a quiet PC would give tighter numbers.
 
 ## Lessons
 

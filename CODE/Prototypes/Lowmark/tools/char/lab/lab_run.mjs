@@ -257,7 +257,7 @@ if (mode === 'fit') {
 if (mode === 'batch') {
  const {readdirSync} = await import('node:fs'), dir = 'research/asset_production/models/glb/';
  const POSES = {sword: ['ready_1h@0', 'slash_1h@.33', 'slash_1h@.5', 'slash_1h@.7'], dagger: ['ready_dagger@0', 'stab@.2', 'stab@.36'], hatchet: ['ready_1h@0', 'impact_1h@.36', 'impact_1h@.56'], mace: ['ready_1h@0', 'impact_1h@.36', 'impact_1h@.56'], pickaxe: ['ready_pick@0', 'walk+carry_pick@.3', 'run+carry_pick@.1', 'mine@.46', 'mine@.72'], battleaxe: ['ready_2h@0', 'impact_2h@.48', 'impact_2h@.76'], warhammer: ['ready_2h@0', 'impact_2h@.48', 'impact_2h@.76'], greatsword: ['ready_great@0', 'slash_2h@.44', 'slash_2h@.66', 'slash_2h@.84'], polearm: ['ready_spear@0', 'thrust@.3', 'thrust@.52'], spear: ['ready_spear@0', 'thrust@.3', 'thrust@.52'], staff: ['ready_staff@0', 'cast_staff@.42', 'cast_staff@.72'], crossbow: ['ready_xbow@0', 'crossbow@.5'], bow: ['bow@.5', 'bow@1.15', 'bow@1.3'], shield: ['ready_shield@0', 'block@.2']};
- const kinds = arg('--kinds', '').split(','), files = readdirSync(dir).filter(f => f.endsWith('.glb') && kinds.includes(f.replace('.glb', '').split('_').pop())), b = await launch(), p = await go(b, ALL, 300, 300);
+ const kinds = arg('--kinds', '').split(','), files = readdirSync(dir).filter(f => f.endsWith('.glb') && new RegExp(arg('--only', '.')).test(f) && kinds.includes(f.replace('.glb', '').split('_').pop())), b = await launch(), p = await go(b, ALL, 300, 300);
  for (const n of arg('--bodies', 'ref5k').split(',')) {
   const res = await p.evaluate(async ([n, list]) => {
    const T = L.T, W = 250, cv = document.createElement('canvas'), cols = 3, per = Math.ceil(list.length / 2); cv.width = W * cols * 2; cv.height = W * per; const g = cv.getContext('2d'); L.r.setSize(W, W); L.cam.aspect = 1; const h = L.make(n); h.updateMatrixWorld(true); L.restOf(h); L.prep(h); L.seats(h); const c = h.userData.body, out = {}, V = () => new T.Vector3();
@@ -313,4 +313,15 @@ if (mode === 'gear') {
   console.log(kind, JSON.stringify(res.o)); await writeFile(OUT + `gear_${kind}.jpg`, Buffer.from(res.url.split(',')[1], 'base64')); await p.close();
  }
  await b.close(); srv.close();
+}
+// Both bodies in a full set at the game's own default camera (58 degree lens, 7.5 m, 32 degrees down) and a closer look: `duo`.
+if (mode === 'duo') {
+ const b = await launch(), p = await go(b, 'ref5k,reff5k2', 1600, 900), G = '/research/asset_production/models/glb/';
+ const url = await p.evaluate(async G => {
+  const T = L.T, set = ['head', 'torso', 'legs', 'feet', 'hands'], cv = document.createElement('canvas'); cv.width = 1600; cv.height = 1800; const g = cv.getContext('2d'); L.r.toneMappingExposure = 1.7; L.r.setSize(1600, 900); L.cam.aspect = 1600 / 900;
+  for (const [i, [n, s]] of [['ref5k', 'male'], ['reff5k2', 'female']].entries()) {const h = L.make(n); h.updateMatrixWorld(true); L.restOf(h); L.prep(h); L.seats(h); await L.wear(h, set.map(x => `${G}iron_${x}_${s}.glb`)); L.cover(h, true); await L.equip(h, `glb:${G}iron_sword.glb`, `glb:${G}iron_shield.glb`); L.pose(h, [['ready_shield', 0]]); h.position.set(i ? .75 : -.75, 0, 0); h.rotation.y = i ? -.25 : .2; h.updateMatrixWorld(true)}
+  for (const [k, [d, deg, y]] of [[7.5, 32, 1.17], [3.6, 14, 1]].entries()) {const a = deg * Math.PI / 180, w = .25; view([Math.sin(w) * Math.cos(a) * d, y + Math.sin(a) * d, Math.cos(w) * Math.cos(a) * d], [0, y, 0], k ? 40 : 58); L.r.render(L.s, L.cam); g.drawImage(L.r.domElement, 0, k * 900)}
+  return cv.toDataURL('image/jpeg', .9);
+ }, G);
+ await writeFile(OUT + 'duo.jpg', Buffer.from(url.split(',')[1], 'base64')); await b.close(); srv.close();
 }
