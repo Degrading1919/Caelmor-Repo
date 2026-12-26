@@ -1,0 +1,35 @@
+<!doctype html><meta charset=utf-8><title>Material samples (experiment)</title><style>body{margin:0;overflow:hidden}canvas{display:block}</style>
+<script type=importmap>{"imports":{"three":"/Lowmark/node_modules/three/build/three.module.js","three/addons/":"/Lowmark/node_modules/three/examples/jsm/"}}</script>
+<script type=module>
+// EXPERIMENT, outside the live game. The sample forms under the game's own light presets and final colour pass, plus one plain neutral light.
+import * as T from 'three';
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+import {finish} from '/Whisperflow/finish.js';
+import {CLIMATES} from '/Lowmark/core/atmosphere.js';
+const D = '/Lowmark/.work/tex/smp/', r = new T.WebGLRenderer({antialias: true, preserveDrawingBuffer: true}); r.setPixelRatio(1); r.setSize(innerWidth, innerHeight); r.shadowMap.enabled = true; r.shadowMap.type = T.PCFShadowMap; document.body.append(r.domElement);
+const s = new T.Scene(), cam = new T.PerspectiveCamera(34, innerWidth / innerHeight, .082, 288), sun = new T.DirectionalLight(), hemi = new T.HemisphereLight(); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); Object.assign(sun.shadow.camera, {left: -3, right: 3, top: 3, bottom: -3, near: 1, far: 140}); sun.shadow.normalBias = .006; s.add(sun, hemi, sun.target);
+const floor = new T.Mesh(new T.PlaneGeometry(80, 80), new T.MeshStandardMaterial({color: 0x747a37, roughness: 1})); floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; s.add(floor);
+const draw = finish(r), gl = new GLTFLoader(), tl = new T.TextureLoader(), geo = {}, tex = {};
+const NEUTRAL = {bg: 0x8c8c8c, sun: 0xffffff, sunI: 2.0, sky: 0xffffff, ground: 0x8a8a8a, hemiI: 1.5, dir: [-30, 45, 40]};
+const pm = new T.PMREMGenerator(r); let env, climateNow;
+// one small reflection for the whole scene: sky, a soft horizon, ground and the sun's glow, in the preset's own colours
+function reflection(c) {const e = new T.Scene(), sky = new T.Color(c.sky).multiplyScalar(c.hemiI * .62), gr = new T.Color(c.ground).multiplyScalar(c.hemiI * .24), sun = new T.Color(c.sun).multiplyScalar(c.sunI * 2.2), d = new T.Vector3(...c.dir).normalize();
+ e.add(new T.Mesh(new T.SphereGeometry(5, 48, 32), new T.ShaderMaterial({side: T.BackSide, uniforms: {a: {value: sky}, b: {value: gr}, c: {value: sun}, d: {value: d}}, vertexShader: 'varying vec3 n;void main(){n=normalize(position);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}', fragmentShader: 'uniform vec3 a,b,c,d;varying vec3 n;void main(){vec3 m=normalize(n);float h=m.y;vec3 k=mix(b,a*.62,smoothstep(-.06,.10,h));k=mix(k,a*1.25,smoothstep(.10,.75,h));k*=1.-.45*exp(-pow((h-.02)/.10,2.));k+=c*pow(max(0.,dot(m,d)),14.);gl_FragColor=vec4(k,1.);}'})));
+ const t = pm.fromScene(e, 0, .1, 100, {size: 64}).texture; return t}
+const load = async (u, srgb) => tex[u] ??= tl.loadAsync(D + u).then(t => {t.flipY = false; t.colorSpace = srgb ? T.SRGBColorSpace : T.NoColorSpace; t.anisotropy = 4; return t});
+// q: {id, x, z, turn, size, mode} mode: matte | gloss | reflect | normal | plain
+async function mat(q) {const m = new T.MeshStandardMaterial({map: await load(`${q.id}_c${q.size}.png`, true), roughness: .62, metalness: 0});
+ if (q.mode === 'packed') {m.map = await load(`${q.id}_p${q.size}.png`, true); m.roughness = 1; m.metalness = q.metal ?? .75}
+ else if (q.mode !== 'matte') {const o = await load(`${q.id}_r${q.rsize || q.size}.png`); m.roughnessMap = m.metalnessMap = o; m.roughness = 1; m.metalness = q.mode === 'gloss' ? .0 : q.metal ?? .75}
+ if (/reflect|normal|packed/.test(q.mode)) {m.envMap = env; m.envMapIntensity = q.env ?? 1;      // reflections only: the hemisphere light already gives the soft light, so cloth and leather keep their brightness
+  m.onBeforeCompile = c => {c.fragmentShader = c.fragmentShader.replace('#include <lights_fragment_maps>', T.ShaderChunk.lights_fragment_maps.replace(/iblIrradiance \+= getIBLIrradiance\([^;]*;/, '') + '\nradiance *= mix(.55, 1., metalnessFactor);');
+   if (q.mode === 'packed') c.fragmentShader = c.fragmentShader.replace('#include <roughnessmap_fragment>', 'float packedA = sampledDiffuseColor.a, isMetal = smoothstep(.47, .53, packedA), roughnessFactor = packedA > .5 ? 2. - 2. * packedA : 2. * packedA;').replace('#include <metalnessmap_fragment>', 'float metalnessFactor = metalness * isMetal;')}; m.customProgramCacheKey = () => 'reflect-only' + q.mode}
+ if (q.mode === 'normal') m.normalMap = await load(`${q.id}_n${q.size}.png`); return m}
+window.C = {T, r, s, climate(k) {const c = k === 'neutral' ? NEUTRAL : CLIMATES[k]; s.background = new T.Color(c.bg); sun.color.set(c.sun); sun.intensity = c.sunI; hemi.color.set(c.sky); hemi.groundColor.set(c.ground); hemi.intensity = c.hemiI; sun.position.set(...c.dir); env = reflection(c); floor.material.color.set(k === 'neutral' ? 0x777777 : 0x747a37)},
+ async show(list) {for (const o of s.children.filter(o => o.userData.item)) s.remove(o); for (const q of list) {geo[q.id] ??= (await gl.loadAsync(D + q.id + '.glb')).scene; let g; geo[q.id].traverse(k => k.isMesh && (g = k.geometry)); const o = new T.Mesh(g, await mat(q)); o.castShadow = o.receiveShadow = true; o.userData.item = true; o.position.set(q.x, q.y || 0, q.z || 0); o.rotation.y = q.turn || 0; s.add(o)}},
+ async shot(px, py, pz, tx, ty, tz, fov = 34) {cam.fov = fov; cam.updateProjectionMatrix(); cam.position.set(px, py, pz); cam.lookAt(tx, ty, tz); for (let i = 0; i < 2; i++) draw(s, cam)},
+ envSize: () => [env.image?.width, env.image?.height],
+ // GPU cost: draw n copies filling the view many times and wait for the pixels each time
+ cost(n) {const px = new Uint8Array(4), g = r.getContext(), t0 = performance.now(); for (let i = 0; i < n; i++) {draw(s, cam); g.readPixels(0, 0, 1, 1, g.RGBA, g.UNSIGNED_BYTE, px)} return (performance.now() - t0) / n}};
+window.ready = true;
+</script>

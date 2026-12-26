@@ -1,5 +1,7 @@
 # Status, 26 December 2026
 
+**Superseded for new work:** the armor direction in `benchmarks/BRIEF.md` calls for a higher standard. See `METHOD2.md` for the revised method and where the textures below fall short. They stay as they are for now.
+
 **For review: 177 painted items.** All 167 weapons, shields, bows, staves, crossbows and tools, and the Iron armor set on both bodies (10 pieces). Painted with approach B, experimental, not in the live game. The Creative Director has not reviewed the look yet.
 
 | Sheet | Shows |
