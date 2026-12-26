@@ -1,13 +1,13 @@
 """Step 6 (Blender, background): write the textured game file and an editable source.
 
-blender -b --factory-startup -P export.py -- <work folder> <out root> <asset id> <variant> <runtime size>
+blender -b --factory-startup -P export.py -- <work folder> <out root> <asset id> <variant> <runtime size> [stored map size, 2048]
 GLB: same mesh, origin, anchors, _PART and node names as the delivered model, plus UVs and one base-colour texture; provisional vertex colour is dropped.
-BLEND: working copy with the 2048 px maps linked as switchable materials.
+BLEND: working copy with the stored map linked as switchable materials.
 """
 import bpy, sys, os, json, shutil
 import numpy as np
 from mathutils import Matrix
-A = sys.argv[sys.argv.index('--') + 1:]; W, out, id, v, size = os.path.abspath(A[0]), os.path.abspath(A[1]), A[2], A[3], int(A[4]); bpy.ops.wm.open_mainfile(filepath=f'{W}/{id}.blend'); obs = [o for o in bpy.data.objects if o.type == 'MESH']; root = bpy.data.objects[id]
+A = sys.argv[sys.argv.index('--') + 1:]; W, out, id, v, size = os.path.abspath(A[0]), os.path.abspath(A[1]), A[2], A[3], int(A[4]); keep_px = int(A[5]) if len(A) > 5 else 2048; bpy.ops.wm.open_mainfile(filepath=f'{W}/{id}.blend'); obs = [o for o in bpy.data.objects if o.type == 'MESH']; root = bpy.data.objects[id]
 
 
 def mat(name, png):
@@ -17,7 +17,7 @@ def use(o, m):
     for p in o.data.polygons: p.material_index = 0
 before = [tuple(x.co) for x in root.data.vertices]
 for d in ('glb', 'blend', 'maps'): os.makedirs(f'{out}/{d}', exist_ok=True)
-png = f'{out}/maps/{id}_basecolor_{size}.png'; shutil.copy(f'{W}/{id}_{v}_{size}.png', png); full = f'{out}/maps/{id}_basecolor_2048.png'; shutil.copy(f'{W}/{id}_{v}.png', full)
+png = f'{out}/maps/{id}_basecolor_{size}.png'; shutil.copy(f'{W}/{id}_{v}_{size}.png', png); full = f'{out}/maps/{id}_basecolor_{keep_px}.png'; shutil.copy(f'{W}/{id}_{v}.png' if keep_px == 2048 else f'{W}/{id}_{v}_{keep_px}.png', full)
 shared = mat('Caelmor item', png); [use(o, shared) for o in obs]      # a bow's string uses a swatch on the same sheet
 keep = {}
 for o in obs:
@@ -34,6 +34,6 @@ for o in names: o.name = o['anchor'] if 'anchor' in o else o.name.split('__')[-1
 bpy.ops.export_scene.gltf(filepath=f'{out}/glb/{id}.glb', export_format='GLB', use_selection=True, export_yup=True, export_animations=False, export_vertex_color='NONE', export_attributes=True, export_extras=True, export_texcoords=True, export_image_format='AUTO')
 for o, n in names.items(): o.name = n
 if HEAD: root.data.transform(Matrix.Translation(HEAD))
-big = mat(f'{id} painted 2048', full); [use(o, big) for o in obs]; assert np.abs(np.array(before) - np.array([tuple(x.co) for x in root.data.vertices])).max() < 1e-6
+big = mat(f'{id} painted {keep_px}', full); [use(o, big) for o in obs]; assert np.abs(np.array(before) - np.array([tuple(x.co) for x in root.data.vertices])).max() < 1e-6
 bpy.context.preferences.filepaths.save_version = 0; bpy.ops.wm.save_as_mainfile(filepath=f'{out}/blend/{id}.blend', compress=True); bpy.ops.file.make_paths_relative(); bpy.ops.wm.save_mainfile()
 print('EXPORT', id, v, size, 'glb', os.path.getsize(f'{out}/glb/{id}.glb'), 'tris', sum(len(p.vertices) - 2 for o in obs for p in o.data.polygons))

@@ -1,9 +1,18 @@
 {
- "skirl_warhammer": {"zones": {"0": "skirl", "1": "stormwood", "2": "wool"}, "seed": 3, "twist_from_cm": 24.5, "strike": [-20, -15],
-  "flutes": [{"curve": [[3.6, 66.2], [11.5, 66.0], [19.5, 68.6], [26.8, 74.6]], "offsets": [1.0, 0, -1.0], "from": [0.10, 0.06, 0.10], "to": [0.46, 0.60, 0.52], "width_cm": 0.56},
-             {"curve": [[3.6, 58.8], [9.5, 57.6], [15.0, 58.2], [20.2, 61.4]], "offsets": [0.48, -0.48], "from": [0.10, 0.10], "to": [0.50, 0.56], "width_cm": 0.44}]},
+ "skirl_warhammer": {"zones": {"0": "skirl", "1": "stormwood", "2": "wool"}, "seed": 3, "twist_from_cm": 24.5, "strike": [-20, -15], "flutes": [{"curve": [[3.6, 66.2], [11.5, 66.0], [19.5, 68.6], [26.8, 74.6]], "offsets": [1.0, 0, -1.0], "from": [0.1, 0.06, 0.1], "to": [0.46, 0.6, 0.52], "width_cm": 0.56}, {"curve": [[3.6, 58.8], [9.5, 57.6], [15.0, 58.2], [20.2, 61.4]], "offsets": [0.48, -0.48], "from": [0.1, 0.1], "to": [0.5, 0.56], "width_cm": 0.44}], "marks": []},
  "iron_shield": {"zones": {"0": "iron", "1": "timber", "2": "brownleather"}, "seed": 5, "stains": true},
- "iron_sword": {"zones": {"0": "iron", "1": "timber", "2": "brownleather"}, "seed": 7, "tone": {"11": 0.36, "12": -0.03}},
+ "iron_sword": {"zones": {"0": "iron", "1": "timber", "2": "brownleather"}, "seed": 7, "tone": {"11": 0.42, "12": -0.05}},
  "steel_greatsword": {"zones": {"0": "steel", "1": "riverash", "2": "navyleather", "3": "enamel"}, "seed": 9},
- "timber_bow": {"zones": {"0": "iron", "1": "timber", "2": "brownleather", "3": "horn"}, "parts": {"2": "rawhide", "3": "rawhide", "6": "rawhide", "7": "rawhide"}, "seed": 11}
+ "timber_bow": {"zones": {"0": "iron", "1": "timber", "2": "brownleather", "3": "horn"}, "parts": {"2": "rawhide", "3": "rawhide", "6": "rawhide", "7": "rawhide"}, "seed": 11},
+ "copper_battleaxe": {"strike": [-27, -20], "tone": {"3": -0.14, "4": -0.14}, "seed": 6},
+ "iron_battleaxe": {"strike": [-27, -20], "tone": {"17": 0.22}},
+ "steel_battleaxe": {"strike": [-26, -20]},
+ "cinderbrand_battleaxe": {"strike": [-24, -17]},
+ "stillsilver_battleaxe": {"strike": [-29, -22]},
+ "skirl_battleaxe": {"strike": [-27, -18], "twist_from_cm": 24.5},
+ "mirewrought_battleaxe": {"strike": [-28, -22]},
+ "ashsteel_battleaxe": {"strike": [-31, -24]},
+ "hollowglass_battleaxe": {"strike": [-29, -22]},
+ "deepwrought_battleaxe": {"strike": [-29, -24]},
+ "dawnmetal_battleaxe": {"strike": [-31, -24]}
 }

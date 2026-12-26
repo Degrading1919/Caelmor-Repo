@@ -1,13 +1,21 @@
-// EXPERIMENT: node research/asset_production/textures/tools/three/check.mjs <output folder>   (from the Lowmark folder)
+// EXPERIMENT: node research/asset_production/textures/tools/three/check.mjs <output folder> ["id,id,id" [folder with glb/, relative to asset_production]]   (from the Lowmark folder)
+// With a list of items it shows those side by side: close, close in storm light, and at play distance on grass and road. Without one it repeats the first review set.
 import {createServer} from 'node:http';
 import {readFile, mkdir} from 'node:fs/promises';
 import {extname, normalize} from 'node:path';
 import {launch} from '../../../../../tools/harness.mjs';
-const OUT = process.argv[2] || '.work/tex/three', TYPES = {'.html': 'text/html', '.js': 'text/javascript', '.json': 'application/json', '.glb': 'model/gltf-binary'};
+const OUT = process.argv[2] || '.work/tex/three', ROWS = process.argv[3], DIR = process.argv[4] || 'textures', TYPES = {'.html': 'text/html', '.js': 'text/javascript', '.json': 'application/json', '.glb': 'model/gltf-binary'};
 const srv = createServer(async (q, a) => {try {const p = '..' + normalize(decodeURIComponent(new URL(q.url, 'http://x').pathname)).replace(/\\/g, '/'); const b = await readFile(p); a.writeHead(200, {'content-type': TYPES[extname(p)] || 'application/octet-stream'}); a.end(b)} catch {a.writeHead(404); a.end()}});
 await new Promise(r => srv.listen(0, '127.0.0.1', r)); await mkdir(OUT, {recursive: true});
 const b = await launch(), p = await (await b.newContext({viewport: {width: 1920, height: 1080}, deviceScaleFactor: 1})).newPage(); p.on('pageerror', e => console.log('ERR', String(e))); p.on('requestfailed', q => console.log('FAIL', q.url(), q.failure()?.errorText)); p.on('console', m => m.type() === 'error' && console.log('console', m.text().slice(0, 300)));
 await p.goto(`http://127.0.0.1:${srv.address().port}/Lowmark/research/asset_production/textures/tools/three/check.html`); await p.waitForFunction(() => window.ready, null, {timeout: 30000});
+if (ROWS) {
+ const L = ROWS.split(','), n = L.length, gap = Math.min(.62, 6 / n), row = (z, y) => L.map((id, i) => ({id, dir: DIR, x: (i - (n - 1) / 2) * gap, y, z, rest: true, turn: .45}));
+ const go = async (name, list, cam, climate = 'landing', ground = 0x747a37) => {await p.evaluate(async ([l, c, k, g]) => {C.climate(k); C.floor(g); await C.show(l); await C.shot(...c)}, [list, cam, climate, ground]); await p.screenshot({path: `${OUT}/${name}.png`})};
+ const w = n * gap, d = Math.max(2.6, w * 9 / 16 / (2 * Math.tan(17 * Math.PI / 180)) * 1.06), near = [0, .95, d, 0, .56, 0, 34], P = 32 * Math.PI / 180, play = [0, .6 + 7.5 * Math.sin(P), 7.5 * Math.cos(P), 0, .6, 0];
+ await go('row_close', row(0, .02), near); await go('row_storm', row(0, .02), near, 'floodcloud'); await go('row_play', row(0, .02), play); await go('row_play_road', row(0, .02), play, 'landing', 0x9a8166); await go('row_play_storm', row(0, .02), play, 'floodcloud');
+ await b.close(); srv.close(); process.exit(0);
+}
 const IDS = ['iron_shield', 'iron_sword', 'steel_greatsword', 'skirl_warhammer', 'timber_bow', 'iron_head_male'];
 const row = (dir, z, y) => IDS.map((id, i) => ({id, dir, x: (i - 2.5) * .62, y, z, rest: true, turn: .45}));
 const snap = async (n, list, cam, climate = 'landing') => {await p.evaluate(async ([l, c, k]) => {C.climate(k); await C.show(l); await C.shot(...c)}, [list, cam, climate]); await p.screenshot({path: `${OUT}/${n}.png`})};

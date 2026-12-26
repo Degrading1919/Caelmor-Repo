@@ -57,7 +57,7 @@ def buried(o, rays=40):
     return out
 
 
-def unwrap(o, comp, margin, S):
+def unwrap(o, comp, margin, S, limit=58):
     """Seams at firm corners, one back seam on hafts and wraps, equal texel density, axis-aligned packing."""
     me = o.data; vz = [round(d.value) for d in me.attributes['_PART'].data]
     while me.uv_layers: me.uv_layers.remove(me.uv_layers[0])
@@ -84,7 +84,7 @@ def unwrap(o, comp, margin, S):
         for f in bm.faces: f.select = False
         for f in g: f.select = True
         bmesh.update_edit_mesh(me)
-        if t is None: bpy.ops.uv.smart_project(angle_limit=math.radians(58), island_margin=.002, area_weight=.0, correct_aspect=True, scale_to_bounds=False); continue
+        if t is None: bpy.ops.uv.smart_project(angle_limit=math.radians(limit), island_margin=.002, area_weight=.0, correct_aspect=True, scale_to_bounds=False); continue
         # hafts and wraps: unrolled straight from their axis, grain along V, one seam on the far side
         a = Vector(t[0]); a = -a if a.z < 0 else a; whole_v = {v for f in whole[c] for v in f.verts}; mid = sum((v.co for v in whole_v), Vector()) / len(whole_v); y = (Vector((0, 1, 0)) - a * a.y).normalized() if abs(a.y) < .9 else Vector((1, 0, 0)); x = y.cross(a)
         caps = [f for f in g if abs(f.normal.dot(a)) > .8]; side = [f for f in g if f not in caps]; uv = bm.loops.layers.uv.active; 
@@ -94,7 +94,7 @@ def unwrap(o, comp, margin, S):
             for l in f.loops: d = ang(l.vert.co) - k; d = (d + math.pi) % (2 * math.pi) - math.pi; l[uv].uv = ((k + d) * R, (l.vert.co - mid).dot(a))
         if caps:
             for f in g: f.select = f in caps
-            bmesh.update_edit_mesh(me); bpy.ops.uv.smart_project(angle_limit=math.radians(58), island_margin=.002, correct_aspect=True, scale_to_bounds=False)
+            bmesh.update_edit_mesh(me); bpy.ops.uv.smart_project(angle_limit=math.radians(limit), island_margin=.002, correct_aspect=True, scale_to_bounds=False)
     for f in bm.faces: f.select = True
     bmesh.update_edit_mesh(me); bpy.ops.uv.select_all(action='SELECT'); bpy.ops.uv.average_islands_scale(); uv = bm.loops.layers.uv.active; o['hidden_faces'] = len(hidden)
     for f in bm.faces:          # buried islands keep a token share of the sheet
@@ -211,16 +211,21 @@ def bake_ao(obs, o, W, H, samples=32, id_worn=False):
 if __name__ == '__main__':
     A = sys.argv[sys.argv.index('--') + 1:]; W = os.path.abspath(A[0]); S = int(A[1]); os.makedirs(W, exist_ok=True)
     for id in A[2].split(','):
-        t0 = time.time(); obs = load(id); o = obs[0]; before = [tuple(v.co) for v in o.data.vertices]; comp = components(o.data); tw, th = unwrap(o, comp, 8 / 2048 * 1.0, S); t1 = time.time()
+        t0 = time.time(); obs = load(id); o = obs[0]; before = [tuple(v.co) for v in o.data.vertices]; comp = components(o.data); tw, th = unwrap(o, comp, 8 / 2048 * 1.0, S)
         assert before == [tuple(v.co) for v in o.data.vertices]
-        B, clash = rasterise(o, comp, tw, th); t2 = time.time(); sw = None
+        t1 = time.time(); B, clash = rasterise(o, comp, tw, th)
+        for limit in (45, 33, 22):      # a small wall can fold onto its neighbour: split the charts more finely until nothing overlaps
+            if clash: tw, th = unwrap(o, comp, 8 / 2048 * 1.0, S, limit); B, clash = rasterise(o, comp, tw, th)
+        t2 = time.time(); sw = None
         for q in obs[1:]:   # a bow string is one flat colour: every corner points at a small swatch in empty space
             sw = sw or swatch(B['tri'] >= 0, max(8, S // 64)); q.data.uv_layers.new(name='UVMap') if not q.data.uv_layers else None
             for d in q.data.uv_layers[0].data: d.uv = ((sw[0] + sw[2] / 2) / tw, (sw[1] + sw[2] / 2) / th)
         B.update(bake_ao(obs, o, tw, th, id_worn=id.endswith('male'))); t3 = time.time(); me = o.data; me.calc_loop_triangles()
-        cen = {}
+        cen = {}; tint = {}; col = me.color_attributes.get('Col')
+        for p, c in zip(me.polygons, comp):      # the model's own part colour, so accents can find their material
+            if col: tint.setdefault(c, []).extend(tuple(col.data[i].color)[:3] for i in p.loop_indices)
         for p, c in zip(me.polygons, comp): cen.setdefault(c, []).extend(me.vertices[i].co[:] for i in p.vertices)
-        part = [dict(id=c, lo=np.min(v, 0).tolist(), hi=np.max(v, 0).tolist(), n=len({tuple(x) for x in v}), zone=int(B['Z'][B['C'] == c][0]) if (B['C'] == c).any() else -1) for c, v in sorted(cen.items())]
+        part = [dict(id=c, col=np.median(tint[c], 0).tolist() if c in tint else None, lo=np.min(v, 0).tolist(), hi=np.max(v, 0).tolist(), n=len({tuple(x) for x in v}), zone=int(B['Z'][B['C'] == c][0]) if (B['C'] == c).any() else -1) for c, v in sorted(cen.items())]
         area3 = sum(t.area for t in me.loop_triangles); cover = float((B['tri'] >= 0).mean()); info = dict(id=id, size=S, w=tw, h=th, swatch=sw, tris=len(me.loop_triangles), coverage=round(cover, 3), overlap_texels=clash, texels_per_cm=round(math.sqrt(cover * tw * th / area3) / 100, 1), t_uv=round(t1 - t0, 2), t_raster=round(t2 - t1, 2), t_ao=round(t3 - t2, 2), parts=part)
         np.savez(f'{W}/{id}.npz', edges=edges(o, comp), info=json.dumps(info), **B); at = me.attributes.new('part', 'INT', 'FACE'); at.data.foreach_set('value', comp)
         bpy.context.preferences.filepaths.save_version = 0; bpy.ops.wm.save_as_mainfile(filepath=f'{W}/{id}.blend', compress=True)

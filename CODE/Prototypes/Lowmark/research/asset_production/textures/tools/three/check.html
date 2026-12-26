@@ -11,7 +11,7 @@ const A = '/Lowmark/research/asset_production/', r = new T.WebGLRenderer({antial
 const s = new T.Scene(), cam = new T.PerspectiveCamera(58, innerWidth / innerHeight, .082, 288), sun = new T.DirectionalLight(), hemi = new T.HemisphereLight(); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); Object.assign(sun.shadow.camera, {left: -5, right: 5, top: 5, bottom: -5, near: 1, far: 140}); sun.shadow.normalBias = .01; s.add(sun, hemi, sun.target);
 const floor = new T.Mesh(new T.PlaneGeometry(80, 80), new T.MeshStandardMaterial({color: 0x747a37, roughness: 1})); floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; s.add(floor);
 const draw = finish(r), gl = new GLTFLoader(), cache = {}, load = u => cache[u] ??= gl.loadAsync(u);
-window.C = {T, r, s, info: () => ({memory: {...r.info.memory}, calls: r.info.render.calls, programs: r.info.programs.length}),
+window.C = {T, r, s, floor: c => floor.material.color.set(c), info: () => ({memory: {...r.info.memory}, calls: r.info.render.calls, programs: r.info.programs.length}),
  climate(k) {const c = CLIMATES[k]; s.background = new T.Color(c.bg); sun.color.set(c.sun); sun.intensity = c.sunI; hemi.color.set(c.sky); hemi.groundColor.set(c.ground); hemi.intensity = c.hemiI; sun.position.set(...c.dir)},
  // list: [{id, dir: 'models'|'textures', x, y, z, turn, tint}]
  async show(list) {for (const o of s.children.filter(o => o.userData.item)) s.remove(o);

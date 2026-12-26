@@ -9,13 +9,13 @@ import sys, os, json, time
 import numpy as np
 from PIL import Image
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from brush import *
-HERE = os.path.dirname(os.path.abspath(__file__)); LIB = json.load(open(HERE + '/../materials/library.json')); ASSETS = json.load(open(HERE + '/../materials/assets.json'))
+HERE = os.path.dirname(os.path.abspath(__file__)); LIB = json.load(open(HERE + '/../materials/library.json')); ASSETS = json.load(open(HERE + '/../materials/assets.json')); MARKS = json.load(open(HERE + '/../materials/marks.json')) if os.path.exists(HERE + '/../materials/marks.json') else {}
 MM = .001
 
 
 class Asset:
     def __init__(s, W, id):
-        z = np.load(f'{W}/{id}.npz'); s.id = id; s.info = json.loads(str(z['info'])); s.shape = z['tri'].shape; s.S = max(s.shape); s.mask = z['tri'] >= 0; s.cfg = ASSETS.get(id) or auto(id)
+        z = np.load(f'{W}/{id}.npz'); s.id = id; s.info = json.loads(str(z['info'])); s.shape = z['tri'].shape; s.S = max(s.shape); s.mask = z['tri'] >= 0; s.cfg = {**(auto(id) if id.split('_')[0] in FAMILY else {}), **({'marks': MARKS[id]} if id in MARKS else {}), **ASSETS.get(id, {})}
         s.P2, s.N2, s.C2 = z['P'], z['N'], z['C'].astype(int); m = s.mask; s.P, s.N, s.G, s.C, s.Z = z['P'][m], z['N'][m], z['G'][m], s.C2[m], z['Z'][m]; s.aos, s.aol = z['ao_s'][m].clip(0, 1), z['ao_l'][m].clip(0, 1); s.worn = 'ao_x' in z.files; s.aox = z['ao_x'][m].clip(0, 1) if s.worn else np.ones(int(m.sum()), F); q = np.zeros(s.shape, F); q[m] = (s.aos <= .004) & (s.aol <= .004); w = 9; c = np.pad(np.pad(q, w // 2).cumsum(0).cumsum(1), ((1, 0), (1, 0))); d = np.pad(np.pad(m.astype(F), w // 2).cumsum(0).cumsum(1), ((1, 0), (1, 0))); box = lambda c: c[w:, w:] - c[:-w, w:] - c[w:, :-w] + c[:-w, :-w]; k = (box(c) > .8 * box(d))[m]      # pressed flat against another surface: not a shadow
         s.aos[k] = s.aol[k] = .75; s.aox[k] = 1; s.E = z['edges']; s.n = len(s.P); s.seed = s.cfg.get('seed', 1)
         s.parts = {p['id']: dict(p, lo=np.array(p['lo']), hi=np.array(p['hi'])) for p in s.info['parts']}; s.lo = np.min([p['lo'] for p in s.parts.values()], 0); s.hi = np.max([p['hi'] for p in s.parts.values()], 0)
@@ -37,8 +37,14 @@ class Asset:
         s.dx, s.sx, s.ux, s.tx = edge_distance(s.P, s.C, s.E, True); s.dc, s.sc, _, _ = edge_distance(s.P, s.C, s.E, False); s.corner, s.keen = corners(s.P, s.C, s.E)
     def rivet_frame(s, p):
         k = s.C == p['id']; q = s.G[k].mean(0); p['ax'] = q / np.linalg.norm(q); h = s.P[k] @ p['ax']; low = s.P[k][h < h.min() + .0012]; p['base'] = float(h.min()); p['c'] = low.mean(0); p['r'] = float(np.linalg.norm(s.P[k] - p['mid'] - ((s.P[k] - p['mid']) @ p['ax'])[:, None] * p['ax'], axis=1).max())
-    def mat(s, c): return s.cfg.get('parts', {}).get(str(c)) or s.cfg['zones'].get(str(s.parts[c]['zone']))
+    def mat(s, c):
+        p = s.parts[c]; z = str(p['zone']); q = s.cfg.get('parts', {}).get(str(c))
+        if not q and z == '3' and len(s.cfg.get('accents', [])) > 1 and p.get('col') and id_free(s.cfg, z): w = oklab(to_srgb(np.array(p['col'], F))); q = min(s.cfg['accents'], key=lambda m: np.abs(w[1:] - oklab(hexc(LIB[m]['ramp'][2]))[1:]).sum() + .3 * abs(w[0] - oklab(hexc(LIB[m]['ramp'][2]))[0]))
+        return q or s.cfg['zones'].get(z)
     def img(s, a): o = np.zeros(s.shape + a.shape[1:], F); o[s.mask] = a; return o
+
+
+def id_free(cfg, z): return cfg['zones'].get(z) == cfg['accents'][0]      # the accent zone is still the family's own choice
 
 
 def exposure(a, i, c, s, m):
@@ -48,9 +54,13 @@ def exposure(a, i, c, s, m):
     return np.clip(np.maximum.reduce([q, keen, hit * np.ones(len(i), F), m.get('stray', .40) * step(.22, .55, n)]), 0, 1)
 
 
+FAMILY = {      # wood, grip, and the accent materials a part may turn out to be
+    'copper': ('timber', 'rawhide', ['verdigris']), 'iron': ('timber', 'brownleather', ['brass']), 'steel': ('riverash', 'navyleather', ['enamel', 'brass']), 'cinderbrand': ('charwood', 'bonehide', ['brand']),
+    'stillsilver': ('stillwillow', 'reed', ['riverglass']), 'skirl': ('stormwood', 'wool', ['horn']), 'mirewrought': ('bogoak', 'peathide', ['bogrust', 'mudstone']), 'ashsteel': ('ventpine', 'umberleather', ['ember']),
+    'hollowglass': ('glasswood', 'charwire', ['glass']), 'deepwrought': ('charwood', 'greyhide', ['brass', 'ember']), 'dawnmetal': ('stillwillow', 'ivory', ['innerlight'])}
 def auto(id):
-    """Family weapons: metal from the name, wood and grip from the concept kit's table."""
-    f = id.split('_')[0]; g = {'iron': ('timber', 'brownleather'), 'steel': ('riverash', 'navyleather'), 'skirl': ('stormwood', 'wool')}[f]; return dict(zones={'0': f, '1': g[0], '2': g[1], '3': f}, seed=sum(map(ord, id)) % 97)
+    """Family items: metal from the name, wood, grip and accents from the family table. Entries in assets.json only add to this."""
+    f = id.split('_')[0]; g = FAMILY[f]; return dict(zones={'0': f, '1': g[0], '2': g[1], '3': g[2][0], '4': f}, accents=g[2], seed=sum(map(ord, id)) % 97)
 
 
 # ---------------------------------------------------------------- height: what the hand would carve
@@ -74,6 +84,40 @@ def flutes(a):
             for t in T: d = bz(t + .01) - bz(t - .01); d /= np.linalg.norm(d); L.append(bz(t) + np.array([-d[1], d[0]]) * off / 100 * (1 - t))
             L = np.array(L, F); a0, ab = L[:-1], L[1:] - L[:-1]; tt = np.clip(((X[:, None] - a0[None]) * ab[None]).sum(2) / (ab * ab).sum(1), 0, 1); D = np.sqrt(((X[:, None] - a0[None] - tt[..., None] * ab[None]) ** 2).sum(2)); k = D.argmin(1); rw = np.arange(len(ix)); u = (k + tt[rw, k]) / 59; w = f['width_cm'] / 200 * (np.sin(np.pi * np.clip(u * .93 + .05, 0, 1)) ** .55) * (1 - .45 * u); r = D[rw, k] / np.maximum(w, 1e-5); out[ix] = np.maximum(out[ix], 1 - step(.15, 1.05, r)); lip[ix] = np.maximum(lip[ix], np.exp(-((r - 1.25) / .28) ** 2) * (w > .0006))
     return out, lip
+
+
+def smooth(points, n=40):
+    q = np.array(points, F) / 100
+    if len(q) < 3: return q[0] + (q[-1] - q[0]) * np.linspace(0, 1, n)[:, None]
+    q = np.vstack([2 * q[0] - q[1], q, 2 * q[-1] - q[-2]]); out = []
+    for k in range(1, len(q) - 2): t = np.linspace(0, 1, n // (len(q) - 3), endpoint=k == len(q) - 3)[:, None]; a, b, c, d = q[k - 1:k + 3]; out.append(.5 * (2 * b + (c - a) * t + (2 * a - 5 * b + 4 * c - d) * t ** 2 + (3 * b - a - 3 * c + d) * t ** 3))
+    return np.vstack(out)
+def marks(a):
+    """Hand-placed strokes, dimples and patches from the asset file, in centimetres, seen from the side and laid on both faces.
+    groove: carved line. light or dark: brushed line. dimple: round dent. patch: soft-edged stain of another material. Returns tone, height and colour layers."""
+    dv = np.zeros(a.n, F); dh = np.zeros(a.n, F); over = {}
+    for n, k in enumerate(a.cfg.get('marks', [])):
+        ix = np.nonzero((a.Z == k.get('zone', 0)) & (np.abs(a.G[:, 1]) > .30))[0] if 'on' not in k else np.nonzero(np.isin(a.C, k['on']) & (np.abs(a.G[:, 1]) > .30))[0]; X = a.P[ix][:, [0, 2]]; s = a.seed * 17 + n
+        if k['type'] in ('dimple', 'patch'):
+            c = np.array(k['at'], F) / 100; r = np.array(k['r'] if isinstance(k['r'], list) else [k['r']] * 2, F) / 100; q = (X - c) / r; d = np.hypot(*q.T)
+            if k['type'] == 'dimple': d = d * (1 + .07 * noise(np.stack([X[:, 0] * 90, X[:, 1] * 90, X[:, 0] * 0], 1), s)); dh[ix] -= .0011 * np.clip(1 - d * d, 0, 1) ** 1.3; b = step(1.06, .86, d); dv[ix] += b * (-.15 * q[:, 1] - .035) + .13 * np.exp(-((d - 1.06) / .10) ** 2) * step(.35, -.75, q[:, 1]) - .08 * np.exp(-((d - .93) / .10) ** 2) * step(-.2, .8, q[:, 1])
+            else: w = step(1.15, .55, d + .55 * fbm(a.P[ix] * 105, s, 3)) * k.get('strength', .8); over.setdefault(k['mat'], np.zeros(a.n, F))[ix] = np.maximum(over.get(k['mat'], np.zeros(a.n, F))[ix], w)
+            continue
+        if 'outline' in k:      # a mark read off the concept: how far inside its outline each texel lies
+            Q = np.array(k['outline'], F) / 100; Q2 = np.roll(Q, -1, 0); near = np.nonzero(((X > Q.min(0) - .004) & (X < Q.max(0) + .004)).all(1))[0]; ix, X = ix[near], X[near]
+            if not len(ix): continue
+            e = Q2 - Q; q = X[:, None] - Q[None]; t = np.clip((q * e[None]).sum(2) / (e * e).sum(1).clip(1e-12), 0, 1); D = np.sqrt(((q - t[..., None] * e[None]) ** 2).sum(2)).min(1); up = (Q[None, :, 1] > X[:, None, 1]) != (Q2[None, :, 1] > X[:, None, 1]); inside = (up & (X[:, None, 0] < e[None, :, 0] * (X[:, None, 1] - Q[None, :, 1]) / np.where(np.abs(e[:, 1]) < 1e-9, 1e-9, e[:, 1])[None] + Q[None, :, 0])).sum(1) % 2 == 1
+            sd = np.where(inside, D, -D); half = max(float(sd.max()), 4e-4); soft = min(half, .0012 if k['type'] != 'dark' else .004); b = step(-soft * .6, soft * .7, sd + .0003 * noise(a.P[ix] * 160, s))
+            if k['type'] == 'groove': dv[ix] = np.minimum(dv[ix], -k.get('depth', .32) * b) + .15 * np.exp(-((sd + .0011) / .0006) ** 2); dh[ix] -= .0005 * b
+            else: dv[ix] += (1 if k['type'] == 'light' else -1) * k.get('strength', .3) * b * (.75 + .25 * noise(a.P[ix] * 260, s))
+            continue
+        L = smooth(k['points']); a0, ab = L[:-1], L[1:] - L[:-1]; near = np.nonzero(((X > L.min(0) - .02) & (X < L.max(0) + .02)).all(1))[0]; ix, X = ix[near], X[near]
+        if not len(ix): continue
+        t = np.clip(((X[:, None] - a0[None]) * ab[None]).sum(2) / (ab * ab).sum(1).clip(1e-12), 0, 1); D = np.sqrt(((X[:, None] - a0[None] - t[..., None] * ab[None]) ** 2).sum(2)); j = D.argmin(1); rw = np.arange(len(ix)); u = (j + t[rw, j]) / len(ab)
+        w = k['width_cm'] / 200 * (np.sin(np.pi * np.clip(u * .94 + .03, 0, 1)) ** .5) * (1 + .18 * noise(np.stack([u * 9, u * 0 + s, u * 0], 1), s)); r = D[rw, j] / np.maximum(w, 1e-5); b = step(1.05, .55, r) * (w > .0002)
+        if k['type'] == 'groove': dv[ix] = np.minimum(dv[ix], -k.get('depth', .34) * b) + .16 * np.exp(-((r - 1.35) / .32) ** 2) * (w > .0004); dh[ix] -= .0005 * b
+        else: dv[ix] += (1 if k['type'] == 'light' else -1) * k.get('strength', .3) * b * (.75 + .25 * noise(a.P[ix] * 260, s))
+    return dv, dh, over
 
 
 def wood_coords(a, i, m, p):
@@ -139,7 +183,7 @@ def paint_b(a, extra=None):
     for c, i in ids.items():
         if not len(i): continue
         m = LIB[a.mat(c)]; p = a.parts[c]; H[i] = {'metal': lambda: height_metal(a, i, m, p), 'wood': lambda: height_wood(a, i, m, p, keep), 'cord': lambda: height_cord(a, i, m, p, keep), 'leather': lambda: height_leather(a, i, m, p, keep), 'smooth': lambda: np.zeros(len(i), F)}[m['kind']]()
-    H -= fl * .0012; a.H = H; n2, a.tb = slope(a.img(H), a.P2, a.N2, np.where(a.mask, a.C2, -1)); Nh = n2[a.mask]; a.Nh = Nh; tone = np.zeros(a.n, F); lab = np.zeros((a.n, 3), F); span = (a.hi - a.lo)
+    mv, mh, mo = marks(a); H += mh; H -= fl * .0012; a.H = H; n2, a.tb = slope(a.img(H), a.P2, a.N2, np.where(a.mask, a.C2, -1)); Nh = n2[a.mask]; a.Nh = Nh; tone = np.zeros(a.n, F); lab = np.zeros((a.n, 3), F); span = (a.hi - a.lo)
     reach = np.abs(a.P[:, 0]) / max(abs(a.lo[0]), a.hi[0]); rel = (a.P[:, 2] - a.lo[2]) / span[2]; riv = [p for p in a.parts.values() if p['rivet']]
     for c, i in ids.items():
         if not len(i): continue
@@ -151,6 +195,10 @@ def paint_b(a, extra=None):
             if end.any(): e2 = np.array([0, .82, .57], F); a2 = P @ e2; q2 = (P - a2[:, None] * e2) * fr[1] * .8 + (a2 * fr[0])[:, None] * e2 + c * 3.7; big = big * (1 - end) + .7 * noise(q2, s) * end
             tilt = n[:, 2] + .62 * big + .10; v += m['reflect'] * (sky(tilt) - .10) * (.45 + .55 * open_); v += .45 * relief * (.8 if m['hammer'] > .3 else 1)
             st = noise(ac * 420 + (al * 14)[:, None] * sw, s + 3) + .6 * noise(ac * 190 + (al * 8)[:, None] * sw, s + 4); v += m['streak'] * st * step(-.4, .5, big + .2); v += m['grain'] * noise(P * 520, s + 5)
+            if m.get('mottle'): v += m['mottle'] * step(-.5, .5, fbm(P * m.get('mottle_scale', 60), s + 15, 3)) - m['mottle'] * .5
+            if m.get('pits'): d, _, rr, _ = cells(P / .0052, s + 16); pit = step(.34, .16, d) * (rr > 1 - m['pits']); v -= .20 * pit; v += .10 * step(.50, .36, d) * step(.30, .36, d) * (rr > 1 - m['pits'])
+            if m.get('facet'): v += m['facet'] * (rng_field((np.round(G * 4) @ np.array([1, 11, 121.])), s + 18) - .5) * 2      # each cut face takes the light differently
+            if m.get('glow'): v += m['glow'] * (step(-.4, .5, noise(P * 26, s + 17)) - .5)
             if not a.worn: v += .10 * step(.06, .26, bend) * (.6 + .4 * np.sign(N[:, 2]))      # bevel planes catch light
             if m['accent_wear'] and not p['rivet']:      # rust only creeps in where water sits
                 wet = (1 - occ_s) * .9 + np.exp(-a.dc[i] / .004) * .35 + .35 * (1 - occ_l); acc = m['accent_wear'] * step(.42, .86, wet + .42 * fbm(P * 75, s + 8, 3)) * (1 - step(.9, 1, 1 - occ_l))
@@ -190,9 +238,11 @@ def paint_b(a, extra=None):
             ring = 1 - step(.93, 1.0, r); low = np.sqrt((r * r - up * up).clip(0) + (up + .14) ** 2); shade = .34 * step(1.42, .98, low) * (1 - ring) if not p['rivet'] else 0; hal = .05 * np.exp(-((r - 1.42) / .10) ** 2); v[j] = (v[j] - shade + hal) * (1 - ring) + dome * ring; acc[j] *= 1 - ring
             if m['kind'] != 'metal': over = np.zeros(len(i), F) if over is None else over; over[j] = np.maximum(over[j], ring)
         if extra is not None: v = v + extra['weight'].get(m['kind'], .3) * extra['tone'][i]
+        v = v + mv[i]
         tone[i] = v; v = np.where(v > .9, .9 + .1 * np.tanh((v - .9) / .1 * .7), v); v = np.where(v < .1, .1 * np.exp((v - .1) / .1 * .8), v); L = ramp(v, m['ramp'], m['pos'])
         L += mix_accent(L, m['accent'], acc) if acc.any() else 0
         if over is not None: rm = LIB[a.cfg['zones']['0']]; L = L + (ramp(v, rm['ramp'], rm['pos']) - L) * over[:, None]
+        for q, w in mo.items(): w = w[i]; q = LIB[q]; L = L + (ramp(v + .06 * noise(P * 330, s + 60), q['ramp'], q['pos']) - L) * w[:, None] if w.any() else L
         warm = fbm(P * (16 if m['kind'] != 'wood' else 22) + (a.haft['id'] if m.get('twist') else c) * 2.3, s + 21, 2); L[:, 1] += m['temperature'] * warm * .55; L[:, 2] += m['temperature'] * (warm + .35 * (v - .5))
         if m.get('board_hue') and not m['twist']: R = rng(s, 77); h = R.uniform(-1, 1); L[:, 1] += h * .45 * m['board_hue']; L[:, 2] += (h * .55 + R.uniform(-.5, .5)) * m['board_hue']      # each board came from a different tree
         lab[i] = L
