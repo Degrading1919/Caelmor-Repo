@@ -664,25 +664,25 @@
   "name": "Stillwater Serpent Boots",
   "category": "feet",
   "family": "steel",
-  "tris": 3154,
+  "tris": 3534,
   "budget": 12000,
-  "gpu_verts": 2416,
+  "gpu_verts": 2864,
   "zones": 1,
   "draw_calls": 1,
   "open_edges": 0,
   "sliver_tris": 0,
   "size": [
-   0.569,
+   0.554,
    0.308,
    0.478
   ],
   "min": [
-   -0.284,
+   -0.277,
    -0.156,
    -0.002
   ],
   "max": [
-   0.284,
+   0.277,
    0.152,
    0.476
   ],
@@ -690,32 +690,32 @@
   "set": "stillwaterserpent_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 167320
+  "glb_bytes": 194808
  },
  "stillwaterserpent_feet_male": {
   "id": "stillwaterserpent_feet_male",
   "name": "Stillwater Serpent Boots",
   "category": "feet",
   "family": "steel",
-  "tris": 3154,
+  "tris": 3534,
   "budget": 12000,
-  "gpu_verts": 2408,
+  "gpu_verts": 2869,
   "zones": 1,
   "draw_calls": 1,
   "open_edges": 0,
   "sliver_tris": 2,
   "size": [
-   0.559,
+   0.562,
    0.321,
    0.468
   ],
   "min": [
-   -0.28,
+   -0.281,
    -0.174,
    -0.002
   ],
   "max": [
-   0.28,
+   0.281,
    0.147,
    0.466
   ],
@@ -723,32 +723,32 @@
   "set": "stillwaterserpent_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 167108
+  "glb_bytes": 195268
  },
  "stillwaterserpent_hands_female": {
   "id": "stillwaterserpent_hands_female",
   "name": "Stillwater Serpent Bracers",
   "category": "hands",
   "family": "steel",
-  "tris": 3774,
+  "tris": 4070,
   "budget": 12000,
-  "gpu_verts": 3187,
+  "gpu_verts": 3539,
   "zones": 1,
   "draw_calls": 1,
   "open_edges": 0,
   "sliver_tris": 0,
   "size": [
-   0.804,
+   0.801,
    0.218,
    0.418
   ],
   "min": [
-   -0.402,
+   -0.4,
    -0.097,
    0.745
   ],
   "max": [
-   0.402,
+   0.4,
    0.12,
    1.163
   ],
@@ -756,32 +756,32 @@
   "set": "stillwaterserpent_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 214220
+  "glb_bytes": 235712
  },
  "stillwaterserpent_hands_male": {
   "id": "stillwaterserpent_hands_male",
   "name": "Stillwater Serpent Bracers",
   "category": "hands",
   "family": "steel",
-  "tris": 3776,
+  "tris": 4072,
   "budget": 12000,
-  "gpu_verts": 3045,
+  "gpu_verts": 3402,
   "zones": 1,
   "draw_calls": 1,
   "open_edges": 0,
   "sliver_tris": 0,
   "size": [
-   0.908,
+   0.905,
    0.221,
    0.448
   ],
   "min": [
-   -0.454,
+   -0.452,
    -0.095,
    0.731
   ],
   "max": [
-   0.454,
+   0.452,
    0.126,
    1.178
   ],
@@ -789,7 +789,7 @@
   "set": "stillwaterserpent_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 206520
+  "glb_bytes": 228288
  },
  "stillwaterserpent_head_female": {
   "id": "stillwaterserpent_head_female",
@@ -862,25 +862,25 @@
   "name": "Stillwater Serpent Leg Armor",
   "category": "legs",
   "family": "steel",
-  "tris": 4036,
+  "tris": 4580,
   "budget": 12000,
-  "gpu_verts": 3494,
+  "gpu_verts": 3925,
   "zones": 1,
   "draw_calls": 1,
   "open_edges": 0,
   "sliver_tris": 0,
   "size": [
-   0.503,
+   0.494,
    0.346,
    0.972
   ],
   "min": [
-   -0.251,
+   -0.247,
    -0.146,
    0.124
   ],
   "max": [
-   0.251,
+   0.247,
    0.2,
    1.097
   ],
@@ -888,32 +888,32 @@
   "set": "stillwaterserpent_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 233828
+  "glb_bytes": 261280
  },
  "stillwaterserpent_legs_male": {
   "id": "stillwaterserpent_legs_male",
   "name": "Stillwater Serpent Leg Armor",
   "category": "legs",
   "family": "steel",
-  "tris": 4036,
+  "tris": 4580,
   "budget": 12000,
-  "gpu_verts": 3501,
+  "gpu_verts": 3935,
   "zones": 1,
   "draw_calls": 1,
   "open_edges": 0,
   "sliver_tris": 0,
   "size": [
-   0.501,
-   0.366,
+   0.492,
+   0.364,
    0.92
   ],
   "min": [
-   -0.25,
-   -0.158,
+   -0.246,
+   -0.157,
    0.128
   ],
   "max": [
-   0.25,
+   0.246,
    0.208,
    1.048
   ],
@@ -921,72 +921,72 @@
   "set": "stillwaterserpent_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 234508
+  "glb_bytes": 262080
  },
  "stillwaterserpent_torso_female": {
   "id": "stillwaterserpent_torso_female",
   "name": "Stillwater Serpent Body Armor",
   "category": "torso",
   "family": "steel",
-  "tris": 6738,
+  "tris": 6458,
   "budget": 12000,
-  "gpu_verts": 6251,
+  "gpu_verts": 6094,
   "zones": 2,
   "draw_calls": 1,
   "open_edges": 0,
   "sliver_tris": 0,
   "size": [
    0.71,
-   0.32,
-   0.508
+   0.291,
+   0.535
   ],
   "min": [
    -0.355,
-   -0.175,
+   -0.142,
    0.947
   ],
   "max": [
    0.355,
-   0.146,
-   1.456
+   0.149,
+   1.482
   ],
   "anchors": {},
   "set": "stillwaterserpent_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 403596
+  "glb_bytes": 393180
  },
  "stillwaterserpent_torso_male": {
   "id": "stillwaterserpent_torso_male",
   "name": "Stillwater Serpent Body Armor",
   "category": "torso",
   "family": "steel",
-  "tris": 6906,
+  "tris": 6630,
   "budget": 12000,
-  "gpu_verts": 6276,
+  "gpu_verts": 6149,
   "zones": 2,
   "draw_calls": 1,
   "open_edges": 0,
   "sliver_tris": 0,
   "size": [
    0.851,
-   0.385,
+   0.353,
    0.612
   ],
   "min": [
    -0.426,
-   -0.177,
+   -0.141,
    0.913
   ],
   "max": [
    0.426,
-   0.209,
+   0.211,
    1.525
   ],
   "anchors": {},
   "set": "stillwaterserpent_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 406240
+  "glb_bytes": 397528
  }
 }

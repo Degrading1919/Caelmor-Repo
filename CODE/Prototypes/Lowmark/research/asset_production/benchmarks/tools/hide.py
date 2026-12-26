@@ -79,7 +79,26 @@ def strip(it, S, a0, a1, z0, z1, w, ramp, bind, name='reed', off=.012, n=9, both
     f = (lambda s: mix(z0, z1, s)) if not callable(z0) else z0; inner = tuple(i / (n - 1) for i in range(1, n - 1))
     return plate(it, S, a0, a1, lambda s: f(s) + w / 2, lambda s: f(s) - w / 2, cols=inner, rows=(.5,), off=off if callable(off) else (lambda s, t: off), relief=lambda s, t: .0012, rim='', bevel='tb', edges=k.pop('edges', 'tblr'), lip=0, th=th, bind=bind, role='wrap', ramp=ramp, both=both, name=name, smooth=50, **k)
 
-def shoe(it, b, ramp, sole, top, smooth=58, finish=False, snug=.0085, grow=.005, nose=False):
+def land(it, S, reach=.05, skip=()):
+    """How far the outermost piece built so far stands off the surface S at (angle, height), or None where there is none."""
+    from mathutils.bvhtree import BVHTree
+    v = []; t = []
+    for p in it.parts:
+        if p['name'] in skip: continue
+        n = len(v); v += p['v']; t += [(n + q[0], n + q[i], n + q[i + 1]) for q in p['f'] for i in range(1, len(q) - 1)]
+    T = BVHTree.FromPolygons(v, t)
+    def f(a, h):
+        p, q = S(a, h, reach), S(a, h, 0.); d = T.ray_cast(p, (q - p).normalized(), reach + .012)[3]; return None if d is None else reach - d
+    return f
+def strap(it, S, a0, a1, z, w, ramp, bind, n=15, lift=.0022, th=.0028, base=.006, loop=False, tail=None, **k):
+    """A flat woven strap that lies on whatever is already there: its distance is measured from the pieces beneath it."""
+    L = land(it, S); m = 2 * n; H = []
+    for i in range(m + 1):
+        s = i / m; q = [L(mix(a0, a1, s), z(s) + e * w) for e in (-.7, -.5, -.25, 0, .25, .5, .7)]; H.append(max([x for x in q if x is not None] + [base]))
+    at = lambda G, i: G[i % m] if loop else G[clamp(i, 0, m)]; H = [max(at(H, i - 1), H[i], at(H, i + 1)) for i in range(m + 1)]; H = [(at(H, i - 1) + 2 * H[i] + at(H, i + 1)) / 4 for i in range(m + 1)]; f = line(*[(i / m, x) for i, x in enumerate(H)])
+    return strip(it, S, a0, a1, z, None, w, ramp, bind, off=lambda s, t: f(s) + lift - (tail(s) if tail else 0), n=n, th=th, **k)
+
+def shoe(it, b, ramp, sole, top, smooth=58, finish=False, snug=.0085, grow=.005, nose=False, clean=False):
     """A plain leather boot foot: rounded toe, a vamp laid over the toe part, a quarter round the heel, a flat sole with a low heel. top: height where the shaft takes over."""
     F = Foot(it, b, ramp, b.cut['ankle'] + .055); D, W, d0, d1 = F.D, F.W, F.d0, F.d1; FT, TO = {'LeftFoot': 1}, {'LeftToeBase': 1}; f = (1., .94)[b.k]; H0 = .017
     it.parts = [p for p in it.parts if p['name'] != 'boot']; end = d1 - .026; T = Limb(b, F.fb, U * .030, D, U, [(d, .0075) for d in (d0 + .07, d0 + .115, d0 + .16, d1 - .075, end)], second=W, half=.026, pick=lambda v: v.z < .13); cl = curve((0, 1), (.010, .95), (.020, .82), (.029, .62), (.034, .40), *(((.0365, .05),) if nose else ())); tip = .0104 if nose else .007
@@ -89,12 +108,24 @@ def shoe(it, b, ramp, sole, top, smooth=58, finish=False, snug=.0085, grow=.005,
         e = clamp((abs(a) - 90) / 30); p.z = mix(p.z, H0 - .006, e); return p
     C = (.125, .25, .375, .5, .625, .75, .875); k = dict(role='wrap', ramp=ramp, smooth=smooth); toe = d1 - .078 * f
     plate(it, arch, -120, 120, toe - .014, d1 + tip, cols=C, rows=(.25, .5, .7, .84, .95) if nose else (.25, .5, .7, .86), off=0., rim='', edges='', bind=TO, name='toe', **{**k, 'smooth': 85 if nose else smooth}); cap = [arch(a, d1 + tip) for a in [-120 + 240 * c for c in (0,) + C + (1,)]]; it.put(cap, [list(range(9))], 'wrap', TO, lambda p: D, True, ramp=ramp, closed=False, name='toe', smooth=85 if nose else smooth)
-    plate(it, arch, -120, 120, d0 + .085, lambda s: toe + .012 - .016 * abs(2 * s - 1) ** 1.6, cols=C, rows=(.3, .6), off=lambda s, t: .0045 + .002 * t, rim='', bevel='b', edges='b', lip=.012, bind=FT, name='vamp', **k)
+    def vamp():
+        base = lambda s, t: .0045 + (.0055 if clean else .002) * t; g = base
+        if clean:       # the vamp lies on the quarter with a finished edge
+            Q = land(it, arch); g = lambda s, t: max(base(s, t), min(.022, (max(Q(mix(-120, 120, clamp(s + e)), mix(d0 + .085, toe, t) + h) or 0 for e in (-.04, 0, .04) for h in (-.012, 0, .012))) + .0034) * (t < .75))
+        plate(it, arch, -120, 120, (lambda s: d0 + .078 + .020 * abs(2 * s - 1) ** 2) if clean else d0 + .085, lambda s: toe + .012 - .016 * abs(2 * s - 1) ** 1.6, cols=C if not clean else (.07, .14, .22, .30, .40, .5, .60, .70, .78, .86, .93), rows=(.15, .3, .45, .6, .8) if clean else (.3, .6), off=g, rim='', bevel='tb' if clean else 'b', edges='tb' if clean else 'b', lip=.012, bind=FT, name='vamp', **k)
+    if not clean: vamp()
     N = Limb(b, ('LeftLeg', 'LeftFoot'), b.J['LeftFoot'] * 1., U, D, [(z - b.J['LeftFoot'].z, .0085 if z < .1 else snug) for z in (.030, .055, .080, .105, .135, max(.165, top))], second=W, half=.016, pick=lambda v: v.z > .012 and v.dot(D) < d0 + (.150 if v.z < .07 else .40)); hz = lambda z: z - b.J['LeftFoot'].z
     plate(it, N, 0, 360, hz(top), lambda s: hz(mix(.075, H0 - .006, soft((1 - abs(2 * s - 1) - .17) / .16))), cols=(.07, .14, .21, .28, .36, .44, .5, .56, .64, .72, .79, .86, .93), rows=(.2, .4, .6, .8), off=.0, rim='', bevel='t' if finish else '', edges='t' if finish else '', lip=.015, bind='skin', name='quarter', **k)
+    if clean: vamp()
     # sole: the outline of everything above it, 15 mm thick, with a low heel
     sN = 1 if N(90, hz(.03)).dot(W) > N(-90, hz(.03)).dot(W) else -1; sT = 1 if arch(120, d0 + .12).dot(W) > arch(-120, d0 + .12).dot(W) else -1; side = [d0 + .10, d0 + .14, d0 + .18, end, d1 - .010, d1 + .003, d1 + .010]
     O = [arch(sT * 120, d, grow) for d in side] + [arch(-sT * 120, d, grow) for d in side[::-1]] + [N(-sN * a, hz(.030), grow) for a in (100, 125, 150)] + [N(180, hz(.030), grow)] + [N(sN * a, hz(.030), grow) for a in (150, 125, 100)]; n = len(O); G = sum(O, Vector()) / n
+    if clean:       # follow the heel closely, and round the corners
+        O = [arch(sT * 120, d, grow) for d in side] + [arch(-sT * 120, d, grow) for d in side[::-1]] + [N(-sN * a, hz(.030), .0025) for a in (100, 118, 136, 154)] + [N(180, hz(.030), .0025)] + [N(sN * a, hz(.030), .0025) for a in (154, 136, 118, 100)]; n = 28; O.append(O[0]); L = [0.]
+        for p, q in zip(O, O[1:]): L.append(L[-1] + (q - p).length)
+        cu = [line(*[(l, p[x]) for l, p in zip(L, O)]) for x in range(3)]; O = [Vector([c(L[-1] * i / n) for c in cu]) for i in range(n)]      # even spacing, then two soft passes
+        for _ in (0, 1): O = [O[i - 1] * .25 + O[i] * .5 + O[(i + 1) % n] * .25 for i in range(n)]
+        G = sum(O, Vector()) / n; O = [p + Vector((p.x - G.x, p.y - G.y, 0)).normalized() * .0022 for p in O]
     lift = lambda p: .0045 * soft((p.dot(D) - d0 - .085) / .012) * (1 - soft((p.dot(D) - d0 - .125) / .03)); v = [Vector((p.x, p.y, z)) for z in (H0, H0 - .003) for p in O] + [Vector((p.x, p.y, 0. + lift(p) - .002)) for p in O]; v[:n] = [p + (Vector((G.x, G.y, p.z)) - p).normalized() * .003 for p in v[:n]]
     q = [[r * n + i, r * n + (i + 1) % n, (r + 1) * n + (i + 1) % n, (r + 1) * n + i] for r in (0, 1) for i in range(n)]; it.put(v, q + [list(range(n)), list(range(2 * n, 3 * n))], 'wrap', 'skin', lambda p: p - Vector((G.x, G.y, .007)), True, ramp=sole, smooth=34, name='sole', closed=False)
     return F, N, hz, arch

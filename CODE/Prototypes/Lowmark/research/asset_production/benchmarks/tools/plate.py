@@ -139,14 +139,14 @@ def crease(w=12, k=.008, at=0.):
     """Keel for a hull or limb: a sharp center ridge k high that fades over w degrees."""
     return lambda a, h: k * max(0., 1 - abs((a - at + 180) % 360 - 180) / w)
 
-def under(it, name, H, z0, z1, gone, share=.94, bind=None, wide=1.22):
+def under(it, name, H, z0, z1, gone, share=.94, bind=None, wide=1.22, reach=None):
     """Take a cloth layer in behind a plate hull between two heights, and drop the faces that `gone(angle, height)` says are never seen."""
     for p in [p for p in it.parts if p['name'] == name]:
         dead = set()
         for i, v in enumerate(p['v']):
             if not z0 < v.z < z1: continue
             q = H.q(v.z); w, d = H.w(v.z), (H.f if v.y < 0 else H.b)(v.z); e = (abs(v.x / w) ** q + abs(v.y / d) ** q) ** (1 / q)
-            if e > wide or abs(v.x) > w + .03: continue      # past the hull at the side is an arm
+            if e > wide or abs(v.x) > (w + .03 if reach is None else reach): continue      # past the hull at the side is an arm
             if e > share: p['v'][i] = Vector((v.x * share / e, v.y * share / e, v.z))
             if bind and e > .7: p.setdefault('over', {})[i] = bind
             if gone(math.degrees(math.atan2(abs(v.x), -v.y)), v.z): dead.add(i)
