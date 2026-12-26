@@ -43,7 +43,9 @@ RAMPS = {  # grips, woods and small materials: shadow, dark, body, light
  'ember': ('#7a3a08', '#c96a18', '#e8892c', '#ffd08a'), 'enamel': ('#161c25', '#222b38', '#2f3a4a', '#55657c'),
  'boarhide': ('#2a1a11', '#4e3221', '#6b4630', '#a5764f'), 'homespun': ('#5f5239', '#a39472', '#cbbd9e', '#e9dfc6'),
  'goatleather': ('#4f3a21', '#8d6b40', '#b8935f', '#dfc08e'), 'fleece': ('#8f8266', '#cfc3a6', '#ece2cc', '#fffaf0'), 'ridgewool': ('#342d26', '#665b4f', '#8c7f70', '#bdb1a1'), 'wovenstripe': ('#4a2616', '#7f4629', '#955835', '#b57a50'), 'nightwool': ('#141416', '#27282b', '#3d3f43', '#606368'),
- 'ashhound': ('#1b1918', '#393634', '#55524f', '#8d8882'), 'houndleather': ('#1a1310', '#33261e', '#4b392e', '#7d6555'), 'riverwarden': ('#182a38', '#345168', '#4a6f8c', '#9dbccf'), 'riverdeep': ('#13212c', '#273e50', '#345168', '#6d8fa6'), 'riverdark': ('#10181f', '#1d2a35', '#2c3c49', '#526676'), 'riverlight': ('#4a6f8c', '#7fa3ba', '#9dbccf', '#d5e6ee'), 'reedsash': ('#2f3d26', '#5a7048', '#7f9a68', '#a5ba8c'), 'reedpale': ('#4a6a4b', '#7f9a68', '#a3b98a', '#d5e0bf'), 'reedhide': ('#1d2218', '#38402c', '#525c40', '#87936d'),
+ 'ashhound': ('#1b1918', '#393634', '#55524f', '#8d8882'), 'ashfur': ('#1b1918', '#3f3c39', '#6a6662', '#cfc8bd'), 'houndleather': ('#1a1310', '#33261e', '#4b392e', '#7d6555'), 'riverwarden': ('#182a38', '#345168', '#4a6f8c', '#9dbccf'), 'riverdeep': ('#13212c', '#273e50', '#345168', '#6d8fa6'), 'riverdark': ('#10181f', '#1d2a35', '#2c3c49', '#526676'), 'riverlight': ('#4a6f8c', '#7fa3ba', '#9dbccf', '#d5e6ee'), 'reedsash': ('#2f3d26', '#5a7048', '#7f9a68', '#a5ba8c'), 'reedpale': ('#4a6a4b', '#7f9a68', '#a3b98a', '#d5e0bf'), 'reedhide': ('#1d2218', '#38402c', '#525c40', '#87936d'),
+ 'serpent': ('#0d2225', '#1e4346', '#2c5f60', '#7db0aa'), 'serpentdark': ('#0b1719', '#15292b', '#213d3f', '#4c6f6c'), 'serpentbelly': ('#4f5c4a', '#8b9b80', '#b9c9a8', '#e0ead2'), 'fenhide': ('#17130d', '#2e271c', '#463c2c', '#7a6d54'), 'echohewn': ('#302a42', '#6b5e85', '#9788b0', '#cfc5df'), 'echodark': ('#17141f', '#2a2538', '#3d3650', '#685f80'), 'creamwool': ('#7d7460', '#b9ae95', '#ddd3bb', '#f6f0e0'),
+ 'fellstag': ('#3a1b0e', '#7a3c1f', '#a9592f', '#d9925f'), 'stagdark': ('#25110a', '#4d2615', '#6e371e', '#a4643f'), 'staglight': ('#a08c6c', '#cdb994', '#e9d9bd', '#fbf3e2'), 'memorywarden': ('#141d13', '#243120', '#33452f', '#869a72'), 'memorylight': ('#1d281a', '#38482f', '#4c5f3f', '#94a87e'), 'memorydark': ('#11160f', '#20271c', '#30392a', '#58644c'), 'ironbloom': ('#6a5c2f', '#948246', '#b7a45e', '#dccd92'),
  'glassworn': ('#3a0a13', '#5c101c', '#8a1d29', '#a83a3a'), 'glassdull': ('#5c101c', '#7d2430', '#9c4446', '#b06a60'),
  'string': ('#6d6250', '#a99b80', '#d1c5aa', '#f3ecdb'), 'innerlight': ('#e9d7a4', '#fff2cc', '#fffaf0', '#ffffff'),
 }
@@ -78,13 +80,15 @@ def paint(name):
     if base in ('iron', 'mirewrought', 'copper'): p.update(scale=13 if base != 'copper' else 11, streak=(1, 1, 1), amp=.08 if base != 'copper' else .07)
     if base == 'deepwrought': p.update(amp=.06, light=.6)
     if base in ('linen', 'softhide', 'darkhide', 'mannequin'): p.update(amp=.035, scale=7, base=.30, light=.42)
-    if base in ('boarhide', 'homespun', 'mossdye', 'undermoss', 'pondcloth', 'cindercloth', 'poolcloth', 'bogcloth', 'charcloth', 'sootcloth', 'stonecloth', 'duskcloth', 'goatleather', 'fleece', 'ridgewool', 'wovenstripe', 'nightwool', 'ashhound', 'houndleather', 'riverwarden', 'riverdeep', 'riverdark', 'riverlight', 'reedhide', 'reedsash'): p.update(amp=.045, scale=8, base=.32, light=.44)
+    if base in ('boarhide', 'homespun', 'mossdye', 'undermoss', 'pondcloth', 'cindercloth', 'poolcloth', 'bogcloth', 'charcloth', 'sootcloth', 'stonecloth', 'duskcloth', 'goatleather', 'fleece', 'ridgewool', 'wovenstripe', 'nightwool', 'ashhound', 'houndleather', 'riverwarden', 'riverdeep', 'riverdark', 'riverlight', 'reedhide', 'reedsash', 'serpentdark', 'serpentbelly', 'fenhide', 'echohewn', 'echodark', 'creamwool', 'ashfur', 'fellstag', 'stagdark', 'memorywarden', 'memorylight', 'memorydark'): p.update(amp=.045, scale=8, base=.32, light=.44)
     if base.startswith('hair'): p.update(amp=.03, scale=30, streak=(1, 1, .3), base=.26, light=.46, edge=.30, ao=.75)
     if base == 'mirewrought': p.update(edge=.80, amp=.045, scale=2.6, patina=.34)      # broad soft shifts that lighten toward the edges
     if base == 'stillsilver' and DAB < 1: p.update(base=.17, light=.56, ao=.95)   # large plates need the blue-gray shadow side
     if base == 'dawnmetal' and DAB < 1: p.update(base=.36, light=.60, amp=.015, ao=.8)   # near-white gold on top, warm shadow below
     if base in ('cinderbrand', 'hollowglass') and DAB < 1: p.update(amp=.07)
     if base == 'deepwrought' and DAB < 1: p.update(base=.21, light=.50, amp=.055, scale=7, edge=.5)   # old stone-like metal, darker and mottled
+    if base in ('fellstag', 'memorywarden', 'memorylight') and DAB < 1: p.update(amp=.035, scale=7, base=.24, light=.42)
+    if base == 'serpent' and DAB < 1: p.update(amp=.03, scale=6, base=.24, light=.42)
     if base == 'steel': p.update(streak=(9, 1, .8), scale=4, amp=.08)
     if base == 'stormwood': p.update(amp=.07, light=.30, base=.42)
     if base in ('stave_stormwood', 'stave_stillwillow', 'stave_goatwillow'): p.update(amp=.08, light=.36, base=.38)

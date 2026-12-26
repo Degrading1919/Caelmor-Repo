@@ -8,6 +8,30 @@ N72 = 72
 def arc(R, a0, a1, step=2): k = [int(round(a / 5)) for a in (a0, a1)]; return [R[j % N72] for j in range(k[0], k[1] + 1, step)] if (k[1] - k[0]) % step == 0 else [R[j % N72] for j in range(k[0], k[1], step)] + [R[k[1] % N72]]
 
 class Soft(Worn):
+    def neckcloth(s):
+        """Shirt cloth up the neck and the back of the head, so no bare neck shows under the head piece."""
+        cy = s.b.B['Head'][0].y; s.b.skin('neckcloth', s.shirt, lambda v, g: s.neck - .05 < v.z < s.neck + .004 + .058 * max(0, min(1, (v.y - cy + .020) / .045)) and (g == 'Neck' or 'Spine' in g or g == 'Head' and v.y > cy - .005), .006)
+    def lay(s, C, Y, gap=.012, keep=0):
+        """Push a draped layer out until it lies over the points Y of the layers below it."""
+        pol = lambda p: math.atan2(p.y - .03, p.x); rad = lambda p: math.hypot(p.x, p.y - .03); Y = [(p.z, pol(p), rad(p)) for p in Y]
+        def over(p): a = pol(p); m = max([q[2] for q in Y if abs(q[0] - p.z) < .014 and abs((q[1] - a + math.pi) % TAU - math.pi) < .10] or [0]) + gap; f = rad(p); return Vector((p.x * m / f, .03 + (p.y - .03) * m / f, p.z)) if m > max(f, gap + .001) else p
+        C = C[:keep] + [[over(p) for p in R] for R in C[keep:]]
+        for _ in range(2): C = C[:keep] + [[max((R[j - 1] + 2 * R[j] + R[(j + 1) % len(R)]) / 4, R[j], key=rad) for j in range(len(R))] for R in C[keep:]]
+        return C
+    def rest(s, C, objs, gap=.012, cap=.06):
+        """Lift a draped layer until it lies on top of objs. lay() and clear() only push sideways, which does nothing on the flat top of a shoulder."""
+        from mathutils.bvhtree import BVHTree
+        bpy.context.view_layer.update(); dg = bpy.context.evaluated_depsgraph_get(); V, F = [], []
+        for o in objs: e = o.evaluated_get(dg); m = e.to_mesh(); k = len(V); V += [o.matrix_world @ v.co for v in m.vertices]; F += [[k + i for i in p.vertices] for p in m.polygons]; e.to_mesh_clear()
+        T = BVHTree.FromPolygons(V, F); need = []
+        for R in C:
+            q = []
+            for p in R:
+                h = [T.ray_cast(p + Vector((dx, dy, .30)), -UP)[0] for dx, dy in ((0, 0), (.008, 0), (-.008, 0), (0, .008), (0, -.008))]; g = max([v.z for v in h if v] or [-9]) + gap - p.z; q.append(g if 0 < g < cap else 0.)
+            need.append(q)
+        n, w = len(C), len(C[0]); raw = need
+        for _ in range(24): need = [[max(raw[i][j], (need[max(0, i - 1)][j] + need[min(n - 1, i + 1)][j] + need[i][(j - 1) % w] + need[i][(j + 1) % w]) / 4) for j in range(w)] for i in range(n)]
+        return [[p + UP * g for p, g in zip(R, q)] for R, q in zip(C, need)]
     def edged(s, name, rings, m, em, th=.009, r=.0036, bev=.002):
         """Thick open slab with a lighter rim all the way round."""
         o = shell(name, rings, m, th, closed=False, sharp=50, bev=bev); B = list(rings[0]) + [q[-1] for q in rings[1:-1]] + list(rings[-1])[::-1] + [q[0] for q in rings[1:-1]][::-1]

@@ -34,7 +34,7 @@ class Goatleather(Soft):
         R = s.head(); T_ = s.top; b_ = T_ - .058; F = lambda z, k, o=.006: R(z, k, o, 2.2, N72); shell('cap', s.dense([F(z, k) for z, k in ((b_, 1.03), (T_ - .028, 1.03), (T_ - .004, .90), (T_ + .014, .66), (T_ + .022, .36), (T_ + .024, .001))], 3), s.m, .006, sharp=80)
         shell('ear_flap', [arc(R(z, k, .007, 2.2, N72), 128, 412, 2) for z, k in ((T_ - s.z(.172, .166), 1.02), (T_ - .120, 1.02), (b_ + .004, 1.03))], s.m, .008, closed=False, sharp=80); s.fleece([p + UP * .010 for p in F(b_, 1.03, .010)][::2], .0165)
     def torso(s):
-        s.chest(); s.cloth(); w0 = s.waist; b = s.b; s.under('coat_top', s.m, .015, .10, s.arm - .10, -.016)
+        s.chest(); s.cloth(); s.neckcloth(); w0 = s.waist; b = s.b; s.under('coat_top', s.m, .015, .10, s.arm - .10, -.016)
         cx, O_ = s.band([w0 - .02 * i for i in range(8)], .036, 2.6, N72); at = lambda z, k: [cx + v * k + UP * z for v in O_]; zs = [s.hi + .004, s.arm - .035, s.arm - .09, s.arm - .14]; U = s.loose(zs, (.018, .020, .022, .022)); mid = [[p.lerp(q, e) + UP * (zs[-1] + (w0 + .030 - zs[-1]) * k - p.lerp(q, e).z) for p, q in zip(U[-1], at(w0, .97))] for k, e in ((.33, .25), (.66, .6), (1., 1.))]
         G = s.smooth(U + mid, (.026, .025, .024, .023, .018, .016, .014)); shell('coat', s.quilt(s.dense(G)), s.m, .007, sharp=80); low = s.dense([at(w0 + .034, .99), at(w0 - .050, 1.03), at(w0 - .115, 1.10), at(w0 - .165, 1.13)])
         low = s.quilt(low); shell('coat_skirt', low, s.m, .007, sharp=80); s.fleece(low[-1][::2], .0150); f = s.belt('darkhide') - .010; shell('wide_belt', [[cx + v * k + UP * (w0 + z) for v in O_] for z, k in ((.030, 1.13), (-.010, 1.14), (-.032, 1.15))], 'darkhide', .007, sharp=60); slab('buckle', (0, min((cx + v * 1.14).y for v in O_) - .008, w0 - .001), XX, UP, 'M -2.8,2.4 L 2.8,2.4 L 2.8,-2.4 L -2.8,-2.4', 'iron', .006)
@@ -58,7 +58,7 @@ class Ridgewool(Homespun):
     m = 'ridgewool'; shirt = glove = trousers = 'nightwool'; boot = 'darkhide'; cord = 'darkhide'; roll = .0155; flare = 1.9
     def patch(s, *a, **k): pass   # no patches; the mantle and stripe carry the set
     def torso(s):
-        Homespun.torso(s); [bpy.data.objects.remove(o) for o in list(bpy.data.objects) if o.name.startswith('sleeve')]; nk, ny = s.z(.072, .062), (.034 if s.f else .052); G = []
+        Homespun.torso(s); s.neckcloth(); [bpy.data.objects.remove(o) for o in list(bpy.data.objects) if o.name.startswith('sleeve')]; nk, ny = s.z(.072, .062), (.034 if s.f else .052); G = []
         for i in range(8):
             t = i / 7; z = s.neck - .040 - (s.neck - .040 - (s.arm - .165)) * t; rx, ry = nk * 1.3 + (s.z(.330, .290) - nk * 1.3) * t ** .62, nk * 1.25 + (s.z(.205, .185) - nk * 1.25) * t ** .75; G.append(s.clear([Vector((rx * math.cos(a), ny + (.02 - ny) * t - ry * math.sin(a), z - .050 * t * t * abs(math.sin(a)) ** 1.5)) for a in [j * TAU / N72 for j in range(N72)]], .052, .16))
         G = s.smooth(G, .036, 5); shell('mantle', G, s.m, .010, sharp=80); tube('mantle_roll', G[-1], .0150, s.m, 8); P = min(G[1:4], key=lambda q: abs(q[0].z - (s.neck - .085)))[18] + FR * .010; U_ = (XX + UP * .32).normalized()
