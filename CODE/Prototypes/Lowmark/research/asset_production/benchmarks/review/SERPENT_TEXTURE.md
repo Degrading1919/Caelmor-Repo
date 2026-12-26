@@ -35,3 +35,21 @@ On the mantle and skirt each modeled scale is already a scale. Do not paint smal
 
 ## Method
 lit.mjs: paint only, neutral, Landing and storm light, five views each, close views, and the closest play distance. Movement and shimmer were not checked. The other pieces came from the modeling thread's unfinished files and were not judged.
+
+## Round 2 (paint daa86ae, models bc90068)
+
+**Pass on both bodies. The hide recipe may go onto the torso, hands and legs once their shapes pass.**
+
+![Round 2](serpent_texture_round2.jpg)
+
+- Scales run one way, sit near the leading edges and fade into smooth hide. It now reads as hide and is close to the quiet surfaces on Collin's sheet.
+- The back of the hood has two clean folds and one teal streak that follow the S-shaped edge. The eye is gone, also at the closest play distance.
+- The reed is a flat weave. The softer edge on the lower boot wrap no longer breaks up.
+- Scale strength on the boots is right. The row under the lower wrap's edge is one too many: that panel is small, and the row looks like a scalloped trim. Remove it when the paint moves to the cleaned boots. Not a reason to hold the pass.
+
+For the other pieces:
+- Chest panels: smooth, one streak each, and at most one patch of scales near a leading edge. The pale panel has no scales, only soft belly folds.
+- Mantle and skirt: no painted scales on the modeled ones, as said above.
+- Bracers: scales on the largest piece only.
+
+The boots need a short recheck after the cleaned model. Movement and shimmer are still unchecked.
