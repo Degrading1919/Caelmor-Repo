@@ -1,0 +1,85 @@
+# Steel benchmark: geometry recheck, round 2
+
+26 December 2026. Reviewed build: commit 97e43b6, both bodies, untextured. Advice only; Collin alone approves art.
+First review: [STEEL_GEOMETRY.md](STEEL_GEOMETRY.md).
+
+**Verdict: torso, legs and hands pass. Feet and head do not pass yet, for two small, specific faults.**
+Texturing can start on torso, legs and hands. Hold the feet and head until the items below are fixed and I have looked again.
+If all five pieces will share one texture layout, wait for the feet and head before fixing that layout.
+
+Evidence: [steel_geometry_recheck.jpg](steel_geometry_recheck.jpg). Top row: my clay renders. Middle: heels in run, walk and run, toes standing,
+helmet alone. Bottom: hips in a two-handed swing (close, then far), crouch from the front and behind, casting (close, then far).
+I checked the must-fix list on my own renders first, then ran the movement test and took close views, then read the modeler's notes.
+Far views show the figure about 170 pixels tall, roughly its size at the default game camera. They are not the game camera itself.
+
+## Must fix
+
+**Feet, both bodies**
+1. The dark mail shoe tears through the steel heel plate in ordinary walking and running, in large ragged patches. The player sees their own heels
+   more than any other part of the boot. It shows clearly in close and zoomed views, and is too small to make out in my far view.
+   The heel plate and the mail under it do not move together. Remove the mail that lies under the heel plate, or give both the same movement.
+   The movement test flags the heel and shoe parts of the feet but they are not in its worst-twelve list, and the modeler's notes do not mention it.
+2. Neighboring foot plates cut through each other when standing still: a grey patch on the tip of the toe, another on the instep. They will show as
+   broken shapes under any texture. Separate the surfaces.
+
+**Head, man**
+1. Worn alone, the neck breaks through the mail at the nape and leaves torn black pieces hanging below the neck guard. It shows from behind while standing.
+   Widen the mail to clear his neck, or end it higher under the neck guard. The woman's is whole when standing, with a small notch at the nape; fix it the same way.
+
+## The first list, item by item
+| Item | Result |
+|---|---|
+| Head: crown | Fixed. Round dome, small point |
+| Head: face plate | Fixed. Cheek planes and a strong ridge |
+| Torso: shoulder cap gap | Fixed. No light through, and the raised peak still shows in black |
+| Torso: barrel waist | Fixed. The side panels work, and both waists are narrower |
+| Torso: waist plate over the belt in a crouch | Partly. Better on the woman. On the man the plate still covers the belt and the buckle tilts. Wait for the fitted review |
+| Legs: hip rows two and three | Fixed. They now sweep from the navy panel as on the sheet |
+| Legs: dark triangle, third row | Fixed |
+| Legs: knee size and gap | Fixed. The best single improvement |
+| Legs: knee uncovered in a crouch | Fixed in my pose and in the lab's |
+| Legs: buckle | Fixed. Symmetrical and clear |
+| Hands: hand plate | Fixed. The knuckle plate suits it |
+| Feet: open slot and hollow heel | Fixed standing. The closed shoe causes the new fault above |
+| Feet: torn mail when worn alone | Fixed |
+| Feet: toe | Rounded, but see the grey patch above |
+
+## The faults the modeler reports as open
+| Fault | Far view | Close or inventory view | When to fix |
+|---|---|---|---|
+| Hip plates crossing in ordinary movement, up to about 35 mm | Not visible | Standing, as in the inventory: none. Close up in the two-handed swing, a jagged overlap line in the side rows. Walk and run looked clean in the moments I viewed | Fitted review |
+| Mail sleeve over the chest plate | Visible in casting, as a dark patch across the chest | Clear in casting and arms crossed | Fitted review, but it must be solved there. Mostly the arm's path, so adjust the movement or slim the sleeve |
+| Dark slits behind the belt, deep crouch | Not visible | Clear close up, on both bodies. The man's belt is broken up too | Fitted review. No game movement uses this crouch yet |
+| Chin meeting the collar | Not visible | Slight. The chin sits behind the collar rim, which reads as natural | Can wait. Optional |
+
+None of these four needs new plate shapes, as far as I can judge, so painting torso, legs and hands now is a small risk. If a later fix changes a shape, that area will need repainting.
+
+## Is any of the 15,742 / 15,736 wasted?
+Some, and it is modest. I counted triangles that no outside direction could see, from four points on each triangle, at rest.
+
+| Piece | Triangles, man / woman | Hidden even when worn alone |
+|---|---|---|
+| Head | 2,048 / 2,048 | 14% / 14% |
+| Torso | 4,172 / 4,168 | 17% / 18% |
+| Hands | 2,228 / 2,226 | 6% / 8% |
+| Legs | 4,406 / 4,406 | 9% / 10% |
+| Feet | 2,888 / 2,888 | 27% / 29% |
+| Set | 15,742 / 15,736 | 2,276 (14%) / 2,495 (16%) |
+
+- The feet are the one real case: the full mail shoe continues under the plates. Removing it there saves triangles and fixes the heel fault together.
+- The rest is mostly closed undersides, some of which appear in motion. Do not cut them by this number.
+- The rise since round one went into shapes that show. I would not reduce the visible geometry. No speed was measured for this build.
+
+GPU vertices are 15,256 / 15,266, one material per piece, matching the modeler's table.
+
+## Judgments that changed
+Silhouette, proportions and front-to-back consistency: **Pass**. Construction and cohesion: **Revise**, only for the feet and head faults above.
+Character art direction: **Pass for shape**, still not judged with the approved hair. Texture and full animation: not judged.
+
+## Optional
+- The mail drape under the helmet ends in a plain straight cut in front. A rolled or scalloped edge would look finished when worn alone.
+- The tail plate still stands away from the body in side view. The modeler's reason, clearance for the leg, is sound.
+- The overhead pose still flips the lower shoulder plates up beside the helmet.
+
+## Limits
+Movements were judged from selected moments, not watched in full. The game's own daylight, terrain, 20 m distance and mixed outfits were not tested here.
