@@ -57,6 +57,15 @@ female). The male's mail no longer breaks through the backplate at the armhole i
 dented. Mail on top of the shoulder reads as mail. The comparison sheets were remade from this commit. Speed was not measured again: same triangles, about 2 percent
 more GPU vertices.
 
+## Stillwater Serpent, final torso (3c008c7, untextured)
+
+Full movement run on both bodies: no stretching, skin as in the third build, crossing points 2,395 on the male and 2,309 on the female (2,433 and 2,316 before).
+
+- **Fixed:** the big scale in the middle of the back is whole on both bodies, at 24 even steps through the run and 24 through the walk. The male's armhole is smooth in the run.
+- **Open, weighting, worth fixing:** seen from behind, the pale rims of the lower scale row poke through the upper row at the back of both shoulders. Walk, at every step viewed:
+  long marks on the female, small ones on the male. Idle: marks on both. In the rest pose they are almost gone, so the rows drift apart in motion. It was already in bc22f58 and was missed there.
+- Speed not measured again; not needed for a change this small.
+
 ## Stillwater Serpent, third build (bc22f58, untextured)
 
 Passes the movement test on both bodies: 44 movements and poses, no stretching, skin as in the second build (one or two points on the male, none on the
