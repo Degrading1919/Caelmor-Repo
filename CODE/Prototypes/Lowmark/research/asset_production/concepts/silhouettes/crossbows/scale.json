@@ -3,48 +3,48 @@
   "metres_per_pixel": 0.001,
   "origin_px": [
    632.0,
-   111.0
+   114.8
   ],
   "size_m": [
-   0.716,
+   0.7228,
    0.6767,
-   0.183
+   0.1868
   ]
  },
  "iron_crossbow": {
   "metres_per_pixel": 0.001,
   "origin_px": [
    652.0,
-   111.0
+   123.0
   ],
   "size_m": [
    0.738,
    0.6527,
-   0.183
+   0.195
   ]
  },
  "steel_crossbow": {
   "metres_per_pixel": 0.001,
   "origin_px": [
    652.0,
-   111.0
+   126.0
   ],
   "size_m": [
    0.744,
    0.6671,
-   0.183
+   0.198
   ]
  },
  "cinderbrand_crossbow": {
   "metres_per_pixel": 0.001,
   "origin_px": [
-   652.0,
-   111.0
+   658.0,
+   123.0
   ],
   "size_m": [
-   0.7702,
+   0.7779,
    0.6726,
-   0.183
+   0.195
   ]
  },
  "stillsilver_crossbow": {
@@ -63,36 +63,36 @@
   "metres_per_pixel": 0.001,
   "origin_px": [
    662.0,
-   142.6
+   196.4
   ],
   "size_m": [
-   0.7866,
+   0.7847,
    0.7614,
-   0.2146
+   0.2684
   ]
  },
  "mirewrought_crossbow": {
   "metres_per_pixel": 0.001,
   "origin_px": [
-   662.0,
-   117.0
+   668.0,
+   129.0
   ],
   "size_m": [
-   0.75,
+   0.756,
    0.6028,
-   0.189
+   0.201
   ]
  },
  "ashsteel_crossbow": {
   "metres_per_pixel": 0.001,
   "origin_px": [
    700.9,
-   111.0
+   119.3
   ],
   "size_m": [
-   0.7909,
+   0.7889,
    0.6761,
-   0.183
+   0.1913
   ]
  },
  "hollowglass_crossbow": {
@@ -103,32 +103,32 @@
   ],
   "size_m": [
    0.748,
-   0.6616,
+   0.6806,
    0.183
   ]
  },
  "deepwrought_crossbow": {
   "metres_per_pixel": 0.001,
   "origin_px": [
-   662.0,
-   114.0
+   672.0,
+   130.0
   ],
   "size_m": [
-   0.75,
-   0.68,
-   0.186
+   0.76,
+   0.7037,
+   0.202
   ]
  },
  "dawnmetal_crossbow": {
   "metres_per_pixel": 0.001,
   "origin_px": [
    664.0,
-   111.0
+   146.0
   ],
   "size_m": [
-   0.7504,
+   0.752,
    0.7018,
-   0.183
+   0.218
   ]
  }
 }

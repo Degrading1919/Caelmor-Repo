@@ -1,0 +1,74 @@
+{
+ "knife_gather": {
+  "metres_per_pixel": 0.001,
+  "origin_px": [
+   36.0,
+   245.6
+  ],
+  "size_m": [
+   0.046,
+   0.0474,
+   0.3096
+  ]
+ },
+ "sickle_gather": {
+  "metres_per_pixel": 0.001,
+  "origin_px": [
+   182.5,
+   380.4
+  ],
+  "size_m": [
+   0.2229,
+   0.0514,
+   0.4624
+  ]
+ },
+ "hammer_gather": {
+  "metres_per_pixel": 0.001,
+  "origin_px": [
+   98.0,
+   272.0
+  ],
+  "size_m": [
+   0.182,
+   0.0594,
+   0.414
+  ]
+ },
+ "prybar_gather": {
+  "metres_per_pixel": 0.001,
+  "origin_px": [
+   118.8,
+   433.9
+  ],
+  "size_m": [
+   0.1311,
+   0.049,
+   0.7527
+  ]
+ },
+ "net_gather": {
+  "metres_per_pixel": 0.001,
+  "origin_px": [
+   182.7,
+   708.1
+  ],
+  "size_m": [
+   0.3415,
+   0.282,
+   1.0361
+  ]
+ },
+ "rod_gather": {
+  "metres_per_pixel": 0.001,
+  "origin_px": [
+   245.0,
+   1413.6
+  ],
+  "size_m": [
+   0.2562,
+   0.0546,
+   1.7156
+  ]
+ }
+}

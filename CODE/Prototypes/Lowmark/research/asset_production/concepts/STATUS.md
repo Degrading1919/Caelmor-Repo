@@ -30,8 +30,9 @@ not from the triangle count.
 | Iron armor set | Revision 2 answers the review; checked in the A-pose only | `sheets/iron_armor.png` | `tools/armour.py` class `Iron`, five pieces on both fitting bodies. Reads the local fitting bodies, which are never committed |
 | Hair, 16 male, 16 female | Ready to model, coordinator review open | `sheets/male_hair.png`, `sheets/female_hair.png` | `tools/hair.py`: lists `MALE`, `FEMALE`, one function per style on a `Head`. Source `blend/<set>_hair.blend`, no head mesh inside |
 | Facial hair, 12 | Ready to model, coordinator review open | `sheets/facial_hair.png` | List `FACIAL`. Sideburns are not yet joined to hairstyles, and beard and hair pairs are untested |
-| Bows and staves, 9 woods each | Ready to model, coordinator review open | `sheets/bows.png`, `sheets/staves.png` | `tools/ranged.py` classes `Bow`, `Staff`. String at x = +0.15 m, slim straight grip at the origin. Not tested in a hand or a draw |
-| Shields and crossbows, 11 metals each | Ready to model, coordinator review open | `sheets/shields.png`, `sheets/crossbows.png` | Classes `Shield`, `Crossbow`. Shield back clears the fist by the `CONVENTIONS.md` distance. Crossbow bolt toward -X, limbs along Y. Not tested in a pose |
+| Gathering tools, 6 everyday items | Ready to model, coordinator review open | `sheets/gathering_tools.png` | `tools/gathering.py`, `tools/make_gathering.py`. Knife, sickle, sounding hammer, pry bar, hand net, fishing rod |
+| Bows and staves, 9 woods each | Approved by the coordinator for experimental production; bows at revision 2 (shorter Stillwillow curl) | `sheets/bows.png`, `sheets/staves.png` | `tools/ranged.py` classes `Bow`, `Staff`. String at x = +0.15 m, slim straight grip at the origin. Not tested in a hand or a draw |
+| Shields and crossbows, 11 metals each | Approved by the coordinator for experimental production; crossbows at revision 2 (varied butts and collars, coarser Deepwrought prod, red tip on Hollowglass) | `sheets/shields.png`, `sheets/crossbows.png` | Classes `Shield`, `Crossbow`. Shield back clears the fist by the `CONVENTIONS.md` distance. Crossbow bolt toward -X, limbs along Y. Not tested in a pose |
 
 Rebuild: `blender -b --factory-startup -P tools/ranged.py -- <out> bow|staff|shield|crossbow all <pixels per metre> <samples> [file.blend]`,
 then `py tools/make_ranged.py <kind> <out>`. Shields are turned to show their backs only after the .blend is saved.
@@ -50,5 +51,6 @@ RuneScape reference for these four: one frame per type, varied by wood or metal
 ## Decisions for Collin
 
 - The bow's horn tips add 3 cm to the standard's 1.30 m length.
-- Tips make most bows 1.31 to 1.36 m tall. The Stillwillow bow is 1.40 m because its lower tip hangs longer, as the standard asks.
+- Tips make most bows 1.31 to 1.36 m tall. The Stillwillow bow is taller still because its lower tip hangs longer, as the standard asks.
 - Cinderbrand and Skirl shields are narrow, so their forearm strap sits at 0.13 to 0.18 m instead of about 0.20 m.
+- The pry bar (Scavenging), sickle (Foraging), hand net and fishing rod (Angling) are my picks for those skills. The knife is in the game and the sounding hammer is named in a Thornfell quest. No tool stats or requirements are implied.
