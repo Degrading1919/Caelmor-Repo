@@ -20,12 +20,13 @@ not from the triangle count.
 
 | Asset | State | Sheet | Notes |
 |---|---|---|---|
-| Skirl Warhammer, combined | Ready to model, coordinator review open | `sheets/skirl_warhammer.png` | Head 49% of length, haft 5%, narrow under both hands (`grip_L` at 0.18 m). Flutes are painted |
+| Skirl Warhammer, combined | Approved by the coordinator, revision 3 | `sheets/skirl_warhammer.png` | Head 49% of length, haft 5%, narrow under both hands (`grip_L` at 0.18 m). Flutes are painted |
 | Iron sword | Ready to model | `sheets/iron_sword.png` | Edge strip and core can be one mesh |
-| Steel greatsword | Ready to model | `sheets/steel_greatsword.png` | `grip_L` at -0.15 m; the ring sits at -0.12 m |
+| Steel greatsword | Ready to model | `sheets/steel_greatsword.png` | Revision 2: blade wider at the base, ring at -0.075 m, `grip_L` at -0.15 m |
 | Common timber bow | Ready to model | `sheets/timber_bow.png` | 1.33 m with horn tips. Wraps can be painted bands |
 | Iron shield | Ready to model | `sheets/iron_shield.png` | Front faces -Y, fist at the origin |
-| Eleven battleaxes | In progress | | |
+| Eleven battleaxes | Ready to model, coordinator review open | `sheets/battleaxes.png` | `tools/families.py`: class per metal, method `battleaxe`. Origin and grips match the warhammer |
+| Weapon family sheets, 11 metals | In progress | | Same classes gain one method per category |
 
 ## Decisions for Collin
 

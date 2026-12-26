@@ -54,7 +54,7 @@ class Sheet:
         t = Image.new('RGB', (im.width + 16, h + 16), bg); t.paste(im, (8, 8), im); t = t.resize((t.width * zoom, t.height * zoom), Image.NEAREST); s.im.paste(t, (round(x), round(y))); return t.width
     def swatches(s, fam, x, y, extra, w=230, h=72, names=None):
         sh, dk, bd, hi, ac = K['METALS'][fam][:5] if fam in K['METALS'] else (*K['RAMPS'][fam], None)
-        if fam == 'cinderbrand': dk, bd = bd, dk
+        if fam == 'cinderbrand': dk, bd = '#3b3842', '#25232a'
         if fam == 'hollowglass': rows = [('Highlight', '#ffd9cc'), ('Glass', '#c62f3c'), ('Black steel', '#1b1719'), ('Shadow', '#4a0d18'), ('Glass edge', '#ff9a7a')]
         else: rows = [('Highlight', hi), ('Primary', bd), ('Secondary', dk), ('Shadow', sh)] + ([('Accent', ac)] if ac else [])
         for j, group in enumerate((rows, extra)):

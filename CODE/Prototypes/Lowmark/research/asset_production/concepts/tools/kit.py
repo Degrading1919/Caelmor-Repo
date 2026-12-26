@@ -13,7 +13,7 @@ METALS = {  # shadow, dark, body, light, accent; then grip and haft names
  'copper':      ('#4e2519', '#8f4a2c', '#b8653a', '#eaa878', '#6f9a80', 'rawhide', 'timber'),
  'iron':        ('#211f1f', '#3e3b39', '#55524e', '#a09b94', '#8a5a3c', 'brownleather', 'timber'),
  'steel':       ('#2e343c', '#6a7480', '#929ca5', '#eef3f6', '#2f3a4a', 'navyleather', 'riverash'),
- 'cinderbrand': ('#0f0e12', '#25232a', '#3b3842', '#8b8896', '#7d3a2c', 'bonehide', 'charwood'),
+ 'cinderbrand': ('#0f0e12', '#201e25', '#302e37', '#8b8896', '#7d3a2c', 'bonehide', 'charwood'),
  'stillsilver': ('#4b7484', '#a9c0c6', '#dce6e6', '#ffffff', '#5fb0a0', 'reed', 'stillwillow'),
  'skirl':       ('#232f47', '#465c80', '#6580a8', '#c3d3ea', '#e6dcc2', 'wool', 'stormwood'),
  'mirewrought': ('#1d1c12', '#383a1e', '#525629', '#a3a56c', '#9a4e2f', 'peathide', 'bogoak'),
@@ -71,6 +71,7 @@ def paint(name):
     if base in ('dawnmetal', 'stillsilver'): p.update(amp=.05, base=.36, streak=(1, 1, 2), scale=2)
     if base == 'ashsteel': p.update(amp=.07, light=.62, scale=9, streak=(1, 1, 1))
     if base in ('iron', 'mirewrought', 'copper'): p.update(scale=13 if base != 'copper' else 11, streak=(1, 1, 1), amp=.08 if base != 'copper' else .15)
+    if base == 'deepwrought': p.update(amp=.06, light=.6)
     if base == 'steel': p.update(streak=(9, 1, .8), scale=4, amp=.08)
     if base == 'stormwood': p.update(amp=.07, light=.30, base=.42)
     if name.startswith('glass') and not wood: p.update(squash=.5, edge=.95, base=.22, amp=.10, scale=6, streak=(1, 1, 3))
@@ -200,7 +201,7 @@ def plate(name, outline, m, th=.012, edge=.0015, bev=.012, y=0, r=.004, n=7, top
 
 def cut(o, outline, grow=.006, n=7, depth=.2):
     """Real opening with a chamfered lip."""
-    P = path(outline, n)
+    P = path(outline, n) if isinstance(outline, str) else [Vector(p) for p in outline]
     if area(P) < 0: P = P[::-1]
     big = [p - (q - p) for p, q in zip(P, inset(P, grow))]
     ys = [abs(v.co.y) for v in o.data.vertices]; t = max(ys)
@@ -212,9 +213,9 @@ def cut(o, outline, grow=.006, n=7, depth=.2):
     dg = bpy.context.evaluated_depsgraph_get(); me = bpy.data.meshes.new_from_object(o.evaluated_get(dg)); o.modifiers.clear(); o.data = me
     bpy.data.objects.remove(c); me.set_sharp_from_angle(angle=math.radians(26)); return o
 
-def decal(name, outline, m, y, th=.0012, n=7, r=0):
+def decal(name, outline, m, y, th=.0012, n=7, r=0, tone=None):
     """Painted detail shown as a paper-thin shape on both sides: grooves, brands, seams, rust."""
-    for s in (-1, 1): plate(name, outline, m, th=th, edge=th * .4, bev=.0012, y=s * y, r=r, n=n)
+    for s in (-1, 1): plate(name, outline, m, th=th, edge=th * .4, bev=.0012, y=s * y, r=r, n=n, tone=tone)
 
 def stroke(name, P, w, m, y, n=12, taper=True):
     """Painted line along a curve (centimetres), thin at both ends; y may be a function of t."""

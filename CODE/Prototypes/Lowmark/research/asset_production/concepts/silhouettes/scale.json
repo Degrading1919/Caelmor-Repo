@@ -8,7 +8,7 @@
   "size_m": [
    0.4905,
    0.092,
-   1.0161
+   1.0032
   ]
  },
  "iron_sword": {
@@ -57,6 +57,138 @@
    0.1986,
    0.0459,
    1.3305
+  ]
+ },
+ "copper_battleaxe": {
+  "metres_per_pixel": 0.001,
+  "origin_px": [
+   258.6,
+   819.5
+  ],
+  "size_m": [
+   0.3411,
+   0.084,
+   1.0775
+  ]
+ },
+ "iron_battleaxe": {
+  "metres_per_pixel": 0.001,
+  "origin_px": [
+   256.6,
+   816.5
+  ],
+  "size_m": [
+   0.3846,
+   0.0814,
+   1.0745
+  ]
+ },
+ "steel_battleaxe": {
+  "metres_per_pixel": 0.001,
+  "origin_px": [
+   248.0,
+   847.5
+  ],
+  "size_m": [
+   0.36,
+   0.068,
+   1.1055
+  ]
+ },
+ "cinderbrand_battleaxe": {
+  "metres_per_pixel": 0.001,
+  "origin_px": [
+   231.7,
+   857.0
+  ],
+  "size_m": [
+   0.4284,
+   0.07,
+   1.1111
+  ]
+ },
+ "stillsilver_battleaxe": {
+  "metres_per_pixel": 0.001,
+  "origin_px": [
+   275.6,
+   916.4
+  ],
+  "size_m": [
+   0.4567,
+   0.1002,
+   1.1735
+  ]
+ },
+ "skirl_battleaxe": {
+  "metres_per_pixel": 0.001,
+  "origin_px": [
+   257.0,
+   940.7
+  ],
+  "size_m": [
+   0.4705,
+   0.0893,
+   1.1992
+  ]
+ },
+ "mirewrought_battleaxe": {
+  "metres_per_pixel": 0.001,
+  "origin_px": [
+   265.0,
+   768.0
+  ],
+  "size_m": [
+   0.377,
+   0.0881,
+   1.011
+  ]
+ },
+ "ashsteel_battleaxe": {
+  "metres_per_pixel": 0.001,
+  "origin_px": [
+   302.0,
+   887.0
+  ],
+  "size_m": [
+   0.39,
+   0.0693,
+   1.145
+  ]
+ },
+ "hollowglass_battleaxe": {
+  "metres_per_pixel": 0.001,
+  "origin_px": [
+   286.0,
+   927.0
+  ],
+  "size_m": [
+   0.479,
+   0.064,
+   1.187
+  ]
+ },
+ "deepwrought_battleaxe": {
+  "metres_per_pixel": 0.001,
+  "origin_px": [
+   262.0,
+   852.0
+  ],
+  "size_m": [
+   0.368,
+   0.098,
+   1.11
+  ]
+ },
+ "dawnmetal_battleaxe": {
+  "metres_per_pixel": 0.001,
+  "origin_px": [
+   308.3,
+   922.7
+  ],
+  "size_m": [
+   0.4767,
+   0.0411,
+   1.1807
   ]
  }
 }

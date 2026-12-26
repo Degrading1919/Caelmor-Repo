@@ -27,8 +27,7 @@ def skirl_warhammer(name='skirl_warhammer'):
     block('mid_band', [(29.4, 2.5, 2.3), (30.0, 3.1, 2.8), (32.8, 3.1, 2.8), (33.4, 2.5, 2.3)], m, .42)
     wrap(-13.5, 24.0, 1.5, 'wool', 2.1, .34, 'cord')
     block('butt_cap', [(-13.8, 2.2, 2.0), (-15.2, 3.1, 2.8), (-19.6, 2.9, 2.6), (-21.6, 2.2, 1.9)][::-1], m, .42)
-    fin('butt_long', [(-.6, -20.6), (.2, -23.6), (2.6, -26.9)], lambda t: .019 * (1 - t) ** .9, lambda t: .015 * (1 - t) ** .9, lambda t: .015 * (1 - t) + .001, m, n=7)
-    fin('butt_short', [(1.2, -20.2), (3.2, -21.8), (5.0, -24.0)], lambda t: .010 * (1 - t), lambda t: .011 * (1 - t), lambda t: .012 * (1 - t) + .001, m, n=6)
+    fin('butt_point', [(0, -20.4), (.3, -23.2), (3.0, -25.6)], lambda t: .021 * (1 - t) ** .9, lambda t: .019 * (1 - t) ** .9, lambda t: .017 * (1 - t) + .001, m, n=7)   # one short swept point
     return c
 
 def iron_sword(name='iron_sword'):
@@ -47,15 +46,15 @@ def iron_sword(name='iron_sword'):
 def steel_greatsword(name='steel_greatsword'):
     """Long narrow taper, clean centre ridge, straight stepped guard, slim chevrons, enamel stamp."""
     c = start(name); m = 'steel'
-    hw = lambda t: .043 * (1 - .42 * t) if t < .90 else .043 * (1 - .42 * .9) * (1 - (t - .9) / .1) ** .82
+    hw = lambda t: .051 * (1 - .47 * t) if t < .90 else .051 * (1 - .47 * .9) * (1 - (t - .9) / .1) ** .82
     P = [(0, 17), (0, 128)]
     fin('blade', P, hw, hw, lambda t: .0125 * (1 - .45 * t) if t < .93 else .0125 * .58 * (1 - (t - .93) / .07 * .85), m, ridge=True, n=26)
-    plate('ricasso', 'M -5.0,16.4 L -5.0,29.6 L -3.0,33.2 L 0,40.4 L 3.0,33.2 L 5.0,29.6 L 5.0,16.4', m, th=.0165, edge=.0105, bev=.006, r=.002)
-    decal('chevron', 'M -3.6,24.6 L 0,29.4 L 3.6,24.6 L 3.6,26.6 L 0,31.4 L -3.6,26.6', 'enamel', .0163)
+    plate('ricasso', 'M -5.9,16.4 L -5.9,29.6 L -3.6,33.6 L 0,41.4 L 3.6,33.6 L 5.9,29.6 L 5.9,16.4', m, th=.0165, edge=.0105, bev=.006, r=.002)
+    decal('chevron', 'M -4.3,24.4 L 0,29.8 L 4.3,24.4 L 4.3,26.6 L 0,32.0 L -4.3,26.6', 'enamel', .0163)
     plate('guard', 'M -17.6,14.2 L -16.6,17.6 L -5.6,16.9 L 0,19.2 L 5.6,16.9 L 16.6,17.6 L 17.6,14.2 L 5.6,13.0 L 0,11.6 L -5.6,13.0', m, th=.024, edge=.0135, bev=.009, r=.003)
     decal('stamp', 'M -1.5,15.2 L 0,17.2 L 1.5,15.2 L 0,13.2', 'enamel', .0238)
-    haft(-24, 13, 1.65, 'riverash', n=8, straight=(-26, 14)); wrap(-10.8, 12.0, 1.65, 'navyleather', 3.0, .30); wrap(-22.6, -13.2, 1.65, 'navyleather', 3.0, .30)
-    block('mid_ring', [(-13.2, 1.9, 1.8), (-12.7, 2.3, 2.1), (-11.3, 2.3, 2.1), (-10.8, 1.9, 1.8)], m, .4)
+    haft(-24, 13, 1.65, 'riverash', n=8, straight=(-26, 14)); wrap(-6.4, 12.0, 1.65, 'navyleather', 3.0, .30); wrap(-22.6, -8.6, 1.65, 'navyleather', 3.0, .30)
+    block('mid_ring', [(-8.6, 1.9, 1.8), (-8.2, 2.2, 2.1), (-6.8, 2.2, 2.1), (-6.4, 1.9, 1.8)], m, .4)
     block('pommel', [(-22.4, 1.9, 1.8), (-23.2, 2.9, 2.4), (-25.6, 2.5, 2.1), (-27.0, .8, .7)][::-1], m, .4); return c
 
 def timber_bow(name='timber_bow'):
