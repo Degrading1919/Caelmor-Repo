@@ -40,3 +40,17 @@ The painter is right that this is modeled. It is a small pointed corner of the s
 ## Still open
 
 The live game needs the shared reflection or the matte fallback (`textures/armor/LIVE_NOTE.md`). The full set of movements belongs to the fitted review.
+
+## Final check of the four points (commit 3eeeae9)
+
+**Steel's painting passes on all five pieces and both bodies. It is ready to show Collin, who decides.**
+
+![Final check](steel_texture_round3.jpg)
+
+- Gloves: charcoal leather. They read as gloves in Landing light, storm light and casting.
+- Knees: the level line is gone and the planes run to the corners. They are quiet, which suits the set.
+- Collar seam: clean, front and back.
+- Cuts: single and light, no longer a stamp. Helmet, hands and boots still pass after their extra cuts were removed.
+- Optional lining tip: now dark. A tiny point remains on the woman's back, visible only close up. Accepted.
+
+Left for the fitted review: on the man in casting, mail links stretch at the front of the armpit and one or two tiny light specks show close up. I saw the specks on the unpainted model too, so they come from the geometry, not the paint.
