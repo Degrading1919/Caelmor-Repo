@@ -57,6 +57,31 @@ female). The male's mail no longer breaks through the backplate at the armhole i
 dented. Mail on top of the shoulder reads as mail. The comparison sheets were remade from this commit. Speed was not measured again: same triangles, about 2 percent
 more GPU vertices.
 
+## Echohewn Mantle, first build (3d4b738, untextured)
+
+Full movement run on both bodies (45 movements and poses). Nothing stretches. Crossings: 157 with 860 points on the male, 176 with 901 on the female, fewer than Serpent.
+The skin found at the hands is the bare palm and thumb beside the wraps, as designed; one tiny spot on the male in the one-handed swing. Walk and idle look clean from behind.
+
+- **Worth fixing, weighting:** the back of the skirt in the run, both bodies. The boot of the trailing leg comes through beside the middle tail and leaves dark ragged gaps
+  (.19 to .25 s, smaller at .81 to .88 s), and torn bits of the outer sweep's lining show at the right hip (.42 to .5 s, more on the male). Players run seen from behind.
+- **Smaller, weighting:** casting at 1.04 to 1.2 s, a long dark slit in the back of the male's mantle, a short one on the female. Casting at 3.84 s, a dark nick in the mantle under the right horn.
+- **Stress poses only:** in the crouch the sweep and tails cross at the hips with ragged edges.
+- **Hair:** must be hidden under the hood, as with Serpent (coiled 80% outside on the female). All ten beards fit in the opening.
+- **Mixed outfits** with Steel and Ridge Wool: nine mixes on each body look sound; the crossings are at hoods, collars and waists.
+- **Speed**, male, milliseconds a frame; 4 of 80 rounds flagged and left out:
+
+| Graphics chip | Characters | Pieces | One merged mesh |
+|---|---|---|---|
+| RTX 5070 | 25 / 50 / 100 | 7.8 / 11.3 / 21.3 | 4.1 / 8.7 / 15.9 |
+| Radeon 780M | 25 / 50 / 100 | 8.0 / 14.2 / 27.8 | 6.6 / 10.9 / 21.1 |
+
+  About the same as Serpent with 4,500 fewer triangles: the number of separate pieces costs more than the triangles do. No trimming needed.
+
+## Stillwater Serpent, final paint (5de92d1)
+
+Passes the full movement run on both bodies: no stretching; crossings 1,250 points on the male and 1,306 on the female (1,381 before). The holes in the female's front shoulder scales are closed
+on both sides at the six run moments viewed. Small marks remain in casting, the bow draw and the run, accepted by the reviewer. Comparison sheets made from this commit. Shimmer and speed not measured again.
+
 ## Stillwater Serpent, painted (d479aea)
 
 Full movement run on both bodies: no stretching, skin as in 60c1d1c (single points on the male, none on the female), crossings about the same.
