@@ -23,7 +23,7 @@ Every file ran in its own ready stance and strikes on both bodies (`lab_run.mjs 
 | bow | 9 | pass; the string follows the hand and the limbs bend (male 48 cm draw, female 36 cm). The loosed string still grazes the male wrist on all nine |
 | crossbow | 11 | pass in ready and aim, at most 3 stray points; iron also in walk and run. The Skirl stock fin clears the cheek |
 | staff | 9 | pass in ready and cast, no overlap; Stormwood also in walk and run |
-| gathering tools | 6 | knife, prybar and hammer sit right in the hand; rod and sickle pass in their own moves; the net needs its bag on the other side (tested with a flipped copy, which passes) |
+| gathering tools | 6 | knife, prybar and hammer sit right in the hand; rod and sickle pass in their own moves; the net passes with its bag moved to the other side |
 
 The 24 weapons whose files changed in 25551be were rerun on both bodies, overlap check and pictures: all pass.
 
@@ -33,12 +33,25 @@ The 24 weapons whose files changed in 25551be were rerun on both bodies, overlap
 |---|---|---|
 | base shirt and trousers | rest, chop, slash, run | pass; at most 10 visible skin points |
 | iron set, fourth build (ed1345f) | chop wind-up and hit, two-handed slash, run; viewed on both bodies | works as a set. The dark slits on the shoulder caps and hip plates are gone. Thrust and block were viewed on the third fit |
+| Steel, Copper, Skirl (28bee86) | chop wind-up and hit, two-handed slash, block, bow draw, run; close views of chest and hips | work as sets. Steel was tested before its helmet changed in 288a3b8. Copper was retested in the chop and slash after its strap fix |
+| Boarhide (9d1445b) | chop wind-up and hit, slash, bow draw, run | passes; bristles clear the head and arms |
+| Homespun robe | walk, run, chop, bow draw, staff cast | works without extra bones. Walk is clean. After the panel fix the run shows only small slits. Hood and cowl clear the shoulders. The nod is not tested |
+| Cinderbrand, Mirewrought (288a3b8), Stillsilver (ed32286 torso, 288a3b8 rest) | chop wind-up and hit, slash, bow draw, run; close views of chest and hips | work as sets. Hooks, wave and terraced shoulders clear the head and arms. Block is not tested. The new Stillsilver torso was rerun in the chop and run only |
 | iron set, first version | also walk and bow draw | not repeated on later fits |
 | 30 hairstyles, 10 beards (ed1345f) | rest, run, bow draw, chop; all viewed (`hair_on_male.jpg`, `hair_on_female.jpg`, `beards_on_male.jpg`); each beard with hair_short_swept | hairline, ears and nape fit. None slides on the head |
 | 12 long styles and 2 long beards | head turned 55, nod 30 down, 25 back; bare and over the iron collar | see Long hair below |
 | iron helmet over 14 hairstyles, 2 beards | rest, run, bow draw, chop | all 14 hairstyles show through or stick out, so closed helmets must hide hair. Both beards look right and stay visible |
 
-Pictures: `iron_set_game_camera.jpg` (game's default camera and closer), `iron_set_both_bodies.jpg`, `weapon_fit_both_bodies.jpg`.
+The second hair pass (ed32286) was rerun: 16 hairstyles and all 10 beards at rest, run, bow draw and chop, all viewed. The fit is unchanged. The head turns and nods below were run on the first pass.
+
+Open armour defects, none blocking:
+
+- Female collar, left side, arm raised: the neck and shoulder skin pushes through the collar, about 2.5 cm. It shows as bare skin on Copper and as a dark wedge of undershirt on Steel, Skirl, Stillsilver and Mirewrought. One shared cause, so one fix in the shared collar.
+- Female front hip plate, run and chop hit: small dark spots of trouser show through on Copper, Skirl, Stillsilver and Mirewrought.
+- Under the armpit in the bow draw the undershirt edge looks jagged on every plate set.
+- Skirl shoulder fins swing widely with the arm. They touch nothing; this is a look question.
+
+Pictures: `armour_sets_chop.jpg` (eight sets, both bodies, chop wind-up), `iron_set_game_camera.jpg` (game's default camera and closer), `iron_set_both_bodies.jpg`, `weapon_fit_both_bodies.jpg`.
 
 ### Long hair
 
@@ -109,5 +122,7 @@ Middle of four runs, with the lowest and highest run in brackets. Milliseconds p
 ## For review
 
 - Closed helmets hide hair and keep beards.
+- Bones for long hair, as recommended above.
+- Skirl fins: keep the wide swing, or make them follow the arm less.
 - Hair and beards never hide skin. A helmet hides only skin that moves with the head. My first version broke this and opened holes in the neck on a nod.
 - Both bodies, in particular whether her face still looks right.
