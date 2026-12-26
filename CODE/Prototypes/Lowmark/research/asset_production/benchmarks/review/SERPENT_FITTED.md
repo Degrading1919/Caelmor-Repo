@@ -25,3 +25,20 @@
 
 ## Method
 lit.mjs: whole figure, close views and gameplay size in neutral, Landing and storm light. Lab: 24 moments per body. Shimmer was measured by the texture thread on draft torsos only. The live game was not tested.
+
+## Recheck (paint dbb0578, woman's torso model bc5abda)
+
+**All three fixes pass.** One step is left before the set can go to Collin: the woman's torso paint must move to bc5abda.
+
+![Woman's shoulder in the run, unpainted; sleeve; trousers; man's run with the smudges gone](serpent_fitted_recheck.jpg)
+
+1. **Woman's left shoulder:** the scale stays whole at eight moments of the run, and in the walk, bow draw and with arms overhead. The back of the mantle is still clean.
+2. **Dark cloth:** soft folds at the elbow, knee and boot top. The cloth stays nearly black and now looks finished next to the hide.
+3. **Smudges beside the hood:** gone on both bodies.
+
+Accepted, close up only:
+- Woman, right shoulder in the run: corners of a teal layer come through a teal scale. The colors are close, so it reads as a shadow.
+- Man, left shoulder: a very small sliver near the neck folds.
+- Woman, run at 0.28 s: one pale speck on a left scale.
+
+I checked the shoulder on the unpainted model and the paint on the older torso, not yet both together.
