@@ -83,3 +83,26 @@ Character art direction: **Pass for shape**, still not judged with the approved 
 
 ## Limits
 Movements were judged from selected moments, not watched in full. The game's own daylight, terrain, 20 m distance and mixed outfits were not tested here.
+
+---
+
+# Round 3: feet and head
+
+26 December 2026. Build: commit 9611b2b, both bodies. Pictures: [steel_geometry_round3.jpg](steel_geometry_round3.jpg), man above, woman below.
+
+**Verdict: feet pass, head passes. All five pieces of the untextured set have now passed.**
+The torso is being changed to solve the mail sleeve, so its pass covers the 97e43b6 version only. The new torso needs its own check before painting.
+
+| Item | Result |
+|---|---|
+| Mail through the heel plate | Fixed. Clean from behind at four moments each of walk and run, standing, and in the deep crouch |
+| Grey patches on toe and instep | Fixed. Two small creases remain at the toe's lower edge, optional |
+| Man's neck through the helmet mail | Fixed. Clean standing, walking, running and with the head turned. The two short dark ends beside his neck are the edge of the mail |
+| Woman's notch at the nape | Fixed |
+
+Feet are now 2,634 / 2,610 triangles, down from 2,888. The head is 2,144 on both, up from 2,048.
+
+**For the fitted review:** the helmet mail now ends higher at the back. With the full set on, a strip of the woman's bare neck shows between helmet and
+collar when her head bends fully down (a test pose, visible even in the far view), and a thin sliver shows at one moment of casting. The other twelve
+game moments I viewed from behind were covered. The man showed none. A slightly taller mail collar at her nape would close it. That sits on the torso,
+so it is cheapest to do now, with the sleeve.
