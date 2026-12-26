@@ -233,7 +233,7 @@ if (mode === 'fit') {
   const res = await p.evaluate(async ([n, set]) => {
    const T = L.T, W = 420, C = set.split(','), cv = document.createElement('canvas'); cv.width = W * 4; cv.height = W * C.length; const g = cv.getContext('2d'); L.r.setSize(W, W); L.cam.aspect = 1; const h = L.make(n); h.updateMatrixWorld(true); L.restOf(h); L.prep(h); L.seats(h); const c = h.userData.body, out = {}, V = () => new T.Vector3();
    for (const [j, e] of C.entries()) {
-    const k = e.indexOf(':'), [clips, at] = e.slice(0, k).split('@'), [R, Lh] = e.slice(k + 1).split('+'); await L.equip(h, R === '-' ? '' : R, Lh); L.pose(h, clips.split('+').map(x => [x, +at]));
+    const k = e.indexOf(':'), [clips, at] = e.slice(0, k).split('@'), [R, Lh] = e.slice(k + 1).split('+'); await L.equip(h, R === '-' ? '' : R, Lh); L.pose(h, clips.split('+').map(x => [x, +at])); const bowed = clips === 'bow' ? L.drawBow(h, +at) : null;
     const a = c.bones.socket_hand_R.getWorldPosition(V()), l = c.bones.socket_hand_L.getWorldPosition(V()), m = R === '-' ? l : Lh ? l : a.clone();
     // Body points inside the item's own volume, hands left out: cast from each skin point, odd crossings mean inside.
     const M = c.body, idx = [...Array(M.geometry.attributes.position.count).keys()], P = L.verts(h, idx), rc = new T.Raycaster(), items = h.items.flatMap(o => {const x = []; o.traverse(q => {if (q.isMesh) {q.material.side = T.DoubleSide; x.push(q)}}); return x}), bx = new T.Box3(); let inside = 0; for (const it of items) bx.expandByObject(it);
@@ -243,12 +243,53 @@ if (mode === 'fit') {
     const pt = V(); for (const it of items) {const A = it.geometry.attributes.position, st = Math.max(1, Math.floor(A.count / 400)); for (let i = 0; i < A.count; i += st) {pt.fromBufferAttribute(A, i); it.localToWorld(pt); if (pt.distanceTo(a) < .1 || pt.distanceTo(l) < .1) continue; let odd = 0; for (const d of [[1, .013, .021], [.017, 1, .011], [.019, .023, 1]]) {rc.set(pt, new T.Vector3(...d).normalize()); odd += rc.intersectObject(M, false).length % 2} if (odd >= 2) deep++}} M.material = mt;
     // Where the forearm runs in the item's own axes, and how far the knuckles reach (shields).
     const loc = v => h.items[0].worldToLocal(v.clone()).toArray().map(x => +x.toFixed(3)), hz = Lh ? Math.max(...P.filter(v => v.distanceTo(l) < .11).map(v => h.items[0].worldToLocal(v.clone()).z)) : 0;
-    out[clips + '@' + at + ' ' + e.slice(k + 1).replace(/glb:[^+]*[/]/g, '').replace(/[.]glb/g, '')] = {skinInItem: inside, itemInBody: deep, ...(Lh ? {elbow: loc(c.bones.forearm_L.getWorldPosition(V())), wrist: loc(c.bones.hand_L.getWorldPosition(V())), handFrontZ: +hz.toFixed(3)} : {})};
+    out[clips + '@' + at + ' ' + e.slice(k + 1).replace(/glb:[^+]*[/]/g, '').replace(/[.]glb/g, '')] = {skinInItem: inside, itemInBody: deep, ...bowed, ...(Lh ? {elbow: loc(c.bones.forearm_L.getWorldPosition(V())), wrist: loc(c.bones.hand_L.getWorldPosition(V())), handFrontZ: +hz.toFixed(3)} : {})};
     for (const [q, d, f] of [[0, [-1, .3, 1.6], 17], [1, [1.7, .2, .5], 17], [2, [.2, .5, -1.8], 17], [3, [-.9, .4, 2.6], 38]]) {view([m.x + d[0], m.y + d[1], m.z + d[2]], [m.x, m.y, m.z], f); L.cam.near = .05; L.cam.updateProjectionMatrix(); L.r.render(L.s, L.cam); g.drawImage(L.r.domElement, q * W, j * W)} g.fillStyle = '#fff'; g.font = '16px Arial'; g.fillText(`${L.LAB[n]}  ${clips} ${at}s`, 8, j * W + 20);
    }
    h.removeFromParent(); return {url: cv.toDataURL('image/jpeg', .87), out};
   }, [n, arg('--set', '')]);
   await writeFile(OUT + `fit_${arg('--out', 'x')}_${n}.jpg`, Buffer.from(res.url.split(',')[1], 'base64')); console.log(n, JSON.stringify(res.out));
+ }
+ await b.close(); srv.close();
+}
+// Every delivered item of a kind through its own stance and strikes: `batch --kinds sword,hatchet --bodies ref5k --out name`.
+// One row per item: the ready stance, the strike and the hand close up; overlaps [skin in item, item in body] per pose.
+if (mode === 'batch') {
+ const {readdirSync} = await import('node:fs'), dir = 'research/asset_production/models/glb/';
+ const POSES = {sword: ['ready_1h@0', 'slash_1h@.33', 'slash_1h@.5', 'slash_1h@.7'], dagger: ['ready_dagger@0', 'stab@.2', 'stab@.36'], hatchet: ['ready_1h@0', 'impact_1h@.36', 'impact_1h@.56'], mace: ['ready_1h@0', 'impact_1h@.36', 'impact_1h@.56'], pickaxe: ['ready_pick@0', 'walk+carry_pick@.3', 'run+carry_pick@.1', 'mine@.46', 'mine@.72'], battleaxe: ['ready_2h@0', 'impact_2h@.48', 'impact_2h@.76'], warhammer: ['ready_2h@0', 'impact_2h@.48', 'impact_2h@.76'], greatsword: ['ready_great@0', 'slash_2h@.44', 'slash_2h@.66', 'slash_2h@.84'], polearm: ['ready_spear@0', 'thrust@.3', 'thrust@.52'], spear: ['ready_spear@0', 'thrust@.3', 'thrust@.52'], staff: ['ready_staff@0', 'cast_staff@.42', 'cast_staff@.72'], crossbow: ['ready_xbow@0', 'crossbow@.5'], bow: ['bow@.5', 'bow@1.15', 'bow@1.3'], shield: ['ready_shield@0', 'block@.2']};
+ const kinds = arg('--kinds', '').split(','), files = readdirSync(dir).filter(f => f.endsWith('.glb') && kinds.includes(f.replace('.glb', '').split('_').pop())), b = await launch(), p = await go(b, ALL, 300, 300);
+ for (const n of arg('--bodies', 'ref5k').split(',')) {
+  const res = await p.evaluate(async ([n, list]) => {
+   const T = L.T, W = 250, cv = document.createElement('canvas'), cols = 3, per = Math.ceil(list.length / 2); cv.width = W * cols * 2; cv.height = W * per; const g = cv.getContext('2d'); L.r.setSize(W, W); L.cam.aspect = 1; const h = L.make(n); h.updateMatrixWorld(true); L.restOf(h); L.prep(h); L.seats(h); const c = h.userData.body, out = {}, V = () => new T.Vector3();
+   for (const [j, [id, url, kind, poses]] of list.entries()) {
+    const left = kind === 'shield' || kind === 'bow', x0 = (j >= per ? cols : 0) * W, y0 = (j % per) * W; await L.equip(h, left ? '' : url, left ? url : ''); const row = [];
+    let tris = 0; h.items[0].traverse(m => {if (m.isMesh) tris += (m.geometry.index?.count ?? m.geometry.attributes.position.count) / 3});
+    for (const [k, e] of poses.entries()) {const [clip, at] = e.split('@'); L.pose(h, clip.split('+').map(x => [x, +at])); if (kind === 'bow') L.drawBow(h, +at); const a = c.bones.socket_hand_R.getWorldPosition(V()), l = c.bones.socket_hand_L.getWorldPosition(V()); row.push(L.overlap(h, a, l).join('/'));
+     const shot = (cx, d, f, m) => {view([m.x + d[0], m.y + d[1], m.z + d[2]], [m.x, m.y, m.z], f); L.cam.near = .05; L.cam.updateProjectionMatrix(); L.r.render(L.s, L.cam); g.drawImage(L.r.domElement, x0 + cx * W, y0)};
+     if (k === 0) shot(0, [-1.6, .5, 4.2], 27, new T.Vector3(0, .98, 0)); if (k === poses.length - 1 || (kind.includes('sword') && k === 2)) {shot(1, [-2.4, .5, 3.8], 30, new T.Vector3(0, .95, .15)); shot(2, left ? [1.5, .4, -.6] : [-1.0, .35, 1.4], 17, left ? l : a)}}
+    out[id] = {tris, 'skin/item': row.join(' ')}; g.fillStyle = '#fff'; g.font = '14px Arial'; g.fillText(id, x0 + 6, y0 + 16);
+   }
+   h.removeFromParent(); return {url: cv.toDataURL('image/jpeg', .86), out};
+  }, [n, files.map(f => {const k = f.replace('.glb', '').split('_').pop(); return [f.replace('.glb', ''), 'glb:/' + dir + f, k, POSES[k]]})]);
+  await writeFile(OUT + `batch_${arg('--out', 'x')}_${n}.jpg`, Buffer.from(res.url.split(',')[1], 'base64')); for (const [k, v] of Object.entries(res.out)) console.log(n, k, JSON.stringify(v));
+ }
+ await b.close(); srv.close();
+}
+// Worn pieces: `worn --wear base_torso,base_legs,hair_tousled --set rest@0,run@.2,impact_2h@.48 --bodies ref5k --out name`. {sex} files are chosen by body.
+if (mode === 'worn') {
+ const b = await launch(), p = await go(b, ALL, 420, 420), G = '/research/asset_production/models/glb/';
+ for (const n of arg('--bodies', 'ref5k').split(',')) {
+  const sex = n.includes('reff') ? '_female' : '_male', urls = arg('--wear', '').split(',').map(x => G + x + sex + '.glb');
+  const res = await p.evaluate(async ([n, urls, set, head, fwd]) => {
+   const T = L.T, W = 400, C = set.split(','), cv = document.createElement('canvas'); cv.width = W * 4; cv.height = W * C.length; const g = cv.getContext('2d'); L.r.setSize(W, W); L.cam.aspect = 1; const h = L.make(n); h.updateMatrixWorld(true); L.restOf(h); L.prep(h); L.seats(h);
+   h.headFwd = fwd; const out = {lost: await L.wear(h, urls)}; out.cover = L.cover(h, true); out.boxes = h.worn.map(o => o.name + ' ' + new T.Box3().setFromObject(o, true).getSize(new T.Vector3()).toArray().map(x => x.toFixed(2)));
+   for (const [j, e] of C.entries()) {const [clips, at] = e.split('@'); if (clips === 'rest') {const c = h.userData.body; for (const [k, q] of Object.entries(c.bind)) c.bones[k].quaternion.copy(q); h.updateMatrixWorld(true)} else L.pose(h, clips.split('+').map(x => [x, +at])); out[e] = L.poke(h);
+    const c = h.userData.body.bones, hd = c.head.getWorldPosition(new T.Vector3()), m = head ? hd.clone().add(new T.Vector3(0, .06, 0)) : new T.Vector3(hd.x * .6, .92, hd.z * .6), V = head ? [[-.9, .15, 1.6], [1.7, .1, .1], [.5, .3, -1.7], [0, 1.6, .9]] : [[-1.7, .5, 3.4], [3.6, .4, .5], [1.2, .6, -3.6], [-3, 1.4, 1.4]];
+    for (const [q, d] of V.entries()) {view([m.x + d[0], m.y + d[1], m.z + d[2]], [m.x, m.y, m.z], head ? 15 : 30); L.r.render(L.s, L.cam); g.drawImage(L.r.domElement, q * W, j * W)} g.fillStyle = '#fff'; g.font = '16px Arial'; g.fillText(`${L.LAB[n]}  ${e}s`, 8, j * W + 20);
+   }
+   h.removeFromParent(); return {url: cv.toDataURL('image/jpeg', .87), out};
+  }, [n, urls, arg('--set', 'rest@0'), process.argv.includes('--head'), +arg('--headfwd', 0)]);
+  await writeFile(OUT + `worn_${arg('--out', 'x')}_${n}.jpg`, Buffer.from(res.url.split(',')[1], 'base64')); console.log(n, JSON.stringify(res.out));
  }
  await b.close(); srv.close();
 }

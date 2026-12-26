@@ -15,7 +15,7 @@ for (const n of names) B.FILES[n] = file(n);
 const r = new T.WebGLRenderer({antialias: true, powerPreference: 'high-performance'}); r.setSize(innerWidth, innerHeight); r.shadowMap.enabled = true; r.shadowMap.type = T.PCFSoftShadowMap; r.toneMapping = T.ACESFilmicToneMapping; document.body.append(r.domElement);
 const s = new T.Scene(); s.background = new T.Color(0x34343a);
 const cam = new T.PerspectiveCamera(28, innerWidth / innerHeight, .1, 200);
-s.add(new T.HemisphereLight(0xdfe6f2, 0x4a4038, 1.5)); const sun = new T.DirectionalLight(0xfff0dc, 2.6); sun.position.set(3, 6, 5); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); Object.assign(sun.shadow.camera, {left: -5, right: 5, top: 5, bottom: -5}); s.add(sun);
+s.add(new T.HemisphereLight(0xdfe6f2, 0x4a4038, 1.5)); const sun = new T.DirectionalLight(0xfff0dc, 2.6); sun.position.set(3, 6, 5); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); Object.assign(sun.shadow.camera, {left: -5, right: 5, top: 5, bottom: -5}); s.add(sun); const fill = new T.DirectionalLight(0xdfe8ff, .9); fill.position.set(-4, 2, 4); s.add(fill);
 const cv = document.createElement('canvas'); cv.width = cv.height = 256; const g2 = cv.getContext('2d'); g2.fillStyle = '#55534f'; g2.fillRect(0, 0, 256, 256); g2.strokeStyle = '#7d7a73'; g2.lineWidth = 4; g2.strokeRect(0, 0, 256, 256);
 const tex = new T.CanvasTexture(cv); tex.wrapS = tex.wrapT = T.RepeatWrapping; tex.repeat.set(80, 80); tex.colorSpace = T.SRGBColorSpace;
 const floor = new T.Mesh(new T.PlaneGeometry(40, 40), new T.MeshStandardMaterial({map: tex, roughness: 1})); floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; s.add(floor);
@@ -74,7 +74,7 @@ const PROXY = {
  sword: [['w', 0, 0, .017, .15], ['m', 0, .10, .16, .03, .04], ['m', 0, .47, .045, .72, .012]], dagger: [['w', 0, 0, .016, .13], ['m', 0, .075, .09, .02, .03], ['m', 0, .20, .034, .24, .010]],
  greatsword: [['w', 0, -.08, .017, .40], ['m', 0, .15, .26, .035, .04], ['m', 0, .70, .06, 1.06, .014]], hammer: [['w', 0, .22, .019, .86], ['m', 0, .62, .30, .14, .13]], axe: [['w', 0, .30, .019, 1.0], ['m', -.10, .70, .20, .24, .03]],
  mace: [['w', 0, .14, .017, .46], ['m', 0, .42, .11, .13, .11]], spear: [['w', 0, .30, .017, 1.75], ['m', 0, 1.28, .05, .24, .014]], staff: [['w', 0, .12, .017, 1.5], ['m', 0, .90, .09, .11, .09]], pickaxe: [['w', 0, .24, .018, .80], ['m', 0, .60, .50, .045, .04]],
- shield: [['m', .06, 0, .52, .66, .02, .07], ['w', 0, 0, .014, .12]]};
+ crossbow: [['m', 0, -.02, .034, .13, .026], ['m', -.16, .06, .62, .038, .036], ['m', -.44, .065, .035, .03, .52], ['w', .13, .035, .02, .06]], shield: [['m', .06, 0, .52, .66, .02, .07], ['w', 0, 0, .014, .12]]};
 const gl = new GLTFLoader(), glbs = {};
 async function item(id) {
  if (id.startsWith('glb:')) {const g = glbs[id] ??= (await gl.loadAsync(id.slice(4))).scene; const o = g.clone(true); o.traverse(m => {if (m.isMesh) m.castShadow = true}); return o}
@@ -89,8 +89,57 @@ function seats(h) {
 async function equip(h, R, L) {for (const o of h.items || []) o.removeFromParent(); h.items = []; for (const [s, id] of [['R', R], ['L', L]]) if (id) {const o = await item(id); o.quaternion.copy(h.seat[s]); h.userData.body.bones['socket_hand_' + s].add(o); h.items.push(o)}}
 // One or more clips at once: later names lie over earlier ones (carry poses over a walk).
 function pose(h, list) {const c = h.userData.body; for (const a of c.mixer._actions) {a.setEffectiveWeight(0)} for (const [k, b] of Object.entries(c.bones)) b.quaternion.copy(h.userData.body.bind[k]);
- for (const [n, t] of list) {const a = c.acts[n], K = a.getClip(); for (const tr of K.tracks) {const [bn, pr] = tr.name.split('.'), b = c.bones[bn]; if (!b || (n.startsWith('carry_') && (pr !== 'quaternion' || !/shoulder|arm|hand|Hand/.test(bn) || (n === 'carry_shield' && /_R$|Right/.test(bn)) || (n === 'carry_staff' && /_L$|Left/.test(bn))))) continue; const v = (tr._lab ??= tr.createInterpolant()).evaluate(t % (K.duration + 1e-6)); b[pr].fromArray(v)}} h.updateMatrixWorld(true)}
-window.L = {item, equip, seats, pose, PROXY, bowProps, prep, hold, reach, haftOf, T, s, r, cam, floor, tex, names, make, at, zero, labGrip, restOf, verts, label, wield, LAB, B, sun};
+ for (const [n, t] of list) {const a = c.acts[n], K = a.getClip(); for (const tr of K.tracks) {const [bn, pr] = tr.name.split('.'), b = c.bones[bn]; if (!b || (n.startsWith('carry_') && (pr !== 'quaternion' || !/shoulder|arm|hand|Hand/.test(bn) || (n === 'carry_shield' && /_R$|Right/.test(bn)) || (/carry_(staff|1h)/.test(n) && /_L$|Left/.test(bn))))) continue; const v = (tr._lab ??= tr.createInterpolant()).evaluate(t % (K.duration + 1e-6)); b[pr].fromArray(v)}} h.updateMatrixWorld(true)}
+// A bow model by the convention (`string`, `string_top`, `string_bot`): the limbs bend just enough to keep the string's length, and the
+// string runs to the drawing hand until the loose (1.25 s of the bow clip). Numbers in the bow's own axes.
+function drawBow(h, t) {
+ const o = (h.items || []).find(x => x.getObjectByName('string')), c = h.userData.body; if (!o) return null; o.updateMatrixWorld(true);
+ const st = o.getObjectByName('string'), top = o.getObjectByName('string_top').position, held = t < 1.25, hand = o.worldToLocal(c.bones.socket_hand_R.getWorldPosition(new T.Vector3())), y0 = .10, len = top.y;
+ const nock = held && hand.x > top.x + .01 ? hand.clone() : null, at = (x, y, a) => {const s = Math.sign(y) || 1, u = Math.abs(y) - y0; if (u <= 0 || a < 1e-5) return [x, y]; const k = a / (len - y0), f = k * u; return [x * Math.cos(f) + (1 - Math.cos(f)) / k, s * (y0 + Math.sin(f) / k - x * Math.sin(f))]};
+ let lo = 0, hi = 2.2; if (nock) for (let i = 0; i < 40; i++) {const a = (lo + hi) / 2, [x, y] = at(top.x, len, a); Math.hypot(nock.x - x, nock.y - y, nock.z) + Math.hypot(nock.x - x, nock.y + y, nock.z) > 2 * len ? lo = a : hi = a} const a = nock ? lo : 0;
+ o.traverse(m => {if (!m.isMesh || m === st || m.name === 'lab_string') return; for (let p = m; p; p = p.parent) if (p === st) return; const P0 = m.userData.p0 ??= m.geometry.attributes.position.clone(); if (!m.userData.own) {m.geometry = m.geometry.clone(); m.userData.own = 1} const P = m.geometry.attributes.position; for (let i = 0; i < P.count; i++) {const [x, y] = at(P0.getX(i), P0.getY(i), a); P.setXY(i, x, y)} P.needsUpdate = true; m.geometry.computeVertexNormals()});
+ o.getObjectByName('lab_cord')?.removeFromParent(); const g = new T.Group(); g.name = 'lab_cord'; const [tx, ty] = at(top.x, len, a), pt = nock ?? new T.Vector3(top.x, 0, 0), cord = new T.MeshStandardMaterial({color: 0xe4dcc2}), wood = new T.MeshStandardMaterial({color: 0x7a5530}), rod = (p, q, r, m) => {const d = q.clone().sub(p), x = new T.Mesh(new T.CylinderGeometry(r, r, d.length(), 6), m); x.position.copy(p).addScaledVector(d, .5); x.quaternion.setFromUnitVectors(new T.Vector3(0, 1, 0), d.normalize()); g.add(x)};
+ rod(new T.Vector3(tx, ty, 0), pt, .0022, cord); rod(pt, new T.Vector3(tx, -ty, 0), .0022, cord); if (nock) {const d = new T.Vector3(0, .02, 0).sub(nock).normalize(); rod(nock, nock.clone().addScaledVector(d, .76), .0045, wood)} st.visible = false; o.add(g); o.updateMatrixWorld(true); return {limb_bend_deg: Math.round(a * 57.3), draw_cm: Math.round(100 * (pt.x - top.x)), string_off_line_cm: +(100 * Math.hypot(pt.y, pt.z)).toFixed(1)};
+}
+// Overlap both ways, away from the gripping hands (a, l): skin points inside the items, item points inside the body.
+function overlap(h, a, l, body = null) {
+ const c = h.userData.body, M = c.body, dirs = [[1, .013, .021], [.017, 1, .011], [.019, .023, 1]].map(d => new T.Vector3(...d).normalize()), rc = new T.Raycaster(), items = h.items.flatMap(o => {const x = []; o.traverse(q => {if (q.isMesh) {q.material.side = T.DoubleSide; x.push(q)}}); return x}), bx = new T.Box3(); for (const it of items) bx.expandByObject(it);
+ let inside = 0, deep = 0; const seen = new Set(); for (const v of L.verts(h, h.skinIdx ??= [...Array(M.geometry.attributes.position.count).keys()])) {if (!bx.containsPoint(v) || v.distanceTo(a) < .13 || v.distanceTo(l) < .13) continue; const key = v.toArray().map(x => x.toFixed(4)).join(); if (seen.has(key)) continue; seen.add(key); let odd = 0; for (const d of dirs) {rc.set(v, d); for (const it of items) odd += rc.intersectObject(it, false).length % 2} if (odd >= 2) inside++}
+ const mt = M.material; M.material = new T.MeshBasicMaterial({side: T.DoubleSide}); M.skeleton.update(); M.computeBoundingSphere(); M.computeBoundingBox(); const p = new T.Vector3();
+ for (const it of items) {const A = it.geometry.attributes.position, st = Math.max(1, Math.floor(A.count / 160)); for (let i = 0; i < A.count; i += st) {it.localToWorld(p.fromBufferAttribute(A, i)); if (p.distanceTo(a) < .1 || p.distanceTo(l) < .1 || !M.boundingBox.clone().applyMatrix4(M.matrixWorld).containsPoint(p)) continue; let odd = 0; for (const d of dirs) {rc.set(p, d); odd += rc.intersectObject(M, false).length % 2} if (odd >= 2) deep++}} M.material = mt; return [inside, deep];
+}
+// Worn pieces. Skinned ones (Mixamo-named joints) ride on the body's own skeleton; the rest hang from the head socket. Call in the bind pose.
+const JOINT = {Hips: 'hips', Spine: 'spine', Spine1: 'spine1', Spine2: 'chest', Neck: 'neck', Head: 'head', Shoulder: 'shoulder', Arm: 'upperarm', ForeArm: 'forearm', Hand: 'hand', UpLeg: 'thigh', Leg: 'shin', Foot: 'foot', ToeBase: 'toe'};
+const jointOf = (n, bones) => {const k = n.replace(/^mixamorig:?/, ''), m = k.match(/^(Left|Right)(.*)$/); if (!m) return bones[JOINT[k]]; const s = m[1][0]; return bones[`${JOINT[m[2]]}_${s}`] ?? bones[k] ?? bones[n] ?? bones[`${m[2].replace('Hand', '').toLowerCase()}_${s}`] ?? bones[`hand_${s}`]};
+async function wear(h, urls) {
+ const c = h.userData.body, M = c.body, raw = {}; for (const [k, b] of Object.entries(c.bones)) raw[k] = b; for (const o of h.worn || []) o.removeFromParent(); h.worn = []; h.updateMatrixWorld(true);
+ for (const u of urls) {const g = (glbs[u] ??= (await gl.loadAsync(u)).scene); const ms = []; g.updateMatrixWorld(true); g.traverse(m => {if (m.isMesh) ms.push(m)});
+  for (const m of ms) {const mat = m.material.clone(); mat.side = T.DoubleSide; let o;
+   if (m.isSkinnedMesh) {const lost = [], bs = m.skeleton.bones.map(b => {const t = jointOf(b.name.replace('mixamorig', ''), raw); if (!t) lost.push(b.name); return t ?? (/Spine1/.test(b.name) ? raw.spine : raw.hips)}), inv = bs.map(b => {const i = M.skeleton.bones.indexOf(b); return i >= 0 ? M.skeleton.boneInverses[i].clone() : b.matrixWorld.clone().invert()}); // The fitting files' origin is about 2 cm off the runtime's: line the pieces up by the hip joint.
+    const hp = m.skeleton.bones.find(b => /Hips$/.test(b.name)), off = raw.hips.getWorldPosition(new T.Vector3()).sub(h.position).sub(hp.getWorldPosition(new T.Vector3())), geo = m.geometry.clone(); if (off.length() < .06) geo.translate(off.x, off.y, off.z); o = new T.SkinnedMesh(geo, mat); o.shift = off; M.parent.add(o); o.bind(new T.Skeleton(bs, inv), M.bindMatrix.clone()); o.lost = lost; o.frustumCulled = false}
+   else {const s = c.bones.socket_head; o = new T.Mesh(m.geometry, mat); o.quaternion.copy(s.getWorldQuaternion(new T.Quaternion()).invert()); o.position.copy(new T.Vector3(0, 0, h.headFwd || 0).applyQuaternion(o.quaternion)); s.add(o)}
+   o.castShadow = o.receiveShadow = true; o.name = u.split('/').pop().replace('.glb', ''); h.worn.push(o)}}
+ h.updateMatrixWorld(true); return h.worn.flatMap(o => o.lost || []);
+}
+// Skin vertices with their outward points, posed. Welded: one entry per place on the body.
+function skin(h) {
+ const M = h.userData.body.body, P = M.geometry.attributes.position, N = M.geometry.attributes.normal; if (!h.weld) {const map = new Map(), of = []; h.weld = []; for (let i = 0; i < P.count; i++) {const k = [P.getX(i), P.getY(i), P.getZ(i)].map(x => Math.round(x * 5e3)).join(); if (!map.has(k)) {map.set(k, h.weld.length); h.weld.push({i, n: new T.Vector3()})} of[i] = map.get(k); h.weld[of[i]].n.add(new T.Vector3().fromBufferAttribute(N, i))} h.weldOf = of; for (const w of h.weld) w.n.normalize()}
+ M.skeleton.update(); const v = new T.Vector3(); return h.weld.map(({i, n}) => {const p = M.localToWorld(M.getVertexPosition(i, new T.Vector3())); v.fromBufferAttribute(P, i).addScaledVector(n, .01); M.applyBoneTransform(i, v); return {p, n: M.localToWorld(v.clone()).sub(p).normalize()}});
+}
+const rcW = new T.Raycaster(); const hitAt = (o, p, d, far) => {rcW.set(p, d); rcW.far = far; return rcW.intersectObject(o, false)[0]?.distance ?? null};
+const fresh = o => {if (o.isSkinnedMesh) {o.skeleton.update(); o.computeBoundingSphere(); o.computeBoundingBox()}};
+// In the bind pose: which skin each piece covers, and (after `hide`) drop skin that sits well under it.
+function cover(h, hide = true) {
+ const S = skin(h), M = h.userData.body.body, I = M.geometry.index, near = h.weld.map(() => new Set()), cov = new Uint8Array(S.length); for (const o of h.worn) fresh(o); for (let f = 0; f < I.count; f += 3) {const t = [0, 1, 2].map(k => h.weldOf[I.getX(f + k)]); for (const a of t) for (const b of t) near[a].add(b)}
+ for (const o of h.worn) if (o.isSkinnedMesh || /hair|beard|helm/.test(o.name)) {const bx = new T.Box3().setFromObject(o, true).expandByScalar(.01); S.forEach((s, i) => {if (!cov[i] && bx.containsPoint(s.p) && hitAt(o, s.p.clone().addScaledVector(s.n, -.012), s.n, .07) !== null) cov[i] = 1})}
+ const deep = cov.map((c, i) => c && [...near[i]].every(j => cov[j] && [...near[j]].every(k => cov[k])) ? 1 : 0); h.cov = cov; h.deep = deep;
+ if (hide && !h.fullIndex) {h.fullIndex = I; const keep = []; for (let f = 0; f < I.count; f += 3) if (![0, 1, 2].every(k => deep[h.weldOf[I.getX(f + k)]])) keep.push(I.getX(f), I.getX(f + 1), I.getX(f + 2)); M.geometry = M.geometry.clone(); M.geometry.setIndex(keep)} return {covered: cov.reduce((a, b) => a + b, 0), hidden: deep.reduce((a, b) => a + b, 0), of: S.length};
+}
+// After posing: covered skin that has come out through a piece. `seen` counts only skin that is still drawn.
+function poke(h) {
+ const S = skin(h), out = {all: 0, seen: 0, worst_mm: 0, at: null}; for (const o of h.worn) fresh(o); S.forEach((s, i) => {if (!h.cov[i]) return; let up = null, dn = null; for (const o of h.worn) {const a = hitAt(o, s.p, s.n, .09), b = hitAt(o, s.p, s.n.clone().negate(), .03); if (a !== null) up = Math.min(up ?? 9, a); if (b !== null) dn = Math.min(dn ?? 9, b)} if (up === null && dn !== null && dn > .001) {out.all++; if (!h.deep[i]) {out.seen++; if (dn * 1000 > out.worst_mm) {out.worst_mm = Math.round(dn * 1000); out.at = s.p.toArray().map(x => +x.toFixed(2))}}}}); return out;
+}
+window.L = {wear, cover, poke, overlap, drawBow, item, equip, seats, pose, PROXY, bowProps, prep, hold, reach, haftOf, T, s, r, cam, floor, tex, names, make, at, zero, labGrip, restOf, verts, label, wield, LAB, B, sun};
 window.view = (p, l, fov = 28) => {cam.fov = fov; cam.position.set(...p); cam.lookAt(...l); cam.updateProjectionMatrix()};
 window.ready = true;
 </script>

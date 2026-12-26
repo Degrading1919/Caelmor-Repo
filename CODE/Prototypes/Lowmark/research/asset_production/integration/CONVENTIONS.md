@@ -57,7 +57,11 @@ The right hand is always at the origin. Centre to centre, hands need at least 0.
   its own node `string`.
 - Shield: left hand, origin at the fist, +Y up, knuckles -X, elbow +X, face toward +Z. Forearm
   strap about 0.20 m along +X. Inner face at z 0.085 at the fist and 0.095 or more behind the forearm (x 0.10 to 0.33); the fist itself reaches z 0.074.
-- Crossbow: right hand at the trigger grip (origin), bolt leaves toward +Y, `grip_L` under the fore-end.
+- Crossbow: right hand on an upright trigger grip (origin, grip along Y, trigger side -X). The bolt leaves toward -X with the
+  stock at y about +0.06, limbs across along Z, and the stock ends within 0.10 m behind the grip (+X). `grip_L` at (-0.27, 0.055, 0)
+  under the fore-end. The earlier "+Y" wording was wrong for a human wrist.
+- Bow string: the lab bends the limbs so the string keeps its length, driven by `string_top`, `string_bot` and the `string` node. Male
+  draw 48 cm, limb bend 33 degrees; female 36 cm, 21 degrees. Keep limbs to at least five segments each side. Rest string 0.15 m from the grip.
 
 The live game holds bows in the right hand (`core/wield.js`), so adopting this needs a change there.
 
@@ -90,12 +94,14 @@ Centre heights in the A-pose, in metres. Each skin zone hides as a whole when a 
 
 | | Male | Female |
 |---|---|---|
-| Head socket | 0, -0.027, 1.612 | 0, -0.045, 1.568 |
+| Head socket, in the fitting files | 0, -0.004, 1.612 | 0, -0.027, 1.568 |
+| Head socket, in the runtime rig | 0, -0.027, 1.612 | 0, -0.045, 1.568 |
 | Crown height | 1.705 | 1.663 |
 | Front to back | 0.198 m | 0.201 m |
 | Width with ears | 0.161 m | 0.173 m |
 
-- Hair, beards and helmets are modelled in place on the fitting body, origin at the head socket.
+- Hair, beards and helmets are modelled in place on the fitting body, origin at the head socket
+  (use the fitting-file row: those files sit 23 mm (male) and 18 mm (female) further back than the runtime rig).
 - Hair stays 2 to 4 mm outside the scalp and sinks slightly in at the hairline.
 - Facial hair: split what sits on the jaw from what sits on the upper lip (vertex group `jaw`), so a
   dialogue head can move the jaw later.
