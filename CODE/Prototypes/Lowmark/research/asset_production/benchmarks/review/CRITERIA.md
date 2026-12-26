@@ -167,7 +167,7 @@ Looked at on 26 December 2026. No RuneScape shape, name or motif may be used.
 - **Dragonwilds, studio pictures** (Mithril, Blue Dragonhide, Infinity). The back gets its own layered design. Leather straps
   explain how the hip and shoulder plates hang. These pictures use studio light, so they do not show in-game texture.
 - **Dragonwilds robes.** A few broad panels with a deep split, a short shoulder cape and uneven hems do the work, not many folds.
-- **RuneScape 3 equipped pictures** (Steel, Rune, Elder Rune, Masterwork, Green Dragonhide). Heavy steel gets its richness
+- **RuneScape 3 equipped pictures** (Steel, Rune, Elder Rune, Green Dragonhide). Heavy steel gets its richness
   from ridges that follow the body and from shaped, overlapping hip plates, and stays readable in one grey.
 - **RuneScape 3 avatar refresh** (body comparisons and the smithing outfit sculpts). Thick, rounded, clearly
   layered garment edges with large stitches.
