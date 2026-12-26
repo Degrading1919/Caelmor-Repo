@@ -116,6 +116,37 @@ Quads are kept in the editable lab files. The originals are untouched.
 
 **10k, only if it is kept:** remove the leftover shorts, then weld the waist and thighs into one surface.
 
+## Fit for modular customization (added after the Director's 26 December direction)
+
+The direction: two standard bodies, one fixed face per gender, swappable hair and facial hair, separate tops, bottoms and footwear, palette recolouring. Assessment only; nothing was cut or built.
+
+Closed edge loops that already circle the body at each cut (`lab_seams.py`). Both 5k candidates share one mesh, so they score the same.
+
+| Cut | 5k | 10k |
+|---|---|---|
+| Neck | 1, uneven (40 mm height spread) | 2 (26 to 29 mm) |
+| Waist | 3 (23 to 25 mm) | 2 (30 to 52 mm), beside the open waistband |
+| Upper arm (sleeve) | **none** | 3 |
+| Wrist | 2 | 2 |
+| Thigh | 4 | 9 |
+| Shin (boot top) | 7, nearly level | 6, nearly level |
+| Ankle | 1 | 2 |
+
+- **5k, Caelmor rig: best fit.** One closed surface, 39 bones, a skeleton we define for both genders. Needs a level sleeve loop, tidier neck and waist loops, and the armpit fix, because every top inherits that area.
+- **5k, Tripo rig: workable.** Same cuts, but 70 bones on every garment, and sockets that differ from our rig.
+- **10k: weakest.** More loops, but the leftover shorts must be removed and the body welded first.
+
+Concerns for the workflow:
+
+1. Freeze each body's mesh and cut lines before any garment is made. Later changes break every fitted piece.
+2. Both sides of a cut need identical vertices, normals and weights, or a crack shows in motion.
+3. The male and female meshes will not share vertices, so expect garments fitted per gender, on one shared skeleton.
+4. Head, face and scalp are fused to the body on all three. A fixed face makes hair and beards simple: attach them to the head bone. If dialogue heads get a moving jaw, beards must follow the jaw too.
+5. Hats and hair will clash unless each hat states which hair it hides or swaps.
+6. Trousers and boots need one rule for which covers which at the shin.
+7. Recolouring needs UVs and colour masks. The unrigged sources have no UVs.
+8. Separate pieces multiply draw calls, so worn pieces should be merged per character. The crowd figures above are for one-piece bodies.
+
 ## The pipeline
 
 `tools/char/lab/`, separate from the shipped tools:
