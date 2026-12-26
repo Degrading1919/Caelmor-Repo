@@ -66,18 +66,30 @@ def skip(name): return name in T('drop', ())
 def kw(m, name): z, r, sh = mat(m); return dict(role=z, ramp=r, shift=sh, name=name)
 
 
+class Vert:
+    def __init__(s, v): s.co = v
 class Proxy:                                       # lets a concept script move what it has made so far
     def __init__(s, o): s.o, s.data = o, s
+    name = property(lambda s: s.o.name if isinstance(s.o, Plate) else s.o['name'])
+    vertices = property(lambda s: [Vert(v) for v in s.o['v']])
     def transform(s, M):
         if isinstance(s.o, Plate): s.o.M = M @ s.o.M if s.o.M else M
         else: s.o['v'] = [M @ v for v in s.o['v']]
-amk.Item.objects = property(lambda s: [s.proxies.setdefault(id(o), Proxy(o)) for o in s.ops + s.parts])
+amk.Item.objects = property(lambda s: [s.proxies.setdefault(id(o), Proxy(o)) for o in sorted(s.ops + s.parts, key=lambda o: o.n if isinstance(o, Plate) else o['n'])])
 class Plate:
     M = None
-    def __init__(s, **k): s.__dict__.update(k); s.holes = []
+    def __init__(s, **k): s.__dict__.update(k); s.holes = []; amk.STAMP += 1; s.n = amk.STAMP
+def despike(P):
+    """Remove points where an outline doubles back along itself."""
+    i = 0
+    while i < len(P) and len(P) > 4:
+        a, p, b = P[i - 1], P[i], P[(i + 1) % len(P)]; u, v = p - a, b - p
+        if u.length < 1e-6 or v.length > 1e-6 and u.normalized().dot(v.normalized()) < -.999: P = P[:i] + P[i + 1:]; i = 0
+        else: i += 1
+    return P
 def plate(name, outline, m, th=.012, edge=.0015, bev=.012, y=0, r=.004, n=7, top=None, tone=None, sharp=26, **_):
     if skip(name): return Plate(P=[])
-    P = path(outline) if isinstance(outline, str) else [Vector(p) for p in outline]; P = close_rdp(P, T('tol', .0022)); big = T('round', .0075)
+    P = path(outline) if isinstance(outline, str) else [Vector(p) for p in outline]; P = close_rdp(despike(P), T('tol', .0022)); big = T('round', .0075)
     if r >= big:                                   # large corner radii survive as one chamfer
         Q = []
         for i, p in enumerate(P):
@@ -100,15 +112,16 @@ def flush(it):
     it.ops = []
 
 
-def thin(rings, sides=None, tol=None):
+def thin(rings, sides=None, tol=None, loop=False):
     """Drop rings and sides that do not shape the outline."""
     tol = tol or T('tol', .0022); R = [[Vector(p) for p in r] for r in rings]; m = len(R[0]); c = [sum(r, Vector()) / m for r in R]; rad = max((p - q).length for r, q in zip(R, c) for p in r)
     if m > 8 or sides:
         want = sides or (3 if rad < .0035 else 4 if rad < .008 else 6 if rad < .03 else 8)
         if want < m:
             ix = [round(j * m / want) % m for j in range(want)]; g = 1 + (1 / math.cos(math.pi / want) - 1) * T('grow', .22); R = [[q + (r[i] - q) * g for i in ix] for r, q in zip(R, c)]
+    if loop and len(R) > 14: w_ = max((a - b).length for a in c for b in c); q = max(6 if w_ < .025 else 8, min(16, round(max((a - b).length for a in c for b in c) / .035))); R = [R[round(i * len(R) / q)] for i in range(q)]
     k = keep(R, tol); R = [R[i] for i in k]
-    for e in (0, -1):
+    for e in (0, -1) if not loop else ():
         q = sum(R[e], Vector()) / len(R[e])
         if len(R) > 2 and max((p - q).length for p in R[e]) < .0028: R[e] = [q]
     return R
@@ -117,7 +130,7 @@ def loft(name, rings, m, sharp=32, closed=False, tone=None, sides=None, **_):
     big = max((Vector(p) - Vector(rings[0][0])).length for r in rings for p in r)
     if name == 'rivet':
         a, b = (sum((Vector(p) for p in r), Vector()) / len(r) for r in (rings[0], rings[-1])); w = max((Vector(p) - a).length for p in rings[0]); dome(a + (b - a) * .25, b - a, w * 1.05, (b - a).length * .8, m); return
-    R = thin(rings, sides or T('sides', {}).get(name), min(T('tol', .0022), big * .06) if name != 'ivory' else .0004); vt = [tone(p) for r in R for p in r] if tone else None
+    R = thin(rings, sides or T('sides', {}).get(name), min(T('tol', .0022), big * .06) if name != 'ivory' else .0004, closed); vt = [tone(p) for r in R for p in r] if tone else None
     CUR.loft(R, vtone=vt, closed=closed, smooth=max(sharp, 24), node='string' if m == 'string' else '', **kw(m, name)); return CUR.parts[-1]
 
 

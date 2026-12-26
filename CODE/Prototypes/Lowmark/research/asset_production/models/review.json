@@ -3,6 +3,9 @@
   "match": "95%",
   "fit": "not yet; same grip layout as the warhammer"
  },
+ "ashsteel_crossbow": {
+  "match": "96%"
+ },
  "ashsteel_curved_sword": {
   "match": "97%"
  },
@@ -23,6 +26,9 @@
  },
  "ashsteel_polearm": {
   "match": "95%"
+ },
+ "ashsteel_shield": {
+  "match": "99%"
  },
  "ashsteel_spear": {
   "match": "80%",
@@ -54,9 +60,18 @@
   "state": "trial, rework planned",
   "fit": "passed at the head socket in rest, bow draw and run (character thread); hairline and hollow roots to fix"
  },
+ "bogoak_bow": {
+  "match": "69%"
+ },
+ "bogoak_staff": {
+  "match": "98%"
+ },
  "cinderbrand_battleaxe": {
   "match": "95%",
   "fit": "not yet; same grip layout as the warhammer"
+ },
+ "cinderbrand_crossbow": {
+  "match": "87%"
  },
  "cinderbrand_curved_sword": {
   "match": "92%"
@@ -79,6 +94,9 @@
  "cinderbrand_polearm": {
   "match": "92%"
  },
+ "cinderbrand_shield": {
+  "match": "98%"
+ },
  "cinderbrand_spear": {
   "match": "77%",
   "state": "modelled, head enlarged 18% for game size"
@@ -92,6 +110,9 @@
  "copper_battleaxe": {
   "match": "95%",
   "fit": "not yet; same grip layout as the warhammer"
+ },
+ "copper_crossbow": {
+  "match": "95%"
  },
  "copper_curved_sword": {
   "match": "93%",
@@ -118,6 +139,9 @@
   "match": "92%",
   "state": "modelled from the redrawn concept"
  },
+ "copper_shield": {
+  "match": "98%"
+ },
  "copper_spear": {
   "match": "84%",
   "state": "modelled, head enlarged 18% for game size"
@@ -132,6 +156,9 @@
  "dawnmetal_battleaxe": {
   "match": "98%",
   "fit": "not yet; same grip layout as the warhammer"
+ },
+ "dawnmetal_crossbow": {
+  "match": "95%"
  },
  "dawnmetal_curved_sword": {
   "match": "95%"
@@ -154,6 +181,9 @@
  "dawnmetal_polearm": {
   "match": "98%"
  },
+ "dawnmetal_shield": {
+  "match": "99%"
+ },
  "dawnmetal_spear": {
   "match": "86%",
   "state": "modelled, head enlarged 18% for game size"
@@ -167,6 +197,9 @@
  "deepwrought_battleaxe": {
   "match": "98%",
   "fit": "not yet; same grip layout as the warhammer"
+ },
+ "deepwrought_crossbow": {
+  "match": "97%"
  },
  "deepwrought_curved_sword": {
   "match": "97%",
@@ -193,6 +226,9 @@
   "match": "98%",
   "state": "modelled from the redrawn concept"
  },
+ "deepwrought_shield": {
+  "match": "100%"
+ },
  "deepwrought_spear": {
   "match": "81%",
   "state": "modelled, head enlarged 18% for game size"
@@ -204,6 +240,24 @@
  "deepwrought_warhammer": {
   "match": "97%"
  },
+ "firstwood_bow": {
+  "match": "72%"
+ },
+ "firstwood_staff": {
+  "match": "93%"
+ },
+ "glasswood_bow": {
+  "match": "57%"
+ },
+ "glasswood_staff": {
+  "match": "95%"
+ },
+ "goatwillow_bow": {
+  "match": "61%"
+ },
+ "goatwillow_staff": {
+  "match": "90%"
+ },
  "hair_low_bun_female": {
   "state": "trial, rework planned",
   "fit": "passed at the head socket in rest, bow draw and run (character thread); hairline and hollow roots to fix"
@@ -212,10 +266,16 @@
   "state": "trial, rework planned",
   "fit": "passed at the head socket in rest, bow draw and run (character thread); hairline and hollow roots to fix"
  },
+ "hammer_tool": {
+  "match": "94%"
+ },
  "hollowglass_battleaxe": {
   "match": "97%",
   "fit": "not yet; same grip layout as the warhammer",
   "state": "modelled from the redrawn concept"
+ },
+ "hollowglass_crossbow": {
+  "match": "97%"
  },
  "hollowglass_curved_sword": {
   "match": "97%"
@@ -239,6 +299,9 @@
  "hollowglass_polearm": {
   "match": "96%"
  },
+ "hollowglass_shield": {
+  "match": "99%"
+ },
  "hollowglass_spear": {
   "match": "78%",
   "state": "modelled, head enlarged 18% for game size"
@@ -252,6 +315,9 @@
  "iron_battleaxe": {
   "match": "96%",
   "fit": "passed on both bodies, ready stance and strike"
+ },
+ "iron_crossbow": {
+  "match": "95%"
  },
  "iron_curved_sword": {
   "match": "96%"
@@ -307,7 +373,7 @@
   "match": "95%"
  },
  "iron_shield": {
-  "match": "100%",
+  "match": "99%",
   "fit": "first version failed (knuckles through the planks); rebuilt deeper, waiting for a retest"
  },
  "iron_spear": {
@@ -329,9 +395,15 @@
  "iron_warhammer": {
   "match": "95%"
  },
+ "knife_tool": {
+  "match": "92%"
+ },
  "mirewrought_battleaxe": {
   "match": "96%",
   "fit": "not yet; same grip layout as the warhammer"
+ },
+ "mirewrought_crossbow": {
+  "match": "96%"
  },
  "mirewrought_curved_sword": {
   "match": "95%"
@@ -354,6 +426,9 @@
  "mirewrought_polearm": {
   "match": "95%"
  },
+ "mirewrought_shield": {
+  "match": "99%"
+ },
  "mirewrought_spear": {
   "match": "79%",
   "state": "modelled, head enlarged 18% for game size"
@@ -364,9 +439,30 @@
  "mirewrought_warhammer": {
   "match": "95%"
  },
+ "net_tool": {
+  "match": "61%"
+ },
+ "prybar_tool": {
+  "match": "89%"
+ },
+ "riverash_bow": {
+  "match": "62%"
+ },
+ "riverash_staff": {
+  "match": "95%"
+ },
+ "rod_tool": {
+  "match": "88%"
+ },
+ "sickle_tool": {
+  "match": "88%"
+ },
  "skirl_battleaxe": {
   "match": "95%",
   "fit": "passed on both bodies, ready stance and strike; head since revised"
+ },
+ "skirl_crossbow": {
+  "match": "91%"
  },
  "skirl_curved_sword": {
   "match": "92%"
@@ -390,6 +486,9 @@
  "skirl_polearm": {
   "match": "92%"
  },
+ "skirl_shield": {
+  "match": "97%"
+ },
  "skirl_spear": {
   "match": "74%",
   "state": "modelled, head enlarged 18% for game size"
@@ -405,6 +504,9 @@
  "steel_battleaxe": {
   "match": "95%",
   "fit": "not yet; same grip layout as the warhammer"
+ },
+ "steel_crossbow": {
+  "match": "96%"
  },
  "steel_curved_sword": {
   "match": "93%"
@@ -429,6 +531,9 @@
  "steel_polearm": {
   "match": "94%"
  },
+ "steel_shield": {
+  "match": "99%"
+ },
  "steel_spear": {
   "match": "84%",
   "state": "modelled, head enlarged 18% for game size"
@@ -442,6 +547,9 @@
  "stillsilver_battleaxe": {
   "match": "94%",
   "fit": "not yet; same grip layout as the warhammer"
+ },
+ "stillsilver_crossbow": {
+  "match": "89%"
  },
  "stillsilver_curved_sword": {
   "match": "93%"
@@ -464,6 +572,9 @@
  "stillsilver_polearm": {
   "match": "94%"
  },
+ "stillsilver_shield": {
+  "match": "99%"
+ },
  "stillsilver_spear": {
   "match": "77%",
   "state": "modelled, head enlarged 18% for game size"
@@ -474,8 +585,29 @@
  "stillsilver_warhammer": {
   "match": "93%"
  },
+ "stillwillow_bow": {
+  "match": "76%"
+ },
+ "stillwillow_staff": {
+  "match": "93%"
+ },
+ "stormwood_bow": {
+  "match": "70%"
+ },
+ "stormwood_staff": {
+  "match": "90%"
+ },
  "timber_bow": {
-  "match": "61%",
+  "match": "29%",
   "fit": "grip passed; string bend not tested"
+ },
+ "timber_staff": {
+  "match": "95%"
+ },
+ "ventpine_bow": {
+  "match": "59%"
+ },
+ "ventpine_staff": {
+  "match": "94%"
  }
 }

@@ -45,6 +45,67 @@
   "concept": "",
   "glb_bytes": 24316
  },
+ "ashsteel_crossbow": {
+  "id": "ashsteel_crossbow",
+  "name": "Ashsteel Crossbow",
+  "category": "crossbow",
+  "family": "ashsteel",
+  "tris": 440,
+  "budget": 1000,
+  "gpu_verts": 714,
+  "zones": 4,
+  "draw_calls": 2,
+  "open_edges": 24,
+  "sliver_tris": 0,
+  "size": [
+   0.79,
+   0.677,
+   0.194
+  ],
+  "min": [
+   -0.69,
+   -0.338,
+   -0.086
+  ],
+  "max": [
+   0.1,
+   0.338,
+   0.108
+  ],
+  "anchors": {
+   "grip_L": [
+    -0.27,
+    0,
+    0.055
+   ],
+   "string_top": [
+    -0.484,
+    -0.324,
+    0.076
+   ],
+   "string_bot": [
+    -0.484,
+    0.324,
+    0.076
+   ],
+   "nock": [
+    -0.484,
+    0,
+    0.076
+   ],
+   "tip": [
+    -0.69,
+    0,
+    0.076
+   ]
+  },
+  "painted_later": [
+   "charcoal"
+  ],
+  "set": "crossbow",
+  "concept": "",
+  "glb_bytes": 32064
+ },
  "ashsteel_curved_sword": {
   "id": "ashsteel_curved_sword",
   "name": "Ashsteel Curved Sword",
@@ -339,6 +400,39 @@
   "set": "polearm",
   "concept": "",
   "glb_bytes": 20624
+ },
+ "ashsteel_shield": {
+  "id": "ashsteel_shield",
+  "name": "Ashsteel Shield",
+  "category": "shield",
+  "family": "ashsteel",
+  "tris": 344,
+  "budget": 1000,
+  "gpu_verts": 386,
+  "zones": 4,
+  "draw_calls": 1,
+  "open_edges": 20,
+  "sliver_tris": 0,
+  "size": [
+   0.52,
+   0.235,
+   0.92
+  ],
+  "min": [
+   -0.18,
+   -0.201,
+   -0.44
+  ],
+  "max": [
+   0.34,
+   0.034,
+   0.48
+  ],
+  "anchors": {},
+  "painted_later": [],
+  "set": "shield",
+  "concept": "",
+  "glb_bytes": 17544
  },
  "ashsteel_spear": {
   "id": "ashsteel_spear",
@@ -935,6 +1029,99 @@
   "concept": "",
   "glb_bytes": 32292
  },
+ "bogoak_bow": {
+  "id": "bogoak_bow",
+  "name": "Bog Oak Bow",
+  "category": "bow",
+  "family": "bogoak",
+  "tris": 336,
+  "budget": 1000,
+  "gpu_verts": 508,
+  "zones": 3,
+  "draw_calls": 2,
+  "open_edges": 12,
+  "sliver_tris": 0,
+  "size": [
+   0.198,
+   0.05,
+   1.317
+  ],
+  "min": [
+   -0.024,
+   -0.025,
+   -0.659
+  ],
+  "max": [
+   0.174,
+   0.025,
+   0.659
+  ],
+  "anchors": {
+   "string_top": [
+    0.15,
+    0,
+    0.624
+   ],
+   "string_bot": [
+    0.15,
+    0,
+    -0.624
+   ],
+   "nock": [
+    0.15,
+    0,
+    0
+   ]
+  },
+  "painted_later": [
+   "cut_mark"
+  ],
+  "set": "bow",
+  "concept": "",
+  "glb_bytes": 23144
+ },
+ "bogoak_staff": {
+  "id": "bogoak_staff",
+  "name": "Bog Oak Staff",
+  "category": "staff",
+  "family": "bogoak",
+  "tris": 592,
+  "budget": 1000,
+  "gpu_verts": 858,
+  "zones": 3,
+  "draw_calls": 1,
+  "open_edges": 12,
+  "sliver_tris": 0,
+  "size": [
+   0.108,
+   0.112,
+   1.7
+  ],
+  "min": [
+   -0.054,
+   -0.056,
+   -0.95
+  ],
+  "max": [
+   0.054,
+   0.056,
+   0.75
+  ],
+  "anchors": {
+   "tip": [
+    0,
+    0,
+    0.75
+   ]
+  },
+  "painted_later": [
+   "cut_mark",
+   "token_mark"
+  ],
+  "set": "staff",
+  "concept": "",
+  "glb_bytes": 36076
+ },
  "cinderbrand_battleaxe": {
   "id": "cinderbrand_battleaxe",
   "name": "Cinderbrand Battleaxe",
@@ -981,6 +1168,67 @@
   "set": "battleaxe",
   "concept": "",
   "glb_bytes": 46684
+ },
+ "cinderbrand_crossbow": {
+  "id": "cinderbrand_crossbow",
+  "name": "Cinderbrand Crossbow",
+  "category": "crossbow",
+  "family": "cinderbrand",
+  "tris": 810,
+  "budget": 1000,
+  "gpu_verts": 1115,
+  "zones": 4,
+  "draw_calls": 2,
+  "open_edges": 24,
+  "sliver_tris": 0,
+  "size": [
+   0.746,
+   0.673,
+   0.197
+  ],
+  "min": [
+   -0.646,
+   -0.336,
+   -0.086
+  ],
+  "max": [
+   0.1,
+   0.336,
+   0.111
+  ],
+  "anchors": {
+   "grip_L": [
+    -0.27,
+    0,
+    0.055
+   ],
+   "string_top": [
+    -0.464,
+    -0.284,
+    0.076
+   ],
+   "string_bot": [
+    -0.464,
+    0.284,
+    0.076
+   ],
+   "nock": [
+    -0.464,
+    0,
+    0.076
+   ],
+   "tip": [
+    -0.646,
+    0,
+    0.076
+   ]
+  },
+  "painted_later": [
+   "brand"
+  ],
+  "set": "crossbow",
+  "concept": "",
+  "glb_bytes": 49572
  },
  "cinderbrand_curved_sword": {
   "id": "cinderbrand_curved_sword",
@@ -1280,6 +1528,39 @@
   "concept": "",
   "glb_bytes": 30384
  },
+ "cinderbrand_shield": {
+  "id": "cinderbrand_shield",
+  "name": "Cinderbrand Shield",
+  "category": "shield",
+  "family": "cinderbrand",
+  "tris": 734,
+  "budget": 1000,
+  "gpu_verts": 812,
+  "zones": 4,
+  "draw_calls": 1,
+  "open_edges": 20,
+  "sliver_tris": 0,
+  "size": [
+   0.594,
+   0.212,
+   1.006
+  ],
+  "min": [
+   -0.207,
+   -0.178,
+   -0.5
+  ],
+  "max": [
+   0.387,
+   0.034,
+   0.506
+  ],
+  "anchors": {},
+  "painted_later": [],
+  "set": "shield",
+  "concept": "",
+  "glb_bytes": 35216
+ },
  "cinderbrand_spear": {
   "id": "cinderbrand_spear",
   "name": "Cinderbrand Spear",
@@ -1458,6 +1739,67 @@
   "set": "battleaxe",
   "concept": "",
   "glb_bytes": 32508
+ },
+ "copper_crossbow": {
+  "id": "copper_crossbow",
+  "name": "Copper Crossbow",
+  "category": "crossbow",
+  "family": "copper",
+  "tris": 524,
+  "budget": 1000,
+  "gpu_verts": 734,
+  "zones": 5,
+  "draw_calls": 2,
+  "open_edges": 24,
+  "sliver_tris": 0,
+  "size": [
+   0.722,
+   0.677,
+   0.188
+  ],
+  "min": [
+   -0.622,
+   -0.338,
+   -0.086
+  ],
+  "max": [
+   0.1,
+   0.338,
+   0.102
+  ],
+  "anchors": {
+   "grip_L": [
+    -0.27,
+    0,
+    0.055
+   ],
+   "string_top": [
+    -0.465,
+    -0.32,
+    0.076
+   ],
+   "string_bot": [
+    -0.465,
+    0.32,
+    0.076
+   ],
+   "nock": [
+    -0.465,
+    0,
+    0.076
+   ],
+   "tip": [
+    -0.622,
+    0,
+    0.076
+   ]
+  },
+  "painted_later": [
+   "butt_patch"
+  ],
+  "set": "crossbow",
+  "concept": "",
+  "glb_bytes": 33132
  },
  "copper_curved_sword": {
   "id": "copper_curved_sword",
@@ -1753,6 +2095,39 @@
   "concept": "",
   "glb_bytes": 21620
  },
+ "copper_shield": {
+  "id": "copper_shield",
+  "name": "Copper Shield",
+  "category": "shield",
+  "family": "copper",
+  "tris": 584,
+  "budget": 1000,
+  "gpu_verts": 604,
+  "zones": 3,
+  "draw_calls": 1,
+  "open_edges": 20,
+  "sliver_tris": 0,
+  "size": [
+   0.628,
+   0.226,
+   0.628
+  ],
+  "min": [
+   -0.224,
+   -0.192,
+   -0.31
+  ],
+  "max": [
+   0.404,
+   0.034,
+   0.317
+  ],
+  "anchors": {},
+  "painted_later": [],
+  "set": "shield",
+  "concept": "",
+  "glb_bytes": 26820
+ },
  "copper_spear": {
   "id": "copper_spear",
   "name": "Copper Spear",
@@ -1929,6 +2304,65 @@
   "set": "battleaxe",
   "concept": "",
   "glb_bytes": 29488
+ },
+ "dawnmetal_crossbow": {
+  "id": "dawnmetal_crossbow",
+  "name": "Dawnmetal Crossbow",
+  "category": "crossbow",
+  "family": "dawnmetal",
+  "tris": 470,
+  "budget": 1000,
+  "gpu_verts": 626,
+  "zones": 4,
+  "draw_calls": 2,
+  "open_edges": 24,
+  "sliver_tris": 0,
+  "size": [
+   0.752,
+   0.701,
+   0.22
+  ],
+  "min": [
+   -0.652,
+   -0.351,
+   -0.086
+  ],
+  "max": [
+   0.1,
+   0.35,
+   0.134
+  ],
+  "anchors": {
+   "grip_L": [
+    -0.27,
+    0,
+    0.055
+   ],
+   "string_top": [
+    -0.47,
+    -0.33,
+    0.076
+   ],
+   "string_bot": [
+    -0.47,
+    0.33,
+    0.076
+   ],
+   "nock": [
+    -0.47,
+    0,
+    0.076
+   ],
+   "tip": [
+    -0.652,
+    0,
+    0.076
+   ]
+  },
+  "painted_later": [],
+  "set": "crossbow",
+  "concept": "",
+  "glb_bytes": 29588
  },
  "dawnmetal_curved_sword": {
   "id": "dawnmetal_curved_sword",
@@ -2213,6 +2647,39 @@
   "concept": "",
   "glb_bytes": 20844
  },
+ "dawnmetal_shield": {
+  "id": "dawnmetal_shield",
+  "name": "Dawnmetal Shield",
+  "category": "shield",
+  "family": "dawnmetal",
+  "tris": 342,
+  "budget": 1000,
+  "gpu_verts": 326,
+  "zones": 3,
+  "draw_calls": 1,
+  "open_edges": 20,
+  "sliver_tris": 0,
+  "size": [
+   0.52,
+   0.183,
+   0.9
+  ],
+  "min": [
+   -0.17,
+   -0.149,
+   -0.45
+  ],
+  "max": [
+   0.35,
+   0.034,
+   0.45
+  ],
+  "anchors": {},
+  "painted_later": [],
+  "set": "shield",
+  "concept": "",
+  "glb_bytes": 15376
+ },
  "dawnmetal_spear": {
   "id": "dawnmetal_spear",
   "name": "Dawnmetal Spear",
@@ -2386,6 +2853,65 @@
   "set": "battleaxe",
   "concept": "",
   "glb_bytes": 35328
+ },
+ "deepwrought_crossbow": {
+  "id": "deepwrought_crossbow",
+  "name": "Deepwrought Crossbow",
+  "category": "crossbow",
+  "family": "deepwrought",
+  "tris": 516,
+  "budget": 1000,
+  "gpu_verts": 880,
+  "zones": 4,
+  "draw_calls": 2,
+  "open_edges": 24,
+  "sliver_tris": 0,
+  "size": [
+   0.76,
+   0.703,
+   0.204
+  ],
+  "min": [
+   -0.66,
+   -0.352,
+   -0.086
+  ],
+  "max": [
+   0.1,
+   0.352,
+   0.118
+  ],
+  "anchors": {
+   "grip_L": [
+    -0.27,
+    0,
+    0.055
+   ],
+   "string_top": [
+    -0.5,
+    -0.33,
+    0.076
+   ],
+   "string_bot": [
+    -0.5,
+    0.33,
+    0.076
+   ],
+   "nock": [
+    -0.5,
+    0,
+    0.076
+   ],
+   "tip": [
+    -0.66,
+    0,
+    0.076
+   ]
+  },
+  "painted_later": [],
+  "set": "crossbow",
+  "concept": "",
+  "glb_bytes": 37896
  },
  "deepwrought_curved_sword": {
   "id": "deepwrought_curved_sword",
@@ -2673,6 +3199,39 @@
   "concept": "",
   "glb_bytes": 33684
  },
+ "deepwrought_shield": {
+  "id": "deepwrought_shield",
+  "name": "Deepwrought Shield",
+  "category": "shield",
+  "family": "deepwrought",
+  "tris": 352,
+  "budget": 1000,
+  "gpu_verts": 578,
+  "zones": 4,
+  "draw_calls": 1,
+  "open_edges": 20,
+  "sliver_tris": 0,
+  "size": [
+   0.58,
+   0.187,
+   0.74
+  ],
+  "min": [
+   -0.2,
+   -0.153,
+   -0.37
+  ],
+  "max": [
+   0.38,
+   0.034,
+   0.37
+  ],
+  "anchors": {},
+  "painted_later": [],
+  "set": "shield",
+  "concept": "",
+  "glb_bytes": 24516
+ },
  "deepwrought_spear": {
   "id": "deepwrought_spear",
   "name": "Deepwrought Spear",
@@ -2799,6 +3358,272 @@
   "set": "warhammer",
   "concept": "",
   "glb_bytes": 34992
+ },
+ "firstwood_bow": {
+  "id": "firstwood_bow",
+  "name": "Firstwood Bow",
+  "category": "bow",
+  "family": "firstwood",
+  "tris": 616,
+  "budget": 1000,
+  "gpu_verts": 760,
+  "zones": 4,
+  "draw_calls": 2,
+  "open_edges": 0,
+  "sliver_tris": 0,
+  "size": [
+   0.184,
+   0.037,
+   1.315
+  ],
+  "min": [
+   -0.02,
+   -0.018,
+   -0.652
+  ],
+  "max": [
+   0.164,
+   0.018,
+   0.662
+  ],
+  "anchors": {
+   "string_top": [
+    0.15,
+    0,
+    0.624
+   ],
+   "string_bot": [
+    0.15,
+    0,
+    -0.624
+   ],
+   "nock": [
+    0.15,
+    0,
+    0
+   ]
+  },
+  "painted_later": [],
+  "set": "bow",
+  "concept": "",
+  "glb_bytes": 34060
+ },
+ "firstwood_staff": {
+  "id": "firstwood_staff",
+  "name": "Firstwood Staff",
+  "category": "staff",
+  "family": "firstwood",
+  "tris": 538,
+  "budget": 1000,
+  "gpu_verts": 586,
+  "zones": 3,
+  "draw_calls": 1,
+  "open_edges": 0,
+  "sliver_tris": 0,
+  "size": [
+   0.211,
+   0.035,
+   1.733
+  ],
+  "min": [
+   -0.163,
+   -0.017,
+   -0.95
+  ],
+  "max": [
+   0.048,
+   0.017,
+   0.783
+  ],
+  "anchors": {
+   "tip": [
+    0,
+    0,
+    0.783
+   ]
+  },
+  "painted_later": [],
+  "set": "staff",
+  "concept": "",
+  "glb_bytes": 26148
+ },
+ "glasswood_bow": {
+  "id": "glasswood_bow",
+  "name": "Glasswood Bow",
+  "category": "bow",
+  "family": "glasswood",
+  "tris": 390,
+  "budget": 1000,
+  "gpu_verts": 518,
+  "zones": 3,
+  "draw_calls": 2,
+  "open_edges": 12,
+  "sliver_tris": 0,
+  "size": [
+   0.254,
+   0.04,
+   1.358
+  ],
+  "min": [
+   -0.048,
+   -0.02,
+   -0.672
+  ],
+  "max": [
+   0.206,
+   0.02,
+   0.686
+  ],
+  "anchors": {
+   "string_top": [
+    0.15,
+    0,
+    0.614
+   ],
+   "string_bot": [
+    0.15,
+    0,
+    -0.614
+   ],
+   "nock": [
+    0.15,
+    0,
+    0
+   ]
+  },
+  "painted_later": [
+   "bubble"
+  ],
+  "set": "bow",
+  "concept": "",
+  "glb_bytes": 23844
+ },
+ "glasswood_staff": {
+  "id": "glasswood_staff",
+  "name": "Glasswood Staff",
+  "category": "staff",
+  "family": "glasswood",
+  "tris": 410,
+  "budget": 1000,
+  "gpu_verts": 548,
+  "zones": 4,
+  "draw_calls": 1,
+  "open_edges": 12,
+  "sliver_tris": 0,
+  "size": [
+   0.156,
+   0.068,
+   1.706
+  ],
+  "min": [
+   -0.058,
+   -0.034,
+   -0.956
+  ],
+  "max": [
+   0.098,
+   0.034,
+   0.75
+  ],
+  "anchors": {
+   "tip": [
+    0,
+    0,
+    0.75
+   ]
+  },
+  "painted_later": [],
+  "set": "staff",
+  "concept": "",
+  "glb_bytes": 23840
+ },
+ "goatwillow_bow": {
+  "id": "goatwillow_bow",
+  "name": "Goatwillow Bow",
+  "category": "bow",
+  "family": "goatwillow",
+  "tris": 556,
+  "budget": 1000,
+  "gpu_verts": 644,
+  "zones": 3,
+  "draw_calls": 2,
+  "open_edges": 12,
+  "sliver_tris": 0,
+  "size": [
+   0.222,
+   0.034,
+   1.318
+  ],
+  "min": [
+   -0.049,
+   -0.017,
+   -0.659
+  ],
+  "max": [
+   0.173,
+   0.017,
+   0.659
+  ],
+  "anchors": {
+   "string_top": [
+    0.15,
+    0,
+    0.624
+   ],
+   "string_bot": [
+    0.15,
+    0,
+    -0.624
+   ],
+   "nock": [
+    0.15,
+    0,
+    0
+   ]
+  },
+  "painted_later": [],
+  "set": "bow",
+  "concept": "",
+  "glb_bytes": 29388
+ },
+ "goatwillow_staff": {
+  "id": "goatwillow_staff",
+  "name": "Goatwillow Staff",
+  "category": "staff",
+  "family": "goatwillow",
+  "tris": 466,
+  "budget": 1000,
+  "gpu_verts": 512,
+  "zones": 2,
+  "draw_calls": 1,
+  "open_edges": 12,
+  "sliver_tris": 0,
+  "size": [
+   0.135,
+   0.071,
+   1.708
+  ],
+  "min": [
+   -0.059,
+   -0.035,
+   -0.951
+  ],
+  "max": [
+   0.076,
+   0.035,
+   0.757
+  ],
+  "anchors": {
+   "tip": [
+    0,
+    0,
+    0.757
+   ]
+  },
+  "painted_later": [],
+  "set": "staff",
+  "concept": "",
+  "glb_bytes": 22908
  },
  "hair_bob_female": {
   "id": "hair_bob_female",
@@ -3790,6 +4615,45 @@
   "concept": "",
   "glb_bytes": 96280
  },
+ "hammer_tool": {
+  "id": "hammer_tool",
+  "name": "Hammer",
+  "category": "tool",
+  "family": "iron",
+  "tris": 278,
+  "budget": 1000,
+  "gpu_verts": 464,
+  "zones": 3,
+  "draw_calls": 1,
+  "open_edges": 12,
+  "sliver_tris": 0,
+  "size": [
+   0.182,
+   0.056,
+   0.414
+  ],
+  "min": [
+   -0.086,
+   -0.028,
+   -0.154
+  ],
+  "max": [
+   0.096,
+   0.028,
+   0.26
+  ],
+  "anchors": {
+   "tip": [
+    0,
+    0,
+    0.26
+   ]
+  },
+  "painted_later": [],
+  "set": "tools",
+  "concept": "",
+  "glb_bytes": 20028
+ },
  "hollowglass_battleaxe": {
   "id": "hollowglass_battleaxe",
   "name": "Hollowglass Battleaxe",
@@ -3835,6 +4699,65 @@
   "set": "battleaxe",
   "concept": "",
   "glb_bytes": 42148
+ },
+ "hollowglass_crossbow": {
+  "id": "hollowglass_crossbow",
+  "name": "Hollowglass Crossbow",
+  "category": "crossbow",
+  "family": "hollowglass",
+  "tris": 482,
+  "budget": 1000,
+  "gpu_verts": 718,
+  "zones": 4,
+  "draw_calls": 2,
+  "open_edges": 24,
+  "sliver_tris": 0,
+  "size": [
+   0.748,
+   0.68,
+   0.185
+  ],
+  "min": [
+   -0.65,
+   -0.344,
+   -0.086
+  ],
+  "max": [
+   0.098,
+   0.336,
+   0.099
+  ],
+  "anchors": {
+   "grip_L": [
+    -0.27,
+    0,
+    0.055
+   ],
+   "string_top": [
+    -0.47,
+    -0.31,
+    0.076
+   ],
+   "string_bot": [
+    -0.47,
+    0.31,
+    0.076
+   ],
+   "nock": [
+    -0.47,
+    0,
+    0.076
+   ],
+   "tip": [
+    -0.65,
+    0,
+    0.076
+   ]
+  },
+  "painted_later": [],
+  "set": "crossbow",
+  "concept": "",
+  "glb_bytes": 32980
  },
  "hollowglass_curved_sword": {
   "id": "hollowglass_curved_sword",
@@ -4131,6 +5054,39 @@
   "concept": "",
   "glb_bytes": 27768
  },
+ "hollowglass_shield": {
+  "id": "hollowglass_shield",
+  "name": "Hollowglass Shield",
+  "category": "shield",
+  "family": "hollowglass",
+  "tris": 392,
+  "budget": 1000,
+  "gpu_verts": 474,
+  "zones": 3,
+  "draw_calls": 1,
+  "open_edges": 20,
+  "sliver_tris": 0,
+  "size": [
+   0.54,
+   0.211,
+   0.88
+  ],
+  "min": [
+   -0.18,
+   -0.177,
+   -0.45
+  ],
+  "max": [
+   0.36,
+   0.034,
+   0.43
+  ],
+  "anchors": {},
+  "painted_later": [],
+  "set": "shield",
+  "concept": "",
+  "glb_bytes": 21124
+ },
  "hollowglass_spear": {
   "id": "hollowglass_spear",
   "name": "Hollowglass Spear",
@@ -4309,6 +5265,65 @@
   "set": "battleaxe",
   "concept": "",
   "glb_bytes": 30744
+ },
+ "iron_crossbow": {
+  "id": "iron_crossbow",
+  "name": "Iron Crossbow",
+  "category": "crossbow",
+  "family": "iron",
+  "tris": 482,
+  "budget": 1000,
+  "gpu_verts": 736,
+  "zones": 5,
+  "draw_calls": 2,
+  "open_edges": 24,
+  "sliver_tris": 0,
+  "size": [
+   0.738,
+   0.651,
+   0.197
+  ],
+  "min": [
+   -0.64,
+   -0.326,
+   -0.086
+  ],
+  "max": [
+   0.098,
+   0.326,
+   0.111
+  ],
+  "anchors": {
+   "grip_L": [
+    -0.27,
+    0,
+    0.055
+   ],
+   "string_top": [
+    -0.466,
+    -0.314,
+    0.076
+   ],
+   "string_bot": [
+    -0.466,
+    0.314,
+    0.076
+   ],
+   "nock": [
+    -0.466,
+    0,
+    0.076
+   ],
+   "tip": [
+    -0.64,
+    0,
+    0.076
+   ]
+  },
+  "painted_later": [],
+  "set": "crossbow",
+  "concept": "",
+  "glb_bytes": 32796
  },
  "iron_curved_sword": {
   "id": "iron_curved_sword",
@@ -5093,6 +6108,45 @@
   "concept": "",
   "glb_bytes": 29876
  },
+ "knife_tool": {
+  "id": "knife_tool",
+  "name": "Knife",
+  "category": "tool",
+  "family": "iron",
+  "tris": 244,
+  "budget": 1000,
+  "gpu_verts": 388,
+  "zones": 3,
+  "draw_calls": 1,
+  "open_edges": 12,
+  "sliver_tris": 0,
+  "size": [
+   0.046,
+   0.041,
+   0.31
+  ],
+  "min": [
+   -0.024,
+   -0.021,
+   -0.076
+  ],
+  "max": [
+   0.022,
+   0.021,
+   0.234
+  ],
+  "anchors": {
+   "tip": [
+    0,
+    0,
+    0.234
+   ]
+  },
+  "painted_later": [],
+  "set": "tools",
+  "concept": "",
+  "glb_bytes": 17084
+ },
  "mirewrought_battleaxe": {
   "id": "mirewrought_battleaxe",
   "name": "Mirewrought Battleaxe",
@@ -5138,6 +6192,65 @@
   "set": "battleaxe",
   "concept": "",
   "glb_bytes": 46928
+ },
+ "mirewrought_crossbow": {
+  "id": "mirewrought_crossbow",
+  "name": "Mirewrought Crossbow",
+  "category": "crossbow",
+  "family": "mirewrought",
+  "tris": 680,
+  "budget": 1000,
+  "gpu_verts": 1016,
+  "zones": 4,
+  "draw_calls": 2,
+  "open_edges": 24,
+  "sliver_tris": 0,
+  "size": [
+   0.756,
+   0.599,
+   0.203
+  ],
+  "min": [
+   -0.656,
+   -0.3,
+   -0.086
+  ],
+  "max": [
+   0.1,
+   0.3,
+   0.117
+  ],
+  "anchors": {
+   "grip_L": [
+    -0.27,
+    0,
+    0.055
+   ],
+   "string_top": [
+    -0.474,
+    -0.284,
+    0.076
+   ],
+   "string_bot": [
+    -0.474,
+    0.284,
+    0.076
+   ],
+   "nock": [
+    -0.474,
+    0,
+    0.076
+   ],
+   "tip": [
+    -0.656,
+    0,
+    0.076
+   ]
+  },
+  "painted_later": [],
+  "set": "crossbow",
+  "concept": "",
+  "glb_bytes": 43820
  },
  "mirewrought_curved_sword": {
   "id": "mirewrought_curved_sword",
@@ -5432,6 +6545,39 @@
   "concept": "",
   "glb_bytes": 36156
  },
+ "mirewrought_shield": {
+  "id": "mirewrought_shield",
+  "name": "Mirewrought Shield",
+  "category": "shield",
+  "family": "mirewrought",
+  "tris": 403,
+  "budget": 1000,
+  "gpu_verts": 417,
+  "zones": 4,
+  "draw_calls": 1,
+  "open_edges": 32,
+  "sliver_tris": 0,
+  "size": [
+   0.64,
+   0.217,
+   0.76
+  ],
+  "min": [
+   -0.23,
+   -0.183,
+   -0.38
+  ],
+  "max": [
+   0.41,
+   0.034,
+   0.38
+  ],
+  "anchors": {},
+  "painted_later": [],
+  "set": "shield",
+  "concept": "",
+  "glb_bytes": 19028
+ },
  "mirewrought_spear": {
   "id": "mirewrought_spear",
   "name": "Mirewrought Spear",
@@ -5565,6 +6711,252 @@
   "concept": "",
   "glb_bytes": 47232
  },
+ "net_tool": {
+  "id": "net_tool",
+  "name": "Hand Net",
+  "category": "tool",
+  "family": "iron",
+  "tris": 624,
+  "budget": 1000,
+  "gpu_verts": 702,
+  "zones": 3,
+  "draw_calls": 1,
+  "open_edges": 168,
+  "sliver_tris": 0,
+  "size": [
+   0.342,
+   0.284,
+   1.037
+  ],
+  "min": [
+   -0.171,
+   -0.261,
+   -0.34
+  ],
+  "max": [
+   0.171,
+   0.023,
+   0.697
+  ],
+  "anchors": {
+   "tip": [
+    0,
+    0,
+    0.697
+   ]
+  },
+  "painted_later": [],
+  "set": "tools",
+  "concept": "",
+  "glb_bytes": 30656
+ },
+ "prybar_tool": {
+  "id": "prybar_tool",
+  "name": "Pry Bar",
+  "category": "tool",
+  "family": "iron",
+  "tris": 138,
+  "budget": 1000,
+  "gpu_verts": 180,
+  "zones": 2,
+  "draw_calls": 1,
+  "open_edges": 12,
+  "sliver_tris": 0,
+  "size": [
+   0.129,
+   0.049,
+   0.751
+  ],
+  "min": [
+   -0.107,
+   -0.024,
+   -0.33
+  ],
+  "max": [
+   0.022,
+   0.024,
+   0.421
+  ],
+  "anchors": {
+   "tip": [
+    0,
+    0,
+    0.421
+   ]
+  },
+  "painted_later": [
+   "rust"
+  ],
+  "set": "tools",
+  "concept": "",
+  "glb_bytes": 8956
+ },
+ "riverash_bow": {
+  "id": "riverash_bow",
+  "name": "Riverash Bow",
+  "category": "bow",
+  "family": "riverash",
+  "tris": 524,
+  "budget": 1000,
+  "gpu_verts": 640,
+  "zones": 3,
+  "draw_calls": 2,
+  "open_edges": 12,
+  "sliver_tris": 0,
+  "size": [
+   0.222,
+   0.052,
+   1.306
+  ],
+  "min": [
+   -0.021,
+   -0.026,
+   -0.653
+  ],
+  "max": [
+   0.201,
+   0.026,
+   0.653
+  ],
+  "anchors": {
+   "string_top": [
+    0.15,
+    0,
+    0.616
+   ],
+   "string_bot": [
+    0.15,
+    0,
+    -0.616
+   ],
+   "nock": [
+    0.15,
+    0,
+    0
+   ]
+  },
+  "painted_later": [],
+  "set": "bow",
+  "concept": "",
+  "glb_bytes": 29036
+ },
+ "riverash_staff": {
+  "id": "riverash_staff",
+  "name": "Riverash Staff",
+  "category": "staff",
+  "family": "riverash",
+  "tris": 340,
+  "budget": 1000,
+  "gpu_verts": 383,
+  "zones": 3,
+  "draw_calls": 1,
+  "open_edges": 12,
+  "sliver_tris": 0,
+  "size": [
+   0.084,
+   0.065,
+   1.704
+  ],
+  "min": [
+   -0.053,
+   -0.033,
+   -0.954
+  ],
+  "max": [
+   0.031,
+   0.033,
+   0.75
+  ],
+  "anchors": {
+   "tip": [
+    0,
+    0,
+    0.75
+   ]
+  },
+  "painted_later": [],
+  "set": "staff",
+  "concept": "",
+  "glb_bytes": 17476
+ },
+ "rod_tool": {
+  "id": "rod_tool",
+  "name": "Fishing Rod",
+  "category": "tool",
+  "family": "iron",
+  "tris": 692,
+  "budget": 1000,
+  "gpu_verts": 844,
+  "zones": 4,
+  "draw_calls": 1,
+  "open_edges": 12,
+  "sliver_tris": 0,
+  "size": [
+   0.256,
+   0.045,
+   1.716
+  ],
+  "min": [
+   -0.234,
+   -0.023,
+   -0.314
+  ],
+  "max": [
+   0.022,
+   0.023,
+   1.402
+  ],
+  "anchors": {
+   "tip": [
+    0,
+    0,
+    1.402
+   ]
+  },
+  "painted_later": [],
+  "set": "tools",
+  "concept": "",
+  "glb_bytes": 36188
+ },
+ "sickle_tool": {
+  "id": "sickle_tool",
+  "name": "Sickle",
+  "category": "tool",
+  "family": "iron",
+  "tris": 326,
+  "budget": 1000,
+  "gpu_verts": 438,
+  "zones": 3,
+  "draw_calls": 1,
+  "open_edges": 12,
+  "sliver_tris": 1,
+  "size": [
+   0.222,
+   0.045,
+   0.461
+  ],
+  "min": [
+   -0.17,
+   -0.023,
+   -0.094
+  ],
+  "max": [
+   0.052,
+   0.023,
+   0.367
+  ],
+  "anchors": {
+   "tip": [
+    0,
+    0,
+    0.367
+   ]
+  },
+  "painted_later": [],
+  "set": "tools",
+  "concept": "",
+  "glb_bytes": 19376
+ },
  "skirl_battleaxe": {
   "id": "skirl_battleaxe",
   "name": "Skirl Battleaxe",
@@ -5610,6 +7002,65 @@
   "set": "battleaxe",
   "concept": "",
   "glb_bytes": 41288
+ },
+ "skirl_crossbow": {
+  "id": "skirl_crossbow",
+  "name": "Skirl Crossbow",
+  "category": "crossbow",
+  "family": "skirl",
+  "tris": 530,
+  "budget": 1000,
+  "gpu_verts": 772,
+  "zones": 4,
+  "draw_calls": 2,
+  "open_edges": 24,
+  "sliver_tris": 0,
+  "size": [
+   0.75,
+   0.76,
+   0.27
+  ],
+  "min": [
+   -0.65,
+   -0.38,
+   -0.086
+  ],
+  "max": [
+   0.1,
+   0.38,
+   0.184
+  ],
+  "anchors": {
+   "grip_L": [
+    -0.27,
+    0,
+    0.055
+   ],
+   "string_top": [
+    -0.47,
+    -0.344,
+    0.076
+   ],
+   "string_bot": [
+    -0.47,
+    0.344,
+    0.076
+   ],
+   "nock": [
+    -0.47,
+    0,
+    0.076
+   ],
+   "tip": [
+    -0.65,
+    0,
+    0.076
+   ]
+  },
+  "painted_later": [],
+  "set": "crossbow",
+  "concept": "",
+  "glb_bytes": 34384
  },
  "skirl_curved_sword": {
   "id": "skirl_curved_sword",
@@ -5896,6 +7347,39 @@
   "concept": "",
   "glb_bytes": 30472
  },
+ "skirl_shield": {
+  "id": "skirl_shield",
+  "name": "Skirl Shield",
+  "category": "shield",
+  "family": "skirl",
+  "tris": 403,
+  "budget": 1000,
+  "gpu_verts": 452,
+  "zones": 3,
+  "draw_calls": 1,
+  "open_edges": 20,
+  "sliver_tris": 0,
+  "size": [
+   0.499,
+   0.195,
+   1.0
+  ],
+  "min": [
+   -0.119,
+   -0.161,
+   -0.5
+  ],
+  "max": [
+   0.38,
+   0.034,
+   0.5
+  ],
+  "anchors": {},
+  "painted_later": [],
+  "set": "shield",
+  "concept": "",
+  "glb_bytes": 20228
+ },
  "skirl_spear": {
   "id": "skirl_spear",
   "name": "Skirl Spear",
@@ -6068,6 +7552,65 @@
   "set": "battleaxe",
   "concept": "",
   "glb_bytes": 27940
+ },
+ "steel_crossbow": {
+  "id": "steel_crossbow",
+  "name": "Steel Crossbow",
+  "category": "crossbow",
+  "family": "steel",
+  "tris": 508,
+  "budget": 1000,
+  "gpu_verts": 753,
+  "zones": 4,
+  "draw_calls": 2,
+  "open_edges": 24,
+  "sliver_tris": 0,
+  "size": [
+   0.74,
+   0.667,
+   0.2
+  ],
+  "min": [
+   -0.64,
+   -0.334,
+   -0.086
+  ],
+  "max": [
+   0.1,
+   0.334,
+   0.114
+  ],
+  "anchors": {
+   "grip_L": [
+    -0.27,
+    0,
+    0.055
+   ],
+   "string_top": [
+    -0.472,
+    -0.32,
+    0.076
+   ],
+   "string_bot": [
+    -0.472,
+    0.32,
+    0.076
+   ],
+   "nock": [
+    -0.472,
+    0,
+    0.076
+   ],
+   "tip": [
+    -0.64,
+    0,
+    0.076
+   ]
+  },
+  "painted_later": [],
+  "set": "crossbow",
+  "concept": "",
+  "glb_bytes": 33640
  },
  "steel_curved_sword": {
   "id": "steel_curved_sword",
@@ -6352,6 +7895,39 @@
   "concept": "",
   "glb_bytes": 34120
  },
+ "steel_shield": {
+  "id": "steel_shield",
+  "name": "Steel Shield",
+  "category": "shield",
+  "family": "steel",
+  "tris": 343,
+  "budget": 1000,
+  "gpu_verts": 388,
+  "zones": 3,
+  "draw_calls": 1,
+  "open_edges": 20,
+  "sliver_tris": 0,
+  "size": [
+   0.54,
+   0.231,
+   0.91
+  ],
+  "min": [
+   -0.18,
+   -0.197,
+   -0.46
+  ],
+  "max": [
+   0.36,
+   0.034,
+   0.45
+  ],
+  "anchors": {},
+  "painted_later": [],
+  "set": "shield",
+  "concept": "",
+  "glb_bytes": 17596
+ },
  "steel_spear": {
   "id": "steel_spear",
   "name": "Steel Spear",
@@ -6524,6 +8100,65 @@
   "set": "battleaxe",
   "concept": "",
   "glb_bytes": 34452
+ },
+ "stillsilver_crossbow": {
+  "id": "stillsilver_crossbow",
+  "name": "Stillsilver Crossbow",
+  "category": "crossbow",
+  "family": "stillsilver",
+  "tris": 606,
+  "budget": 1000,
+  "gpu_verts": 822,
+  "zones": 4,
+  "draw_calls": 2,
+  "open_edges": 24,
+  "sliver_tris": 0,
+  "size": [
+   0.74,
+   0.7,
+   0.185
+  ],
+  "min": [
+   -0.64,
+   -0.345,
+   -0.086
+  ],
+  "max": [
+   0.1,
+   0.355,
+   0.099
+  ],
+  "anchors": {
+   "grip_L": [
+    -0.27,
+    0,
+    0.055
+   ],
+   "string_top": [
+    -0.47,
+    -0.33,
+    0.076
+   ],
+   "string_bot": [
+    -0.47,
+    0.33,
+    0.076
+   ],
+   "nock": [
+    -0.47,
+    0,
+    0.076
+   ],
+   "tip": [
+    -0.64,
+    0,
+    0.076
+   ]
+  },
+  "painted_later": [],
+  "set": "crossbow",
+  "concept": "",
+  "glb_bytes": 36536
  },
  "stillsilver_curved_sword": {
   "id": "stillsilver_curved_sword",
@@ -6820,6 +8455,39 @@
   "concept": "",
   "glb_bytes": 27012
  },
+ "stillsilver_shield": {
+  "id": "stillsilver_shield",
+  "name": "Stillsilver Shield",
+  "category": "shield",
+  "family": "stillsilver",
+  "tris": 484,
+  "budget": 1000,
+  "gpu_verts": 477,
+  "zones": 4,
+  "draw_calls": 1,
+  "open_edges": 20,
+  "sliver_tris": 0,
+  "size": [
+   0.552,
+   0.208,
+   0.91
+  ],
+  "min": [
+   -0.18,
+   -0.174,
+   -0.46
+  ],
+  "max": [
+   0.372,
+   0.034,
+   0.45
+  ],
+  "anchors": {},
+  "painted_later": [],
+  "set": "shield",
+  "concept": "",
+  "glb_bytes": 21676
+ },
  "stillsilver_spear": {
   "id": "stillsilver_spear",
   "name": "Stillsilver Spear",
@@ -6953,6 +8621,182 @@
   "concept": "",
   "glb_bytes": 32768
  },
+ "stillwillow_bow": {
+  "id": "stillwillow_bow",
+  "name": "Stillwillow Bow",
+  "category": "bow",
+  "family": "stillwillow",
+  "tris": 600,
+  "budget": 1000,
+  "gpu_verts": 654,
+  "zones": 3,
+  "draw_calls": 2,
+  "open_edges": 12,
+  "sliver_tris": 0,
+  "size": [
+   0.319,
+   0.044,
+   1.328
+  ],
+  "min": [
+   -0.085,
+   -0.022,
+   -0.7
+  ],
+  "max": [
+   0.234,
+   0.022,
+   0.627
+  ],
+  "anchors": {
+   "string_top": [
+    0.15,
+    0,
+    0.575
+   ],
+   "string_bot": [
+    0.15,
+    0,
+    -0.575
+   ],
+   "nock": [
+    0.15,
+    0,
+    0
+   ]
+  },
+  "painted_later": [],
+  "set": "bow",
+  "concept": "",
+  "glb_bytes": 30008
+ },
+ "stillwillow_staff": {
+  "id": "stillwillow_staff",
+  "name": "Stillwillow Staff",
+  "category": "staff",
+  "family": "stillwillow",
+  "tris": 476,
+  "budget": 1000,
+  "gpu_verts": 443,
+  "zones": 3,
+  "draw_calls": 1,
+  "open_edges": 12,
+  "sliver_tris": 0,
+  "size": [
+   0.185,
+   0.063,
+   1.711
+  ],
+  "min": [
+   -0.136,
+   -0.032,
+   -0.952
+  ],
+  "max": [
+   0.049,
+   0.032,
+   0.76
+  ],
+  "anchors": {
+   "tip": [
+    0,
+    0,
+    0.76
+   ]
+  },
+  "painted_later": [],
+  "set": "staff",
+  "concept": "",
+  "glb_bytes": 20492
+ },
+ "stormwood_bow": {
+  "id": "stormwood_bow",
+  "name": "Stormwood Bow",
+  "category": "bow",
+  "family": "stormwood",
+  "tris": 708,
+  "budget": 1000,
+  "gpu_verts": 594,
+  "zones": 2,
+  "draw_calls": 2,
+  "open_edges": 12,
+  "sliver_tris": 0,
+  "size": [
+   0.336,
+   0.055,
+   1.348
+  ],
+  "min": [
+   -0.076,
+   -0.027,
+   -0.674
+  ],
+  "max": [
+   0.26,
+   0.028,
+   0.674
+  ],
+  "anchors": {
+   "string_top": [
+    0.15,
+    0,
+    0.586
+   ],
+   "string_bot": [
+    0.15,
+    0,
+    -0.586
+   ],
+   "nock": [
+    0.15,
+    0,
+    0
+   ]
+  },
+  "painted_later": [],
+  "set": "bow",
+  "concept": "",
+  "glb_bytes": 28488
+ },
+ "stormwood_staff": {
+  "id": "stormwood_staff",
+  "name": "Stormwood Staff",
+  "category": "staff",
+  "family": "stormwood",
+  "tris": 460,
+  "budget": 1000,
+  "gpu_verts": 411,
+  "zones": 3,
+  "draw_calls": 1,
+  "open_edges": 12,
+  "sliver_tris": 0,
+  "size": [
+   0.192,
+   0.055,
+   1.722
+  ],
+  "min": [
+   -0.075,
+   -0.027,
+   -0.952
+  ],
+  "max": [
+   0.118,
+   0.028,
+   0.77
+  ],
+  "anchors": {
+   "tip": [
+    0,
+    0,
+    0.77
+   ]
+  },
+  "painted_later": [],
+  "set": "staff",
+  "concept": "",
+  "glb_bytes": 19236
+ },
  "timber_bow": {
   "id": "timber_bow",
   "name": "Timber Bow",
@@ -7001,5 +8845,132 @@
   "set": "prototypes",
   "concept": "",
   "glb_bytes": 24416
+ },
+ "timber_staff": {
+  "id": "timber_staff",
+  "name": "Common Timber Staff",
+  "category": "staff",
+  "family": "timber",
+  "tris": 252,
+  "budget": 1000,
+  "gpu_verts": 332,
+  "zones": 2,
+  "draw_calls": 1,
+  "open_edges": 0,
+  "sliver_tris": 0,
+  "size": [
+   0.095,
+   0.092,
+   1.7
+  ],
+  "min": [
+   -0.046,
+   -0.046,
+   -0.95
+  ],
+  "max": [
+   0.049,
+   0.046,
+   0.75
+  ],
+  "anchors": {
+   "tip": [
+    0,
+    0,
+    0.75
+   ]
+  },
+  "painted_later": [],
+  "set": "staff",
+  "concept": "",
+  "glb_bytes": 15104
+ },
+ "ventpine_bow": {
+  "id": "ventpine_bow",
+  "name": "Ventpine Bow",
+  "category": "bow",
+  "family": "ventpine",
+  "tris": 492,
+  "budget": 1000,
+  "gpu_verts": 650,
+  "zones": 4,
+  "draw_calls": 2,
+  "open_edges": 12,
+  "sliver_tris": 0,
+  "size": [
+   0.302,
+   0.044,
+   1.348
+  ],
+  "min": [
+   -0.095,
+   -0.022,
+   -0.674
+  ],
+  "max": [
+   0.207,
+   0.022,
+   0.674
+  ],
+  "anchors": {
+   "string_top": [
+    0.15,
+    0,
+    0.626
+   ],
+   "string_bot": [
+    0.15,
+    0,
+    -0.626
+   ],
+   "nock": [
+    0.15,
+    0,
+    0
+   ]
+  },
+  "painted_later": [],
+  "set": "bow",
+  "concept": "",
+  "glb_bytes": 29204
+ },
+ "ventpine_staff": {
+  "id": "ventpine_staff",
+  "name": "Ventpine Staff",
+  "category": "staff",
+  "family": "ventpine",
+  "tris": 298,
+  "budget": 1000,
+  "gpu_verts": 392,
+  "zones": 4,
+  "draw_calls": 1,
+  "open_edges": 12,
+  "sliver_tris": 0,
+  "size": [
+   0.118,
+   0.068,
+   1.71
+  ],
+  "min": [
+   -0.093,
+   -0.034,
+   -0.96
+  ],
+  "max": [
+   0.025,
+   0.034,
+   0.75
+  ],
+  "anchors": {
+   "tip": [
+    0,
+    0,
+    0.75
+   ]
+  },
+  "painted_later": [],
+  "set": "staff",
+  "concept": "",
+  "glb_bytes": 17544
  }
 }

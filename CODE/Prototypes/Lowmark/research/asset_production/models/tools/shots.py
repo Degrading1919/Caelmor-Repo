@@ -14,7 +14,7 @@ def run(items, out, ppm=900, views=('side', 'three', 'back', 'wire', 'game'), pa
     for i in items:
         for o in i.obs: o.hide_render = True
     for it in items:
-        for v in views + (('inside',) if it.cat == 'shield' else ()):
+        for v in views + (('inside',) if it.cat == 'shield' else ('top',) if it.cat == 'crossbow' else ()):
             obs = list(it.obs); extra = []
             if v == 'wire':
                 for o in it.obs:

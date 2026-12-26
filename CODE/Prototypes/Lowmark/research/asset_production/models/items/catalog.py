@@ -45,8 +45,7 @@ TUNE['timber_bow'] = dict(tol=.0018, coils=5)
 METALS = ['copper', 'iron', 'steel', 'cinderbrand', 'stillsilver', 'skirl', 'mirewrought', 'ashsteel', 'hollowglass', 'deepwrought', 'dawnmetal']
 CATS = {   # category: (display name, maximum triangles, left hand height or None)
  'battleaxe': ('Battleaxe', 1000, .18), 'warhammer': ('Warhammer', 1000, .18), 'greatsword': ('Greatsword', 1000, -.18), 'sword': ('Sword', 1000, None), 'curved_sword': ('Curved Sword', 1000, None),
- 'dagger': ('Dagger', 500, None), 'mace': ('Mace', 1000, None), 'hatchet': ('Hatchet', 1000, None), 'pickaxe': ('Pickaxe', 1000, None), 'spear': ('Spear', 1000, .35), 'polearm': ('Polearm', 1000, .35),
- 'crossbow': ('Crossbow', 1000, 'fore'), 'shield': ('Shield', 1000, None)}
+ 'dagger': ('Dagger', 500, None), 'mace': ('Mace', 1000, None), 'hatchet': ('Hatchet', 1000, None), 'pickaxe': ('Pickaxe', 1000, None), 'spear': ('Spear', 1000, .35), 'polearm': ('Polearm', 1000, .35)}
 def family(f, c):
     def go(m):
         import lowkit
@@ -54,7 +53,6 @@ def family(f, c):
     return go
 def finish_item(it):
     """Anchors measured from the finished mesh, and the arm fittings a shield needs."""
-    if it.cat == 'shield': it.shield_back(); return
     if it.cat in ('sword', 'curved_sword'): short_grip(it)
     if it.cat == 'spear': big_head(it)
     top = max((v for p in it.parts for v in p['v']), key=lambda v: v.z); it.empties['tip'] = (0, 0, top.z); g = CATS[it.cat][2]
@@ -70,3 +68,31 @@ TUNE.update({
 for c in CATS: TUNE.setdefault(f'stillsilver_{c}', {}).update(sides={'swirl': 3}); TUNE.setdefault(f'cinderbrand_{c}', {}).update(fin_tol=.0045)
 for c in CATS: TUNE.setdefault(f'mirewrought_{c}', {}).update(stroke_w=2.4)
 TUNE['mirewrought_dagger'].update(sides={'stone': 5})
+
+# ---- ranged, magic, shields and gathering tools: concepts/tools/ranged.py and gathering.py ----
+WOODS = {'timber': 'Common Timber', 'goatwillow': 'Goatwillow', 'riverash': 'Riverash', 'stillwillow': 'Stillwillow', 'stormwood': 'Stormwood', 'bogoak': 'Bog Oak', 'ventpine': 'Ventpine', 'glasswood': 'Glasswood', 'firstwood': 'Firstwood'}
+def ranged(kind, k):
+    def go(m):
+        import lowranged as R
+        R.patch(m); R.begin(f'{k}_{kind}'); q = {'bow': m.Bow, 'staff': m.Staff}[kind]() if kind in ('bow', 'staff') else {'shield': m.Shield, 'crossbow': m.Crossbow}[kind](k); getattr(q, k)(); R.flush()
+    return go
+def tool(k):
+    def go(m):
+        import lowranged as R
+        R.patch(m); R.begin(f'{k}_tool'); m.ITEMS[k](); R.flush()
+    return go
+def fitted(it):
+    import lowranged as R
+    getattr(R, 'fit_' + it.cat)(it)
+for k, n in WOODS.items():
+    for c in ('bow', 'staff'):
+        if (k, c) != ('timber', 'bow'): ENTRIES.append(dict(id=f'{k}_{c}', name=f'{n} {c.capitalize()}', cat=c, set=c, module='ranged', call=ranged(c, k), family=k, post=fitted))
+for k in METALS:
+    for c in ('shield', 'crossbow'):
+        if (k, c) != ('iron', 'shield'): ENTRIES.append(dict(id=f'{k}_{c}', name=f'{k.capitalize()} {c.capitalize()}', cat=c, set=c, module='ranged', call=ranged(c, k), family=k, post=fitted))
+for k, n in dict(knife='Knife', sickle='Sickle', rod='Fishing Rod', net='Hand Net', prybar='Pry Bar', hammer='Hammer').items(): ENTRIES.append(dict(id=f'{k}_tool', name=n, cat='tool', set='tools', module='gathering', call=tool(k), family='iron', budget=1000, post=fitted))
+TUNE['*']['rivet_sides'] = 5
+TUNE['copper_shield'] = dict(sides={'rolled_rim': 5}, rivet_sides=5)
+TUNE['rod_tool'] = dict(sides={'eye': 3})
+TUNE['net_tool'] = dict(sides={'hoop': 5})
+TUNE['stillwillow_staff'] = dict(limb_tol=.28)

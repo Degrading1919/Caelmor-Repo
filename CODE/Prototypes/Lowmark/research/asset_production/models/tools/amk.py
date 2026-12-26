@@ -31,6 +31,7 @@ def curve(pts, n, a=0., b=1.):
     return [tuple(bez(pts, a + (b - a) * i / (n - 1))) for i in range(n)]
 
 
+STAMP = 0                                          # creation order, shared with lowkit plates
 class Item:
     def __init__(s, id, name, cat, family, wood=None, budget=1000, **ramps):
         s.id, s.name, s.cat, s.family, s.budget = id, name, cat, family, budget; s.parts, s.empties, s.mats = [], {}, []
@@ -40,7 +41,8 @@ class Item:
 
     def add(s, v, f, role='metal', tone=0., vtone=None, smooth=38, node='', closed=True, ao=1., ramp=None, shift=0., name=''):
         """tone: one number or one per face (added light). vtone: one per vertex. smooth: corner angle kept soft."""
-        s.parts.append(dict(v=[Vector(p) for p in v], f=[list(x) for x in f], role=role, tone=tone if isinstance(tone, (list, tuple)) else [tone] * len(f), vt=vtone or [0.] * len(v), smooth=smooth, node=node, closed=closed, ao=ao, mat=s.zone(role, ramp, shift), name=name or role)); return s.parts[-1]
+        global STAMP; STAMP += 1
+        s.parts.append(dict(n=STAMP, v=[Vector(p) for p in v], f=[list(x) for x in f], role=role, tone=tone if isinstance(tone, (list, tuple)) else [tone] * len(f), vt=vtone or [0.] * len(v), smooth=smooth, node=node, closed=closed, ao=ao, mat=s.zone(role, ramp, shift), name=name or role)); return s.parts[-1]
 
     def zone(s, role, ramp=None, shift=0.):
         """Index of a (zone, ramp, light shift) used by this item."""
