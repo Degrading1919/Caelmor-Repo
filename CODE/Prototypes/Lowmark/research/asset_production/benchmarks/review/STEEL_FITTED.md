@@ -61,3 +61,15 @@ The mail no longer breaks over the backplate's edge at the armhole in the run. T
 | Model chest, Landing light | 156, 160, 161 |
 
 The lab shows the standard's color almost exactly. Landing light removes the blue but not the paleness. The sheet value covers the whole figure and the model values only the chest, so read the gap as approximate. Choosing between the sheet and the standard is Collin's decision.
+
+## Ring mail (paint commit 67360e5)
+
+**Passes on both bodies.** Close up the arms, neck and armhole now read as linked rings, standing, in the two-handed swing and in casting.
+At the closest play distance the figure looks the same as before.
+
+![Before, after, two-handed swing, casting](steel_mail_rings.jpg)
+
+- I compared the plates side by side with 5b0fa2d. Borders, guild mark and cuts look the same in ordinary close views, so the lost texture detail is accepted.
+- Optional: the front skirt panel looks a little like woven cloth, with faint cross bands, very close up. It is much closer than the game camera goes.
+- `steel_final.jpg` above shows the earlier mail.
+- I looked at stills only. The painter's shimmer measurement covers the man, not the woman or the live game.
