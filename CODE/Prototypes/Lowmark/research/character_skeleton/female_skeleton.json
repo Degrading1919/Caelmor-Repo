@@ -1,0 +1,3042 @@
+{
+ "source": "kit/chars/female.glb",
+ "axes": "glTF / three.js: +Y up, the character faces +Z, its left is +X, metres. Blender: (x, -z, y) of these.",
+ "bones": [
+  {
+   "name": "hips",
+   "parent": "female",
+   "joint": true,
+   "kind": "core",
+   "local": {
+    "translation": [
+     0,
+     0.8997,
+     0
+    ],
+    "rotation_xyzw": [
+     0.0898,
+     0.0,
+     -0.0,
+     0.996
+    ],
+    "scale": [
+     1,
+     1,
+     1
+    ]
+   },
+   "world_gltf": [
+    0.0,
+    0.8997,
+    0.0
+   ],
+   "world_blender": [
+    0.0,
+    -0.0,
+    0.8997
+   ],
+   "world_rotation_xyzw": [
+    0.0898,
+    0.0,
+    -0.0,
+    0.996
+   ],
+   "length_to": "spine",
+   "length": 0.0726
+  },
+  {
+   "name": "socket_hips",
+   "parent": "hips",
+   "joint": true,
+   "kind": "socket",
+   "local": {
+    "translation": [
+     0.0,
+     0,
+     0
+    ],
+    "rotation_xyzw": [
+     -0.0898,
+     -0.0,
+     0.0,
+     0.996
+    ],
+    "scale": [
+     1,
+     1,
+     1
+    ]
+   },
+   "world_gltf": [
+    0.0,
+    0.8997,
+    -0.0
+   ],
+   "world_blender": [
+    0.0,
+    0.0,
+    0.8997
+   ],
+   "world_rotation_xyzw": [
+    0.0,
+    0.0,
+    -0.0,
+    1.0
+   ]
+  },
+  {
+   "name": "spine",
+   "parent": "hips",
+   "joint": true,
+   "kind": "core",
+   "local": {
+    "translation": [
+     0.0,
+     0.0726,
+     0.0
+    ],
+    "rotation_xyzw": [
+     -0.116,
+     -0.0,
+     -0.0,
+     0.9933
+    ],
+    "scale": [
+     1,
+     1,
+     1.0
+    ]
+   },
+   "world_gltf": [
+    0.0,
+    0.9712,
+    0.013
+   ],
+   "world_blender": [
+    0.0,
+    -0.013,
+    0.9712
+   ],
+   "world_rotation_xyzw": [
+    -0.0263,
+    0.0,
+    -0.0,
+    0.9997
+   ],
+   "length_to": "chest",
+   "length": 0.2472
+  },
+  {
+   "name": "x_Spine1",
+   "parent": "spine",
+   "joint": true,
+   "kind": "extra",
+   "local": {
+    "translation": [
+     -0.0,
+     0.1427,
+     0.0075
+    ],
+    "rotation_xyzw": [
+     -0.0359,
+     0.0,
+     -0.0,
+     0.9994
+    ],
+    "scale": [
+     1,
+     1.0,
+     1.0
+    ]
+   },
+   "world_gltf": [
+    0.0,
+    1.1141,
+    0.013
+   ],
+   "world_blender": [
+    0.0,
+    -0.013,
+    1.1141
+   ],
+   "world_rotation_xyzw": [
+    -0.0621,
+    0.0,
+    -0.0,
+    0.9981
+   ]
+  },
+  {
+   "name": "chest",
+   "parent": "x_Spine1",
+   "joint": true,
+   "kind": "core",
+   "local": {
+    "translation": [
+     0.0,
+     0.1047,
+     0.0
+    ],
+    "rotation_xyzw": [
+     0.0223,
+     -0.0,
+     -0.0,
+     0.9998
+    ],
+    "scale": [
+     1,
+     1.0,
+     1
+    ]
+   },
+   "world_gltf": [
+    0.0,
+    1.218,
+    0.0
+   ],
+   "world_blender": [
+    0.0,
+    -0.0,
+    1.218
+   ],
+   "world_rotation_xyzw": [
+    -0.0399,
+    0.0,
+    -0.0,
+    0.9992
+   ],
+   "length_to": "neck",
+   "length": 0.1629
+  },
+  {
+   "name": "neck",
+   "parent": "chest",
+   "joint": true,
+   "kind": "core",
+   "local": {
+    "translation": [
+     0.0,
+     0.1629,
+     0.0
+    ],
+    "rotation_xyzw": [
+     0.0692,
+     -0.0003,
+     0.0294,
+     0.9972
+    ],
+    "scale": [
+     1,
+     1.0,
+     1
+    ]
+   },
+   "world_gltf": [
+    0.0,
+    1.3804,
+    -0.013
+   ],
+   "world_blender": [
+    0.0,
+    0.013,
+    1.3804
+   ],
+   "world_rotation_xyzw": [
+    0.0293,
+    0.0009,
+    0.0294,
+    0.9991
+   ],
+   "length_to": "head",
+   "length": 0.1108
+  },
+  {
+   "name": "head",
+   "parent": "neck",
+   "joint": true,
+   "kind": "core",
+   "local": {
+    "translation": [
+     0.0,
+     0.1108,
+     0.0
+    ],
+    "rotation_xyzw": [
+     -0.0293,
+     -0.0009,
+     -0.0294,
+     0.9991
+    ],
+    "scale": [
+     1,
+     1.0,
+     1
+    ]
+   },
+   "world_gltf": [
+    -0.0065,
+    1.4909,
+    -0.0065
+   ],
+   "world_blender": [
+    -0.0065,
+    0.0065,
+    1.4909
+   ],
+   "world_rotation_xyzw": [
+    -0.0,
+    -0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "name": "socket_head",
+   "parent": "head",
+   "joint": true,
+   "kind": "socket",
+   "local": {
+    "translation": [
+     -0.0,
+     0.0775,
+     -0.0
+    ],
+    "rotation_xyzw": [
+     0.0,
+     0.0,
+     0.0,
+     1
+    ],
+    "scale": [
+     1,
+     1,
+     1
+    ]
+   },
+   "world_gltf": [
+    -0.0065,
+    1.5683,
+    -0.0065
+   ],
+   "world_blender": [
+    -0.0065,
+    0.0065,
+    1.5683
+   ],
+   "world_rotation_xyzw": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "name": "x_HeadTop_End",
+   "parent": "head",
+   "joint": true,
+   "kind": "extra",
+   "local": {
+    "translation": [
+     -0.0155,
+     0.2633,
+     0.0155
+    ],
+    "rotation_xyzw": [
+     0.0293,
+     0.0009,
+     0.0294,
+     0.9991
+    ],
+    "scale": [
+     1,
+     1,
+     1
+    ]
+   },
+   "world_gltf": [
+    -0.022,
+    1.7541,
+    0.009
+   ],
+   "world_blender": [
+    -0.022,
+    -0.009,
+    1.7541
+   ],
+   "world_rotation_xyzw": [
+    0.0293,
+    0.0009,
+    0.0294,
+    0.9991
+   ]
+  },
+  {
+   "name": "shoulder_L",
+   "parent": "chest",
+   "joint": true,
+   "kind": "core",
+   "local": {
+    "translation": [
+     0.039,
+     0.123,
+     0.0098
+    ],
+    "rotation_xyzw": [
+     -0.0912,
+     0.1622,
+     -0.7319,
+     0.6555
+    ],
+    "scale": [
+     1,
+     1,
+     1
+    ]
+   },
+   "world_gltf": [
+    0.039,
+    1.3414,
+    0.0
+   ],
+   "world_blender": [
+    0.039,
+    -0.0,
+    1.3414
+   ],
+   "world_rotation_xyzw": [
+    -0.1173,
+    0.1328,
+    -0.7378,
+    0.6513
+   ],
+   "length_to": "upperarm_L",
+   "length": 0.1118
+  },
+  {
+   "name": "upperarm_L",
+   "parent": "shoulder_L",
+   "joint": true,
+   "kind": "core",
+   "local": {
+    "translation": [
+     0.0,
+     0.1118,
+     0.0
+    ],
+    "rotation_xyzw": [
+     0.1158,
+     -0.0059,
+     0.024,
+     0.993
+    ],
+    "scale": [
+     1,
+     1,
+     1
+    ]
+   },
+   "world_gltf": [
+    0.1429,
+    1.3285,
+    -0.039
+   ],
+   "world_blender": [
+    0.1429,
+    0.039,
+    1.3285
+   ],
+   "world_rotation_xyzw": [
+    -0.0421,
+    0.0454,
+    -0.7317,
+    0.6788
+   ],
+   "length_to": "forearm_L",
+   "length": 0.2626
+  },
+  {
+   "name": "forearm_L",
+   "parent": "upperarm_L",
+   "joint": true,
+   "kind": "core",
+   "local": {
+    "translation": [
+     0.0,
+     0.2626,
+     0.0
+    ],
+    "rotation_xyzw": [
+     0.2578,
+     0.011,
+     0.0795,
+     0.9629
+    ],
+    "scale": [
+     1.0,
+     1,
+     1.0
+    ]
+   },
+   "world_gltf": [
+    0.4028,
+    1.309,
+    -0.0715
+   ],
+   "world_blender": [
+    0.4028,
+    0.0715,
+    1.309
+   ],
+   "world_rotation_xyzw": [
+    0.1461,
+    -0.134,
+    -0.6627,
+    0.7222
+   ],
+   "length_to": "hand_L",
+   "length": 0.2044
+  },
+  {
+   "name": "hand_L",
+   "parent": "forearm_L",
+   "joint": true,
+   "kind": "core",
+   "local": {
+    "translation": [
+     0.0,
+     0.2044,
+     -0.0
+    ],
+    "rotation_xyzw": [
+     -0.1162,
+     -0.0216,
+     -0.0745,
+     0.9902
+    ],
+    "scale": [
+     1.0,
+     1,
+     1
+    ]
+   },
+   "world_gltf": [
+    0.5904,
+    1.3251,
+    0.008
+   ],
+   "world_blender": [
+    0.5904,
+    -0.008,
+    1.3251
+   ],
+   "world_rotation_xyzw": [
+    0.0564,
+    -0.0604,
+    -0.7287,
+    0.6798
+   ]
+  },
+  {
+   "name": "socket_hand_L",
+   "parent": "hand_L",
+   "joint": true,
+   "kind": "socket",
+   "local": {
+    "translation": [
+     -0.0,
+     0.0771,
+     -0.0
+    ],
+    "rotation_xyzw": [
+     -0.0,
+     -0.703,
+     0.0,
+     0.7111
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "world_gltf": [
+    0.6663,
+    1.3198,
+    0.0207
+   ],
+   "world_blender": [
+    0.6663,
+    -0.0207,
+    1.3198
+   ],
+   "world_rotation_xyzw": [
+    0.4722,
+    0.5209,
+    0.5579,
+    -0.441
+   ]
+  },
+  {
+   "name": "x_LeftHandIndex1",
+   "parent": "hand_L",
+   "joint": true,
+   "kind": "extra",
+   "local": {
+    "translation": [
+     -0.0103,
+     0.1107,
+     0.0217
+    ],
+    "rotation_xyzw": [
+     -0.1475,
+     0.0006,
+     0.0347,
+     0.9885
+    ],
+    "scale": [
+     1,
+     1,
+     1.0
+    ]
+   },
+   "world_gltf": [
+    0.6965,
+    1.3281,
+    0.0476
+   ],
+   "world_blender": [
+    0.6965,
+    -0.0476,
+    1.3281
+   ],
+   "world_rotation_xyzw": [
+    -0.0462,
+    0.0462,
+    -0.7056,
+    0.7056
+   ]
+  },
+  {
+   "name": "x_LeftHandIndex2",
+   "parent": "x_LeftHandIndex1",
+   "joint": true,
+   "kind": "extra",
+   "local": {
+    "translation": [
+     0.0,
+     0.038,
+     -0.0
+    ],
+    "rotation_xyzw": [
+     0.0078,
+     0.0167,
+     -0.1351,
+     0.9907
+    ],
+    "scale": [
+     1.0,
+     1,
+     1.0
+    ]
+   },
+   "world_gltf": [
+    0.7342,
+    1.3281,
+    0.0427
+   ],
+   "world_blender": [
+    0.7342,
+    -0.0427,
+    1.3281
+   ],
+   "world_rotation_xyzw": [
+    -0.0347,
+    0.0458,
+    -0.7954,
+    0.6033
+   ]
+  },
+  {
+   "name": "x_LeftHandIndex3",
+   "parent": "x_LeftHandIndex2",
+   "joint": true,
+   "kind": "extra",
+   "local": {
+    "translation": [
+     0.0,
+     0.0259,
+     0.0
+    ],
+    "rotation_xyzw": [
+     -0.0,
+     -0.0,
+     0.0,
+     1
+    ],
+    "scale": [
+     1,
+     1,
+     1
+    ]
+   },
+   "world_gltf": [
+    0.759,
+    1.3211,
+    0.0397
+   ],
+   "world_blender": [
+    0.759,
+    -0.0397,
+    1.3211
+   ],
+   "world_rotation_xyzw": [
+    -0.0347,
+    0.0458,
+    -0.7954,
+    0.6033
+   ]
+  },
+  {
+   "name": "x_LeftHandIndex4",
+   "parent": "x_LeftHandIndex3",
+   "joint": true,
+   "kind": "extra",
+   "local": {
+    "translation": [
+     -0.0,
+     0.0252,
+     0.0
+    ],
+    "rotation_xyzw": [
+     -0.0,
+     0.0,
+     -0.0,
+     1
+    ],
+    "scale": [
+     1,
+     1,
+     1
+    ]
+   },
+   "world_gltf": [
+    0.7831,
+    1.3144,
+    0.0368
+   ],
+   "world_blender": [
+    0.7831,
+    -0.0368,
+    1.3144
+   ],
+   "world_rotation_xyzw": [
+    -0.0347,
+    0.0458,
+    -0.7954,
+    0.6033
+   ]
+  },
+  {
+   "name": "x_LeftHandMiddle1",
+   "parent": "hand_L",
+   "joint": true,
+   "kind": "extra",
+   "local": {
+    "translation": [
+     -0.0056,
+     0.1102,
+     -0.0013
+    ],
+    "rotation_xyzw": [
+     -0.1399,
+     -0.0018,
+     -0.0707,
+     0.9876
+    ],
+    "scale": [
+     1.0,
+     1,
+     1.0
+    ]
+   },
+   "world_gltf": [
+    0.6995,
+    1.3231,
+    0.0248
+   ],
+   "world_blender": [
+    0.6995,
+    -0.0248,
+    1.3231
+   ],
+   "world_rotation_xyzw": [
+    -0.0364,
+    0.045,
+    -0.7764,
+    0.6276
+   ]
+  },
+  {
+   "name": "x_LeftHandMiddle2",
+   "parent": "x_LeftHandMiddle1",
+   "joint": true,
+   "kind": "extra",
+   "local": {
+    "translation": [
+     -0.0,
+     0.0429,
+     0.0
+    ],
+    "rotation_xyzw": [
+     0.0385,
+     0.0071,
+     -0.0914,
+     0.995
+    ],
+    "scale": [
+     1,
+     1.0,
+     1
+    ]
+   },
+   "world_gltf": [
+    0.7411,
+    1.3142,
+    0.0199
+   ],
+   "world_blender": [
+    0.7411,
+    -0.0199,
+    1.3142
+   ],
+   "world_rotation_xyzw": [
+    -0.0107,
+    0.016,
+    -0.8319,
+    0.5546
+   ]
+  },
+  {
+   "name": "x_LeftHandMiddle3",
+   "parent": "x_LeftHandMiddle2",
+   "joint": true,
+   "kind": "extra",
+   "local": {
+    "translation": [
+     0.0,
+     0.0258,
+     -0.0
+    ],
+    "rotation_xyzw": [
+     0.0,
+     0.0,
+     -0.0,
+     1
+    ],
+    "scale": [
+     1,
+     1,
+     1
+    ]
+   },
+   "world_gltf": [
+    0.7649,
+    1.3043,
+    0.0189
+   ],
+   "world_blender": [
+    0.7649,
+    -0.0189,
+    1.3043
+   ],
+   "world_rotation_xyzw": [
+    -0.0107,
+    0.016,
+    -0.8319,
+    0.5546
+   ]
+  },
+  {
+   "name": "x_LeftHandMiddle4",
+   "parent": "x_LeftHandMiddle3",
+   "joint": true,
+   "kind": "extra",
+   "local": {
+    "translation": [
+     -0.0,
+     0.0258,
+     0.0
+    ],
+    "rotation_xyzw": [
+     -0.0,
+     -0.0,
+     0.0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "world_gltf": [
+    0.7887,
+    1.2944,
+    0.0179
+   ],
+   "world_blender": [
+    0.7887,
+    -0.0179,
+    1.2944
+   ],
+   "world_rotation_xyzw": [
+    -0.0107,
+    0.016,
+    -0.8319,
+    0.5546
+   ]
+  },
+  {
+   "name": "x_LeftHandPinky1",
+   "parent": "hand_L",
+   "joint": true,
+   "kind": "extra",
+   "local": {
+    "translation": [
+     0.0094,
+     0.0902,
+     -0.0311
+    ],
+    "rotation_xyzw": [
+     -0.082,
+     -0.01,
+     -0.1206,
+     0.9893
+    ],
+    "scale": [
+     1,
+     1.0,
+     1
+    ]
+   },
+   "world_gltf": [
+    0.6836,
+    1.3092,
+    -0.0079
+   ],
+   "world_blender": [
+    0.6836,
+    0.0079,
+    1.3092
+   ],
+   "world_rotation_xyzw": [
+    -0.0,
+    0.0,
+    -0.8084,
+    0.5886
+   ]
+  },
+  {
+   "name": "x_LeftHandPinky2",
+   "parent": "x_LeftHandPinky1",
+   "joint": true,
+   "kind": "extra",
+   "local": {
+    "translation": [
+     -0.0,
+     0.0323,
+     -0.0
+    ],
+    "rotation_xyzw": [
+     0.0473,
+     -0.0031,
+     -0.065,
+     0.9968
+    ],
+    "scale": [
+     1,
+     1.0,
+     1
+    ]
+   },
+   "world_gltf": [
+    0.7143,
+    1.2993,
+    -0.0079
+   ],
+   "world_blender": [
+    0.7143,
+    0.0079,
+    1.2993
+   ],
+   "world_rotation_xyzw": [
+    0.0253,
+    -0.0401,
+    -0.8441,
+    0.5341
+   ]
+  },
+  {
+   "name": "x_LeftHandPinky3",
+   "parent": "x_LeftHandPinky2",
+   "joint": true,
+   "kind": "extra",
+   "local": {
+    "translation": [
+     -0.0,
+     0.0209,
+     -0.0
+    ],
+    "rotation_xyzw": [
+     0.0,
+     0.0,
+     0.0,
+     1
+    ],
+    "scale": [
+     1,
+     1.0,
+     1
+    ]
+   },
+   "world_gltf": [
+    0.7332,
+    1.2904,
+    -0.0059
+   ],
+   "world_blender": [
+    0.7332,
+    0.0059,
+    1.2904
+   ],
+   "world_rotation_xyzw": [
+    0.0253,
+    -0.0401,
+    -0.8441,
+    0.5341
+   ]
+  },
+  {
+   "name": "x_LeftHandPinky4",
+   "parent": "x_LeftHandPinky3",
+   "joint": true,
+   "kind": "extra",
+   "local": {
+    "translation": [
+     0.0,
+     0.0212,
+     0.0
+    ],
+    "rotation_xyzw": [
+     0.0,
+     0.0,
+     0.0,
+     1
+    ],
+    "scale": [
+     1,
+     1,
+     1.0
+    ]
+   },
+   "world_gltf": [
+    0.7522,
+    1.2814,
+    -0.0039
+   ],
+   "world_blender": [
+    0.7522,
+    0.0039,
+    1.2814
+   ],
+   "world_rotation_xyzw": [
+    0.0254,
+    -0.0401,
+    -0.8441,
+    0.5342
+   ]
+  },
+  {
+   "name": "x_LeftHandRing1",
+   "parent": "hand_L",
+   "joint": true,
+   "kind": "extra",
+   "local": {
+    "translation": [
+     -0.0003,
+     0.1028,
+     -0.0182
+    ],
+    "rotation_xyzw": [
+     -0.1402,
+     -0.0015,
+     -0.0593,
+     0.9883
+    ],
+    "scale": [
+     1,
+     1.0,
+     1.0
+    ]
+   },
+   "world_gltf": [
+    0.6945,
+    1.3182,
+    0.007
+   ],
+   "world_blender": [
+    0.6945,
+    -0.007,
+    1.3182
+   ],
+   "world_rotation_xyzw": [
+    -0.0371,
+    0.0448,
+    -0.7691,
+    0.6365
+   ]
+  },
+  {
+   "name": "x_LeftHandRing2",
+   "parent": "x_LeftHandRing1",
+   "joint": true,
+   "kind": "extra",
+   "local": {
+    "translation": [
+     0.0,
+     0.0427,
+     0.0
+    ],
+    "rotation_xyzw": [
+     -0.0194,
+     0.0174,
+     -0.1274,
+     0.9915
+    ],
+    "scale": [
+     1,
+     1,
+     1.0
+    ]
+   },
+   "world_gltf": [
+    0.7361,
+    1.3102,
+    0.002
+   ],
+   "world_blender": [
+    0.7361,
+    -0.002,
+    1.3102
+   ],
+   "world_rotation_xyzw": [
+    -0.0414,
+    0.0658,
+    -0.8434,
+    0.5316
+   ]
+  },
+  {
+   "name": "x_LeftHandRing3",
+   "parent": "x_LeftHandRing2",
+   "joint": true,
+   "kind": "extra",
+   "local": {
+    "translation": [
+     -0.0,
+     0.0256,
+     -0.0
+    ],
+    "rotation_xyzw": [
+     -0.0,
+     -0.0,
+     0.0,
+     1
+    ],
+    "scale": [
+     1,
+     1,
+     1
+    ]
+   },
+   "world_gltf": [
+    0.759,
+    1.2993,
+    -0.0019
+   ],
+   "world_blender": [
+    0.759,
+    0.0019,
+    1.2993
+   ],
+   "world_rotation_xyzw": [
+    -0.0414,
+    0.0658,
+    -0.8434,
+    0.5316
+   ]
+  },
+  {
+   "name": "x_LeftHandRing4",
+   "parent": "x_LeftHandRing3",
+   "joint": true,
+   "kind": "extra",
+   "local": {
+    "translation": [
+     0.0,
+     0.0229,
+     0.0
+    ],
+    "rotation_xyzw": [
+     0.0,
+     -0.0,
+     0.0,
+     1
+    ],
+    "scale": [
+     1,
+     1,
+     1.0
+    ]
+   },
+   "world_gltf": [
+    0.7794,
+    1.2896,
+    -0.0055
+   ],
+   "world_blender": [
+    0.7794,
+    0.0055,
+    1.2896
+   ],
+   "world_rotation_xyzw": [
+    -0.0414,
+    0.0658,
+    -0.8434,
+    0.5316
+   ]
+  },
+  {
+   "name": "x_LeftHandThumb1",
+   "parent": "hand_L",
+   "joint": true,
+   "kind": "extra",
+   "local": {
+    "translation": [
+     0.0069,
+     0.0497,
+     0.0289
+    ],
+    "rotation_xyzw": [
+     0.2216,
+     -0.0367,
+     -0.0894,
+     0.9703
+    ],
+    "scale": [
+     1,
+     1.0,
+     1
+    ]
+   },
+   "world_gltf": [
+    0.634,
+    1.3152,
+    0.0447
+   ],
+   "world_blender": [
+    0.634,
+    -0.0447,
+    1.3152
+   ],
+   "world_rotation_xyzw": [
+    0.184,
+    -0.2401,
+    -0.7565,
+    0.5798
+   ]
+  },
+  {
+   "name": "x_LeftHandThumb2",
+   "parent": "x_LeftHandThumb1",
+   "joint": true,
+   "kind": "extra",
+   "local": {
+    "translation": [
+     0.0,
+     0.0327,
+     0.0
+    ],
+    "rotation_xyzw": [
+     -0.0649,
+     -0.0287,
+     -0.0469,
+     0.9964
+    ],
+    "scale": [
+     1,
+     1,
+     1
+    ]
+   },
+   "world_gltf": [
+    0.6598,
+    1.3083,
+    0.0635
+   ],
+   "world_blender": [
+    0.6598,
+    -0.0635,
+    1.3083
+   ],
+   "world_rotation_xyzw": [
+    0.1352,
+    -0.1981,
+    -0.8018,
+    0.5473
+   ]
+  },
+  {
+   "name": "x_LeftHandThumb3",
+   "parent": "x_LeftHandThumb2",
+   "joint": true,
+   "kind": "extra",
+   "local": {
+    "translation": [
+     -0.0,
+     0.0277,
+     0.0
+    ],
+    "rotation_xyzw": [
+     0.0,
+     -0.0,
+     -0.0,
+     1
+    ],
+    "scale": [
+     1,
+     1,
+     1.0
+    ]
+   },
+   "world_gltf": [
+    0.6826,
+    1.2993,
+    0.0764
+   ],
+   "world_blender": [
+    0.6826,
+    -0.0764,
+    1.2993
+   ],
+   "world_rotation_xyzw": [
+    0.1352,
+    -0.1981,
+    -0.8018,
+    0.5473
+   ]
+  },
+  {
+   "name": "x_LeftHandThumb4",
+   "parent": "x_LeftHandThumb3",
+   "joint": true,
+   "kind": "extra",
+   "local": {
+    "translation": [
+     0.0,
+     0.0209,
+     -0.0
+    ],
+    "rotation_xyzw": [
+     0.0,
+     0.0,
+     0.0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1,
+     1
+    ]
+   },
+   "world_gltf": [
+    0.6998,
+    1.2926,
+    0.0861
+   ],
+   "world_blender": [
+    0.6998,
+    -0.0861,
+    1.2926
+   ],
+   "world_rotation_xyzw": [
+    0.1352,
+    -0.1981,
+    -0.8018,
+    0.5473
+   ]
+  },
+  {
+   "name": "shoulder_R",
+   "parent": "chest",
+   "joint": true,
+   "kind": "core",
+   "local": {
+    "translation": [
+     -0.0455,
+     0.123,
+     0.0098
+    ],
+    "rotation_xyzw": [
+     -0.0977,
+     -0.1705,
+     0.7328,
+     0.6514
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "world_gltf": [
+    -0.0455,
+    1.3414,
+    -0.0
+   ],
+   "world_blender": [
+    -0.0455,
+    0.0,
+    1.3414
+   ],
+   "world_rotation_xyzw": [
+    -0.1236,
+    -0.1412,
+    0.739,
+    0.647
+   ],
+   "length_to": "upperarm_R",
+   "length": 0.1057
+  },
+  {
+   "name": "upperarm_R",
+   "parent": "shoulder_R",
+   "joint": true,
+   "kind": "core",
+   "local": {
+    "translation": [
+     -0.0,
+     0.1057,
+     -0.0
+    ],
+    "rotation_xyzw": [
+     0.1263,
+     0.0072,
+     -0.0279,
+     0.9916
+    ],
+    "scale": [
+     1.0,
+     1,
+     1
+    ]
+   },
+   "world_gltf": [
+    -0.1429,
+    1.3285,
+    -0.039
+   ],
+   "world_blender": [
+    -0.1429,
+    0.039,
+    1.3285
+   ],
+   "world_rotation_xyzw": [
+    -0.0421,
+    -0.0454,
+    0.7317,
+    0.6788
+   ],
+   "length_to": "forearm_R",
+   "length": 0.2626
+  },
+  {
+   "name": "forearm_R",
+   "parent": "upperarm_R",
+   "joint": true,
+   "kind": "core",
+   "local": {
+    "translation": [
+     -0.0,
+     0.2626,
+     0.0
+    ],
+    "rotation_xyzw": [
+     0.2547,
+     -0.0099,
+     -0.0734,
+     0.9642
+    ],
+    "scale": [
+     1.0,
+     1,
+     1.0
+    ]
+   },
+   "world_gltf": [
+    -0.4028,
+    1.309,
+    -0.0715
+   ],
+   "world_blender": [
+    -0.4028,
+    0.0715,
+    1.309
+   ],
+   "world_rotation_xyzw": [
+    0.1429,
+    0.1327,
+    0.6676,
+    0.7185
+   ],
+   "length_to": "hand_R",
+   "length": 0.2134
+  },
+  {
+   "name": "hand_R",
+   "parent": "forearm_R",
+   "joint": true,
+   "kind": "core",
+   "local": {
+    "translation": [
+     0.0,
+     0.2134,
+     0.0
+    ],
+    "rotation_xyzw": [
+     -0.1876,
+     0.0118,
+     0.0573,
+     0.9805
+    ],
+    "scale": [
+     1.0,
+     1,
+     1
+    ]
+   },
+   "world_gltf": [
+    -0.5994,
+    1.3234,
+    0.0102
+   ],
+   "world_blender": [
+    -0.5994,
+    -0.0102,
+    1.3234
+   ],
+   "world_rotation_xyzw": [
+    0.005,
+    0.0053,
+    0.7224,
+    0.6915
+   ]
+  },
+  {
+   "name": "socket_hand_R",
+   "parent": "hand_R",
+   "joint": true,
+   "kind": "socket",
+   "local": {
+    "translation": [
+     -0.0,
+     0.0672,
+     0.0
+    ],
+    "rotation_xyzw": [
+     0.0,
+     0.7069,
+     -0.0,
+     0.7073
+    ],
+    "scale": [
+     1,
+     1.0,
+     1
+    ]
+   },
+   "world_gltf": [
+    -0.6665,
+    1.3205,
+    0.0112
+   ],
+   "world_blender": [
+    -0.6665,
+    -0.0112,
+    1.3205
+   ],
+   "world_rotation_xyzw": [
+    -0.5071,
+    0.4925,
+    0.5145,
+    0.4854
+   ]
+  },
+  {
+   "name": "x_RightHandIndex1",
+   "parent": "hand_R",
+   "joint": true,
+   "kind": "extra",
+   "local": {
+    "translation": [
+     0.0089,
+     0.0921,
+     0.0261
+    ],
+    "rotation_xyzw": [
+     -0.0073,
+     -0.0,
+     -0.0067,
+     1.0
+    ],
+    "scale": [
+     1,
+     1.0,
+     1
+    ]
+   },
+   "world_gltf": [
+    -0.6914,
+    1.3283,
+    0.0376
+   ],
+   "world_blender": [
+    -0.6914,
+    -0.0376,
+    1.3283
+   ],
+   "world_rotation_xyzw": [
+    -0.0,
+    -0.0,
+    0.7177,
+    0.6963
+   ]
+  },
+  {
+   "name": "x_RightHandIndex2",
+   "parent": "x_RightHandIndex1",
+   "joint": true,
+   "kind": "extra",
+   "local": {
+    "translation": [
+     -0.0,
+     0.0323,
+     0.0
+    ],
+    "rotation_xyzw": [
+     0.0,
+     -0.0,
+     0.0702,
+     0.9975
+    ],
+    "scale": [
+     1,
+     1,
+     1
+    ]
+   },
+   "world_gltf": [
+    -0.7237,
+    1.3274,
+    0.0376
+   ],
+   "world_blender": [
+    -0.7237,
+    -0.0376,
+    1.3274
+   ],
+   "world_rotation_xyzw": [
+    -0.0,
+    -0.0,
+    0.7648,
+    0.6442
+   ]
+  },
+  {
+   "name": "x_RightHandIndex3",
+   "parent": "x_RightHandIndex2",
+   "joint": true,
+   "kind": "extra",
+   "local": {
+    "translation": [
+     0.0,
+     0.0288,
+     0.0
+    ],
+    "rotation_xyzw": [
+     0.0,
+     0.0,
+     -0.0,
+     1
+    ],
+    "scale": [
+     1,
+     1,
+     1
+    ]
+   },
+   "world_gltf": [
+    -0.7521,
+    1.3225,
+    0.0376
+   ],
+   "world_blender": [
+    -0.7521,
+    -0.0376,
+    1.3225
+   ],
+   "world_rotation_xyzw": [
+    -0.0,
+    -0.0,
+    0.7648,
+    0.6442
+   ]
+  },
+  {
+   "name": "x_RightHandIndex4",
+   "parent": "x_RightHandIndex3",
+   "joint": true,
+   "kind": "extra",
+   "local": {
+    "translation": [
+     -0.0,
+     0.028,
+     0.0
+    ],
+    "rotation_xyzw": [
+     -0.0,
+     -0.0,
+     0.0,
+     1
+    ],
+    "scale": [
+     1,
+     1,
+     1
+    ]
+   },
+   "world_gltf": [
+    -0.7797,
+    1.3177,
+    0.0376
+   ],
+   "world_blender": [
+    -0.7797,
+    -0.0376,
+    1.3177
+   ],
+   "world_rotation_xyzw": [
+    -0.0,
+    -0.0,
+    0.7648,
+    0.6442
+   ]
+  },
+  {
+   "name": "x_RightHandMiddle1",
+   "parent": "hand_R",
+   "joint": true,
+   "kind": "extra",
+   "local": {
+    "translation": [
+     0.0041,
+     0.0949,
+     0.0045
+    ],
+    "rotation_xyzw": [
+     -0.0073,
+     0.0005,
+     0.0741,
+     0.9972
+    ],
+    "scale": [
+     1.0,
+     1,
+     1
+    ]
+   },
+   "world_gltf": [
+    -0.6944,
+    1.3234,
+    0.0161
+   ],
+   "world_blender": [
+    -0.6944,
+    -0.0161,
+    1.3234
+   ],
+   "world_rotation_xyzw": [
+    -0.0,
+    -0.0,
+    0.7716,
+    0.6361
+   ]
+  },
+  {
+   "name": "x_RightHandMiddle2",
+   "parent": "x_RightHandMiddle1",
+   "joint": true,
+   "kind": "extra",
+   "local": {
+    "translation": [
+     0.0,
+     0.0359,
+     -0.0
+    ],
+    "rotation_xyzw": [
+     0.0,
+     -0.0,
+     0.0648,
+     0.9979
+    ],
+    "scale": [
+     1,
+     1.0,
+     1
+    ]
+   },
+   "world_gltf": [
+    -0.7296,
+    1.3166,
+    0.0161
+   ],
+   "world_blender": [
+    -0.7296,
+    -0.0161,
+    1.3166
+   ],
+   "world_rotation_xyzw": [
+    -0.0,
+    -0.0,
+    0.8112,
+    0.5847
+   ]
+  },
+  {
+   "name": "x_RightHandMiddle3",
+   "parent": "x_RightHandMiddle2",
+   "joint": true,
+   "kind": "extra",
+   "local": {
+    "translation": [
+     0.0,
+     0.031,
+     -0.0
+    ],
+    "rotation_xyzw": [
+     -0.0,
+     -0.0,
+     0.0,
+     1
+    ],
+    "scale": [
+     1,
+     1,
+     1
+    ]
+   },
+   "world_gltf": [
+    -0.759,
+    1.3068,
+    0.0161
+   ],
+   "world_blender": [
+    -0.759,
+    -0.0161,
+    1.3068
+   ],
+   "world_rotation_xyzw": [
+    -0.0,
+    -0.0,
+    0.8112,
+    0.5847
+   ]
+  },
+  {
+   "name": "x_RightHandMiddle4",
+   "parent": "x_RightHandMiddle3",
+   "joint": true,
+   "kind": "extra",
+   "local": {
+    "translation": [
+     0.0,
+     0.0309,
+     -0.0
+    ],
+    "rotation_xyzw": [
+     -0.0,
+     -0.0,
+     0.0,
+     1
+    ],
+    "scale": [
+     1,
+     1,
+     1
+    ]
+   },
+   "world_gltf": [
+    -0.7883,
+    1.297,
+    0.0161
+   ],
+   "world_blender": [
+    -0.7883,
+    -0.0161,
+    1.297
+   ],
+   "world_rotation_xyzw": [
+    -0.0,
+    -0.0,
+    0.8112,
+    0.5847
+   ]
+  },
+  {
+   "name": "x_RightHandPinky1",
+   "parent": "hand_R",
+   "joint": true,
+   "kind": "extra",
+   "local": {
+    "translation": [
+     -0.0088,
+     0.09,
+     -0.0356
+    ],
+    "rotation_xyzw": [
+     -0.0221,
+     -0.0005,
+     0.068,
+     0.9974
+    ],
+    "scale": [
+     1,
+     1,
+     1.0
+    ]
+   },
+   "world_gltf": [
+    -0.6895,
+    1.3107,
+    -0.0241
+   ],
+   "world_blender": [
+    -0.6895,
+    0.0241,
+    1.3107
+   ],
+   "world_rotation_xyzw": [
+    -0.0095,
+    -0.0114,
+    0.7677,
+    0.6407
+   ]
+  },
+  {
+   "name": "x_RightHandPinky2",
+   "parent": "x_RightHandPinky1",
+   "joint": true,
+   "kind": "extra",
+   "local": {
+    "translation": [
+     -0.0,
+     0.0328,
+     0.0
+    ],
+    "rotation_xyzw": [
+     0.0149,
+     -0.001,
+     0.064,
+     0.9978
+    ],
+    "scale": [
+     1,
+     1,
+     1.0
+    ]
+   },
+   "world_gltf": [
+    -0.7218,
+    1.3048,
+    -0.025
+   ],
+   "world_blender": [
+    -0.7218,
+    0.025,
+    1.3048
+   ],
+   "world_rotation_xyzw": [
+    -0.0,
+    -0.0,
+    0.8072,
+    0.5903
+   ]
+  },
+  {
+   "name": "x_RightHandPinky3",
+   "parent": "x_RightHandPinky2",
+   "joint": true,
+   "kind": "extra",
+   "local": {
+    "translation": [
+     -0.0,
+     0.0226,
+     -0.0
+    ],
+    "rotation_xyzw": [
+     -0.0,
+     -0.0,
+     -0.0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "world_gltf": [
+    -0.7433,
+    1.298,
+    -0.025
+   ],
+   "world_blender": [
+    -0.7433,
+    0.025,
+    1.298
+   ],
+   "world_rotation_xyzw": [
+    -0.0,
+    -0.0,
+    0.8072,
+    0.5903
+   ]
+  },
+  {
+   "name": "x_RightHandPinky4",
+   "parent": "x_RightHandPinky3",
+   "joint": true,
+   "kind": "extra",
+   "local": {
+    "translation": [
+     0.0,
+     0.0228,
+     0.0
+    ],
+    "rotation_xyzw": [
+     0.0,
+     0.0,
+     0.0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "world_gltf": [
+    -0.765,
+    1.2911,
+    -0.025
+   ],
+   "world_blender": [
+    -0.765,
+    0.025,
+    1.2911
+   ],
+   "world_rotation_xyzw": [
+    -0.0,
+    -0.0,
+    0.8072,
+    0.5903
+   ]
+  },
+  {
+   "name": "x_RightHandRing1",
+   "parent": "hand_R",
+   "joint": true,
+   "kind": "extra",
+   "local": {
+    "translation": [
+     -0.0007,
+     0.0948,
+     -0.0161
+    ],
+    "rotation_xyzw": [
+     -0.0208,
+     -0.0005,
+     0.0741,
+     0.997
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1.0
+    ]
+   },
+   "world_gltf": [
+    -0.6944,
+    1.3185,
+    -0.0045
+   ],
+   "world_blender": [
+    -0.6944,
+    0.0045,
+    1.3185
+   ],
+   "world_rotation_xyzw": [
+    -0.0087,
+    -0.0105,
+    0.7716,
+    0.636
+   ]
+  },
+  {
+   "name": "x_RightHandRing2",
+   "parent": "x_RightHandRing1",
+   "joint": true,
+   "kind": "extra",
+   "local": {
+    "translation": [
+     0.0,
+     0.0359,
+     -0.0
+    ],
+    "rotation_xyzw": [
+     -0.0058,
+     -0.0028,
+     0.0832,
+     0.9965
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "world_gltf": [
+    -0.7296,
+    1.3117,
+    -0.0055
+   ],
+   "world_blender": [
+    -0.7296,
+    0.0055,
+    1.3117
+   ],
+   "world_rotation_xyzw": [
+    -0.0111,
+    -0.016,
+    0.8218,
+    0.5695
+   ]
+  },
+  {
+   "name": "x_RightHandRing3",
+   "parent": "x_RightHandRing2",
+   "joint": true,
+   "kind": "extra",
+   "local": {
+    "translation": [
+     -0.0,
+     0.0251,
+     -0.0
+    ],
+    "rotation_xyzw": [
+     0.0,
+     -0.0,
+     0.0,
+     1
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1.0
+    ]
+   },
+   "world_gltf": [
+    -0.7531,
+    1.3029,
+    -0.0064
+   ],
+   "world_blender": [
+    -0.7531,
+    0.0064,
+    1.3029
+   ],
+   "world_rotation_xyzw": [
+    -0.0111,
+    -0.016,
+    0.8218,
+    0.5695
+   ]
+  },
+  {
+   "name": "x_RightHandRing4",
+   "parent": "x_RightHandRing3",
+   "joint": true,
+   "kind": "extra",
+   "local": {
+    "translation": [
+     0.0,
+     0.0229,
+     0.0
+    ],
+    "rotation_xyzw": [
+     -0.0,
+     0.0,
+     -0.0,
+     1
+    ],
+    "scale": [
+     1,
+     1.0,
+     1
+    ]
+   },
+   "world_gltf": [
+    -0.7746,
+    1.2948,
+    -0.0073
+   ],
+   "world_blender": [
+    -0.7746,
+    0.0073,
+    1.2948
+   ],
+   "world_rotation_xyzw": [
+    -0.0111,
+    -0.016,
+    0.8218,
+    0.5695
+   ]
+  },
+  {
+   "name": "x_RightHandThumb1",
+   "parent": "hand_R",
+   "joint": true,
+   "kind": "extra",
+   "local": {
+    "translation": [
+     -0.0035,
+     0.0318,
+     0.0211
+    ],
+    "rotation_xyzw": [
+     0.2342,
+     0.5927,
+     0.3628,
+     0.6799
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "world_gltf": [
+    -0.6308,
+    1.3185,
+    0.0317
+   ],
+   "world_blender": [
+    -0.6308,
+    -0.0317,
+    1.3185
+   ],
+   "world_rotation_xyzw": [
+    -0.2609,
+    0.5808,
+    0.7437,
+    0.2037
+   ]
+  },
+  {
+   "name": "x_RightHandThumb2",
+   "parent": "x_RightHandThumb1",
+   "joint": true,
+   "kind": "extra",
+   "local": {
+    "translation": [
+     0.0,
+     0.0323,
+     -0.0
+    ],
+    "rotation_xyzw": [
+     -0.1657,
+     -0.5261,
+     -0.0164,
+     0.834
+    ],
+    "scale": [
+     1,
+     1.0,
+     1
+    ]
+   },
+   "world_gltf": [
+    -0.6503,
+    1.3107,
+    0.0562
+   ],
+   "world_blender": [
+    -0.6503,
+    -0.0562,
+    1.3107
+   ],
+   "world_rotation_xyzw": [
+    0.1304,
+    0.2496,
+    0.8504,
+    0.4444
+   ]
+  },
+  {
+   "name": "x_RightHandThumb3",
+   "parent": "x_RightHandThumb2",
+   "joint": true,
+   "kind": "extra",
+   "local": {
+    "translation": [
+     0.0,
+     0.0326,
+     0.0
+    ],
+    "rotation_xyzw": [
+     -0.0,
+     0.0,
+     0.0,
+     1
+    ],
+    "scale": [
+     1,
+     1,
+     1
+    ]
+   },
+   "world_gltf": [
+    -0.6728,
+    1.2951,
+    0.0738
+   ],
+   "world_blender": [
+    -0.6728,
+    -0.0738,
+    1.2951
+   ],
+   "world_rotation_xyzw": [
+    0.1304,
+    0.2496,
+    0.8504,
+    0.4444
+   ]
+  },
+  {
+   "name": "x_RightHandThumb4",
+   "parent": "x_RightHandThumb3",
+   "joint": true,
+   "kind": "extra",
+   "local": {
+    "translation": [
+     -0.0,
+     0.0246,
+     -0.0
+    ],
+    "rotation_xyzw": [
+     0.0,
+     -0.0,
+     -0.0,
+     1
+    ],
+    "scale": [
+     1,
+     1.0,
+     1.0
+    ]
+   },
+   "world_gltf": [
+    -0.6898,
+    1.2833,
+    0.0871
+   ],
+   "world_blender": [
+    -0.6898,
+    -0.0871,
+    1.2833
+   ],
+   "world_rotation_xyzw": [
+    0.1304,
+    0.2496,
+    0.8504,
+    0.4444
+   ]
+  },
+  {
+   "name": "socket_back",
+   "parent": "chest",
+   "joint": true,
+   "kind": "socket",
+   "local": {
+    "translation": [
+     -0.0,
+     0.0711,
+     -0.1368
+    ],
+    "rotation_xyzw": [
+     0.0399,
+     -0.0,
+     0.0,
+     0.9992
+    ],
+    "scale": [
+     1,
+     1,
+     1
+    ]
+   },
+   "world_gltf": [
+    -0.0,
+    1.278,
+    -0.142
+   ],
+   "world_blender": [
+    -0.0,
+    0.142,
+    1.278
+   ],
+   "world_rotation_xyzw": [
+    0.0,
+    -0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "name": "thigh_L",
+   "parent": "hips",
+   "joint": true,
+   "kind": "core",
+   "local": {
+    "translation": [
+     0.0909,
+     -0.0372,
+     0.0134
+    ],
+    "rotation_xyzw": [
+     -0.0065,
+     -0.0742,
+     -0.9953,
+     0.0618
+    ],
+    "scale": [
+     1.0,
+     1,
+     1.0
+    ]
+   },
+   "world_gltf": [
+    0.0909,
+    0.8607,
+    0.0065
+   ],
+   "world_blender": [
+    0.0909,
+    -0.0065,
+    0.8607
+   ],
+   "world_rotation_xyzw": [
+    0.001,
+    -0.0155,
+    0.9979,
+    -0.0621
+   ],
+   "length_to": "shin_L",
+   "length": 0.4192
+  },
+  {
+   "name": "shin_L",
+   "parent": "thigh_L",
+   "joint": true,
+   "kind": "core",
+   "local": {
+    "translation": [
+     -0.0,
+     0.4192,
+     0.0
+    ],
+    "rotation_xyzw": [
+     -0.0484,
+     -0.0002,
+     0.0023,
+     0.9988
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1
+    ]
+   },
+   "world_gltf": [
+    0.1429,
+    0.445,
+    -0.0065
+   ],
+   "world_blender": [
+    0.1429,
+    0.0065,
+    0.445
+   ],
+   "world_rotation_xyzw": [
+    0.0041,
+    -0.0638,
+    0.9959,
+    -0.0643
+   ],
+   "length_to": "foot_L",
+   "length": 0.3566
+  },
+  {
+   "name": "foot_L",
+   "parent": "shin_L",
+   "joint": true,
+   "kind": "core",
+   "local": {
+    "translation": [
+     0.0,
+     0.3566,
+     0.0
+    ],
+    "rotation_xyzw": [
+     0.5616,
+     -0.1844,
+     0.0269,
+     0.8062
+    ],
+    "scale": [
+     1,
+     1,
+     1
+    ]
+   },
+   "world_gltf": [
+    0.1884,
+    0.0942,
+    -0.052
+   ],
+   "world_blender": [
+    0.1884,
+    0.052,
+    0.0942
+   ],
+   "world_rotation_xyzw": [
+    0.1491,
+    0.5196,
+    0.8362,
+    -0.0927
+   ],
+   "length_to": "toe_L",
+   "length": 0.1467
+  },
+  {
+   "name": "toe_L",
+   "parent": "foot_L",
+   "joint": true,
+   "kind": "core",
+   "local": {
+    "translation": [
+     -0.0,
+     0.1467,
+     -0.0
+    ],
+    "rotation_xyzw": [
+     0.2238,
+     0.0399,
+     -0.171,
+     0.9587
+    ],
+    "scale": [
+     1,
+     1,
+     1
+    ]
+   },
+   "world_gltf": [
+    0.2339,
+    0.0292,
+    0.0715
+   ],
+   "world_blender": [
+    0.2339,
+    -0.0715,
+    0.0292
+   ],
+   "world_rotation_xyzw": [
+    -0.0,
+    0.7071,
+    0.7071,
+    0.0
+   ]
+  },
+  {
+   "name": "x_LeftToe_End",
+   "parent": "toe_L",
+   "joint": true,
+   "kind": "extra",
+   "local": {
+    "translation": [
+     -0.0305,
+     0.0829,
+     -0.0
+    ],
+    "rotation_xyzw": [
+     -0.0,
+     -0.0,
+     0.1756,
+     0.9845
+    ],
+    "scale": [
+     1,
+     1,
+     1
+    ]
+   },
+   "world_gltf": [
+    0.2644,
+    0.0292,
+    0.1543
+   ],
+   "world_blender": [
+    0.2644,
+    -0.1543,
+    0.0292
+   ],
+   "world_rotation_xyzw": [
+    0.1242,
+    0.6961,
+    0.6961,
+    -0.1242
+   ]
+  },
+  {
+   "name": "thigh_R",
+   "parent": "hips",
+   "joint": true,
+   "kind": "core",
+   "local": {
+    "translation": [
+     -0.0909,
+     -0.0372,
+     0.0134
+    ],
+    "rotation_xyzw": [
+     -0.0073,
+     0.0742,
+     0.9948,
+     0.0694
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1.0
+    ]
+   },
+   "world_gltf": [
+    -0.0909,
+    0.8607,
+    0.0065
+   ],
+   "world_blender": [
+    -0.0909,
+    -0.0065,
+    0.8607
+   ],
+   "world_rotation_xyzw": [
+    -0.0011,
+    -0.0154,
+    0.9974,
+    0.0698
+   ],
+   "length_to": "shin_R",
+   "length": 0.42
+  },
+  {
+   "name": "shin_R",
+   "parent": "thigh_R",
+   "joint": true,
+   "kind": "core",
+   "local": {
+    "translation": [
+     -0.0,
+     0.42,
+     0.0
+    ],
+    "rotation_xyzw": [
+     -0.0477,
+     0.0024,
+     -0.0305,
+     0.9984
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1.0
+    ]
+   },
+   "world_gltf": [
+    -0.1494,
+    0.445,
+    -0.0065
+   ],
+   "world_blender": [
+    -0.1494,
+    0.0065,
+    0.445
+   ],
+   "world_rotation_xyzw": [
+    -0.0063,
+    -0.0628,
+    0.993,
+    0.1001
+   ],
+   "length_to": "foot_R",
+   "length": 0.3609
+  },
+  {
+   "name": "foot_R",
+   "parent": "shin_R",
+   "joint": true,
+   "kind": "core",
+   "local": {
+    "translation": [
+     -0.0,
+     0.3609,
+     0.0
+    ],
+    "rotation_xyzw": [
+     0.5541,
+     0.2006,
+     0.0043,
+     0.8079
+    ],
+    "scale": [
+     1.0,
+     1,
+     1.0
+    ]
+   },
+   "world_gltf": [
+    -0.2209,
+    0.0942,
+    -0.052
+   ],
+   "world_blender": [
+    -0.2209,
+    0.052,
+    0.0942
+   ],
+   "world_rotation_xyzw": [
+    -0.1491,
+    0.5196,
+    0.8362,
+    0.0927
+   ],
+   "length_to": "toe_R",
+   "length": 0.1467
+  },
+  {
+   "name": "toe_R",
+   "parent": "foot_R",
+   "joint": true,
+   "kind": "core",
+   "local": {
+    "translation": [
+     0.0,
+     0.1467,
+     0.0
+    ],
+    "rotation_xyzw": [
+     0.2238,
+     -0.0399,
+     0.171,
+     0.9587
+    ],
+    "scale": [
+     1.0,
+     1,
+     1.0
+    ]
+   },
+   "world_gltf": [
+    -0.2663,
+    0.0292,
+    0.0715
+   ],
+   "world_blender": [
+    -0.2663,
+    -0.0715,
+    0.0292
+   ],
+   "world_rotation_xyzw": [
+    -0.0,
+    0.7071,
+    0.7071,
+    0.0
+   ]
+  },
+  {
+   "name": "x_RightToe_End",
+   "parent": "toe_R",
+   "joint": true,
+   "kind": "extra",
+   "local": {
+    "translation": [
+     0.0305,
+     0.0829,
+     -0.0
+    ],
+    "rotation_xyzw": [
+     -0.0,
+     0.0,
+     -0.1756,
+     0.9845
+    ],
+    "scale": [
+     1,
+     1,
+     1
+    ]
+   },
+   "world_gltf": [
+    -0.2969,
+    0.0292,
+    0.1543
+   ],
+   "world_blender": [
+    -0.2969,
+    -0.1543,
+    0.0292
+   ],
+   "world_rotation_xyzw": [
+    -0.1242,
+    0.6961,
+    0.6961,
+    0.1242
+   ]
+  },
+  {
+   "name": "female",
+   "parent": null,
+   "joint": false,
+   "kind": "extra",
+   "local": {
+    "translation": [
+     0,
+     0,
+     0
+    ],
+    "rotation_xyzw": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1,
+     1,
+     1
+    ]
+   },
+   "world_gltf": [
+    0,
+    0,
+    0
+   ],
+   "world_blender": [
+    0,
+    0,
+    0
+   ],
+   "world_rotation_xyzw": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  }
+ ],
+ "spans": {
+  "body_mesh_height": 1.663,
+  "joint_extent_y": [
+   0,
+   1.7541
+  ],
+  "shoulder_width_upperarm": 0.2858,
+  "hip_width_thigh": 0.1818,
+  "arm_reach_upperarm_to_hand": 0.45,
+  "leg_thigh_to_foot": 0.7749
+ },
+ "extras": {
+  "rig": 1,
+  "sex": "f",
+  "height": 1.663,
+  "tintBase": {
+   "skin": [
+    0.5241,
+    0.1733,
+    0.0917
+   ],
+   "top": [
+    0.3343,
+    0.2794,
+    0.1942
+   ],
+   "legs": [
+    0.0637,
+    0.0272,
+    0.0132
+   ],
+   "feet": [
+    0.0624,
+    0.029,
+    0.0136
+   ]
+  },
+  "clips": {
+   "idle": {
+    "loop": true,
+    "duration": 3.0,
+    "from": "idle[0-368] loop 6-78"
+   },
+   "walk": {
+    "loop": true,
+    "duration": 2.3333,
+    "from": "walk[0-56]",
+    "stride": 2.5969,
+    "speed": 1.113,
+    "contactL": 0.0
+   },
+   "run": {
+    "loop": true,
+    "duration": 1.25,
+    "from": "run[0-30]",
+    "stride": 5.0316,
+    "speed": 4.0253,
+    "contactL": 0.0
+   },
+   "chop": {
+    "loop": true,
+    "duration": 4.0,
+    "from": "chop[24-120]",
+    "impact": 0.2917
+   },
+   "hit": {
+    "loop": false,
+    "duration": 1.2917,
+    "from": "hit_to_body_01[0-31]",
+    "additive": true
+   },
+   "fall": {
+    "loop": false,
+    "duration": 3.0,
+    "from": "fall[0-72]"
+   },
+   "grip_R": {
+    "loop": true,
+    "duration": 0.0417,
+    "pose": true
+   }
+  },
+  "map": {
+   "hips": "mixamorig:Hips",
+   "thigh_L": "mixamorig:LeftUpLeg",
+   "shin_L": "mixamorig:LeftLeg",
+   "foot_L": "mixamorig:LeftFoot",
+   "toe_L": "mixamorig:LeftToeBase",
+   "x_LeftToe_End": "mixamorig:LeftToe_End",
+   "thigh_R": "mixamorig:RightUpLeg",
+   "shin_R": "mixamorig:RightLeg",
+   "foot_R": "mixamorig:RightFoot",
+   "toe_R": "mixamorig:RightToeBase",
+   "x_RightToe_End": "mixamorig:RightToe_End",
+   "spine": "mixamorig:Spine",
+   "x_Spine1": "mixamorig:Spine1",
+   "chest": "mixamorig:Spine2",
+   "shoulder_L": "mixamorig:LeftShoulder",
+   "upperarm_L": "mixamorig:LeftArm",
+   "forearm_L": "mixamorig:LeftForeArm",
+   "hand_L": "mixamorig:LeftHand",
+   "x_LeftHandIndex1": "mixamorig:LeftHandIndex1",
+   "x_LeftHandIndex2": "mixamorig:LeftHandIndex2",
+   "x_LeftHandIndex3": "mixamorig:LeftHandIndex3",
+   "x_LeftHandIndex4": "mixamorig:LeftHandIndex4",
+   "x_LeftHandMiddle1": "mixamorig:LeftHandMiddle1",
+   "x_LeftHandMiddle2": "mixamorig:LeftHandMiddle2",
+   "x_LeftHandMiddle3": "mixamorig:LeftHandMiddle3",
+   "x_LeftHandMiddle4": "mixamorig:LeftHandMiddle4",
+   "x_LeftHandPinky1": "mixamorig:LeftHandPinky1",
+   "x_LeftHandPinky2": "mixamorig:LeftHandPinky2",
+   "x_LeftHandPinky3": "mixamorig:LeftHandPinky3",
+   "x_LeftHandPinky4": "mixamorig:LeftHandPinky4",
+   "x_LeftHandRing1": "mixamorig:LeftHandRing1",
+   "x_LeftHandRing2": "mixamorig:LeftHandRing2",
+   "x_LeftHandRing3": "mixamorig:LeftHandRing3",
+   "x_LeftHandRing4": "mixamorig:LeftHandRing4",
+   "x_LeftHandThumb1": "mixamorig:LeftHandThumb1",
+   "x_LeftHandThumb2": "mixamorig:LeftHandThumb2",
+   "x_LeftHandThumb3": "mixamorig:LeftHandThumb3",
+   "x_LeftHandThumb4": "mixamorig:LeftHandThumb4",
+   "neck": "mixamorig:Neck",
+   "head": "mixamorig:Head",
+   "x_HeadTop_End": "mixamorig:HeadTop_End",
+   "shoulder_R": "mixamorig:RightShoulder",
+   "upperarm_R": "mixamorig:RightArm",
+   "forearm_R": "mixamorig:RightForeArm",
+   "hand_R": "mixamorig:RightHand",
+   "x_RightHandIndex1": "mixamorig:RightHandIndex1",
+   "x_RightHandIndex2": "mixamorig:RightHandIndex2",
+   "x_RightHandIndex3": "mixamorig:RightHandIndex3",
+   "x_RightHandIndex4": "mixamorig:RightHandIndex4",
+   "x_RightHandMiddle1": "mixamorig:RightHandMiddle1",
+   "x_RightHandMiddle2": "mixamorig:RightHandMiddle2",
+   "x_RightHandMiddle3": "mixamorig:RightHandMiddle3",
+   "x_RightHandMiddle4": "mixamorig:RightHandMiddle4",
+   "x_RightHandPinky1": "mixamorig:RightHandPinky1",
+   "x_RightHandPinky2": "mixamorig:RightHandPinky2",
+   "x_RightHandPinky3": "mixamorig:RightHandPinky3",
+   "x_RightHandPinky4": "mixamorig:RightHandPinky4",
+   "x_RightHandRing1": "mixamorig:RightHandRing1",
+   "x_RightHandRing2": "mixamorig:RightHandRing2",
+   "x_RightHandRing3": "mixamorig:RightHandRing3",
+   "x_RightHandRing4": "mixamorig:RightHandRing4",
+   "x_RightHandThumb1": "mixamorig:RightHandThumb1",
+   "x_RightHandThumb2": "mixamorig:RightHandThumb2",
+   "x_RightHandThumb3": "mixamorig:RightHandThumb3",
+   "x_RightHandThumb4": "mixamorig:RightHandThumb4"
+  }
+ },
+ "extras_keys": [
+  "clips",
+  "height",
+  "map",
+  "measure",
+  "name",
+  "parts",
+  "rig",
+  "sex",
+  "sockets",
+  "source",
+  "tintBase",
+  "tints"
+ ]
+}
