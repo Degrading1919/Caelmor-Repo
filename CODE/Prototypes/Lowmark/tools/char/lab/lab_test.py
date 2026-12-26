@@ -8,7 +8,7 @@ from mathutils import Vector, Matrix, Quaternion
 from mathutils.bvhtree import BVHTree
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.dirname(HERE))
 import rig, clips
-a = sys.argv[sys.argv.index('--') + 1:]; DIR, OUT, NAMES = a[0], a[1], a[2].split(','); os.makedirs(OUT, exist_ok=True)
+a = sys.argv[sys.argv.index('--') + 1:]; DIR, OUT, NAMES = a[0], a[1], a[2].split(','); FAST = '--fast' in a; os.makedirs(OUT, exist_ok=True)
 UPV = Vector((0, 0, 1))
 
 
@@ -114,7 +114,11 @@ def measure(co, r, tri, polys, base, reg):
     t = BVHTree.FromPolygons([tuple(c) for c in co], polys); near = [set(p) for p in polys]
     ov = {(min(i, j), max(i, j)) for i, j in t.overlap(t) if i != j and not near[i] & near[j]}
     # Contact between limbs is normal (thigh on calf in a crouch): count a crossing only within one joint's skin.
-    return {'volume': round(float(vol(co) / vol(r)), 4), 'crushed': int((q[big] < .3).sum()), 'stretched': int((q[big] > 2.5).sum()), 'crossings': len(ov - base)}, ov
+    out = {}
+    for k, m in (reg or {}).items():     # region figures: q is the area ratio of each triangle in it
+        z = q[big & m]; mk = set(np.where(m)[0].tolist())
+        out[k] = {'n': len(z), 'crushed': int((z < .3).sum()), 'stretched': int((z > 2.5).sum()), 'p99': round(float(np.percentile(z, 99)), 2), 'stretched_cm2': round(float((a1[big & m] - a0[big & m])[z > 2.5].sum() * 1e4), 1)}
+    return {**out, 'volume': round(float(vol(co) / vol(r)), 4), 'crushed': int((q[big] < .3).sum()), 'stretched': int((q[big] > 2.5).sum()), 'crossings': len(ov - base)}, ov
 
 
 def setup(sc):
@@ -140,10 +144,12 @@ if __name__ == '__main__':
         for p in b.data.polygons: p.use_smooth = True
         set_pose(sc, arm, POSES[0]); r = mesh_now(b); polys = [tuple(p.vertices) for p in b.data.polygons]
         tri = np.array([(p[0], p[i], p[i + 1]) for p in polys for i in range(1, len(p) - 1)]); _, base = measure(r, r, tri, polys, set(), None)
+        cen = r[tri].mean(1); sh_ = [np.array(arm.data.bones['upperarm_' + s].head_local) for s in 'LR']; REG = {'shoulder': np.min([np.linalg.norm(cen - c - [0, 0, -.05], axis=1) for c in sh_], 0) < .21}
         res = {'rest_crossings': len(base), 'poses': {}}; tag = {}
         for i, p in enumerate(POSES):
-            f = set_pose(sc, arm, p); co = mesh_now(b); m, _ = measure(co, r, tri, polys, base, None); m['frame'] = f; res['poses'][p[0]] = m; h = arm.pose.bones['hips'].head
+            f = set_pose(sc, arm, p); co = mesh_now(b); m, _ = measure(co, r, tri, polys, base, REG); m['frame'] = f; res['poses'][p[0]] = m; h = arm.pose.bones['hips'].head
             at = Vector((h.x, h.y, 1.0)) if p[1] != 'fall' else Vector((h.x, h.y - .1, .35))
+            if FAST: continue
             shot(sc, cam, at, (.62, -1, .12), 2.3, (430, 600), f'{OUT}/{n}_p{i:02d}.png')
             for j, c in enumerate(CLOSE):
                 if c[0] == p[0]: shot(sc, cam, arm.pose.bones[c[1]].head, c[2], c[3], (480, 480), f'{OUT}/{n}_c{j:02d}.png')

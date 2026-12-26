@@ -8,8 +8,8 @@ import * as T from 'three';
 import * as B from '/kit/body.js';
 import {wield, itemModel} from '/core/wield.js';
 const q = new URLSearchParams(location.search), names = (q.get('n') || 'own5k,own10k,tripo5k').split(',');
-const LAB = {own5k: '5k, Caelmor rig', own10k: '10k, Caelmor rig', tripo5k: '5k, Tripo rig', male: 'today\'s body'};
-const file = n => n === 'male' ? 'male' : '../../.work/char/lab/' + n;
+const LAB = {own5k: '5k, Caelmor rig', own10k: '10k, Caelmor rig', tripo5k: '5k, Tripo rig', male: 'today\'s body', ref5k: '5k, refined', reff5k: 'female, refined'};
+const DIR = q.get('d') || 'lab', file = n => /^(fe)?male$/.test(n) ? n : `../../.work/char/${DIR}/` + n;
 for (const n of names) B.FILES[n] = file(n);
 const r = new T.WebGLRenderer({antialias: true, powerPreference: 'high-performance'}); r.setSize(innerWidth, innerHeight); r.shadowMap.enabled = true; r.shadowMap.type = T.PCFSoftShadowMap; r.toneMapping = T.ACESFilmicToneMapping; document.body.append(r.domElement);
 const s = new T.Scene(); s.background = new T.Color(0x34343a);
@@ -20,7 +20,7 @@ const tex = new T.CanvasTexture(cv); tex.wrapS = tex.wrapT = T.RepeatWrapping; t
 const floor = new T.Mesh(new T.PlaneGeometry(40, 40), new T.MeshStandardMaterial({map: tex, roughness: 1})); floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; s.add(floor);
 await Promise.all([B.preload(names.map(file)), itemModel('crew_hatchet')]);
 const LOOK = {skin: '#b58a6c', top: '#b58a6c', legs: '#b58a6c', feet: '#b58a6c', hair: 'bald', hairColour: '#332211'};
-const make = (n, x = 0, z = 0) => {const h = B.create({body: n, ...LOOK}); h.position.set(x, 0, z); const c = h.userData.body; if (n !== 'male') c.dress(LOOK); c.acts = Object.fromEntries(c.mixer._actions.map(a => [a.getClip().name, a])); s.add(h); return h};
+const make = (n, x = 0, z = 0) => {const h = B.create({body: n, ...LOOK}); h.position.set(x, 0, z); const c = h.userData.body; if (!/^(fe)?male$/.test(n)) c.dress(LOOK); c.acts = Object.fromEntries(c.mixer._actions.map(a => [a.getClip().name, a])); s.add(h); return h};
 const label = (t, x) => {const c = document.createElement('canvas'); c.width = 512; c.height = 64; const g = c.getContext('2d'); g.font = '34px Arial'; g.fillStyle = '#eee'; g.textAlign = 'center'; g.fillText(t, 256, 44); const m = new T.Sprite(new T.SpriteMaterial({map: new T.CanvasTexture(c)})); m.scale.set(1.2, .15, 1); m.position.set(x, 2.35, 0); s.add(m)};
 // Lab grip: the shipped grip_R closes straight fingers by 1.35 rad a joint. This model's
 // fingers are sculpted half closed, so the lab closes them by a fraction of that.
@@ -31,10 +31,32 @@ function labGrip(h, f) {
 }
 const zero = c => {for (const a of c.mixer._actions) a.setEffectiveWeight(0)};
 // Pose one body with a clip at time t (seconds), the runtime's fist laid over it.
-function at(h, clip, t, hold = 0) {const c = h.userData.body; zero(c); const a = c.acts[clip]; if (a) {a.setEffectiveWeight(1); const d = a.getClip().duration; a.time = Math.min(d, Math.max(0, t))} if (hold && c.acts.grip_R) {c.acts.grip_R.setEffectiveWeight(200)} c.mixer.update(0); h.updateMatrixWorld(true)}
+function at(h, clip, t, hold = 0) {const c = h.userData.body; zero(c); if (clip === 'rest') for (const [k, b] of Object.entries(c.bones)) if (c.bind?.[k]) b.quaternion.copy(c.bind[k]); const a = c.acts[clip]; if (a) {a.setEffectiveWeight(1); const d = a.getClip().duration; a.time = Math.min(d, Math.max(0, t))} for (const k of hold === 1 ? ['grip_R'] : hold || []) c.acts[k]?.setEffectiveWeight(200); c.mixer.update(0); if (clip === 'rest') for (const k of hold === 1 ? ['grip_R'] : hold || []) for (const t2 of c.acts[k]?.getClip().tracks || []) if (t2.name.endsWith('.quaternion')) c.bones[t2.name.split('.')[0]]?.quaternion.fromArray(t2.values); h.updateMatrixWorld(true)}
 const restOf = h => {const c = h.userData.body; c.rest = {}; for (const [k, b] of Object.entries(c.bones)) c.rest[k] = b.quaternion.clone()};
 const verts = (h, sel) => {const m = h.userData.body.body; m.skeleton.update(); const out = [], v = new T.Vector3(); for (const i of sel) {m.getVertexPosition(i, v); out.push(m.localToWorld(v.clone()))} return out};
-window.L = {T, s, r, cam, floor, tex, names, make, at, zero, labGrip, restOf, verts, label, wield, LAB, B, sun};
+// A fitted body says where its haft lies (rest pose, Blender axes). Turn the held item from
+// the runtime's fixed tilt onto that line; call in the bind pose.
+const fitTurn = h => {const c = h.userData.body, m = c.meta.labHaft; if (!m) return null; h.updateMatrixWorld(true); const q = c.socket('hand_R').getWorldQuaternion(new T.Quaternion()).invert(), d = new T.Vector3(m.dir[0], m.dir[2], -m.dir[1]).applyQuaternion(q), now = new T.Vector3(0, 0, 1).applyEuler(new T.Euler(-.35, 0, 0)); return new T.Quaternion().setFromUnitVectors(now, d)};
+// A long two-handed tool for tests: a plain 1.25 m haft and a wedge head, in the item frame of core/wield.js.
+function longTool() {const g = new T.Group(), tip = new T.Group(); tip.rotation.x = -.35; g.add(tip); const wood = new T.MeshStandardMaterial({color: 0x7a5a3a, roughness: .8}), iron = new T.MeshStandardMaterial({color: 0x9aa0a4, roughness: .5, metalness: .4}); const s = new T.Mesh(new T.CylinderGeometry(.019, .019, 1.2, 14), wood); s.rotation.x = Math.PI / 2; s.position.z = .2; const hd = new T.Mesh(new T.BoxGeometry(.03, .2, .08), iron); hd.position.set(0, -.05, .76); tip.add(s, hd); g.traverse(m => {if (m.isMesh) m.castShadow = true}); return g}
+const haftOf = o => {const e = o.children[0]; return {p: e.getWorldPosition(new T.Vector3()), d: new T.Vector3(0, 0, 1).applyQuaternion(e.getWorldQuaternion(new T.Quaternion()))}};
+// Second hand on the haft: two-bone reach for the left arm, then the palm channel onto the haft.
+function reach(h, o, s) {
+ const b = h.userData.body.bones, wp = x => x.getWorldPosition(new T.Vector3()), wq = x => x.getWorldQuaternion(new T.Quaternion()), G = h.userData.body.bones.socket_hand_L, H = haftOf(o), goal = H.p.clone().addScaledVector(H.d, s);
+ const turn = (x, dq) => {const p = wq(x.parent); x.quaternion.copy(p.clone().invert().multiply(dq).multiply(wq(x))); x.updateMatrixWorld(true)};
+ for (let i = 0; i < 6; i++) {
+  if (h.haftL) {const q0 = h.haftL.clone().applyQuaternion(wq(b.hand_L)), d = H.d.clone().multiplyScalar(q0.dot(H.d) < 0 ? -1 : 1); turn(b.hand_L, new T.Quaternion().setFromUnitVectors(q0, d))}
+  const S = wp(b.upperarm_L), E = wp(b.forearm_L), W = wp(b.hand_L), tgt = W.clone().add(goal).sub(wp(G)), a = E.distanceTo(S), c = W.distanceTo(E), to = tgt.clone().sub(S), D = Math.min(to.length(), (a + c) * .999), u = to.normalize();
+  const pole = E.clone().sub(S); pole.addScaledVector(u, -pole.dot(u)).normalize(); const x = (a * a - c * c + D * D) / (2 * D), y = Math.sqrt(Math.max(0, a * a - x * x)), E2 = S.clone().addScaledVector(u, x).addScaledVector(pole, y);
+  turn(b.upperarm_L, new T.Quaternion().setFromUnitVectors(E.clone().sub(S).normalize(), E2.clone().sub(S).normalize()));
+  const E3 = wp(b.forearm_L), W3 = wp(b.hand_L); turn(b.forearm_L, new T.Quaternion().setFromUnitVectors(W3.sub(E3).normalize(), S.clone().addScaledVector(u, D).sub(E3).normalize()));
+ }
+ h.updateMatrixWorld(true); const g = wp(G).sub(H.p); return g.addScaledVector(H.d, -g.dot(H.d)).length();
+}
+// Bind-pose facts a fitted body needs later: the item turn and the left palm's channel.
+const prep = h => {const cb = h.userData.body; cb.bind = {}; for (const [k, b] of Object.entries(cb.bones)) cb.bind[k] = b.quaternion.clone(); h.turn = fitTurn(h); const m = h.userData.body.meta.labHaft; if (m) h.haftL = new T.Vector3(-m.dir[0], m.dir[2], -m.dir[1]).applyQuaternion(h.userData.body.bones.hand_L.getWorldQuaternion(new T.Quaternion()).invert())};
+const hold = (h, id) => {wield(h, id === 'long' ? '' : id); h.longtool?.removeFromParent(); h.longtool = null; let o = h.userData.wield?.obj; if (id === 'long') {o = h.longtool = longTool(); h.userData.body.socket('hand_R').add(o)} if (o && h.turn) o.quaternion.copy(h.turn); h.updateMatrixWorld(true); return o};
+window.L = {prep, hold, reach, haftOf, T, s, r, cam, floor, tex, names, make, at, zero, labGrip, restOf, verts, label, wield, LAB, B, sun};
 window.view = (p, l, fov = 28) => {cam.fov = fov; cam.position.set(...p); cam.lookAt(...l); cam.updateProjectionMatrix()};
 window.ready = true;
 </script>

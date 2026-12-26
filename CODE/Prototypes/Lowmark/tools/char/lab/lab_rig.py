@@ -11,11 +11,15 @@ import bpy, sys, os, re, json, math, argparse
 import numpy as np
 from mathutils import Vector, Matrix, Quaternion
 from mathutils.kdtree import KDTree
-HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.dirname(HERE))
+HERE = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [HERE, os.path.dirname(HERE)]
 import rig
 ap = argparse.ArgumentParser()
 ap.add_argument('src'); ap.add_argument('--out', required=True); ap.add_argument('--rigged', action='store_true')
 ap.add_argument('--height', type=float, default=1.705); ap.add_argument('--lib', default='')
+ap.add_argument('--joints', default='', help='study: JSON of joint heads to use instead, {"LeftArm": [x,y,z]}, left side, mirrored')
+ap.add_argument('--weights-from', default='', help='study: another _rig.blend on the same vertices whose body weights replace ours')
+ap.add_argument('--cuts', action='store_true', help='close small holes and level the modular cut lines (lab_topo.py)')
+ap.add_argument('--smooth', type=int, default=40)
 ap.add_argument('--no-clean', dest='clean', action='store_false')
 A = ap.parse_args(sys.argv[sys.argv.index('--') + 1:])
 H = A.height; log = lambda *a: print('[lab_rig]', *a, flush=True)
@@ -23,7 +27,7 @@ R_ = {'source': os.path.basename(A.src)}
 
 bpy.ops.wm.read_factory_settings(use_empty=True)
 sc = bpy.context.scene; sc.render.fps = 24
-bpy.ops.import_scene.fbx(filepath=os.path.abspath(A.src))
+(bpy.ops.import_scene.gltf if A.src.lower().endswith('.glb') else bpy.ops.import_scene.fbx)(filepath=os.path.abspath(A.src))
 BODY = next(o for o in sc.objects if o.type == 'MESH')
 ARM = next((o for o in sc.objects if o.type == 'ARMATURE'), None)
 
@@ -179,6 +183,16 @@ if not A.rigged:
     J = {k: (JL[k] + JR[k]) / 2 for k in JL}; T = trunk(D, J)
     log('crotch %.3f armpit %.3f; largest left/right joint difference before averaging %.1f mm' % (J['_'][0], J['_'][1], asym * 1000))
     R_['asym_mm'] = round(float(asym) * 1000, 1)
+    OV = json.load(open(A.joints)) if A.joints else {}
+    for k_, n_ in list({**{a: 'Left' + b for a, b in LIMB.items()}}.items()):
+        if n_ in OV and k_ != 'shoulder': J[k_] = np.array(OV[n_], float)
+    for k_, n_ in MIX.items():
+        if n_ in OV: T[k_] = np.array(OV[n_], float) * [0, 1, 1]
+    if A.cuts:
+        import lab_topo
+        n_, left_ = lab_topo.close_holes(BODY); R_['holes_filled'] = n_; R_['open_edges_left'] = left_
+        R_['cuts'] = lab_topo.set_cuts(BODY, {**{k: list(map(float, v)) for k, v in J.items()}, **{k: list(map(float, v)) for k, v in T.items()}}, log); log('cuts', R_['cuts'])
+        topo0 = [tuple(p.vertices) for p in BODY.data.polygons]; co = coords(BODY)
     ad = bpy.data.armatures.new('Armature'); ARM = bpy.data.objects.new('Armature', ad); sc.collection.objects.link(ARM)
     sel([ARM]); bpy.ops.object.mode_set(mode='EDIT'); E = ad.edit_bones
 
@@ -192,6 +206,7 @@ if not A.rigged:
     for sd, k in (('Left', 1), ('Right', -1)):
         S = lambda n: J[n] * np.array([k, 1, 1])
         sh = np.array([k * .032, (T['neck'][1] + J['upperarm'][1]) / 2 - .02, J['upperarm'][2] + .012])
+        if 'LeftShoulder' in OV: sh = np.array(OV['LeftShoulder']) * [k, 1, 1]
         bone(sd + 'Shoulder', sh, S('upperarm'), 'Spine2'); bone(sd + 'Arm', S('upperarm'), S('forearm'), sd + 'Shoulder')
         bone(sd + 'ForeArm', S('forearm'), S('hand'), sd + 'Arm'); bone(sd + 'Hand', S('hand'), S('finger1'), sd + 'ForeArm')
         # Mitten: one three-joint chain for the four fingers, two joints for the thumb.
@@ -267,10 +282,12 @@ if not A.rigged:
         jn = [np.array(ad.bones['mixamorig:' + n].head_local) for n in ('LeftArm', 'RightArm', 'LeftForeArm', 'RightForeArm', 'LeftUpLeg', 'RightUpLeg', 'LeftLeg', 'RightLeg', 'Neck', 'Head')]
         rad = [.20, .20, .08, .08, .17, .17, .09, .09, .10, .08]; gain = [1, 1, .4, .4, .5, .5, .4, .4, .5, .4]
         mk = np.max([g * np.clip(1.4 - np.linalg.norm(co - c, axis=1) / r, 0, 1) for c, r, g in zip(jn, rad, gain)], 0)[:, None]
-        deg = np.bincount(ee.ravel(), minlength=nv)[:, None]
-        for _ in range(round(16 * nv / 5337)):      # the same reach in metres on any mesh density
-           
-            S_ = np.zeros_like(W); np.add.at(S_, ee[:, 0], W[ee[:, 1]]); np.add.at(S_, ee[:, 1], W[ee[:, 0]]); W = W + (S_ / np.maximum(deg, 1) - W) * .5 * mk
+        # Edges count by 1 / length. Counting them equally left abrupt jumps across the tiny
+        # edges of the armpit fold, which is what stretched when the arm rose.
+        le = 1 / np.maximum(np.linalg.norm(co[ee[:, 0]] - co[ee[:, 1]], axis=1), .002)[:, None]
+        deg = np.zeros((nv, 1)); np.add.at(deg, ee[:, 0], le); np.add.at(deg, ee[:, 1], le)
+        for _ in range(round(A.smooth * nv / 5337)):      # the same reach in metres on any mesh density
+            S_ = np.zeros_like(W); np.add.at(S_, ee[:, 0], W[ee[:, 1]] * le); np.add.at(S_, ee[:, 1], W[ee[:, 0]] * le); W = W + (S_ / np.maximum(deg, 1e-9) - W) * .5 * mk
         # Left and right weights match where the mesh is mirrored.
         mirror = [bi[n.replace('Left', '#').replace('Right', 'Left').replace('#', 'Right')] for n in bn]; kd = KDTree(nv)
         for i, c in enumerate(co): kd.insert(c, i)
@@ -280,6 +297,19 @@ if not A.rigged:
             if d < .004: W2[i] = (W[i] + W[j][mirror]) / 2; hit += 1
         W = W2; R_['mirrored'] = round(hit / nv, 3)
         for i, j in pairs: W[i] = W[j] = (W[i] + W[j]) / 2
+    if A.weights_from:
+        with bpy.data.libraries.load(os.path.abspath(A.weights_from)) as (s_, d_): d_.objects = ['body']
+        ob = d_.objects[0]; gn = {g.index: g.name for g in ob.vertex_groups}; fold = lambda n: re.sub(r'Hand(Middle|Ring|Pinky)(\d)', r'HandIndex\2', n)
+        assert len(ob.data.vertices) == nv
+        keep = W[:, [i for n, i in bi.items() if re.search('Hand', n)]].sum(1) > .3
+        for v in ob.data.vertices:
+            if keep[v.index]: continue
+            w = np.zeros(len(bn))
+            for g in v.groups:
+                n = fold(gn[g.group]); n = n if n in bi else {'mixamorig:HeadTop_End': 'mixamorig:Head'}.get(n, n)
+                if n in bi: w[bi[n]] += g.weight
+            if w.sum() > .5: W[v.index] = w / w.sum()
+        bpy.data.objects.remove(ob)
     o = np.argsort(-W, 1)[:, 4:]; np.put_along_axis(W, o, 0, 1); W[W < .012] = 0; W /= W.sum(1, keepdims=True)
     BODY.vertex_groups.clear()
     for n, i in bi.items():
