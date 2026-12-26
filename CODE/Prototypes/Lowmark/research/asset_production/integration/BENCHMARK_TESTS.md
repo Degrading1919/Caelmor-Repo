@@ -57,6 +57,19 @@ female). The male's mail no longer breaks through the backplate at the armhole i
 dented. Mail on top of the shoulder reads as mail. The comparison sheets were remade from this commit. Speed was not measured again: same triangles, about 2 percent
 more GPU vertices.
 
+## Echohewn Mantle, second build (a7c9a7f; the woman's legs from 9adab45), untextured
+
+Passes; ready for paint. Full movement run on both bodies, the female on 9adab45: nothing stretches, no skin outside the hands, crossings 846 points on the male and
+785 on the female (860 and 901 before).
+
+- **Fixed:** the torn skirt in the run, 16 even steps viewed on each body from behind; the slit in the mantle in casting; the nick under the right horn at 3.84 s;
+  the trouser corner in the female's walk, 12 steps viewed.
+- **Small, left as it is:** a ragged brown tip at the female's hem at .19, .25 and .85 s of the run, and small slits at the male's right hip at .5 s.
+- **Small, animation:** the female's left thumb dips into the skirt for a moment in the walk (1.65 s). Her arm swings close to the body; the shape is not at fault.
+- **Stress pose only:** in the crouch, dark patches of the layer below show on the front of the skirt, clearest on the female, and the edges at the back of the hips are ragged.
+- Beards all fit in the reshaped hood; other hair must still be hidden. Nine mixes on each body with Steel and Serpent look sound. In the two-handed swing Serpent's bracers cross Echohewn's sleeves.
+- **Speed:** a repeat was spoiled by other programs (26 of 32 rounds flagged) and is not used. The figures of the first build stand: this one has 76 fewer triangles on the male.
+
 ## Echohewn Mantle, first build (3d4b738, untextured)
 
 Full movement run on both bodies (45 movements and poses). Nothing stretches. Crossings: 157 with 860 points on the male, 176 with 901 on the female, fewer than Serpent.
