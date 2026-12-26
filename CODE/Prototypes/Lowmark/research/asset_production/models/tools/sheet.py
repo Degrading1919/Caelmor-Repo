@@ -1,6 +1,6 @@
 # Contact sheets (Pillow).  py -3 sheet.py compare <model shots> <concept shots|-> <out.jpg> id,id,...
 #                           py -3 sheet.py grid <model shots> <out.jpg> id,id,... [columns]
-import sys, os, json
+import store, sys, os, json
 from PIL import Image, ImageDraw, ImageFont, ImageChops
 HERE = os.path.dirname(os.path.abspath(__file__)); AUD = json.load(open(os.path.join(HERE, '..', 'audit.json')))
 F = lambda n, b=False: ImageFont.truetype('seguisb.ttf' if b else 'segoeui.ttf', n); BG, INK, SOFT = (242, 240, 236), (34, 36, 42), (120, 122, 128); GRASS, ROAD = (110, 124, 82), (186, 170, 138)
@@ -35,17 +35,17 @@ def compare(dm, dc, out, ids):
     for r, id in enumerate(ids):
         y = top + r * (h + 92); ov, iou = match(dm, dc, id); res[id] = iou; label(g, 40, y, id, iou)
         for i, im in enumerate([pic(dc, id, 'side'), pic(dm, id, 'side'), pic(dm, id, 'three'), pic(dm, id, 'wire'), ov, game(dm, id)]): paste(S, im, (40 + w * i, y + 72, w - 26, h))
-    fp = os.path.join(HERE, '..', 'review.json'); V = json.load(open(fp)) if os.path.exists(fp) else {}
+    fp = os.path.join(HERE, '..', 'review.json'); V = {}
     for k, v in res.items():
         if v: V.setdefault(k, {})['match'] = f'{v * 100:.0f}%'
-    json.dump(V, open(fp, 'w'), indent=1); S.save(out, quality=88); print(out, S.size, {k: v and round(v, 3) for k, v in res.items()})
+    store.merge(fp, V, True); S.save(out, quality=88); print(out, S.size, {k: v and round(v, 3) for k, v in res.items()})
 def grid(dm, out, ids, n=6, view='side', h=430):
     w = 330; rows = -(-len(ids) // n); S = Image.new('RGB', (20 + w * n, 20 + (h + 90) * rows), BG); g = ImageDraw.Draw(S)
     for i, id in enumerate(ids): x, y = 20 + w * (i % n), 20 + (h + 90) * (i // n); paste(S, pic(dm, id, view), (x, y, w - 24, h)); a = AUD[id]; g.text((x, y + h + 6), a['name'], font=F(20, 1), fill=INK); g.text((x, y + h + 34), f"{a['tris']} triangles", font=F(17), fill=SOFT)
     S.save(out, quality=88); print(out, S.size)
 def family(dm, dc, out, ids):
     """All metals of one weapon side by side: concept, model, three-quarter, wire, silhouette, in-game size."""
-    w = 300; rows = [('Concept', 520), ('Model', 520), ('Three-quarter', 520), ('Wireframe', 520), ('Silhouette', 260), ('In-game size, enlarged 3x', 330)]; S = Image.new('RGB', (150 + w * len(ids), 90 + sum(h + 14 for _, h in rows)), BG); g = ImageDraw.Draw(S); fp = os.path.join(HERE, '..', 'review.json'); V = json.load(open(fp)) if os.path.exists(fp) else {}
+    w = 300; rows = [('Concept', 520), ('Model', 520), ('Three-quarter', 520), ('Wireframe', 520), ('Silhouette', 260), ('In-game size, enlarged 3x', 330)]; S = Image.new('RGB', (150 + w * len(ids), 90 + sum(h + 14 for _, h in rows)), BG); g = ImageDraw.Draw(S); fp = os.path.join(HERE, '..', 'review.json'); V = {}
     mt = json.load(open(os.path.join(dm, 'meta.json'))); hs = max(mt[f'{i}_side']['h'] for i in ids if f'{i}_side' in mt); ws = max(mt[f'{i}_side']['w'] for i in ids if f'{i}_side' in mt); y = 84
     for nm, h in rows: g.multiline_text((14, y + h // 2 - 20), nm.replace(' ', '\n', 1).replace(', ', ',\n'), font=F(19), fill=SOFT); y += h + 14
     for c, id in enumerate(ids):
@@ -62,7 +62,7 @@ def family(dm, dc, out, ids):
                     k = min((w - 16) / max(ws, im.width), h / max(hs, im.height)) if nm != 'Concept' else min((w - 16) / (ws * im.width / side.width) if side else 1, h / (hs * im.height / side.height) if side else 1); im = im.resize((max(1, round(im.width * k)), max(1, round(im.height * k))), Image.LANCZOS)
                 im = im if im.width <= w and im.height <= h else fit(im, w, h); S.paste(im, (x + (w - im.width) // 2, y + (h - im.height) // 2), im)
             y += h + 14
-    json.dump(V, open(fp, 'w'), indent=1); S.save(out, quality=86); print(out, S.size, {i: V.get(i, {}).get('match') for i in ids})
+    store.merge(fp, V, True); S.save(out, quality=86); print(out, S.size, {i: V.get(i, {}).get('match') for i in ids})
 if __name__ == '__main__':
     a = sys.argv[1:]
     if a[0] == 'compare': compare(a[1], a[2], a[3], a[4].split(','))

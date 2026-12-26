@@ -1,68 +1,417 @@
 {
+ "ashsteel_battleaxe": {
+  "match": "95%",
+  "fit": "not yet; same grip layout as the warhammer"
+ },
+ "ashsteel_curved_sword": {
+  "match": "98%"
+ },
+ "ashsteel_dagger": {
+  "match": "95%"
+ },
+ "ashsteel_greatsword": {
+  "match": "98%"
+ },
+ "ashsteel_hatchet": {
+  "match": "95%"
+ },
+ "ashsteel_mace": {
+  "match": "93%"
+ },
+ "ashsteel_pickaxe": {
+  "match": "93%"
+ },
+ "ashsteel_polearm": {
+  "match": "95%"
+ },
+ "ashsteel_spear": {
+  "match": "92%"
+ },
+ "ashsteel_sword": {
+  "match": "96%"
+ },
+ "ashsteel_warhammer": {
+  "match": "95%"
+ },
+ "base_legs_female": {
+  "state": "modelled",
+  "fit": "own pose check only"
+ },
+ "base_legs_male": {
+  "state": "modelled",
+  "fit": "own pose check only"
+ },
+ "base_torso_female": {
+  "state": "modelled",
+  "fit": "own pose check only"
+ },
+ "base_torso_male": {
+  "state": "modelled",
+  "fit": "own pose check only"
+ },
+ "beard_short_beard_male": {
+  "state": "trial, no approved hair concept yet",
+  "fit": "own check at rest only"
+ },
+ "cinderbrand_battleaxe": {
+  "match": "95%",
+  "fit": "not yet; same grip layout as the warhammer"
+ },
+ "cinderbrand_curved_sword": {
+  "match": "94%"
+ },
+ "cinderbrand_dagger": {
+  "match": "91%"
+ },
+ "cinderbrand_greatsword": {
+  "match": "92%"
+ },
+ "cinderbrand_hatchet": {
+  "match": "93%"
+ },
+ "cinderbrand_mace": {
+  "match": "91%"
+ },
+ "cinderbrand_pickaxe": {
+  "match": "92%"
+ },
+ "cinderbrand_polearm": {
+  "match": "92%"
+ },
+ "cinderbrand_spear": {
+  "match": "91%"
+ },
+ "cinderbrand_sword": {
+  "match": "90%"
+ },
+ "cinderbrand_warhammer": {
+  "match": "93%"
+ },
+ "copper_battleaxe": {
+  "match": "95%",
+  "fit": "not yet; same grip layout as the warhammer"
+ },
+ "copper_curved_sword": {
+  "match": "94%"
+ },
+ "copper_dagger": {
+  "match": "92%"
+ },
+ "copper_greatsword": {
+  "match": "94%"
+ },
+ "copper_hatchet": {
+  "match": "93%"
+ },
+ "copper_mace": {
+  "match": "93%"
+ },
+ "copper_pickaxe": {
+  "match": "92%"
+ },
+ "copper_polearm": {
+  "match": "92%"
+ },
+ "copper_spear": {
+  "match": "91%"
+ },
+ "copper_sword": {
+  "match": "93%"
+ },
+ "copper_warhammer": {
+  "match": "94%"
+ },
+ "dawnmetal_battleaxe": {
+  "match": "98%",
+  "fit": "not yet; same grip layout as the warhammer"
+ },
+ "dawnmetal_curved_sword": {
+  "match": "97%"
+ },
+ "dawnmetal_dagger": {
+  "match": "95%"
+ },
+ "dawnmetal_greatsword": {
+  "match": "96%"
+ },
+ "dawnmetal_hatchet": {
+  "match": "96%"
+ },
+ "dawnmetal_mace": {
+  "match": "96%"
+ },
+ "dawnmetal_pickaxe": {
+  "match": "95%"
+ },
+ "dawnmetal_polearm": {
+  "match": "98%"
+ },
+ "dawnmetal_spear": {
+  "match": "95%"
+ },
+ "dawnmetal_sword": {
+  "match": "95%"
+ },
+ "dawnmetal_warhammer": {
+  "match": "97%"
+ },
+ "deepwrought_battleaxe": {
+  "match": "98%",
+  "fit": "not yet; same grip layout as the warhammer"
+ },
+ "deepwrought_curved_sword": {
+  "match": "96%"
+ },
+ "deepwrought_dagger": {
+  "match": "96%"
+ },
+ "deepwrought_greatsword": {
+  "match": "96%"
+ },
+ "deepwrought_hatchet": {
+  "match": "97%"
+ },
+ "deepwrought_mace": {
+  "match": "96%"
+ },
+ "deepwrought_pickaxe": {
+  "match": "96%"
+ },
+ "deepwrought_polearm": {
+  "match": "98%"
+ },
+ "deepwrought_spear": {
+  "match": "97%"
+ },
+ "deepwrought_sword": {
+  "match": "96%"
+ },
+ "deepwrought_warhammer": {
+  "match": "97%"
+ },
+ "hair_low_bun_female": {
+  "state": "trial, no approved hair concept yet",
+  "fit": "own check at rest only"
+ },
+ "hair_tousled_male": {
+  "state": "trial, no approved hair concept yet",
+  "fit": "own check at rest only"
+ },
+ "hollowglass_battleaxe": {
+  "match": "97%",
+  "fit": "not yet; same grip layout as the warhammer"
+ },
+ "hollowglass_curved_sword": {
+  "match": "97%"
+ },
+ "hollowglass_dagger": {
+  "match": "93%"
+ },
+ "hollowglass_greatsword": {
+  "match": "98%"
+ },
+ "hollowglass_hatchet": {
+  "match": "94%"
+ },
+ "hollowglass_mace": {
+  "match": "94%"
+ },
+ "hollowglass_pickaxe": {
+  "match": "95%"
+ },
+ "hollowglass_polearm": {
+  "match": "96%"
+ },
+ "hollowglass_spear": {
+  "match": "93%"
+ },
+ "hollowglass_sword": {
+  "match": "96%"
+ },
+ "hollowglass_warhammer": {
+  "match": "96%"
+ },
+ "iron_battleaxe": {
+  "match": "96%",
+  "fit": "passed on both bodies, ready stance and strike"
+ },
+ "iron_curved_sword": {
+  "match": "97%"
+ },
+ "iron_dagger": {
+  "match": "95%"
+ },
+ "iron_greatsword": {
+  "match": "97%"
+ },
+ "iron_hatchet": {
+  "match": "93%"
+ },
+ "iron_mace": {
+  "match": "92%"
+ },
+ "iron_pickaxe": {
+  "match": "93%"
+ },
+ "iron_polearm": {
+  "match": "95%"
+ },
+ "iron_shield": {
+  "match": "100%",
+  "fit": "first version failed (knuckles through the planks); rebuilt deeper, waiting for a retest"
+ },
+ "iron_spear": {
+  "match": "94%"
+ },
+ "iron_sword": {
+  "match": "90%",
+  "fit": "passed, both bodies"
+ },
+ "iron_warhammer": {
+  "match": "95%"
+ },
+ "mirewrought_battleaxe": {
+  "match": "96%",
+  "fit": "not yet; same grip layout as the warhammer"
+ },
+ "mirewrought_curved_sword": {
+  "match": "97%"
+ },
+ "mirewrought_dagger": {
+  "match": "95%"
+ },
+ "mirewrought_greatsword": {
+  "match": "96%"
+ },
+ "mirewrought_hatchet": {
+  "match": "93%"
+ },
+ "mirewrought_mace": {
+  "match": "93%"
+ },
+ "mirewrought_pickaxe": {
+  "match": "94%"
+ },
+ "mirewrought_polearm": {
+  "match": "95%"
+ },
+ "mirewrought_spear": {
+  "match": "94%"
+ },
+ "mirewrought_sword": {
+  "match": "96%"
+ },
+ "mirewrought_warhammer": {
+  "match": "95%"
+ },
+ "skirl_battleaxe": {
+  "match": "95%",
+  "fit": "passed on both bodies, ready stance and strike; head since revised"
+ },
+ "skirl_curved_sword": {
+  "match": "93%"
+ },
+ "skirl_dagger": {
+  "match": "91%"
+ },
+ "skirl_greatsword": {
+  "match": "97%"
+ },
+ "skirl_hatchet": {
+  "match": "94%"
+ },
+ "skirl_mace": {
+  "match": "91%"
+ },
+ "skirl_pickaxe": {
+  "match": "90%"
+ },
+ "skirl_polearm": {
+  "match": "92%"
+ },
+ "skirl_spear": {
+  "match": "92%"
+ },
+ "skirl_sword": {
+  "match": "92%"
+ },
  "skirl_warhammer": {
-  "match": "93%",
+  "match": "90%",
   "fit": "passed, both bodies",
   "notes": "0.27 m below the origin is the practical limit"
  },
- "iron_sword": {
-  "match": "98%",
-  "fit": "passed, both bodies"
+ "steel_battleaxe": {
+  "match": "95%",
+  "fit": "not yet; same grip layout as the warhammer"
+ },
+ "steel_curved_sword": {
+  "match": "95%"
+ },
+ "steel_dagger": {
+  "match": "92%"
  },
  "steel_greatsword": {
   "match": "95%",
   "fit": "passed, both bodies",
   "notes": "tested with grip_L at -0.18; the blade was widened to 9.8 cm about then, ask for a second look"
  },
- "timber_bow": {
-  "match": "94%",
-  "fit": "grip passed; string bend not tested"
+ "steel_hatchet": {
+  "match": "92%"
  },
- "iron_shield": {
-  "match": "100%",
-  "fit": "first version failed (knuckles through the planks); rebuilt deeper, waiting for a retest"
+ "steel_mace": {
+  "match": "92%"
  },
- "copper_battleaxe": {
-  "match": "95%",
-  "fit": "not yet; same grip layout as the warhammer"
+ "steel_pickaxe": {
+  "match": "90%"
  },
- "iron_battleaxe": {
-  "match": "95%",
-  "fit": "not yet; same grip layout as the warhammer"
+ "steel_polearm": {
+  "match": "94%"
  },
- "steel_battleaxe": {
-  "match": "95%",
-  "fit": "not yet; same grip layout as the warhammer"
+ "steel_spear": {
+  "match": "92%"
  },
- "cinderbrand_battleaxe": {
-  "match": "95%",
-  "fit": "not yet; same grip layout as the warhammer"
+ "steel_sword": {
+  "match": "96%"
+ },
+ "steel_warhammer": {
+  "match": "94%"
  },
  "stillsilver_battleaxe": {
-  "match": "95%",
+  "match": "94%",
   "fit": "not yet; same grip layout as the warhammer"
  },
- "skirl_battleaxe": {
-  "match": "95%",
-  "fit": "not yet; same grip layout as the warhammer"
+ "stillsilver_curved_sword": {
+  "match": "95%"
  },
- "mirewrought_battleaxe": {
-  "match": "96%",
-  "fit": "not yet; same grip layout as the warhammer"
+ "stillsilver_dagger": {
+  "match": "94%"
  },
- "ashsteel_battleaxe": {
-  "match": "96%",
-  "fit": "not yet; same grip layout as the warhammer"
+ "stillsilver_greatsword": {
+  "match": "96%"
  },
- "hollowglass_battleaxe": {
-  "match": "97%",
-  "fit": "not yet; same grip layout as the warhammer"
+ "stillsilver_hatchet": {
+  "match": "93%"
  },
- "deepwrought_battleaxe": {
-  "match": "97%",
-  "fit": "not yet; same grip layout as the warhammer"
+ "stillsilver_mace": {
+  "match": "92%"
  },
- "dawnmetal_battleaxe": {
-  "match": "98%",
-  "fit": "not yet; same grip layout as the warhammer"
+ "stillsilver_pickaxe": {
+  "match": "92%"
+ },
+ "stillsilver_polearm": {
+  "match": "94%"
+ },
+ "stillsilver_spear": {
+  "match": "91%"
+ },
+ "stillsilver_sword": {
+  "match": "94%"
+ },
+ "stillsilver_warhammer": {
+  "match": "93%"
+ },
+ "timber_bow": {
+  "match": "61%",
+  "fit": "grip passed; string bend not tested"
  }
 }

@@ -20,6 +20,15 @@ py -3 tools/sheet.py compare <folder> <concept renders> <out.jpg> <ids>
 py -3 tools/status.py
 ```
 
+Worn pieces and hair use the same kernel through `tools/wear.py` and `tools/hairkit.py`. One script measures a fitting body and builds the piece around it, so a design is fitted twice rather than scaled. `items/armour.py` and `items/hair.py` hold the designs.
+
+```
+blender -b --factory-startup -P tools/build_wear.py -- --fit <folder with the fitting bodies> --sets base --shots <folder> --save
+blender -b --factory-startup -P tools/build_hair.py -- --fit <folder with the fitting bodies> --shots <folder> --save
+```
+
+The fitting bodies stay on the design PC and are never committed.
+
 ## Conventions
 
 The full list is in [../integration/CONVENTIONS.md](../integration/CONVENTIONS.md). In short: metres, origin at the centre of the main grip, +Y to the tip and striking edge -X in the GLB (+Z and -X in Blender), wrapped grip no more than 21 mm in radius.

@@ -10,7 +10,7 @@ def setup():
     c = bpy.data.cameras.new('c'); c.type = 'ORTHO'; o = bpy.data.objects.new('c', c); sc.collection.objects.link(o); sc.camera = o
     m = bpy.data.materials.new('WIRE'); m.use_nodes = True; N = m.node_tree.nodes; N.clear(); e = N.new('ShaderNodeEmission'); e.inputs[0].default_value = (.01, .015, .03, 1); u = N.new('ShaderNodeOutputMaterial'); m.node_tree.links.new(e.outputs[0], u.inputs[0]); return sc, o, m
 def run(items, out, ppm=900, views=('side', 'three', 'back', 'wire', 'game'), pad=.012):
-    os.makedirs(out, exist_ok=True); sc, cam, wm = setup(); mf = os.path.join(out, 'meta.json'); meta = json.load(open(mf)) if os.path.exists(mf) else {}
+    os.makedirs(out, exist_ok=True); sc, cam, wm = setup(); mf = os.path.join(out, 'meta.json'); meta = {}
     for i in items:
         for o in i.obs: o.hide_render = True
     for it in items:
@@ -30,4 +30,4 @@ def run(items, out, ppm=900, views=('side', 'three', 'back', 'wire', 'game'), pa
             for o in extra: bpy.data.objects.remove(o)
     for i in items:
         for o in i.obs: o.hide_render = False
-    json.dump(meta, open(mf, 'w'), indent=1)
+    import store; store.merge(mf, meta)

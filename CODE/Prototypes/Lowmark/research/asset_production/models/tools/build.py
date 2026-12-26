@@ -2,7 +2,7 @@
 #   blender -b --factory-startup -P tools/build.py -- [--ids a,b] [--shots dir] [--set name]
 import bpy, sys, os, json, importlib.util, types, glob, traceback
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE); CON = os.path.join(os.path.dirname(ROOT), 'concepts', 'tools'); sys.dont_write_bytecode = True
-sys.path[:0] = [HERE, os.path.join(ROOT, 'items')]
+sys.path[:0] = [HERE, os.path.join(ROOT, 'items')]; sys.path.append(CON)
 import amk, lowkit
 A = sys.argv[sys.argv.index('--') + 1:]; arg = lambda k, d=None: A[A.index(k) + 1] if k in A else d
 def load(name, fp):
@@ -28,7 +28,7 @@ for e in sel:
         for p in it.parts: by[p['name']] = by.get(p['name'], 0) + sum(max(1, len(f) - 2) for f in p['f'])
         print('BUILT', it.id, a['tris'], a['size'], 'open', a['open_edges'], 'sliver', a['sliver_tris'], by, flush=True)
     except Exception: fail.append(e['id']); traceback.print_exc()
-fp = os.path.join(ROOT, 'audit.json'); D = json.load(open(fp)) if os.path.exists(fp) else {}; D.update({a['id']: a for _, a in res}); json.dump(dict(sorted(D.items())), open(fp, 'w'), indent=1)
+fp = os.path.join(ROOT, 'audit.json'); import store; store.merge(fp, {a['id']: a for _, a in res})
 if arg('--shots'):
     import shots; shots.run([it for it, _ in res], arg('--shots'))
 if arg('--set') and not want:                          # one editable file per set, items side by side

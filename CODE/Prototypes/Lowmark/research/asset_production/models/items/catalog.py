@@ -1,7 +1,15 @@
 # Which concept function builds which game item, plus hand adjustments (TUNE) where the automatic
+from mathutils import Vector
 # reduction is not good enough. Anchors are metres from the grip origin (Blender axes).
 ENTRIES = []; TUNE = {}
 def E(id, name, cat, set, module, fn, **k): ENTRIES.append(dict(id=id, name=name, cat=cat, set=set, module=module, call=lambda m, f=fn: getattr(m, f)(), **k))
+def short_grip(it, d=.015):
+    """Bring the pommel up to the hand: the character thread saw the longer grip graze the wrist."""
+    for p in it.parts: p['v'] = [Vector((v.x, v.y, v.z + d * min(1, max(0, (-.045 - v.z) / .012)))) for v in p['v']]
+def deep_string(it, d=.02):
+    """Bend the limbs a little further back so the resting string clears the wrist (x .15 instead of .13)."""
+    top = max(abs(v.z) for p in it.parts for v in p['v'] if p['node'] == 'string')
+    for p in it.parts: p['v'] = [Vector((v.x + d * (1 if p['node'] == 'string' else min(1.1, abs(v.z) / top) ** 2), v.y, v.z)) for v in p['v']]
 def two_hand_ring(it):
     """One unbroken wrap for both fists, the ring in the gap between them (hands at 0 and -.18), and a blade at least 9.8 cm wide."""
     w = [p for p in it.parts if p['name'] == 'grip_wrap']; z = [v.z for p in w for v in p['v']]; r = max(abs(v.y) for p in w for v in p['v']); m = w[0]['mat']; ring = [v.z for p in it.parts if p['name'] == 'mid_ring' for v in p['v']]
@@ -18,12 +26,13 @@ def two_hand_ring(it):
             for v in p['v']: v.x *= getattr(it, 'blade_k', 1)
 P = dict(set='prototypes', module='prototypes')
 E('skirl_warhammer', 'Skirl Warhammer', 'warhammer', fn='skirl_warhammer', anchors={'grip_L': (0, 0, .18), 'tip': (0, 0, .725)}, **P)
-E('iron_sword', 'Iron Sword', 'sword', fn='iron_sword', anchors={'tip': (0, 0, .776)}, **P)
+E('iron_sword', 'Iron Sword', 'sword', fn='iron_sword', post=short_grip, anchors={'tip': (0, 0, .776)}, **P)
 E('steel_greatsword', 'Steel Greatsword', 'greatsword', fn='steel_greatsword', post=two_hand_ring, anchors={'grip_L': (0, 0, -.18), 'tip': (0, 0, 1.28)}, **P)
-E('timber_bow', 'Timber Bow', 'bow', fn='timber_bow', anchors={'string_top': (.13, 0, .65), 'string_bot': (.13, 0, -.65), 'nock': (.13, 0, 0)}, **P)
+E('timber_bow', 'Timber Bow', 'bow', fn='timber_bow', post=deep_string, anchors={'string_top': (.15, 0, .65), 'string_bot': (.15, 0, -.65), 'nock': (.15, 0, 0)}, **P)
 E('iron_shield', 'Iron Shield', 'shield', fn='iron_shield', post=lambda it: it.shield_back(), **P)
 TUNE['*'] = dict(coils=6)
 TUNE['skirl_warhammer'] = dict(fin_tol=.0036, drop=('butt_short',))
+TUNE['mirewrought_dagger'] = dict(tol=.0040, haft_sides=5, fin_tol=.0055)
 TUNE['iron_shield'] = dict(rivet_sides=4)
 TUNE['timber_bow'] = dict(tol=.0018, coils=5)
 
@@ -41,10 +50,16 @@ def family(f, c):
 def finish_item(it):
     """Anchors measured from the finished mesh, and the arm fittings a shield needs."""
     if it.cat == 'shield': it.shield_back(); return
+    if it.cat in ('sword', 'curved_sword'): short_grip(it)
     top = max((v for p in it.parts for v in p['v']), key=lambda v: v.z); it.empties['tip'] = (0, 0, top.z); g = CATS[it.cat][2]
     if isinstance(g, float): it.empties['grip_L'] = (0, 0, g)
-    if it.cat == 'greatsword': two_hand_ring(it)
+    if it.cat == 'greatsword' and any(p['name'] == 'grip_wrap' for p in it.parts): two_hand_ring(it)
 for c, (nm, mx, g) in CATS.items():
-    for f in METALS: ENTRIES.append(dict(id=f'{f}_{c}', name=f'{f.capitalize()} {nm}', cat=c, set=c, module='families', call=family(f, c), budget=mx, family=f, post=finish_item))
+    for f in METALS:
+        if f'{f}_{c}' in ('iron_sword', 'skirl_warhammer', 'steel_greatsword'): continue      # the approved prototypes are these three
+        ENTRIES.append(dict(id=f'{f}_{c}', name=f'{f.capitalize()} {nm}', cat=c, set=c, module='weapons', call=family(f, c), budget=mx, family=f, post=finish_item))
 TUNE.update({
+ 'stillsilver_battleaxe': dict(tol=.0030, fin_tol=.0052, sides={'swirl': 3}),
 })
+for c in CATS: TUNE.setdefault(f'stillsilver_{c}', {}).update(sides={'swirl': 3}); TUNE.setdefault(f'cinderbrand_{c}', {}).update(fin_tol=.0045)
+for c in CATS: TUNE.setdefault(f'mirewrought_{c}', {}).update(stroke_w=2.4)

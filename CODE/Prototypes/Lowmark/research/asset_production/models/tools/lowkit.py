@@ -3,17 +3,20 @@
 # fewer triangles: curves keep only the points that change the outline, round shapes lose hidden sides,
 # painted-only marks are recorded instead of modelled. TUNE (items/tune.py) adjusts single items by hand.
 import math, re, sys, os
-from mathutils import Vector
+from mathutils import Vector, Matrix
 import amk
 TAU = 2 * math.pi; CUR = None; ITEMS = []; TUNE = {}; SRC = None      # SRC: the concept kit module, for its colours
 GRIP = .0208      # largest wrapped radius the hands close round
 PAINTED = {'flute', 'rust', 'scratch', 'grain', 'dimple', 'verdigris', 'ripple', 'rune', 'mark', 'marks', 'speck', 'fleck', 'glint'}
 
 
+# Pale metals keep their bevels readable: how far the highlight may go toward white, and a light shift for the flats.
+PALE = {'stillsilver': (.60, -.08), 'dawnmetal': (.45, -.10)}
+def blend(a, b, t): return '#%02x%02x%02x' % tuple(round(int(a[i:i + 2], 16) * (1 - t) + int(b[i:i + 2], 16) * t) for i in (1, 3, 5))
 def T(k, d): return CUR.tune.get(k, d)
 def start(name):
     global CUR
-    CUR = amk.Item(name, name.replace('_', ' ').capitalize(), '', 'iron'); CUR.tune = {**TUNE.get('*', {}), **TUNE.get(name, {})}; CUR.ops, CUR.painted, CUR.seen = [], [], []; CUR.name_ = name; ITEMS.append(CUR); return CUR
+    CUR = amk.Item(name, name.replace('_', ' ').capitalize(), '', 'iron'); CUR.tune = {**TUNE.get('*', {}), **TUNE.get(name, {})}; CUR.ops, CUR.painted, CUR.seen, CUR.proxies = [], [], [], {}; CUR.name_ = name; ITEMS.append(CUR); return CUR
 def reset(): pass
 def path(s, n=7, tol=None):
     """Concept path text (cm) to points (m); curves become as few points as the tolerance allows."""
@@ -53,10 +56,12 @@ def mat(m):
     base = m.split('.')[0]; sh = .30 if m.endswith('.edge') else 0; K = SRC
     if base in K.METALS:
         if not CUR.seen: CUR.family = base
-        CUR.seen.append(base); r = K.METALS[base][:4]; return ('dark', (r[0], r[0], r[1], r[2]), 0) if m.endswith('.dark') else ('metal', (r[1], r[2], r[3], r[3]) if sh else r, .10 if sh else 0)
+        CUR.seen.append(base); r = K.METALS[base][:4]; pale = PALE.get(base)
+        if pale: r = (*r[:3], blend(r[2], r[3], pale[0])); return ('dark', (r[0], r[0], r[1], r[2]), 0) if m.endswith('.dark') else ('metal', r, pale[1] + (.08 if sh else 0))
+        return ('dark', (r[0], r[0], r[1], r[2]), 0) if m.endswith('.dark') else ('metal', (r[1], r[2], r[3], r[3]) if sh else r, .10 if sh else 0)
     r = K.RAMPS[base]
     z = 'wood' if base in K.WOODS else 'wrap' if base in ('rawhide', 'brownleather', 'navyleather', 'bonehide', 'reed', 'wool', 'peathide', 'umberleather', 'charwire', 'greyhide', 'ivory', 'string') else 'accent'
-    return z, ((r[0], r[0], r[1], r[2]) if m.endswith('.dark') else (r[1], r[2], r[3], r[3]) if sh else r), .1 if sh else 0
+    return z, ((r[0], r[0], r[1], r[2]) if m.endswith('.dark') else (r[1], r[2], r[3], r[3]) if sh else r), (.1 if sh else 0) + {'glass': -.17, 'glassedge': -.14}.get(base, 0)
 def skip(name): return name in T('drop', ())
 def kw(m, name): z, r, sh = mat(m); return dict(role=z, ramp=r, shift=sh, name=name)
 
@@ -66,7 +71,7 @@ class Proxy:                                       # lets a concept script move 
     def transform(s, M):
         if isinstance(s.o, Plate): s.o.M = M @ s.o.M if s.o.M else M
         else: s.o['v'] = [M @ v for v in s.o['v']]
-amk.Item.objects = property(lambda s: [Proxy(o) for o in s.ops + s.parts])
+amk.Item.objects = property(lambda s: [s.proxies.setdefault(id(o), Proxy(o)) for o in s.ops + s.parts])
 class Plate:
     M = None
     def __init__(s, **k): s.__dict__.update(k); s.holes = []
@@ -112,7 +117,7 @@ def loft(name, rings, m, sharp=32, closed=False, tone=None, sides=None, **_):
     big = max((Vector(p) - Vector(rings[0][0])).length for r in rings for p in r)
     if name == 'rivet':
         a, b = (sum((Vector(p) for p in r), Vector()) / len(r) for r in (rings[0], rings[-1])); w = max((Vector(p) - a).length for p in rings[0]); dome(a + (b - a) * .25, b - a, w * 1.05, (b - a).length * .8, m); return
-    R = thin(rings, sides or T('sides', {}).get(name), min(T('tol', .0022), big * .06)); vt = [tone(p) for r in R for p in r] if tone else None
+    R = thin(rings, sides or T('sides', {}).get(name), min(T('tol', .0022), big * .06) if name != 'ivory' else .0004); vt = [tone(p) for r in R for p in r] if tone else None
     CUR.loft(R, vtone=vt, closed=closed, smooth=max(sharp, 24), node='string' if m == 'string' else '', **kw(m, name)); return CUR.parts[-1]
 
 
@@ -176,7 +181,7 @@ def rivet(x, z, y, m, r=.85, **_):
 def decal(name, outline, m, y, th=.0012, n=7, r=0, **_):
     """Painted marks are listed for the texture stage. Family accents stay as flat colour patches so the zone can be recoloured."""
     base = m.split('.')[0]
-    if base not in T('patches', ('brand', 'seam', 'enamel', 'ember', 'innerlight', 'riverglass', 'bogrust')) or skip(name): CUR.painted.append(name); return
+    if base not in T('patches', ('brand', 'seam', 'enamel', 'ember', 'innerlight', 'riverglass', 'bogrust', 'brass')) or skip(name): CUR.painted.append(name); return
     from mathutils.geometry import delaunay_2d_cdt
     P = close_rdp(path(outline, tol=.003) if isinstance(outline, str) else [Vector(p) for p in outline], .003); k = kw(m, name); a = sum(p.x * q.y - q.x * p.y for p, q in zip(P, P[1:] + P[:1]))
     if a < 0: P = P[::-1]
@@ -184,16 +189,21 @@ def decal(name, outline, m, y, th=.0012, n=7, r=0, **_):
     for s in (-1, 1): CUR.add([(p.x, s * d, p.y) for p in P], [t if s < 0 else t[::-1] for t in tri], closed=False, ao=.3, tone=.08, **k)
 def stroke(name, P, w, m, y, n=12, taper=True, **_):
     base = m.split('.')[0]
-    if name in PAINTED or m.endswith('.dark') or base not in T('patches', ('seam', 'ember', 'innerlight', 'bogrust')) or skip(name): CUR.painted.append(name); return
-    P = [Vector(p) / 100 for p in P]; rows = []; f = y if callable(y) else (lambda t: y)
+    if m.endswith('.dark') or base not in T('patches', ('seam', 'ember', 'innerlight', 'bogrust')) or skip(name): CUR.painted.append(name); return
+    w *= T('stroke_w', 1.35); P = [Vector(p) / 100 for p in P]; rows = []; f = y if callable(y) else (lambda t: y)
     for i in range(25):
         t = i / 24; c = bez(P, t); d = (bez(P, min(1, t + .01)) - bez(P, max(0, t - .01))).normalized(); q = Vector((-d.y, d.x)) * w / 2 * (max(.05, math.sin(math.pi * t) ** .6) if taper else 1); rows.append((c + q, c - q, t))
     ix = keep([(r[0], r[1]) for r in rows], .0022); k = kw(m, name)
     for s in (-1, 1):
         v = [(p.x, s * (f(rows[i][2]) + .0010), p.y) for i in ix for p in rows[i][:2]]; F = [[2 * i, 2 * i + 1, 2 * i + 3, 2 * i + 2] for i in range(len(ix) - 1)]
-        CUR.add(v, F if s > 0 else [q[::-1] for q in F], closed=False, ao=.3, tone=.08, **k)
+        CUR.add(v, F if s < 0 else [q[::-1] for q in F], closed=False, ao=.3, tone=.08, **k)
 def ngon_rivets(name, rings): pass
 def finish(*a, **k): raise NotImplementedError('concept calls finish() directly')
 def tri_count(c): return 0
 def render(*a, **k): pass
 def save(*a, **k): pass
+def fit_z(before, z, kx, kz):
+    """Scale the parts added since `before` about the haft at height z (cm)."""
+    X = Matrix.Translation((0, 0, z / 100)) @ Matrix.Diagonal((kx, kx, kz, 1)) @ Matrix.Translation((0, 0, -z / 100))
+    for o in CUR.objects:
+        if o not in before: o.data.transform(X)

@@ -139,6 +139,13 @@ class Item:
             f.append([of[i], of[j], jf[j], jf[i]]); tn.append(lit); f.append([ob[j], ob[i], jb[i], jb[j]]); tn.append(lit)
             w = list(dict.fromkeys([of[j], of[i], ob[i], ob[j]]))
             if len(w) > 2: f.append(w); tn.append(lit - .06)
+        def fits(h): return all(sum(((a.y > p.y) != (c.y > p.y)) and p.x < (c.x - a.x) * (p.y - a.y) / (c.y - a.y) + a.x for a, c in zip(J, J[1:] + J[:1])) % 2 for p in h) and not any(geometry.intersect_line_line_2d(a, b, c, d) for a, b in zip(h, h[1:] + h[:1]) for c, d in zip(J, J[1:] + J[:1]))
+        for m, h in enumerate(H):                 # an opening stays inside the bevelled border
+            g = sum(h, Vector((0, 0))) / len(h)
+            for _ in range(14):
+                if fits(h): break
+                h = [g + (p - g) * .9 for p in h]
+            H[m] = h
         hf, hb = [], []
         for h in H:
             hf.append([put(p.x, -T(p.x, p.y), p.y) for p in h]); hb.append([put(p.x, T(p.x, p.y), p.y) for p in h]); m = len(h)
@@ -162,7 +169,7 @@ class Item:
     def move(s, d, only=None):
         for p in s.parts:
             if not only or p['name'] in only: s._shift(p, d)
-    def shield_back(s, drop=('hand_grip',), cx=.09, gap=.096, r=.0165, x_strap=.20):
+    def shield_back(s, drop=('hand_grip',), cx=.09, gap=.106, r=.0165, x_strap=.20):
         """Put the shield on the left arm: upright handle at the origin, face in front (-Y), strap round the forearm.
         gap, strap centre and opening come from the character thread's fit test on both bodies (fist reaches .074, forearm 9 to 10 cm thick)."""
         s.parts = [p for p in s.parts if p['name'] not in drop]; back = max(v.y for p in s.parts for v in p['v'] if -.12 - cx < v.x < .34 - cx and abs(v.z) < .10); s.move((cx, -gap - back, 0)); b = -gap - .003
