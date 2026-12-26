@@ -73,6 +73,10 @@ Question: does it belong on the character on Collin's sheets?
 - Rounded, confident, slightly enlarged shapes; clear planes; painted warmth; adult heroic build; grounded, not toy-like,
   not science fiction, not photographic.
 - Checked with the approved head and hair in view, not on a headless body.
+- Compared side by side with the green-tunic pictures (`references/Character/`, on the design PC only). What they set:
+  matte cloth with broad, soft value changes; a few large folds, bunched at the knee and above the boot; thick rolled
+  collar and cuffs; plain surfaces, with trim only at the sleeve and hem; warm brown leather with almost no wear.
+- Her front lock hangs below the jaw and her bun sits low, so helmets and hoods must deal with both.
 
 ### 9. Animation compatibility (F)
 Question: does it hold together in every clip and stress pose, on both bodies?
@@ -177,9 +181,7 @@ Sources: [Dragonwilds worn equipment pictures](https://dragonwilds.runescape.wik
 [RS3 Player Avatar Refresh](https://runescape.wiki/w/Player_Avatar_Refresh), and the equipped pictures on the RuneScape Wiki.
 
 Limits: one search for the artists' own portfolios found nothing for Dragonwilds, so no wireframes or turnarounds by its
-artists were seen. I did not find in-game pictures of armor redrawn for the RS3 refresh itself. I also have not found the
-green-tunic character pictures as files; until I do, judgment 8 uses the two characters on Collin's 28 sheets and the
-body pictures in `DESIGNS/Character Design/Player Characters/V4`.
+artists were seen. I did not find in-game pictures of armor redrawn for the RS3 refresh itself.
 
 ## Shortcuts I will look for
 
@@ -191,3 +193,14 @@ body pictures in `DESIGNS/Character Design/Player Characters/V4`.
 - Good-looking pictures from one angle, one light or one body.
 - "Within budget" offered as the reason for a missing shape.
 - Problems listed as known and then left in.
+
+## Added after reading the Steel brief, before any revised model
+
+These are open questions about `../briefs/01_STEEL.md`. I will settle them on the models.
+
+| Change in the brief | First view | What would make me reject it |
+|---|---|---|
+| Painted chevron in a diamond replaces the chest spiral | Sound. Both shapes belong to Steel, and the sheet's mark is a drawing error | It reads as a rank badge or an app icon, or it competes with the large chest V |
+| Shoulder cap's inner peak lowered 3 cm | Reasonable for movement, but the raised peak gives the sheet its shoulder line | In black, front or back, the peak no longer breaks the line from neck to shoulder |
+| Rear center plate shortened 8 cm, mail flap behind | The least certain. The long tail plate is the strongest shape on the back | The tail looks stubby or the mail flap reads as a gap. I want the full-length version rendered beside it, standing and crouched |
+| "A pale raised rim on every plate" as a must-survive point | I disagree with "every". The green-tunic pictures and the standard's two-thirds-quiet rule both call for restraint | Equal-width bright borders on every plate. Vary the width, and let small plates end in a plain bevel |
