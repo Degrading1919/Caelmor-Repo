@@ -4,6 +4,16 @@ METHOD2 painting for the benchmark sets. 26 December 2026. **Steel, all five pie
 
 Pictures: [man](../review/steel_r3_male.jpg) and [woman](../review/steel_r3_female.jpg) (paint only, Landing, storm, close views; made with the reviewer's `lit.mjs`, reflection without sun), [casting at 3.84 s and 2.4 s](../review/steel_r3_cast.jpg) (man above, woman below), [the final body armor in motion](../review/steel_r4_motion.jpg), [cheap fallback](../review/steel_r2_fallback.jpg).
 
+## Stillwater Serpent: answers to the fitted review (1090727)
+
+[Pictures](../review/serpent_r6_folds.jpg).
+
+- **Dark cloth**: `folds()` paints a few broad folds measured from the model's own joints: elbow, armpit, behind the knee and where the trousers enter the boots. They start in the crook, cross each other unevenly and fade toward the outside. The cloth stays nearly black.
+- **Dark smudges beside the hood**: baked shadow on the neck folds and scale roots, seen once the mantle moves. It is now nearly removed from the whole mantle; the painted darker root of each scale stays.
+- **Model, not paint** (also on the unpainted model, run at .36 s): on the woman, corners of a lower layer come through the upper scale on her right shoulder, besides the known undershirt corner on the left; a much smaller sliver shows on the man's left shoulder.
+- **Shimmer** repeated with this paint: .70 to .99 gray levels over the whole figure (Steel .74 to .88), reed straps 3.1 to 6.0; the same as on the drafts.
+- **Woman's torso**: this paint is on 60c1d1c and moves to the next approved model.
+
 ## Stillwater Serpent: complete set, checked in movement
 
 Pictures: [man](../review/serpent_r5_male.jpg), [woman](../review/serpent_r5_female.jpg), [in movement](../review/serpent_r5_motion.jpg) (man left, woman right). Torsos on 60c1d1c; all ten pieces match their approved models (`verify.py`).

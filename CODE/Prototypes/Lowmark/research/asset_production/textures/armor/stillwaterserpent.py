@@ -23,10 +23,33 @@ def curve(x, y, n=60, period=None, top=False):
 def edges(s, p):
     """The modeler's edge colors: pale belly skin, and the soft teal of inner edges."""
     k = s.K[p.i]; r = k[:, 0] / k[:, 1].clip(1e-5); return (r > .60) & (k[:, 0] > .03), (r > .30) & (r <= .60) & (k[:, 1] > .14)
+JOINT = dict(male=dict(shoulder=(.170, .077, 1.372), elbow=(.302, .053, 1.115), wrist=(.387, -.004, .937), hip=(.090, .023, .899), knee=(.130, .033, .501), ankle=(.172, .050, .094)),
+             female=dict(shoulder=(.134, .075, 1.321), elbow=(.248, .057, 1.103), wrist=(.330, .010, .954), hip=(.088, .018, .926), knee=(.128, .033, .514), ankle=(.171, .065, .091)))      # the reviewed models' own joints, left side, height up
+def folds(p, body, top, mid, low, inner, sets, side):
+    """Broad soft cloth folds round a bent joint, painted by hand rules: they bunch up in the crook, fan out and fade toward the outside of the limb. inner: the side the joint closes on.
+    sets: (height along the limb from the joint, how far it swings away on the outer side, strength, half width, how far round it reaches, turn)."""
+    J = JOINT[body]; J = dict(J, shoulder2=J['shoulder'], shoulder=np.array(J['shoulder']) + (np.array(J['shoulder']) - J['elbow']) * (mid == 'shoulder2')); flip = np.array([side, 1, 1.]); A, B, C = (np.array(J[k]) * flip for k in (top, mid, low)); q = p.P - B; a1, a2 = (B - A) / np.linalg.norm(B - A), (C - B) / np.linalg.norm(C - B); ax = a1 + a2; ax /= np.linalg.norm(ax)
+    t = np.where((q @ ax) < 0, q @ a1, q @ a2); e = np.array(inner, float) * flip; e -= ax * (e @ ax); e /= np.linalg.norm(e); f = np.cross(ax, e) * side; r = q - (q @ ax)[:, None] * ax; ph = np.arctan2(r @ f, r @ e); v = np.zeros(len(p.i), F)
+    for n, (at, swing, amt, w, reach, turn) in enumerate(sets):
+        a = np.angle(np.exp(1j * (ph - turn))); x = t - at - swing * (1 - np.cos(a)) - .016 * np.sin(a) * np.sign(turn) - .007 * np.sin(2.3 * a + n * 1.7) - .004 * noise(p.P / .045, 90 + n); k = amt * step(reach, reach * .45, np.abs(a)) * (.82 + .3 * noise(p.P / .07, 120 + n)); wide = w * (1 + .5 * np.abs(a) / reach)
+        v = v + k * (.15 * gauss(x + 1.25 * wide, wide) - .20 * gauss(x, .62 * wide))      # a lit roll with a soft dark valley under it
+    return v
+ARM = ((-.060, -.060, 1.1, .0125, 1.5, .7), (-.024, -.030, 1.6, .0115, 1.7, -.6), (.006, .012, 1.6, .0100, 1.8, .5), (.036, .045, 1.2, .0115, 1.5, -.5))
+PIT = ((.060, .085, 1.5, .0140, 1.5, .8), (.105, .100, 1.3, .0150, 1.6, -.7), (.160, .080, .9, .0160, 1.3, .4))
+KNEE = ((-.140, -.110, .8, .0170, 1.2, .8), (-.088, -.085, 1., .0150, 1.3, -.8), (-.050, -.050, 1.2, .0130, 1.3, .7), (-.018, .020, 1.2, .0115, 1.5, -.5))
+BOOT_TOP = ((.018, -.030, 1.5, .0095, 1.5, 2.3), (-.004, -.035, 1.4, .0105, 1.5, -2.4), (-.045, .060, .9, .0140, 1.2, 2.9))      # the boot's rim sits just under the knee
+def dark(p, body, slot):
+    """The nearly black cloth: broad folds where the arm and leg bend, gather under the arm and tuck into the boots."""
+    v, pal, r, m = cloth(p, CHARCOAL); x = p.P[:, 0]
+    for side in (1, -1):
+        on = step(.0, .02, x * side)
+        if slot == 'torso': on = step(JOINT[body]['shoulder'][0] - .03, JOINT[body]['shoulder'][0] + .01, x * side); v = v + on * (folds(p, body, 'shoulder', 'elbow', 'wrist', (0, -1, 0), ARM, side) + folds(p, body, 'shoulder', 'shoulder2', 'elbow', (-1, 0, 0), PIT, side))
+        else: v = v + on * (folds(p, body, 'hip', 'knee', 'ankle', (0, 1, 0), KNEE, side) + folds(p, body, 'hip', 'knee', 'ankle', (0, 1, 0), BOOT_TOP, side))
+    return v, pal, r, m
 def panel(s, i, line, streak=.5, base=0., tip=None, lean=.25, grow=1., scale=None):
     """One modeled scale or panel: darker at the root, lighter toward its tip, one long soft streak, faint growth lines that follow its edge. No small scales on it, unless scale asks for one patch.
     The tip is where the modeled edge is, so every scale on the mantle and skirt gets its own direction."""
-    p = Plate(s, [i], line, (0, -1, 0), 'round'); soft(p, .45); base = base - .045; pale, soft_ = edges(s, p); on = pale | soft_; n = p.N.mean(0); c0 = p.P.mean(0); a = np.array(tip, F) if tip is not None or not on.any() else p.P[on].mean(0) - c0
+    p = Plate(s, [i], line, (0, -1, 0), 'round'); soft(p, .45 if s.slot != 'torso' else .82); base = base - .045; pale, soft_ = edges(s, p); on = pale | soft_; n = p.N.mean(0); c0 = p.P.mean(0); a = np.array(tip, F) if tip is not None or not on.any() else p.P[on].mean(0) - c0
     if tip is None and not on.any(): a = np.array([0, 0, -1.], F)
     n = n / max(np.linalg.norm(n), 1e-6); a = a - n * (a @ n) * (np.linalg.norm(p.N.mean(0)) > .5); a /= np.linalg.norm(a); c = np.cross(n, a); c /= max(np.linalg.norm(c), 1e-6); q = p.P - c0; t = q @ a; lo, hi = np.percentile(t, (1, 99)); L = hi - lo; t = (t - lo) / L; x = q @ c; x = x - np.median(x); b = x / np.percentile(np.abs(x), 98); p.t = t.clip(0, 1)
     D = near(p.P, p.P[on], 20) if on.any() else np.full(len(p.i), 1., F); st = gauss(b + .22 - lean * (t - .5), .20) * step(.12, .40, t) * step(.95, .62, t) * step(.004, .014, D); fc, show = scale(p, t * L, x, D) if scale else (None, 0.)
@@ -89,16 +112,16 @@ def plates(s):
             for i in (12, 14, 16): yield strap(s, arm, i + k)
     elif s.slot == 'legs':
         Q = Line(s.P, np.array([0, 0, -1.])); Q.m = np.array([0, .01, 0])
-        for i in (0, 1, 2, 7, 8, 25, 26): p = Plate(s, [i], limb(s.P[s.C == i]) if i in (25, 26, 1, 2) else Q, (0, -1, 0), 'round'); soft(p, .72); yield p, [(None, cloth(p, CHARCOAL), [])]
+        for i in (0, 1, 2, 7, 8, 25, 26): p = Plate(s, [i], limb(s.P[s.C == i]) if i in (25, 26, 1, 2) else Q, (0, -1, 0), 'round'); soft(p, .72); yield p, [(None, dark(p, s.body, s.slot), [])]
         for i in (3, 6): p = Plate(s, [i], Q, (0, -1, 0), 'round'); c = leather(p, BROWN, True, .58); yield p, [(None, c, [])]
         for i in (4, 5): p = Plate(s, [i], Q, (0, -1, 0), 'round'); yield p, [(None, steel(p, base=.08), [])]
         for i in range(9, 21): yield panel(s, i, Q, {9: .2, 12: .2, 11: .4, 14: .4, 10: .7, 13: .7, 15: .5, 16: .5, 17: .6, 18: .6, 19: .7, 20: .7}[i], base=-.08 if i in (9, 12) else -.02)
         for i in range(21, 25): yield strap(s, Q, i, True)
     elif s.slot == 'torso':
         Q = Line(s.P, np.array([0, 0, -1.])); Q.m = np.array([0, .0, 0]); fr, bk = (0, -1, 0), (0, 1, 0); o = s.C.max() - 32      # the man has one more part, an undershirt front, before the others
-        for i in range(o + 1): p = Plate(s, [i], Q, fr, 'round'); soft(p, .72); yield p, [(None, cloth(p, CHARCOAL), [])]
+        for i in range(o + 1): p = Plate(s, [i], Q, fr, 'round'); soft(p, .72); yield p, [(None, dark(p, s.body, s.slot), [])]
         yield sash(s, 1 + o, fr, True); yield sash(s, 4 + o, bk, True); yield sash(s, 2 + o, fr, streak=.7, scales_=True); yield sash(s, 3 + o, fr, streak=.3, base=-.03); yield sash(s, 5 + o, bk if s.P[s.C == 5 + o][:, 1].mean() > .02 else fr, streak=.5)
-        for i in (6, 27, 28, 29, 30, 7): p = Plate(s, [i + o], Q, fr, 'round'); v, pal, r, m = serpent(p, base=-.09 if i == 7 else -.02, grad=.08); f = noise(P3(p.u / .16, p.v / .010, i), 21); v = v + (.05 * f if i != 7 else 0.) + .06 * gauss(p.d, .003); yield p, [(None, (v, pal, r + .05, m), [])]
+        for i in (6, 27, 28, 29, 30, 7): p = Plate(s, [i + o], Q, fr, 'round'); soft(p, .85); v, pal, r, m = serpent(p, base=-.09 if i == 7 else -.02, grad=.08); f = noise(P3(p.u / .16, p.v / .010, i), 21); v = v + (.05 * f if i != 7 else 0.) + .06 * gauss(p.d, .003); yield p, [(None, (v, pal, r + .05, m), [])]
         for i in range(8, 27): yield panel(s, i + o, Q, {12: .6, 26: .5}.get(i, .22 if i > 17 else .32), base=-.05 if 17 < i < 26 else 0., grow=.8)
         p = Plate(s, [31 + o], Q, fr, 'round'); yield p, [(None, steel(p, base=.12), [])]
         p = Plate(s, [32 + o], Q, fr, 'round'); q = p.P - p.P.mean(0); h = q[:, 2] / np.abs(q[:, 2]).max(); x = q[:, 0] / np.abs(q[:, 0]).max(); yield p, [(None, flat(p, .60 - .20 * h + .10 * x + .42 * gauss(np.hypot(x + .35, h - .45), .28) + .10 * gauss(np.hypot(x - .3, h + .5), .35), GLASS, .28), [])]
