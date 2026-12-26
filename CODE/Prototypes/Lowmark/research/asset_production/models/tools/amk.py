@@ -89,7 +89,7 @@ class Item:
             rings.append([(x + rr * oval * math.cos(a), rr * math.sin(a), z + e * tilt * math.cos(a)) for a in [(j + .5) / n * 2 * math.pi for j in range(n)]]); vt += [-.24 if g else .08] * n
         return s.loft(rings, role, vtone=vt, smooth=80, **k)
 
-    def blade(s, secs, role='metal', kind='hex', bev=.3, tone_edge=.22, **k):
+    def blade(s, secs, role='metal', kind='hex', bev=.3, tone_edge=.34, **k):
         """Straight blade along Z. secs: (z, x left, x right, half thickness); the last may be a tip (z, x).
         kind: 'dia' ridge down the middle, 'hex' flat face with two ground bevels, 'ridge' both."""
         rings, m = [], {'dia': 4, 'hex': 6, 'ridge': 8}[kind]
@@ -102,7 +102,7 @@ class Item:
         tn = [lit[i] for _ in rings[1:] for i in range(m)] + [0, 0]; nf = (len(rings) - 1) * m + (len(rings[0]) > 2) + (len(rings[-1]) > 2); k.setdefault('smooth', 20)
         return s.loft(rings, role, tone=tn[:nf], **k)
 
-    def plate(s, pts, t, role='metal', bev=.01, rim=0., holes=(), y=0., tone_edge=.2, tone=0., at=None, **k):
+    def plate(s, pts, t, role='metal', bev=.01, rim=0., holes=(), y=0., tone_edge=.34, tone=0., at=None, **k):
         """A flat authored outline in XZ with a bevelled border and real holes.
         pts: (x, z[, bevel width, rim half thickness]) where the extras describe the edge leaving that point;
         rim 0 is a cutting edge. t: half thickness, number or f(x, z). at: maps (x, y, z) to space."""
@@ -135,7 +135,7 @@ class Item:
             h = max(T(J[i].x, J[i].y), r); jf.append(put(J[i].x, -h, J[i].y)); jb.append(put(J[i].x, h, J[i].y))
         r_edge = lambda i: q[i][3]
         for i in range(n):
-            j = (i + 1) % n; lit = (tone_edge if r_edge(i) == 0 else tone_edge * .45) + tone - .10 * nrm(i).dot(L)
+            j = (i + 1) % n; lit = (tone_edge if r_edge(i) == 0 else tone_edge * .42) + tone - .10 * nrm(i).dot(L)
             f.append([of[i], of[j], jf[j], jf[i]]); tn.append(lit); f.append([ob[j], ob[i], jb[i], jb[j]]); tn.append(lit)
             w = list(dict.fromkeys([of[j], of[i], ob[i], ob[j]]))
             if len(w) > 2: f.append(w); tn.append(lit - .06)
@@ -207,7 +207,7 @@ class Item:
                             w = q.dot(nn); tot += w; h = tree.ray_cast(o, q, reach)
                             if h[0] is not None: hit += w * (1 - h[3] / reach * .6)
                         cache[kk] = hit / tot
-                    m = Vector((nn.x, -abs(nn.y), nn.z)); v = .34 + sh + t0 + me.attributes['v'].data[vi].value + .26 * m.dot(key) + .10 * ((co.z - lo) / max(1e-6, hi - lo) - .5) - .42 * ka * max(0, cache[kk] - .12)
+                    m = Vector((nn.x, -abs(nn.y) * (.5 if zr in ('metal', 'accent') else 1), nn.z)); m.normalize(); v = .27 + sh + t0 + me.attributes['v'].data[vi].value + .40 * m.dot(key) + .10 * ((co.z - lo) / max(1e-6, hi - lo) - .5) - .42 * ka * max(0, cache[kk] - .12)
                     col.data[li].color = (*ramp(rp, v), 1); part.data[vi].value = ROLES.index(zr)
             for nme in 'tvra': me.attributes.remove(me.attributes[nme])
             me.color_attributes.active_color = me.color_attributes['Col']; ob = bpy.data.objects.new(s.id + (('__' + node) if node else ''), me); coll.objects.link(ob); out.append(ob)

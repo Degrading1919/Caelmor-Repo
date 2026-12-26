@@ -50,13 +50,13 @@ def close_rdp(P, tol):
 
 def mat(m):
     """Concept material name to (zone, ramp, light shift)."""
-    base = m.split('.')[0]; sh = .20 if m.endswith('.edge') else 0; K = SRC
+    base = m.split('.')[0]; sh = .30 if m.endswith('.edge') else 0; K = SRC
     if base in K.METALS:
         if not CUR.seen: CUR.family = base
-        CUR.seen.append(base); r = K.METALS[base][:4]; return ('dark', (r[0], r[0], r[1], r[2]), 0) if m.endswith('.dark') else ('metal', r, sh)
+        CUR.seen.append(base); r = K.METALS[base][:4]; return ('dark', (r[0], r[0], r[1], r[2]), 0) if m.endswith('.dark') else ('metal', (r[1], r[2], r[3], r[3]) if sh else r, .10 if sh else 0)
     r = K.RAMPS[base]
     z = 'wood' if base in K.WOODS else 'wrap' if base in ('rawhide', 'brownleather', 'navyleather', 'bonehide', 'reed', 'wool', 'peathide', 'umberleather', 'charwire', 'greyhide', 'ivory', 'string') else 'accent'
-    return z, ((r[0], r[0], r[1], r[2]) if m.endswith('.dark') else r), sh
+    return z, ((r[0], r[0], r[1], r[2]) if m.endswith('.dark') else (r[1], r[2], r[3], r[3]) if sh else r), .1 if sh else 0
 def skip(name): return name in T('drop', ())
 def kw(m, name): z, r, sh = mat(m); return dict(role=z, ramp=r, shift=sh, name=name)
 
@@ -127,7 +127,7 @@ def fin(name, P, up, dn, th, m, k=.45, n=12, ridge=False, e=.0010, cm=True, **_)
         if i == 32 and u + w < .006: rings.append([(c.x, 0, c.y)]); continue
         S = [(u, 0), (0, -y), (-w, 0), (0, y)] if dia else [(u, 0), (u * k, -y), (-w * k, -y), (-w, 0), (-w * k, y), (u * k, y)]
         rings.append([(c.x + q.x * a, b, c.y + q.y * a) for a, b in S])
-    ns = 4 if dia else 6; lit = [.06, .02, .02, .06] if dia else [.18, 0, .12, .12, 0, .18]; o = kw(m, name)
+    ns = 4 if dia else 6; lit = [.16, -.02, -.02, .16] if dia else [.30, 0, .16, .16, 0, .30]; o = kw(m, name)
     f = [lit[j] for _ in rings[1:] for j in range(ns)] + [0] * ((len(rings[0]) > 2) + (len(rings[-1]) > 2)); CUR.loft(rings, tone=f, smooth=22, **o)
 
 
@@ -154,11 +154,9 @@ def haft(z0, z1, r, wood, bend=0., twist=0., knots=0, taper=.0, straight=(-14, 1
         for j in range(S): a = (j + .5) / S * TAU + twist * free * (z - s1) * .30; rings.append((cx(z) + R * 1.08 * k * math.cos(a), R * .96 * k * math.sin(a), z / 100)); vt.append(.10 * math.sin(a * 2) if twist else 0)
     CUR.loft([rings[i:i + S] for i in range(0, len(rings), S)], smooth=50 if S < 8 else 40, vtone=vt, **kw(wood, 'haft')); return cx
 def wrap(z0, z1, r, m, pitch=2.2, bulge=.28, style='strap', x=0, **_):
-    if z1 - z0 < 6 and T('plain_bands', True):              # a short binding: one bulged band, turns painted later
-        q = kw(m, 'binding'); r2 = (r + bulge) / 100 * 1.12; CUR.tube([(x / 100, z / 100) for z in (z0, z0 + .25 * (z1 - z0), z1 - .25 * (z1 - z0), z1)], [r2 * .95, r2, r2, r2 * .95], n=6, smooth=60, vtone=[-.15] * 6 + [.08] * 12 + [-.15] * 6, **q); return
-    n = max(1, min(T('coils', 7), round((z1 - z0) / pitch))); S = T('wrap_sides', 6); R = min((r + bulge * .9) / 100, GRIP / 1.09 if z1 - z0 > 6 and abs(z0 + z1) < 50 and not x else 9); q = kw(m, 'grip_wrap'); q.pop('name')
-    if n < 2: CUR.tube([(x / 100, z0 / 100), (x / 100, z1 / 100)], [R, R], n=S, smooth=60, **{**q, 'name': 'grip_wrap'}); return
-    CUR.wrap(z0 / 100, z1 / 100, R, n, S, tilt=.004 if style == 'cord' else .007, puff=1.09 if style == 'cord' else 1.06, oval=1.06, x=x / 100, ramp=q['ramp'], role=q['role'], shift=q['shift'], name='grip_wrap')
+    q = kw(m, 'grip_wrap'); grip = z1 - z0 > 6; R = min((r + bulge * .9) / 100, GRIP / 1.05) if grip and abs(z0 + z1) < 60 and not x else (r + bulge) / 100 * 1.08; e = min(.6, (z1 - z0) * .2); q['name'] = 'grip_wrap' if grip else 'binding'
+    zs = (z0, z0 + e, z1 - e, z1) if grip else (z0, z1); k = (.93, 1, 1, .93) if grip else (1, 1); S = 8 if grip and T('round_grip', False) else 6
+    CUR.tube([(x / 100, z / 100) for z in zs], [(R * f * 1.05, R * f) for f in k], n=S, smooth=62, cap=(True, True) if not grip else (False, False), vtone=[(-.16 if i in (0, len(zs) - 1) else .03) for i in range(len(zs)) for _ in range(S)] if grip else None, **q)
 def cord(A, B, m, r=.32, sag=0., **_):
     if skip('lacing'): return
     a, b = Vector(A) / 100, Vector(B) / 100; d = (b - a).normalized(); out = Vector((0, math.copysign(1, a.y + b.y), 0)); w = d.cross(out).normalized(); h = r / 100 * 1.25; e = (b - a) * .06

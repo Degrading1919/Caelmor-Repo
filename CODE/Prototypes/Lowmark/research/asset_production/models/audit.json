@@ -37,12 +37,12 @@
   "name": "Iron Sword",
   "category": "sword",
   "family": "iron",
-  "tris": 476,
+  "tris": 360,
   "budget": 1000,
-  "gpu_verts": 660,
+  "gpu_verts": 590,
   "zones": 3,
   "draw_calls": 1,
-  "open_edges": 0,
+  "open_edges": 12,
   "sliver_tris": 0,
   "size": [
    0.178,
@@ -71,19 +71,19 @@
   ],
   "set": "prototypes",
   "concept": "",
-  "glb_bytes": 28272
+  "glb_bytes": 25056
  },
  "skirl_warhammer": {
   "id": "skirl_warhammer",
   "name": "Skirl Warhammer",
   "category": "warhammer",
   "family": "skirl",
-  "tris": 784,
+  "tris": 662,
   "budget": 1000,
-  "gpu_verts": 1074,
+  "gpu_verts": 988,
   "zones": 3,
   "draw_calls": 1,
-  "open_edges": 0,
+  "open_edges": 12,
   "sliver_tris": 0,
   "size": [
    0.49,
@@ -113,23 +113,24 @@
    ]
   },
   "painted_later": [
+   "butt_short",
    "flute"
   ],
   "set": "prototypes",
   "concept": "",
-  "glb_bytes": 45252
+  "glb_bytes": 41456
  },
  "steel_greatsword": {
   "id": "steel_greatsword",
   "name": "Steel Greatsword",
   "category": "greatsword",
   "family": "steel",
-  "tris": 526,
+  "tris": 338,
   "budget": 1000,
-  "gpu_verts": 670,
+  "gpu_verts": 567,
   "zones": 4,
   "draw_calls": 1,
-  "open_edges": 0,
+  "open_edges": 12,
   "sliver_tris": 0,
   "size": [
    0.352,
@@ -161,33 +162,33 @@
   "painted_later": [],
   "set": "prototypes",
   "concept": "",
-  "glb_bytes": 29196
+  "glb_bytes": 24252
  },
  "timber_bow": {
   "id": "timber_bow",
   "name": "Timber Bow",
   "category": "bow",
   "family": "iron",
-  "tris": 640,
+  "tris": 452,
   "budget": 1000,
-  "gpu_verts": 626,
+  "gpu_verts": 524,
   "zones": 3,
   "draw_calls": 2,
-  "open_edges": 0,
+  "open_edges": 12,
   "sliver_tris": 0,
   "size": [
    0.198,
-   0.053,
+   0.051,
    1.33
   ],
   "min": [
    -0.022,
-   -0.026,
+   -0.025,
    -0.665
   ],
   "max": [
    0.176,
-   0.026,
+   0.025,
    0.665
   ],
   "anchors": {
@@ -210,6 +211,6 @@
   "painted_later": [],
   "set": "prototypes",
   "concept": "",
-  "glb_bytes": 29216
+  "glb_bytes": 24416
  }
 }
