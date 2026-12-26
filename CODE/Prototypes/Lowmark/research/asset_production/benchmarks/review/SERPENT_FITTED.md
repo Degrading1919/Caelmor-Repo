@@ -46,3 +46,5 @@ I checked the shoulder on the unpainted model and the paint on the older torso, 
 ## Last look (5de92d1)
 
 **The finished set passes on both bodies and is ready for Collin.** The woman's paint is on the final model, 033cd29. I looked at paint and shape together in 12 views of the body that changed: idle, walk, run, bow and casting. Both shoulders stay whole and the paint sits where it should. The man's torso and the other pieces have not changed since dbb0578. For Collin to judge: the three differences from the sheet listed above.
+
+**Color compared with the sheet.** The movement thread asked whether I agree that ours is brighter, more teal and less glossy, with paler trim. I do. Rough median colors: hide about 47, 81, 84 in ours in neutral light and 42, 62, 66 on the sheet; trim 140, 156, 128 against 136, 143, 122. The brief chose the standard's brighter color so the set reads at a distance. If Collin prefers the sheet, I recommend a darker, grayer hide with one crisp highlight per panel. That is a paint change only.
