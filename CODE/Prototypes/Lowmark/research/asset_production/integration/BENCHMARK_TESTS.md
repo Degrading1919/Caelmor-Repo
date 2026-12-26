@@ -34,6 +34,15 @@ A flagged item is a place to look, not a verdict. Every problem is then labelled
 There is no clip for crouch, kneel, an overhead hold, lunge or head turns. Those are hand-set stills and every
 picture says STRESS POSE. Hit reaction and defeat are real clips; the hit is laid over the idle, as in the game.
 
+## Steel, fifth build (commit 079a7af): shoulder plates all on the upper arm
+
+Movement test rerun on the committed files, 26 December. **The shoulder plates stay stacked on both bodies**, in every movement viewed (cast, chop,
+bow, slashes, hit, run, walk, fall, crossbow, overhead). No plate stretches; skin shows in 1 movement on the male (3 points), none on the female.
+What it costs: the cap now sinks into the chest plate and collar more often, with a clean edge that reads as overlap (geometry, acceptable);
+from behind, the cap's inner edge lifts off the collar in walk and run (geometry, minor); more mail shows at the front of the shoulder.
+Also seen, and already there in the build before: the mail breaks raggedly over the edge of the backplate at the armhole when the arm
+goes forward in the run, worse on the female (geometry: mail too close to the plate's edge).
+
 ## Steel, fourth build (commit ce74fa1): woman's neck closed
 
 Movement test rerun on the committed files, 26 December. Her chin speck with the head back is gone. No plate stretches; skin counts as before.

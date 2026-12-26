@@ -66,8 +66,11 @@ lets the neck through, most on the female's left side with that arm raised. A cl
 lower rim clear of the collar through a 60 degree turn and a 40 degree nod. Hoods: weight the lower
 drape to neck and chest rather than hanging the whole hood from the head, or it cuts the collar.
 
-**Shoulders.** Steel's three layers: top plate on the shoulder bone, lower two on the upper arm, each
-overlapping the next by at least 4 cm. Nothing rigid on the upper arm may reach inward past the shoulder
+**Shoulders.** Where shoulder plates overlap, the cap and every plate under it follow the upper arm, each
+overlapping the next by at least 4 cm. (Changed 26 December after testing Steel 079a7af: with the cap on the
+shoulder bone, the second plate cuts up through it when the arm swings forward.) The cost is more bare mail at
+the front of the shoulder, and the cap's inner edge lifts off the collar in walk and run, so finish that edge
+and the mail beneath it. Nothing rigid on the upper arm may reach inward past the shoulder
 joint by more than about 3 cm, or it drives into the neck overhead. Serpent's leaves: each leaf rigid and on
 a single bone, inner row chest, middle row shoulder, outer row upper arm, on a flexible under-mantle.
 Echohewn: horns rigid on the shoulder bones; mantle cloth needs loops every 3 cm from neck to hem over
