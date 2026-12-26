@@ -168,7 +168,10 @@ def plates(s):
             if i in (3, 6): c = (c[0] + .10 * gauss(p.d, .0030) * step(.55, .8, np.abs(p.b)) * step(.75, .55, p.t), *c[1:])      # worn light edge round the arm openings
             if i == 3: c = chevron(p, c, .080 if s.body == 'male' else .070, 1.375 if s.body == 'male' else 1.325)
             yield p, [(None, c, A[n])]
-        for i, n, f in ((2, 'band_f', F_), (5, 'band_b', B_)): p = Plate(s, [i], BODY, f, n); yield p, [(None, cloth(p, folds=.55), A[n])]
+        for i, n, f in ((2, 'band_f', F_), (5, 'band_b', B_)): 
+            p = Plate(s, [i], BODY, f, n)
+            if i == 5: p.ao = p.ao.clip(.85); p.al = p.al.clip(.80)      # tucked inside the waist plate at rest, open when the chest leans forward
+            c = cloth(p, folds=.55); yield p, [(None, (c[0] + (.05 if i == 5 else 0.), *c[1:]), A[n])]
         for k, e, sx in ((0, 'l', 1), (1, 'r', -1)):
             p, c = St(7 + k, BODY, 'side_' + e, (sx, 0, 0), rim=.7, grad=.12); yield p, [(None, c, A['side_' + e])]
             for i in (9, 13): p = Plate(s, [i + k], BODY, (sx, 0, 0), 'strap'); yield p, [(None, leather(p, BELT, False), A['strap'])]

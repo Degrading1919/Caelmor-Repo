@@ -1,8 +1,13 @@
 # Benchmark armor textures
 
-METHOD2 painting for the benchmark sets. 26 December 2026. **Steel, all five pieces on both bodies, third version, ready for the last check of four small fixes. Helmet and boots passed texture review 2.** Built on the models of commit 079a7af. Not in the live game. The final texture standard is Collin's to approve.
+METHOD2 painting for the benchmark sets. 26 December 2026. **Steel, all five pieces on both bodies, every paint point from the reviews answered; only the final body armor awaits its last check.** The body armor is built on the model of commit 4c12726, the other pieces on 079a7af. Not in the live game. The final texture standard is Collin's to approve.
 
-Pictures: [man](../review/steel_r3_male.jpg) and [woman](../review/steel_r3_female.jpg) (paint only, Landing, storm, close views; made with the reviewer's `lit.mjs`, reflection without sun), [casting at 3.84 s and 2.4 s](../review/steel_r3_cast.jpg) (man above, woman below), [cheap fallback](../review/steel_r2_fallback.jpg).
+Pictures: [man](../review/steel_r3_male.jpg) and [woman](../review/steel_r3_female.jpg) (paint only, Landing, storm, close views; made with the reviewer's `lit.mjs`, reflection without sun), [casting at 3.84 s and 2.4 s](../review/steel_r3_cast.jpg) (man above, woman below), [the final body armor in motion](../review/steel_r4_motion.jpg), [cheap fallback](../review/steel_r2_fallback.jpg).
+
+## Final body armor
+
+- Mail on top of the shoulders now shows its links when the arms swing. Faces hidden in the rest pose used to get almost no texture space; `KEEP` in `../tools/prep.py` now exempts parts that show in motion. Knees, hips and elbows were checked in motion and needed no change.
+- The navy back band is painted all the way down inside the waist plate and lifted, so it reads as navy from behind in the run.
 
 ## Answers to texture review 2
 
@@ -40,7 +45,7 @@ Optional points done: softer marks where shin and calf join, more dark in boot o
 | Piece | Map | Detail, px per cm (male / female) | GPU vertices, before to after (male / female) |
 |---|---|---|---|
 | Helmet | 512 | 6.3 / 5.9 | 2,029 to 2,707 / 2,007 to 2,754 |
-| Body armor | 1024 | 4.2 / 5.0 | 3,952 to 5,449 / 3,995 to 5,583 |
+| Body armor | 1024 | 3.8 / 4.5 | 3,956 to 5,816 / 3,995 to 6,166 |
 | Hands | 512 | 3.8 / 4.1 | 1,970 to 3,698 / 1,994 to 3,526 |
 | Legs | 1024 | 3.4 | 4,741 to 6,227 / 4,707 to 6,235 |
 | Boots | 512 | 3.5 / 3.7 | 2,457 to 4,200 / 2,432 to 4,126 |
