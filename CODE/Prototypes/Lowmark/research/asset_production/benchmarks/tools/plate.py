@@ -34,10 +34,10 @@ class Hull:
         return s.frame((s.w(h) + o) * math.copysign(abs(x) ** q, x), d * math.copysign(abs(y) ** q, y), h)
 
 def plate(it, S, a0, a1, top, bot, cols=(.25, .5, .75), rows=(.33, .67), off=0., rim='tblr', rw=.009, rise=.0028, bev=.0024, th=.0055, lip=.018, relief=None,
-          bind=None, role='metal', fill=None, center=False, both=True, bevel='', taper=None, fade=None, inside=False, keep=False, name='plate', smooth=38, tone=0., rim_tone=.10, edges='tblr', back=None, **k):
+          bind=None, role='metal', fill=None, center=False, both=True, bevel='', taper=None, fade=None, inside=False, keep=False, name='plate', smooth=38, tone=0., rim_tone=.10, edges='tblr', back=None, dip=0., **k):
     """Outline: a runs a0(t)..a1(t), height runs top(s)..bot(s). center: draw the left half from a = a0 and mirror it into one piece.
     rim: sides with a raised border. edges: sides that get thickness (leave out sides hidden under another plate). fill: (role, options) for the field inside the rim.
-    bevel: sides with a small plain chamfer. taper(u): rim width along an edge as a share of rw. fade(s, t): rim height as a share of rise. inside: also close the hidden side. back: (role, options) for the strip behind the edges."""
+    bevel: sides with a small plain chamfer. taper(u): rim width along an edge as a share of rw. fade(s, t): rim height as a share of rise. inside: also close the hidden side. back: (role, options) for the strip behind the edges. dip: how much deeper that strip goes behind the lower edge, to close a gap to the piece below."""
     c = lambda q: q if callable(q) else (lambda _: q); a0, a1, top, bot, off = c(a0), c(a1), c(top), c(bot), off if callable(off) else (lambda s, t, o=off: o)
     if center: rim, edges, bevel = rim.replace('l', ''), edges.replace('l', ''), bevel.replace('l', '')
     P = lambda s, t: S(mix(a0(t), a1(t), s), mix(top(s), bot(s), t), off(s, t))
@@ -77,7 +77,7 @@ def plate(it, S, a0, a1, top, bot, cols=(.25, .5, .75), rows=(.33, .67), off=0.,
         return inn[q]
     def deep(q):
         if q not in dep:
-            i, j = q; s = at(C[j], ls(.5)); t = at(R[i], lt(s), s); s = at(C[j], ls(t), t); ds = lip / ls(t) * (('l' in edges and j == 0) - ('r' in edges and j == m - 1)); dt = lip / lt(s) * (('t' in edges and i == 0) - ('b' in edges and i == n - 1)); dep[q] = len(v); p = P(clamp(s + ds), clamp(t + dt)); v.append(p - nr[I(i, j)] * (th + .001))
+            i, j = q; s = at(C[j], ls(.5)); t = at(R[i], lt(s), s); s = at(C[j], ls(t), t); ds = lip / ls(t) * (('l' in edges and j == 0) - ('r' in edges and j == m - 1)); dt = lip / lt(s) * (('t' in edges and i == 0) - ('b' in edges and i == n - 1)); dep[q] = len(v); p = P(clamp(s + ds), clamp(t + dt)); v.append(p - nr[I(i, j)] * (th + .001 + dip * (i == n - 1)))
         return dep[q]
     for L in B:
         for a, b in zip(L, L[1:]):
