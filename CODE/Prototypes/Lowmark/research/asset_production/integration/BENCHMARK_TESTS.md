@@ -34,6 +34,28 @@ A flagged item is a place to look, not a verdict. Every problem is then labelled
 There is no clip for crouch, kneel, an overhead hold, lunge or head turns. Those are hand-set stills and every
 picture says STRESS POSE. Hit reaction and defeat are real clips; the hit is laid over the idle, as in the game.
 
+## Painted Steel (paint commit ea7f15a, meshes of 079a7af)
+
+Full run on both bodies, 26 December: 29 movements, 15 stress poses, nine mixed outfits, all hair and beards, close views in neutral light with the
+reflection. No plate stretches. Skin through the armor: single points in 6 movements on the male (at most 3 points), none on the female.
+Same triangles as the untextured build, and the same crossings within a few counts. Nothing here stops the comparison sheets.
+
+| Problem | Where seen | Label | Weight |
+|---|---|---|---|
+| Mail on top of the shoulder is painted plain brown and reads as bare skin when the cap lifts. It is not skin and not a hole (checked with skin marked and a bright background) | two-handed swing 0.6 s, stronger on the male | paint | fix |
+| Mail breaks raggedly over the backplate's edge at the armhole. Paint makes it much plainer than before | run 0.4 and 0.88 s, both, worse on the female | geometry | fix when the torso is next opened |
+| Hip rows cut through each other: jagged pieces beside the belt | one-handed swing 0.64 s, both; two-handed swing 0.96 s is mild | weighting: hips against thigh | fix or accept; brief moments |
+| Row ends fold up through belt and rear plate | crouch (stress), both, worse on the male | geometry | no such clip in the game yet |
+| Buckle sinks between the thighs | male crouch (stress) | geometry | as above |
+| Bare mail at the front of the shoulder | two-handed swing, casting | weighting: the known cost of the stacked plates | acceptable; reads as mail |
+| Collar and shoulder cap fold into each other beside the neck | cast 3.84 s, two-handed blow 0.4 s | attachment: chest collar against upper arm cap | minor |
+| Thin light line between skirt and belt | male defeat 1.52 s | geometry | minor |
+| Specks of skin at the nape | head fully down (stress), both | geometry | minor |
+| Hammer and shield pass through armor | carry, run, block | animation | not the armor |
+
+Casting is otherwise clean: the three shoulder plates stay stacked and the arm opening shows painted mail.
+The helmet must hide hair and beards, as before. In mixed outfits the Ridge Wool hood on Steel's collar is still the weakest pair.
+
 ## Steel, fifth build (commit 079a7af): shoulder plates all on the upper arm
 
 Movement test rerun on the committed files, 26 December. **The shoulder plates stay stacked on both bodies**, in every movement viewed (cast, chop,
@@ -145,14 +167,36 @@ differences between them under about 1 ms are noise. The revised files were save
 | Revised, merged, four times the triangles | 6 | 4.9 / 9.9 / 16.8 | 8.8 / 15.2 / 30.0 |
 | Revised, merged, no shadows | 4 | 3.0 / 7.1 / 13.5 | 4.6 / 8.0 / 15.9 |
 
+**Painted Steel and untextured Serpent**, 1:20 to 1:28 PM, four shuffled rounds a row, same scene. Textured and untextured Steel were in one shuffle.
+Flagged rounds: 9 of 256; the figures use clean rounds only.
+
+| Build | RTX 5070: 25 / 50 / 100 | Radeon 780M: 25 / 50 / 100 |
+|---|---|---|
+| No armor | 2.6 / 5.8 / 11.6 | 4.0 / 6.5 / 13.0 |
+| Steel pieces, untextured | 7.0 / 11.1 / 20.6 | 7.4 / 12.7 / 25.3 |
+| Steel pieces, color map only | 7.0 / 11.3 / 21.5 | 7.2 / 12.9 / 26.4 |
+| Steel pieces, two maps and metal reflection | 7.1 / 12.0 / 21.4 | 7.4 / 12.3 / 26.3 |
+| Steel merged, untextured | 4.1 / 9.1 / 15.5 | 6.3 / 9.8 / 18.9 |
+| Steel merged on one 2048 sheet, color map only | 4.5 / 9.3 / 16.9 | 5.8 / 10.2 / 18.9 |
+| Steel merged on one 2048 sheet, two maps and reflection | 4.4 / 8.9 / 16.6 | 6.5 / 10.8 / 22.4 |
+| Serpent pieces, untextured (18,816 triangles; separate run) | 6.7 / 11.6 / 21.7 | 8.5 / 13.3 / 25.9 |
+| Serpent merged, untextured | 3.8 / 8.5 / 15.6 | 5.7 / 11.2 / 20.5 |
+
+- Texture and reflection together cost at most about 1 ms at 50 characters on either card, close to the noise. Only the merged set
+  with reflection at 100 characters on the Radeon shows a clear cost, about 3.5 ms; the color map alone avoids it.
+- Merging still saves more (2 to 4 ms at 50) than leaving out the reflection.
+- All characters wore the same set here, so texture memory was not tested. One Steel set for one body is about 31 MB on the card with both maps,
+  uncompressed (calculated from the map sizes); many different sets on screen will need compressed textures.
+- Serpent does not need trimming on this evidence.
+
 What this shows:
 - The revised set has almost three times the overnight set's triangles and costs about the same: no measurable difference on the RTX 5070, and
   at most about 1 ms at 50 characters on the Radeon.
 - Separate pieces cost more than triangles. Merging saves 2 to 3 ms at 50 characters on both cards.
 - Triangles do matter on the Radeon beyond this: four times the revised count adds about 5 ms at 50 characters.
 - At 50 characters most of the frame is processor work preparing draws and skeletons.
-- Suggested provisional budget: up to about 16,000 triangles a set, one mesh and one material per piece, merged when worn. Pieces can only
+- Suggested provisional budget: up to about 19,000 triangles a set (16,000 before Serpent was measured), one mesh and one material per piece, merged when worn. Pieces can only
   merge with one draw when they share a texture sheet or array, so decide the texture layout with that in mind.
 - For distance, a merged low version without its own shadow should save most. Untested.
 
-Still missing: textured sets, low versions for distance, phones or older laptops.
+Still missing: many different textured sets at once, low versions for distance, phones or older laptops.
