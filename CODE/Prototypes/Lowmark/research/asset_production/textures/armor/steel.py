@@ -1,12 +1,12 @@
 """Art file for the Steel benchmark. Every plate is named and given its own treatment; every mark in the lists below was placed for that plate. Left means the wearer's left (+x).
-Marks: (kind, strength, width in mm, (across, down), ...). across -1..1 runs to the wearer's left on front plates, down runs 0..1. Same art on both bodies."""
+Marks: (kind, strength, width in mm, (across, down), ...). across -1..1: + is to the viewer's left when facing the plate (so the wearer's right on the front, left on the back). down runs 0..1. Same art on both bodies."""
 from paint_armor import *
-STEEL_IDS = dict(legs=[2, 3, 8, 9, 10, 11, *range(12, 22), 24, 25, 26, 27], hands=list(range(2, 10)), torso=[], head=[0, 1, 3, 4, 5, 6, 7, 8], feet=list(range(6, 16)))
+STEEL_IDS = dict(legs=[2, 3, 8, 9, 10, 11, *range(12, 22), 24, 25, 26, 27], hands=list(range(2, 10)), torso=[1, 3, 4, 6, 7, 8, 11, 12, 15, 16, 17, *range(21, 27)], head=[0, 1, 3, 4, 5, 6, 7, 8], feet=list(range(6, 16)))
 SIZE = dict(legs=1024, torso=1024, hands=512, feet=512, head=512)      # about 3.4 to 4.2 px per cm on the body, 6 on the helmet
 BODY = Line(np.array([[0, .02, 0], [0, .02, 1.]]), np.array([0, 0, -1.]))
 
 LEGS = {
- # belt: worn where the tongue is pulled, darker under the plates, holes on the wearer's left of the buckle
+ # belt: worn where the tongue is pulled, darker under the plates, holes on the wearer's right of the buckle
  'belt': [('light', .7, 5, (.16, .30), (.30, .34)), ('dark', .8, 6, (.10, .15), (.10, .85)), ('dark', .8, 6, (-.10, .15), (-.10, .85)), ('cut', .5, 1.2, (-.32, .40), (-.27, .62)), ('light', .5, 4, (.93, .5), (1., .5)), ('light', .5, 4, (-1., .5), (-.93, .5)), ('cut', .35, 1., (.62, .3), (.70, .5))],
  # front panels: rubbed at the inner fold and dirty at the points
  'navy_fl': [('glow', .8, 60, (.1, .35)), ('dusk', 1., 50, (-.2, .92)), ('light', .5, 5, (-.30, .30), (-.42, .62)), ('cut', .45, 1.2, (.12, .58), (.25, .66))],
@@ -44,12 +44,30 @@ HANDS = {
 }
 
 HEAD = {
- # helmet: a glancing blow on the wearer's left brow, polish on the crown, soot in the eye slit's corners
+ # helmet: a glancing blow on the wearer's right brow, polish on the crown, soot in the eye slit's corners
  'skull': [('glow', .8, 45, (0, .30)), ('cut', .9, 1.0, (.16, .52), (.30, .64)), ('cut', .5, .8, (.20, .50), (.31, .59)), ('dent', .7, 9, (-.34, .55)), ('light', .8, 7, (.60, .62), (.72, .70)), ('cut', .6, .9, (-.80, .56), (-.70, .68)), ('dent', .6, 9, (.86, .50)), ('light', .5, 6, (-.95, .75), (-.86, .78))],
  'brow': [('light', .9, 3, (-.45, .35), (-.10, .75)), ('light', .9, 3, (.10, .75), (.40, .40)), ('cut', .8, 1., (.22, .40), (.30, .72))],
  'face': [('light', .9, 4, (0, .25), (0, .80)), ('cut', .7, .9, (.18, .38), (.40, .50)), ('dent', .5, 7, (-.35, .45)), ('dusk', .7, 22, (-.6, .10)), ('dusk', .7, 22, (.6, .10)), ('glow', .5, 22, (.25, .60)), ('light', .8, 3, (-.12, .93), (0, .985), (.12, .93))],
  'cheek_l': [('light', .7, 4, (-.3, .80), (.4, .86)), ('cut', .5, .8, (.0, .35), (.25, .48))], 'cheek_r': [('light', .7, 4, (-.4, .86), (.3, .80)), ('dent', .5, 6, (.1, .45))], 'boss': [],
  'nape': [('light', .8, 5, (-.45, .88), (-.15, .93)), ('light', .8, 5, (.10, .93), (.50, .88)), ('cut', .7, 1., (-.30, .45), (-.12, .58)), ('dent', .6, 9, (.35, .50)), ('glow', .5, 30, (0, .5)), ('dark', .5, 6, (-.7, .12), (.7, .12))],
+}
+TORSO = {
+ # chest: polished where the arms brush it, a sword score from the wearer's right shoulder, a knock over the ridge
+ 'chest': [('glow', .8, 60, (.05, .30)), ('cut', .9, 1.4, (.50, .30), (.20, .52)), ('cut', .6, 1.1, (.44, .28), (.24, .42)), ('dent', .8, 13, (-.26, .74)), ('light', .8, 7, (0, .30), (0, .62)), ('light', .9, 5, (-.10, .90), (0, .965), (.10, .90)), ('light', .6, 14, (-.62, .52), (-.56, .70)), ('light', .6, 14, (.60, .50), (.55, .68)), ('dusk', .5, 50, (0, .06))],
+ 'belly': [('light', .7, 6, (0, .58), (0, .80)), ('cut', .7, 1.3, (.16, .66), (.34, .74)), ('dent', .7, 11, (-.30, .72)), ('dusk', .7, 45, (-.5, .96)), ('dusk', .7, 45, (.5, .96)), ('glow', .5, 45, (-.12, .66)), ('light', .5, 5, (-.25, .95), (.25, .95))],
+ 'band_f': [('glow', .8, 50, (.1, .70)), ('light', .5, 5, (-.40, .50), (-.24, .60)), ('cut', .5, 1.2, (.30, .48), (.42, .44)), ('dusk', .7, 40, (-.8, .3)), ('dusk', .7, 40, (.8, .3))],
+ # back: pack and scabbard wear. The player looks at this most, so it carries as much paint as the chest
+ 'back': [('glow', .8, 65, (0, .32)), ('light', .8, 14, (-.42, .30), (-.30, .52)), ('light', .8, 14, (.42, .30), (.32, .50)), ('cut', .9, 1.4, (.10, .30), (.40, .52)), ('cut', .5, 1.1, (.16, .28), (.38, .44)), ('cut', .5, 1.1, (-.44, .64), (-.26, .58)), ('dent', .8, 13, (-.22, .60)), ('light', .9, 5, (-.10, .90), (0, .965), (.10, .90)), ('light', .7, 6, (0, .28), (0, .60)), ('dusk', .5, 50, (0, .05))],
+ 'loin': [('light', .7, 6, (0, .56), (0, .78)), ('light', .7, 12, (-.32, .70), (-.22, .84)), ('cut', .7, 1.3, (-.10, .74), (.16, .84)), ('dent', .6, 11, (.34, .68)), ('dusk', .7, 45, (-.5, .96)), ('dusk', .7, 45, (.5, .96)), ('light', .5, 5, (-.3, .95), (.3, .95))],
+ 'band_b': [('glow', .8, 50, (-.1, .70)), ('light', .5, 6, (.20, .58), (.38, .48)), ('cut', .5, 1.2, (-.36, .46), (-.22, .56)), ('dusk', .7, 40, (-.8, .3)), ('dusk', .7, 40, (.8, .3))],
+ 'side_l': [('light', .6, 6, (-.1, .30), (.1, .42)), ('cut', .5, 1.2, (-.2, .46), (.1, .52))], 'side_r': [('light', .6, 6, (.1, .32), (-.1, .44)), ('dent', .6, 9, (.1, .48))],
+ 'strap': [('light', .5, 4, (-.7, .5), (-.3, .5))], 'clasp': [],
+ 'gorget': [('light', .7, 5, (-.25, .70), (0, .82), (.25, .70)), ('glow', .5, 30, (0, .5)), ('cut', .5, 1.1, (.30, .45), (.44, .56))], 'collar': [('light', .4, 5, (-.3, .5), (.3, .5))], 'hanger': [],
+ # shoulders: the caps take blows. Shield side (left) is dented, sword side (right) is scored
+ 'cap_l': [('light', .9, 14, (-.12, .30), (.10, .34)), ('dent', 1., 13, (.24, .52)), ('dent', .7, 9, (-.36, .58)), ('cut', .6, 1.2, (-.10, .60), (.08, .68)), ('light', .8, 5, (-.12, .93), (0, .96), (.12, .93)), ('glow', .6, 45, (0, .35))],
+ 'cap_r': [('light', .9, 14, (-.10, .32), (.14, .30)), ('cut', 1., 1.5, (-.30, .40), (.06, .62)), ('cut', .7, 1.2, (-.22, .38), (.08, .54)), ('cut', .5, 1.1, (.20, .66), (.36, .60)), ('dent', .7, 10, (.34, .46)), ('light', .8, 5, (-.12, .93), (0, .96), (.12, .93)), ('glow', .6, 45, (0, .35))],
+ 'lame1_l': [('light', .8, 6, (-.15, .80), (.12, .84)), ('dent', .7, 10, (.25, .66))], 'lame1_r': [('light', .8, 6, (-.12, .84), (.15, .80)), ('cut', .7, 1.3, (-.28, .60), (-.06, .72))],
+ 'lame2_l': [('light', .8, 6, (-.12, .84), (.14, .82)), ('cut', .6, 1.2, (.08, .62), (.26, .70)), ('dusk', .5, 35, (-.5, .6))], 'lame2_r': [('light', .8, 6, (-.14, .82), (.12, .84)), ('dent', .7, 10, (-.22, .66)), ('dusk', .5, 35, (.5, .6))], 'shirt': [],
 }
 FEET = {
  # boots: mud at the welt, toes knocked bright; the right foot leads, so it is scuffed more
@@ -70,11 +88,38 @@ def holes(p, c):
 def mud(p, c):
     """Road dirt gathers at the welt and climbs a little unevenly."""
     v, pal, r, m = c; k = step(.050, .016, p.P[:, 2] + .010 * noise(p.P / .022, 51)); return v - .15 * k, pal, r + .22 * k, m
+def brow(s, p, c):
+    """A drawn shadow where the brow band, side pivots and neck guard sit on the skull, instead of the baked one, which broke into ticks."""
+    v, pal, r, m = c; k = np.zeros(len(v), F)
+    az = lambda P: np.arctan2(P[:, 0], -P[:, 1]); B = np.linspace(-np.pi, np.pi, 73); mid = (B[1:] + B[:-1]) / 2; mine = az(p.P)
+    for i, w in ((1, .012), (8, .010)):      # height above the band's top edge, measured all the way round
+        q = s.P[s.C == i]; n = np.digitize(az(q), B) - 1; has = np.array([(n == j).sum() > 20 for j in range(72)]); top = np.array([np.percentile(q[n == j, 2], 99) if has[j] else np.nan for j in range(72)])
+        near = np.interp(mine, mid, has.astype(F), period=2 * np.pi); e = p.P[:, 2] - np.interp(mine, mid[has], top[has], period=2 * np.pi); k = np.maximum(k, step(w, .0, e) * step(.4, .9, near))
+    for i in (6, 7): q = s.P[s.C == i]; c0 = (q.min(0) + q.max(0)) / 2; R = np.ptp(q[:, 2]) / 2; d = np.hypot(p.P[:, 1] - c0[1], p.P[:, 2] - c0[2]); k = np.maximum(k, step(R + .010, R, d) * (p.P[:, 0] * c0[0] > 0))
+    return v - .17 * k, pal, r + .08 * k, m
+def chevron(p, c, x, z):
+    """The house mark: a slim chevron in an upright diamond, 3 cm tall, dark and quiet, worn at one corner."""
+    v, pal, r, m = c; a, b = (p.P[:, 0] - x) / .0105, (p.P[:, 2] - z) / .015; d = (np.abs(a) + np.abs(b) - 1) * .0086; f = np.abs(b - .12 + .75 * np.abs(a)) * .011; k = np.maximum(step(.0018, .0006, np.abs(d)), step(.0019, .0007, f) * (d < -.0015)) * (p.P[:, 1] < 0) * step(-1.1, .1, noise(p.P / .006, 61)); return v - .17 * k, pal, r + .14 * k, m
+def soft(p, lo=.55):
+    """Where two plates graze each other the baked shadow breaks into ticks: keep it soft."""
+    p.ao, p.al = p.ao.clip(lo), p.al.clip(lo)
+def shin(p, c):
+    """The shaped upper section: a raised, brighter field that ends in a point on the ridge, with a dark step under it."""
+    v, pal, r, m = c; e = (p.t - .27 + .13 * np.abs(p.b).clip(0, 1)) * p.h; return v + .045 * step(.004, -.004, e) * step(-.12, -.01, e) + .13 * gauss(e + .003, .0026) - .15 * gauss(e - .0030, .0034) - .05 * step(.035, .0, e) * (e > 0), pal, r, m
+def knee(p, c):
+    """Four planes: the lower two turn away from the sky, and a cross ridge divides them."""
+    v, pal, r, m = c; e = (p.t - .46 - .10 * np.abs(p.b)) * p.h; return v + .05 * step(.006, -.006, e) - .085 * step(-.004, .012, e) + .11 * gauss(e, .0028), pal, r, m
+def glove(s, p, k):
+    """Worn leather: broad light on knuckles, thumb and heel of the hand, folds at the joints, gaps between the fingers and a stitched seam where back meets palm."""
+    v, pal, r, m = leather(p, HIDE, False, .66); q = s.P[s.C == 6 + k]; y0, y1 = q[:, 1].min() + .006, q[:, 1].max() - .004; top = np.percentile(q[:, 2], 12); sx = 1 if k == 0 else -1; f = (p.P[:, 1] - y0) / (y1 - y0) * 4; h = top - p.P[:, 2]; out = p.N[:, 0] * sx; low = step(.0, .02, h); inf = step(-.15, .05, f) * step(4.15, 3.95, f); fr = f - np.round(f)
+    bend = lambda at: gauss(h - at + .004 * np.cos(2 * np.pi * f), .0022); gap = gauss(fr * (y1 - y0) / 4, .0020) * inf * low * (np.round(f) > 0) * (np.round(f) < 4)
+    v = v + .10 * np.abs(out) ** 1.5 + .10 * step(.05, -.35, f) * (p.N[:, 1] < .3) + .08 * inf * low * (1 - (2 * fr) ** 2).clip(0) * .8 - .24 * gap - low * inf * (.17 * bend(.024) + .17 * bend(.048)) + low * inf * .09 * (bend(.029) + bend(.053))
+    a = p.P[:, 2] / .0085; a = a - np.floor(a); w = gauss(out + .12, .055); st = gauss(out + .12, .05) * step(.1, .2, a) * step(.75, .65, a); v = v - .13 * w + .24 * st; return v, pal, r - .08 * np.abs(out), m
 def fingers(s, p, k):
     """Finger plates painted on the back of the glove: four fingers, two overlapping lames each, starting under the knuckle plate."""
     q = s.P[s.C == 6 + k]; y0, y1 = q[:, 1].min() + .006, q[:, 1].max() - .004; top = np.percentile(q[:, 2], 12); sx = 1 if k == 0 else -1; f = (p.P[:, 1] - y0) / (y1 - y0) * 4; col = np.floor(f); fx = np.abs(f - col - .5) * 2; h = top - p.P[:, 2]; row = np.floor(h / .024 + .12 * np.cos((f - col - .5) * 3)); fy = h / .024 + .12 * np.cos((f - col - .5) * 3) - row
     out = p.N[:, 0] * sx; on = step(.10, .32, out) * step(.94, .84, fx) * step(-1.2, -1.1, h / .024) * step(2.0, 1.9, h / .024 + .12 + .22 * (f - col - .5) ** 2 * 4) * (f > 0) * (f < 4)
-    v = .52 + .10 * (1 - fx ** 2) - .10 * fy + .16 * gauss(fy - .90, .06) - .22 * gauss(fy, .10) - .16 * gauss(fx - .84, .10) + .06 * p.brush(.012, .03, 3) + .08 * p.N[:, 2] - shade(p); return on, (v, STEEL, .42 + .05 * fx, np.full(len(v), .85, F)), []
+    v = .57 + .10 * (1 - fx ** 2) - .10 * fy + .16 * gauss(fy - .90, .06) - .22 * gauss(fy, .10) - .16 * gauss(fx - .84, .10) + .06 * p.brush(.012, .03, 3) + .08 * p.N[:, 2] - shade(p); return on, (v, STEEL, .42 + .05 * fx, np.full(len(v), .85, F)), []
 
 
 def plates(s):
@@ -84,24 +129,48 @@ def plates(s):
         # trousers: each leg wraps its own limb below the crotch, the seat wraps the body
         c = s.C == 0; z = .80 if s.body == 'male' else .84
         for k, sel in ((0, c & (s.P[:, 0] >= 0) & (s.P[:, 2] < z)), (1, c & (s.P[:, 0] < 0) & (s.P[:, 2] < z)), (2, c & (s.P[:, 2] >= z))): s.C[sel] = 100 + k; p = P(100 + k, leg[k] if k < 2 else BODY, 'round'); yield p, [(None, mail(p), [])]
-        p = P(1, BODY, 'round'); yield p, [(None, holes(p, leather(p, NAVY)), A['belt'])]
+        p = P(1, BODY, 'round'); yield p, [(None, holes(p, leather(p)), A['belt'])]
         yield St(2, BODY, 'buckle', rim=1.2, grad=.08, base=.05); yield St(3, BODY, 'tongue', rim=.8, base=.03)
         for i in (4, 5, 6, 7): p = P(i, BODY, 'tab'); yield p, [(None, mail(p), [])]
-        for i, n in ((8, 'navy_fl'), (9, 'navy_fr'), (10, 'navy_bl'), (11, 'navy_br')): p = P(i, BODY, n); yield p, [(None, steel(p, rim=1.1, base=.04, grad=.10), []), (p.navy, leather(p, NAVY, False, .68, 0.), A[n])]
+        for i, n in ((8, 'navy_fl'), (9, 'navy_fr'), (10, 'navy_bl'), (11, 'navy_br')): p = P(i, BODY, n); yield p, [(None, steel(p, rim=1.1, base=.04, grad=.10), []), (p.navy, cloth(p), A[n])]
         for i, n, rim in ((16, 'row1_l', .8), (14, 'row2_l', .7), (12, 'row3_l', .7), (17, 'row1_r', .8), (15, 'row2_r', .7), (13, 'row3_r', .7)): yield St(i, BODY, n, rim=rim, worn=.45)
         yield St(19, BODY, 'rear', (0, 1, 0), rim=.9, ridge=1.); yield St(18, BODY, 'tail', (0, 1, 0), rim=.9, ridge=1., base=.01)
         for k, e in ((0, 'l'), (1, 'r')):
-            yield St(20 + k, leg[k], 'knee_' + e, rim=1.25, ridge=1.1, base=.02, worn=.55); p = P(22 + k, leg[k], 'strap', (0, 1, 0)); yield p, [(None, leather(p, NAVY), A['strap'])]
-            yield St(26 + k, leg[k], 'shin_' + e, (0, -1, 0), rim=.7, ridge=1., grad=.20); yield St(24 + k, leg[k], 'calf_' + e, (0, 1, 0), rim=.6, ridge=.9, grad=.18)
+            p, _ = St(20 + k, leg[k], 'knee_' + e); yield p, [(None, knee(p, steel(p, rim=1.25, ridge=1.4, base=.03, worn=.55, planes=.9)), A['knee_' + e])]; p = P(22 + k, leg[k], 'strap', (0, 1, 0)); yield p, [(None, leather(p), A['strap'])]
+            p, _ = St(26 + k, leg[k], 'shin_' + e, (0, -1, 0)); soft(p); yield p, [(None, shin(p, steel(p, rim=.8, ridge=1.5, grad=.18, base=.03, planes=1.1)), A['shin_' + e])]
+            p, _ = St(24 + k, leg[k], 'calf_' + e, (0, 1, 0)); soft(p); yield p, [(None, steel(p, rim=.7, ridge=1.2, grad=.18, base=.02, planes=.7), A['calf_' + e])]
     elif s.slot == 'hands':
         A = HANDS
         for k, e in ((0, 'l'), (1, 'r')):
             sx = 1 if k == 0 else -1; arm = limb(s.P[s.C == 2 + k]); out = (sx, .15, 0)
-            p = Plate(s, [0 + k], arm, out, 'round'); yield p, [(None, leather(p, HIDE, False, .74), A['glove']), fingers(s, p, k)]
+            p = Plate(s, [0 + k], arm, out, 'round'); yield p, [(None, glove(s, p, k), A['glove']), fingers(s, p, k)]
             for i, n, o in ((2, 'fore_' + e, dict(rim=.9, ridge=1., grad=.16)), (4, 'wrist', dict(rim=.8, grad=.05, base=.02)), (8, 'back_' + e, dict(rim=.8, ridge=.7)), (6, 'knuckle_' + e, dict(rim=.8, ridge=.5, base=.02))): p = Plate(s, [i + k], arm, out, n); yield p, [(None, steel(p, **o), A[n])]
+    elif s.slot == 'torso':
+        A = TORSO; x0 = .205 if s.body == 'male' else .172; up = 1.20 if s.body == 'male' else 1.17; F_, B_ = (0, -1, 0), (0, 1, 0); arm = {}
+        def St(i, line, n, face=None, mid=False, **o): p = Plate(s, [i], line, face, n, mid); return p, steel(p, **o)
+        for k, sx in ((0, 1), (1, -1)): sel = (s.C == 0) & (s.P[:, 0] * sx > x0); arm[k] = limb(s.P[sel]); s.C[sel] = 100 + k
+        for i, l in ((0, BODY), (100, arm[0]), (101, arm[1])):
+            # mail in the arm opening must read as mail while casting: less occlusion there, a soft shadow only near the plate's edge
+            p = Plate(s, [i], l, F_, 'round')
+            if i == 0: q = step(.085, .095, np.abs(p.P[:, 0])) > .5; fy = np.abs(p.N[:, 1]) >= np.abs(p.N[:, 0]); p.u = np.where(q, np.where(fy, p.P[:, 0], p.P[:, 1]), p.u)      # flat mapping where the shirt runs out into the sleeve
+            o = step(up - .03, up + .03, p.P[:, 2]) * (1 if i == 0 else step(.10, .04, np.abs(p.P[:, 0]) - x0)); p.ao = p.ao + o * (p.ao.clip(.72) - p.ao); p.al = p.al + o * (p.al.clip(.62) - p.al); v, pal, r, m = mail(p); yield p, [(None, (v + .09 * o, pal, r, m), [])]
+        for i, n, f, o in ((1, 'belly', F_, dict(rim=.5, ridge=.9, grad=.10)), (4, 'loin', B_, dict(rim=.5, ridge=.9, grad=.10)), (3, 'chest', F_, dict(rim=1.15, ridge=1., grad=.18, base=.01)), (6, 'back', B_, dict(rim=1.15, ridge=1., grad=.18, base=.01))):
+            p, c = St(i, BODY, n, f, True, **o)
+            if i in (3, 6): c = (c[0] + .10 * gauss(p.d, .0030) * step(.55, .8, np.abs(p.b)) * step(.75, .55, p.t), *c[1:])      # worn light edge round the arm openings
+            if i == 3: c = chevron(p, c, .080 if s.body == 'male' else .070, 1.375 if s.body == 'male' else 1.325)
+            yield p, [(None, c, A[n])]
+        for i, n, f in ((2, 'band_f', F_), (5, 'band_b', B_)): p = Plate(s, [i], BODY, f, n); yield p, [(None, cloth(p, folds=.55), A[n])]
+        for k, e, sx in ((0, 'l', 1), (1, 'r', -1)):
+            p, c = St(7 + k, BODY, 'side_' + e, (sx, 0, 0), rim=.7, grad=.12); yield p, [(None, c, A['side_' + e])]
+            for i in (9, 13): p = Plate(s, [i + k], BODY, (sx, 0, 0), 'strap'); yield p, [(None, leather(p, BELT, False), A['strap'])]
+            for i in (11, 15): p, c = St(i + k, BODY, 'clasp', (sx, 0, 0), rim=1.1, base=.05, grad=.05); yield p, [(None, c, [])]
+            p = Plate(s, [19 + k], BODY, None, 'hanger'); yield p, [(None, leather(p, HIDE, False), [])]
+            for i, n, o in ((25, 'cap_', dict(rim=1.1, ridge=.5, grad=.18, base=.01, inner=.05)), (23, 'lame1_', dict(rim=.8, ridge=.6, grad=.12, inner=.05)), (21, 'lame2_', dict(rim=.8, ridge=.6, grad=.12, inner=.05))): p, c = St(i + k, arm[k], n + e, (sx, .25, .3), **o); yield p, [(None, c, A[n + e])]
+        p, c = St(17, BODY, 'gorget', F_, True, rim=.6, ridge=.4, grad=.10); p.name = 'round'; yield p, [(None, c, A['gorget'])]
+        p = Plate(s, [18], BODY, F_, 'round'); yield p, [(None, steel(p, rim=1., base=.04, grad=.05), []), (p.navy, cloth(p, folds=.4), A['collar'])]
     elif s.slot == 'head':
         A = HEAD; Q = Line(s.P, np.array([0, 0, -1.])); Q.m = np.array([0, .005, 0]); S_ = lambda i, n, face=None, mid=False, **o: (lambda p: (p, [(None, steel(p, **o), A[n])]))(Plate(s, [i], Q, face, n, mid))
-        p = Plate(s, [0], Q, (0, -1, 0), 'skull', True); p.ao = p.ao.clip(.6); p.dr = np.where((p.P[:, 1] > .02) & (p.N[:, 1] > .05), np.abs(p.P[:, 0]), p.dr); p.fade = np.maximum(p.fade, .75); yield p, [(None, steel(p, rim=.0, ridge=1.1, grad=.14, base=.01), A['skull'])]; yield S_(1, 'brow', (0, -1, 0), True, rim=1.25, ridge=.5, base=.04, grad=.10); yield S_(3, 'face', (0, -1, 0), True, rim=.9, ridge=1.1, grad=.18)
+        p = Plate(s, [0], Q, (0, -1, 0), 'skull', True); soft(p, .8); p.dr = np.where((p.P[:, 1] > .02) & (p.N[:, 1] > .05), np.abs(p.P[:, 0]), p.dr); p.fade = np.maximum(p.fade, .75); yield p, [(None, brow(s, p, steel(p, rim=.0, ridge=1.1, grad=.14, base=.01)), A['skull'])]; yield S_(1, 'brow', (0, -1, 0), True, rim=1.25, ridge=.5, base=.04, grad=.10); yield S_(3, 'face', (0, -1, 0), True, rim=.9, ridge=1.1, grad=.18)
         p = Plate(s, [2], Q, (0, -1, 0), 'slit'); yield p, [(None, (np.full(len(p.i), .02, F), MAIL, np.full(len(p.i), .95, F), np.zeros(len(p.i), F)), [])]
         yield S_(4, 'cheek_l', rim=.6); yield S_(5, 'cheek_r', rim=.6); yield S_(6, 'boss', rim=1., base=.03); yield S_(7, 'boss', rim=1., base=.03); yield S_(8, 'nape', (0, 1, 0), True, rim=.8, ridge=.9, grad=.18)
         p = Plate(s, [9], Q, (0, -1, 0), 'round'); yield p, [(None, mail(p), [])]
@@ -110,6 +179,6 @@ def plates(s):
         for k, e in ((0, 'l'), (1, 'r')):
             foot = Line(s.P[s.C == 2 + k], np.array([0, 0, -1.])); foot.m = s.P[s.C == 2 + k].mean(0); along = Line(s.P[s.C == 4 + k], np.array([0, -1., -.35])); q = s.P[s.C == 4 + k]; along.m = np.array([(q[:, 0].min() + q[:, 0].max()) / 2, q[:, 1].mean(), .0])
             for i in (0, 2): p = Plate(s, [i + k], foot, (0, -1, 0), 'round'); yield p, [(None, mail(p), [])]
-            p = Plate(s, [4 + k], foot, (0, -1, 0), 'round'); c = leather(p, TAN, False, .82, .6); yield p, [(None, (c[0] - .14 + .05 * np.sin(p.P[:, 2] / .0052 * 2 * np.pi) * (np.abs(p.N[:, 2]) < .5), *c[1:]), A['sole'])]      # stacked leather
-            for i, n, o in ((6, 'toe_' + e, dict(rim=.5, ridge=.5, grad=.10)), (8, 'mid_' + e, dict(rim=.8, ridge=.8, grad=.10)), (10, 'instep_' + e, dict(rim=.8, ridge=.8, grad=.10))): p = Plate(s, [i + k], along, (0, 0, 1), n); yield p, [(None, mud(p, steel(p, base=-.02, **o)), A[n])]
+            p = Plate(s, [4 + k], foot, (0, -1, 0), 'round'); c = leather(p, TAN, False, .82, .6); yield p, [(None, (c[0] - .14 + .05 * np.sin(p.P[:, 2] / .0052 * 2 * np.pi) * (np.abs(p.N[:, 2]) < .5) + .16 * step(-.55, -.9, p.N[:, 1]) * step(.004, .014, p.P[:, 2]), *c[1:]), A['sole'])]      # stacked leather
+            for i, n, o in ((6, 'toe_' + e, dict(rim=.5, ridge=.7, grad=.10, occ=1.35)), (8, 'mid_' + e, dict(rim=.8, ridge=.8, grad=.10, occ=1.35)), (10, 'instep_' + e, dict(rim=.8, ridge=.8, grad=.10, occ=1.35))): p = Plate(s, [i + k], along, (0, 0, 1), n); yield p, [(None, mud(p, steel(p, base=-.02, **o)), A[n])]
             for i, n, f in ((12, 'heel_' + e, (0, 1, 0)), (14, 'cuff_' + e, (0, -1, 0))): p = Plate(s, [i + k], foot, f, n if i == 12 else 'round'); yield p, [(None, mud(p, steel(p, rim=.7, ridge=.7 if i == 14 else 0., grad=.14, base=-.02)), A[n])]

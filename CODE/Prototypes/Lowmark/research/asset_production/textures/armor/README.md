@@ -1,35 +1,49 @@
 # Benchmark armor textures
 
-METHOD2 painting for the benchmark sets. 26 December 2026. **Steel helmet, hands, legs and boots are ready for the independent texture review; nobody but the painter has judged them yet.** The body armor waits for its new geometry. Not in the live game. The final texture standard is Collin's to approve.
+METHOD2 painting for the benchmark sets. 26 December 2026. **Steel, all five pieces on both bodies, second version, ready for the second independent texture review.** Built on the models of commit 079a7af. Not in the live game. The final texture standard is Collin's to approve.
 
-Pictures in `../review/`: [male, unlit and neutral](../review/steel_armor_male_neutral.jpg), [female, Landing and storm light](../review/steel_armor_female_game.jpg), [helmet](../review/steel_armor_helmet.jpg), [boots](../review/steel_armor_boots.jpg), [hips close up](../review/steel_armor_close_landing.jpg), [hands from both sides](../review/steel_armor_hands_sides.jpg).
+Pictures: [man](../review/steel_r2_male.jpg) and [woman](../review/steel_r2_female.jpg) (paint only, Landing, storm, close views; made with the reviewer's `lit.mjs`, reflection without sun), [casting at 3.84 s and 2.4 s](../review/steel_r2_cast.jpg) (man above, woman below), [cheap fallback](../review/steel_r2_fallback.jpg).
+
+## Answers to texture review 1
+
+| Point | Change |
+|---|---|
+| Mail read as knitting | Small round links in offset rows, 8.2 by 6.6 mm (12.5 by 10.5 before). A true half would be about 2 pixels per link on the legs and turn to noise. Links fade to a quiet dark tone away from the light |
+| Navy lost in game light | Bluer and lighter, painted as matte cloth with broad folds. Reads navy in Landing light; in storm light it is dark blue on the sky side and still warm-dark where the orange sun hits it. The belt is now a separate blue-gray leather with sheen and worn edges |
+| Shins and knees plain | Bright center ridge, darker side planes, a raised upper section on the shin, a cross ridge on the knee. No new scratches |
+| White glare | Sun removed from our preview reflection; lowest roughness raised, most on upward plates. Pure white in Landing light is now 0.2% of the figure or less, front and back, by my own rough count |
+| Helmet ticks | Gone. The broken baked shadow above the brow band is replaced by a painted one, also at the pivots |
+| Gloves flat | Dark brown leather with light on knuckles and thumb, finger gaps, joint folds and a stitched seam |
+| Steel target | #929ca5, checked in the approved material standard. The old value came from a superseded file |
+| Arm opening black in casting | Mid-dark mail with visible links, soft shadow near the plate, worn light edge on the steel |
+
+Optional points done: softer marks where shin and calf join, more dark in boot overlaps, lighter sole edge at the toe, borders brighter toward their points.
 
 ## Files
 
-- `out/<piece>.glb`: a copy of the reviewed model with new UVs and two standard maps (base color; roughness and metal). `out/<piece>_packed.png`: the single map for our own shader, roughness and metal in alpha. The reviewed models in `../../benchmarks/glb` are not touched.
-- `prep_armor.py` makes UVs and buffers in Blender, `steel.py` holds the plates and hand-placed marks, `recipes.py` the materials, `paint_armor.py` paints, `verify.py` checks the copies, `shots.py` renders.
-- Optional `layers/<piece>_detail.png` (gray, .5 = no change) and `layers/<piece>_hand.png` (RGBA) are laid over the painting, so extra detail can be added without repainting. None are used now. No AI-generated pixels are in these textures.
+- `out/<piece>.glb`: a copy of the reviewed model with new UVs and two standard maps. `out/<piece>_packed.png`: the single map for our own shader, roughness and metal in alpha. The reviewed models in `../../benchmarks/glb` are not touched.
+- `prep_armor.py` makes UVs and buffers in Blender, `steel.py` holds the plates and hand-placed marks, `recipes.py` the materials, `paint_armor.py` paints, `verify.py` checks the copies, `shots.py` renders. [LIVE_NOTE.md](LIVE_NOTE.md): what the live game needs.
+- Optional `layers/<piece>_detail.png` (gray, .5 = no change) and `layers/<piece>_hand.png` (RGBA) are laid over the painting. None are used now. No AI-generated pixels are in these textures.
 
 ## Measured
 
-| Piece | Map | Detail, px per cm | GPU vertices, before to after (male / female) |
+| Piece | Map | Detail, px per cm (male / female) | GPU vertices, before to after (male / female) |
 |---|---|---|---|
 | Helmet | 512 | 6.3 / 5.9 | 2,029 to 2,707 / 2,007 to 2,754 |
-| Hands | 512 | about 3.9 | 1,970 to 3,698 / 1,994 to 3,526 |
+| Body armor | 1024 | 4.2 / 5.0 | 3,952 to 5,449 / 3,995 to 5,583 |
+| Hands | 512 | 3.8 / 4.1 | 1,970 to 3,698 / 1,994 to 3,526 |
 | Legs | 1024 | 3.4 | 4,741 to 6,227 / 4,707 to 6,235 |
 | Boots | 512 | 3.5 / 3.7 | 2,457 to 4,200 / 2,432 to 4,126 |
 
-- The woman's helmet follows its ce74fa1 mesh, whose changed chin mail the geometry reviewer had not yet accepted when it was painted.
-- `verify.py`: positions, normals, joints, weights and skeleton data identical to the reviewed models at every triangle corner, 8 of 8.
-- Open steel averages OKLab lightness .69 to .74; the standard #9aa5ae is .716, the review criteria name #929ca5 at .690.
-- UV overlap: none on helmet, hands, legs. On the boots 4 texels at 512, inside single strips on the mail shoe's top edge where both spots are within 0.6 mm of each other, so nothing shows.
+- `verify.py`: positions, normals, joints, weights and skeleton data identical to the reviewed models at every triangle corner, 10 of 10.
+- Open steel averages OKLab lightness .67 to .71; the standard is .690.
+- UV overlap: only on the boots, 4 texels at 512, where both spots are within 0.6 mm of each other, so nothing shows.
 
 ## Known weak points
 
-- Detail on the body is below the 5 px per cm target. Doubling the maps reaches it at four times the memory.
-- A few small dark ticks on the skull just above the brow band, and along the join of shin and calf.
-- In Landing light the navy panels lean toward gray, because they pick up warm light from the ground.
-- Not yet seen on an animated body, with the approved head, or in the live game.
+- In storm light, navy, belt and mail still sit close together on the sunlit side.
+- On the woman, small dark points show at the top of the arm opening from behind. I think they are modeled parts poking through, not paint.
+- Not yet judged in the live game or through every movement; I checked casting only.
 
 ## Run
 

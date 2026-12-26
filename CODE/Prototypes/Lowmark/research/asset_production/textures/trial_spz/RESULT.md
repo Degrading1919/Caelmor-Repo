@@ -27,7 +27,7 @@ Eight matched views in two sheets, sent to img2img, projected back onto the UVs,
 Strength .55 over METHOD2 was generated but not rendered or judged.
 
 - **Coverage:** the eight views reach 56% of the texture, 64% of its open areas. The rest (undersides, overlaps, inner faces) needs METHOD2 anyway.
-- **Steel color** (OKLab lightness; standard #9aa5ae is .716): METHOD2 .603, version 3 .672, version 1 .631. All darker than the standard on average, with shading included; hue is close.
+- **Steel color** (OKLab lightness; the approved standard #929ca5 is .690): METHOD2 .603, version 3 .672, version 1 .631. All darker than the standard on average, with shading included; hue is close.
 
 ## Recommendation
 

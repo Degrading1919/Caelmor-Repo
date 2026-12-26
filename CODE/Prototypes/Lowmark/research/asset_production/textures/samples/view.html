@@ -12,9 +12,9 @@ const floor = new T.Mesh(new T.PlaneGeometry(80, 80), new T.MeshStandardMaterial
 const draw = finish(r), gl = new GLTFLoader(), tl = new T.TextureLoader(), geo = {}, tex = {};
 const NEUTRAL = {bg: 0x8c8c8c, sun: 0xffffff, sunI: 2.0, sky: 0xffffff, ground: 0x8a8a8a, hemiI: 1.5, dir: [-30, 45, 40]};
 const pm = new T.PMREMGenerator(r); let env, climateNow;
-// one small reflection for the whole scene: sky, a soft horizon, ground and the sun's glow, in the preset's own colours
-function reflection(c) {const e = new T.Scene(), sky = new T.Color(c.sky).multiplyScalar(c.hemiI * .62), gr = new T.Color(c.ground).multiplyScalar(c.hemiI * .24), sun = new T.Color(c.sun).multiplyScalar(c.sunI * 2.2), d = new T.Vector3(...c.dir).normalize();
- e.add(new T.Mesh(new T.SphereGeometry(5, 48, 32), new T.ShaderMaterial({side: T.BackSide, uniforms: {a: {value: sky}, b: {value: gr}, c: {value: sun}, d: {value: d}}, vertexShader: 'varying vec3 n;void main(){n=normalize(position);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}', fragmentShader: 'uniform vec3 a,b,c,d;varying vec3 n;void main(){vec3 m=normalize(n);float h=m.y;vec3 k=mix(b,a*.62,smoothstep(-.06,.10,h));k=mix(k,a*1.25,smoothstep(.10,.75,h));k*=1.-.45*exp(-pow((h-.02)/.10,2.));k+=c*pow(max(0.,dot(m,d)),14.);gl_FragColor=vec4(k,1.);}'})));
+// one small reflection for the whole scene: sky, a soft horizon, and ground, in the preset's own colours. No sun in it: the game's sun light already gives that highlight, and counting it twice burned the plates white
+function reflection(c) {const e = new T.Scene(), sky = new T.Color(c.sky).multiplyScalar(c.hemiI * .62), gr = new T.Color(c.ground).multiplyScalar(c.hemiI * .24);
+ e.add(new T.Mesh(new T.SphereGeometry(5, 48, 32), new T.ShaderMaterial({side: T.BackSide, uniforms: {a: {value: sky}, b: {value: gr}}, vertexShader: 'varying vec3 n;void main(){n=normalize(position);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}', fragmentShader: 'uniform vec3 a,b;varying vec3 n;void main(){vec3 m=normalize(n);float h=m.y;vec3 k=mix(b,a*.62,smoothstep(-.06,.10,h));k=mix(k,a*1.25,smoothstep(.10,.75,h));k*=1.-.45*exp(-pow((h-.02)/.10,2.));gl_FragColor=vec4(k,1.);}'})));
  const t = pm.fromScene(e, 0, .1, 100, {size: 64}).texture; return t}
 const load = async (u, srgb) => tex[u] ??= tl.loadAsync(D + u).then(t => {t.flipY = false; t.colorSpace = srgb ? T.SRGBColorSpace : T.NoColorSpace; t.anisotropy = 4; return t});
 // q: {id, x, z, turn, size, mode} mode: matte | gloss | reflect | normal | plain
