@@ -1,0 +1,40 @@
+<!doctype html><meta charset=utf-8><title>Character rigging lab (experiment)</title>
+<style>body{margin:0;background:#1b1b1e;overflow:hidden}canvas{display:block}</style>
+<script type=importmap>{"imports":{"three":"/node_modules/three/build/three.module.js","three/addons/":"/node_modules/three/examples/jsm/"}}</script>
+<script type=module>
+// EXPERIMENT: drives lab bodies through the shipped runtime (kit/body.js, core/wield.js),
+// unmodified. ?n=own5k,own10k,tripo5k reads .work/char/lab/<name>.glb; "male" is the shipped body.
+import * as T from 'three';
+import * as B from '/kit/body.js';
+import {wield, itemModel} from '/core/wield.js';
+const q = new URLSearchParams(location.search), names = (q.get('n') || 'own5k,own10k,tripo5k').split(',');
+const LAB = {own5k: '5k, Caelmor rig', own10k: '10k, Caelmor rig', tripo5k: '5k, Tripo rig', male: 'today\'s body'};
+const file = n => n === 'male' ? 'male' : '../../.work/char/lab/' + n;
+for (const n of names) B.FILES[n] = file(n);
+const r = new T.WebGLRenderer({antialias: true, powerPreference: 'high-performance'}); r.setSize(innerWidth, innerHeight); r.shadowMap.enabled = true; r.shadowMap.type = T.PCFSoftShadowMap; r.toneMapping = T.ACESFilmicToneMapping; document.body.append(r.domElement);
+const s = new T.Scene(); s.background = new T.Color(0x34343a);
+const cam = new T.PerspectiveCamera(28, innerWidth / innerHeight, .1, 200);
+s.add(new T.HemisphereLight(0xdfe6f2, 0x4a4038, 1.5)); const sun = new T.DirectionalLight(0xfff0dc, 2.6); sun.position.set(3, 6, 5); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); Object.assign(sun.shadow.camera, {left: -5, right: 5, top: 5, bottom: -5}); s.add(sun);
+const cv = document.createElement('canvas'); cv.width = cv.height = 256; const g2 = cv.getContext('2d'); g2.fillStyle = '#55534f'; g2.fillRect(0, 0, 256, 256); g2.strokeStyle = '#7d7a73'; g2.lineWidth = 4; g2.strokeRect(0, 0, 256, 256);
+const tex = new T.CanvasTexture(cv); tex.wrapS = tex.wrapT = T.RepeatWrapping; tex.repeat.set(80, 80); tex.colorSpace = T.SRGBColorSpace;
+const floor = new T.Mesh(new T.PlaneGeometry(40, 40), new T.MeshStandardMaterial({map: tex, roughness: 1})); floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; s.add(floor);
+await Promise.all([B.preload(names.map(file)), itemModel('crew_hatchet')]);
+const LOOK = {skin: '#b58a6c', top: '#b58a6c', legs: '#b58a6c', feet: '#b58a6c', hair: 'bald', hairColour: '#332211'};
+const make = (n, x = 0, z = 0) => {const h = B.create({body: n, ...LOOK}); h.position.set(x, 0, z); const c = h.userData.body; if (n !== 'male') c.dress(LOOK); c.acts = Object.fromEntries(c.mixer._actions.map(a => [a.getClip().name, a])); s.add(h); return h};
+const label = (t, x) => {const c = document.createElement('canvas'); c.width = 512; c.height = 64; const g = c.getContext('2d'); g.font = '34px Arial'; g.fillStyle = '#eee'; g.textAlign = 'center'; g.fillText(t, 256, 44); const m = new T.Sprite(new T.SpriteMaterial({map: new T.CanvasTexture(c)})); m.scale.set(1.2, .15, 1); m.position.set(x, 2.35, 0); s.add(m)};
+// Lab grip: the shipped grip_R closes straight fingers by 1.35 rad a joint. This model's
+// fingers are sculpted half closed, so the lab closes them by a fraction of that.
+function labGrip(h, f) {
+ const c = h.userData.body, a = c.acts.grip_R; if (!a) return; const k = a.getClip();
+ const out = new T.AnimationClip('grip_R', k.duration, k.tracks.filter(t => t.name.endsWith('.quaternion')).map(t => {const b = c.rest[t.name.split('.')[0]], q1 = new T.Quaternion().fromArray(t.values, 0), v = b.clone().slerp(q1, f).toArray(); return new T.QuaternionKeyframeTrack(t.name, [0, .04], [...v, ...v])}));
+ a.stop(); c.mixer.uncacheAction(k, c.root); const n = c.mixer.clipAction(out, c.root); n.play(); n.timeScale = 0; n.setEffectiveWeight(0); c.acts.grip_R = n; c.labgrip = n;
+}
+const zero = c => {for (const a of c.mixer._actions) a.setEffectiveWeight(0)};
+// Pose one body with a clip at time t (seconds), the runtime's fist laid over it.
+function at(h, clip, t, hold = 0) {const c = h.userData.body; zero(c); const a = c.acts[clip]; if (a) {a.setEffectiveWeight(1); const d = a.getClip().duration; a.time = Math.min(d, Math.max(0, t))} if (hold && c.acts.grip_R) {c.acts.grip_R.setEffectiveWeight(200)} c.mixer.update(0); h.updateMatrixWorld(true)}
+const restOf = h => {const c = h.userData.body; c.rest = {}; for (const [k, b] of Object.entries(c.bones)) c.rest[k] = b.quaternion.clone()};
+const verts = (h, sel) => {const m = h.userData.body.body; m.skeleton.update(); const out = [], v = new T.Vector3(); for (const i of sel) {m.getVertexPosition(i, v); out.push(m.localToWorld(v.clone()))} return out};
+window.L = {T, s, r, cam, floor, tex, names, make, at, zero, labGrip, restOf, verts, label, wield, LAB, B, sun};
+window.view = (p, l, fov = 28) => {cam.fov = fov; cam.position.set(...p); cam.lookAt(...l); cam.updateProjectionMatrix()};
+window.ready = true;
+</script>
