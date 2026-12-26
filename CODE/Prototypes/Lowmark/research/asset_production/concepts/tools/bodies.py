@@ -4,7 +4,7 @@ from kit import *
 import kit
 kit.DAB = .5
 LOW = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../../../'))
-RAMPS.update({'mannequin': ('#5f5b57', '#837e78', '#9d9891', '#bab5ae'), 'linen': ('#3b2d20', '#655039', '#86694c', '#b39470'), 'softhide': ('#1d120b', '#3f2819', '#5f3f29', '#91694a'), 'darkhide': ('#150e09', '#2b1e15', '#43301f', '#6c523a')})
+RAMPS.update({'woad': ('#1a232c', '#2f4152', '#48627a', '#7f9bb0'), 'mannequin': ('#5f5b57', '#837e78', '#9d9891', '#bab5ae'), 'linen': ('#3b2d20', '#655039', '#86694c', '#b39470'), 'softhide': ('#1d120b', '#3f2819', '#5f3f29', '#91694a'), 'darkhide': ('#150e09', '#2b1e15', '#43301f', '#6c523a')})
 
 class Body:
     """Body mesh plus measuring helpers. Metres; faces -Y; the character's left is +X."""

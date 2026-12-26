@@ -25,10 +25,20 @@ not from the triangle count.
 | Steel greatsword | Ready to model | `sheets/steel_greatsword.png` | Revision 2: blade wider at the base, ring at -0.075 m, `grip_L` at -0.15 m |
 | Common timber bow | Ready to model | `sheets/timber_bow.png` | 1.33 m with horn tips. Wraps can be painted bands |
 | Iron shield | Ready to model | `sheets/iron_shield.png` | Front faces -Y, fist at the origin |
-| Eleven battleaxes | Approved for experimental production, revision 2 | `sheets/battleaxes.png` | `tools/families.py`: class per metal, method `battleaxe`. Origin and grips match the warhammer |
-| Weapon family sheets, 11 metals | Ready to model, coordinator review open | `sheets/<metal>_weapons.png` | `tools/weapons.py`: `ALL[metal]().<category>()`; categories in `CATS`. Source `blend/<metal>_weapons.blend`. Rebuild with `tools/make_family.py` |
-| Iron armor set | Ready to model, coordinator review open | `sheets/iron_armor.png` | `tools/armour.py` class `Iron`, five pieces on both fitting bodies. Reads the local fitting bodies, which are never committed |
-| Hair, 16 male, 16 female, 12 facial | In progress | | Next |
+| Eleven battleaxes | Approved for experimental production, revision 3 | `sheets/battleaxes.png` | `tools/families.py`: class per metal, method `battleaxe`. Origin and grips match the warhammer |
+| Weapon family sheets, 11 metals | Steel, Cinderbrand, Stillsilver, Ashsteel and Dawnmetal approved for experimental production. Revision 2 of Copper, Iron, Skirl, Mirewrought, Hollowglass and Deepwrought answers the review | `sheets/<metal>_weapons.png` | `tools/weapons.py`: `ALL[metal]().<category>()`; categories in `CATS`. Source `blend/<metal>_weapons.blend`. Rebuild with `tools/make_family.py` |
+| Iron armor set | Revision 2 answers the review; checked in the A-pose only | `sheets/iron_armor.png` | `tools/armour.py` class `Iron`, five pieces on both fitting bodies. Reads the local fitting bodies, which are never committed |
+| Hair, 16 male, 16 female | Ready to model, coordinator review open | `sheets/male_hair.png`, `sheets/female_hair.png` | `tools/hair.py`: lists `MALE`, `FEMALE`, one function per style on a `Head`. Source `blend/<set>_hair.blend`, no head mesh inside |
+| Facial hair, 12 | Ready to model, coordinator review open | `sheets/facial_hair.png` | List `FACIAL`. Sideburns are not yet joined to hairstyles, and beard and hair pairs are untested |
+
+## Revision 2 changes, 26 December
+
+- Hollowglass hatchet and battleaxe: one long faceted cutting edge, one rear shard.
+- Deepwrought dagger, sword, greatsword: angled chisel point. Curved sword and polearm: steps follow one curve.
+- Copper blades: tighter edges, smaller and fainter dimples. Copper and iron spears: clear points.
+- Skirl mace: closed head of six pierced ribs. Mirewrought: paint only, soft shifts that lighten at the edges.
+- Iron armor: waist closed, helmets and collars refitted, slimmer thigh plates, slimmer and shorter boots, blue shirt.
+  The boot sole is now about 9 mm longer than the bare foot, so it cannot get shorter without reshaping the foot.
 
 ## Decisions for Collin
 

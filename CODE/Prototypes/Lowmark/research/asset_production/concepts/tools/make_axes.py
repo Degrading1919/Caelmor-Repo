@@ -1,7 +1,7 @@
 import sys, os
 from sheets import *
 src, base = sys.argv[1], os.path.dirname(os.path.dirname(os.path.abspath(__file__))); F = list(FAM)
-s = Sheet(5760, 3420, 'Eleven Battleaxes', 'Full metal progression, in band order', 'Every axe 1.10 m, one scale, grips on one line', 2, src)
+s = Sheet(5760, 3420, 'Eleven Battleaxes', 'Full metal progression, in band order', 'Every axe 1.10 m, one scale, grips on one line', 3, src)
 step = (s.W - 260) / 11; k = 1010; gy = 1420
 s.d.rectangle((130, gy - .24 * k, s.W - 130, gy + .135 * k), fill=BAND); s.t(140, gy + .135 * k + 8, 'Grip', z=26)
 for i, f in enumerate(F):

@@ -31,10 +31,10 @@ for g in ('male', 'female'):
 xx = X
 for g in ('male', 'female'):
     for bg in ('#6f7a52', '#b9a88a'): xx += s.small(f'{f}_set_{g}_wgame', xx, y + 200, 96, bg, 2) + 16
-X = 2720; s.t(X, y, 'Palette', c=INK); s.swatches(f, X, y + 54, [('Strap leather', '#5f3f29'), ('Dark leather', '#43301f'), ('Homespun', '#86694c')], 196, 84); s.t(X, y + 240, 'Shape kit', c=INK); s.shapes(f, X - 10, y + 280, 190, 246)
+X = 2720; s.t(X, y, 'Palette', c=INK); s.swatches(f, X, y + 54, [('Strap leather', '#5f3f29'), ('Dark leather', '#43301f'), ('Woad shirt', '#48627a')], 196, 84); s.t(X, y + 240, 'Shape kit', c=INK); s.shapes(f, X - 10, y + 280, 190, 246)
 X = 4480; s.t(X, y, 'Construction', c=INK); yy = y + 54
 for a, b in NOTE[f]:
     s.d.text((X, yy), a, font=ft(B, 27), fill=INK)
     for l in textwrap.wrap(b, 66): yy += 36; s.t(X, yy, l, z=27)
     yy += 48
-print('used', y + 620, 'of', s.H); s.im = s.im.crop((0, 0, s.W, int(min(s.H, y + 660)))); s.save(f'{base}/sheets/{f}_armor.png')
+print('used', y + 620, 'of', s.H); s.im = s.im.crop((0, 0, s.W, int(min(s.H, y + 690)))); s.save(f'{base}/sheets/{f}_armor.png')

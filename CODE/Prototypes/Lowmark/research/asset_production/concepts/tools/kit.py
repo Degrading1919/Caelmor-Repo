@@ -71,10 +71,11 @@ def paint(name):
         dict(amp=.12, edge=.22, ao=.8, squash=1, base=.40, light=.46, streak=(1, 1, 1), scale=22)
     if base in ('dawnmetal', 'stillsilver'): p.update(amp=.05, base=.36, streak=(1, 1, 2), scale=2)
     if base == 'ashsteel': p.update(amp=.07, light=.62, scale=9, streak=(1, 1, 1))
-    if base in ('iron', 'mirewrought', 'copper'): p.update(scale=13 if base != 'copper' else 11, streak=(1, 1, 1), amp=.08 if base != 'copper' else .15)
+    if base in ('iron', 'mirewrought', 'copper'): p.update(scale=13 if base != 'copper' else 11, streak=(1, 1, 1), amp=.08 if base != 'copper' else .07)
     if base == 'deepwrought': p.update(amp=.06, light=.6)
     if base in ('linen', 'softhide', 'darkhide', 'mannequin'): p.update(amp=.035, scale=7, base=.30, light=.42)
-    if base == 'mirewrought': p.update(edge=.95)
+    if base.startswith('hair'): p.update(amp=.03, scale=30, streak=(1, 1, .3), base=.26, light=.46, edge=.30, ao=.75)
+    if base == 'mirewrought': p.update(edge=.80, amp=.045, scale=2.6, patina=.34)      # broad soft shifts that lighten toward the edges
     if base == 'steel': p.update(streak=(9, 1, .8), scale=4, amp=.08)
     if base == 'stormwood': p.update(amp=.07, light=.30, base=.42)
     if name.startswith('glass') and not wood: p.update(squash=.5, edge=.95, base=.14, light=.40, amp=.06, scale=6, streak=(1, 1, 3))
@@ -107,6 +108,9 @@ def paint(name):
     v = f('ADD', v, f('MULTIPLY', dab.outputs[0], p['amp'] * DAB))
     v = f('SUBTRACT', v, f('MULTIPLY', f('SUBTRACT', 1., ao.outputs['AO']), p['ao']))
     v = f('ADD', v, f('MULTIPLY', f('MULTIPLY', wear, ao.outputs['AO']), p['edge']))
+    if p.get('patina'):
+        b2 = N.new('ShaderNodeBevel'); b2.inputs['Radius'].default_value = .020; b2.samples = 12
+        v = f('ADD', v, f('MULTIPLY', f('MINIMUM', f('MULTIPLY', f('SUBTRACT', 1., dot(b2.outputs[0], geo.outputs['True Normal'])), 2.2), 1.), p['patina']))
     v = f('ADD', v, att.outputs['Fac'])
     cr = N.new('ShaderNodeValToRGB'); L(v, cr.inputs[0]); e = cr.color_ramp.elements
     while len(e) < 4: e.new(.5)
