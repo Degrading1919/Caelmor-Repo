@@ -4,6 +4,13 @@ METHOD2 painting for the benchmark sets. 26 December 2026. **Steel, all five pie
 
 Pictures: [man](../review/steel_r3_male.jpg) and [woman](../review/steel_r3_female.jpg) (paint only, Landing, storm, close views; made with the reviewer's `lit.mjs`, reflection without sun), [casting at 3.84 s and 2.4 s](../review/steel_r3_cast.jpg) (man above, woman below), [the final body armor in motion](../review/steel_r4_motion.jpg), [cheap fallback](../review/steel_r2_fallback.jpg).
 
+## Stillwater Serpent: small refinements, shimmer and what is open
+
+- **Gloves**: shorter, thinner stitches. **Boots**: the wrap's narrow end inside the leg is dark teal, no longer a pale line. Both match their reviewed models (`verify.py`).
+- **Torsos**: not delivered. The shoulder scales get one more model fix. The recipe already handles the man (he has one more part than the woman) and was tried on 3c008c7 on both bodies.
+- **Shimmer**: both bodies turned in half-degree steps at gameplay size, front and back, Landing and neutral, with the draft torsos. Mean change over the whole figure: .70 to .98 gray levels, against .74 to .88 for the approved Steel set. The man's skirt straps alone: 3.2 to 5.0 with the weave, 1.6 to 3.1 with flat color, on 80 to 120 pixels. So the weave adds a little; left as reviewed. If it shows in the game, lower its contrast in `reed()`.
+- **Not checked**: movement, and shimmer in the live game.
+
 ## Stillwater Serpent: answers to the review of c1eafae
 
 [Pictures](../review/serpent_r4.jpg). The legs passed.
