@@ -57,8 +57,19 @@ RuneScape reference for these four: one frame per type, varied by wood or metal
 - Iron armor: waist closed, helmets and collars refitted, slimmer thigh plates, slimmer and shorter boots, blue shirt.
   The boot sole is now about 9 mm longer than the bare foot, so it cannot get shorter without reshaping the foot.
 
+## Known flaws and limits of the armor sheets, 26 December
+
+- Every armor set was checked in the A-pose only. None has been posed, animated or tested in the game. `HANDOFF_MODELING.md` lists the tests needed.
+- Echohewn: faint ripples on the shoulders of the female mantle.
+- Neck cloth on all soft sets from Goat Leather onward: ragged top edge, visible only in the separate-pieces row.
+- Stillwater Serpent: small break in the pale hem edge at the right thigh on the male fit.
+- Concept meshes are far over the triangle budgets. Use them for shape only.
+- The seven remaining soft sets are on hold at the coordinator's request, and none has been started: Tarnish Serpent, Ember-hardened Hide, Slag Beetle Plate, Volkhari Flameward Leather, Cinderweave Silk, Flaremoth Silk, Firstlight Vestments.
+
 ## Decisions for Collin
 
+- Fell Stag: the standard asks for one swirl on every panel. The sheet shows three in total, one on the chest and one on each tail.
+- Memorywarden: the standard asks for a soft lantern-moss light under the wrap edge. The sheet leaves it out.
 - The bow's horn tips add 3 cm to the standard's 1.30 m length.
 - Tips make most bows 1.31 to 1.36 m tall. The Stillwillow bow is taller still because its lower tip hangs longer, as the standard asks.
 - Cinderbrand and Skirl shields are narrow, so their forearm strap sits at 0.13 to 0.18 m instead of about 0.20 m.
