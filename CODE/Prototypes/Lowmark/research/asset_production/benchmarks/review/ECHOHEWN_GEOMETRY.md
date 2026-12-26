@@ -36,3 +36,34 @@ view.py for both bodies: four sides, plus collar, sleeve, hand, horn, skirt and 
 
 ## Serpent, last model change (033cd29)
 The woman's right shoulder scales are whole at five moments of the run, and the rest is unchanged in walk, idle, bow, casting and arms overhead. It passes and replaces bc5abda as the final model.
+
+# Round 2 (a7c9a7f)
+
+**Verdict: the shapes pass on both bodies and paint can start, with one small fix on the woman's legs piece.**
+
+![Round 2](echohewn_geometry_round2.jpg)
+
+| Fix asked for | Result |
+|---|---|
+| 1. Skirt in idle | Passes. The apron keeps its width and point in idle and walk, and the cream column runs from throat to hem |
+| 2. Skirt in the run | Passes. From behind at 11 moments of the run, the tails lift over the boot like cloth, with whole edges |
+| 3. Mantle while casting | Passes. The man's slit is gone. A nick of a few millimetres is left on the woman |
+| 4. Sleeves | Passes. The flap reaches the elbow and the sleeve sags above the cuff |
+| 5. Hood and collar | Passes. The crown leans back and the collar dips behind. The hood is still a little rounder than the sheet from the side |
+| 6. Horns | Passes. Both ends taper |
+
+## One small fix
+- **Woman, walk at 0.3 s, from the front:** a brown corner of the trousers shows through the skirt beside the apron. It is small, but the walk is common and brown stands out on violet. A weight change or lowering the trouser there should do.
+
+## Accepted
+- The small steps in the underskirt hem and the slits at the man's hip in the run at 0.5 s.
+- The brown tip above the boot in the run at 0.19 and 0.85 s.
+- The sleeve corner beside the mantle in casting at 1.8 s, and the flaps standing out at 2.4 s.
+- A trouser leg beside the cream panel in a long step. It is a split robe, so this looks natural.
+
+## For the paint
+- Hood, mantle, apron and sleeve flap carry the slots and flutes. The large plain back of the mantle needs its three flutes most.
+- Paint the trousers and the inside of the skirt with care: both show in the run.
+- The pale lining of the tails is part of the look.
+
+Not tested: speed of this version, paint, live game lighting.
