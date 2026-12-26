@@ -275,7 +275,7 @@ def shirt(it, off=.008, role='wrap', sleeve='wrist', hem=.055, collar=.018, name
     za = (A3.z + A6.z) / 2; zw = b.cut['waist']; Z = [zw - hem, zw + .005, mix(zw, za, .36), mix(zw, za, .70)]; rows = [level(z, extra=loose * (1 - i / 4) + (.011 + .010 * b.k, .008, 0, 0)[i]) for i, z in enumerate(Z)]
     A = level(za, (0, 1, 2, 7, 8, 9)); A.update({3: A3, 4: A4, 5: A5, 6: A6}); lerp = lambda p, q, t: b.snap(Vector(p).lerp(Vector(q), t), off)
     nz = b.cut['neck']; nk = lambda z, o: (lambda c: [Vector((0 if j in (0, 9) else (c + dr * (min(b.ray(c, dr) or .07, .068) + o)).x, (c + dr * (min(b.ray(c, dr) or .07, .068) + o)).y, z)) for j in range(10) for a in [-math.pi / 2 + math.pi * j / 9] for dr in [Vector((math.cos(a), math.sin(a), 0))]])(Vector((0, b.J['Neck'].lerp(b.E['Neck'], max(0, min(1, (z - b.J['Neck'].z) / (b.E['Neck'].z - b.J['Neck'].z)))).y, z)))
-    N1 = nk(nz + collar, .007); N0 = nk(nz - .028, .010)
+    N1 = nk(nz + collar, .013); N0 = nk(nz - .028, .015)
     front = lambda z: Vector((0, -b.ray((0, 0, z), (0, -1, 0)) - off, z)); back = lambda z: Vector((0, b.ray((0, 0, z), (0, 1, 0)) + off, z))
     zc = min(C3.z, N0[0].z - .03); Bf, Bb, Cf, Cb = front(mix(za, zc, .5)), back((B6.z + za) / 2 + .02), front(zc), back(min(C6.z, N0[9].z - .03))
     B = {0: Bf, 1: lerp(Bf, B3, .36), 2: lerp(Bf, B3, .70), 3: B3, 6: B6, 7: lerp(Bb, B6, .70), 8: lerp(Bb, B6, .36), 9: Bb}; C = {0: Cf, 1: lerp(Cf, C3, .36), 2: lerp(Cf, C3, .70), 3: C3, 4: C4, 5: C5, 6: C6, 7: lerp(Cb, C6, .70), 8: lerp(Cb, C6, .36), 9: Cb}

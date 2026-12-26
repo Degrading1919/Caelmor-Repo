@@ -19,7 +19,13 @@ def torso(b):
     O, ww, dd, cap = round_cap(it, b, ((-.80, .046, .006, .84), (-.62, .064, -.010, .96), (.0, .072, -.030, 1.02), (.56, .056, -.044, 1.0), (.92, .020, -.056, .88), (1.05, -.022, -.066, .72)), smooth=70, lip=.008)
     h, t = J['LeftArm'], b.E['LeftArm']; d = (t - h).normalized(); at = lambda k, o: wear.box_ring(b.sect(('LeftArm',), h.lerp(t, k), d, .02), o, 3, 2.4); it.grid([at(.215, .0120), at(.40, .0150), at(.55, .0190)], 'wrap', axis(b, 'LeftArm'), {'LeftArm': 1}, True, .006, True, back=True, ramp=TAN, name='arm_band', smooth=60)
     dress(it, b, w0, low=('hem', 'belt'), top=dict(role='wrap', ramp=TAN)); land = onto(it, 'breast', 'yoke')
-    for s, e, g in (((.60, .55), ((.112, .094)[b.k], b.cut['neck'] - (.078, .070)[b.k]), 'skin'), ((.62, -.50), ((.136, .106)[b.k], z - (.118, .098)[b.k]), sp)): ribbon(it, land, [(s[0] * r, z + s[1] * r), e], .0135, 'wrap', g, .007 + .004 * (g == 'skin'), ramp=RAW, n=6, lip=.006)
+    tilt = Vector((0, -1, .8)).normalized(); off = lambda x, z_, o: land(x, z_) + tilt * o      # clear of the slope upward as well as forward
+    ribbon(it, off, [(.60 * r, z + .55 * r), (J['LeftArm'].x + .014, J['LeftArm'].z + .006)], .0135, 'wrap', 'skin', .0185, ramp=RAW, n=9, lip=.006)      # runs on under the shoulder cap
+    T = A.BVH(it, 'breast'); cy = J['Spine1'].y; p = land(.62 * r, z - .50 * r); a0 = math.atan2(p.x, cy - p.y); rows = [[], []]      # the lower strap goes round the side to the middle of the back
+    for i in range(10):
+        t = i / 9; a = mix(a0, math.pi, t); d = Vector((math.sin(a), -math.cos(a), 0)); zz = mix(z - .50 * r, z - (.125, .105)[b.k], min(1, t * 1.8))
+        for w, h in zip(rows, (.0135, -.0135)): o = Vector((0, cy, zz + h)); q = T.ray_cast(o + d * .6, -d)[0] or o + d * .15; w.append(q + d * .0105)
+    it.grid(rows, 'wrap', lambda p: Vector((p.x, p.y - cy, 0)), sp, False, .006, True, ramp=RAW, name='strap')
     return it
 
 def hands(b):

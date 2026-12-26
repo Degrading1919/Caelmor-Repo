@@ -150,6 +150,9 @@ def fit_shield(it):
     for p in it.parts:
         if p['name'] in ('handle', 'strap'): p['mat'] = it.zone('wrap', r)
 def fit_tool(it):
+    if it.id == 'net_tool':      # the bag hangs on the other side of the hoop, so it hangs down in the scoop
+        for p in it.parts:
+            if p['name'] not in ('grip_wrap', 'handle'): p['v'] = [Vector((-v.x, -v.y, v.z)) for v in p['v']]
     for p in it.parts:
         if p['name'] == 'grip_wrap' and it.id in ('net_tool', 'prybar_tool') and max(v.z for v in p['v']) < .2:
             for v in p['v']: v.x *= 1.13; v.y *= 1.13

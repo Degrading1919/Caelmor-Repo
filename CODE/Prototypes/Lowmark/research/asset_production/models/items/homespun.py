@@ -51,13 +51,19 @@ def legs(b):
         for P, s0 in ((F_, 8), (K_, 188)):
             r = []
             for j in range(m):
-                g = s0 + 164 * j / (m - 1); p = boxed((c, x, y, E), (.0125, .0135, .025, .027, .025, .022, .022)[i], g, 2.6); q = Vector((p.x * (1 + .10 * t), .02 + (p.y - .02) * (1 + .16 * t), z)); q += Vector((p.x, p.y - .02, 0)).normalized() * .040 * t * abs(math.cos(math.radians((g - 90 if s0 < 90 else g - 270) * 3.29))) ** .8
+                g = s0 + 164 * j / (m - 1); p = boxed((c, x, y, E), (.0125, .0165, .033, .036, .032, .026, .023)[i], g, 2.6); q = Vector((p.x * (1 + .10 * t), .02 + (p.y - .02) * (1 + .16 * t), z)); q += Vector((p.x, p.y - .02, 0)).normalized() * .040 * t * abs(math.cos(math.radians((g - 90 if s0 < 90 else g - 270) * 3.29))) ** .8
                 if i == 6: q.z += .009 * math.sin(j * 1.3 + s0)
                 r.append(q)
             P.append(r)
     ax = lambda p: Vector((p.x, p.y - .02, 0)); sh = [-.16 * (i / 5) * (1 - abs(math.cos(math.radians((8 + 164 * (j + .5) / (m - 1) - 90) * 3.29)))) ** 1 + .03 for i in range(6) for j in range(m - 1)]
     for P, nm in ((F_, 'front_panel'), (K_, 'back_panel')): it.grid(P, 'wrap', ax, bd, False, .006, False, back=True, tone=sh, name=nm, **CL)
-    T = A.BVH(it, 'front_panel'); g = T.ray_cast(Vector((-.095, -.8, mix(zt, lo, .74))), Vector((0, 1, 0))); n = g[1] if g[1].y < 0 else -g[1]; patch(it, g[0] + n * .003, n, U, 3.4, bd, MOSS); it.clear(A.covers(b, 'legs'), only=('trousers',)); it.tuck('trousers', ('hip_band',), .009); it.tuck('trousers', ('front_panel', 'back_panel'), .014, .17); return it
+    T = A.BVH(it, 'front_panel'); g = T.ray_cast(Vector((-.095, -.8, mix(zt, lo, .74))), Vector((0, 1, 0))); n = g[1] if g[1].y < 0 else -g[1]; patch(it, g[0] + n * .003, n, U, 3.4, bd, MOSS); it.clear(A.covers(b, 'legs'), only=('trousers',)); it.tuck('trousers', ('hip_band',), .009); 
+    for nm, d in (('front_panel', F), ('back_panel', -F)):      # trousers behind a panel move with it and stay 3 cm inside, so a raised knee cannot come through
+        T = A.BVH(it, nm); p = next(q for q in it.parts if q['name'] == 'trousers')
+        for i, v in enumerate(p['v']):
+            h = T.ray_cast(Vector((v.x, .02, v.z)), d)[0]
+            if h and (v.y - .02) * d.y > .012: p.setdefault('over', {})[i] = bd; g = (h.y - v.y) * d.y; p['v'][i] = v - d * max(0, .030 - g)
+    return it
 
 def feet(b):
     it = new(b, 'Shoes', 'feet', 1200); t0 = (.300, .290)[b.k]; f = Foot(it, b, SOFT, b.cut['shin'] + .050); S = lambda z, o: wear.box_ring(A.level(b, f.leg, z, .016), o, 3, 2.3); ax = f.ax(); cu = f.top + .012; it.grid([wave(S(cu, .0245), .004, .5), S(cu - .030, .0170), S(cu - .052, .0165), wave(S(cu - .124, .0225), .005, 1.4)], 'wrap', ax, f.LG, True, .006, True, back=True, tone=[t for t in (.05, -.12, -.02) for _ in range(12)], name='fold', **CL)

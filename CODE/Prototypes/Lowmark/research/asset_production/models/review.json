@@ -1,4 +1,13 @@
 {
+ "_issues": [
+  "All bows bend 2 cm or more deeper than the concept sheets so the resting string sits 15 cm from the grip and clears the wrist. The sheets should follow.",
+  "Spear heads are 18% larger than the sheets so they read at game size.",
+  "Closed helmets hide hair and keep beards. For review.",
+  "Long hair and braids are rigid on the head. Following the neck and spine, or a swing bone per braid, needs approval.",
+  "Homespun robes: in a wide stride the trousers show through the front panel in one or two places. Extra skirt bones would change the shared skeleton and need approval.",
+  "Ashsteel, Hollowglass, Deepwrought and Dawnmetal armor is not modelled; the sheets are being redesigned.",
+  "Boarhide, Homespun, Cinderbrand, Stillsilver and Mirewrought armor has been viewed in still poses only, not tested in motion."
+ ],
  "ashsteel_battleaxe": {
   "match": "95%",
   "fit": "not yet; same grip layout as the warhammer"
@@ -55,6 +64,42 @@
  "base_torso_male": {
   "state": "modelled",
   "fit": "passed: rest, chop, slash and run (character thread)"
+ },
+ "beard_braided_beard_male": {
+  "state": "modelled, second pass",
+  "fit": "first pass fitted at the head socket (character thread); this second pass not yet tested in motion"
+ },
+ "beard_chops_male": {
+  "state": "modelled, second pass",
+  "fit": "first pass fitted at the head socket (character thread); this second pass not yet tested in motion"
+ },
+ "beard_circle_male": {
+  "state": "modelled, second pass",
+  "fit": "first pass fitted at the head socket (character thread); this second pass not yet tested in motion"
+ },
+ "beard_curled_moustache_male": {
+  "state": "modelled, second pass",
+  "fit": "first pass fitted at the head socket (character thread); this second pass not yet tested in motion"
+ },
+ "beard_full_beard_male": {
+  "state": "modelled, second pass",
+  "fit": "first pass fitted at the head socket (character thread); this second pass not yet tested in motion"
+ },
+ "beard_goatee_male": {
+  "state": "modelled, second pass",
+  "fit": "first pass fitted at the head socket (character thread); this second pass not yet tested in motion"
+ },
+ "beard_long_beard_male": {
+  "state": "modelled, second pass",
+  "fit": "first pass fitted at the head socket (character thread); this second pass not yet tested in motion"
+ },
+ "beard_long_moustache_male": {
+  "state": "modelled, second pass",
+  "fit": "first pass fitted at the head socket (character thread); this second pass not yet tested in motion"
+ },
+ "beard_moustache_male": {
+  "state": "modelled, second pass",
+  "fit": "first pass fitted at the head socket (character thread); this second pass not yet tested in motion"
  },
  "beard_short_beard_male": {
   "state": "modelled, second pass",
@@ -298,11 +343,127 @@
  "goatwillow_staff": {
   "match": "90%"
  },
+ "hair_bob_female": {
+  "state": "modelled, second pass",
+  "fit": "first pass fitted at the head socket (character thread); this second pass not yet tested in motion"
+ },
+ "hair_bowl_male": {
+  "state": "modelled, second pass",
+  "fit": "first pass fitted at the head socket (character thread); this second pass not yet tested in motion"
+ },
+ "hair_coiled_female": {
+  "state": "modelled, second pass",
+  "fit": "first pass fitted at the head socket (character thread); this second pass not yet tested in motion"
+ },
+ "hair_coiled_male": {
+  "state": "modelled, second pass",
+  "fit": "first pass fitted at the head socket (character thread); this second pass not yet tested in motion"
+ },
+ "hair_crest_braid_male": {
+  "state": "modelled, second pass",
+  "fit": "first pass fitted at the head socket (character thread); this second pass not yet tested in motion"
+ },
+ "hair_cropped_female": {
+  "state": "modelled, second pass",
+  "fit": "first pass fitted at the head socket (character thread); this second pass not yet tested in motion"
+ },
+ "hair_cropped_male": {
+  "state": "modelled, second pass",
+  "fit": "first pass fitted at the head socket (character thread); this second pass not yet tested in motion"
+ },
+ "hair_crown_braid_female": {
+  "state": "modelled, second pass",
+  "fit": "first pass fitted at the head socket (character thread); this second pass not yet tested in motion"
+ },
+ "hair_crown_ring_male": {
+  "state": "modelled, second pass",
+  "fit": "first pass fitted at the head socket (character thread); this second pass not yet tested in motion"
+ },
+ "hair_curly_female": {
+  "state": "modelled, second pass",
+  "fit": "first pass fitted at the head socket (character thread); this second pass not yet tested in motion"
+ },
+ "hair_curly_male": {
+  "state": "modelled, second pass",
+  "fit": "first pass fitted at the head socket (character thread); this second pass not yet tested in motion"
+ },
+ "hair_fringe_bob_female": {
+  "state": "modelled, second pass",
+  "fit": "first pass fitted at the head socket (character thread); this second pass not yet tested in motion"
+ },
+ "hair_high_tail_female": {
+  "state": "modelled, second pass",
+  "fit": "first pass fitted at the head socket (character thread); this second pass not yet tested in motion"
+ },
  "hair_low_bun_female": {
   "state": "modelled, second pass",
   "fit": "first pass fitted at the head socket (character thread); this second pass not yet tested in motion"
  },
+ "hair_low_tail_female": {
+  "state": "modelled, second pass",
+  "fit": "first pass fitted at the head socket (character thread); this second pass not yet tested in motion"
+ },
+ "hair_medium_female": {
+  "state": "modelled, second pass",
+  "fit": "first pass fitted at the head socket (character thread); this second pass not yet tested in motion"
+ },
+ "hair_medium_male": {
+  "state": "modelled, second pass",
+  "fit": "first pass fitted at the head socket (character thread); this second pass not yet tested in motion"
+ },
+ "hair_pixie_female": {
+  "state": "modelled, second pass",
+  "fit": "first pass fitted at the head socket (character thread); this second pass not yet tested in motion"
+ },
+ "hair_receding_male": {
+  "state": "modelled, second pass",
+  "fit": "first pass fitted at the head socket (character thread); this second pass not yet tested in motion"
+ },
+ "hair_short_swept_male": {
+  "state": "modelled, second pass",
+  "fit": "first pass fitted at the head socket (character thread); this second pass not yet tested in motion"
+ },
+ "hair_shoulder_male": {
+  "state": "modelled, second pass",
+  "fit": "first pass fitted at the head socket (character thread); this second pass not yet tested in motion",
+  "notes": "first pass sank into the body with the head back; needs neck and spine weights or a swing bone, waiting for approval"
+ },
+ "hair_side_braid_female": {
+  "state": "modelled, second pass",
+  "fit": "first pass fitted at the head socket (character thread); this second pass not yet tested in motion",
+  "notes": "first pass sank into the body with the nod; needs neck and spine weights or a swing bone, waiting for approval"
+ },
+ "hair_side_part_male": {
+  "state": "modelled, second pass",
+  "fit": "first pass fitted at the head socket (character thread); this second pass not yet tested in motion"
+ },
+ "hair_straight_female": {
+  "state": "modelled, second pass",
+  "fit": "first pass fitted at the head socket (character thread); this second pass not yet tested in motion",
+  "notes": "first pass sank into the body with the head back; needs neck and spine weights or a swing bone, waiting for approval"
+ },
+ "hair_swept_back_male": {
+  "state": "modelled, second pass",
+  "fit": "first pass fitted at the head socket (character thread); this second pass not yet tested in motion"
+ },
+ "hair_tied_back_male": {
+  "state": "modelled, second pass",
+  "fit": "first pass fitted at the head socket (character thread); this second pass not yet tested in motion"
+ },
+ "hair_topknot_male": {
+  "state": "modelled, second pass",
+  "fit": "first pass fitted at the head socket (character thread); this second pass not yet tested in motion"
+ },
  "hair_tousled_male": {
+  "state": "modelled, second pass",
+  "fit": "first pass fitted at the head socket (character thread); this second pass not yet tested in motion"
+ },
+ "hair_twin_braids_female": {
+  "state": "modelled, second pass",
+  "fit": "first pass fitted at the head socket (character thread); this second pass not yet tested in motion",
+  "notes": "first pass sank into the body with the nod; needs neck and spine weights or a swing bone, waiting for approval"
+ },
+ "hair_waves_female": {
   "state": "modelled, second pass",
   "fit": "first pass fitted at the head socket (character thread); this second pass not yet tested in motion"
  },
@@ -730,166 +891,5 @@
  },
  "ventpine_staff": {
   "match": "94%"
- },
- "beard_braided_beard_male": {
-  "state": "modelled, second pass",
-  "fit": "first pass fitted at the head socket (character thread); this second pass not yet tested in motion"
- },
- "beard_chops_male": {
-  "state": "modelled, second pass",
-  "fit": "first pass fitted at the head socket (character thread); this second pass not yet tested in motion"
- },
- "beard_circle_male": {
-  "state": "modelled, second pass",
-  "fit": "first pass fitted at the head socket (character thread); this second pass not yet tested in motion"
- },
- "beard_curled_moustache_male": {
-  "state": "modelled, second pass",
-  "fit": "first pass fitted at the head socket (character thread); this second pass not yet tested in motion"
- },
- "beard_full_beard_male": {
-  "state": "modelled, second pass",
-  "fit": "first pass fitted at the head socket (character thread); this second pass not yet tested in motion"
- },
- "beard_goatee_male": {
-  "state": "modelled, second pass",
-  "fit": "first pass fitted at the head socket (character thread); this second pass not yet tested in motion"
- },
- "beard_long_beard_male": {
-  "state": "modelled, second pass",
-  "fit": "first pass fitted at the head socket (character thread); this second pass not yet tested in motion"
- },
- "beard_long_moustache_male": {
-  "state": "modelled, second pass",
-  "fit": "first pass fitted at the head socket (character thread); this second pass not yet tested in motion"
- },
- "beard_moustache_male": {
-  "state": "modelled, second pass",
-  "fit": "first pass fitted at the head socket (character thread); this second pass not yet tested in motion"
- },
- "hair_bob_female": {
-  "state": "modelled, second pass",
-  "fit": "first pass fitted at the head socket (character thread); this second pass not yet tested in motion"
- },
- "hair_bowl_male": {
-  "state": "modelled, second pass",
-  "fit": "first pass fitted at the head socket (character thread); this second pass not yet tested in motion"
- },
- "hair_coiled_female": {
-  "state": "modelled, second pass",
-  "fit": "first pass fitted at the head socket (character thread); this second pass not yet tested in motion"
- },
- "hair_coiled_male": {
-  "state": "modelled, second pass",
-  "fit": "first pass fitted at the head socket (character thread); this second pass not yet tested in motion"
- },
- "hair_crest_braid_male": {
-  "state": "modelled, second pass",
-  "fit": "first pass fitted at the head socket (character thread); this second pass not yet tested in motion"
- },
- "hair_cropped_female": {
-  "state": "modelled, second pass",
-  "fit": "first pass fitted at the head socket (character thread); this second pass not yet tested in motion"
- },
- "hair_cropped_male": {
-  "state": "modelled, second pass",
-  "fit": "first pass fitted at the head socket (character thread); this second pass not yet tested in motion"
- },
- "hair_crown_braid_female": {
-  "state": "modelled, second pass",
-  "fit": "first pass fitted at the head socket (character thread); this second pass not yet tested in motion"
- },
- "hair_crown_ring_male": {
-  "state": "modelled, second pass",
-  "fit": "first pass fitted at the head socket (character thread); this second pass not yet tested in motion"
- },
- "hair_curly_female": {
-  "state": "modelled, second pass",
-  "fit": "first pass fitted at the head socket (character thread); this second pass not yet tested in motion"
- },
- "hair_curly_male": {
-  "state": "modelled, second pass",
-  "fit": "first pass fitted at the head socket (character thread); this second pass not yet tested in motion"
- },
- "hair_fringe_bob_female": {
-  "state": "modelled, second pass",
-  "fit": "first pass fitted at the head socket (character thread); this second pass not yet tested in motion"
- },
- "hair_high_tail_female": {
-  "state": "modelled, second pass",
-  "fit": "first pass fitted at the head socket (character thread); this second pass not yet tested in motion"
- },
- "hair_low_tail_female": {
-  "state": "modelled, second pass",
-  "fit": "first pass fitted at the head socket (character thread); this second pass not yet tested in motion"
- },
- "hair_medium_female": {
-  "state": "modelled, second pass",
-  "fit": "first pass fitted at the head socket (character thread); this second pass not yet tested in motion"
- },
- "hair_medium_male": {
-  "state": "modelled, second pass",
-  "fit": "first pass fitted at the head socket (character thread); this second pass not yet tested in motion"
- },
- "hair_pixie_female": {
-  "state": "modelled, second pass",
-  "fit": "first pass fitted at the head socket (character thread); this second pass not yet tested in motion"
- },
- "hair_receding_male": {
-  "state": "modelled, second pass",
-  "fit": "first pass fitted at the head socket (character thread); this second pass not yet tested in motion"
- },
- "hair_short_swept_male": {
-  "state": "modelled, second pass",
-  "fit": "first pass fitted at the head socket (character thread); this second pass not yet tested in motion"
- },
- "hair_shoulder_male": {
-  "state": "modelled, second pass",
-  "fit": "first pass fitted at the head socket (character thread); this second pass not yet tested in motion",
-  "notes": "first pass sank into the body with the head back; needs neck and spine weights or a swing bone, waiting for approval"
- },
- "hair_side_braid_female": {
-  "state": "modelled, second pass",
-  "fit": "first pass fitted at the head socket (character thread); this second pass not yet tested in motion",
-  "notes": "first pass sank into the body with the nod; needs neck and spine weights or a swing bone, waiting for approval"
- },
- "hair_side_part_male": {
-  "state": "modelled, second pass",
-  "fit": "first pass fitted at the head socket (character thread); this second pass not yet tested in motion"
- },
- "hair_straight_female": {
-  "state": "modelled, second pass",
-  "fit": "first pass fitted at the head socket (character thread); this second pass not yet tested in motion",
-  "notes": "first pass sank into the body with the head back; needs neck and spine weights or a swing bone, waiting for approval"
- },
- "hair_swept_back_male": {
-  "state": "modelled, second pass",
-  "fit": "first pass fitted at the head socket (character thread); this second pass not yet tested in motion"
- },
- "hair_tied_back_male": {
-  "state": "modelled, second pass",
-  "fit": "first pass fitted at the head socket (character thread); this second pass not yet tested in motion"
- },
- "hair_topknot_male": {
-  "state": "modelled, second pass",
-  "fit": "first pass fitted at the head socket (character thread); this second pass not yet tested in motion"
- },
- "hair_twin_braids_female": {
-  "state": "modelled, second pass",
-  "fit": "first pass fitted at the head socket (character thread); this second pass not yet tested in motion",
-  "notes": "first pass sank into the body with the nod; needs neck and spine weights or a swing bone, waiting for approval"
- },
- "hair_waves_female": {
-  "state": "modelled, second pass",
-  "fit": "first pass fitted at the head socket (character thread); this second pass not yet tested in motion"
- },
- "_issues": [
-  "All bows bend 2 cm or more deeper than the concept sheets so the resting string sits 15 cm from the grip and clears the wrist. The sheets should follow.",
-  "Spear heads are 18% larger than the sheets so they read at game size.",
-  "Closed helmets hide hair and keep beards. For review.",
-  "Long hair and braids are rigid on the head. Following the neck and spine, or a swing bone per braid, needs approval.",
-  "Homespun robes: in a wide stride the trousers show through the front panel in one or two places. Extra skirt bones would change the shared skeleton and need approval.",
-  "Ashsteel, Hollowglass, Deepwrought and Dawnmetal armor is not modelled; the sheets are being redesigned.",
-  "Boarhide, Homespun, Cinderbrand, Stillsilver and Mirewrought armor has been viewed in still poses only, not tested in motion."
- ]
+ }
 }

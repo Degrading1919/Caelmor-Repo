@@ -640,7 +640,7 @@
   "family": "iron",
   "tris": 620,
   "budget": 3500,
-  "gpu_verts": 371,
+  "gpu_verts": 370,
   "zones": 1,
   "draw_calls": 1,
   "open_edges": 0,
@@ -648,7 +648,7 @@
   "size": [
    0.71,
    0.246,
-   0.511
+   0.51
   ],
   "min": [
    -0.355,
@@ -658,13 +658,13 @@
   "max": [
    0.355,
    0.122,
-   1.458
+   1.457
   ],
   "anchors": {},
   "set": "fitted_layers",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 37528
+  "glb_bytes": 37472
  },
  "base_torso_male": {
   "id": "base_torso_male",
@@ -681,7 +681,7 @@
   "size": [
    0.851,
    0.305,
-   0.628
+   0.626
   ],
   "min": [
    -0.426,
@@ -691,7 +691,7 @@
   "max": [
    0.426,
    0.181,
-   1.541
+   1.539
   ],
   "anchors": {},
   "set": "fitted_layers",
@@ -1300,7 +1300,7 @@
   "family": "iron",
   "tris": 2294,
   "budget": 3500,
-  "gpu_verts": 2412,
+  "gpu_verts": 2414,
   "zones": 5,
   "draw_calls": 1,
   "open_edges": 0,
@@ -1308,7 +1308,7 @@
   "size": [
    0.71,
    0.312,
-   0.528
+   0.527
   ],
   "min": [
    -0.355,
@@ -1318,13 +1318,13 @@
   "max": [
    0.355,
    0.172,
-   1.454
+   1.453
   ],
   "anchors": {},
   "set": "boarhide_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 162508
+  "glb_bytes": 162624
  },
  "boarhide_torso_male": {
   "id": "boarhide_torso_male",
@@ -1333,7 +1333,7 @@
   "family": "iron",
   "tris": 2342,
   "budget": 3500,
-  "gpu_verts": 2398,
+  "gpu_verts": 2401,
   "zones": 5,
   "draw_calls": 1,
   "open_edges": 0,
@@ -1357,7 +1357,7 @@
   "set": "boarhide_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 162084
+  "glb_bytes": 162252
  },
  "bogoak_bow": {
   "id": "bogoak_bow",
@@ -2248,7 +2248,7 @@
   "family": "cinderbrand",
   "tris": 1910,
   "budget": 3500,
-  "gpu_verts": 1783,
+  "gpu_verts": 1776,
   "zones": 4,
   "draw_calls": 1,
   "open_edges": 0,
@@ -2272,7 +2272,7 @@
   "set": "cinderbrand_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 125008
+  "glb_bytes": 124616
  },
  "cinderbrand_torso_male": {
   "id": "cinderbrand_torso_male",
@@ -2281,7 +2281,7 @@
   "family": "cinderbrand",
   "tris": 1962,
   "budget": 3500,
-  "gpu_verts": 1775,
+  "gpu_verts": 1776,
   "zones": 4,
   "draw_calls": 1,
   "open_edges": 0,
@@ -2305,7 +2305,7 @@
   "set": "cinderbrand_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 125444
+  "glb_bytes": 125500
  },
  "cinderbrand_warhammer": {
   "id": "cinderbrand_warhammer",
@@ -3144,9 +3144,9 @@
   "name": "Copper Body Armor",
   "category": "torso",
   "family": "copper",
-  "tris": 2178,
+  "tris": 2262,
   "budget": 3500,
-  "gpu_verts": 2002,
+  "gpu_verts": 2108,
   "zones": 2,
   "draw_calls": 1,
   "open_edges": 0,
@@ -3154,7 +3154,7 @@
   "size": [
    0.71,
    0.312,
-   0.501
+   0.499
   ],
   "min": [
    -0.355,
@@ -3164,22 +3164,22 @@
   "max": [
    0.355,
    0.144,
-   1.449
+   1.447
   ],
   "anchors": {},
   "set": "copper_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 138408
+  "glb_bytes": 144792
  },
  "copper_torso_male": {
   "id": "copper_torso_male",
   "name": "Copper Body Armor",
   "category": "torso",
   "family": "copper",
-  "tris": 2232,
+  "tris": 2316,
   "budget": 3500,
-  "gpu_verts": 1996,
+  "gpu_verts": 2098,
   "zones": 2,
   "draw_calls": 1,
   "open_edges": 0,
@@ -3203,7 +3203,7 @@
   "set": "copper_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 138520
+  "glb_bytes": 144736
  },
  "copper_warhammer": {
   "id": "copper_warhammer",
@@ -6415,31 +6415,31 @@
   "family": "iron",
   "tris": 1266,
   "budget": 2500,
-  "gpu_verts": 1120,
+  "gpu_verts": 1116,
   "zones": 2,
   "draw_calls": 1,
   "open_edges": 0,
   "sliver_tris": 0,
   "size": [
-   0.539,
-   0.403,
+   0.541,
+   0.407,
    0.925
   ],
   "min": [
-   -0.27,
-   -0.179,
+   -0.271,
+   -0.181,
    0.154
   ],
   "max": [
-   0.27,
-   0.225,
+   0.271,
+   0.226,
    1.079
   ],
   "anchors": {},
   "set": "homespun_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 90488
+  "glb_bytes": 90432
  },
  "homespun_legs_male": {
   "id": "homespun_legs_male",
@@ -6448,31 +6448,31 @@
   "family": "iron",
   "tris": 1266,
   "budget": 2500,
-  "gpu_verts": 1117,
+  "gpu_verts": 1112,
   "zones": 2,
   "draw_calls": 1,
   "open_edges": 0,
   "sliver_tris": 0,
   "size": [
-   0.55,
-   0.432,
+   0.552,
+   0.437,
    0.877
   ],
   "min": [
-   -0.275,
-   -0.193,
+   -0.276,
+   -0.196,
    0.155
   ],
   "max": [
-   0.275,
-   0.239,
+   0.276,
+   0.241,
    1.032
   ],
   "anchors": {},
   "set": "homespun_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 90780
+  "glb_bytes": 90776
  },
  "homespun_torso_female": {
   "id": "homespun_torso_female",
@@ -6481,7 +6481,7 @@
   "family": "iron",
   "tris": 1845,
   "budget": 3500,
-  "gpu_verts": 1609,
+  "gpu_verts": 1608,
   "zones": 2,
   "draw_calls": 1,
   "open_edges": 0,
@@ -6489,7 +6489,7 @@
   "size": [
    0.71,
    0.321,
-   0.538
+   0.537
   ],
   "min": [
    -0.355,
@@ -6499,13 +6499,13 @@
   "max": [
    0.355,
    0.18,
-   1.455
+   1.454
   ],
   "anchors": {},
   "set": "homespun_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 114348
+  "glb_bytes": 114292
  },
  "homespun_torso_male": {
   "id": "homespun_torso_male",
@@ -6514,7 +6514,7 @@
   "family": "iron",
   "tris": 1887,
   "budget": 3500,
-  "gpu_verts": 1604,
+  "gpu_verts": 1600,
   "zones": 2,
   "draw_calls": 1,
   "open_edges": 0,
@@ -6538,7 +6538,7 @@
   "set": "homespun_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 114500
+  "glb_bytes": 114276
  },
  "iron_battleaxe": {
   "id": "iron_battleaxe",
@@ -7052,7 +7052,7 @@
   "family": "iron",
   "tris": 1504,
   "budget": 2500,
-  "gpu_verts": 1573,
+  "gpu_verts": 1577,
   "zones": 2,
   "draw_calls": 1,
   "open_edges": 0,
@@ -7076,7 +7076,7 @@
   "set": "iron_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 110448
+  "glb_bytes": 110672
  },
  "iron_mace": {
   "id": "iron_mace",
@@ -7325,7 +7325,7 @@
   "family": "iron",
   "tris": 1486,
   "budget": 3500,
-  "gpu_verts": 1658,
+  "gpu_verts": 1667,
   "zones": 3,
   "draw_calls": 1,
   "open_edges": 0,
@@ -7349,16 +7349,16 @@
   "set": "iron_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 114924
+  "glb_bytes": 115484
  },
  "iron_torso_male": {
   "id": "iron_torso_male",
   "name": "Iron Body Armor",
   "category": "torso",
   "family": "iron",
-  "tris": 1494,
+  "tris": 1498,
   "budget": 3500,
-  "gpu_verts": 1596,
+  "gpu_verts": 1593,
   "zones": 3,
   "draw_calls": 1,
   "open_edges": 0,
@@ -7382,7 +7382,7 @@
   "set": "iron_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 111680
+  "glb_bytes": 111536
  },
  "iron_warhammer": {
   "id": "iron_warhammer",
@@ -8256,7 +8256,7 @@
   "family": "mirewrought",
   "tris": 1642,
   "budget": 3500,
-  "gpu_verts": 1600,
+  "gpu_verts": 1607,
   "zones": 3,
   "draw_calls": 1,
   "open_edges": 0,
@@ -8280,7 +8280,7 @@
   "set": "mirewrought_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 112868
+  "glb_bytes": 113264
  },
  "mirewrought_torso_male": {
   "id": "mirewrought_torso_male",
@@ -8289,7 +8289,7 @@
   "family": "mirewrought",
   "tris": 1704,
   "budget": 3500,
-  "gpu_verts": 1607,
+  "gpu_verts": 1609,
   "zones": 3,
   "draw_calls": 1,
   "open_edges": 0,
@@ -8313,7 +8313,7 @@
   "set": "mirewrought_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 113984
+  "glb_bytes": 114096
  },
  "mirewrought_warhammer": {
   "id": "mirewrought_warhammer",
@@ -8380,12 +8380,12 @@
   ],
   "min": [
    -0.171,
-   -0.261,
+   -0.023,
    -0.34
   ],
   "max": [
    0.171,
-   0.023,
+   0.261,
    0.697
   ],
   "anchors": {
@@ -9384,7 +9384,7 @@
   "family": "skirl",
   "tris": 2292,
   "budget": 3500,
-  "gpu_verts": 2274,
+  "gpu_verts": 2265,
   "zones": 3,
   "draw_calls": 1,
   "open_edges": 0,
@@ -9408,7 +9408,7 @@
   "set": "skirl_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 154152
+  "glb_bytes": 153648
  },
  "skirl_torso_male": {
   "id": "skirl_torso_male",
@@ -9417,7 +9417,7 @@
   "family": "skirl",
   "tris": 2362,
   "budget": 3500,
-  "gpu_verts": 2291,
+  "gpu_verts": 2292,
   "zones": 3,
   "draw_calls": 1,
   "open_edges": 0,
@@ -9441,7 +9441,7 @@
   "set": "skirl_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 155812
+  "glb_bytes": 155868
  },
  "skirl_warhammer": {
   "id": "skirl_warhammer",
@@ -10262,7 +10262,7 @@
   "family": "steel",
   "tris": 1816,
   "budget": 3500,
-  "gpu_verts": 1913,
+  "gpu_verts": 1909,
   "zones": 3,
   "draw_calls": 1,
   "open_edges": 0,
@@ -10286,7 +10286,7 @@
   "set": "steel_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 131132
+  "glb_bytes": 130908
  },
  "steel_torso_male": {
   "id": "steel_torso_male",
@@ -10295,7 +10295,7 @@
   "family": "steel",
   "tris": 1878,
   "budget": 3500,
-  "gpu_verts": 1845,
+  "gpu_verts": 1847,
   "zones": 3,
   "draw_calls": 1,
   "open_edges": 0,
@@ -10319,7 +10319,7 @@
   "set": "steel_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 127936
+  "glb_bytes": 128048
  },
  "steel_warhammer": {
   "id": "steel_warhammer",
@@ -11156,7 +11156,7 @@
   "family": "stillsilver",
   "tris": 1772,
   "budget": 3500,
-  "gpu_verts": 1483,
+  "gpu_verts": 1480,
   "zones": 3,
   "draw_calls": 1,
   "open_edges": 0,
@@ -11180,7 +11180,7 @@
   "set": "stillsilver_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 106764
+  "glb_bytes": 106596
  },
  "stillsilver_torso_male": {
   "id": "stillsilver_torso_male",
@@ -11189,7 +11189,7 @@
   "family": "stillsilver",
   "tris": 1822,
   "budget": 3500,
-  "gpu_verts": 1477,
+  "gpu_verts": 1479,
   "zones": 3,
   "draw_calls": 1,
   "open_edges": 0,
@@ -11213,7 +11213,7 @@
   "set": "stillsilver_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 106960
+  "glb_bytes": 107072
  },
  "stillsilver_warhammer": {
   "id": "stillsilver_warhammer",
