@@ -146,7 +146,7 @@ def under(it, name, H, z0, z1, gone, share=.94, bind=None, wide=1.22):
         for i, v in enumerate(p['v']):
             if not z0 < v.z < z1: continue
             q = H.q(v.z); w, d = H.w(v.z), (H.f if v.y < 0 else H.b)(v.z); e = (abs(v.x / w) ** q + abs(v.y / d) ** q) ** (1 / q)
-            if e > wide: continue
+            if e > wide or abs(v.x) > w + .03: continue      # past the hull at the side is an arm
             if e > share: p['v'][i] = Vector((v.x * share / e, v.y * share / e, v.z))
             if bind and e > .7: p.setdefault('over', {})[i] = bind
             if gone(math.degrees(math.atan2(abs(v.x), -v.y)), v.z): dead.add(i)

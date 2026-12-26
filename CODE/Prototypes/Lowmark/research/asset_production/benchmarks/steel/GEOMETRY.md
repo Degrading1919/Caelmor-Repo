@@ -1,18 +1,18 @@
 # Steel benchmark: untextured geometry
 
-26 December 2026. Ready for the independent geometry review. Not approved, and not in the game.
+26 December 2026. Second version, after the first independent review. Ready for the recheck. Not approved, and not in the game.
 Built by [steel.py](steel.py) with [plate.py](../tools/plate.py). Models: `../glb/steel_<head|torso|hands|legs|feet>_<male|female>.glb`.
 Pictures: [grey views and black outlines](steel_geometry.jpg), [both rear plate lengths in hard poses](steel_rear_plate_lengths.jpg)
 (top half full length, bottom half 8 cm shorter; made before the last clearance changes at the hips).
 
 | Piece | Triangles, male / female | GPU vertices | Where they went |
 |---|---|---|---|
-| head | 1,944 / 1,944 | 1,867 / 1,860 | Separate brow, face plate, cheeks, neck guard and mail drape |
-| torso | 3,568 / 3,592 | 3,445 / 3,467 | Three domed shoulder plates a side with closed undersides, two-tier collar, V plates front and back |
-| hands | 1,780 / 1,778 | 1,532 / 1,556 | One long shaped forearm plate, closed inside, and a hand plate that wraps the outer edge |
-| legs | 4,550 / 4,550 | 4,909 / 4,875 | Three plate rows a side, full rear, bordered navy panels, pyramid knees, shin and calf plates |
-| feet | 2,012 / 1,970 | 2,016 / 2,018 | Three overlapping foot plates, heel cup, ankle collar, sole that follows the plates |
-| Whole set | 13,854 / 13,834 | 13,769 / 13,776 | Prototype Steel: 5,743 / 5,679 triangles |
+| head | 2,048 / 2,048 | 1,943 / 1,927 | Round dome, brow, ridged face plate with cheek planes, neck guard and mail drape |
+| torso | 4,172 / 4,168 | 3,952 / 3,996 | Three domed shoulder plates a side with closed undersides, two-tier collar, V plates, shaped waist with side panels |
+| hands | 2,228 / 2,226 | 1,970 / 1,994 | One long shaped forearm plate, closed inside, a wide hand plate and a knuckle plate |
+| legs | 4,406 / 4,406 | 4,741 / 4,707 | Three plate rows a side, full rear, bordered navy panels, knee shields, shin and calf plates |
+| feet | 2,888 / 2,888 | 2,650 / 2,642 | A closed mail shoe with toe, two foot plates, heel plate and ankle collar over it |
+| Whole set | 15,742 / 15,736 | 15,256 / 15,266 | Prototype Steel: 5,743 / 5,679 triangles |
 
 One mesh and one material per piece. The colors are placeholders for the painted textures.
 
@@ -20,21 +20,29 @@ One mesh and one material per piece. The colors are placeholders for the painted
 - **Rear center plate: full length.** It stays clear of the legs standing, crouched, kneeling and bent over, and it is the strongest shape on the back.
 - Edges follow the three grades in the brief. Rims widen toward a point and fade at the ends.
 - Every metal plate moves with one bone. The mail flap behind the rear plate is the only skirt part shared between hip and thigh.
-- The waist plate runs 2 cm lower than the brief, under the belt, so no gap opens when the body bends.
-- Face plate and front collar were shortened so the chin clears the collar more often.
+- The waist plate, buckle and front of the belt lean together. The back of the belt stays on the hips.
+- The first hip row and the rear plate flare at the hem, so the lower rows swing under them.
+- The bottom of the tail plate stands further out again. Set closer, the thigh came through it when a leg swung back.
+- The mail behind the plates is drawn in, and mail that can never be seen under the chest plate is removed.
+- The extra triangles since the first version went into the closed boots, knuckles, waist and helmet.
 
 ## Motion test
-The character thread's test (`lab_suite.mjs test`), 44 movements and poses on each body, final build: no metal plate stretches.
-Skin is found in six of the 88 runs, 1 to 3 points each. Close-ups of the worst one (casting, 20 mm at the neck) show no visible skin.
+The character thread's test (`lab_suite.mjs test`), 44 movements and poses on each body, run on this build: no metal plate stretches in any of the 88 runs.
+Skin is found in six runs, 1 to 3 points each: 2 to 3 mm at the neck in five, 20 mm in the casting pose. The casting close-up shows no visible skin; the 2 to 3 mm ones were not looked at.
+
+Crossings counted by the test, first version of these changes against this build:
+- Left hip rows through the first row: from 19 movements to 4 on the male, 3 to 2 on the female.
+- Right hip rows through the first row: from 18 movements to 15 on the male, and no longer in the female list. Close-ups of the sword swing show the rows staying in order, with thin edges still meeting.
+- Right hip rows or thigh parts through the rear plates: from 7 movements to 4 on the male, 6 to 3 on the female.
+
+Each body piece was also looked at worn alone on the bare body, both bodies: no torn edges, no open slots and no skin inside a boot. The helmet was not part of that check.
 
 ## Known faults
-- **Deep crouch, both bodies: the front of the waist plate swings down through the belt and hides it, leaving part of the buckle in view.**
-  Found after handoff. The extra 2 cm below the belt line probably makes it worse; a version without it has not been tested. To be fixed with the review's changes.
-- Arm pulled right across the chest (casting, some swings): the mail sleeve bulges through the chest plate.
-- Side hip plates still cut the rear plate by up to about 30 mm at the extremes of 6 to 10 movements, down from almost all of them.
-- Female, deep crouch: small dark slits in the rear hip plate under the belt.
+- Arm pulled right across the chest (casting, some swings): the mail sleeve still bulges over the chest plate, and the shoulder plate crosses it.
+- Deep crouch: small dark slits remain at the back of the belt, clearest on the female and seen from the side. On the male, the buckle tilts.
+- Casting, leg swung back: the thigh still touches the rear plates, up to 35 mm by the test's measure.
+- The waist plate can cross the chest plate by about 25 mm in 10 movements when the body leans.
 - Overhead: the lower two shoulder plates flip up beside the helmet.
-- Head bent fully down: the chin still meets the collar.
-- Small gap between shoulder cap and collar on the male, visible as a light spot in the front outline.
+- Head bent fully down: the chin meets the collar in 3 movements on each body, 26 to 28 mm.
 - The hammer and shield carry poses cut the armor. That is a pose fault, also present on the prototype.
 - Beards come through the closed face plate. Hiding them is Collin's decision.
