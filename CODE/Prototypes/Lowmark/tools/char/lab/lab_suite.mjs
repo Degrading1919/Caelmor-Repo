@@ -8,7 +8,8 @@
 //   ... test --wear steel [--from benchmarks] [--sheet]  every movement and stress pose, both bodies: numbers, and pictures of the worst moments
 import {createServer} from 'node:http';
 import {readFile, writeFile, mkdir} from 'node:fs/promises';
-import {existsSync} from 'node:fs';
+import {existsSync, readFileSync, statSync} from 'node:fs';
+import {createHash} from 'node:crypto';
 import {extname, normalize} from 'node:path';
 import {launch} from '../../harness.mjs';
 import {patch} from './body_patch.mjs';
@@ -34,7 +35,9 @@ try {
  }
  // `--wear steel` is the whole set; `--wear steel_head,serpent_torso,...` any mix. Models come from models/glb, or benchmarks/glb with --from benchmarks.
  const SLOTS = ['head', 'torso', 'legs', 'feet', 'hands'], DIRS = {models: '/research/asset_production/models/glb/', benchmarks: '/research/asset_production/benchmarks/glb/'}, dir = DIRS[arg('--from', 'models')], sexOf = n => n.includes('reff') ? 'female' : 'male';
- const urls = (wear, n, say = true) => (/[_,]/.test(wear) ? wear.split(',') : SLOTS.map(s => wear + '_' + s)).map(x => {const [d, k] = x.includes(':') ? x.split(':') : ['', x]; return `${DIRS[d] ?? dir}${k}_${sexOf(n)}.glb`}).filter(u => existsSync('.' + u) || (say && console.log('no such piece:', u), false));
+ // Which build was measured: a short hash and save time per piece, and a warning when a piece is saved again during the run.
+ const seen = {}, stamp = u => createHash('md5').update(readFileSync('.' + u)).digest('hex').slice(0, 8) + ' ' + statSync('.' + u).mtime.toLocaleTimeString('en-US', {timeZone: 'America/New_York'}), note = l => {for (const u of l) seen[u] ??= stamp(u); return l}; globalThis.build = () => ({pieces: seen, changedDuringRun: Object.keys(seen).filter(u => !existsSync('.' + u) || stamp(u) !== seen[u])});
+ const urls = (wear, n, say = true) => note( (/[_,]/.test(wear) ? wear.split(',') : SLOTS.map(s => wear + '_' + s)).map(x => {const [d, k] = x.includes(':') ? x.split(':') : ['', x]; return `${DIRS[d] ?? dir}${k}_${sexOf(n)}.glb`}).filter(u => existsSync('.' + u) || (say && console.log('no such piece:', u), false)));
  if (mode === 'test') {
   const p = await page(b, 300, 300), wear = arg('--wear', 'steel'), name = arg('--out', wear.split(',')[0]), only = arg('--only', ''), all = {};
   for (const n of BODIES) {
@@ -102,4 +105,5 @@ try {
    await writeFile(OUT + `cost_${arg('--out', wear)}_${GPU}.json`, JSON.stringify(out));
   } finally {w.kill()}
  }
+ const bd = globalThis.build(); if (bd.changedDuringRun.length) console.log('\nWARNING: saved again during this run, so results mix two builds:', bd.changedDuringRun.map(x => x.split('/').pop()).join(', ')); if (Object.keys(bd.pieces).length) await writeFile(OUT + `build_${mode}_${arg('--out', arg('--wear', 'x').split(',')[0])}.json`, JSON.stringify(bd, null, 1));
 } finally {await b.close(); srv.close()}

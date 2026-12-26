@@ -1,6 +1,6 @@
 # Fitting limits for the three benchmark sets
 
-Measured 26 December 2026 with `node tools/char/lab/lab_suite.mjs limits`, every 0.06 s of 26 clips on both
+Measured 26 December 2026 with `node tools/char/lab/lab_suite.mjs limits`, every 0.06 s of 29 movements on both
 refined bodies, plus 15 hand-set stress poses for movements that have no clip (overhead, crouch, kneel, high
 step, lunge, side step, bend, twist, head turns, arms crossed). Stress poses are stills, not animation.
 Neither body is frozen. The advice under each table is a starting point; the set tests decide.
