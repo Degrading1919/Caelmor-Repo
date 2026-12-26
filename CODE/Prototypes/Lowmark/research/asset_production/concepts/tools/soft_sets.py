@@ -92,7 +92,7 @@ class Boarhide(Soft):
 class Homespun(Soft):
     """Loose oatmeal cloth: a straight tunic with a rope belt, front and back panels with an uneven hem, one square patch, a slack hood."""
     m = 'homespun'; shirt = 'undermoss'; glove = 'softhide'; trousers = 'undermoss'; boot = 'softhide'
-    cord = 'rope'; roll = .0100; flare = 1.
+    cord = 'rope'; roll = .0100; flare = 1.; drop = 0.
     def hem(s, R, a=.012, seed=0.): return [p + UP * a * (math.sin(j * TAU / len(R) * 3 + seed) + .6 * math.sin(j * TAU / len(R) * 7 + 2 * seed)) for j, p in enumerate(R)]
     def patch(s, P, N_, U, w=3.0, m='mossdye'):
         N_ = Vector(N_).normalized(); U = (Vector(U) - N_ * Vector(U).dot(N_)).normalized(); V_ = N_.cross(U); slab('patch', P + N_ * .002, U, V_, f'M {-w},{w * .92} L {w * .94},{w} L {w},{-w * .94} L {-w * .95},{-w}', m, .005)
@@ -134,7 +134,7 @@ class Homespun(Soft):
             for i in range(5): k = .42 + .115 * i; o = .013 - .0008 * i; R0, R1 = s.fore(side, k, o, 2.2, 24), s.fore(side, k + .135, o + .0015, 2.2, 24); tl = lambda R, e: [p + UP * e * math.sin(j * TAU / 24) for j, p in enumerate(R)]; shell('wrap', [tl(R0, .008), tl(R1, .008)], s.m, .004, sharp=70)
             tube('wrap_tie', s.fore(side, .50, .017, 2.2, 24), .0048, s.cord, 6)
     def legs(s):
-        s.legskin(); w0 = s.waist; b = s.b; ids = b.group('Hips', 'Spine', 'LeftUpLeg', 'RightUpLeg', 'LeftLeg', 'RightLeg'); lo = s.z(.36, .345); out = []
+        s.legskin(); w0 = s.waist; b = s.b; ids = b.group('Hips', 'Spine', 'LeftUpLeg', 'RightUpLeg', 'LeftLeg', 'RightLeg'); lo = s.z(.36, .345) - s.drop; out = []
         shell('waistband', [s.hipring(w0 + .012, .013), s.hipring(w0 - .040, .014)], s.m, .005, sharp=60)
         for i, z in enumerate([w0 - .030 + (lo - w0 + .030) * k / 12 for k in range(13)]):   # panels hang straight from the widest point
             R = s.clear(boxy(b.section(Vector((0, .02, z)), Vector((0, .02, z + 1)), 0, ids, .02), .016, 2.6, N72), .022, .06)

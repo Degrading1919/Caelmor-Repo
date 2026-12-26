@@ -79,6 +79,9 @@ def shatter(poly, seeds, kx):
     return out
 
 class Top(Late):
+    def neckcloth(s):
+        """Cloth up to the jaw, so no skin shows between a closed helm and the collar."""
+        s.b.skin('neckcloth', s.shirt, lambda v, g: s.neck - .05 < v.z < s.neck + .075 and ('Neck' in g or g == 'Head' or 'Spine' in g), .006)
     def trunk(s, o, sq=2.6, extra=0.):
         zs = [s.waist - .05 + (s.hi + .008 - s.waist + .05) * k / 11 for k in range(12)]; q = [s.W(z) for z in zs]; q = [(*c[:3], tuple((q[max(0, i - 1)][3][j] + 2 * c[3][j] + q[min(11, i + 1)][3][j]) / 4 for j in range(4))) for i, c in enumerate(q)]; return Surf([s.clear(boxy(c, o, sq, 72), max(o, .019)) for c in q], zs)
     def thigh(s, side, o, sq=2.4): ks = [-.16, -.05, .08, .2, .32, .44, .56, .68, .80, .92]; return Surf([s.leg(side, k, o, sq, (0, 360), 73) for k in ks], ks)
@@ -154,7 +157,7 @@ class Hollowglass(Top):
         V = lambda z, k, o: R(z, k, o, 2.3, 23, math.radians(2), math.radians(178)); shell('visor_brow', [V(brow - .018, 1.0, .011), V(brow + .018, .99, .009)], s.m, .007, closed=False); shell('visor', [V(T_ - s.z(.202, .198), .78, .005), V(T_ - .165, 1.0, .010), V(brow - .036, 1.0, .013)], s.m, .006, closed=False); shell('visor_dark', [V(brow - .042, 1.0, .001), V(brow - .010, 1.0, .001)], 'hollowglass.dark', .002, closed=False)
         S = s.headS(R, .0, 2.3, zs[:5], ks[:5]); s.glass(S, [(112, brow + .004), (124, brow + .046), (92, T_ + .006), (20, T_ + .006), (-34, brow + .040), (-30, brow + .002)], [(78, brow + .036), (14, brow + .030)], .0016, .015, .007); s.claws(S, [(112, brow + .006), (124, brow + .046), (92, T_ + .004), (20, T_ + .004), (-34, brow + .040), (-30, brow + .006)], (1, 3), .012, .006, .024)
     def torso(s):
-        s.chest(); s.cloth(); w0, a = s.waist, s.arm; s.plates('breast', [w0 + .046 + (s.hi - w0 - .046) * k / 8 for k in range(9)], (.014, .014, .015, .017, .018, .018, .016, .015, .014), s.m, 2.8, (.002, .004, .006, .008, .009, .008, .005), .05); s.yoke(s.m, 2.5); cx, O_ = s.low_waist(w0, .018, 2.8, s.m); tube('wire_belt', [cx + v * 1.04 + UP * (w0 + .008) for v in O_], .0085, 'greyhide', 8)
+        s.chest(); s.cloth(); s.neckcloth(); w0, a = s.waist, s.arm; s.plates('breast', [w0 + .046 + (s.hi - w0 - .046) * k / 8 for k in range(9)], (.014, .014, .015, .017, .018, .018, .016, .015, .014), s.m, 2.8, (.002, .004, .006, .008, .009, .008, .005), .05); s.yoke(s.m, 2.5); cx, O_ = s.low_waist(w0, .018, 2.8, s.m); tube('wire_belt', [cx + v * 1.04 + UP * (w0 + .008) for v in O_], .0085, 'greyhide', 8)
         S = s.trunk(.018); t = s.hi - .002; k = (t - w0 - .07) / .37; Z = lambda d: t - d * k
         s.glass(S, [(4, t), (118, t), (152, Z(.075)), (128, Z(.21)), (84, Z(.345)), (34, Z(.30)), (6, Z(.17))], [(58, Z(.085)), (118, Z(.075)), (92, Z(.235)), (22, Z(.215))], .0029, .024, .016, lit=(0,))
         s.claws(S, [(4, t), (118, t), (152, Z(.075)), (128, Z(.21)), (84, Z(.345)), (34, Z(.30)), (6, Z(.17))], (1, 2, 3, 4, 5), .026)
@@ -181,7 +184,7 @@ class Deepwrought(Top):
         shell('lower_block', [F(lo, .99, .008), F(lo + .010, 1.01, .013), F(sl - .020, 1.02, .013), F(sl - .010, 1.01, .008)], s.m, .008, sharp=28); shell('slit_dark', [F(z, 1., .003) for z in (sl - .026, sl + .016)], s.m + '.dark', .003); shell('slit_wall', [R(z, 1.01, .008, 3.4, 34, math.radians(152), math.radians(388)) for z in (sl - .016, sl + .008)], s.m, .005, closed=False, sharp=28)
         shell('upper_block', [F(sl + .002, 1.01, .008), F(sl + .012, 1.02, .013), F(T_ - .020, 1.00, .013), F(T_ + .004, .93, .011), F(T_ + .018, .76, .008), F(T_ + .022, .40, .004), F(T_ + .0225, .001, 0)], s.m, .008, sharp=28)
     def torso(s):
-        s.chest(); s.cloth(); w0, a, t = s.waist, s.arm, s.hi - .004; f = s.z(1., .88); d = s.m + '.dark'; s.plates('base', [w0 + .040 + (s.hi - w0 - .040) * k / 8 for k in range(9)], (.014,) * 9, d, 2.8, n=40); s.yoke(s.m, 2.8, th=.008, n=36, sharp=60); S = s.trunk(.014, 2.8); b = w0 + .072; k = (t - b) / .31; Z = lambda q: t - q * k
+        s.chest(); s.cloth(); s.neckcloth(); w0, a, t = s.waist, s.arm, s.hi - .004; f = s.z(1., .88); d = s.m + '.dark'; s.plates('base', [w0 + .040 + (s.hi - w0 - .040) * k / 8 for k in range(9)], (.014,) * 9, d, 2.8, n=40); s.yoke(s.m, 2.8, th=.008, n=36, sharp=60); S = s.trunk(.014, 2.8); b = w0 + .072; k = (t - b) / .31; Z = lambda q: t - q * k
         m_ = Z(.128); pane('keystone', S, [(77, t + .002), (103, t + .002), (98, m_), (82, m_)], .036, .009, 'brass', sub=3, flat=.3, worn=.008, sharp=28); pane('key_face', S, [(83, Z(.024)), (97, Z(.024)), (95, Z(.098)), (85, Z(.098))], .041, .005, 'brass', sub=2, flat=.3, worn=.005, sharp=28)
         s.stone(S, [(4, t), (75.5, t), (80.5, m_), (6, m_)], .027); s.stone(S, [(176, t), (104.5, t), (99.5, m_), (174, m_)], .027)   # upper course either side of the keystone
         c_ = m_ - .007; s.stone(S, [(14, c_), (82, c_), (74, b), (22, b)], .024); s.stone(S, [(166, c_), (83.6, c_), (75.6, b), (158, b)], .024)   # lower course, joint off centre

@@ -43,6 +43,7 @@ RAMPS = {  # grips, woods and small materials: shadow, dark, body, light
  'ember': ('#7a3a08', '#c96a18', '#e8892c', '#ffd08a'), 'enamel': ('#161c25', '#222b38', '#2f3a4a', '#55657c'),
  'boarhide': ('#2a1a11', '#4e3221', '#6b4630', '#a5764f'), 'homespun': ('#5f5239', '#a39472', '#cbbd9e', '#e9dfc6'),
  'goatleather': ('#4f3a21', '#8d6b40', '#b8935f', '#dfc08e'), 'fleece': ('#8f8266', '#cfc3a6', '#ece2cc', '#fffaf0'), 'ridgewool': ('#342d26', '#665b4f', '#8c7f70', '#bdb1a1'), 'wovenstripe': ('#4a2616', '#7f4629', '#955835', '#b57a50'), 'nightwool': ('#141416', '#27282b', '#3d3f43', '#606368'),
+ 'ashhound': ('#1b1918', '#393634', '#55524f', '#8d8882'), 'houndleather': ('#1a1310', '#33261e', '#4b392e', '#7d6555'), 'riverwarden': ('#182a38', '#345168', '#4a6f8c', '#9dbccf'), 'riverdeep': ('#13212c', '#273e50', '#345168', '#6d8fa6'), 'riverdark': ('#10181f', '#1d2a35', '#2c3c49', '#526676'), 'riverlight': ('#4a6f8c', '#7fa3ba', '#9dbccf', '#d5e6ee'), 'reedsash': ('#2f3d26', '#5a7048', '#7f9a68', '#a5ba8c'), 'reedpale': ('#4a6a4b', '#7f9a68', '#a3b98a', '#d5e0bf'), 'reedhide': ('#1d2218', '#38402c', '#525c40', '#87936d'),
  'glassworn': ('#3a0a13', '#5c101c', '#8a1d29', '#a83a3a'), 'glassdull': ('#5c101c', '#7d2430', '#9c4446', '#b06a60'),
  'string': ('#6d6250', '#a99b80', '#d1c5aa', '#f3ecdb'), 'innerlight': ('#e9d7a4', '#fff2cc', '#fffaf0', '#ffffff'),
 }
@@ -77,7 +78,7 @@ def paint(name):
     if base in ('iron', 'mirewrought', 'copper'): p.update(scale=13 if base != 'copper' else 11, streak=(1, 1, 1), amp=.08 if base != 'copper' else .07)
     if base == 'deepwrought': p.update(amp=.06, light=.6)
     if base in ('linen', 'softhide', 'darkhide', 'mannequin'): p.update(amp=.035, scale=7, base=.30, light=.42)
-    if base in ('boarhide', 'homespun', 'mossdye', 'undermoss', 'pondcloth', 'cindercloth', 'poolcloth', 'bogcloth', 'charcloth', 'sootcloth', 'stonecloth', 'duskcloth', 'goatleather', 'fleece', 'ridgewool', 'wovenstripe', 'nightwool'): p.update(amp=.045, scale=8, base=.32, light=.44)
+    if base in ('boarhide', 'homespun', 'mossdye', 'undermoss', 'pondcloth', 'cindercloth', 'poolcloth', 'bogcloth', 'charcloth', 'sootcloth', 'stonecloth', 'duskcloth', 'goatleather', 'fleece', 'ridgewool', 'wovenstripe', 'nightwool', 'ashhound', 'houndleather', 'riverwarden', 'riverdeep', 'riverdark', 'riverlight', 'reedhide', 'reedsash'): p.update(amp=.045, scale=8, base=.32, light=.44)
     if base.startswith('hair'): p.update(amp=.03, scale=30, streak=(1, 1, .3), base=.26, light=.46, edge=.30, ao=.75)
     if base == 'mirewrought': p.update(edge=.80, amp=.045, scale=2.6, patina=.34)      # broad soft shifts that lighten toward the edges
     if base == 'stillsilver' and DAB < 1: p.update(base=.17, light=.56, ao=.95)   # large plates need the blue-gray shadow side
