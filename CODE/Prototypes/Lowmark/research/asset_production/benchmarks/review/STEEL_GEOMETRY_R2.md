@@ -112,3 +112,9 @@ so it is cheapest to do now, with the sleeve.
 **Passes on both bodies; the torso can be painted.** The dark chest patch in casting is the breastplate's own arm opening, uncovered when the shoulder plate swings away. The sleeve does not come through the plate. The opening's edge sits about 2 cm inside the shoulder joint, so making it smaller would put steel in the arm's path when the arms cross. It reads as a hole mainly because the mail is one flat dark tone. The paint must show clear mail there, and I will check cast@2.4 and cast@3.84 again on the painted torso.
 
 The woman's higher mail collar and the fuller mail under her helmet's chin also pass, with and without the helmet.
+
+## Shoulder plates on the upper arm (commit 079a7af)
+
+**Passes on both bodies; paint this version.** I compared it with ce74fa1 in idle, walk, run, casting, bow, hit, block, chop, mining, both sword swings, arms crossed and overhead. The ragged cut between cap and second plate was real and is gone: the three plates now stay evenly stacked. The caps lying over the back plate in mining and overhead look natural. I saw no mail coming through the caps in these poses.
+
+The cost is that more bare mail shows at the front of the shoulder in the two-handed swing (slash_2h@.6). It reads as an arm opening, so I accept it, but it is one more reason to paint that mail well. I will look at it again in the fitted review, along with the roughly 30 cap-against-mail counts the test gives on the man.
