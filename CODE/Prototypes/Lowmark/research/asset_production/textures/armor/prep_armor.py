@@ -18,6 +18,7 @@ for path in A[2:]:
         for i, l in enumerate(ls): m = ls[(i + 1) % len(ls)]; at.setdefault(me.loops[l].edge_index, []).append({me.loops[l].vertex_index: cn0[l], me.loops[m].vertex_index: cn0[m]})
     for e in me.edges: q = at[e.index]; e.use_edge_sharp = bool(len(q) == 2 and min(q[0][v] @ q[1][v] for v in q[0]) < .996)
     me.normals_split_custom_set([tuple(x) for x in cn0]); me.update(); print('hard edges', sum(e.use_edge_sharp for e in me.edges), 'normals off by', round(float(np.abs(np.array([c.vector[:] for c in me.corner_normals]) - cn0).max()), 3))
+    top = max(v.co.z for v in me.vertices); prep.KEEP = (lambda f, z: z == 2 and f.calc_center_median().z > .84 * top and abs(f.calc_center_median().x) > .06) if '_torso_' in name else None      # mail under the shoulder plates shows when the arms swing
     comp = prep.components(me); tw, th = prep.unwrap(o, comp, 8 / 2048, S, tubes=False); B, clash = prep.rasterise(o, comp, tw, th)
     for lim in (45, 33, 22):
         if clash: tw, th = prep.unwrap(o, comp, 8 / 2048, S, lim, False); B, clash = prep.rasterise(o, comp, tw, th)

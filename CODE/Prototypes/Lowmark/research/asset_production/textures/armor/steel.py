@@ -97,6 +97,9 @@ def brow(s, p, c):
         near = np.interp(mine, mid, has.astype(F), period=2 * np.pi); e = p.P[:, 2] - np.interp(mine, mid[has], top[has], period=2 * np.pi); k = np.maximum(k, step(w, .0, e) * step(.4, .9, near))
     for i in (6, 7): q = s.P[s.C == i]; c0 = (q.min(0) + q.max(0)) / 2; R = np.ptp(q[:, 2]) / 2; d = np.hypot(p.P[:, 1] - c0[1], p.P[:, 2] - c0[2]); k = np.maximum(k, step(R + .010, R, d) * (p.P[:, 0] * c0[0] > 0))
     return v - .17 * k, pal, r + .08 * k, m
+def topmap(p):
+    """Lay the mail flat from above where the surface faces up. Measured by height alone, a level surface has no rows and comes out plain."""
+    q = p.N[:, 2] > .62; p.u = np.where(q, p.P[:, 0], p.u); p.v = np.where(q, p.P[:, 1], p.v)
 def collar(s, p):
     """Shadow of the collar plate on the chest and back, drawn along its lower edge. The baked one broke into ticks there, so it is lifted first."""
     az = lambda P: np.arctan2(P[:, 0], -P[:, 1] + .02); B = np.linspace(-np.pi, np.pi, 73); mid = (B[1:] + B[:-1]) / 2; q = s.P[s.C == 17]; n = np.digitize(az(q), B) - 1; ok = np.array([(n == j).sum() > 20 for j in range(72)]); low = np.array([np.percentile(q[n == j, 2], 1) if ok[j] else np.nan for j in range(72)])
@@ -158,6 +161,7 @@ def plates(s):
             # mail in the arm opening must read as mail while casting: less occlusion there, a soft shadow only near the plate's edge
             p = Plate(s, [i], l, F_, 'round')
             if i == 0: q = step(.085, .095, np.abs(p.P[:, 0])) > .5; fy = np.abs(p.N[:, 1]) >= np.abs(p.N[:, 0]); p.u = np.where(q, np.where(fy, p.P[:, 0], p.P[:, 1]), p.u)      # flat mapping where the shirt runs out into the sleeve
+            if i == 0: topmap(p)
             o = step(up - .03, up + .03, p.P[:, 2]) * (1 if i == 0 else step(.10, .04, np.abs(p.P[:, 0]) - x0)); p.ao = p.ao + o * (p.ao.clip(.72) - p.ao); p.al = p.al + o * (p.al.clip(.62) - p.al); v, pal, r, m = mail(p); yield p, [(None, (v + .09 * o, pal, r, m), [])]
         for i, n, f, o in ((1, 'belly', F_, dict(rim=.5, ridge=.9, grad=.10)), (4, 'loin', B_, dict(rim=.5, ridge=.9, grad=.10)), (3, 'chest', F_, dict(rim=1.15, ridge=1., grad=.18, base=.01)), (6, 'back', B_, dict(rim=1.15, ridge=1., grad=.18, base=.01))):
             p = Plate(s, [i], BODY, f, n, True); dark = collar(s, p) if i in (3, 6) else 0.; c = steel(p, **o); c = (c[0] - dark, *c[1:])
@@ -169,7 +173,7 @@ def plates(s):
             p, c = St(7 + k, BODY, 'side_' + e, (sx, 0, 0), rim=.7, grad=.12); yield p, [(None, c, A['side_' + e])]
             for i in (9, 13): p = Plate(s, [i + k], BODY, (sx, 0, 0), 'strap'); yield p, [(None, leather(p, BELT, False), A['strap'])]
             for i in (11, 15): p, c = St(i + k, BODY, 'clasp', (sx, 0, 0), rim=1.1, base=.05, grad=.05); yield p, [(None, c, [])]
-            p = Plate(s, [19 + k], BODY, None, 'hanger'); yield p, [(None, mail(p), [])]      # mail pad under the cap
+            p = Plate(s, [19 + k], BODY, None, 'hanger'); topmap(p); p.ao = p.ao.clip(.72); p.al = p.al.clip(.62); yield p, [(None, mail(p), [])]      # mail pad under the cap
             for i, n, o in ((25, 'cap_', dict(rim=1.1, ridge=.5, grad=.18, base=.01, inner=.05)), (23, 'lame1_', dict(rim=.8, ridge=.6, grad=.12, inner=.05)), (21, 'lame2_', dict(rim=.8, ridge=.6, grad=.12, inner=.05))): p, c = St(i + k, arm[k], n + e, (sx, .25, .3), **o); yield p, [(None, c, A[n + e])]
         p, c = St(17, BODY, 'gorget', F_, True, rim=.6, ridge=.4, grad=.10); p.name = 'round'; yield p, [(None, c, A['gorget'])]
         p = Plate(s, [18], BODY, F_, 'round'); yield p, [(None, steel(p, rim=1., base=.04, grad=.05), []), (p.navy, cloth(p, folds=.4), A['collar'])]

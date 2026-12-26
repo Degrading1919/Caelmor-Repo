@@ -58,6 +58,7 @@ def buried(o, rays=40):
     return out
 
 
+KEEP = None      # optional test (face, zone): buried at rest but seen in motion, so it keeps full texel density
 def unwrap(o, comp, margin, S, limit=58, tubes=True):
     """Seams at firm corners, one back seam on hafts and wraps, equal texel density, axis-aligned packing."""
     me = o.data; vz = [round(d.value) for d in me.attributes['_PART'].data]
@@ -66,6 +67,7 @@ def unwrap(o, comp, margin, S, limit=58, tubes=True):
     for x in bpy.data.objects: x.select_set(x == o)
     bpy.ops.object.mode_set(mode='EDIT'); bpy.ops.mesh.select_mode(type='FACE'); bm = bmesh.from_edit_mesh(me); bm.faces.ensure_lookup_table(); groups = {}
     hide = buried(o); hidden = {}
+    if KEEP: hide = [0 if KEEP(f, vz[f.verts[0].index]) else h for f, h in zip(bm.faces, hide)]
     whole = {}
     for f in bm.faces: whole.setdefault(comp[f.index], []).append(f)
     zone = {c: vz[g[0].verts[0].index] for c, g in whole.items()}; axis = {c: is_tube([tuple(v.co) for v in {v for f in g for v in f.verts}]) if tubes and zone[c] in (1, 2) else None for c, g in whole.items()}      # only wood and wraps are round; a metal bar keeps flat charts
