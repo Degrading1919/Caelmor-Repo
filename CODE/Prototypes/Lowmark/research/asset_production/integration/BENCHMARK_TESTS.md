@@ -57,6 +57,16 @@ female). The male's mail no longer breaks through the backplate at the armhole i
 dented. Mail on top of the shoulder reads as mail. The comparison sheets were remade from this commit. Speed was not measured again: same triangles, about 2 percent
 more GPU vertices.
 
+## Stillwater Serpent, new mantle weights (60c1d1c, untextured)
+
+Passes; ready to be painted. Full movement run on both bodies: no stretching, skin as before. Crossing points nearly halved, from 2,492 to 1,221 on the male and
+from 2,400 to 1,405 on the female (both runs include the corrected casting copy).
+
+- **Fixed:** no rims through the upper row in the walk (5 moments), idle (3) or run (5), both shoulders, both bodies.
+- **Small, weighting, casting only:** on the male's right shoulder from behind, a narrow ragged tear between two scales (1.2, 2.4 and 4.4 s); on the female, a dark
+  corner of the layer below shows through a lower back scale (0.6, 1.2 and 2.4 s). Both are smaller than the gaps in 3c008c7 at the same moments. Worth a try if the weights are opened again.
+- **Bow draw:** scales on the drawn-in shoulder bunch and overlap unevenly, clearest on the male. Acceptable.
+
 ## Stillwater Serpent, final torso (3c008c7, untextured)
 
 Full movement run on both bodies: no stretching, skin as in the third build, crossing points 2,395 on the male and 2,309 on the female (2,433 and 2,316 before).
