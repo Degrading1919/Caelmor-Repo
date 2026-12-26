@@ -1,6 +1,6 @@
 # Echohewn Mantle build brief
 
-26 December 2026. Third of three. Target: `references/Mage/04 Echohewn mantle.png`. Height guide: `echohewn_landmarks.png` (local).
+26 December 2026, revision 2 (edges and hood changed after `review/CRITERIA.md`). Third of three. Target: `references/Mage/04 Echohewn mantle.png`. Height guide: `references/guides/echohewn_landmarks.png` (on the design PC only).
 Authority order and review checks are as in `01_STEEL.md`. Heights are male / female in metres and are starting values.
 "Left" and "right" always mean the wearer's.
 
@@ -14,6 +14,13 @@ Authority order and review checks are as in `01_STEEL.md`. Heights are male / fe
 6. **Two kinds of cloth:** a stiff mantle, collar and apron against a light robe, sleeves and tails.
 
 The sixth is what makes it believable. Stiff cloth has flat planes, crisp corners and 6 mm edges. Light cloth has soft folds and 3 mm edges.
+
+**Edges.** The sheet runs one cream border round almost everything. Use it with purpose:
+
+- **Wide cream band, up to 2.5 cm:** front edge of the outer sweep and the rear split. These are the signature lines. Taper them toward the belt.
+- **Narrow cream band, 1 to 1.5 cm:** collar edge, mantle hem (widest at the points), hood opening, sleeve cuff.
+- **No cream, just a turned edge:** apron sides, sleeve flap sides, inner tails, underskirt. The apron keeps cream at its point only.
+
 Folds start somewhere: at the belt, the elbow or the horn. None are spread evenly like a fluted column.
 
 ## Compared with my overnight sheet
@@ -34,16 +41,16 @@ Nothing was modeled. Reuse from the toolset: shirt, body measuring, skin clearin
 
 ### Hood (head)
 - **Front:** pointed at 1.74 / 1.70, with a clean cream edge. Two short slots beside the center seam.
-- **Side:** crown leans back. The lower edge falls **outside** the collar.
+- **Side:** crown leans back. The hood gathers at the neck and drops **inside** the collar.
 - **Back:** one long center seam with a flute each side, soft swell at the nape. The middle is quiet.
 - Lower drape follows neck and chest. Hair as in the Serpent brief: `compressed`, or hidden.
 
 ### Mantle, collar and robe body (torso)
 - **Collar:** rises from the neck base and leans outward to sharp corners at 1.51 / 1.47. It runs unbroken round the back, slightly lower there.
   Inside is darker violet. A small cream under-collar stands inside it.
-- **Mantle:** flat over the shoulder, then breaks down over the arm. Side hem 1.28 / 1.25, front points 1.23 / 1.22, back point 1.15 / 1.16. Cream band 1.5 cm wide on every edge.
+- **Mantle:** flat over the shoulder, then breaks down over the arm. Side hem 1.28 / 1.25, front points 1.23 / 1.22, back point 1.15 / 1.16. Hem band as listed under Edges.
 - **Closing:** a small horn toggle and cream loop at 1.35 / 1.31.
-- **Slots:** one pair each side in front, three flutes behind. Paint them.
+- **Slots:** one pair each side in front, three flutes behind. Paint them. The sleeve slot may be cut in real depth if it still shows at 7.5 m.
 - **Horns:** thick at the shoulder end, tapering forward and down to a tip on the front of the mantle. The thick end turns up slightly. Each is held by two stitched leather loops. Smooth, with no rings.
 - **Robe body:** fitted, with a cream front panel and one center closing line. Seams run from chest to waist.
 - **Sleeves:** full from the shoulder, gathered above a turned cream cuff that ends at 0.88 / 0.92. A stiff outer flap, with one slot, ends in a point near the elbow.
@@ -83,8 +90,8 @@ Work from the inside out:
 
 | Conflict | Build |
 |---|---|
-| Hood sits outside the collar in front, but its lower edge floats above the collar from behind | Outside all round, overlapping the collar top by 3 cm at the back |
-| Collar is worn with and without the hood, at the same size | The collar belongs to the torso and never changes. The hood is cut wide enough to clear it |
+| Hood corners spread wider than the collar in front, but the hood sinks behind the collar rim from the back | Inside all round. The front corners tuck behind the collar's wings. Test a 60 degree head turn before texturing |
+| Collar is worn with and without the hood, at the same size | The collar belongs to the torso and never changes. The hood narrows at the neck to fit inside it |
 | High cream under-collar on the male, a low round neckline on the female | Under-collar on both |
 | Horns run down the front in the front view and down the back in the back view | One horn a side, over the front. From behind, show its thick end and the leather loop. It never shows a second tip |
 | Apron hangs over the belt line with no fastening | It tucks behind the belt |

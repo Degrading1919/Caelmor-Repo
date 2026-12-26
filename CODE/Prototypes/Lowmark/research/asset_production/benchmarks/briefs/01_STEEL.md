@@ -1,7 +1,7 @@
 # Steel build brief
 
-26 December 2026. For the modeling thread, first of three. Target: `references/Plate/03 Steel.png`.
-Height guide: `steel_landmarks.png` (local, drawn over the sheet).
+26 December 2026, revision 2 (rims, rear plate and shoulder peak changed after `review/CRITERIA.md`). For the modeling thread, first of three. Target: `references/Plate/03 Steel.png`.
+Height guide: `references/guides/steel_landmarks.png` (on the design PC only).
 
 Where sources disagree, the order is Collin's: character art direction, material standard, this sheet, then Dragonwilds and RS3,
 then runtime limits. Motion numbers come from `integration/BENCHMARK_LIMITS.md`. Heights are male / female in metres, mapped
@@ -16,7 +16,7 @@ If these six read at 7.5 m from the game camera, the set works.
 3. **Three swept shoulder plates**, each ending in a point low on the outside.
 4. **Pointed skirt**: overlapping side rows, long navy panels, mail in the middle, a full armored rear.
 5. **Four-sided pointed knee** above a V-topped shin plate.
-6. **A pale raised rim on every plate**, and a sharp center ridge on helmet, chest, back, knee, shin and foot.
+6. **A sharp center ridge** on helmet, chest, back, knee, shin and foot, with **pale rims only on the edges that lead the eye** (see below).
 
 ## Why the prototype missed
 
@@ -26,9 +26,17 @@ almost no plate edge is level. Dragonwilds and RS3 steel do the same: plate edge
 Build each plate from **its own outline drawn on the body**, then give it:
 
 - a face with one deliberate form: a center ridge or a soft dome, not both;
-- a raised rim, 8 to 10 mm wide and 2 to 3 mm proud. Model it on large plates. Paint it on hands and feet;
+- an edge chosen from the three grades below;
 - a visible lip 4 to 5 mm thick, turned inward, with no inner face where it is never seen;
 - hard edges only on ridges and rims, smooth shading elsewhere.
+
+**Edge grades.** The sheet puts the same bright border on almost every plate. Do not copy that: it flattens the design and leaves no quiet surface.
+
+| Grade | Where | How |
+|---|---|---|
+| Strong | Brow bar, lower V of the upper chest and back plates, lower edge of the shoulder cap, elbow point, knee outline, outer edge of the navy panels | Raised rim, 8 to 12 mm, wider toward the point and thinner toward the ends |
+| Light | Collar top, lower two shoulder plates, hip rows, top V of the shin, rear center plate | Raised rim, 4 to 6 mm, on the leading edge only, fading out along the sides |
+| Plain | Cheek plates, neck guard, wrist ring, hand plates, foot plates, ankle, heel, calf sides, any edge hidden under another plate | Single small bevel, no border |
 
 **Quick test:** apart from the belt, collar, wrist and ankle, no plate edge runs level for more than 8 cm.
 
@@ -93,12 +101,14 @@ I agree with `steel/COMPONENTS.md`: no visible metal piece is kept.
 
 1. **Shoulder cap near the neck.** Lower it. Inner peak no higher than 1.44 / 1.39 (the sheet shows 1.47 / 1.42) and no closer to the
    center line than 0.125 / 0.105. Keep the peaked outline by tilting the plate outward. If it still touches in the overhead pose, lower it 1 cm at a time; do not blend its weights.
+   The limit on lowering: in black, from front and back, the peak must still break the line from neck to shoulder. If both cannot be met, narrow the peak before lowering it further.
 2. **Knee length.** Keep to the 3.5 cm limit. The sheet's cap ends 9 cm below the joint, so move the whole shape **up**: top 0.61 / 0.62, tip 0.47 / 0.48.
    Raise the shin plate's V to about 0.42 / 0.43 to keep the same narrow mail gap. The pointed look survives and nothing passes the limit.
-3. **Rear center plate.** Keep it, on the hips, but shorten its tip from 0.69 / 0.72 to 0.77 / 0.80. Hang a mail flap behind it, split down the middle and following the thighs. When the
+3. **Rear center plate.** This is the strongest shape on the back, so build **two lengths** and compare them standing and crouched: the sheet's length, tip 0.69 / 0.72,
+   and a shorter one, tip 0.77 / 0.80. Use the full length unless the crouch looks broken. Either way it stays on the hips. Hang a mail flap behind it, split down the middle and following the thighs. When the
    plate stands away in a crouch, mail shows and not trousers. A plate standing off a bent body is believable; a stretched one is not. The rear rows need 12 cm of overlap in total.
 4. **Chest mark.** Do not copy the spiral. Paint a slim chevron inside an upright diamond, 3 cm tall, dark on steel, on the left chest. Both shapes are already
-   Steel's motifs in the standard, which also allows "one small guild stamp". It carries no new meaning. Leave it out of the geometry.
+   Steel's motifs in the standard, which also allows "one small guild stamp". It carries no new meaning. Keep it low in contrast, so it does not read as a rank badge or compete with the chest V. Leave it out of the geometry.
 
 ## Contradictions on the sheet
 
@@ -119,7 +129,7 @@ I agree with `steel/COMPONENTS.md`: no visible metal piece is kept.
 | Color | Warm mid gray, about #727076 on the chest | Cooler and brighter, #929ca5 | Keep the standard. The warm tone is the sheet's lighting, and brightness separates Steel from Iron |
 | Navy | #272b36 | #2f3a4a | Keep the standard |
 | Curves | Swept shoulder and hip edges | "Avoid curves, wide ornament" | Allow long shallow sweeps that end in points. Still no hooks or scrolls |
-| Bevels | Raised rolled rims | Two crisp bevels | Rim on plates, bevels on ridges and weapons. Same bright line at distance |
+| Edges | One equal bright border on nearly every plate | Two crisp bevels, two thirds of each surface quiet | Three edge grades. Rims only on leading edges, bevels elsewhere |
 | Brass pins | None | Very small amounts | Leave out on the armor |
 
 The first four only interpret the standard. If Collin approves the benchmark, I will note them there.
@@ -133,6 +143,7 @@ Spend on outlines, rims and ridges. Paint mail, buckle holes, finger plates and 
 
 - Black silhouettes from front, side, back and game camera, next to the sheet.
 - Gray, untextured views of both bodies. The six must-survive points read without color.
+- Rim check: squint at the gray front view. The chest V, brow, shoulder caps and knees should stand out first.
 - Each piece worn alone over the base clothes: no open tube ends, no missing backs.
 - Overhead, crouch, run, chop and 60 degree head turn in the character thread's test.
 

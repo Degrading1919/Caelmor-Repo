@@ -2,6 +2,10 @@
 
 Written by the item thread ("Design Caelmor's item model families"). Updated 26 December 2026.
 
+> **26 December, 13:55 UTC: the armor sheets below are superseded as design targets.** Collin chose 28 new reference sheets.
+> Follow `../benchmarks/BRIEF.md` and the build briefs in `../benchmarks/briefs/`. These older sheets stay as a record.
+> Seven soft sets were never started and stay on hold until Collin has reviewed the three benchmarks. Weapons, tools and hair are not affected.
+
 ## How the sheets are made
 
 No image generator was used. Each item is modeled and painted by the scripts in `tools/` in a separate

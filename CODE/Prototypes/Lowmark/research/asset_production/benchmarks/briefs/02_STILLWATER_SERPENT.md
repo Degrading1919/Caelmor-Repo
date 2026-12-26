@@ -1,6 +1,6 @@
 # Stillwater Serpent build brief
 
-26 December 2026. Second of three. Target: `references/Ranged/04 Stillwater serpent.png`. Height guide: `serpent_landmarks.png` (local).
+26 December 2026, revision 2 (edges changed after `review/CRITERIA.md`). Second of three. Target: `references/Ranged/04 Stillwater serpent.png`. Height guide: `references/guides/serpent_landmarks.png` (on the design PC only).
 Authority order, plate outline rule and review checks are as in `01_STEEL.md`. Heights are male / female in metres and are starting values.
 "Left" and "right" always mean the wearer's.
 
@@ -11,10 +11,16 @@ Authority order, plate outline rule and review checks are as in `01_STEEL.md`. H
 3. **Diagonal wrap** across a close-fitting chest, with a pale belly panel. It climbs in the same direction all the way round.
 4. **Overlapping petal skirt**, longest at the hips and open in front, so an archer can kneel and step.
 5. **Bracers and boots wrapped on the diagonal**, tied with woven reed.
-6. **A thin pale edge on every hide piece.** No metal plates anywhere.
+6. **Pale belly edges where one form ends and another begins**, not on every scale. No metal plates anywhere.
 
 This is hide, not plate. Pieces are 6 to 8 mm thick with **round** edges, a soft belly across each scale and no center ridge. Where a panel
 bends it curls; it never folds sharply. If a gray render could be mistaken for painted steel, it has failed.
+
+**Edges.** The sheet outlines every scale in the same pale line. Use three grades instead:
+
+- **Pale and thick:** hood opening (10 to 12 mm), lower row of the mantle, skirt hem, top of the bracer and boot. The line swells at the lowest point of each curve and thins toward the ends.
+- **Soft teal highlight:** upper mantle row, inner skirt tiers, chest panel steps. A lighter tone of the hide, no border.
+- **Plain rolled edge:** cowl, hand scale, ankle, anything tucked under another piece.
 
 ## Compared with my overnight sheet
 
@@ -93,6 +99,7 @@ Nothing was modeled, so there is no geometry to keep. Reuse from the toolset: sh
 | Point | Sheet | Standard | Recommendation |
 |---|---|---|---|
 | Hide color | Dark and gray, #2f4142 to #3e4f4f in the samples | #2c5f60 and #1e4346 | Keep the standard. Main panels must be clearly blue-green against the near-black trousers at 7.5 m |
+| Edges | Same pale outline on every scale | Accent for the belly only; two thirds quiet | Three edge grades, as above |
 | Belly | #899070 | #b9c9a8 | Keep the standard on edges. A slightly darker tone on the large panel is fine, so it does not outshine the face |
 | Scales | Large swept panels on the chest | "Large scales in flowing rows, graded from big to small" | The mantle and skirt carry the rows. The chest carries the "S-shaped panel". Both are in the standard |
 | Sheen | Gloss spots on most panels | One long highlight per panel | Follow the standard, and only on the largest panels |
