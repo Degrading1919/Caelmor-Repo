@@ -33,13 +33,11 @@ P = dict(set='prototypes', module='prototypes')
 E('skirl_warhammer', 'Skirl Warhammer', 'warhammer', fn='skirl_warhammer', anchors={'grip_L': (0, 0, .18), 'tip': (0, 0, .725)}, **P)
 E('iron_sword', 'Iron Sword', 'sword', fn='iron_sword', post=short_grip, anchors={'tip': (0, 0, .776)}, **P)
 E('steel_greatsword', 'Steel Greatsword', 'greatsword', fn='steel_greatsword', post=two_hand_ring, anchors={'grip_L': (0, 0, -.18), 'tip': (0, 0, 1.28)}, **P)
-E('timber_bow', 'Timber Bow', 'bow', fn='timber_bow', post=deep_string, anchors={'string_top': (.15, 0, .65), 'string_bot': (.15, 0, -.65), 'nock': (.15, 0, 0)}, **P)
 E('iron_shield', 'Iron Shield', 'shield', fn='iron_shield', post=lambda it: it.shield_back(), **P)
 TUNE['*'] = dict(coils=6)
 TUNE['skirl_warhammer'] = dict(fin_tol=.0036, drop=('butt_short',))
 TUNE['mirewrought_dagger'] = dict(tol=.0040, haft_sides=5, fin_tol=.0055)
 TUNE['iron_shield'] = dict(rivet_sides=4)
-TUNE['timber_bow'] = dict(tol=.0018, coils=5)
 
 # ---- metal families: every category method in concepts/tools/families.py, for all eleven metals ----
 METALS = ['copper', 'iron', 'steel', 'cinderbrand', 'stillsilver', 'skirl', 'mirewrought', 'ashsteel', 'hollowglass', 'deepwrought', 'dawnmetal']
@@ -86,7 +84,7 @@ def fitted(it):
     getattr(R, 'fit_' + it.cat)(it)
 for k, n in WOODS.items():
     for c in ('bow', 'staff'):
-        if (k, c) != ('timber', 'bow'): ENTRIES.append(dict(id=f'{k}_{c}', name=f'{n} {c.capitalize()}', cat=c, set=c, module='ranged', call=ranged(c, k), family=k, post=fitted))
+        ENTRIES.append(dict(id=f'{k}_{c}', name=f'{n} {c.capitalize()}', cat=c, set=c, module='ranged', call=ranged(c, k), family=k, post=fitted))
 for k in METALS:
     for c in ('shield', 'crossbow'):
         if (k, c) != ('iron', 'shield'): ENTRIES.append(dict(id=f'{k}_{c}', name=f'{k.capitalize()} {c.capitalize()}', cat=c, set=c, module='ranged', call=ranged(c, k), family=k, post=fitted))

@@ -20,7 +20,7 @@ py -3 tools/sheet.py compare <folder> <concept renders> <out.jpg> <ids>
 py -3 tools/status.py
 ```
 
-Worn pieces and hair use the same kernel through `tools/wear.py`; hair is reduced from the concept locks by `tools/conhair.py`. One script measures a fitting body and builds the piece around it, so a design is fitted twice rather than scaled. `items/armour.py` holds the soft layers and the Iron set, `items/plates.py` the shared plate shapes, and `items/steel.py`, `copper.py` and `skirl.py` one set each, and `tools/hair_sheet.py` makes the hair review sheets.
+Worn pieces and hair use the same kernel through `tools/wear.py`; hair is reduced from the concept locks by `tools/conhair.py`. One script measures a fitting body and builds the piece around it, so a design is fitted twice rather than scaled. `items/armour.py` holds the soft layers and the Iron set, `items/plates.py` the shared plate shapes, `items/heavy.py` the common build of a metal set, and `items/steel.py`, `copper.py`, `skirl.py`, `boarhide.py`, `homespun.py`, `cinderbrand.py`, `stillsilver.py` and `mirewrought.py` one set each. `tools/hair_sheet.py` makes the hair review sheets.
 
 ```
 blender -b --factory-startup -P tools/build_wear.py -- --fit <folder with the fitting bodies> --sets base --shots <folder> --save

@@ -21,7 +21,7 @@ class Hair(Worn):
 class LowHead:
     """The concept Head interface, recording parts at game density."""
     def __init__(s, body, item, tone, target):
-        s.b = body; s.it = item; s.sex = body.g; s.b.H = max(v.z for v in body.V); s.T = body.tree; s.C = Vector((0, 0. if body.g == 'male' else -.015, s.b.H - .09)); s.m = tone; s.R = random.Random(4); s.memo = {}; s.L = []; s.caps = []; s.solid = []; s.target = target; s.tag = 'hair'; s.fixed = False; s.fine = 1.
+        s.b = body; s.it = item; s.sex = body.g; s.b.H = max(v.z for v in body.V); s.T = body.tree; s.C = Vector((0, 0. if body.g == 'male' else -.015, s.b.H - .09)); s.m = tone; s.R = random.Random(4); s.memo = {}; s.L = []; s.caps = []; s.solid = []; s.target = target; s.tag = 'hair'; s.fixed = False; s.fine = 1.; s.tuck = False
     LINE = ((0, 40), (28, 38), (48, 27), (60, 16), (72, 10), (80, 13), (100, 10), (116, -12), (135, -34), (160, -44), (180, -46))
     def line(s, az, L=None):
         a = abs((az + 180) % 360 - 180); L = L or s.LINE
@@ -33,6 +33,7 @@ class LowHead:
         if key in s.memo: return s.memo[key]
         a = math.radians(az); h = Vector((math.sin(a), -math.cos(a), 0)); d, o = (h * math.cos(math.radians(e)) + Vector((0, 0, math.sin(math.radians(e)))), s.C) if e >= 0 else (h, s.C + Vector((0, 0, e * .0015)))
         side = abs((az + 180) % 360 - 180); far = .20 if e > -80 or side < 50 or side > 130 else .13; q = s.T.ray_cast(o + d * far, -d); r = (q[0] - o).dot(d) if q[0] else .06
+        if s.tuck and 82 < side < 126 and -75 < e < 30: g = 1 if az % 360 < 180 else -1; r = min(r, (lambda a, b: a + (b - a) * (side - 80) / 48)(*[(s.P(g * a, e)[0] - o).length for a in (80, 128)]) + .0015)      # hair goes behind the ear, not over it
         if e < -70 and q[0] is None: r = .06
         if e < -95: r = max(r, .085)
         s.memo[key] = (o + d * r, d); return s.memo[key]
@@ -48,9 +49,9 @@ class LowHead:
             Q = [s.at(u)[0] for u in U]
             for _ in range(2): Q = [Q[0]] + [Q[i - 1] * .25 + Q[i] * .5 + Q[i + 1] * .25 for i in range(1, n - 1)] + [Q[-1]]
         s.L.append(dict(Q=Q, w=w, t=t, root=root, tip=tip, world=world, crown=crown, c=s.C.copy(), keep=s.fixed, tag=s.tag, open=(not world or crown) and min(q.z for q in Q) > s.C.z - .115)); return s.L[-1]
-    def fan(s, A, B, n, w, t, jit=(3, 3, 2), **k):
+    def fan(s, A, B, n, w, t, jit=(3, 3, 2), vary=None, **k):
         for i in range(n):
-            f = i / max(1, n - 1); j = [s.R.uniform(-1, 1) for _ in range(3)]; q = s.R.uniform(.68, 1.36)
+            f = i / max(1, n - 1); j = [s.R.uniform(-1, 1) for _ in range(3)]; q = s.R.uniform(.9, 1.1) * vary[i % len(vary)] if vary else s.R.uniform(.68, 1.36)
             s.strand([tuple(a + (b - a) * f + jj * d * (c / max(1, len(A) - 1)) for a, b, jj, d in zip(p, p2, j, jit)) for c, (p, p2) in enumerate(zip(A, B))], w * q, t * q, **k)
     def both(s, A, B, n, w, t, **k): s.fan(A, B, n, w, t, **k); s.fan([(-a[0], *a[1:]) for a in A], [(-a[0], *a[1:]) for a in B], n, w, t, **k)
     def cap(s, th=6, L=None, top=0, side=None, m=None, cut=None, rows=16, cols=72, edge=.14, dark=0.): s.caps.append(dict(th=max(6, th), L=L, top=top, side=side, cut=cut, edge=max(edge, .10), dark=dark))
@@ -206,9 +207,12 @@ def concept():
 NS = concept(); SKIP = ('bald', 'clean', 'stubble')
 SHORT = {'cropped', 'short_swept', 'tousled', 'side_part', 'swept_back', 'bowl', 'curly', 'coiled', 'receding', 'crown_ring', 'pixie', 'bob', 'fringe_bob'}
 STYLES = {'male': [(i, n, f, m, 'hair') for i, n, f, m in NS['MALE'] if i not in SKIP] + [(i, n, f, m, 'beard') for i, n, f, m in NS['FACIAL'] if i not in SKIP], 'female': [(i, n, f, m, 'hair') for i, n, f, m in NS['FEMALE'] if i not in SKIP]}
+TUCK = {'cropped', 'short_swept', 'tousled', 'side_part', 'swept_back', 'bowl', 'receding', 'crown_ring', 'pixie'}
 def make(body, sid, name, fn, tone, slot):
     long = slot == 'hair' and sid not in SHORT; it = Hair(body, name, 1500 if slot == 'beard' else 3500 if long else 2000, slot); h = LowHead(body, it, tone, 1050 if slot == 'beard' else 2700 if long else 1750); h.R = random.Random(len(sid) * 7 + 3); it.C = h.C
     if slot == 'beard': h.tag = 'beard'
-    fn(h)
-    if sid in ('short_beard', 'full_beard', 'long_beard', 'braided_beard'): h.both([(77, 13, -1), (79, 1, 5), (77, -16, 7), (71, -38, 5)], [(77, 13, -1), (79, 1, 5), (77, -16, 7), (71, -38, 5)], 1, .95, .5, root=.5, tip=5)      # sideburns reach the hairline
+    h.tuck = sid in TUCK; fn(h)
+    if sid in ('medium', 'shoulder', 'waves', 'straight'): h.fan([(-34, 50, 10), (-30, 68, 17), (-24, 87, 15)], [(34, 50, 10), (30, 68, 17), (24, 87, 15)], 3, 2.3, 1., crown=True)      # fills the dip between the fringe and the crown
+    if sid == 'side_braid': h.fan([(52, 44, 6), (78, 22, 15), (98, -8, 17), (106, -36, 14)], [(80, 56, 8), (104, 26, 17), (112, -6, 18), (112, -36, 14)], 3, 2., 1.1, tip=5)      # hair runs from the crown into the braid
+    if sid in ('short_beard', 'full_beard', 'long_beard', 'braided_beard'): h.both([(78, 3, -1.5), (78, -8, 3), (76, -20, 6), (71, -38, 5)], [(78, 3, -1.5), (78, -8, 3), (76, -20, 6), (71, -38, 5)], 1, .95, .5, root=.3, tip=5)      # sideburns fade out in front of the ear
     return h.finish()

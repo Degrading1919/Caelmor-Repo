@@ -57,8 +57,8 @@
   "fit": "passed: rest, chop, slash and run (character thread)"
  },
  "beard_short_beard_male": {
-  "state": "trial, rework planned",
-  "fit": "passed at the head socket in rest, bow draw and run (character thread); hairline and hollow roots to fix"
+  "state": "modelled, second pass",
+  "fit": "first pass fitted at the head socket (character thread); this second pass not yet tested in motion"
  },
  "bogoak_bow": {
   "match": "69%"
@@ -122,12 +122,44 @@
   "match": "90%",
   "state": "modelled from the redrawn concept"
  },
+ "copper_feet_female": {
+  "state": "modelled, still poses viewed",
+  "fit": "no"
+ },
+ "copper_feet_male": {
+  "state": "modelled, still poses viewed",
+  "fit": "no"
+ },
  "copper_greatsword": {
   "match": "91%",
   "state": "modelled from the redrawn concept"
  },
+ "copper_hands_female": {
+  "state": "modelled, still poses viewed",
+  "fit": "no"
+ },
+ "copper_hands_male": {
+  "state": "modelled, still poses viewed",
+  "fit": "no"
+ },
  "copper_hatchet": {
   "match": "93%"
+ },
+ "copper_head_female": {
+  "state": "modelled, still poses viewed",
+  "fit": "no"
+ },
+ "copper_head_male": {
+  "state": "modelled, still poses viewed",
+  "fit": "no"
+ },
+ "copper_legs_female": {
+  "state": "modelled, still poses viewed",
+  "fit": "no"
+ },
+ "copper_legs_male": {
+  "state": "modelled, still poses viewed",
+  "fit": "no"
  },
  "copper_mace": {
   "match": "93%"
@@ -149,6 +181,14 @@
  "copper_sword": {
   "match": "90%",
   "state": "modelled from the redrawn concept"
+ },
+ "copper_torso_female": {
+  "state": "modelled, still poses viewed",
+  "fit": "no"
+ },
+ "copper_torso_male": {
+  "state": "modelled, still poses viewed",
+  "fit": "no"
  },
  "copper_warhammer": {
   "match": "94%"
@@ -259,12 +299,12 @@
   "match": "90%"
  },
  "hair_low_bun_female": {
-  "state": "trial, rework planned",
-  "fit": "passed at the head socket in rest, bow draw and run (character thread); hairline and hollow roots to fix"
+  "state": "modelled, second pass",
+  "fit": "first pass fitted at the head socket (character thread); this second pass not yet tested in motion"
  },
  "hair_tousled_male": {
-  "state": "trial, rework planned",
-  "fit": "passed at the head socket in rest, bow draw and run (character thread); hairline and hollow roots to fix"
+  "state": "modelled, second pass",
+  "fit": "first pass fitted at the head socket (character thread); this second pass not yet tested in motion"
  },
  "hammer_tool": {
   "match": "94%"
@@ -373,7 +413,7 @@
   "match": "95%"
  },
  "iron_shield": {
-  "match": "99%",
+  "match": "100%",
   "fit": "first version failed (knuckles through the planks); rebuilt deeper, waiting for a retest"
  },
  "iron_spear": {
@@ -470,11 +510,43 @@
  "skirl_dagger": {
   "match": "91%"
  },
+ "skirl_feet_female": {
+  "state": "modelled, still poses viewed",
+  "fit": "no"
+ },
+ "skirl_feet_male": {
+  "state": "modelled, still poses viewed",
+  "fit": "no"
+ },
  "skirl_greatsword": {
   "match": "97%"
  },
+ "skirl_hands_female": {
+  "state": "modelled, still poses viewed",
+  "fit": "no"
+ },
+ "skirl_hands_male": {
+  "state": "modelled, still poses viewed",
+  "fit": "no"
+ },
  "skirl_hatchet": {
   "match": "94%"
+ },
+ "skirl_head_female": {
+  "state": "modelled, still poses viewed",
+  "fit": "no"
+ },
+ "skirl_head_male": {
+  "state": "modelled, still poses viewed",
+  "fit": "no"
+ },
+ "skirl_legs_female": {
+  "state": "modelled, still poses viewed",
+  "fit": "no"
+ },
+ "skirl_legs_male": {
+  "state": "modelled, still poses viewed",
+  "fit": "no"
  },
  "skirl_mace": {
   "match": "93%",
@@ -496,6 +568,14 @@
  "skirl_sword": {
   "match": "92%"
  },
+ "skirl_torso_female": {
+  "state": "modelled, still poses viewed",
+  "fit": "no"
+ },
+ "skirl_torso_male": {
+  "state": "modelled, still poses viewed",
+  "fit": "no"
+ },
  "skirl_warhammer": {
   "match": "90%",
   "fit": "passed, both bodies",
@@ -514,13 +594,45 @@
  "steel_dagger": {
   "match": "92%"
  },
+ "steel_feet_female": {
+  "state": "modelled, still poses viewed",
+  "fit": "no"
+ },
+ "steel_feet_male": {
+  "state": "modelled, still poses viewed",
+  "fit": "no"
+ },
  "steel_greatsword": {
   "match": "95%",
   "fit": "passed, both bodies",
   "notes": "tested with grip_L at -0.18; the blade was widened to 9.8 cm about then, ask for a second look"
  },
+ "steel_hands_female": {
+  "state": "modelled, still poses viewed",
+  "fit": "no"
+ },
+ "steel_hands_male": {
+  "state": "modelled, still poses viewed",
+  "fit": "no"
+ },
  "steel_hatchet": {
   "match": "92%"
+ },
+ "steel_head_female": {
+  "state": "modelled, still poses viewed",
+  "fit": "no"
+ },
+ "steel_head_male": {
+  "state": "modelled, still poses viewed",
+  "fit": "no"
+ },
+ "steel_legs_female": {
+  "state": "modelled, still poses viewed",
+  "fit": "no"
+ },
+ "steel_legs_male": {
+  "state": "modelled, still poses viewed",
+  "fit": "no"
  },
  "steel_mace": {
   "match": "92%"
@@ -540,6 +652,14 @@
  },
  "steel_sword": {
   "match": "96%"
+ },
+ "steel_torso_female": {
+  "state": "modelled, still poses viewed",
+  "fit": "no"
+ },
+ "steel_torso_male": {
+  "state": "modelled, still poses viewed",
+  "fit": "no"
  },
  "steel_warhammer": {
   "match": "94%"
@@ -598,8 +718,9 @@
   "match": "90%"
  },
  "timber_bow": {
-  "match": "29%",
-  "fit": "grip passed; string bend not tested"
+  "match": "75%",
+  "fit": "not yet tested; same grip and string position as the tested family bows",
+  "notes": "rebuilt to the family sheet; limbs deeper than the sheet so the string clears the wrist"
  },
  "timber_staff": {
   "match": "95%"
@@ -610,124 +731,165 @@
  "ventpine_staff": {
   "match": "94%"
  },
- "steel_feet_female": {
-  "state": "modelled, still poses viewed",
-  "fit": "no"
+ "beard_braided_beard_male": {
+  "state": "modelled, second pass",
+  "fit": "first pass fitted at the head socket (character thread); this second pass not yet tested in motion"
  },
- "steel_feet_male": {
-  "state": "modelled, still poses viewed",
-  "fit": "no"
+ "beard_chops_male": {
+  "state": "modelled, second pass",
+  "fit": "first pass fitted at the head socket (character thread); this second pass not yet tested in motion"
  },
- "steel_hands_female": {
-  "state": "modelled, still poses viewed",
-  "fit": "no"
+ "beard_circle_male": {
+  "state": "modelled, second pass",
+  "fit": "first pass fitted at the head socket (character thread); this second pass not yet tested in motion"
  },
- "steel_hands_male": {
-  "state": "modelled, still poses viewed",
-  "fit": "no"
+ "beard_curled_moustache_male": {
+  "state": "modelled, second pass",
+  "fit": "first pass fitted at the head socket (character thread); this second pass not yet tested in motion"
  },
- "steel_head_female": {
-  "state": "modelled, still poses viewed",
-  "fit": "no"
+ "beard_full_beard_male": {
+  "state": "modelled, second pass",
+  "fit": "first pass fitted at the head socket (character thread); this second pass not yet tested in motion"
  },
- "steel_head_male": {
-  "state": "modelled, still poses viewed",
-  "fit": "no"
+ "beard_goatee_male": {
+  "state": "modelled, second pass",
+  "fit": "first pass fitted at the head socket (character thread); this second pass not yet tested in motion"
  },
- "steel_legs_female": {
-  "state": "modelled, still poses viewed",
-  "fit": "no"
+ "beard_long_beard_male": {
+  "state": "modelled, second pass",
+  "fit": "first pass fitted at the head socket (character thread); this second pass not yet tested in motion"
  },
- "steel_legs_male": {
-  "state": "modelled, still poses viewed",
-  "fit": "no"
+ "beard_long_moustache_male": {
+  "state": "modelled, second pass",
+  "fit": "first pass fitted at the head socket (character thread); this second pass not yet tested in motion"
  },
- "steel_torso_female": {
-  "state": "modelled, still poses viewed",
-  "fit": "no"
+ "beard_moustache_male": {
+  "state": "modelled, second pass",
+  "fit": "first pass fitted at the head socket (character thread); this second pass not yet tested in motion"
  },
- "steel_torso_male": {
-  "state": "modelled, still poses viewed",
-  "fit": "no"
+ "hair_bob_female": {
+  "state": "modelled, second pass",
+  "fit": "first pass fitted at the head socket (character thread); this second pass not yet tested in motion"
  },
- "copper_feet_female": {
-  "state": "modelled, still poses viewed",
-  "fit": "no"
+ "hair_bowl_male": {
+  "state": "modelled, second pass",
+  "fit": "first pass fitted at the head socket (character thread); this second pass not yet tested in motion"
  },
- "copper_feet_male": {
-  "state": "modelled, still poses viewed",
-  "fit": "no"
+ "hair_coiled_female": {
+  "state": "modelled, second pass",
+  "fit": "first pass fitted at the head socket (character thread); this second pass not yet tested in motion"
  },
- "copper_hands_female": {
-  "state": "modelled, still poses viewed",
-  "fit": "no"
+ "hair_coiled_male": {
+  "state": "modelled, second pass",
+  "fit": "first pass fitted at the head socket (character thread); this second pass not yet tested in motion"
  },
- "copper_hands_male": {
-  "state": "modelled, still poses viewed",
-  "fit": "no"
+ "hair_crest_braid_male": {
+  "state": "modelled, second pass",
+  "fit": "first pass fitted at the head socket (character thread); this second pass not yet tested in motion"
  },
- "copper_head_female": {
-  "state": "modelled, still poses viewed",
-  "fit": "no"
+ "hair_cropped_female": {
+  "state": "modelled, second pass",
+  "fit": "first pass fitted at the head socket (character thread); this second pass not yet tested in motion"
  },
- "copper_head_male": {
-  "state": "modelled, still poses viewed",
-  "fit": "no"
+ "hair_cropped_male": {
+  "state": "modelled, second pass",
+  "fit": "first pass fitted at the head socket (character thread); this second pass not yet tested in motion"
  },
- "copper_legs_female": {
-  "state": "modelled, still poses viewed",
-  "fit": "no"
+ "hair_crown_braid_female": {
+  "state": "modelled, second pass",
+  "fit": "first pass fitted at the head socket (character thread); this second pass not yet tested in motion"
  },
- "copper_legs_male": {
-  "state": "modelled, still poses viewed",
-  "fit": "no"
+ "hair_crown_ring_male": {
+  "state": "modelled, second pass",
+  "fit": "first pass fitted at the head socket (character thread); this second pass not yet tested in motion"
  },
- "copper_torso_female": {
-  "state": "modelled, still poses viewed",
-  "fit": "no"
+ "hair_curly_female": {
+  "state": "modelled, second pass",
+  "fit": "first pass fitted at the head socket (character thread); this second pass not yet tested in motion"
  },
- "copper_torso_male": {
-  "state": "modelled, still poses viewed",
-  "fit": "no"
+ "hair_curly_male": {
+  "state": "modelled, second pass",
+  "fit": "first pass fitted at the head socket (character thread); this second pass not yet tested in motion"
  },
- "skirl_feet_female": {
-  "state": "modelled, still poses viewed",
-  "fit": "no"
+ "hair_fringe_bob_female": {
+  "state": "modelled, second pass",
+  "fit": "first pass fitted at the head socket (character thread); this second pass not yet tested in motion"
  },
- "skirl_feet_male": {
-  "state": "modelled, still poses viewed",
-  "fit": "no"
+ "hair_high_tail_female": {
+  "state": "modelled, second pass",
+  "fit": "first pass fitted at the head socket (character thread); this second pass not yet tested in motion"
  },
- "skirl_hands_female": {
-  "state": "modelled, still poses viewed",
-  "fit": "no"
+ "hair_low_tail_female": {
+  "state": "modelled, second pass",
+  "fit": "first pass fitted at the head socket (character thread); this second pass not yet tested in motion"
  },
- "skirl_hands_male": {
-  "state": "modelled, still poses viewed",
-  "fit": "no"
+ "hair_medium_female": {
+  "state": "modelled, second pass",
+  "fit": "first pass fitted at the head socket (character thread); this second pass not yet tested in motion"
  },
- "skirl_head_female": {
-  "state": "modelled, still poses viewed",
-  "fit": "no"
+ "hair_medium_male": {
+  "state": "modelled, second pass",
+  "fit": "first pass fitted at the head socket (character thread); this second pass not yet tested in motion"
  },
- "skirl_head_male": {
-  "state": "modelled, still poses viewed",
-  "fit": "no"
+ "hair_pixie_female": {
+  "state": "modelled, second pass",
+  "fit": "first pass fitted at the head socket (character thread); this second pass not yet tested in motion"
  },
- "skirl_legs_female": {
-  "state": "modelled, still poses viewed",
-  "fit": "no"
+ "hair_receding_male": {
+  "state": "modelled, second pass",
+  "fit": "first pass fitted at the head socket (character thread); this second pass not yet tested in motion"
  },
- "skirl_legs_male": {
-  "state": "modelled, still poses viewed",
-  "fit": "no"
+ "hair_short_swept_male": {
+  "state": "modelled, second pass",
+  "fit": "first pass fitted at the head socket (character thread); this second pass not yet tested in motion"
  },
- "skirl_torso_female": {
-  "state": "modelled, still poses viewed",
-  "fit": "no"
+ "hair_shoulder_male": {
+  "state": "modelled, second pass",
+  "fit": "first pass fitted at the head socket (character thread); this second pass not yet tested in motion",
+  "notes": "first pass sank into the body with the head back; needs neck and spine weights or a swing bone, waiting for approval"
  },
- "skirl_torso_male": {
-  "state": "modelled, still poses viewed",
-  "fit": "no"
- }
+ "hair_side_braid_female": {
+  "state": "modelled, second pass",
+  "fit": "first pass fitted at the head socket (character thread); this second pass not yet tested in motion",
+  "notes": "first pass sank into the body with the nod; needs neck and spine weights or a swing bone, waiting for approval"
+ },
+ "hair_side_part_male": {
+  "state": "modelled, second pass",
+  "fit": "first pass fitted at the head socket (character thread); this second pass not yet tested in motion"
+ },
+ "hair_straight_female": {
+  "state": "modelled, second pass",
+  "fit": "first pass fitted at the head socket (character thread); this second pass not yet tested in motion",
+  "notes": "first pass sank into the body with the head back; needs neck and spine weights or a swing bone, waiting for approval"
+ },
+ "hair_swept_back_male": {
+  "state": "modelled, second pass",
+  "fit": "first pass fitted at the head socket (character thread); this second pass not yet tested in motion"
+ },
+ "hair_tied_back_male": {
+  "state": "modelled, second pass",
+  "fit": "first pass fitted at the head socket (character thread); this second pass not yet tested in motion"
+ },
+ "hair_topknot_male": {
+  "state": "modelled, second pass",
+  "fit": "first pass fitted at the head socket (character thread); this second pass not yet tested in motion"
+ },
+ "hair_twin_braids_female": {
+  "state": "modelled, second pass",
+  "fit": "first pass fitted at the head socket (character thread); this second pass not yet tested in motion",
+  "notes": "first pass sank into the body with the nod; needs neck and spine weights or a swing bone, waiting for approval"
+ },
+ "hair_waves_female": {
+  "state": "modelled, second pass",
+  "fit": "first pass fitted at the head socket (character thread); this second pass not yet tested in motion"
+ },
+ "_issues": [
+  "All bows bend 2 cm or more deeper than the concept sheets so the resting string sits 15 cm from the grip and clears the wrist. The sheets should follow.",
+  "Spear heads are 18% larger than the sheets so they read at game size.",
+  "Closed helmets hide hair and keep beards. For review.",
+  "Long hair and braids are rigid on the head. Following the neck and spine, or a swing bone per braid, needs approval.",
+  "Homespun robes: in a wide stride the trousers show through the front panel in one or two places. Extra skirt bones would change the shared skeleton and need approval.",
+  "Ashsteel, Hollowglass, Deepwrought and Dawnmetal armor is not modelled; the sheets are being redesigned.",
+  "Boarhide, Homespun, Cinderbrand, Stillsilver and Mirewrought armor has been viewed in still poses only, not tested in motion."
+ ]
 }
