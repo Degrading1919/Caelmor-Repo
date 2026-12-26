@@ -12,7 +12,7 @@ Pictures: [man](../review/steel_r3_male.jpg) and [woman](../review/steel_r3_fema
 - **Dark smudges beside the hood**: baked shadow on the neck folds and scale roots, seen once the mantle moves. It is now nearly removed from the whole mantle; the painted darker root of each scale stays.
 - **Model, not paint** (also on the unpainted model, run at .36 s): on the woman, corners of a lower layer come through the upper scale on her right shoulder, besides the known undershirt corner on the left; a much smaller sliver shows on the man's left shoulder.
 - **Shimmer** repeated with this paint: .70 to .99 gray levels over the whole figure (Steel .74 to .88), reed straps 3.1 to 6.0; the same as on the drafts.
-- **Woman's torso**: this paint is on 60c1d1c and moves to the next approved model.
+- **Woman's torso**: now on bc5abda (only weights changed). The full movement test was repeated with the final paint on both bodies: no stretching, no skin through the woman's set, 12 points summed over 45 movements on the man.
 
 ## Stillwater Serpent: complete set, checked in movement
 
