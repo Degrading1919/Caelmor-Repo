@@ -37,6 +37,10 @@ The 24 weapons whose files changed in 25551be were rerun on both bodies, overlap
 | Boarhide (9d1445b) | chop wind-up and hit, slash, bow draw, run | passes; bristles clear the head and arms |
 | Homespun robe | walk, run, chop, bow draw, staff cast | works without extra bones. Walk is clean. After the panel fix the run shows only small slits. Hood and cowl clear the shoulders. The nod is not tested |
 | Cinderbrand, Mirewrought (288a3b8), Stillsilver (ed32286 torso, 288a3b8 rest) | chop wind-up and hit, slash, bow draw, run; close views of chest and hips | work as sets. Hooks, wave and terraced shoulders clear the head and arms. Block is not tested. The new Stillsilver torso was rerun in the chop and run only |
+| Ashsteel, Deepwrought, Hollowglass (b41c109) | chop wind-up and hit, block, bow draw, run, walk; close views of chest and hips | pass as sets. Hollowglass shoulder glass comes close to the helmet in the run without visible contact |
+| Dawnmetal (b41c109) | same | works, two flaws listed below |
+| Goat Leather, Ridge Wool (b41c109) | same | work, flaws listed below. Ridge Wool walks cleanly without extra bones |
+| Iron and the eight sets above, after the collar and hip plate fix (b41c109) | chop wind-up and hit, run | hip plates are clean on every set. Collar result below |
 | iron set, first version | also walk and bow draw | not repeated on later fits |
 | 30 hairstyles, 10 beards (ed1345f) | rest, run, bow draw, chop; all viewed (`hair_on_male.jpg`, `hair_on_female.jpg`, `beards_on_male.jpg`); each beard with hair_short_swept | hairline, ears and nape fit. None slides on the head |
 | 12 long styles and 2 long beards | head turned 55, nod 30 down, 25 back; bare and over the iron collar | see Long hair below |
@@ -46,12 +50,14 @@ The second hair pass (ed32286) was rerun: 16 hairstyles and all 10 beards at res
 
 Open armour defects, none blocking:
 
-- Female collar, left side, arm raised: the neck and shoulder skin pushes through the collar, about 2.5 cm. It shows as bare skin on Copper and as a dark wedge of undershirt on Steel, Skirl, Stillsilver and Mirewrought. One shared cause, so one fix in the shared collar.
-- Female front hip plate, run and chop hit: small dark spots of trouser show through on Copper, Skirl, Stillsilver and Mirewrought.
+- Collar, left side, left arm raised (chop wind-up). Fixed on Steel, Skirl, Stillsilver and Cinderbrand. Copper still shows a patch of skin on the female and Mirewrought a dark wedge of undershirt on the female. Iron shows blue undershirt on both bodies.
+- Goat Leather: dark brown patches come through the coat over the seat in the run, largest on the female, and small ones through the boots.
+- Dawnmetal: the top of the shin plate stands well clear of a bent knee, like a lip. The pale chest piece folds up in the run.
+- Ridge Wool: the mantle stands up in stiff points in the bow draw, with ragged undershirt under the arm. A small dark patch shows on the male's back in the chop. The skirt has small slits in the run, like Homespun.
 - Under the armpit in the bow draw the undershirt edge looks jagged on every plate set.
 - Skirl shoulder fins swing widely with the arm. They touch nothing; this is a look question.
 
-Pictures: `armour_sets_chop.jpg` (eight sets, both bodies, chop wind-up), `iron_set_game_camera.jpg` (game's default camera and closer), `iron_set_both_bodies.jpg`, `weapon_fit_both_bodies.jpg`.
+Pictures: `armour_sets_chop.jpg` (eight sets, both bodies, chop wind-up), `armour_sets_chop_2.jpg` (the six newer sets), `iron_set_game_camera.jpg` (game's default camera and closer), `iron_set_both_bodies.jpg`, `weapon_fit_both_bodies.jpg`.
 
 ### Long hair
 
