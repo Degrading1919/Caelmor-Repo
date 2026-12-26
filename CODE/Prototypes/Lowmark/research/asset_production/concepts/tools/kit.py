@@ -62,7 +62,7 @@ def paint(name):
     """Painted look: form, height, cavity, worn edges and broad brush strokes mapped to a four-value ramp."""
     if name in M: return M[name]
     base = name.split('.')[0]; ramp = METALS[base][:4] if base in METALS else RAMPS[base]
-    if name.endswith('.dark'): ramp = (ramp[0], ramp[0], ramp[1], ramp[1])
+    if name.endswith('.dark') or name.endswith('.dark.g'): ramp = (ramp[0], ramp[0], ramp[1], ramp[1])
     if name.endswith('.edge'): ramp = (ramp[1], ramp[2], ramp[3], ramp[3])
     metal = base in METALS; wood = base in WOODS; accent = name in ('seam', 'ember', 'glassedge', 'innerlight', 'riverglass')
     p = dict(amp=.13, edge=.62, ao=.62, squash=.34, base=.30, light=.50, streak=(2.2, 1, 7.5), scale=3.2) if metal else \
@@ -78,6 +78,8 @@ def paint(name):
     if base == 'mirewrought': p.update(edge=.80, amp=.045, scale=2.6, patina=.34)      # broad soft shifts that lighten toward the edges
     if base == 'steel': p.update(streak=(9, 1, .8), scale=4, amp=.08)
     if base == 'stormwood': p.update(amp=.07, light=.30, base=.42)
+    if base in ('stave_stormwood', 'stave_stillwillow', 'stave_goatwillow'): p.update(amp=.08, light=.36, base=.38)
+    if base == 'stave_firstwood': p.update(amp=.03, light=.40, base=.40)
     if name.startswith('glass') and not wood: p.update(squash=.5, edge=.95, base=.14, light=.40, amp=.06, scale=6, streak=(1, 1, 3))
     m = bpy.data.materials.new(name); m.use_nodes = True; T = m.node_tree; N = T.nodes; N.clear(); L = T.links.new
     m.diffuse_color = lin(ramp[2])
@@ -98,7 +100,8 @@ def paint(name):
     ao = N.new('ShaderNodeAmbientOcclusion'); ao.inputs['Distance'].default_value = .05; ao.samples = 10
     bv = N.new('ShaderNodeBevel'); bv.inputs['Radius'].default_value = .0040; bv.samples = 8
     wear = f('MINIMUM', f('MULTIPLY', f('SUBTRACT', 1., dot(bv.outputs[0], geo.outputs['True Normal'])), 3.2), 1.)
-    pos = N.new('ShaderNodeTexCoord'); mp = N.new('ShaderNodeMapping'); L(pos.outputs['Object'], mp.inputs[0]); mp.inputs['Scale'].default_value = p['streak']
+    pos = N.new('ShaderNodeTexCoord'); mp = N.new('ShaderNodeMapping'); ga = N.new('ShaderNodeAttribute'); ga.attribute_name = 'grain'   # '.g' woods carry their own grain direction
+    L(ga.outputs['Vector'] if '.g' in name else pos.outputs['Object'], mp.inputs[0]); mp.inputs['Scale'].default_value = p['streak']
     if metal: mp.inputs['Rotation'].default_value = (0, .5, 0)
     no = N.new('ShaderNodeTexNoise'); L(mp.outputs[0], no.inputs['Vector']); no.inputs['Scale'].default_value = p['scale']; no.inputs['Detail'].default_value = 1.6; no.inputs['Distortion'].default_value = .35
     # push the noise toward flat brush dabs with soft borders

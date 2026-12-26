@@ -1,0 +1,110 @@
+{
+ "timber_bow": {
+  "metres_per_pixel": 0.001,
+  "origin_px": [
+   46.8,
+   666.9
+  ],
+  "size_m": [
+   0.1977,
+   0.0465,
+   1.3099
+  ]
+ },
+ "goatwillow_bow": {
+  "metres_per_pixel": 0.001,
+  "origin_px": [
+   62.7,
+   670.1
+  ],
+  "size_m": [
+   0.2149,
+   0.0336,
+   1.3168
+  ]
+ },
+ "riverash_bow": {
+  "metres_per_pixel": 0.001,
+  "origin_px": [
+   33.6,
+   665.3
+  ],
+  "size_m": [
+   0.216,
+   0.0568,
+   1.3067
+  ]
+ },
+ "stillwillow_bow": {
+  "metres_per_pixel": 0.001,
+  "origin_px": [
+   96.6,
+   640.3
+  ],
+  "size_m": [
+   0.3505,
+   0.0396,
+   1.3987
+  ]
+ },
+ "stormwood_bow": {
+  "metres_per_pixel": 0.001,
+  "origin_px": [
+   89.5,
+   686.4
+  ],
+  "size_m": [
+   0.332,
+   0.0514,
+   1.3487
+  ]
+ },
+ "bogoak_bow": {
+  "metres_per_pixel": 0.001,
+  "origin_px": [
+   42.6,
+   672.5
+  ],
+  "size_m": [
+   0.201,
+   0.0609,
+   1.321
+  ]
+ },
+ "ventpine_bow": {
+  "metres_per_pixel": 0.001,
+  "origin_px": [
+   112.8,
+   686.7
+  ],
+  "size_m": [
+   0.2891,
+   0.044,
+   1.3495
+  ]
+ },
+ "glasswood_bow": {
+  "metres_per_pixel": 0.001,
+  "origin_px": [
+   66.0,
+   698.4
+  ],
+  "size_m": [
+   0.238,
+   0.0398,
+   1.3584
+  ]
+ },
+ "firstwood_bow": {
+  "metres_per_pixel": 0.001,
+  "origin_px": [
+   31.2,
+   673.9
+  ],
+  "size_m": [
+   0.1768,
+   0.0419,
+   1.3143
+  ]
+ }
+}

@@ -1,0 +1,110 @@
+{
+ "timber_staff": {
+  "metres_per_pixel": 0.001,
+  "origin_px": [
+   57.1,
+   762.0
+  ],
+  "size_m": [
+   0.0931,
+   0.0908,
+   1.7001
+  ]
+ },
+ "goatwillow_staff": {
+  "metres_per_pixel": 0.001,
+  "origin_px": [
+   66.6,
+   768.4
+  ],
+  "size_m": [
+   0.1313,
+   0.0768,
+   1.7073
+  ]
+ },
+ "riverash_staff": {
+  "metres_per_pixel": 0.001,
+  "origin_px": [
+   65.0,
+   762.0
+  ],
+  "size_m": [
+   0.083,
+   0.064,
+   1.704
+  ]
+ },
+ "stillwillow_staff": {
+  "metres_per_pixel": 0.001,
+  "origin_px": [
+   148.1,
+   771.6
+  ],
+  "size_m": [
+   0.1844,
+   0.062,
+   1.7113
+  ]
+ },
+ "stormwood_staff": {
+  "metres_per_pixel": 0.001,
+  "origin_px": [
+   87.1,
+   782.4
+  ],
+  "size_m": [
+   0.1945,
+   0.0504,
+   1.722
+  ]
+ },
+ "bogoak_staff": {
+  "metres_per_pixel": 0.001,
+  "origin_px": [
+   66.0,
+   762.0
+  ],
+  "size_m": [
+   0.108,
+   0.1144,
+   1.7
+  ]
+ },
+ "ventpine_staff": {
+  "metres_per_pixel": 0.001,
+  "origin_px": [
+   105.4,
+   762.0
+  ],
+  "size_m": [
+   0.1184,
+   0.0675,
+   1.71
+  ]
+ },
+ "glasswood_staff": {
+  "metres_per_pixel": 0.001,
+  "origin_px": [
+   70.0,
+   762.0
+  ],
+  "size_m": [
+   0.156,
+   0.068,
+   1.706
+  ]
+ },
+ "firstwood_staff": {
+  "metres_per_pixel": 0.001,
+  "origin_px": [
+   175.0,
+   794.6
+  ],
+  "size_m": [
+   0.2108,
+   0.0384,
+   1.7326
+  ]
+ }
+}

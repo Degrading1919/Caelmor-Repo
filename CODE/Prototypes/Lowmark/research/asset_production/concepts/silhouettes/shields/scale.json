@@ -1,0 +1,134 @@
+{
+ "copper_shield": {
+  "metres_per_pixel": 0.001,
+  "origin_px": [
+   325.0,
+   328.6
+  ],
+  "size_m": [
+   0.626,
+   0.2628,
+   0.626
+  ]
+ },
+ "iron_shield": {
+  "metres_per_pixel": 0.001,
+  "origin_px": [
+   286.0,
+   302.0
+  ],
+  "size_m": [
+   0.548,
+   0.1618,
+   0.624
+  ]
+ },
+ "steel_shield": {
+  "metres_per_pixel": 0.001,
+  "origin_px": [
+   282.0,
+   462.0
+  ],
+  "size_m": [
+   0.54,
+   0.2192,
+   0.91
+  ]
+ },
+ "cinderbrand_shield": {
+  "metres_per_pixel": 0.001,
+  "origin_px": [
+   309.0,
+   518.8
+  ],
+  "size_m": [
+   0.5939,
+   0.1947,
+   1.0068
+  ]
+ },
+ "stillsilver_shield": {
+  "metres_per_pixel": 0.001,
+  "origin_px": [
+   282.0,
+   462.0
+  ],
+  "size_m": [
+   0.5518,
+   0.2172,
+   0.91
+  ]
+ },
+ "skirl_shield": {
+  "metres_per_pixel": 0.001,
+  "origin_px": [
+   220.5,
+   512.0
+  ],
+  "size_m": [
+   0.4985,
+   0.1763,
+   1.0
+  ]
+ },
+ "mirewrought_shield": {
+  "metres_per_pixel": 0.001,
+  "origin_px": [
+   332.0,
+   392.0
+  ],
+  "size_m": [
+   0.64,
+   0.2091,
+   0.76
+  ]
+ },
+ "ashsteel_shield": {
+  "metres_per_pixel": 0.001,
+  "origin_px": [
+   282.0,
+   492.0
+  ],
+  "size_m": [
+   0.52,
+   0.2204,
+   0.92
+  ]
+ },
+ "hollowglass_shield": {
+  "metres_per_pixel": 0.001,
+  "origin_px": [
+   282.0,
+   442.0
+  ],
+  "size_m": [
+   0.54,
+   0.1965,
+   0.88
+  ]
+ },
+ "deepwrought_shield": {
+  "metres_per_pixel": 0.001,
+  "origin_px": [
+   302.0,
+   382.0
+  ],
+  "size_m": [
+   0.58,
+   0.1703,
+   0.74
+  ]
+ },
+ "dawnmetal_shield": {
+  "metres_per_pixel": 0.001,
+  "origin_px": [
+   272.0,
+   462.0
+  ],
+  "size_m": [
+   0.52,
+   0.1792,
+   0.9
+  ]
+ }
+}
