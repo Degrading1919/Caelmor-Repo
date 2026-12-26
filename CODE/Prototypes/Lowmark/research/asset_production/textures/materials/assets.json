@@ -3,7 +3,6 @@
  "iron_shield": {"zones": {"0": "iron", "1": "timber", "2": "brownleather"}, "seed": 5, "stains": true},
  "iron_sword": {"zones": {"0": "iron", "1": "timber", "2": "brownleather"}, "seed": 7, "tone": {"11": 0.42, "12": -0.05}},
  "steel_greatsword": {"zones": {"0": "steel", "1": "riverash", "2": "navyleather", "3": "enamel"}, "seed": 9},
- "timber_bow": {"zones": {"0": "iron", "1": "timber", "2": "brownleather", "3": "horn"}, "parts": {"2": "rawhide", "3": "rawhide", "6": "rawhide", "7": "rawhide"}, "seed": 11},
  "copper_battleaxe": {"strike": [-27, -20], "tone": {"3": -0.14, "4": -0.14}, "seed": 6},
  "iron_battleaxe": {"strike": [-27, -20], "tone": {"17": 0.22}},
  "steel_battleaxe": {"strike": [-26, -20]},
@@ -14,5 +13,6 @@
  "ashsteel_battleaxe": {"strike": [-31, -24]},
  "hollowglass_battleaxe": {"strike": [-29, -22]},
  "deepwrought_battleaxe": {"strike": [-29, -24]},
- "dawnmetal_battleaxe": {"strike": [-31, -24]}
+ "dawnmetal_battleaxe": {"strike": [-31, -24]},
+ "net_tool": {"zones": {"0": "iron", "1": "timber", "2": "cord", "3": "twine"}, "pick": {}, "parts": {"1": "rawhide", "2": "riverash"}}
 }

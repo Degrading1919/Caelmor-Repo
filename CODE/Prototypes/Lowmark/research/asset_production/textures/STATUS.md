@@ -1,21 +1,56 @@
 # Status, 26 December 2026
 
-**For review: six items painted with approach B.** Sheets: `review/set_one.jpg` (concept, before, painted) and `review/set_one_threejs.jpg` (game lighting, recoloring). Not in the live game. The Creative Director has not reviewed the look yet.
+**For review: 177 painted items.** All 167 weapons, shields, bows, staves, crossbows and tools, and the Iron armor set on both bodies (10 pieces). Painted with approach B, experimental, not in the live game. The Creative Director has not reviewed the look yet.
 
-## Textured so far
+| Sheet | Shows |
+|---|---|
+| `review/weapons_by_metal.jpg` | 121 weapons, eleven per metal |
+| `review/others_game.jpg` | Shields, crossbows, bows, staves, tools |
+| `review/iron_armor_game.jpg` | Iron armor on both bodies, beside the delivered models |
+| `review/battleaxes_game.jpg` | One battleaxe per metal, close, at play distance and in storm light (first version) |
+| `review/set_one.jpg`, `review/set_one_threejs.jpg` | The first six items (first version) and the recolor test |
 
-| Item | Triangles, unchanged | UV coverage | Detail at working size | In-game map | GLB |
+No other armor set is painted. That is on hold until the Creative Director decides whether Iron is finished first.
+
+## Time and memory
+
+Median seconds per item, with the range, at 2048 px on a busy, shared PC with up to nine items at once. On a quiet machine, painting took 22 to 30 s. Memory is calculated for uncompressed color with mipmaps at the in-game size, not measured in the game.
+
+| Family | Items | Prepare, seconds each | Paint, seconds each | Graphics memory, MB | GLB files, MB |
 |---|---|---|---|---|---|
-| Skirl Warhammer | 670 | 64% | 24 px per cm | 512 x 512 | 336 KB |
-| Iron Shield | 532 | 75% | 16 px per cm | 512 x 512 | 337 KB |
-| Iron Sword | 360 | 52% | 19 px per cm | 256 x 512 | 140 KB |
-| Steel Greatsword | 338 | 53% | 17 px per cm | 256 x 512 | 136 KB |
-| Timber Bow | 452 with string | 69% | 28 px per cm | 256 x 512 | 156 KB |
-| Iron Helmet, male | 488 | 50% | 28 px per cm | 512 x 512 | 175 KB |
+| Ashsteel | 13 | 16 (6 to 58) | 95 (36 to 183) | 15.4 | 2.9 |
+| Bows and staves | 18 | 8 (2 to 62) | 35 (8 to 84) | 16.4 | 2.7 |
+| Cinderbrand | 13 | 16 (4 to 48) | 104 (41 to 208) | 15.4 | 3.1 |
+| Copper | 13 | 15 (5 to 26) | 104 (39 to 145) | 15.0 | 3.0 |
+| Dawnmetal | 13 | 5 (2 to 14) | 40 (14 to 90) | 12.6 | 1.8 |
+| Deepwrought | 13 | 16 (8 to 44) | 110 (58 to 198) | 16.1 | 3.4 |
+| Tools | 6 | 16 (5 to 47) | 49 (10 to 70) | 6.3 | 1.2 |
+| Hollowglass | 13 | 16 (6 to 28) | 95 (39 to 188) | 16.1 | 2.8 |
+| Iron | 13 | 17 (5 to 30) | 133 (57 to 254) | 16.8 | 3.5 |
+| Iron armor | 10 | 46 (38 to 107) | 93 (68 to 130) | 14.0 | 2.9 |
+| Mirewrought | 13 | 18 (8 to 32) | 145 (76 to 187) | 16.8 | 4.0 |
+| Skirl | 13 | 14 (5 to 22) | 102 (40 to 140) | 16.1 | 3.4 |
+| Steel | 13 | 10 (2 to 20) | 76 (16 to 216) | 13.3 | 2.6 |
+| Stillsilver | 13 | 18 (5 to 25) | 70 (14 to 93) | 14.0 | 2.7 |
+| **All** | 177 | | | 204.1 | 39.8 |
 
-`tools/verify.py` finds the same triangles, node names and skins as the delivered GLB for all six. No UV overlaps.
+## Checks
 
-## Results of this round
+- `tools/verify.py`: 176 of 177 have the same triangles, node names and skins as the delivered GLB. **Mirewrought Dagger differs:** its delivered GLB has 492 triangles, its source file `models/blend/dagger.blend` has 508, around the pommel. The painted one follows the source file. The two need to be brought in line by whoever owns the models.
+- Iron armor was painted from the meshes in b41c109.
+- Small UV overlaps remain on five items: Ashsteel Crossbow (940 texels of 2048 px working size), Iron Torso male (792) and female (339), Deepwrought Crossbow (7), net (1). None is visible in the sheets.
+- Mirewrought has paler, wider edges so it stands off the grass. Cinderbrand's edges are brighter for storm light.
+- In Brookhollow storm light, Iron, Cinderbrand and the dark half of Hollowglass still sit close in value. Shape, brand marks and the red glass tell them apart. Pushing further would change their colors in normal light; the light preset is the better place to fix it.
+
+## Shared atlas
+
+Thirteen iron items packed into one 2048 x 2048 sheet (`review/atlas_iron.png`) fill 75% of it and need 22.4 MB, against 16.8 MB as separate maps. A family atlas also loads whole when one item is in view. Separate maps are the better default. An atlas could help later for many small items always shown together.
+
+## Repository size
+
+Each item stores its GLB, its in-game map and a small editable .blend. The 2048 px masters are remade by `tools/run.sh`, not stored. Iron armor also stores 1024 px maps, because its large pieces have fewer pixels per centimetre than the weapons. Working buffers take about 200 MB per item, so `run.sh` now deletes them after each export.
+
+## Results of the first round
 
 - **Iron carries over.** Shield, sword and helmet use one iron entry in `library.json`. The sword blade has a small tone offset per part.
 - **Three.js.** Shown in a separate page under the landing, Brookhollow and Greyharrow light presets with the game's final color pass, at the play camera (58 degrees, 7.5 m). The paint reads better than the delivered models at both distances. Edges flicker on thin parts at play distance in both versions, because the scene is rendered with 2 samples.
@@ -43,10 +78,8 @@ B is the working method. C stays available for single hero items. The sheets for
 
 ## Known limits
 
-- Not tested on a character or in the live game.
-- Helmet: only the male fit is painted. The female fit has its own mesh and needs its own run.
+- Iron armor was checked in rest pose only, not in motion, and nothing was checked in the live game.
 - Exported GLBs drop the provisional vertex color. The recolor shader reads `_PART`.
 - Recoloring was judged by eye, not against a separately painted steel or Skirl version.
-- A shared atlas is not tested yet.
 
-Next: eleven battleaxes, one per metal, to tune a material for each.
+Next: the Creative Director reviews the look. The other armor sets wait for that decision.

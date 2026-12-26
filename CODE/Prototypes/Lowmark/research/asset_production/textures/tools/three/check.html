@@ -15,7 +15,7 @@ window.C = {T, r, s, floor: c => floor.material.color.set(c), info: () => ({memo
  climate(k) {const c = CLIMATES[k]; s.background = new T.Color(c.bg); sun.color.set(c.sun); sun.intensity = c.sunI; hemi.color.set(c.sky); hemi.groundColor.set(c.ground); hemi.intensity = c.hemiI; sun.position.set(...c.dir)},
  // list: [{id, dir: 'models'|'textures', x, y, z, turn, tint}]
  async show(list) {for (const o of s.children.filter(o => o.userData.item)) s.remove(o);
-  for (const q of list) {const g = await load(`${A}${q.dir}/glb/${q.id}.glb`), o = new T.Group(), m = g.scene.clone(true); o.add(m); o.userData.item = true; o.position.set(q.x, q.y, q.z || 0); o.rotation.y = q.turn || 0; const bx = new T.Box3().setFromObject(m); if (q.rest) o.position.y = -bx.min.y + q.y; if (q.centre) m.position.y = -(bx.min.y + bx.max.y) / 2;
+  for (const q of list) {const g = await load(`${A}${q.dir}/glb/${q.id}.glb`), o = new T.Group(), m = g.scene.clone(true); o.add(m); o.userData.item = true; o.position.set(q.x, q.y, q.z || 0); o.rotation.y = q.turn || 0; m.rotation.z = q.roll || 0; m.updateMatrixWorld(true); const bx = new T.Box3().setFromObject(m); if (q.rest) o.position.y = -bx.min.y + q.y; if (q.centre) m.position.y = -(bx.min.y + bx.max.y) / 2;
    m.traverse(k => {if (!k.isMesh) return; k.frustumCulled = false; k.castShadow = true; if (k.isSkinnedMesh) {const p = new T.Mesh(k.geometry, k.material); p.castShadow = true; k.userData.swap = p} if (k.material.map) k.material.map.anisotropy = 4});
    const sk = []; m.traverse(k => k.userData.swap && sk.push(k)); for (const k of sk) {k.parent.add(k.userData.swap); k.parent.remove(k)}      // rest pose
    if (q.tint) {const t = await recolour(q.tint); m.traverse(k => {if (k.isMesh) k.material = t(k.material)})}

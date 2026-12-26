@@ -8,11 +8,12 @@ import bpy, bmesh, sys, os, math, json, time
 import numpy as np
 from mathutils import Vector, Matrix
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(os.path.dirname(HERE))
-SRC = {'skirl_warhammer': 'prototypes', 'iron_shield': 'prototypes', 'iron_sword': 'prototypes', 'steel_greatsword': 'prototypes', 'timber_bow': 'prototypes'}
-SETS = ('battleaxe', 'curved_sword', 'dagger', 'greatsword', 'hatchet', 'mace', 'pickaxe', 'polearm', 'spear', 'sword', 'warhammer', 'crossbow', 'shield')
+SRC = {'skirl_warhammer': 'prototypes', 'iron_shield': 'prototypes', 'iron_sword': 'prototypes', 'steel_greatsword': 'prototypes'}
+SETS = ('battleaxe', 'curved_sword', 'dagger', 'greatsword', 'hatchet', 'mace', 'pickaxe', 'polearm', 'spear', 'sword', 'warhammer', 'crossbow', 'shield', 'bow', 'staff')
 
 
 def source(id):
+    if id.endswith('_tool'): return os.path.join(ROOT, 'models', 'blend', 'tools.blend')
     s = SRC.get(id) or ('iron_armour' if id.startswith('iron_') and id.endswith('male') else None) or next(s for s in SETS if id.endswith('_' + s) and (s != 'sword' or not id.endswith('curved_sword')))
     return os.path.join(ROOT, 'models', 'blend', s + '.blend')
 
@@ -57,7 +58,7 @@ def buried(o, rays=40):
     return out
 
 
-def unwrap(o, comp, margin, S, limit=58):
+def unwrap(o, comp, margin, S, limit=58, tubes=True):
     """Seams at firm corners, one back seam on hafts and wraps, equal texel density, axis-aligned packing."""
     me = o.data; vz = [round(d.value) for d in me.attributes['_PART'].data]
     while me.uv_layers: me.uv_layers.remove(me.uv_layers[0])
@@ -67,7 +68,7 @@ def unwrap(o, comp, margin, S, limit=58):
     hide = buried(o); hidden = {}
     whole = {}
     for f in bm.faces: whole.setdefault(comp[f.index], []).append(f)
-    zone = {c: vz[g[0].verts[0].index] for c, g in whole.items()}; axis = {c: is_tube([tuple(v.co) for v in {v for f in g for v in f.verts}]) if zone[c] in (1, 2) else None for c, g in whole.items()}      # only wood and wraps are round; a metal bar keeps flat charts
+    zone = {c: vz[g[0].verts[0].index] for c, g in whole.items()}; axis = {c: is_tube([tuple(v.co) for v in {v for f in g for v in f.verts}]) if tubes and zone[c] in (1, 2) else None for c, g in whole.items()}      # only wood and wraps are round; a metal bar keeps flat charts
     done = set()
     for f in bm.faces:           # connected patches of one part that are either all seen or all buried
         if f.index in done: continue
@@ -214,8 +215,8 @@ if __name__ == '__main__':
         t0 = time.time(); obs = load(id); o = obs[0]; before = [tuple(v.co) for v in o.data.vertices]; comp = components(o.data); tw, th = unwrap(o, comp, 8 / 2048 * 1.0, S)
         assert before == [tuple(v.co) for v in o.data.vertices]
         t1 = time.time(); B, clash = rasterise(o, comp, tw, th)
-        for limit in (45, 33, 22):      # a small wall can fold onto its neighbour: split the charts more finely until nothing overlaps
-            if clash: tw, th = unwrap(o, comp, 8 / 2048 * 1.0, S, limit); B, clash = rasterise(o, comp, tw, th)
+        for limit, tubes in ((45, True), (33, True), (22, True), (45, False), (22, False)):      # a small wall can fold onto its neighbour: split the charts more finely until nothing overlaps
+            if clash: tw, th = unwrap(o, comp, 8 / 2048 * 1.0, S, limit, tubes); B, clash = rasterise(o, comp, tw, th)
         t2 = time.time(); sw = None
         for q in obs[1:]:   # a bow string is one flat colour: every corner points at a small swatch in empty space
             sw = sw or swatch(B['tri'] >= 0, max(8, S // 64)); q.data.uv_layers.new(name='UVMap') if not q.data.uv_layers else None

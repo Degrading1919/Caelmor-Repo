@@ -31,9 +31,13 @@ blender -b --factory-startup -P textures/tools/export.py -- W textures <id> B 51
 
 `reduce.py` makes the smaller sizes, `set_sheet.py` a before and after sheet for several items. Long items get a half-width sheet (1024 x 2048 working, 256 x 512 in game). Helmets come from the armour .blend and are exported unskinned with the origin at the head socket, like the delivered ones.
 
+`KEEP=512` stores only the in-game map beside each GLB, which keeps the repository small; the 2048 px master is remade by the same command. `JOBS=6` sets how many items run at once.
+
+`tools/report.py` prints time per item and memory per family, and packs one metal's maps into a shared atlas for comparison.
+
 ## Three.js check and recoloring
 
-From the Lowmark folder: `node research/asset_production/textures/tools/three/check.mjs <output folder>`. It loads the GLBs in a separate page with the game's own light presets and final color pass. It does not touch the live game.
+From the Lowmark folder: `node research/asset_production/textures/tools/three/check.mjs <output folder>`. It loads the GLBs in a separate page with the game's own light presets and final color pass. It does not touch the live game. With a list of ids it lines the items up instead: `check.mjs <out> "id,id"`, close and at play distance, on grass, road and in storm light. `tools/game_sheet.py` turns those into one sheet.
 
 `tools/three/recolour.js` recolors a painted item without a second map. Each pixel's lightness is looked up in a small table, one row per `_PART` zone, that maps the painted palette onto another material's palette from `library.json`.
 
@@ -41,6 +45,8 @@ From the Lowmark folder: `node research/asset_production/textures/tools/three/ch
 
 - `materials/library.json` holds the reusable materials: five-step palette, gradient, reflection, edge wear and how broken it is, recess shadow, grain or hammer scale, streaks, accent wear. Edit a value and repaint every item that uses it.
 - `materials/assets.json` maps each item's zones to materials and holds its seed and hand-placed marks such as flutes.
+- `materials/marks.json` holds the small painted marks (dimples, brand edges, cut marks, rust) as outlines read off the concept sources by `tools/marks.py`. The models leave these out on purpose, see `painted_later` in `../models/audit.json`.
+- Items need no entry of their own. `auto()` in `paint.py` takes the metal or wood from the item's name, the rest from its family table, and tells accents apart by the model's own colour. `assets.json` only adds exceptions.
 - Light in the paint is the same from left and right, so an item looks right when it turns.
 
 ## References
