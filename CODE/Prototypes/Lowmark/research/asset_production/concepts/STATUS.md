@@ -59,7 +59,8 @@ RuneScape reference for these four: one frame per type, varied by wood or metal
 
 ## Known flaws and limits of the armor sheets, 26 December
 
-- Every armor set was checked in the A-pose only. None has been posed, animated or tested in the game. `HANDOFF_MODELING.md` lists the tests needed.
+- This thread checked every armor concept in the A-pose only, which is what "checked in the A-pose only" and "untested" mean in the table above. Models built from Iron, Copper, Steel, Skirl, Cinderbrand, Stillsilver, Mirewrought, Boarhide and Homespun have been tested in several movements by the integration thread; results and gaps are in `../integration/STATUS.md`.
+- No movement test is recorded for the other twelve: Ashsteel, Hollowglass, Deepwrought, Dawnmetal, Goat Leather, Ridge Wool, Ash Hound, Riverwarden, Stillwater Serpent, Echohewn, Fell Stag and Memorywarden. `HANDOFF_MODELING.md` lists the tests needed.
 - Echohewn: faint ripples on the shoulders of the female mantle.
 - Neck cloth on all soft sets from Goat Leather onward: ragged top edge, visible only in the separate-pieces row.
 - Stillwater Serpent: small break in the pale hem edge at the right thigh on the male fit.

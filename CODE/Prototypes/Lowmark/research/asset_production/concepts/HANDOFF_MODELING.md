@@ -29,8 +29,8 @@ Cinderbrand (revision 1), Stillsilver and Mirewrought (revision 2) and the Homes
 
 ## Not tested yet
 
-Every set was checked in the A-pose only. Please test:
+The concepts were checked in the A-pose only. Models built from Iron, Copper, Steel, Skirl, Cinderbrand, Stillsilver, Mirewrought, Boarhide and Homespun have been tested in several movements by the integration thread; results and gaps are in `../integration/STATUS.md`. The sets below still need:
 
-- Arms overhead: Ashsteel shoulder plates, Hollowglass shoulder slabs, Deepwrought shoulder blocks, Dawnmetal shoulder arcs, Cinderbrand hooks, Stillsilver wave, Ridge Wool mantle, Ash Hound pelt, Riverwarden shawl and head wrap tail, Stillwater Serpent shoulder scales, Echohewn mantle and collar, Fell Stag shoulder points, Memorywarden wraps.
+- Arms overhead: Ashsteel shoulder plates, Hollowglass shoulder slabs, Deepwrought shoulder blocks, Dawnmetal shoulder arcs, Ridge Wool mantle, Ash Hound pelt, Riverwarden shawl and head wrap tail, Stillwater Serpent shoulder scales, Echohewn mantle and collar, Fell Stag shoulder points, Memorywarden wraps.
 - Knee bent: the Dawnmetal shin plate, which rises over the knee in one rigid piece.
-- Walking: the Homespun, Ridge Wool, Riverwarden, Echohewn and Memorywarden skirts, and the Echohewn and Fell Stag tails. The Memorywarden skirt is the longest and the most likely to clip.
+- Walking: the Ridge Wool, Riverwarden, Echohewn and Memorywarden skirts, and the Echohewn and Fell Stag tails. The Memorywarden skirt is the longest and the most likely to clip.
