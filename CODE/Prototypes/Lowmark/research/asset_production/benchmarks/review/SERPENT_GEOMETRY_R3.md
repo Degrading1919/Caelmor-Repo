@@ -50,3 +50,13 @@ view.py close views of both bodies, and 16 lab views per body in motion. Speed w
 - **Dark shirt edge behind the man's arms:** dark on dark, not noticeable in the run or walk. Accepted, because moving it lets skin through.
 
 Optional: on the outer shoulder scales, small slivers of pale rim from a covered scale poke through the scale above. They show on the man at rest and on both bodies in the walk, close up. Painting the covered part of those rims teal would hide them without changing the model.
+
+### Correction: the mantle needs one more fix
+
+I listed the pale slivers on the shoulders as optional. The movement thread's closer pictures (223d4ff) show I judged them too lightly. In the walk and idle, seen from behind, rims of the lower scale row come through the upper row on both shoulders. On the woman the marks are up to half a scale long. Players mostly see this view, so it is a **must fix on both bodies**.
+
+![Walk at 0.825 and 0.2 s: woman above, man below](serpent_shoulder_rims.jpg)
+
+- The scales sit correctly in the rest pose, so correct how they follow the arm and shoulder: each covered scale must stay below the one above it in the walk and idle.
+- Painting the covered rims teal may help with small remains, but it is not the fix.
+- The rest of the torso stays passed.
