@@ -1,0 +1,33 @@
+"""Step 6 (Blender, background): write the textured game file and an editable source.
+
+blender -b --factory-startup -P export.py -- <work folder> <out root> <asset id> <variant> <runtime size>
+GLB: same mesh, origin, anchors, _PART and node names as the delivered model, plus UVs and one base-colour texture; provisional vertex colour is dropped.
+BLEND: working copy with the 2048 px maps linked as switchable materials.
+"""
+import bpy, sys, os, json, shutil
+import numpy as np
+A = sys.argv[sys.argv.index('--') + 1:]; W, out, id, v, size = os.path.abspath(A[0]), os.path.abspath(A[1]), A[2], A[3], int(A[4]); bpy.ops.wm.open_mainfile(filepath=f'{W}/{id}.blend'); obs = [o for o in bpy.data.objects if o.type == 'MESH']; root = bpy.data.objects[id]
+
+
+def mat(name, png):
+    m = bpy.data.materials.new(name); m.use_nodes = True; N, L = m.node_tree.nodes, m.node_tree.links.new; b = N['Principled BSDF']; t = N.new('ShaderNodeTexImage'); t.image = bpy.data.images.load(png); L(t.outputs[0], b.inputs['Base Color']); b.inputs['Roughness'].default_value = .62; b.inputs['Metallic'].default_value = 0; b.inputs['Specular IOR Level'].default_value = .3; m.use_backface_culling = True; return m
+def use(o, m):
+    o.data.materials.clear(); o.data.materials.append(m)
+    for p in o.data.polygons: p.material_index = 0
+before = [tuple(x.co) for x in root.data.vertices]
+for d in ('glb', 'blend', 'maps'): os.makedirs(f'{out}/{d}', exist_ok=True)
+png = f'{out}/maps/{id}_basecolor_{size}.png'; shutil.copy(f'{W}/{id}_{v}_{size}.png', png); full = f'{out}/maps/{id}_basecolor_2048.png'; shutil.copy(f'{W}/{id}_{v}.png', full)
+for o in obs: use(o, mat('Caelmor item', png)) if o is root else None
+keep = {}
+for o in obs:
+    for a in [c.name for c in o.data.color_attributes]: o.data.color_attributes.remove(o.data.color_attributes[a])
+    if 'part' in o.data.attributes: o.data.attributes.remove(o.data.attributes['part'])
+bpy.ops.object.select_all(action='DESELECT')
+for o in [root] + list(root.children): o.select_set(True)
+names = {o: o.name for o in root.children}
+for o in names: o.name = o['anchor'] if 'anchor' in o else o.name.split('__')[-1]
+bpy.ops.export_scene.gltf(filepath=f'{out}/glb/{id}.glb', export_format='GLB', use_selection=True, export_yup=True, export_animations=False, export_vertex_color='NONE', export_attributes=True, export_extras=True, export_texcoords=True, export_image_format='AUTO')
+for o, n in names.items(): o.name = n
+use(root, mat(f'{id} painted 2048', full)); assert before == [tuple(x.co) for x in root.data.vertices]
+bpy.context.preferences.filepaths.save_version = 0; bpy.ops.wm.save_as_mainfile(filepath=f'{out}/blend/{id}.blend', compress=True); bpy.ops.file.make_paths_relative(); bpy.ops.wm.save_mainfile()
+print('EXPORT', id, v, size, 'glb', os.path.getsize(f'{out}/glb/{id}.glb'), 'tris', sum(len(p.vertices) - 2 for o in obs for p in o.data.polygons))
