@@ -19,6 +19,7 @@ for path in A[2:]:
     for e in me.edges: q = at[e.index]; e.use_edge_sharp = bool(len(q) == 2 and min(q[0][v] @ q[1][v] for v in q[0]) < .996)
     me.normals_split_custom_set([tuple(x) for x in cn0]); me.update(); print('hard edges', sum(e.use_edge_sharp for e in me.edges), 'normals off by', round(float(np.abs(np.array([c.vector[:] for c in me.corner_normals]) - cn0).max()), 3))
     top = max(v.co.z for v in me.vertices); prep.KEEP = (lambda f, z: comp[f.index] == 5 or z == 2 and f.calc_center_median().z > .84 * top and abs(f.calc_center_median().x) > .06) if '_torso_' in name else None      # mail under the shoulder plates shows when the arms swing, and the navy back band (part 5) when the chest leans
+    mail = {'torso': (0, 19, 20), 'legs': (0, 4, 5, 6, 7), 'head': (9,), 'feet': (0, 1, 2, 3)}.get(name.split('_')[1], ()) if name.startswith('steel_') else (); prep.GROW = (lambda f: 1.5 if comp[f.index] in mail else 1) if mail else None      # mail links need about 5 pixels each to show a ring
     comp = prep.components(me); tw, th = prep.unwrap(o, comp, 8 / 2048, S, tubes=False); B, clash = prep.rasterise(o, comp, tw, th)
     for lim in (45, 33, 22):
         if clash: tw, th = prep.unwrap(o, comp, 8 / 2048, S, lim, False); B, clash = prep.rasterise(o, comp, tw, th)

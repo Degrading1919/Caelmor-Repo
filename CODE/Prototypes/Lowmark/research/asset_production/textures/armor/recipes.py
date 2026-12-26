@@ -21,10 +21,10 @@ def steel(p, rim=1., ridge=0., base=.0, grad=.17, worn=.35, inner=.17, planes=0.
 
 
 def mail(p, pitch=.0082, row=.0066):
-    """Mail as small round links in offset rows, each lit on its upper half and tucked under the row above. Away from the light the links sink into one quiet dark tone."""
-    y = p.v / row + .10 * noise(P3(p.u / .05, p.v / .05, p.k), 21); r0 = np.floor(y); fy = y - r0 - .5; x = p.u / pitch + .5 * (r0 % 2); fx = x - np.floor(x) - .5; d = np.hypot(fx * 1.02, fy * .92)
-    big = p.brush(.08, .11, 4); lit = (.62 + .55 * p.N[:, 2] + .22 * big).clip(.52, 1.) * (.45 + .55 * p.al.clip(0, 1)); bead = (1 - (d / .52) ** 2).clip(0) ** .7; tip = gauss(d - .24, .16) * step(.10, -.35, fy)
-    v = .23 + lit * (.34 * bead + .28 * tip) + .05 * big + .10 * p.N[:, 2] - shade(p, .30, .24); return v, MAIL, .50 + .26 * (1 - bead) + .05 * big, np.full(len(v), .80, F)
+    """Mail as linked rings in offset rows: a dark center, a round wire that is lit along its top, and rows that lap over the one below. Away from the light the rings sink into one quiet dark tone."""
+    y = p.v / row + .10 * noise(P3(p.u / .05, p.v / .05, p.k), 21); r0 = np.floor(y); fy = y - r0 - .5; x = p.u / pitch + .5 * (r0 % 2); fx = x - np.floor(x) - .5
+    big = p.brush(.08, .11, 4); lit = (.62 + .55 * p.N[:, 2] + .22 * big).clip(.52, 1.) * (.45 + .55 * p.al.clip(0, 1)); d = np.hypot(fx, fy * .96); wire = gauss(d - .36, .10); hole = step(.27, .10, d); up = step(.40, -.40, fy)
+    v = .24 + lit * (wire * (.40 + .20 * up) - .16 * hole) + .05 * big + .10 * p.N[:, 2] - shade(p, .30, .24); return v, MAIL, .50 + .26 * (1 - wire) + .05 * big, np.full(len(v), .80, F)
 
 
 def cloth(p, stops=NAVY, folds=1.):

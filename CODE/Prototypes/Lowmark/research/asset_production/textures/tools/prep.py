@@ -59,6 +59,7 @@ def buried(o, rays=40):
 
 
 KEEP = None      # optional test (face, zone): buried at rest but seen in motion, so it keeps full texel density
+GROW = None      # optional scale (face): extra texel density for parts with a fine pattern
 def unwrap(o, comp, margin, S, limit=58, tubes=True):
     """Seams at firm corners, one back seam on hafts and wraps, equal texel density, axis-aligned packing."""
     me = o.data; vz = [round(d.value) for d in me.attributes['_PART'].data]
@@ -100,6 +101,10 @@ def unwrap(o, comp, margin, S, limit=58, tubes=True):
             bmesh.update_edit_mesh(me); bpy.ops.uv.smart_project(angle_limit=math.radians(limit), island_margin=.002, correct_aspect=True, scale_to_bounds=False)
     for f in bm.faces: f.select = True
     bmesh.update_edit_mesh(me); bpy.ops.uv.select_all(action='SELECT'); bpy.ops.uv.average_islands_scale(); uv = bm.loops.layers.uv.active; o['hidden_faces'] = len(hidden)
+    if GROW:
+        for f in bm.faces:
+            if (k := GROW(f)) != 1:
+                for l in f.loops: l[uv].uv *= k
     for f in bm.faces:          # buried islands keep a token share of the sheet
         if f.index in hidden:
             for l in f.loops: l[uv].uv *= .08 if hidden[f.index] == 2 else .30

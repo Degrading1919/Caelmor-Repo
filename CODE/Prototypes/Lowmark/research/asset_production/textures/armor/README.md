@@ -4,6 +4,12 @@ METHOD2 painting for the benchmark sets. 26 December 2026. **Steel, all five pie
 
 Pictures: [man](../review/steel_r3_male.jpg) and [woman](../review/steel_r3_female.jpg) (paint only, Landing, storm, close views; made with the reviewer's `lit.mjs`, reflection without sun), [casting at 3.84 s and 2.4 s](../review/steel_r3_cast.jpg) (man above, woman below), [the final body armor in motion](../review/steel_r4_motion.jpg), [cheap fallback](../review/steel_r2_fallback.jpg).
 
+## Mail as rings
+
+After the pass, the reviewer asked for mail that reads as linked rings instead of scales. Each link now has a dark center and a ring-shaped light, at the same size and darkness. Mail gets 1.5 times the texel density (`GROW` in `../tools/prep.py`), which leaves the plates on the legs about 13% less. Map sizes are unchanged. [Pictures](../review/steel_r5_mail.jpg) (man in the top two rows).
+
+Shimmer: I turned the man in half-degree steps at gameplay size, in Landing and neutral light. The change between steps on the dark parts is the same as before (2.89 against 2.91, and 2.92 both times). It was not tested in the live game.
+
 ## Final body armor
 
 - Mail on top of the shoulders now shows its links when the arms swing. Faces hidden in the rest pose used to get almost no texture space; `KEEP` in `../tools/prep.py` now exempts parts that show in motion. Knees, hips and elbows were checked in motion and needed no change.
@@ -42,17 +48,17 @@ Optional points done: softer marks where shin and calf join, more dark in boot o
 
 ## Measured
 
-| Piece | Map | Detail, px per cm (male / female) | GPU vertices, before to after (male / female) |
+| Piece | Map | Average detail, px per cm (male / female) | GPU vertices, before to after (male / female) |
 |---|---|---|---|
-| Helmet | 512 | 6.3 / 5.9 | 2,029 to 2,707 / 2,007 to 2,754 |
-| Body armor | 1024 | 3.8 / 4.5 | 3,956 to 5,816 / 3,995 to 6,166 |
+| Helmet | 512 | 6.2 / 6.0 | 2,029 to 2,707 / 2,007 to 2,754 |
+| Body armor | 1024 | 3.9 / 4.6 | 3,956 to 5,816 / 3,995 to 6,166 |
 | Hands | 512 | 3.8 / 4.1 | 1,970 to 3,698 / 1,994 to 3,526 |
-| Legs | 1024 | 3.4 | 4,741 to 6,227 / 4,707 to 6,235 |
+| Legs | 1024 | 3.6 | 4,741 to 6,227 / 4,707 to 6,235 |
 | Boots | 512 | 3.5 / 3.7 | 2,457 to 4,200 / 2,432 to 4,126 |
 
 - `verify.py`: positions, normals, joints, weights and skeleton data identical to the reviewed models at every triangle corner, 10 of 10.
 - Open steel averages OKLab lightness .67 to .71; the standard is .690.
-- UV overlap: only on the boots, 4 texels at 512, where both spots are within 0.6 mm of each other, so nothing shows.
+- UV overlap: only on the boots, about 115 texels at 2048 in the buffers. An earlier check of the same spots found them within 0.6 mm of each other; I did not repeat it for this layout.
 
 ## Known weak points
 
