@@ -12,7 +12,7 @@ Game-ready equipment meshes for Caelmor, built from the concept thread's own aut
 4. `tools/build.py` writes the GLB, the editable `.blend` for the set, and `audit.json`.
 5. `tools/shots.py` and `tools/sheet.py` render the comparison: concept, model, wireframe, outline overlap and in-game size.
 
-Items without a concept script are authored directly with `tools/amk.py`.
+Bows, staves, crossbows, shields and gathering tools are reduced from their concept scripts by `tools/lowranged.py`. Items without a concept script are authored directly with `tools/amk.py`.
 
 ```
 blender -b --factory-startup -P tools/build.py -- --set prototypes --shots <folder>
@@ -20,7 +20,7 @@ py -3 tools/sheet.py compare <folder> <concept renders> <out.jpg> <ids>
 py -3 tools/status.py
 ```
 
-Worn pieces and hair use the same kernel through `tools/wear.py`; hair is reduced from the concept locks by `tools/conhair.py`. One script measures a fitting body and builds the piece around it, so a design is fitted twice rather than scaled. `items/armour.py` holds the armor designs, and `tools/hair_sheet.py` makes the hair review sheets.
+Worn pieces and hair use the same kernel through `tools/wear.py`; hair is reduced from the concept locks by `tools/conhair.py`. One script measures a fitting body and builds the piece around it, so a design is fitted twice rather than scaled. `items/armour.py` holds the soft layers and the Iron set, `items/plates.py` the shared plate shapes, and `items/steel.py`, `copper.py` and `skirl.py` one set each, and `tools/hair_sheet.py` makes the hair review sheets.
 
 ```
 blender -b --factory-startup -P tools/build_wear.py -- --fit <folder with the fitting bodies> --sets base --shots <folder> --save

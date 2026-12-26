@@ -1883,6 +1883,72 @@
   "concept": "",
   "glb_bytes": 20724
  },
+ "copper_feet_female": {
+  "id": "copper_feet_female",
+  "name": "Copper Boots",
+  "category": "feet",
+  "family": "copper",
+  "tris": 1100,
+  "budget": 1200,
+  "gpu_verts": 1044,
+  "zones": 3,
+  "draw_calls": 1,
+  "open_edges": 0,
+  "sliver_tris": 0,
+  "size": [
+   0.567,
+   0.312,
+   0.332
+  ],
+  "min": [
+   -0.284,
+   -0.167,
+   -0.008
+  ],
+  "max": [
+   0.284,
+   0.145,
+   0.324
+  ],
+  "anchors": {},
+  "set": "copper_armour",
+  "painted_later": [],
+  "concept": "",
+  "glb_bytes": 78112
+ },
+ "copper_feet_male": {
+  "id": "copper_feet_male",
+  "name": "Copper Boots",
+  "category": "feet",
+  "family": "copper",
+  "tris": 1100,
+  "budget": 1200,
+  "gpu_verts": 1000,
+  "zones": 3,
+  "draw_calls": 1,
+  "open_edges": 0,
+  "sliver_tris": 0,
+  "size": [
+   0.576,
+   0.325,
+   0.36
+  ],
+  "min": [
+   -0.288,
+   -0.185,
+   -0.008
+  ],
+  "max": [
+   0.288,
+   0.14,
+   0.352
+  ],
+  "anchors": {},
+  "set": "copper_armour",
+  "painted_later": [],
+  "concept": "",
+  "glb_bytes": 75888
+ },
  "copper_greatsword": {
   "id": "copper_greatsword",
   "name": "Copper Greatsword",
@@ -1929,6 +1995,72 @@
   "concept": "",
   "glb_bytes": 24292
  },
+ "copper_hands_female": {
+  "id": "copper_hands_female",
+  "name": "Copper Gauntlets",
+  "category": "hands",
+  "family": "copper",
+  "tris": 964,
+  "budget": 1000,
+  "gpu_verts": 828,
+  "zones": 2,
+  "draw_calls": 1,
+  "open_edges": 0,
+  "sliver_tris": 0,
+  "size": [
+   0.793,
+   0.217,
+   0.342
+  ],
+  "min": [
+   -0.398,
+   -0.1,
+   0.745
+  ],
+  "max": [
+   0.395,
+   0.117,
+   1.086
+  ],
+  "anchors": {},
+  "set": "copper_armour",
+  "painted_later": [],
+  "concept": "",
+  "glb_bytes": 65256
+ },
+ "copper_hands_male": {
+  "id": "copper_hands_male",
+  "name": "Copper Gauntlets",
+  "category": "hands",
+  "family": "copper",
+  "tris": 966,
+  "budget": 1000,
+  "gpu_verts": 790,
+  "zones": 2,
+  "draw_calls": 1,
+  "open_edges": 0,
+  "sliver_tris": 0,
+  "size": [
+   0.896,
+   0.222,
+   0.36
+  ],
+  "min": [
+   -0.448,
+   -0.096,
+   0.731
+  ],
+  "max": [
+   0.448,
+   0.126,
+   1.091
+  ],
+  "anchors": {},
+  "set": "copper_armour",
+  "painted_later": [],
+  "concept": "",
+  "glb_bytes": 63320
+ },
  "copper_hatchet": {
   "id": "copper_hatchet",
   "name": "Copper Hatchet",
@@ -1970,6 +2102,138 @@
   "set": "hatchet",
   "concept": "",
   "glb_bytes": 27632
+ },
+ "copper_head_female": {
+  "id": "copper_head_female",
+  "name": "Copper Helmet",
+  "category": "head",
+  "family": "copper",
+  "tris": 439,
+  "budget": 1500,
+  "gpu_verts": 371,
+  "zones": 2,
+  "draw_calls": 1,
+  "open_edges": 0,
+  "sliver_tris": 0,
+  "size": [
+   0.229,
+   0.241,
+   0.214
+  ],
+  "min": [
+   -0.114,
+   -0.137,
+   1.487
+  ],
+  "max": [
+   0.114,
+   0.104,
+   1.701
+  ],
+  "anchors": {},
+  "set": "copper_armour",
+  "painted_later": [],
+  "concept": "",
+  "glb_bytes": 17580
+ },
+ "copper_head_male": {
+  "id": "copper_head_male",
+  "name": "Copper Helmet",
+  "category": "head",
+  "family": "copper",
+  "tris": 439,
+  "budget": 1500,
+  "gpu_verts": 371,
+  "zones": 2,
+  "draw_calls": 1,
+  "open_edges": 0,
+  "sliver_tris": 0,
+  "size": [
+   0.205,
+   0.235,
+   0.224
+  ],
+  "min": [
+   -0.102,
+   -0.117,
+   1.519
+  ],
+  "max": [
+   0.102,
+   0.119,
+   1.743
+  ],
+  "anchors": {},
+  "set": "copper_armour",
+  "painted_later": [],
+  "concept": "",
+  "glb_bytes": 17576
+ },
+ "copper_legs_female": {
+  "id": "copper_legs_female",
+  "name": "Copper Leg Armor",
+  "category": "legs",
+  "family": "copper",
+  "tris": 1992,
+  "budget": 2500,
+  "gpu_verts": 1827,
+  "zones": 2,
+  "draw_calls": 1,
+  "open_edges": 0,
+  "sliver_tris": 0,
+  "size": [
+   0.48,
+   0.311,
+   0.925
+  ],
+  "min": [
+   -0.24,
+   -0.136,
+   0.154
+  ],
+  "max": [
+   0.24,
+   0.174,
+   1.079
+  ],
+  "anchors": {},
+  "set": "copper_armour",
+  "painted_later": [],
+  "concept": "",
+  "glb_bytes": 127376
+ },
+ "copper_legs_male": {
+  "id": "copper_legs_male",
+  "name": "Copper Leg Armor",
+  "category": "legs",
+  "family": "copper",
+  "tris": 1992,
+  "budget": 2500,
+  "gpu_verts": 1820,
+  "zones": 2,
+  "draw_calls": 1,
+  "open_edges": 0,
+  "sliver_tris": 0,
+  "size": [
+   0.485,
+   0.288,
+   0.877
+  ],
+  "min": [
+   -0.242,
+   -0.121,
+   0.155
+  ],
+  "max": [
+   0.242,
+   0.166,
+   1.032
+  ],
+  "anchors": {},
+  "set": "copper_armour",
+  "painted_later": [],
+  "concept": "",
+  "glb_bytes": 127164
  },
  "copper_mace": {
   "id": "copper_mace",
@@ -2214,6 +2478,72 @@
   "set": "sword",
   "concept": "",
   "glb_bytes": 20648
+ },
+ "copper_torso_female": {
+  "id": "copper_torso_female",
+  "name": "Copper Body Armor",
+  "category": "torso",
+  "family": "copper",
+  "tris": 2178,
+  "budget": 3500,
+  "gpu_verts": 2002,
+  "zones": 2,
+  "draw_calls": 1,
+  "open_edges": 0,
+  "sliver_tris": 0,
+  "size": [
+   0.71,
+   0.312,
+   0.501
+  ],
+  "min": [
+   -0.355,
+   -0.168,
+   0.947
+  ],
+  "max": [
+   0.355,
+   0.144,
+   1.449
+  ],
+  "anchors": {},
+  "set": "copper_armour",
+  "painted_later": [],
+  "concept": "",
+  "glb_bytes": 138408
+ },
+ "copper_torso_male": {
+  "id": "copper_torso_male",
+  "name": "Copper Body Armor",
+  "category": "torso",
+  "family": "copper",
+  "tris": 2232,
+  "budget": 3500,
+  "gpu_verts": 1996,
+  "zones": 2,
+  "draw_calls": 1,
+  "open_edges": 0,
+  "sliver_tris": 0,
+  "size": [
+   0.851,
+   0.351,
+   0.615
+  ],
+  "min": [
+   -0.426,
+   -0.171,
+   0.913
+  ],
+  "max": [
+   0.426,
+   0.18,
+   1.528
+  ],
+  "anchors": {},
+  "set": "copper_armour",
+  "painted_later": [],
+  "concept": "",
+  "glb_bytes": 138520
  },
  "copper_warhammer": {
   "id": "copper_warhammer",
@@ -7140,6 +7470,72 @@
   "concept": "",
   "glb_bytes": 22668
  },
+ "skirl_feet_female": {
+  "id": "skirl_feet_female",
+  "name": "Skirl Boots",
+  "category": "feet",
+  "family": "skirl",
+  "tris": 988,
+  "budget": 1200,
+  "gpu_verts": 969,
+  "zones": 4,
+  "draw_calls": 1,
+  "open_edges": 0,
+  "sliver_tris": 0,
+  "size": [
+   0.56,
+   0.333,
+   0.374
+  ],
+  "min": [
+   -0.28,
+   -0.188,
+   -0.008
+  ],
+  "max": [
+   0.28,
+   0.145,
+   0.366
+  ],
+  "anchors": {},
+  "set": "skirl_armour",
+  "painted_later": [],
+  "concept": "",
+  "glb_bytes": 73288
+ },
+ "skirl_feet_male": {
+  "id": "skirl_feet_male",
+  "name": "Skirl Boots",
+  "category": "feet",
+  "family": "skirl",
+  "tris": 988,
+  "budget": 1200,
+  "gpu_verts": 964,
+  "zones": 4,
+  "draw_calls": 1,
+  "open_edges": 0,
+  "sliver_tris": 0,
+  "size": [
+   0.565,
+   0.338,
+   0.402
+  ],
+  "min": [
+   -0.282,
+   -0.206,
+   -0.008
+  ],
+  "max": [
+   0.282,
+   0.133,
+   0.394
+  ],
+  "anchors": {},
+  "set": "skirl_armour",
+  "painted_later": [],
+  "concept": "",
+  "glb_bytes": 73188
+ },
  "skirl_greatsword": {
   "id": "skirl_greatsword",
   "name": "Skirl Greatsword",
@@ -7184,6 +7580,72 @@
   "concept": "",
   "glb_bytes": 30948
  },
+ "skirl_hands_female": {
+  "id": "skirl_hands_female",
+  "name": "Skirl Gauntlets",
+  "category": "hands",
+  "family": "skirl",
+  "tris": 900,
+  "budget": 1000,
+  "gpu_verts": 849,
+  "zones": 3,
+  "draw_calls": 1,
+  "open_edges": 0,
+  "sliver_tris": 0,
+  "size": [
+   0.794,
+   0.207,
+   0.359
+  ],
+  "min": [
+   -0.398,
+   -0.1,
+   0.745
+  ],
+  "max": [
+   0.396,
+   0.107,
+   1.103
+  ],
+  "anchors": {},
+  "set": "skirl_armour",
+  "painted_later": [],
+  "concept": "",
+  "glb_bytes": 65988
+ },
+ "skirl_hands_male": {
+  "id": "skirl_hands_male",
+  "name": "Skirl Gauntlets",
+  "category": "hands",
+  "family": "skirl",
+  "tris": 902,
+  "budget": 1000,
+  "gpu_verts": 810,
+  "zones": 3,
+  "draw_calls": 1,
+  "open_edges": 0,
+  "sliver_tris": 0,
+  "size": [
+   0.898,
+   0.211,
+   0.377
+  ],
+  "min": [
+   -0.449,
+   -0.096,
+   0.731
+  ],
+  "max": [
+   0.449,
+   0.115,
+   1.107
+  ],
+  "anchors": {},
+  "set": "skirl_armour",
+  "painted_later": [],
+  "concept": "",
+  "glb_bytes": 64048
+ },
  "skirl_hatchet": {
   "id": "skirl_hatchet",
   "name": "Skirl Hatchet",
@@ -7224,6 +7686,138 @@
   "set": "hatchet",
   "concept": "",
   "glb_bytes": 30420
+ },
+ "skirl_head_female": {
+  "id": "skirl_head_female",
+  "name": "Skirl Helmet",
+  "category": "head",
+  "family": "skirl",
+  "tris": 534,
+  "budget": 1500,
+  "gpu_verts": 674,
+  "zones": 2,
+  "draw_calls": 1,
+  "open_edges": 0,
+  "sliver_tris": 0,
+  "size": [
+   0.221,
+   0.337,
+   0.352
+  ],
+  "min": [
+   -0.11,
+   -0.141,
+   1.441
+  ],
+  "max": [
+   0.11,
+   0.195,
+   1.793
+  ],
+  "anchors": {},
+  "set": "skirl_armour",
+  "painted_later": [],
+  "concept": "",
+  "glb_bytes": 29052
+ },
+ "skirl_head_male": {
+  "id": "skirl_head_male",
+  "name": "Skirl Helmet",
+  "category": "head",
+  "family": "skirl",
+  "tris": 534,
+  "budget": 1500,
+  "gpu_verts": 674,
+  "zones": 2,
+  "draw_calls": 1,
+  "open_edges": 0,
+  "sliver_tris": 0,
+  "size": [
+   0.197,
+   0.332,
+   0.352
+  ],
+  "min": [
+   -0.098,
+   -0.122,
+   1.483
+  ],
+  "max": [
+   0.098,
+   0.21,
+   1.835
+  ],
+  "anchors": {},
+  "set": "skirl_armour",
+  "painted_later": [],
+  "concept": "",
+  "glb_bytes": 29044
+ },
+ "skirl_legs_female": {
+  "id": "skirl_legs_female",
+  "name": "Skirl Leg Armor",
+  "category": "legs",
+  "family": "skirl",
+  "tris": 1368,
+  "budget": 2500,
+  "gpu_verts": 1391,
+  "zones": 3,
+  "draw_calls": 1,
+  "open_edges": 0,
+  "sliver_tris": 0,
+  "size": [
+   0.458,
+   0.308,
+   0.925
+  ],
+  "min": [
+   -0.229,
+   -0.134,
+   0.154
+  ],
+  "max": [
+   0.229,
+   0.174,
+   1.079
+  ],
+  "anchors": {},
+  "set": "skirl_armour",
+  "painted_later": [],
+  "concept": "",
+  "glb_bytes": 99152
+ },
+ "skirl_legs_male": {
+  "id": "skirl_legs_male",
+  "name": "Skirl Leg Armor",
+  "category": "legs",
+  "family": "skirl",
+  "tris": 1368,
+  "budget": 2500,
+  "gpu_verts": 1395,
+  "zones": 3,
+  "draw_calls": 1,
+  "open_edges": 0,
+  "sliver_tris": 0,
+  "size": [
+   0.472,
+   0.291,
+   0.877
+  ],
+  "min": [
+   -0.236,
+   -0.125,
+   0.155
+  ],
+  "max": [
+   0.236,
+   0.166,
+   1.032
+  ],
+  "anchors": {},
+  "set": "skirl_armour",
+  "painted_later": [],
+  "concept": "",
+  "glb_bytes": 99608
  },
  "skirl_mace": {
   "id": "skirl_mace",
@@ -7463,6 +8057,72 @@
   "concept": "",
   "glb_bytes": 25240
  },
+ "skirl_torso_female": {
+  "id": "skirl_torso_female",
+  "name": "Skirl Body Armor",
+  "category": "torso",
+  "family": "skirl",
+  "tris": 2292,
+  "budget": 3500,
+  "gpu_verts": 2274,
+  "zones": 3,
+  "draw_calls": 1,
+  "open_edges": 0,
+  "sliver_tris": 0,
+  "size": [
+   0.71,
+   0.359,
+   0.537
+  ],
+  "min": [
+   -0.355,
+   -0.15,
+   0.947
+  ],
+  "max": [
+   0.355,
+   0.209,
+   1.484
+  ],
+  "anchors": {},
+  "set": "skirl_armour",
+  "painted_later": [],
+  "concept": "",
+  "glb_bytes": 154152
+ },
+ "skirl_torso_male": {
+  "id": "skirl_torso_male",
+  "name": "Skirl Body Armor",
+  "category": "torso",
+  "family": "skirl",
+  "tris": 2362,
+  "budget": 3500,
+  "gpu_verts": 2291,
+  "zones": 3,
+  "draw_calls": 1,
+  "open_edges": 0,
+  "sliver_tris": 0,
+  "size": [
+   0.851,
+   0.379,
+   0.636
+  ],
+  "min": [
+   -0.426,
+   -0.148,
+   0.913
+  ],
+  "max": [
+   0.426,
+   0.23,
+   1.55
+  ],
+  "anchors": {},
+  "set": "skirl_armour",
+  "painted_later": [],
+  "concept": "",
+  "glb_bytes": 155812
+ },
  "skirl_warhammer": {
   "id": "skirl_warhammer",
   "name": "Skirl Warhammer",
@@ -7690,6 +8350,72 @@
   "concept": "",
   "glb_bytes": 15632
  },
+ "steel_feet_female": {
+  "id": "steel_feet_female",
+  "name": "Steel Boots",
+  "category": "feet",
+  "family": "steel",
+  "tris": 1084,
+  "budget": 1200,
+  "gpu_verts": 1188,
+  "zones": 3,
+  "draw_calls": 1,
+  "open_edges": 0,
+  "sliver_tris": 0,
+  "size": [
+   0.561,
+   0.314,
+   0.358
+  ],
+  "min": [
+   -0.28,
+   -0.169,
+   -0.008
+  ],
+  "max": [
+   0.28,
+   0.145,
+   0.35
+  ],
+  "anchors": {},
+  "set": "steel_armour",
+  "painted_later": [],
+  "concept": "",
+  "glb_bytes": 86076
+ },
+ "steel_feet_male": {
+  "id": "steel_feet_male",
+  "name": "Steel Boots",
+  "category": "feet",
+  "family": "steel",
+  "tris": 1084,
+  "budget": 1200,
+  "gpu_verts": 1174,
+  "zones": 3,
+  "draw_calls": 1,
+  "open_edges": 0,
+  "sliver_tris": 0,
+  "size": [
+   0.569,
+   0.325,
+   0.386
+  ],
+  "min": [
+   -0.284,
+   -0.186,
+   -0.008
+  ],
+  "max": [
+   0.284,
+   0.138,
+   0.378
+  ],
+  "anchors": {},
+  "set": "steel_armour",
+  "painted_later": [],
+  "concept": "",
+  "glb_bytes": 85528
+ },
  "steel_greatsword": {
   "id": "steel_greatsword",
   "name": "Steel Greatsword",
@@ -7734,6 +8460,72 @@
   "concept": "",
   "glb_bytes": 24252
  },
+ "steel_hands_female": {
+  "id": "steel_hands_female",
+  "name": "Steel Gauntlets",
+  "category": "hands",
+  "family": "steel",
+  "tris": 774,
+  "budget": 1000,
+  "gpu_verts": 810,
+  "zones": 2,
+  "draw_calls": 1,
+  "open_edges": 0,
+  "sliver_tris": 0,
+  "size": [
+   0.794,
+   0.207,
+   0.335
+  ],
+  "min": [
+   -0.398,
+   -0.1,
+   0.745
+  ],
+  "max": [
+   0.396,
+   0.107,
+   1.08
+  ],
+  "anchors": {},
+  "set": "steel_armour",
+  "painted_later": [],
+  "concept": "",
+  "glb_bytes": 63044
+ },
+ "steel_hands_male": {
+  "id": "steel_hands_male",
+  "name": "Steel Gauntlets",
+  "category": "hands",
+  "family": "steel",
+  "tris": 776,
+  "budget": 1000,
+  "gpu_verts": 775,
+  "zones": 2,
+  "draw_calls": 1,
+  "open_edges": 0,
+  "sliver_tris": 0,
+  "size": [
+   0.896,
+   0.211,
+   0.354
+  ],
+  "min": [
+   -0.448,
+   -0.096,
+   0.731
+  ],
+  "max": [
+   0.448,
+   0.115,
+   1.085
+  ],
+  "anchors": {},
+  "set": "steel_armour",
+  "painted_later": [],
+  "concept": "",
+  "glb_bytes": 61388
+ },
  "steel_hatchet": {
   "id": "steel_hatchet",
   "name": "Steel Hatchet",
@@ -7772,6 +8564,138 @@
   "set": "hatchet",
   "concept": "",
   "glb_bytes": 25348
+ },
+ "steel_head_female": {
+  "id": "steel_head_female",
+  "name": "Steel Helmet",
+  "category": "head",
+  "family": "steel",
+  "tris": 374,
+  "budget": 1500,
+  "gpu_verts": 440,
+  "zones": 3,
+  "draw_calls": 1,
+  "open_edges": 0,
+  "sliver_tris": 0,
+  "size": [
+   0.233,
+   0.25,
+   0.22
+  ],
+  "min": [
+   -0.117,
+   -0.15,
+   1.469
+  ],
+  "max": [
+   0.117,
+   0.1,
+   1.689
+  ],
+  "anchors": {},
+  "set": "steel_armour",
+  "painted_later": [],
+  "concept": "",
+  "glb_bytes": 19668
+ },
+ "steel_head_male": {
+  "id": "steel_head_male",
+  "name": "Steel Helmet",
+  "category": "head",
+  "family": "steel",
+  "tris": 374,
+  "budget": 1500,
+  "gpu_verts": 438,
+  "zones": 3,
+  "draw_calls": 1,
+  "open_edges": 0,
+  "sliver_tris": 0,
+  "size": [
+   0.209,
+   0.244,
+   0.229
+  ],
+  "min": [
+   -0.105,
+   -0.13,
+   1.502
+  ],
+  "max": [
+   0.105,
+   0.114,
+   1.731
+  ],
+  "anchors": {},
+  "set": "steel_armour",
+  "painted_later": [],
+  "concept": "",
+  "glb_bytes": 19588
+ },
+ "steel_legs_female": {
+  "id": "steel_legs_female",
+  "name": "Steel Leg Armor",
+  "category": "legs",
+  "family": "steel",
+  "tris": 1631,
+  "budget": 2500,
+  "gpu_verts": 1638,
+  "zones": 3,
+  "draw_calls": 1,
+  "open_edges": 0,
+  "sliver_tris": 0,
+  "size": [
+   0.46,
+   0.31,
+   0.925
+  ],
+  "min": [
+   -0.23,
+   -0.136,
+   0.154
+  ],
+  "max": [
+   0.23,
+   0.174,
+   1.079
+  ],
+  "anchors": {},
+  "set": "steel_armour",
+  "painted_later": [],
+  "concept": "",
+  "glb_bytes": 114568
+ },
+ "steel_legs_male": {
+  "id": "steel_legs_male",
+  "name": "Steel Leg Armor",
+  "category": "legs",
+  "family": "steel",
+  "tris": 1631,
+  "budget": 2500,
+  "gpu_verts": 1634,
+  "zones": 3,
+  "draw_calls": 1,
+  "open_edges": 0,
+  "sliver_tris": 0,
+  "size": [
+   0.478,
+   0.301,
+   0.877
+  ],
+  "min": [
+   -0.239,
+   -0.135,
+   0.155
+  ],
+  "max": [
+   0.239,
+   0.166,
+   1.032
+  ],
+  "anchors": {},
+  "set": "steel_armour",
+  "painted_later": [],
+  "concept": "",
+  "glb_bytes": 114576
  },
  "steel_mace": {
   "id": "steel_mace",
@@ -8010,6 +8934,72 @@
   "set": "sword",
   "concept": "",
   "glb_bytes": 15952
+ },
+ "steel_torso_female": {
+  "id": "steel_torso_female",
+  "name": "Steel Body Armor",
+  "category": "torso",
+  "family": "steel",
+  "tris": 1816,
+  "budget": 3500,
+  "gpu_verts": 1913,
+  "zones": 3,
+  "draw_calls": 1,
+  "open_edges": 0,
+  "sliver_tris": 0,
+  "size": [
+   0.71,
+   0.295,
+   0.521
+  ],
+  "min": [
+   -0.355,
+   -0.15,
+   0.947
+  ],
+  "max": [
+   0.355,
+   0.146,
+   1.468
+  ],
+  "anchors": {},
+  "set": "steel_armour",
+  "painted_later": [],
+  "concept": "",
+  "glb_bytes": 131132
+ },
+ "steel_torso_male": {
+  "id": "steel_torso_male",
+  "name": "Steel Body Armor",
+  "category": "torso",
+  "family": "steel",
+  "tris": 1878,
+  "budget": 3500,
+  "gpu_verts": 1845,
+  "zones": 3,
+  "draw_calls": 1,
+  "open_edges": 0,
+  "sliver_tris": 0,
+  "size": [
+   0.851,
+   0.334,
+   0.62
+  ],
+  "min": [
+   -0.426,
+   -0.151,
+   0.913
+  ],
+  "max": [
+   0.426,
+   0.183,
+   1.533
+  ],
+  "anchors": {},
+  "set": "steel_armour",
+  "painted_later": [],
+  "concept": "",
+  "glb_bytes": 127936
  },
  "steel_warhammer": {
   "id": "steel_warhammer",

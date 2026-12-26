@@ -326,42 +326,42 @@
   "match": "95%"
  },
  "iron_feet_female": {
-  "state": "modelled, third fit",
-  "fit": "first fit tested by the character thread (rest, walk, run, chop, thrust, draw, block): second fit retested, third fit has only small touch-ups"
+  "state": "modelled",
+  "fit": "yes, in motion on this body (character thread)"
  },
  "iron_feet_male": {
-  "state": "modelled, third fit",
-  "fit": "first fit tested by the character thread (rest, walk, run, chop, thrust, draw, block): second fit retested, third fit has only small touch-ups"
+  "state": "modelled",
+  "fit": "yes, in motion on this body (character thread)"
  },
  "iron_greatsword": {
   "match": "97%"
  },
  "iron_hands_female": {
-  "state": "modelled, third fit",
-  "fit": "first fit tested by the character thread (rest, walk, run, chop, thrust, draw, block): second fit retested, third fit has only small touch-ups"
+  "state": "modelled",
+  "fit": "yes, in motion on this body (character thread)"
  },
  "iron_hands_male": {
-  "state": "modelled, third fit",
-  "fit": "first fit tested by the character thread (rest, walk, run, chop, thrust, draw, block): second fit retested, third fit has only small touch-ups"
+  "state": "modelled",
+  "fit": "yes, in motion on this body (character thread)"
  },
  "iron_hatchet": {
   "match": "93%"
  },
  "iron_head_female": {
-  "state": "modelled, third fit",
-  "fit": "first fit tested by the character thread (rest, walk, run, chop, thrust, draw, block): second fit retested, third fit has only small touch-ups"
+  "state": "modelled",
+  "fit": "yes, in motion on this body (character thread)"
  },
  "iron_head_male": {
-  "state": "modelled, third fit",
-  "fit": "first fit tested by the character thread (rest, walk, run, chop, thrust, draw, block): second fit retested, third fit has only small touch-ups"
+  "state": "modelled",
+  "fit": "yes, in motion on this body (character thread)"
  },
  "iron_legs_female": {
-  "state": "modelled, third fit",
-  "fit": "first fit tested by the character thread (rest, walk, run, chop, thrust, draw, block): second fit retested, third fit has only small touch-ups"
+  "state": "modelled",
+  "fit": "yes, in motion on this body (character thread)"
  },
  "iron_legs_male": {
-  "state": "modelled, third fit",
-  "fit": "first fit tested by the character thread (rest, walk, run, chop, thrust, draw, block): second fit retested, third fit has only small touch-ups"
+  "state": "modelled",
+  "fit": "yes, in motion on this body (character thread)"
  },
  "iron_mace": {
   "match": "92%"
@@ -385,12 +385,12 @@
   "fit": "passed, both bodies"
  },
  "iron_torso_female": {
-  "state": "modelled, third fit",
-  "fit": "first fit tested by the character thread (rest, walk, run, chop, thrust, draw, block): second fit retested, third fit has only small touch-ups"
+  "state": "modelled",
+  "fit": "yes, in motion on this body (character thread)"
  },
  "iron_torso_male": {
-  "state": "modelled, third fit",
-  "fit": "first fit tested by the character thread (rest, walk, run, chop, thrust, draw, block): second fit retested, third fit has only small touch-ups"
+  "state": "modelled",
+  "fit": "yes, in motion on this body (character thread)"
  },
  "iron_warhammer": {
   "match": "95%"
@@ -609,5 +609,125 @@
  },
  "ventpine_staff": {
   "match": "94%"
+ },
+ "steel_feet_female": {
+  "state": "modelled, still poses viewed",
+  "fit": "no"
+ },
+ "steel_feet_male": {
+  "state": "modelled, still poses viewed",
+  "fit": "no"
+ },
+ "steel_hands_female": {
+  "state": "modelled, still poses viewed",
+  "fit": "no"
+ },
+ "steel_hands_male": {
+  "state": "modelled, still poses viewed",
+  "fit": "no"
+ },
+ "steel_head_female": {
+  "state": "modelled, still poses viewed",
+  "fit": "no"
+ },
+ "steel_head_male": {
+  "state": "modelled, still poses viewed",
+  "fit": "no"
+ },
+ "steel_legs_female": {
+  "state": "modelled, still poses viewed",
+  "fit": "no"
+ },
+ "steel_legs_male": {
+  "state": "modelled, still poses viewed",
+  "fit": "no"
+ },
+ "steel_torso_female": {
+  "state": "modelled, still poses viewed",
+  "fit": "no"
+ },
+ "steel_torso_male": {
+  "state": "modelled, still poses viewed",
+  "fit": "no"
+ },
+ "copper_feet_female": {
+  "state": "modelled, still poses viewed",
+  "fit": "no"
+ },
+ "copper_feet_male": {
+  "state": "modelled, still poses viewed",
+  "fit": "no"
+ },
+ "copper_hands_female": {
+  "state": "modelled, still poses viewed",
+  "fit": "no"
+ },
+ "copper_hands_male": {
+  "state": "modelled, still poses viewed",
+  "fit": "no"
+ },
+ "copper_head_female": {
+  "state": "modelled, still poses viewed",
+  "fit": "no"
+ },
+ "copper_head_male": {
+  "state": "modelled, still poses viewed",
+  "fit": "no"
+ },
+ "copper_legs_female": {
+  "state": "modelled, still poses viewed",
+  "fit": "no"
+ },
+ "copper_legs_male": {
+  "state": "modelled, still poses viewed",
+  "fit": "no"
+ },
+ "copper_torso_female": {
+  "state": "modelled, still poses viewed",
+  "fit": "no"
+ },
+ "copper_torso_male": {
+  "state": "modelled, still poses viewed",
+  "fit": "no"
+ },
+ "skirl_feet_female": {
+  "state": "modelled, still poses viewed",
+  "fit": "no"
+ },
+ "skirl_feet_male": {
+  "state": "modelled, still poses viewed",
+  "fit": "no"
+ },
+ "skirl_hands_female": {
+  "state": "modelled, still poses viewed",
+  "fit": "no"
+ },
+ "skirl_hands_male": {
+  "state": "modelled, still poses viewed",
+  "fit": "no"
+ },
+ "skirl_head_female": {
+  "state": "modelled, still poses viewed",
+  "fit": "no"
+ },
+ "skirl_head_male": {
+  "state": "modelled, still poses viewed",
+  "fit": "no"
+ },
+ "skirl_legs_female": {
+  "state": "modelled, still poses viewed",
+  "fit": "no"
+ },
+ "skirl_legs_male": {
+  "state": "modelled, still poses viewed",
+  "fit": "no"
+ },
+ "skirl_torso_female": {
+  "state": "modelled, still poses viewed",
+  "fit": "no"
+ },
+ "skirl_torso_male": {
+  "state": "modelled, still poses viewed",
+  "fit": "no"
  }
 }

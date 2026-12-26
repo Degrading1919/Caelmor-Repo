@@ -124,6 +124,12 @@ class Worn(amk.Item):
     def grid(s, R, role, c, bind='skin', loop=False, lip=0., both=True, tone=0., lip_tone=.26, sides='tblr', deep=0., deep_side='t', back=False, **k):
         """Rows of points as an outward facing sheet round the centre c (point or function); lip folds the border inward so plates look thick."""
         n = len(R[0]); v = [Vector(p) for r in R for p in r]; I = lambda i, j: i * n + j % n; m = n if loop else n - 1; f = [[I(i, j), I(i, j + 1), I(i + 1, j + 1), I(i + 1, j)] for i in range(len(R) - 1) for j in range(m)]; cc = c if callable(c) else (lambda p, q=Vector(c): p - q); tn = [tone] * len(f) if not isinstance(tone, list) else list(tone)
+        if not both:                                      # centre pieces: bent quads split along the shorter diagonal, so left and right shade alike
+            g, t2 = [], []
+            for q, t in zip(f, tn):
+                a, b_, c_, d = (v[i] for i in q); w = (b_ - a).cross(c_ - a); bent = w.length > 1e-9 and abs((d - a).dot(w.normalized())) > .0004
+                g += [q] if not bent else [[q[0], q[1], q[2]], [q[0], q[2], q[3]]] if (a - c_).length < (b_ - d).length - 1e-6 else [[q[0], q[1], q[3]], [q[1], q[2], q[3]]]; t2 += [t] * (2 if bent else 1)
+            f, tn = g, t2
         if lip and back and callable(bind):              # a bending shell: both sides split along the same diagonal, so they cannot cross
             tn = [t for t in tn for _ in (0, 1)]; f = [t for q in f for t in ([q[0], q[1], q[2]], [q[0], q[2], q[3]])]
         if lip:
