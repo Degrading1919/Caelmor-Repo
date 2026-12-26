@@ -36,7 +36,7 @@ Median seconds per item, with the range, at 2048 px on a busy, shared PC with up
 
 ## Checks
 
-- `tools/verify.py`: 176 of 177 have the same triangles, node names and skins as the delivered GLB. **Mirewrought Dagger differs:** its delivered GLB has 492 triangles, its source file `models/blend/dagger.blend` has 508, around the pommel. The painted one follows the source file. The two need to be brought in line by whoever owns the models.
+- `tools/verify.py`: all 177 have the same triangles, node names and skins as the delivered GLB. The Mirewrought Dagger was repainted after its source file was corrected in c4beae1.
 - Iron armor was painted from the meshes in b41c109.
 - Small UV overlaps remain on five items: Ashsteel Crossbow (940 texels of 2048 px working size), Iron Torso male (792) and female (339), Deepwrought Crossbow (7), net (1). None is visible in the sheets.
 - Mirewrought has paler, wider edges so it stands off the grass. Cinderbrand's edges are brighter for storm light.
