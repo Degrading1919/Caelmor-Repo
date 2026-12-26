@@ -57,6 +57,35 @@ female). The male's mail no longer breaks through the backplate at the armhole i
 dented. Mail on top of the shoulder reads as mail. The comparison sheets were remade from this commit. Speed was not measured again: same triangles, about 2 percent
 more GPU vertices.
 
+## Stillwater Serpent, painted (d479aea)
+
+Full movement run on both bodies: no stretching, skin as in 60c1d1c (single points on the male, none on the female), crossings about the same.
+
+- **Open, weighting, worth fixing before Collin's review:** a ragged dark hole in the female's left front shoulder scale, where a corner of the layer below comes
+  through. Seen in the run at .2, .3, .4, .5, .7 and .9 s and with the arms overhead (stress). In 3c008c7 it was there at .4 and .5 s only, so the new mantle weights widened it.
+  The male has only a small dark speck at .2 s. Her right shoulder is fine.
+- **Shimmer at the game's camera** (`shimmer`: 1600 by 900 with the game's finish pass, against the same frame at four times the size; brightness steps of 255,
+  average over the character, male / female; plain = same shape in one color per piece):
+
+| Camera | Movement | Serpent painted | Serpent plain | Steel painted (67360e5) |
+|---|---|---|---|---|
+| Default, 7.5 m | slow turn | 1.10 / 1.08 | .44 / .40 | 1.20 / 1.15 |
+| Default, 7.5 m | walk | 1.82 / 1.81 | .98 / .91 | 2.17 / 2.14 |
+| Default, 7.5 m | run | 1.98 / 1.99 | 1.15 / 1.14 | 2.34 / 2.36 |
+| Close, 3.6 m | walk | 1.66 / 1.69 | .97 / .97 | 2.02 / 2.08 |
+| Far, 12 m | walk | 1.35 / 1.28 | .70 / .63 | 1.51 / 1.46 |
+
+  Serpent is steadier than Steel in every test. The reed straps are quiet. What flickers is the thin pale rims, the clasp and the belt buckle; on Steel the buckle,
+  the mail at the neck and the bright chest border. A measurement, not a person watching the game; the live game was not used.
+- **Speed**, male, milliseconds a frame, clean rounds only. Other programs were busy: 36 of 104 rounds flagged and left out, and some figures rest on one clean round.
+
+| Graphics chip | Characters | Pieces, untextured | Pieces, painted | One merged mesh, painted |
+|---|---|---|---|---|
+| RTX 5070 | 25 / 50 / 100 | 6.9 / 11.7 / 21.5 | 6.8 / 12.6 / 21.8 | 4.5 / 9.1 / 15.9 |
+| Radeon 780M | 25 / 50 / 100 | 8.9 / 14.4 / 27.6 | 9.0 / 14.8 / 28.6 | 7.7 / 12.4 / 24.1 |
+
+  Painting costs at most about 1 ms. It raises GPU vertices, body included, from 25,475 to 42,228 on the male.
+
 ## Stillwater Serpent, new mantle weights (60c1d1c, untextured)
 
 Passes; ready to be painted. Full movement run on both bodies: no stretching, skin as before. Crossing points nearly halved, from 2,492 to 1,221 on the male and

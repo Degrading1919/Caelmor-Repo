@@ -224,6 +224,18 @@ export async function board(n, versions, W = 400, concept = '', notes = []) {
  return {out, urls: [page(0, 3, concept || null, []), page(3, 9, null, notes)]};
 }
 const S0 = n => body(n);
+// ---- Shimmer at the game's camera -----------------------------------------------------------------------------------------
+// Each frame is drawn as the game draws it (1600 by 900, its finish pass) and again at four times the size, scaled down as the true picture.
+// Shimmer is how much the difference between the two changes from one frame to the next, in brightness steps of 255, over the character's own pixels.
+// `plain` paints every piece in its average color, so what the painting adds shows against what the shape does alone.
+const mean = (tex, srgb) => {const c = document.createElement('canvas'); c.width = c.height = 1; const g = c.getContext('2d', {willReadFrequently: true}); g.imageSmoothingQuality = 'high'; const m = document.createElement('canvas'); m.width = m.height = 64; const q = m.getContext('2d'); q.imageSmoothingQuality = 'high'; q.drawImage(tex.image, 0, 0, 64, 64); g.drawImage(m, 0, 0, 1, 1); const t = new T.CanvasTexture(c); if (srgb) t.colorSpace = T.SRGBColorSpace; return t};
+export async function shimmer(h, plain, key, dist, deg, y, turn, frames = 36, fps = 60) {
+ light('game'); finish(h, 'reflect', GAME); const own = h.worn.map(o => o.material); if (plain) h.worn.forEach(o => {const m = o.material.clone(); m.onBeforeCompile = o.material.onBeforeCompile; m.map = mean(m.map, true); if (m.roughnessMap) m.roughnessMap = m.metalnessMap = mean(m.roughnessMap); o.material = m});
+ const W = 1600, H = 900, w = dist > 5 ? 260 : 520, hh = dist > 5 ? 380 : 760, X = (W - w) / 2, Y = (H - hh) / 2, cv = document.createElement('canvas'); cv.width = w; cv.height = hh; const g = cv.getContext('2d', {willReadFrequently: true}); g.imageSmoothingQuality = 'high'; L.cam.aspect = W / H; gameCam(dist, deg, y);
+ const shot = async k => {L.r.setSize(W * k, H * k, false); L.cam.aspect = W / H; L.cam.updateProjectionMatrix(); await draw('game'); g.drawImage(L.r.domElement, X * k, Y * k, w * k, hh * k, 0, 0, w, hh); const d = g.getImageData(0, 0, w, hh).data, o = new Float32Array(w * hh); for (let i = 0; i < o.length; i++) o[i] = .24 * d[i * 4] + .66 * d[i * 4 + 1] + .1 * d[i * 4 + 2]; return o};
+ h.visible = false; const bg = await shot(1); h.visible = true; const heat = new Float32Array(w * hh), on = new Uint8Array(w * hh), D = length(h, key); let prev, first = ''; for (let f = 0; f < frames; f++) {setPose(h, key, (f / fps) % D); h.rotation.y = turn * f / fps * Math.PI / 180; h.updateMatrixWorld(true); const a = await shot(1); if (!f) first = cv.toDataURL('image/png'); const b = await shot(4), e = a.map((x, i) => x - b[i]); for (let i = 0; i < e.length; i++) {if (Math.abs(b[i] - bg[i]) > 5) on[i] = 1; if (prev) heat[i] += Math.abs(e[i] - prev[i])} prev = e}
+ h.rotation.y = 0; h.worn.forEach((o, i) => {o.material = own[i]}); let n = 0, s = 0, hot = 0; for (let i = 0; i < heat.length; i++) {heat[i] /= frames - 1; if (on[i]) {n++; s += heat[i]; if (heat[i] > 8) hot++}} const im = g.createImageData(w, hh); for (let i = 0; i < heat.length; i++) {const v = Math.min(255, heat[i] * 16); im.data.set([v, v > 128 ? (v - 128) * 2 : 0, 0, 255], i * 4)} g.putImageData(im, 0, 0); L.r.setPixelRatio(1); return {mean: +(s / n).toFixed(2), hot: +(100 * hot / n).toFixed(1), first, heat: cv.toDataURL('image/png')}
+}
 
 // ---- Arms that sink into the body -----------------------------------------------------------------------------------------
 // How far a forearm and hand lie behind the front of the bare trunk, in the trunk's own axes. `gap` is metres in front of the skin;

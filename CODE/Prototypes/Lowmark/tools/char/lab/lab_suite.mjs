@@ -7,6 +7,7 @@
 //   ... arms --clips cast,cast_clear   how far the arms stay in front of the bare body
 //   ... armfix --clip cast --side L --margin .06   a corrected copy of a clip (cast_clear), kept in .work and usable by near
 //   ... smooth --clips cast,cast_clear --bone hand_L   hand speed and jumps at 60 frames a second
+//   ... shimmer --from painted --rev C --sets painted:NAME   flicker at the game's camera, painted against plain color
 //   ... mix --sets models:steel,models:boarhide,models:ridgewool   nine outfits in which every neighbouring pair of pieces meets once
 //   ... hair --heads models:steel_head,...   every hairstyle and beard under each head piece
 //   ... board --sets models:steel,benchmarks:steel --out steel [--concept research/.../sheet.png] [--notes "line|line"]   matched before-and-after views and counts
@@ -76,6 +77,12 @@ const seen = {}, stamp = u => createHash('md5').update(readFileSync('.' + u)).di
  // Smoothness at 60 frames a second: the hand's speed (m/s) and its largest change of speed from one frame to the next.
  if (mode === 'smooth') {
   const p = await page(b); for (const n of BODIES) for (const k of arg('--clips', 'cast,cast_clear').split(',')) {const r = await p.evaluate(([n, k, bone]) => {const h = globalThis[n] ??= S.body(n), D = S.length(h, k), P = [], v = []; for (let t = 0; t < D; t += 1 / 60) {S.setPose(h, k, t); P.push(h.userData.body.bones[bone].getWorldPosition(new L.T.Vector3()).sub(h.userData.body.bones.chest.getWorldPosition(new L.T.Vector3())))} for (let i = 1; i < P.length; i++) v.push(P[i].clone().sub(P[i - 1]).multiplyScalar(60)); const s = v.map((x, i) => ({t: +(i / 60).toFixed(2), v: +x.length().toFixed(2), j: i ? +x.distanceTo(v[i - 1]).toFixed(2) : 0})); return {fast: [...s].sort((a, b) => b.v - a.v).slice(0, 6), jump: [...s].sort((a, b) => b.j - a.j).slice(0, 6), near: s.filter(x => x.t >= 2.25 && x.t <= 2.56).map(x => x.v).join(' ')}}, [n, k, arg('--bone', 'hand_L')]); console.log(n, k, '\n fastest', r.fast.map(x => x.t + 's ' + x.v).join(', '), '\n largest frame-to-frame change', r.jump.map(x => x.t + 's ' + x.j).join(', '), '\n 2.25-2.56 s', r.near)}
+ }
+ // Flicker of the painting in motion at the game's camera, against the same shape in plain color. --sets painted:steel@67360e5,painted:stillwaterserpent
+ if (mode === 'shimmer') {
+  const p = await page(b, 1600, 900), views = {far: [12, 32, 1.17], default: [7.5, 32, 1.17], near: [3.6, 20, 1]}, tests = [['idle', 30], ['walk', 0], ['run', 0]];
+  for (const n of BODIES) for (const x of arg('--sets', '').split(',')) {const wear = x.split(':')[1]; await p.evaluate(async ([n, u]) => {const h = globalThis[n] ??= S.body(n); for (const k of ['ref5k', 'reff5k2']) if (globalThis[k]) globalThis[k].visible = k === n; await S.dress(h, u)}, [n, urls(wear, n)]);
+   for (const [v, c] of Object.entries(views)) for (const [m, turn] of tests) {const r = {}; for (const plain of [false, true]) {const q = r[plain] = await p.evaluate(([n, plain, m, c, turn]) => S.shimmer(globalThis[n], plain, m, ...c, turn), [n, plain, m, c, turn]); if (m === arg('--save', 'walk')) for (const k of ['first', 'heat']) await save(`shimmer_${wear}_${n}_${v}_${plain ? 'plain' : 'paint'}_${k}.png`, q[k])} console.log(n, wear, v, m + (turn ? ' turning' : ''), `painted ${r[false].mean} (${r[false].hot}% strong) | plain ${r[true].mean} (${r[true].hot}%)`)}}
  }
  // How far the forearms and hands stay in front of the bare body through a clip; `armfix` saves a corrected copy for the lab.
  if (mode === 'arms' || mode === 'armfix') {
