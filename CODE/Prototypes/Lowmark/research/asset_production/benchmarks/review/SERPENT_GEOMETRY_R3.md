@@ -25,7 +25,7 @@
 - A small scrap sits beside the front strap, just under the belt.
 
 ## Left for the fitted review
-The bracer still cuts into the vest and belt in casting. The movement thread is checking whether the pose or the shape causes it.
+The bracer still cuts into the vest and belt in casting. The movement test found the cause in the animation: with the bracer off, the bare forearm sinks into the vest at the same place on both bodies. The clip needs the arm moved outward; the bracer stays as it is.
 
 ## Method
-view.py close views of both bodies, and 16 lab views per body in motion. Speed was not measured here.
+view.py close views of both bodies, and 16 lab views per body in motion. Speed was not measured here; the movement thread's quiet run is in `integration/BENCHMARK_TESTS.md`.
