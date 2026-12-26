@@ -1,0 +1,62 @@
+{
+ "skirl_warhammer": {
+  "metres_per_pixel": 0.001,
+  "origin_px": [
+   234.0,
+   758.6
+  ],
+  "size_m": [
+   0.4905,
+   0.092,
+   1.0161
+  ]
+ },
+ "iron_sword": {
+  "metres_per_pixel": 0.001,
+  "origin_px": [
+   104.0,
+   831.2
+  ],
+  "size_m": [
+   0.178,
+   0.0574,
+   0.9492
+  ]
+ },
+ "iron_shield": {
+  "metres_per_pixel": 0.001,
+  "origin_px": [
+   286.0,
+   302.0
+  ],
+  "size_m": [
+   0.548,
+   0.1515,
+   0.624
+  ]
+ },
+ "steel_greatsword": {
+  "metres_per_pixel": 0.001,
+  "origin_px": [
+   187.2,
+   1292.0
+  ],
+  "size_m": [
+   0.3503,
+   0.05,
+   1.55
+  ]
+ },
+ "timber_bow": {
+  "metres_per_pixel": 0.001,
+  "origin_px": [
+   34.5,
+   677.2
+  ],
+  "size_m": [
+   0.1986,
+   0.0459,
+   1.3305
+  ]
+ }
+}
