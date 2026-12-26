@@ -31,12 +31,14 @@ import * as SkeletonUtils from 'three/addons/utils/SkeletonUtils.js';
 
 // Framework flag: true makes GLB bodies the default for players (NPCs keep figure.js).
 export const BODY_GLB = false;
+// `?body=hero` uses the hero bodies instead (kit/chars/hero_*.glb, from
+// tools/char/hero_prep.py on the sculpted hero GLBs), for review.
+const BODY_Q = typeof location !== 'undefined' ? new URLSearchParams(location.search).get('body') : null;
 export function enabled() {
- const q = typeof location !== 'undefined' ? new URLSearchParams(location.search).get('body') : null;
- return q ? q === 'glb' : BODY_GLB;
+ return BODY_Q ? BODY_Q === 'glb' || BODY_Q === 'hero' : BODY_GLB;
 }
 // Body file per look body id (core/ui/look.js BODY: 'a' female, 'b' male).
-export const FILES = {a: 'female', b: 'male'};
+export const FILES = BODY_Q === 'hero' ? {a: 'hero_female', b: 'hero_male'} : {a: 'female', b: 'male'};
 
 const {min, max, floor, PI} = Math;
 const ease = x => x <= 0 ? 0 : x >= 1 ? 1 : x * x * (3 - 2 * x);
