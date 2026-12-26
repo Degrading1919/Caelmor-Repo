@@ -60,3 +60,13 @@ I listed the pale slivers on the shoulders as optional. The movement thread's cl
 - The scales sit correctly in the rest pose, so correct how they follow the arm and shoulder: each covered scale must stay below the one above it in the walk and idle.
 - Painting the covered rims teal may help with small remains, but it is not the fix.
 - The rest of the torso stays passed.
+
+### Mantle recheck (torso 60c1d1c, weights only)
+
+**Pass on both bodies. All Stillwater Serpent shapes have now passed.**
+
+![Walk, idle, casting, bow, bow at middle distance: woman above, man below](serpent_mantle_fixed.jpg)
+
+- Walk, idle and run are clean from behind, and the scales keep their order. Side and front views, sword, mining, chopping and block are clean too.
+- **Bow draw:** close up, one pale line crosses a scale on the drawn-in side, and the lower rims there have small dark nicks. At middle distance the mantle still reads as clean rows. Accepted, but it is the pose this set is made for, so it is the first thing to improve if the torso is opened again.
+- **Casting at 1.2 and 2.4 s:** the vest cuts the woman's lower scale rim in two places, and the man has dark gaps between scales at one shoulder. Brief, and rare in a ranged set. Accepted.
