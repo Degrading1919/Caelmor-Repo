@@ -35,32 +35,48 @@ picture says STRESS POSE. Hit reaction and defeat are real clips; the hit is lai
 
 ## Steel: overnight set against the revised, untextured set
 
-Early check only. The revised set was still being changed (builds saved between 9:26 and 9:36 AM Eastern), so the finished set
-needs the full run again.
+Full run on commit efd7a9b (files saved 9:47 AM Eastern, 26 December; none changed during the run). The independent review
+(`benchmarks/review/STEEL_GEOMETRY.md`) asks for shape changes, so the next build needs this run again.
 
 | | Overnight, male / female | Revised, male / female |
 |---|---|---|
 | Metal plates that stretch | 10 on each body, down to about 35% of their size | none in any movement or pose |
-| Movements with skin coming through | 19 / 4 of 44 | 2 / 0 of 44 |
-| Triangles worn | 5,743 / 5,679 | 13,786 / 13,736 |
-| GPU vertices worn | 5,870 / 5,986 | 13,713 / 13,703 |
+| Movements with skin coming through | 19 / 4 of 44 | 2 / 0 of 44, at most 3 points |
+| Triangles worn | 5,743 / 5,679 | 13,854 / 13,834 |
+| GPU vertices worn | 5,870 / 5,986 | 13,769 / 13,777 |
 | Meshes and materials | 5 and 5 | 5 and 5 |
 
-Open on the revised set, both bodies unless noted:
+Open, both bodies unless noted. Depths are the deepest point found.
 
 | Problem | Where seen | Label |
 |---|---|---|
-| Rear hip plate and the side plates cut through each other, up to 35 mm | almost every movement | weighting: hips against thigh, needs clearance or a different split |
-| Dark slits in the rear hip plate below the belt | female crouch (stress); gone on the male in the later build | geometry |
-| Chin of the helmet sinks into the collar, up to 28 mm | hit reaction, head down (stress), run | attachment and geometry: collar height |
-| Lower shoulder plates flip up beside the helmet and their front corners cross | overhead (stress) only | geometry, minor |
-| Hammer head passes through the helmet, haft through the hip plates | two-handed carry, walk and run | animation: carry pose, also true of the overnight set |
-| Shield edge cuts the glove and breastplate | block, shield carry | animation: also true of the overnight set |
-| Long beards come out through the chin plate (goatee 38%, braided 30%) | at rest | attachment: a closed helmet should hide beards too |
+| Sleeve and mail bulge through the chest plate at the armhole, 34 mm | cast, 26 movements (male), 14 (female) | geometry: see the trial below |
+| Shoulder plate and chest plate cross with a ragged edge | cast 3.84 s | attachment: two rigid plates on different bones |
+| Side hip rows cut the rear plate, about 30 mm, down from about 30 movements | 10 and 6 (male), 7 and 6 (female) | weighting: hips against thigh |
+| Waist plate crosses the belt and hip layer, up to 35 mm | hit 1.04 s, chop 0.56 s, bends | geometry: clearance at the belt |
+| Dark slits below the belt at the back | female crouch (stress) | geometry |
+| Dark slit in the front hip plate beside the buckle | female chop 0.56 s | geometry |
+| Knee front is bare mail at deep bend | crouch (stress) | weighting. An earlier version of this page called the knee good; the test cannot see bare mail and the reviewer is right |
+| Helmet neck layer against the collar, 28 mm | 3 movements (male), 9 (female) | geometry: collar height |
+| Toe plate and foot plates cross the sole, 35 mm | 10 movements with a bent toe | weighting: rigid plates over a soft sole |
+| Lower shoulder plates flip up beside the helmet | overhead (stress) only | geometry, minor |
+| Hammer passes through helmet and hips; shield edge cuts glove and breastplate | carry, run, block | animation: the overnight set has it too |
 
-Good: knee cap in crouch, kneel, run and high step; armpit; elbow; collar in head turns; chop, bow and slash at the shoulder.
-Not tested yet: anything textured, and Serpent and Echohewn, which do not exist yet.
-In mixed outfits the weak place is a soft hood over Steel's collar, which cuts through by up to 34 mm.
+**Weighting trial for the armhole.** In memory only, the under-layer points covered by a chest or hip plate were tied to that
+plate's bone. Tying trunk points only (99 on the male) changed none of the crossings. Tying sleeve points as well lowered the count by 8%
+but raised movements with skin showing from 2 to 9 and tore the sleeve on the female. So weights alone do not cure it. Remove the
+covered part of the sleeve and mail under the plate, keeping a margin at the armhole, or cut the armhole wider.
+The female's trunk-only trial is void, because her files were saved again before it ran.
+
+**Hair.** Most hairstyles come out through the closed helmet (male tousled 21%, shoulder 35%; female coiled 79%, twin braids 36%), so it
+must hide hair. Beards come out too: goatee 38%, braided 30%, long 25%, full 23%, circle 18%, short 11%. Moustaches fit.
+
+**Mixed outfits** with the overnight Boarhide and Ridge Wool, worst first: the Ridge Wool hood against Steel's collar (33 mm, visible
+standing and walking), the Steel helmet's neck layer against other collars (up to 34 mm), Steel's waist plate over other sets' legs
+(up to 35 mm in a run), Steel's hips through the Boarhide coat (up to 24 mm), and Steel forearms against other torsos in casting (24 mm).
+Collar height and waist need one shared limit across sets.
+
+Not tested yet: anything textured, Serpent and Echohewn.
 
 ## Speed (provisional)
 
