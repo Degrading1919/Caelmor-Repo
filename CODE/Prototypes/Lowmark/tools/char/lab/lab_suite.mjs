@@ -1,6 +1,7 @@
 // EXPERIMENT: the equipment test for the benchmark armour sets (from the Lowmark folder).
 //   node tools/char/lab/lab_suite.mjs limits            fitting limits from every movement, no armour needed
 //   ... near --wear steel --spots "STRESS crouch@0:shin_L:20,run@.4:shin_R"   close views: movement, moment, bone, and degrees round the body
+//   any mode also takes --rev <commit>: use the benchmark pieces from that commit instead of the working files
 //   ... mix --sets models:steel,models:boarhide,models:ridgewool   nine outfits in which every neighbouring pair of pieces meets once
 //   ... hair --heads models:steel_head,...   every hairstyle and beard under each head piece
 //   ... board --sets models:steel,benchmarks:steel --out steel [--concept research/.../sheet.png]   matched before-and-after views and counts
@@ -10,6 +11,7 @@ import {createServer} from 'node:http';
 import {readFile, writeFile, mkdir} from 'node:fs/promises';
 import {existsSync, readFileSync, statSync} from 'node:fs';
 import {createHash} from 'node:crypto';
+import {execFileSync} from 'node:child_process';
 import {extname, normalize} from 'node:path';
 import {launch} from '../../harness.mjs';
 import {patch} from './body_patch.mjs';
@@ -34,10 +36,13 @@ try {
   for (const n of BODIES) {console.log('\n' + n, '\nclips ', JSON.stringify(res[n].bendClips), '\nstress', JSON.stringify(res[n].bendStress)); for (const z of Object.keys(res[n].clips).sort()) {const a = res[n].clips[z], s = res[n].stress[z]; console.log(z.padEnd(38), `n${a.n}`.padEnd(6), `out ${a.out50}/${a.out95}`.padEnd(14), `slide ${a.slide95}`.padEnd(11), a.by.padEnd(22), `| STRESS out ${s.out50}/${s.out95} slide ${s.slide95} ${s.by}`)}}
  }
  // `--wear steel` is the whole set; `--wear steel_head,serpent_torso,...` any mix. Models come from models/glb, or benchmarks/glb with --from benchmarks.
- const SLOTS = ['head', 'torso', 'legs', 'feet', 'hands'], DIRS = {models: '/research/asset_production/models/glb/', benchmarks: '/research/asset_production/benchmarks/glb/'}, dir = DIRS[arg('--from', 'models')], sexOf = n => n.includes('reff') ? 'female' : 'male';
+ const SLOTS = ['head', 'torso', 'legs', 'feet', 'hands'], DIRS = {models: '/research/asset_production/models/glb/', benchmarks: '/research/asset_production/benchmarks/glb/'}, sexOf = n => n.includes('reff') ? 'female' : 'male';
  // Which build was measured: a short hash and save time per piece, and a warning when a piece is saved again during the run.
- const seen = {}, stamp = u => createHash('md5').update(readFileSync('.' + u)).digest('hex').slice(0, 8) + ' ' + statSync('.' + u).mtime.toLocaleTimeString('en-US', {timeZone: 'America/New_York'}), note = l => {for (const u of l) seen[u] ??= stamp(u); return l}; globalThis.build = () => ({pieces: seen, changedDuringRun: Object.keys(seen).filter(u => !existsSync('.' + u) || stamp(u) !== seen[u])});
- const urls = (wear, n, say = true) => note( (/[_,]/.test(wear) ? wear.split(',') : SLOTS.map(s => wear + '_' + s)).map(x => {const [d, k] = x.includes(':') ? x.split(':') : ['', x]; return `${DIRS[d] ?? dir}${k}_${sexOf(n)}.glb`}).filter(u => existsSync('.' + u) || (say && console.log('no such piece:', u), false)));
+ // --rev <commit>: test the benchmark pieces as committed there, copied out of git, so files saved meanwhile cannot get in.
+const REV = arg('--rev', ''); if (REV) {const d = `.work/char/suite/rev_${REV.replace(/\W/g, '')}/`, git = (...a) => execFileSync('git', a, {maxBuffer: 1 << 28}); await mkdir(d, {recursive: true}); for (const f of git('ls-tree', '--name-only', REV, 'research/asset_production/benchmarks/glb/').toString().trim().split('\n').filter(f => f.endsWith('.glb'))) await writeFile(d + f.split('/').pop(), git('show', `${REV}:./${f}`)); DIRS.benchmarks = '/' + d}
+const dirOf = () => DIRS[arg('--from', 'models')];
+const seen = {}, stamp = u => createHash('md5').update(readFileSync('.' + u)).digest('hex').slice(0, 8) + ' ' + statSync('.' + u).mtime.toLocaleTimeString('en-US', {timeZone: 'America/New_York'}), note = l => {for (const u of l) seen[u] ??= stamp(u); return l}; globalThis.build = () => ({pieces: seen, changedDuringRun: Object.keys(seen).filter(u => !existsSync('.' + u) || stamp(u) !== seen[u])});
+ const urls = (wear, n, say = true) => note( (/[_,]/.test(wear) ? wear.split(',') : SLOTS.map(s => wear + '_' + s)).map(x => {const [d, k] = x.includes(':') ? x.split(':') : ['', x]; return `${DIRS[d] ?? dirOf()}${k}_${sexOf(n)}.glb`}).filter(u => existsSync('.' + u) || (say && console.log('no such piece:', u), false)));
  if (mode === 'test') {
   const p = await page(b, 300, 300), wear = arg('--wear', 'steel'), name = arg('--out', wear.split(',')[0]), only = arg('--only', ''), all = {};
   for (const n of BODIES) {

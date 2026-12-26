@@ -16,6 +16,7 @@ matched views of section 9. Nothing here touches the live game. Fitting limits a
 
 Give each run its own `--out` name: two threads use this folder. Each run writes `build_<mode>_<out>.json` with a hash and
 save time per piece, and warns when a piece was saved again during the run.
+Add `--rev <commit>` to test the benchmark pieces as committed, which avoids that altogether.
 
 ## What the test looks for
 
@@ -32,6 +33,15 @@ A flagged item is a place to look, not a verdict. Every problem is then labelled
 
 There is no clip for crouch, kneel, an overhead hold, lunge or head turns. Those are hand-set stills and every
 picture says STRESS POSE. Hit reaction and defeat are real clips; the hit is laid over the idle, as in the game.
+
+## Steel, third build (commit 9611b2b): feet and helmet changed
+
+Movement test rerun on the committed files, 26 December. **The heel is fixed on both bodies**: close views in idle, chop, crouch, run and the
+fall show nothing through the heel plate. No plate stretches; skin shows in 1 movement on the male (3 points) and none on the female.
+The ankle cuff still crosses the soft inner boot in 20 to 26 movements, but no close view shows it. The wider helmet mail crosses the
+collar's under-layer more often (up to 16 movements on the female), mail on mail and not noticeable in the close views.
+New and small: a speck of the female's chin shows under the face plate with the head tipped back (stress pose; geometry).
+Everything else in the list below still stands.
 
 ## Steel, second build (commit 97e43b6), untextured
 
