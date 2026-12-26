@@ -8,7 +8,7 @@ from mathutils.kdtree import KDTree
 import amk
 TAU = 2 * math.pi
 CUT = dict(neck=(1.521, 1.439), waist=(1.014, 1.061), sleeve=(1.251, 1.154), forearm=(1.061, 1.040), wrist=(.951, .983), thigh=(.695, .684), shin=(.276, .248), ankle=(.179, .178))
-SOCKET = dict(male=(0, -.027, 1.612), female=(0, -.045, 1.568))
+SOCKET = dict(male=(0, -.004, 1.612), female=(0, -.027, 1.568))      # in the frame of the fitting files
 
 
 class Body:
@@ -38,6 +38,19 @@ class Body:
     def frame(s, bone, t, ref=(-1, 0, -.3)):
         """Point on a limb and its (inward, front, along) directions."""
         a, b = s.J[bone], s.E[bone]; d = (b - a).normalized(); w = Vector(ref); w = (w - d * w.dot(d)).normalized(); f = d.cross(w); f = -f if f.y > 0 else f; return a.lerp(b, t), w, f, d
+    def sect(s, bones, c, d, half=.02, side=(1, 0, 0)):
+        """Box round a limb slice: centre c, axis d. Returns centre, side axis, front axis and (side min, side max, front min, front max)."""
+        d = Vector(d).normalized(); x = Vector(side); x = (x - d * x.dot(d)).normalized(); y = d.cross(x); y = -y if y.y > 0 else y; c = Vector(c)
+        q = [v - c for v, k in zip(s.V, s.dom) if k in bones and abs((v - c).dot(d)) < half]; a, e = [p.dot(x) for p in q], [p.dot(y) for p in q]; return c, x, y, (min(a), max(a), min(e), max(e))
+    def spine(s):
+        """Weights for plates round the trunk: they follow the spine bones by height only, so every ring stays rigid."""
+        K = [('Hips', s.J['Hips'].z), ('Spine', mix(s.J['Spine'].z, s.J['Spine1'].z, .35)), ('Spine1', mix(s.J['Spine1'].z, s.J['Spine2'].z, .35)), ('Spine2', mix(s.J['Spine2'].z, s.J['Neck'].z, .25))]
+        def w(p):
+            if p.z <= K[0][1]: return {'Hips': 1}
+            for (a, za), (b, zb) in zip(K, K[1:]):
+                if p.z < zb: t = (p.z - za) / (zb - za); return {a: 1 - t, b: t}
+            return {'Spine2': 1}
+        return w
     def ring(s, c, w, f, n, off, start=.5, cap=.12, minx=None):
         """n skin points round a centre, from the inward side over the front; pushed out so the flat sides clear the skin."""
         out = []
@@ -46,6 +59,16 @@ class Body:
             if minx is not None: p.x = max(minx, p.x)
             out.append(p)
         return out
+
+
+def box_ring(sec, off, n=3, sq=4.6, grow=(0, 0), a=None, push=0.):
+    """A rounded box round a section: each quarter has n points, tight at the corner. a = (from, to) in degrees cuts an open plate (0 side, 90 front)."""
+    c, x, y, (x0, x1, y0, y1) = sec; cx, cy, rx, ry = (x0 + x1) / 2, (y0 + y1) / 2, (x1 - x0) / 2 + off + grow[0], (y1 - y0) / 2 + off + grow[1]
+    base = [(0,), (0, 45), (0, 34, 56), (0, 30, 45, 60)][n - 1]; A = [q * 90 + b for q in range(4) for b in base]
+    if a: A = sorted({a[0], a[1]} | {q + k for q in A for k in (-360, 0, 360) if a[0] + 9 < q + k < a[1] - 9})
+    o = []
+    for g in A: q, d = math.cos(math.radians(g)), math.sin(math.radians(g)); o.append(c + x * (cx + rx * math.copysign(abs(q) ** (2 / sq), q)) + y * (cy + push + ry * math.copysign(abs(d) ** (2 / sq), d)))
+    return o
 
 
 TORSO = ('Hips', 'Spine', 'Spine1', 'Spine2')
@@ -96,9 +119,9 @@ class Worn(amk.Item):
             f = orient(v, f, out)
         k.setdefault('closed', not out); p = s.add(v, f, role, **k); p['bind'] = bind
         if both:
-            kk = dict(k); m = s.add([(-q.x, q.y, q.z) for q in v], [q[::-1] for q in f], role, **kk); m['bind'] = bind if bind == 'skin' else {flip(n): w for n, w in bind.items()}; m['mat'] = p['mat']
+            kk = dict(k); m = s.add([(-q.x, q.y, q.z) for q in v], [q[::-1] for q in f], role, **kk); m['bind'] = bind if bind == 'skin' or callable(bind) else {flip(n): w for n, w in bind.items()}; m['mat'] = p['mat']
         return p
-    def grid(s, R, role, c, bind='skin', loop=False, lip=0., both=True, tone=0., lip_tone=.26, sides='tblr', **k):
+    def grid(s, R, role, c, bind='skin', loop=False, lip=0., both=True, tone=0., lip_tone=.26, sides='tblr', deep=0., deep_side='t', back=False, **k):
         """Rows of points as an outward facing sheet round the centre c (point or function); lip folds the border inward so plates look thick."""
         n = len(R[0]); v = [Vector(p) for r in R for p in r]; I = lambda i, j: i * n + j % n; m = n if loop else n - 1; f = [[I(i, j), I(i, j + 1), I(i + 1, j + 1), I(i + 1, j)] for i in range(len(R) - 1) for j in range(m)]; cc = c if callable(c) else (lambda p, q=Vector(c): p - q); tn = [tone] * len(f) if not isinstance(tone, list) else list(tone)
         if lip:
@@ -110,18 +133,64 @@ class Worn(amk.Item):
             def inn(a):
                 if a not in new: d = cc(v[a]); new[a] = len(v); v.append(v[a] - d.normalized() * lip)
                 return new[a]
+            if back: [inn(a) for a in range(len(v))]
             mid = sum(v, Vector()) / len(v); L = []
             for e in B:
                 for a, b in zip(e, e[1:]): L.append([a, b, inn(b), inn(a)])
-            nf = len(f); f += L; tn += [lip_tone] * len(L)
+            nf = len(f); f += L; tn += [lip_tone] * len(L); inside = []
+            if deep:                                        # an open rim also shows its inner wall
+                ed, nx = ([I(0, j) for j in range(n)], [I(1, j) for j in range(n)]) if deep_side == 't' else ([I(H, j) for j in range(n)], [I(H - 1, j) for j in range(n)]); w = []
+                for a, z in zip(ed, nx): d = v[z] - v[a]; w.append(len(v)); v.append(v[inn(a)] + d.normalized() * deep[0] - cc(v[a]).normalized() * deep[1])
+                inside = [[inn(ed[j]), inn(ed[(j + 1) % n]), w[(j + 1) % n], w[j]] for j in range(m)]
             def out(q, F=None): return cc(q)
             g = []
             for x, q in enumerate(f):                       # borders face away from the middle of the sheet
                 ce = sum((v[i] for i in q), Vector()) / len(q); nn = Vector()
                 for i in range(len(q)): nn += v[q[i]].cross(v[q[(i + 1) % len(q)]])
                 g.append(q if nn.dot(cc(ce) if x < nf else ce - mid) >= 0 else q[::-1])
-            return s.put(v, g, role, bind, None, both, tone=tn, closed=False, **k)
+            if back:                                        # the hidden side of an open plate, seen from behind
+                for q in g[:nf]: g.append([new[a] for a in q][::-1]); tn.append(-.5)
+            for q in inside:
+                ce = sum((v[i] for i in q), Vector()) / 4; nn = (v[q[1]] - v[q[0]]).cross(v[q[2]] - v[q[0]]); g.append(q if nn.dot(cc(ce)) < 0 else q[::-1]); tn.append(-.5)
+            n0 = len(s.parts); p = s.put(v, g, role, bind, None, both, tone=tn, closed=False, **k)
+            for q in s.parts[n0:]: q['front'] = nf
+            return p
         return s.put(v, f, role, bind, cc, both, tone=tn, **k)
+    def tuck(s, name, plates, margin=.004, reach=.03, bind=True):
+        """Pull an inner layer behind the plates that cover it. The skin below is hidden when worn, so the layer may sink."""
+        for q in [q for q in s.parts if q['name'] in plates]:
+            T = BVHTree.FromPolygons(q['v'], [(f[0], f[i], f[i + 1]) for f in q['f'][:q.get('front')] for i in range(1, len(f) - 1)])
+            for p in [p for p in s.parts if p['name'] == name]:
+                for i, x in enumerate(p['v']):
+                    c, n, _, _ = T.find_nearest(x, reach)
+                    if c is None: continue
+                    h = (x - c).dot(n); near = (x - c - n * h).length < .004
+                    if near and bind and q['bind'] != 'skin': p.setdefault('over', {})[i] = q['bind']      # it moves with the plate, so it cannot swing through
+                    if h > -margin and near: p['v'][i] = Vector((0 if abs(x.x) < 1e-5 else (x - n * (h + margin)).x, *(x - n * (h + margin)).yz))
+    def cull(s, name, plates, reach=.05, edge=1):
+        """Remove the faces of an inner layer that sit well behind closed plates; edge keeps rows of faces next to what stays visible."""
+        v = []; t = []
+        for p in s.parts:
+            if p['name'] in plates: n = len(v); v += p['v']; t += [(n + q[0], n + q[i], n + q[i + 1]) for q in p['f'] for i in range(1, len(q) - 1)]
+        T = BVHTree.FromPolygons(v, t)
+        for p in [p for p in s.parts if p['name'] == name]:
+            nn = [Vector() for _ in p['v']]
+            for q in p['f']:
+                k = sum(((p['v'][q[i]] - p['v'][q[0]]).cross(p['v'][q[i + 1]] - p['v'][q[0]]) for i in range(1, len(q) - 1)), Vector())
+                for i in q: nn[i] += k
+            hid = [T.ray_cast(a, b.normalized(), reach)[0] is not None for a, b in zip(p['v'], nn)]
+            for _ in range(edge):
+                show = {i for q in p['f'] if not all(hid[i] for i in q) for i in q}; hid = [h and i not in show for i, h in enumerate(hid)]
+            keep = [i for i, q in enumerate(p['f']) if not all(hid[i] for i in q)]; tn = p.get('tone'); p['f'] = [p['f'][i] for i in keep]
+            if isinstance(tn, list): p['tone'] = [tn[i] for i in keep]
+    def limb_copy(s, pick, off, tris, role, name, **k):
+        """An economical copy of part of the body (a glove hand): offset, then collapsed to a triangle target."""
+        import bmesh
+        me = s.b.ob.data; bm = bmesh.new(); bm.from_mesh(me); bm.verts.ensure_lookup_table(); N = [v.normal.copy() for v in bm.verts]; keep = [pick(v.co, s.b.dom[v.index]) for v in bm.verts]
+        for v in bm.verts: v.co += N[v.index] * off
+        bmesh.ops.delete(bm, geom=[v for v, q in zip(list(bm.verts), keep) if not q], context='VERTS'); t = bpy.data.meshes.new('tmp'); bm.to_mesh(t); bm.free(); o = bpy.data.objects.new('tmp', t); bpy.context.scene.collection.objects.link(o); t.calc_loop_triangles()
+        m = o.modifiers.new('d', 'DECIMATE'); m.ratio = min(1, tris / len(t.loop_triangles)); m.use_collapse_triangulate = False; bpy.context.view_layer.update(); e = o.evaluated_get(bpy.context.evaluated_depsgraph_get()).to_mesh(); v = [q.co.copy() for q in e.vertices]; f = [list(q.vertices) for q in e.polygons]; bpy.data.objects.remove(o); bpy.data.meshes.remove(t)
+        return s.put(v, f, role, 'skin', None, True, name=name, closed=False, **k)
     def block(s, c, h, axes=None, role='metal', cut=.25, bind='skin', both=True, **k):
         """A chamfered box: centre, half sizes, axes (right, out, up). The chamfered front catches the light; the hidden back is left out."""
         x, o, u = [Vector(a).normalized() for a in (axes or ((1, 0, 0), (0, -1, 0), (0, 0, 1)))]; c = Vector(c); e = min(h[0], h[2]) * cut; P = lambda a, b, d: c + x * a + o * b + u * d; hx, hy, hz = h
@@ -156,16 +225,17 @@ class Worn(amk.Item):
                     if mid: p['v'][x].x = 0
         return moved
     def build(s, coll):
-        obs = super().build(coll); pts = [(v, p) for p in s.parts for v in p['v']]; kd = KDTree(len(pts)); [kd.insert(v, i) for i, (v, _) in enumerate(pts)]; kd.balance()
+        obs = super().build(coll); pts = [(v, p, p.get('over', {}).get(i, p['bind'])) for p in s.parts for i, v in enumerate(p['v'])]; kd = KDTree(len(pts)); [kd.insert(q[0], i) for i, q in enumerate(pts)]; kd.balance()
         for o in obs:
             G = {}
             for v in o.data.vertices:
-                b = pts[kd.find(v.co)[1]][1]['bind']; w = s.b.weights(v.co) if b == 'skin' else dict(b); w = dict(sorted(w.items(), key=lambda q: -q[1])[:4]); t = sum(w.values()) or 1
+                b = pts[kd.find(v.co)[1]][2]; w = s.b.weights(v.co) if b == 'skin' else b(v.co) if callable(b) else dict(b); w = dict(sorted(w.items(), key=lambda q: -q[1])[:4]); t = sum(w.values()) or 1
                 for n, x in w.items():
                     if x / t > .01: G.setdefault(n, o.vertex_groups.new(name='mixamorig:' + n) if n not in G else G[n]).add([v.index], x / t, 'REPLACE')
             if any(p['name'] == 'jaw' for p in s.parts):         # facial hair: what follows the jaw, as a group in the source file and as _JAW in the GLB
                 j = [v.index for v in o.data.vertices if pts[kd.find(v.co)[1]][1]['name'] == 'jaw']; o.vertex_groups.new(name='jaw').add(j, 1, 'REPLACE'); at = o.data.attributes.new('_JAW', 'FLOAT', 'POINT'); [setattr(at.data[i], 'value', 1.) for i in j]
-            if s.cat != 'head': m = o.modifiers.new('Armature', 'ARMATURE'); m.object = s.b.arm; o.parent = s.b.arm
+            m = o.modifiers.new('Armature', 'ARMATURE'); m.object = s.b.arm
+            if s.cat != 'head': o.parent = s.b.arm
         return obs
     def export(s, path):
         """Skinned GLB on the shared skeleton; helmets are plain meshes with the head socket as origin."""

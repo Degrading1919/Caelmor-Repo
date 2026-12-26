@@ -2534,7 +2534,7 @@
   "set": "hair_female",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 38040
+  "glb_bytes": 38044
  },
  "hair_tousled_male": {
   "id": "hair_tousled_male",
@@ -3171,6 +3171,72 @@
   "concept": "",
   "glb_bytes": 24628
  },
+ "iron_feet_female": {
+  "id": "iron_feet_female",
+  "name": "Iron Boots",
+  "category": "feet",
+  "family": "iron",
+  "tris": 968,
+  "budget": 1200,
+  "gpu_verts": 1021,
+  "zones": 3,
+  "draw_calls": 1,
+  "open_edges": 0,
+  "sliver_tris": 0,
+  "size": [
+   0.559,
+   0.313,
+   0.36
+  ],
+  "min": [
+   -0.279,
+   -0.166,
+   -0.01
+  ],
+  "max": [
+   0.279,
+   0.147,
+   0.35
+  ],
+  "anchors": {},
+  "set": "iron_armour",
+  "painted_later": [],
+  "concept": "",
+  "glb_bytes": 76192
+ },
+ "iron_feet_male": {
+  "id": "iron_feet_male",
+  "name": "Iron Boots",
+  "category": "feet",
+  "family": "iron",
+  "tris": 966,
+  "budget": 1200,
+  "gpu_verts": 1006,
+  "zones": 3,
+  "draw_calls": 1,
+  "open_edges": 0,
+  "sliver_tris": 0,
+  "size": [
+   0.566,
+   0.318,
+   0.39
+  ],
+  "min": [
+   -0.283,
+   -0.184,
+   -0.012
+  ],
+  "max": [
+   0.283,
+   0.134,
+   0.378
+  ],
+  "anchors": {},
+  "set": "iron_armour",
+  "painted_later": [],
+  "concept": "",
+  "glb_bytes": 75520
+ },
  "iron_greatsword": {
   "id": "iron_greatsword",
   "name": "Iron Greatsword",
@@ -3217,6 +3283,72 @@
   "concept": "",
   "glb_bytes": 28484
  },
+ "iron_hands_female": {
+  "id": "iron_hands_female",
+  "name": "Iron Gauntlets",
+  "category": "hands",
+  "family": "iron",
+  "tris": 802,
+  "budget": 1000,
+  "gpu_verts": 798,
+  "zones": 2,
+  "draw_calls": 1,
+  "open_edges": 0,
+  "sliver_tris": 0,
+  "size": [
+   0.8,
+   0.209,
+   0.338
+  ],
+  "min": [
+   -0.4,
+   -0.1,
+   0.745
+  ],
+  "max": [
+   0.4,
+   0.11,
+   1.083
+  ],
+  "anchors": {},
+  "set": "iron_armour",
+  "painted_later": [],
+  "concept": "",
+  "glb_bytes": 62536
+ },
+ "iron_hands_male": {
+  "id": "iron_hands_male",
+  "name": "Iron Gauntlets",
+  "category": "hands",
+  "family": "iron",
+  "tris": 804,
+  "budget": 1000,
+  "gpu_verts": 760,
+  "zones": 2,
+  "draw_calls": 1,
+  "open_edges": 0,
+  "sliver_tris": 0,
+  "size": [
+   0.901,
+   0.214,
+   0.357
+  ],
+  "min": [
+   -0.45,
+   -0.096,
+   0.731
+  ],
+  "max": [
+   0.45,
+   0.118,
+   1.088
+  ],
+  "anchors": {},
+  "set": "iron_armour",
+  "painted_later": [],
+  "concept": "",
+  "glb_bytes": 60660
+ },
  "iron_hatchet": {
   "id": "iron_hatchet",
   "name": "Iron Hatchet",
@@ -3257,6 +3389,138 @@
   "set": "hatchet",
   "concept": "",
   "glb_bytes": 28648
+ },
+ "iron_head_female": {
+  "id": "iron_head_female",
+  "name": "Iron Helmet",
+  "category": "head",
+  "family": "iron",
+  "tris": 488,
+  "budget": 1500,
+  "gpu_verts": 511,
+  "zones": 1,
+  "draw_calls": 1,
+  "open_edges": 0,
+  "sliver_tris": 0,
+  "size": [
+   0.225,
+   0.24,
+   0.254
+  ],
+  "min": [
+   -0.113,
+   -0.138,
+   1.433
+  ],
+  "max": [
+   0.113,
+   0.102,
+   1.687
+  ],
+  "anchors": {},
+  "set": "iron_armour",
+  "painted_later": [],
+  "concept": "",
+  "glb_bytes": 22900
+ },
+ "iron_head_male": {
+  "id": "iron_head_male",
+  "name": "Iron Helmet",
+  "category": "head",
+  "family": "iron",
+  "tris": 488,
+  "budget": 1500,
+  "gpu_verts": 511,
+  "zones": 1,
+  "draw_calls": 1,
+  "open_edges": 0,
+  "sliver_tris": 0,
+  "size": [
+   0.201,
+   0.235,
+   0.204
+  ],
+  "min": [
+   -0.101,
+   -0.118,
+   1.525
+  ],
+  "max": [
+   0.101,
+   0.117,
+   1.729
+  ],
+  "anchors": {},
+  "set": "iron_armour",
+  "painted_later": [],
+  "concept": "",
+  "glb_bytes": 22896
+ },
+ "iron_legs_female": {
+  "id": "iron_legs_female",
+  "name": "Iron Leg Armor",
+  "category": "legs",
+  "family": "iron",
+  "tris": 1456,
+  "budget": 2500,
+  "gpu_verts": 1512,
+  "zones": 2,
+  "draw_calls": 1,
+  "open_edges": 0,
+  "sliver_tris": 0,
+  "size": [
+   0.445,
+   0.314,
+   0.926
+  ],
+  "min": [
+   -0.222,
+   -0.124,
+   0.153
+  ],
+  "max": [
+   0.222,
+   0.19,
+   1.079
+  ],
+  "anchors": {},
+  "set": "iron_armour",
+  "painted_later": [],
+  "concept": "",
+  "glb_bytes": 106452
+ },
+ "iron_legs_male": {
+  "id": "iron_legs_male",
+  "name": "Iron Leg Armor",
+  "category": "legs",
+  "family": "iron",
+  "tris": 1456,
+  "budget": 2500,
+  "gpu_verts": 1517,
+  "zones": 2,
+  "draw_calls": 1,
+  "open_edges": 0,
+  "sliver_tris": 0,
+  "size": [
+   0.453,
+   0.32,
+   0.878
+  ],
+  "min": [
+   -0.224,
+   -0.137,
+   0.155
+  ],
+  "max": [
+   0.229,
+   0.183,
+   1.032
+  ],
+  "anchors": {},
+  "set": "iron_armour",
+  "painted_later": [],
+  "concept": "",
+  "glb_bytes": 106968
  },
  "iron_mace": {
   "id": "iron_mace",
@@ -3497,6 +3761,72 @@
   "set": "prototypes",
   "concept": "",
   "glb_bytes": 25056
+ },
+ "iron_torso_female": {
+  "id": "iron_torso_female",
+  "name": "Iron Body Armor",
+  "category": "torso",
+  "family": "iron",
+  "tris": 1486,
+  "budget": 3500,
+  "gpu_verts": 1654,
+  "zones": 3,
+  "draw_calls": 1,
+  "open_edges": 0,
+  "sliver_tris": 0,
+  "size": [
+   0.71,
+   0.301,
+   0.504
+  ],
+  "min": [
+   -0.355,
+   -0.151,
+   0.947
+  ],
+  "max": [
+   0.355,
+   0.151,
+   1.451
+  ],
+  "anchors": {},
+  "set": "iron_armour",
+  "painted_later": [],
+  "concept": "",
+  "glb_bytes": 114700
+ },
+ "iron_torso_male": {
+  "id": "iron_torso_male",
+  "name": "Iron Body Armor",
+  "category": "torso",
+  "family": "iron",
+  "tris": 1494,
+  "budget": 3500,
+  "gpu_verts": 1593,
+  "zones": 3,
+  "draw_calls": 1,
+  "open_edges": 0,
+  "sliver_tris": 0,
+  "size": [
+   0.851,
+   0.328,
+   0.62
+  ],
+  "min": [
+   -0.426,
+   -0.147,
+   0.913
+  ],
+  "max": [
+   0.426,
+   0.181,
+   1.533
+  ],
+  "anchors": {},
+  "set": "iron_armour",
+  "painted_later": [],
+  "concept": "",
+  "glb_bytes": 111512
  },
  "iron_warhammer": {
   "id": "iron_warhammer",

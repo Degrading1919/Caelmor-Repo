@@ -35,23 +35,23 @@
  },
  "base_legs_female": {
   "state": "modelled",
-  "fit": "own pose check only"
+  "fit": "passed: rest, chop, slash and run (character thread)"
  },
  "base_legs_male": {
   "state": "modelled",
-  "fit": "own pose check only"
+  "fit": "passed: rest, chop, slash and run (character thread)"
  },
  "base_torso_female": {
   "state": "modelled",
-  "fit": "own pose check only"
+  "fit": "passed: rest, chop, slash and run (character thread)"
  },
  "base_torso_male": {
   "state": "modelled",
-  "fit": "own pose check only"
+  "fit": "passed: rest, chop, slash and run (character thread)"
  },
  "beard_short_beard_male": {
-  "state": "trial, no approved hair concept yet",
-  "fit": "own check at rest only"
+  "state": "trial, rework planned",
+  "fit": "passed at the head socket in rest, bow draw and run (character thread); hairline and hollow roots to fix"
  },
  "cinderbrand_battleaxe": {
   "match": "95%",
@@ -190,12 +190,12 @@
   "match": "97%"
  },
  "hair_low_bun_female": {
-  "state": "trial, no approved hair concept yet",
-  "fit": "own check at rest only"
+  "state": "trial, rework planned",
+  "fit": "passed at the head socket in rest, bow draw and run (character thread); hairline and hollow roots to fix"
  },
  "hair_tousled_male": {
-  "state": "trial, no approved hair concept yet",
-  "fit": "own check at rest only"
+  "state": "trial, rework planned",
+  "fit": "passed at the head socket in rest, bow draw and run (character thread); hairline and hollow roots to fix"
  },
  "hollowglass_battleaxe": {
   "match": "97%",
@@ -413,5 +413,45 @@
  "timber_bow": {
   "match": "61%",
   "fit": "grip passed; string bend not tested"
+ },
+ "iron_feet_female": {
+  "state": "modelled, first fit",
+  "fit": "own pose check only"
+ },
+ "iron_feet_male": {
+  "state": "modelled, first fit",
+  "fit": "own pose check only"
+ },
+ "iron_hands_female": {
+  "state": "modelled, first fit",
+  "fit": "own pose check only"
+ },
+ "iron_hands_male": {
+  "state": "modelled, first fit",
+  "fit": "own pose check only"
+ },
+ "iron_head_female": {
+  "state": "modelled, first fit",
+  "fit": "own pose check only"
+ },
+ "iron_head_male": {
+  "state": "modelled, first fit",
+  "fit": "own pose check only"
+ },
+ "iron_legs_female": {
+  "state": "modelled, first fit",
+  "fit": "own pose check only"
+ },
+ "iron_legs_male": {
+  "state": "modelled, first fit",
+  "fit": "own pose check only"
+ },
+ "iron_torso_female": {
+  "state": "modelled, first fit",
+  "fit": "own pose check only"
+ },
+ "iron_torso_male": {
+  "state": "modelled, first fit",
+  "fit": "own pose check only"
  }
 }
