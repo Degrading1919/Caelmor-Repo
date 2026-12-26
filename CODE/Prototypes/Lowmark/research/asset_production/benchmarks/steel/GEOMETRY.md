@@ -28,6 +28,8 @@ The character thread's test (`lab_suite.mjs test`), 44 movements and poses on ea
 Skin is found in six of the 88 runs, 1 to 3 points each. Close-ups of the worst one (casting, 20 mm at the neck) show no visible skin.
 
 ## Known faults
+- **Deep crouch, both bodies: the front of the waist plate swings down through the belt and hides it, leaving part of the buckle in view.**
+  Found after handoff. The extra 2 cm below the belt line probably makes it worse; a version without it has not been tested. To be fixed with the review's changes.
 - Arm pulled right across the chest (casting, some swings): the mail sleeve bulges through the chest plate.
 - Side hip plates still cut the rear plate by up to about 30 mm at the extremes of 6 to 10 movements, down from almost all of them.
 - Female, deep crouch: small dark slits in the rear hip plate under the belt.
