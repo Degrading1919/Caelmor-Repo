@@ -92,6 +92,7 @@ Centre heights in the A-pose, in metres. Each skin zone hides as a whole when a 
 
 7. Gloves hide the whole hand.
 8. Two plates that cross a joint share one weight blend, or keep 1.5 cm clearance at full bend.
+9. A plate that bends gets the same weights and the same triangle split on its inner and outer face, or no inner face.
 
 ## Head pieces
 

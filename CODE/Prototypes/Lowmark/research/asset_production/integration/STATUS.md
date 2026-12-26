@@ -31,8 +31,8 @@ The 24 weapons whose files changed in 25551be were rerun on both bodies, overlap
 | Piece | Poses tested | Result |
 |---|---|---|
 | base shirt and trousers | rest, chop, slash, run | pass; at most 10 visible skin points |
-| iron set, revision 2 (head, torso, legs, feet, hands), 5,258 triangles | rest, chop wind-up and hit, thrust, block, run, with weapons in hand | works as a set. Left to fix: dark slits in the shoulder cap at the top of the chop, and in the hip plate at the hit; a sliver of skin at the male front armpit in the thrust |
-| iron set, revision 1 | also walk and bow draw | not repeated on revision 2 |
+| iron set, third fit (842940a; head, torso, legs, feet, hands) | chop wind-up and hit, thrust, block, two-handed slash, run; all viewed on both bodies | works as a set. Left to fix: dark slits on the shoulder caps and hip plates when they bend (chop, slash, run). These are the plates' own inner faces crossing the outer ones, shown by rendering inside faces in red |
+| iron set, first version | also walk and bow draw | not repeated on later fits |
 | hair_tousled, hair_low_bun, short beard | rest, run (bow draw and chop before the socket correction) | fit at hairline, ears and nape. The long bun touches nothing in these poses |
 | helmet over hair | rest, run | beard works; tall hair and the bun break through, so closed helmets must hide hair |
 
@@ -44,7 +44,7 @@ Pictures: `iron_set_game_camera.jpg` (game's default camera and closer), `iron_s
 |---|---|---|
 | one-handed slash | slash_1h | works; free wrist now straight |
 | one-handed impact, hatchet, mace | impact_1h | works |
-| two-handed slash | slash_2h | works; male wrists still bend about 100 degrees for a moment |
+| two-handed slash | slash_2h | works; male wrists now peak at 68 degrees, was 105 |
 | two-handed impact | impact_2h | works; shoulder corner at the wind-up removed |
 | thrust | thrust | works with spears and polearms |
 | close combat | stab | works; wrist now straight |
@@ -83,6 +83,8 @@ Middle of four runs, with the lowest and highest run in brackets. Milliseconds p
 - 0.27 m below the origin is the practical limit for a two-handed butt.
 - The fitting files sit about 2 cm behind the runtime rig. Skinned pieces line up by the hip joint; head pieces need the fitting-file socket.
 - Two plates that cross a joint need one shared blend, or 1.5 cm of clearance at full bend.
+- A bending plate with an inner face needs the same weights and the same triangle split on both faces, or no inner face.
+- Skin mostly ringed by covered skin should be hidden too. This removed the sliver at the male armpit.
 - Gloves hide the whole hand, not only the skin directly under them.
 
 ## For review
