@@ -1,17 +1,68 @@
 {
  "skirl_warhammer": {
-  "match": "93%"
+  "match": "93%",
+  "fit": "passed, both bodies",
+  "notes": "0.27 m below the origin is the practical limit"
  },
  "iron_sword": {
-  "match": "98%"
+  "match": "98%",
+  "fit": "passed, both bodies"
  },
  "steel_greatsword": {
-  "match": "88%"
+  "match": "95%",
+  "fit": "passed, both bodies",
+  "notes": "tested with grip_L at -0.18; the blade was widened to 9.8 cm about then, ask for a second look"
  },
  "timber_bow": {
-  "match": "94%"
+  "match": "94%",
+  "fit": "grip passed; string bend not tested"
  },
  "iron_shield": {
-  "match": "100%"
+  "match": "100%",
+  "fit": "first version failed (knuckles through the planks); rebuilt deeper, waiting for a retest"
+ },
+ "copper_battleaxe": {
+  "match": "95%",
+  "fit": "not yet; same grip layout as the warhammer"
+ },
+ "iron_battleaxe": {
+  "match": "95%",
+  "fit": "not yet; same grip layout as the warhammer"
+ },
+ "steel_battleaxe": {
+  "match": "95%",
+  "fit": "not yet; same grip layout as the warhammer"
+ },
+ "cinderbrand_battleaxe": {
+  "match": "95%",
+  "fit": "not yet; same grip layout as the warhammer"
+ },
+ "stillsilver_battleaxe": {
+  "match": "95%",
+  "fit": "not yet; same grip layout as the warhammer"
+ },
+ "skirl_battleaxe": {
+  "match": "95%",
+  "fit": "not yet; same grip layout as the warhammer"
+ },
+ "mirewrought_battleaxe": {
+  "match": "96%",
+  "fit": "not yet; same grip layout as the warhammer"
+ },
+ "ashsteel_battleaxe": {
+  "match": "96%",
+  "fit": "not yet; same grip layout as the warhammer"
+ },
+ "hollowglass_battleaxe": {
+  "match": "97%",
+  "fit": "not yet; same grip layout as the warhammer"
+ },
+ "deepwrought_battleaxe": {
+  "match": "97%",
+  "fit": "not yet; same grip layout as the warhammer"
+ },
+ "dawnmetal_battleaxe": {
+  "match": "98%",
+  "fit": "not yet; same grip layout as the warhammer"
  }
 }

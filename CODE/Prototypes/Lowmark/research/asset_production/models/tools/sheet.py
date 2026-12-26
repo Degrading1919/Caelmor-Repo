@@ -43,7 +43,28 @@ def grid(dm, out, ids, n=6, view='side', h=430):
     w = 330; rows = -(-len(ids) // n); S = Image.new('RGB', (20 + w * n, 20 + (h + 90) * rows), BG); g = ImageDraw.Draw(S)
     for i, id in enumerate(ids): x, y = 20 + w * (i % n), 20 + (h + 90) * (i // n); paste(S, pic(dm, id, view), (x, y, w - 24, h)); a = AUD[id]; g.text((x, y + h + 6), a['name'], font=F(20, 1), fill=INK); g.text((x, y + h + 34), f"{a['tris']} triangles", font=F(17), fill=SOFT)
     S.save(out, quality=88); print(out, S.size)
+def family(dm, dc, out, ids):
+    """All metals of one weapon side by side: concept, model, three-quarter, wire, silhouette, in-game size."""
+    w = 300; rows = [('Concept', 520), ('Model', 520), ('Three-quarter', 520), ('Wireframe', 520), ('Silhouette', 260), ('In-game size, enlarged 3x', 330)]; S = Image.new('RGB', (150 + w * len(ids), 90 + sum(h + 14 for _, h in rows)), BG); g = ImageDraw.Draw(S); fp = os.path.join(HERE, '..', 'review.json'); V = json.load(open(fp)) if os.path.exists(fp) else {}
+    mt = json.load(open(os.path.join(dm, 'meta.json'))); hs = max(mt[f'{i}_side']['h'] for i in ids if f'{i}_side' in mt); ws = max(mt[f'{i}_side']['w'] for i in ids if f'{i}_side' in mt); y = 84
+    for nm, h in rows: g.multiline_text((14, y + h // 2 - 20), nm.replace(' ', '\n', 1).replace(', ', ',\n'), font=F(19), fill=SOFT); y += h + 14
+    for c, id in enumerate(ids):
+        x = 150 + w * c; a = AUD.get(id); _, iou = match(dm, dc, id) if a else (None, None); g.text((x + 6, 14), a['name'] if a else id, font=F(23, 1), fill=INK)
+        if iou: V.setdefault(id, {})['match'] = f'{iou * 100:.0f}%'
+        if a: g.text((x + 6, 46), f"{a['tris']} triangles" + (f', match {iou * 100:.0f}%' if iou else ''), font=F(17), fill=SOFT)
+        side = pic(dm, id, 'side'); sil = None
+        if side: sil = Image.new('RGBA', side.size, (0, 0, 0, 0)); sil.paste((16, 17, 20, 255), mask=side.getchannel('A'))
+        gm = game(dm, id, k=3); y = 84
+        for (nm, h), im in zip(rows, [pic(dc, id, 'side'), side, pic(dm, id, 'three'), pic(dm, id, 'wire'), sil, gm]):
+            if im:
+                if nm.startswith('In-game'): im = im.crop((0, 0, im.width // 2, im.height))
+                else:
+                    k = min((w - 16) / max(ws, im.width), h / max(hs, im.height)) if nm != 'Concept' else min((w - 16) / (ws * im.width / side.width) if side else 1, h / (hs * im.height / side.height) if side else 1); im = im.resize((max(1, round(im.width * k)), max(1, round(im.height * k))), Image.LANCZOS)
+                im = im if im.width <= w and im.height <= h else fit(im, w, h); S.paste(im, (x + (w - im.width) // 2, y + (h - im.height) // 2), im)
+            y += h + 14
+    json.dump(V, open(fp, 'w'), indent=1); S.save(out, quality=86); print(out, S.size, {i: V.get(i, {}).get('match') for i in ids})
 if __name__ == '__main__':
     a = sys.argv[1:]
     if a[0] == 'compare': compare(a[1], a[2], a[3], a[4].split(','))
+    elif a[0] == 'family': family(a[1], a[2], a[3], a[4].split(','))
     else: grid(a[1], a[2], a[3].split(','), int(a[4]) if len(a) > 4 else 6, a[5] if len(a) > 5 else 'side')

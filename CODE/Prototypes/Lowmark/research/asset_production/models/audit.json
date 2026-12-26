@@ -1,36 +1,359 @@
 {
+ "ashsteel_battleaxe": {
+  "id": "ashsteel_battleaxe",
+  "name": "Ashsteel Battleaxe",
+  "category": "battleaxe",
+  "family": "ashsteel",
+  "tris": 364,
+  "budget": 1000,
+  "gpu_verts": 580,
+  "zones": 4,
+  "draw_calls": 1,
+  "open_edges": 12,
+  "sliver_tris": 0,
+  "size": [
+   0.39,
+   0.069,
+   1.145
+  ],
+  "min": [
+   -0.29,
+   -0.035,
+   -0.27
+  ],
+  "max": [
+   0.1,
+   0.035,
+   0.875
+  ],
+  "anchors": {
+   "tip": [
+    0,
+    0,
+    0.875
+   ],
+   "grip_L": [
+    0,
+    0,
+    0.18
+   ]
+  },
+  "painted_later": [
+   "charcoal"
+  ],
+  "set": "battleaxe",
+  "concept": "",
+  "glb_bytes": 24820
+ },
+ "cinderbrand_battleaxe": {
+  "id": "cinderbrand_battleaxe",
+  "name": "Cinderbrand Battleaxe",
+  "category": "battleaxe",
+  "family": "cinderbrand",
+  "tris": 706,
+  "budget": 1000,
+  "gpu_verts": 1135,
+  "zones": 4,
+  "draw_calls": 1,
+  "open_edges": 12,
+  "sliver_tris": 0,
+  "size": [
+   0.428,
+   0.07,
+   1.111
+  ],
+  "min": [
+   -0.22,
+   -0.035,
+   -0.266
+  ],
+  "max": [
+   0.208,
+   0.035,
+   0.845
+  ],
+  "anchors": {
+   "tip": [
+    0,
+    0,
+    0.845
+   ],
+   "grip_L": [
+    0,
+    0,
+    0.18
+   ]
+  },
+  "painted_later": [
+   "brand_line",
+   "edge_light"
+  ],
+  "set": "battleaxe",
+  "concept": "",
+  "glb_bytes": 47188
+ },
+ "copper_battleaxe": {
+  "id": "copper_battleaxe",
+  "name": "Copper Battleaxe",
+  "category": "battleaxe",
+  "family": "copper",
+  "tris": 586,
+  "budget": 1000,
+  "gpu_verts": 738,
+  "zones": 4,
+  "draw_calls": 1,
+  "open_edges": 12,
+  "sliver_tris": 0,
+  "size": [
+   0.341,
+   0.084,
+   1.078
+  ],
+  "min": [
+   -0.245,
+   -0.042,
+   -0.27
+  ],
+  "max": [
+   0.096,
+   0.042,
+   0.808
+  ],
+  "anchors": {
+   "tip": [
+    0,
+    0,
+    0.808
+   ],
+   "grip_L": [
+    0,
+    0,
+    0.18
+   ]
+  },
+  "painted_later": [
+   "dimple",
+   "verdigris"
+  ],
+  "set": "battleaxe",
+  "concept": "",
+  "glb_bytes": 32508
+ },
+ "dawnmetal_battleaxe": {
+  "id": "dawnmetal_battleaxe",
+  "name": "Dawnmetal Battleaxe",
+  "category": "battleaxe",
+  "family": "dawnmetal",
+  "tris": 330,
+  "budget": 1000,
+  "gpu_verts": 429,
+  "zones": 3,
+  "draw_calls": 1,
+  "open_edges": 0,
+  "sliver_tris": 0,
+  "size": [
+   0.437,
+   0.039,
+   1.17
+  ],
+  "min": [
+   -0.257,
+   -0.02,
+   -0.27
+  ],
+  "max": [
+   0.18,
+   0.02,
+   0.9
+  ],
+  "anchors": {
+   "tip": [
+    0,
+    0,
+    0.9
+   ],
+   "grip_L": [
+    0,
+    0,
+    0.18
+   ]
+  },
+  "painted_later": [],
+  "set": "battleaxe",
+  "concept": "",
+  "glb_bytes": 19356
+ },
+ "deepwrought_battleaxe": {
+  "id": "deepwrought_battleaxe",
+  "name": "Deepwrought Battleaxe",
+  "category": "battleaxe",
+  "family": "deepwrought",
+  "tris": 460,
+  "budget": 1000,
+  "gpu_verts": 776,
+  "zones": 3,
+  "draw_calls": 1,
+  "open_edges": 12,
+  "sliver_tris": 0,
+  "size": [
+   0.368,
+   0.098,
+   1.11
+  ],
+  "min": [
+   -0.25,
+   -0.049,
+   -0.27
+  ],
+  "max": [
+   0.118,
+   0.049,
+   0.84
+  ],
+  "anchors": {
+   "tip": [
+    0,
+    0,
+    0.84
+   ],
+   "grip_L": [
+    0,
+    0,
+    0.18
+   ]
+  },
+  "painted_later": [
+   "joint",
+   "key"
+  ],
+  "set": "battleaxe",
+  "concept": "",
+  "glb_bytes": 32480
+ },
+ "hollowglass_battleaxe": {
+  "id": "hollowglass_battleaxe",
+  "name": "Hollowglass Battleaxe",
+  "category": "battleaxe",
+  "family": "hollowglass",
+  "tris": 544,
+  "budget": 1000,
+  "gpu_verts": 830,
+  "zones": 4,
+  "draw_calls": 1,
+  "open_edges": 12,
+  "sliver_tris": 0,
+  "size": [
+   0.479,
+   0.064,
+   1.187
+  ],
+  "min": [
+   -0.274,
+   -0.032,
+   -0.272
+  ],
+  "max": [
+   0.205,
+   0.032,
+   0.915
+  ],
+  "anchors": {
+   "tip": [
+    0,
+    0,
+    0.915
+   ],
+   "grip_L": [
+    0,
+    0,
+    0.18
+   ]
+  },
+  "painted_later": [
+   "glint"
+  ],
+  "set": "battleaxe",
+  "concept": "",
+  "glb_bytes": 35268
+ },
+ "iron_battleaxe": {
+  "id": "iron_battleaxe",
+  "name": "Iron Battleaxe",
+  "category": "battleaxe",
+  "family": "iron",
+  "tris": 474,
+  "budget": 1000,
+  "gpu_verts": 740,
+  "zones": 3,
+  "draw_calls": 1,
+  "open_edges": 12,
+  "sliver_tris": 0,
+  "size": [
+   0.385,
+   0.082,
+   1.075
+  ],
+  "min": [
+   -0.245,
+   -0.041,
+   -0.27
+  ],
+  "max": [
+   0.14,
+   0.041,
+   0.805
+  ],
+  "anchors": {
+   "tip": [
+    0,
+    0,
+    0.805
+   ],
+   "grip_L": [
+    0,
+    0,
+    0.18
+   ]
+  },
+  "painted_later": [
+   "rust"
+  ],
+  "set": "battleaxe",
+  "concept": "",
+  "glb_bytes": 31248
+ },
  "iron_shield": {
   "id": "iron_shield",
   "name": "Iron Shield",
   "category": "shield",
   "family": "iron",
-  "tris": 492,
+  "tris": 532,
   "budget": 1000,
-  "gpu_verts": 780,
+  "gpu_verts": 810,
   "zones": 3,
   "draw_calls": 1,
   "open_edges": 20,
   "sliver_tris": 0,
   "size": [
    0.548,
-   0.139,
+   0.17,
    0.624
   ],
   "min": [
    -0.184,
-   -0.095,
+   -0.136,
    -0.334
   ],
   "max": [
    0.364,
-   0.044,
+   0.034,
    0.29
   ],
   "anchors": {},
   "painted_later": [],
   "set": "prototypes",
   "concept": "",
-  "glb_bytes": 32596
+  "glb_bytes": 33920
  },
  "iron_sword": {
   "id": "iron_sword",
@@ -73,14 +396,107 @@
   "concept": "",
   "glb_bytes": 25056
  },
+ "mirewrought_battleaxe": {
+  "id": "mirewrought_battleaxe",
+  "name": "Mirewrought Battleaxe",
+  "category": "battleaxe",
+  "family": "mirewrought",
+  "tris": 708,
+  "budget": 1000,
+  "gpu_verts": 1100,
+  "zones": 4,
+  "draw_calls": 1,
+  "open_edges": 12,
+  "sliver_tris": 0,
+  "size": [
+   0.379,
+   0.088,
+   1.012
+  ],
+  "min": [
+   -0.255,
+   -0.044,
+   -0.256
+  ],
+  "max": [
+   0.124,
+   0.044,
+   0.756
+  ],
+  "anchors": {
+   "tip": [
+    0,
+    0,
+    0.756
+   ],
+   "grip_L": [
+    0,
+    0,
+    0.18
+   ]
+  },
+  "painted_later": [
+   "cut_mark",
+   "rust"
+  ],
+  "set": "battleaxe",
+  "concept": "",
+  "glb_bytes": 45800
+ },
+ "skirl_battleaxe": {
+  "id": "skirl_battleaxe",
+  "name": "Skirl Battleaxe",
+  "category": "battleaxe",
+  "family": "skirl",
+  "tris": 694,
+  "budget": 1000,
+  "gpu_verts": 971,
+  "zones": 3,
+  "draw_calls": 1,
+  "open_edges": 12,
+  "sliver_tris": 0,
+  "size": [
+   0.47,
+   0.09,
+   1.199
+  ],
+  "min": [
+   -0.245,
+   -0.045,
+   -0.27
+  ],
+  "max": [
+   0.225,
+   0.045,
+   0.929
+  ],
+  "anchors": {
+   "tip": [
+    0,
+    0,
+    0.929
+   ],
+   "grip_L": [
+    0,
+    0,
+    0.18
+   ]
+  },
+  "painted_later": [
+   "flute"
+  ],
+  "set": "battleaxe",
+  "concept": "",
+  "glb_bytes": 41792
+ },
  "skirl_warhammer": {
   "id": "skirl_warhammer",
   "name": "Skirl Warhammer",
   "category": "warhammer",
   "family": "skirl",
-  "tris": 662,
+  "tris": 670,
   "budget": 1000,
-  "gpu_verts": 988,
+  "gpu_verts": 1000,
   "zones": 3,
   "draw_calls": 1,
   "open_edges": 12,
@@ -88,12 +504,12 @@
   "size": [
    0.49,
    0.092,
-   1.015
+   1.002
   ],
   "min": [
    -0.222,
    -0.046,
-   -0.269
+   -0.256
   ],
   "max": [
    0.268,
@@ -113,12 +529,55 @@
    ]
   },
   "painted_later": [
-   "butt_short",
    "flute"
   ],
   "set": "prototypes",
   "concept": "",
-  "glb_bytes": 41456
+  "glb_bytes": 41940
+ },
+ "steel_battleaxe": {
+  "id": "steel_battleaxe",
+  "name": "Steel Battleaxe",
+  "category": "battleaxe",
+  "family": "steel",
+  "tris": 414,
+  "budget": 1000,
+  "gpu_verts": 672,
+  "zones": 4,
+  "draw_calls": 1,
+  "open_edges": 12,
+  "sliver_tris": 0,
+  "size": [
+   0.36,
+   0.068,
+   1.106
+  ],
+  "min": [
+   -0.236,
+   -0.034,
+   -0.27
+  ],
+  "max": [
+   0.124,
+   0.034,
+   0.836
+  ],
+  "anchors": {
+   "tip": [
+    0,
+    0,
+    0.836
+   ],
+   "grip_L": [
+    0,
+    0,
+    0.18
+   ]
+  },
+  "painted_later": [],
+  "set": "battleaxe",
+  "concept": "",
+  "glb_bytes": 28444
  },
  "steel_greatsword": {
   "id": "steel_greatsword",
@@ -151,7 +610,7 @@
    "grip_L": [
     0,
     0,
-    -0.15
+    -0.18
    ],
    "tip": [
     0,
@@ -163,6 +622,52 @@
   "set": "prototypes",
   "concept": "",
   "glb_bytes": 24252
+ },
+ "stillsilver_battleaxe": {
+  "id": "stillsilver_battleaxe",
+  "name": "Stillsilver Battleaxe",
+  "category": "battleaxe",
+  "family": "stillsilver",
+  "tris": 892,
+  "budget": 1000,
+  "gpu_verts": 1037,
+  "zones": 4,
+  "draw_calls": 1,
+  "open_edges": 12,
+  "sliver_tris": 0,
+  "size": [
+   0.457,
+   0.1,
+   1.173
+  ],
+  "min": [
+   -0.264,
+   -0.05,
+   -0.268
+  ],
+  "max": [
+   0.193,
+   0.05,
+   0.905
+  ],
+  "anchors": {
+   "tip": [
+    0,
+    0,
+    0.905
+   ],
+   "grip_L": [
+    0,
+    0,
+    0.18
+   ]
+  },
+  "painted_later": [
+   "ripple"
+  ],
+  "set": "battleaxe",
+  "concept": "",
+  "glb_bytes": 44560
  },
  "timber_bow": {
   "id": "timber_bow",

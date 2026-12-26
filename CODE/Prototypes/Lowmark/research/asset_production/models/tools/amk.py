@@ -162,13 +162,14 @@ class Item:
     def move(s, d, only=None):
         for p in s.parts:
             if not only or p['name'] in only: s._shift(p, d)
-    def shield_back(s, drop=('hand_grip',), cx=.09, gap=.055, r=.017, x_strap=.20, depth=None):
-        """Put the shield on the left arm: upright handle at the origin, face in front (-Y), strap round the forearm."""
-        s.parts = [p for p in s.parts if p['name'] not in drop]; back = max(v.y for p in s.parts for v in p['v'] if abs(v.x) < .12 and abs(v.z) < .12); s.move((cx, -gap - back, 0)); b = -gap + .004
-        s.tube([(0, b, -.070), (0, .0, -.052), (0, 0, .052), (0, b, .070)], [r * .8, r, r, r * .8], role='wrap', n=6, smooth=60, name='handle', cap=(False, False)); w = .022; t = .004; P = [(-.062, b), (-.058, .012), (-.030, .044), (.030, .044), (.058, .012), (.062, b)]
-        ring = lambda z, y, k: [(x_strap - w, y * k, z * k), (x_strap + w, y * k, z * k)]
-        outer = [(z, y) for z, y in P]; inner = [(z * .90, y if y < 0 else y * .86) for z, y in P]
-        s.loft([[(x_strap - w, y, z), (x_strap + w, y, z), (x_strap + w, y2, z2), (x_strap - w, y2, z2)] for (z, y), (z2, y2) in zip(outer, inner)], role='wrap', smooth=50, name='strap', cap=(False, False))
+    def shield_back(s, drop=('hand_grip',), cx=.09, gap=.096, r=.0165, x_strap=.20):
+        """Put the shield on the left arm: upright handle at the origin, face in front (-Y), strap round the forearm.
+        gap, strap centre and opening come from the character thread's fit test on both bodies (fist reaches .074, forearm 9 to 10 cm thick)."""
+        s.parts = [p for p in s.parts if p['name'] not in drop]; back = max(v.y for p in s.parts for v in p['v'] if -.12 - cx < v.x < .34 - cx and abs(v.z) < .10); s.move((cx, -gap - back, 0)); b = -gap - .003
+        s.tube([(0, b, -.078), (0, -.030, -.066), (0, 0, -.052), (0, 0, .052), (0, -.030, .066), (0, b, .078)], [r * .8, r * .9, r, r, r * .9, r * .8], role='wrap', n=6, smooth=60, name='handle', cap=(False, False)); w = .022
+        P = [(-.074, b), (-.074, -.045), (-.062, .008), (-.034, .034), (.014, .034), (.042, .008), (.054, -.045), (.054, b)]; t = .0045; c = (-.010, -.025)
+        inner = [(z - math.copysign(t, z - c[0]), y if y < -.05 else y - t * max(0, (y - c[1]) / .06)) for z, y in P]
+        s.loft([[(x_strap - w, y, z), (x_strap + w, y, z), (x_strap + w, y2, z2), (x_strap - w, y2, z2)] for (z, y), (z2, y2) in zip(P, inner)], role='wrap', smooth=50, name='strap', cap=(False, False))
 
     # ---- build ---------------------------------------------------------------------------
     def build(s, coll):
