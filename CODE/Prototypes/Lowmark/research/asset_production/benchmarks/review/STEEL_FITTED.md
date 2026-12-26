@@ -46,3 +46,18 @@ The mail no longer breaks over the backplate's edge at the armhole in the run. T
 - The back band is whole and reads as navy in the run, close up and at gameplay size. In storm light it goes nearly black, like the rest of the set.
 - A small piece of steel lip shows at the point of the band at 0.4 s of the run, close up only. Accepted.
 - Not tested: the live game's lighting, which needs the shared reflection or a matte fallback first.
+
+## Three questions from the coordinator, checked on 5b0fa2d
+
+1. **Hard light and dark split down the back: not a fault.** It is the center ridge. The faces meet at about 60 degrees on the helmet and 25 to 40 on the backplate and rear plate, on both bodies. The paint is even on both sides without lighting, there is no normal map, the halves do not share texture space, and the split changes as the figure turns. Straight from behind is the harshest view.
+2. **Mail looks like overlapping scales close up: fair, and I should have raised it.** The links are solid pointed ovals with no hole. They need a dark center and a ring-shaped highlight. At gameplay distance it is only a fine dark pattern, and Serpent's scales are far larger, so the sets will not be confused there. Recommended before the paint is reused on other mail.
+3. **Paler and bluer than the sheet: mostly the approved color, not the lab.** Middle values of the plates, as red, green, blue:
+
+| Where | Color |
+|---|---|
+| Collin's sheet, front figure | 121, 115, 119 |
+| Approved standard #929ca5 | 146, 156, 165 |
+| Model chest, neutral lab light | 145, 155, 163 |
+| Model chest, Landing light | 156, 160, 161 |
+
+The lab shows the standard's color almost exactly. Landing light removes the blue but not the paleness. The sheet value covers the whole figure and the model values only the chest, so read the gap as approximate. Choosing between the sheet and the standard is Collin's decision.
