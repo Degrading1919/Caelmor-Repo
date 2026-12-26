@@ -1,7 +1,7 @@
 import sys, os
 from sheets import *
 src, base = sys.argv[1], os.path.dirname(os.path.dirname(os.path.abspath(__file__))); F = list(FAM)
-s = Sheet(5760, 3420, 'Eleven Battleaxes', 'Full metal progression, in band order', 'Every axe 1.10 m, one scale, grips on one line', 1, src)
+s = Sheet(5760, 3420, 'Eleven Battleaxes', 'Full metal progression, in band order', 'Every axe 1.10 m, one scale, grips on one line', 2, src)
 step = (s.W - 260) / 11; k = 1010; gy = 1420
 s.d.rectangle((130, gy - .24 * k, s.W - 130, gy + .135 * k), fill=BAND); s.t(140, gy + .135 * k + 8, 'Grip', z=26)
 for i, f in enumerate(F):
@@ -13,7 +13,7 @@ for i, f in enumerate(F):
     w = [s.load(f'{f}_battleaxe_side')[0]]; W = round(m['w'] * 64 / m['h']) + 16
     s.small(f'{f}_battleaxe_side', x - W - 6, 3140, 64); s.small(f'{f}_battleaxe_side', x + 6, 3140, 64, '#6f7a52')
     cs = [K['METALS'][f][3], K['METALS'][f][2], K['METALS'][f][1], K['METALS'][f][0], K['METALS'][f][4]]
-    if f == 'hollowglass': cs = ['#ffd9cc', '#c62f3c', '#1b1719', '#4a0d18', '#ff9a7a']
+    if f == 'hollowglass': cs = ['#ee5a4e', '#8e1c29', '#2c2628', '#0b090a', '#5c101c']
     if f == 'cinderbrand': cs[1:3] = ['#25232a', '#3b3842']
     for j, c in enumerate(cs): s.d.rectangle((x - 200 + j * 80, 3262, x - 200 + j * 80 + 72, 3302), fill=c, outline=RULE)
     s.t(x, 3316, cs[1], 'ma', 24, f=MONO)

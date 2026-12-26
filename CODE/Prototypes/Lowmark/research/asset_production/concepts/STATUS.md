@@ -25,8 +25,10 @@ not from the triangle count.
 | Steel greatsword | Ready to model | `sheets/steel_greatsword.png` | Revision 2: blade wider at the base, ring at -0.075 m, `grip_L` at -0.15 m |
 | Common timber bow | Ready to model | `sheets/timber_bow.png` | 1.33 m with horn tips. Wraps can be painted bands |
 | Iron shield | Ready to model | `sheets/iron_shield.png` | Front faces -Y, fist at the origin |
-| Eleven battleaxes | Ready to model, coordinator review open | `sheets/battleaxes.png` | `tools/families.py`: class per metal, method `battleaxe`. Origin and grips match the warhammer |
-| Weapon family sheets, 11 metals | In progress | | Same classes gain one method per category |
+| Eleven battleaxes | Approved for experimental production, revision 2 | `sheets/battleaxes.png` | `tools/families.py`: class per metal, method `battleaxe`. Origin and grips match the warhammer |
+| Weapon family sheets, 11 metals | Ready to model, coordinator review open | `sheets/<metal>_weapons.png` | `tools/weapons.py`: `ALL[metal]().<category>()`; categories in `CATS`. Source `blend/<metal>_weapons.blend`. Rebuild with `tools/make_family.py` |
+| Iron armor set | Ready to model, coordinator review open | `sheets/iron_armor.png` | `tools/armour.py` class `Iron`, five pieces on both fitting bodies. Reads the local fitting bodies, which are never committed |
+| Hair, 16 male, 16 female, 12 facial | In progress | | Next |
 
 ## Decisions for Collin
 

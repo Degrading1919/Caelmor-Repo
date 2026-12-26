@@ -17,8 +17,12 @@ class Fam:
     def shaft(s, z0, z1, r, g): haft(z0, z1, r, s.wood, gr=min(1.5, r), straight=g, **s.wood_kw)
     def wrap(s, a, b, r=1.5): wrap(a, b, min(r, 1.5), s.grip, s.pitch, .30, s.style)
     def hafted(s, butt, top, r, g, bs=1.):
-        s.shaft(g[0] - 2, top, r, g); s.wrap(g[0] + .5, g[1] - .5, r); s.butt(g[0], butt, bs * r / 2.25)
+        s.shaft(g[0] - 2, top, r, g); s.wrap(g[0] + .5, g[1] - .5, r); s.cap(g[0], butt, bs * r / 2.25)
     # --- categories ---
+    def cap(s, z, b, k):
+        """Butt cap; short ones are built at 11 cm and scaled so their parts keep their order."""
+        if z - b >= 11: return s.butt(z, b, k)
+        import kit; before = set(kit.CUR.objects); s.butt(z, z - 11, 1.); fit_z(before, z, k, (z - b) / 11)
     def battleaxe(s): s.hafted(-27, 66 + s.crown, s.r, (-14, 24.5)); s.collar(66, 1.); s.axe(66, 1., True); s.fitting(34)
     def fitting(s, z): pass
 
@@ -132,7 +136,7 @@ class Mirewrought(Fam):
     def axe(s, z, k, rear):
         for i, o in enumerate(('M 0,6 L -11,8 L -17,7.6 L -25.5,-20.5 L -5,-18.5 L 0,-8', 'M 0,6.6 L -10,8.4 L -14.4,8 L -20.6,-15.4 L -5,-14.6 L 0,-7.6', 'M 0,7 L -9,8.6 L -11.6,8.4 L -15.6,-9.8 L -4.6,-10 L 0,-7')):
             plate('terrace', P(o, z, k), s.m, th=(.011 + .009 * i) * k, edge=(.0055 + .0088 * i) * k, bev=.007 * k, r=.007 * k)
-        for a, b in (((-16.2, 2), (-21.6, -16.6)), ((-12.6, 3), (-16.8, -11.4))): stroke('rust', T([a, ((a[0] + b[0]) / 2, (a[1] + b[1]) / 2), b], z, k), .008 * k, 'bogrust', (.0112 if a[0] < -14 else .0202) * k, 8)
+        for a, b in (((-16.2, 2), (-21.6, -16.6)), ((-12.6, 3), (-16.8, -11.4))): stroke('rust', T([a, ((a[0] + b[0]) / 2, (a[1] + b[1]) / 2), b], z, k), .0135 * k, 'bogrust', (.0112 if a[0] < -14 else .0202) * k, 8)
         for i in range(4): stroke('cut_mark', T([(-7 - i * 1.7, 4.2 - i * .1), (-7.5 - i * 1.7, 1.8), (-7.9 - i * 1.7, -.6)], z, k), .006 * k, 'mirewrought.dark', .0292 * k, 6)
         slab_x('poll', [(2.6 * k, 5.4 * k, 3.1 * k), (7 * k, 5.4 * k, 3.1 * k), (7.2 * k, 6.8 * k, 3.7 * k, -.8 * k), (11.6 * k, 6.8 * k, 3.7 * k, -.8 * k), (12.4 * k, 6.0 * k, 3.0 * k, -.8 * k)] if rear else [(2 * k, 4 * k, 2.6 * k), (6.6 * k, 4 * k, 2.6 * k), (7.2 * k, 3.4 * k, 2 * k)], s.m, z, .3)
 
@@ -158,7 +162,9 @@ class Hollowglass(Fam):
         plate('sag', P('M 2.6,9 L -6,10.5 C -7.6,7 -5.6,5.6 -7.4,2.6 C -8.6,-1 -5.8,-2.4 -7.6,-6 C -8.6,-9.6 -6,-11 -4.4,-13.5 L 2.6,-10', z, k), s.m, th=.031 * k, edge=.021 * k, bev=.008 * k, r=.004)
     def axe(s, z, k, rear):
         s.shard('M -3,9 L -10.5,25.5 L -16,14 L -26.5,8.6 L -22.4,-3.2 L -27.4,-12.4 L -14.4,-21.5 L -8.6,-10.6 L -3,-11', z, k, .021, .036)
-        s.glint((-13, 17.5), (-20.6, 9.6), z, k, .019); s.glint((-11, 4), (-15.4, -5), z, k, .0212)
+        s.glint((-15, 13.6), (-23.6, 8.4), z, k, .0195); s.glint((-21.6, 2), (-20.6, -5), z, k, .0195)
+        plate('frame', P('M 2.6,12 L -7,17.5 L -9.5,20 C -8,14 -13.6,12.5 -12,7.5 C -16.5,4.5 -11,.5 -14,-4 C -16.8,-9 -10.6,-10 -11,-17 L -7,-12.6 L 2.6,-11', z, k), s.m, th=.032 * k, edge=.023 * k, bev=.012 * k, r=.002)
+        if rear: plate('rear_frame', P('M 0,10.5 L 7.6,12.6 L 8.6,6.4 L 11.4,4.6 L 7,.4 L 9.4,-3.4 L 6,-10.5 L 0,-11', z, k), s.m, th=.028 * k, edge=.019 * k, bev=.010 * k, r=.002)
         if rear: s.shard('M 2,8 L 9.6,17.5 L 13.4,8.5 L 20.5,6.4 L 11,1.6 L 2,2', z, k, .018, .02); s.shard('M 2,-1.6 L 9.4,-3.2 L 12.6,-11.4 L 5,-8.6 L 2,-8.6', z, k, .016, .016)
 
 class Deepwrought(Fam):
@@ -170,10 +176,12 @@ class Deepwrought(Fam):
     def collar(s, z, k): block('eye', [(z - 11 * k, 3.2 * k, 3.2 * k), (z - 10 * k, 4.2 * k, 4.2 * k), (z + 10 * k, 4.2 * k, 4.2 * k), (z + 11 * k, 3.2 * k, 3.2 * k)], s.m, .2)
     def fitting(s, z): block('mid_block', [(z - 3, 2.6, 2.6), (z - 2.4, 3.2, 3.2), (z + 2.4, 3.2, 3.2), (z + 3, 2.6, 2.6)], s.m, .2)
     def axe(s, z, k, rear):
-        plate('front_block', P('M 1.6,8.4 L -11,8.4 L -11,18 L -25,18 L -25,-18 L -11,-18 L -11,-8.4 L 1.6,-8.4 L 1.6,-3 L -3.6,-3 L -3.6,3 L 1.6,3', z, k), s.m, th=.046 * k, edge=lambda p: .004 if p.x < -.22 * k else .034 * k, bev=lambda p: (.075 if p.x < -.22 * k else .012) * k, r=0)
+        plate('front_block', P('M 1.6,8.4 L -10,8.4 L -10,12.6 L -17,12.6 L -17,-12.6 L -10,-12.6 L -10,-8.4 L 1.6,-8.4 L 1.6,-3 L -3.6,-3 L -3.6,3 L 1.6,3', z, k), s.m, th=.046 * k, edge=.034 * k, bev=.012 * k, r=0)
+        plate('edge', P('M -15.5,12.6 L -20,20.5 L -27,22.5 L -27,-22.5 L -20,-20.5 L -15.5,-12.6', z, k), s.m, th=.032 * k, edge=.0012, bev=lambda p: (.085 if p.x < -.24 * k else .010) * k, r=0)
+        decal('ground_edge', P('M -25.2,21.6 L -26.6,22.1 L -26.6,-22.1 L -25.2,-21.6', z, k), 'deepwrought.edge', .0075 * k)
         plate('rear_block', P('M 2.0,8.4 L 11.8,8.4 L 11.8,-8.4 L 2.0,-8.4 L 2.0,-2.6 L -3.2,-2.6 L -3.2,2.6 L 2.0,2.6' if rear else 'M 2,5.4 L 7,5.4 L 7,-5.4 L 2,-5.4 L 2,-2.6 L -3.2,-2.6 L -3.2,2.6 L 2,2.6', z, k), s.m, th=.046 * k, edge=.034 * k, bev=.012 * k, r=0)
         s.key(-8.0 * k, z, 1.9 * k, 4.65 * k); s.key(-8.0 * k, z, .85 * k, 4.78 * k, 'ember')
-        for y in (8.6, -8.6): stroke('joint', T([(-11.4, y), (-16, y), (-20, y)], z, k), .006 * k, 'deepwrought.dark', .0462 * k, 4, False)
+        for y in (8.6, -8.6): stroke('joint', T([(-10.6, y), (-13, y), (-16, y)], z, k), .006 * k, 'deepwrought.dark', .0462 * k, 4, False)
 
 class Dawnmetal(Fam):
     m = 'dawnmetal'; r = 1.9; crown = 14

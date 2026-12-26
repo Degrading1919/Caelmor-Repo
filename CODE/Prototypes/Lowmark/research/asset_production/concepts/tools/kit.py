@@ -5,9 +5,10 @@ Outlines are written in centimetres with a tiny path language: M x,z  L x,z ... 
 The look is a painted preview (emission through a palette ramp), not a final texture.
 """
 import bpy, bmesh, math, os, json, re
-from mathutils import Vector
+from mathutils import Vector, Matrix
 from mathutils.geometry import intersect_line_line_2d
 sc = None; M = {}; CUR = None; TAU = 2 * math.pi
+DAB = 1.   # brush contrast; large worn plates use less
 
 METALS = {  # shadow, dark, body, light, accent; then grip and haft names
  'copper':      ('#4e2519', '#8f4a2c', '#b8653a', '#eaa878', '#6f9a80', 'rawhide', 'timber'),
@@ -16,7 +17,7 @@ METALS = {  # shadow, dark, body, light, accent; then grip and haft names
  'cinderbrand': ('#0f0e12', '#201e25', '#302e37', '#8b8896', '#7d3a2c', 'bonehide', 'charwood'),
  'stillsilver': ('#4b7484', '#a9c0c6', '#dce6e6', '#ffffff', '#5fb0a0', 'reed', 'stillwillow'),
  'skirl':       ('#232f47', '#465c80', '#6580a8', '#c3d3ea', '#e6dcc2', 'wool', 'stormwood'),
- 'mirewrought': ('#1d1c12', '#383a1e', '#525629', '#a3a56c', '#9a4e2f', 'peathide', 'bogoak'),
+ 'mirewrought': ('#1d1c12', '#383a1e', '#525629', '#c9cb90', '#b85c34', 'peathide', 'bogoak'),
  'ashsteel':    ('#342924', '#6f5e53', '#a08c7c', '#dccdbd', '#e0641e', 'umberleather', 'ventpine'),
  'hollowglass': ('#0b090a', '#1b1719', '#2c2628', '#6b5f62', '#c62f3c', 'charwire', 'glasswood'),
  'deepwrought': ('#2a1c27', '#5b3e50', '#80596f', '#c3a3b6', '#b08a45', 'greyhide', 'deepwrought'),
@@ -33,11 +34,11 @@ RAMPS = {  # grips, woods and small materials: shadow, dark, body, light
  'charwood': ('#0e0b0b', '#231d1c', '#3a3130', '#6f625e'), 'stillwillow': ('#3d4a40', '#75877a', '#a3b3a0', '#d9e2cf'),
  'stormwood': ('#353d47', '#757f88', '#a3abb0', '#dde3e6'), 'bogoak': ('#0f0c0a', '#29211b', '#41352b', '#75644f'),
  'ventpine': ('#2c1712', '#5b3326', '#80503a', '#b98a66'), 'glasswood': ('#0c0809', '#231a1c', '#3a2d30', '#77646a'),
- 'glass': ('#4a0d18', '#8d1c2a', '#c62f3c', '#ffd9cc'), 'glassedge': ('#8d1c2a', '#e05a58', '#ff9a7a', '#ffd9cc'),
+ 'glass': ('#2b070e', '#5c101c', '#8e1c29', '#ee5a4e'), 'glassedge': ('#8d1c2a', '#e05a58', '#ff9a7a', '#ffd9cc'),
  'horn': ('#8a7a58', '#c7b68f', '#e6dcc2', '#fbf7ea'), 'mudstone': ('#3a3029', '#6a594b', '#8d7a68', '#b9a792'),
  'pebble': ('#4c4a48', '#7d7a76', '#a19d97', '#cfcbc4'), 'brass': ('#4c3514', '#86652f', '#b08a45', '#e4c98a'),
  'verdigris': ('#38574a', '#547f69', '#6f9a80', '#a9ccb4'), 'rust': ('#40200f', '#6a3a22', '#8a5a3c', '#b98862'),
- 'bogrust': ('#43200f', '#74381f', '#9a4e2f', '#c98058'), 'brand': ('#2e120d', '#592419', '#7d3a2c', '#a8604f'),
+ 'bogrust': ('#5a2a14', '#94482a', '#b85c34', '#e39a68'), 'brand': ('#2e120d', '#592419', '#7d3a2c', '#a8604f'),
  'riverglass': ('#1f5a52', '#3f8c7f', '#5fb0a0', '#c9efe6'), 'seam': ('#8a3208', '#c44f12', '#e0641e', '#ff9a4a'),
  'ember': ('#7a3a08', '#c96a18', '#e8892c', '#ffd08a'), 'enamel': ('#161c25', '#222b38', '#2f3a4a', '#55657c'),
  'string': ('#6d6250', '#a99b80', '#d1c5aa', '#f3ecdb'), 'innerlight': ('#e9d7a4', '#fff2cc', '#fffaf0', '#ffffff'),
@@ -72,9 +73,11 @@ def paint(name):
     if base == 'ashsteel': p.update(amp=.07, light=.62, scale=9, streak=(1, 1, 1))
     if base in ('iron', 'mirewrought', 'copper'): p.update(scale=13 if base != 'copper' else 11, streak=(1, 1, 1), amp=.08 if base != 'copper' else .15)
     if base == 'deepwrought': p.update(amp=.06, light=.6)
+    if base in ('linen', 'softhide', 'darkhide', 'mannequin'): p.update(amp=.035, scale=7, base=.30, light=.42)
+    if base == 'mirewrought': p.update(edge=.95)
     if base == 'steel': p.update(streak=(9, 1, .8), scale=4, amp=.08)
     if base == 'stormwood': p.update(amp=.07, light=.30, base=.42)
-    if name.startswith('glass') and not wood: p.update(squash=.5, edge=.95, base=.22, amp=.10, scale=6, streak=(1, 1, 3))
+    if name.startswith('glass') and not wood: p.update(squash=.5, edge=.95, base=.14, light=.40, amp=.06, scale=6, streak=(1, 1, 3))
     m = bpy.data.materials.new(name); m.use_nodes = True; T = m.node_tree; N = T.nodes; N.clear(); L = T.links.new
     m.diffuse_color = lin(ramp[2])
     def f(op, a, b=0., c=0.):
@@ -101,7 +104,7 @@ def paint(name):
     dab = N.new('ShaderNodeMapRange'); dab.interpolation_type = 'SMOOTHSTEP'; L(no.outputs[0], dab.inputs[0]); dab.inputs[1].default_value = .36; dab.inputs[2].default_value = .64; dab.inputs[3].default_value = -1; dab.inputs[4].default_value = 1
     att = N.new('ShaderNodeAttribute'); att.attribute_name = 'tone'
     v = f('ADD', p['base'], f('MULTIPLY', form, p['light']))
-    v = f('ADD', v, f('MULTIPLY', dab.outputs[0], p['amp']))
+    v = f('ADD', v, f('MULTIPLY', dab.outputs[0], p['amp'] * DAB))
     v = f('SUBTRACT', v, f('MULTIPLY', f('SUBTRACT', 1., ao.outputs['AO']), p['ao']))
     v = f('ADD', v, f('MULTIPLY', f('MULTIPLY', wear, ao.outputs['AO']), p['edge']))
     v = f('ADD', v, att.outputs['Fac'])
@@ -304,6 +307,12 @@ def cross_lace(x, z, w, h, y, m, r=.32):
 
 def rivet(x, z, y, m, r=.85):
     for s in (-1, 1): loft('rivet', [[((x + r * f * math.cos(a)) / 100, s * (y + h) / 100, (z + r * f * math.sin(a)) / 100) for a in [k * TAU / 8 for k in range(8)]] for f, h in ((1.05, -.2), (1, .15), (.62, .5), (.15, .62))], m, 50)
+
+def fit_z(before, z, kx, kz):
+    """Scale the parts added since `before` about the haft at height z (cm)."""
+    X = Matrix.Translation((0, 0, z / 100)) @ Matrix.Diagonal((kx, kx, kz, 1)) @ Matrix.Translation((0, 0, -z / 100))
+    for o in CUR.objects:
+        if o not in before: o.data.transform(X)
 
 def tri_count(col):
     n = 0

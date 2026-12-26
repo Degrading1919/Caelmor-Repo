@@ -55,7 +55,7 @@ class Sheet:
     def swatches(s, fam, x, y, extra, w=230, h=72, names=None):
         sh, dk, bd, hi, ac = K['METALS'][fam][:5] if fam in K['METALS'] else (*K['RAMPS'][fam], None)
         if fam == 'cinderbrand': dk, bd = '#3b3842', '#25232a'
-        if fam == 'hollowglass': rows = [('Highlight', '#ffd9cc'), ('Glass', '#c62f3c'), ('Black steel', '#1b1719'), ('Shadow', '#4a0d18'), ('Glass edge', '#ff9a7a')]
+        if fam == 'hollowglass': rows = [('Fracture', '#ee5a4e'), ('Glass', '#8e1c29'), ('Black steel', '#2c2628'), ('Shadow', '#0b090a'), ('Glass shade', '#5c101c')]
         else: rows = [('Highlight', hi), ('Primary', bd), ('Secondary', dk), ('Shadow', sh)] + ([('Accent', ac)] if ac else [])
         for j, group in enumerate((rows, extra)):
             for n, c in group:
@@ -65,7 +65,7 @@ class Sheet:
         return x
     def shapes(s, fam, x, y, size=190, gap=235):
         bd, ln = K['METALS'][fam][2], K['METALS'][fam][0]
-        if fam == 'hollowglass': bd = '#c62f3c'
+        if fam == 'hollowglass': bd = '#8e1c29'
         if fam == 'cinderbrand': bd = '#3b3842'
         for n, o in FAM[fam][3]:
             q = Image.new('RGB', (480, 480), '#ffffff'); d = ImageDraw.Draw(q); f = lambda P: [(40 + (a + 4) * 4, 400 - b * 3.6) for a, b in P]

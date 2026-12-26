@@ -8,19 +8,19 @@
   "size_m": [
    0.4905,
    0.092,
-   1.0032
+   1.0172
   ]
  },
  "iron_sword": {
   "metres_per_pixel": 0.001,
   "origin_px": [
-   104.0,
-   831.2
+   108.0,
+   831.1
   ],
   "size_m": [
-   0.178,
-   0.0574,
-   0.9492
+   0.1853,
+   0.0477,
+   0.9491
   ]
  },
  "iron_shield": {
@@ -38,12 +38,12 @@
  "steel_greatsword": {
   "metres_per_pixel": 0.001,
   "origin_px": [
-   187.2,
+   186.5,
    1292.0
   ],
   "size_m": [
-   0.3503,
-   0.05,
+   0.349,
+   0.0656,
    1.55
   ]
  },
@@ -170,13 +170,13 @@
  "deepwrought_battleaxe": {
   "metres_per_pixel": 0.001,
   "origin_px": [
-   262.0,
-   852.0
+   282.0,
+   897.0
   ],
   "size_m": [
-   0.368,
+   0.388,
    0.098,
-   1.11
+   1.155
   ]
  },
  "dawnmetal_battleaxe": {
@@ -189,6 +189,1290 @@
    0.4767,
    0.0411,
    1.1807
+  ]
+ },
+ "iron_hatchet": {
+  "metres_per_pixel": 0.001,
+  "origin_px": [
+   148.8,
+   472.7
+  ],
+  "size_m": [
+   0.1772,
+   0.051,
+   0.6007
+  ]
+ },
+ "iron_dagger": {
+  "metres_per_pixel": 0.001,
+  "origin_px": [
+   74.0,
+   371.3
+  ],
+  "size_m": [
+   0.1197,
+   0.0399,
+   0.4493
+  ]
+ },
+ "iron_curved_sword": {
+  "metres_per_pixel": 0.001,
+  "origin_px": [
+   88.0,
+   816.3
+  ],
+  "size_m": [
+   0.1467,
+   0.0477,
+   0.9343
+  ]
+ },
+ "iron_mace": {
+  "metres_per_pixel": 0.001,
+  "origin_px": [
+   94.0,
+   672.0
+  ],
+  "size_m": [
+   0.164,
+   0.164,
+   0.85
+  ]
+ },
+ "iron_warhammer": {
+  "metres_per_pixel": 0.001,
+  "origin_px": [
+   232.0,
+   726.2
+  ],
+  "size_m": [
+   0.45,
+   0.1504,
+   0.9843
+  ]
+ },
+ "iron_pickaxe": {
+  "metres_per_pixel": 0.001,
+  "origin_px": [
+   282.0,
+   594.5
+  ],
+  "size_m": [
+   0.53,
+   0.052,
+   0.8025
+  ]
+ },
+ "iron_greatsword": {
+  "metres_per_pixel": 0.001,
+  "origin_px": [
+   187.0,
+   1292.0
+  ],
+  "size_m": [
+   0.3378,
+   0.0676,
+   1.55
+  ]
+ },
+ "iron_spear": {
+  "metres_per_pixel": 0.001,
+  "origin_px": [
+   75.4,
+   1111.4
+  ],
+  "size_m": [
+   0.1238,
+   0.0566,
+   1.9994
+  ]
+ },
+ "iron_polearm": {
+  "metres_per_pixel": 0.001,
+  "origin_px": [
+   140.6,
+   1220.6
+  ],
+  "size_m": [
+   0.2052,
+   0.0566,
+   2.0886
+  ]
+ },
+ "copper_hatchet": {
+  "metres_per_pixel": 0.001,
+  "origin_px": [
+   150.1,
+   474.3
+  ],
+  "size_m": [
+   0.1714,
+   0.0521,
+   0.6023
+  ]
+ },
+ "copper_dagger": {
+  "metres_per_pixel": 0.001,
+  "origin_px": [
+   75.0,
+   366.1
+  ],
+  "size_m": [
+   0.1257,
+   0.0393,
+   0.4441
+  ]
+ },
+ "copper_sword": {
+  "metres_per_pixel": 0.001,
+  "origin_px": [
+   109.6,
+   817.2
+  ],
+  "size_m": [
+   0.1946,
+   0.0536,
+   0.9352
+  ]
+ },
+ "copper_curved_sword": {
+  "metres_per_pixel": 0.001,
+  "origin_px": [
+   89.2,
+   832.0
+  ],
+  "size_m": [
+   0.1541,
+   0.0482,
+   0.95
+  ]
+ },
+ "copper_mace": {
+  "metres_per_pixel": 0.001,
+  "origin_px": [
+   92.2,
+   663.0
+  ],
+  "size_m": [
+   0.1533,
+   0.1548,
+   0.841
+  ]
+ },
+ "copper_warhammer": {
+  "metres_per_pixel": 0.001,
+  "origin_px": [
+   232.0,
+   747.5
+  ],
+  "size_m": [
+   0.45,
+   0.1354,
+   1.0055
+  ]
+ },
+ "copper_pickaxe": {
+  "metres_per_pixel": 0.001,
+  "origin_px": [
+   259.1,
+   607.0
+  ],
+  "size_m": [
+   0.4862,
+   0.0521,
+   0.815
+  ]
+ },
+ "copper_greatsword": {
+  "metres_per_pixel": 0.001,
+  "origin_px": [
+   189.9,
+   1269.6
+  ],
+  "size_m": [
+   0.3547,
+   0.0777,
+   1.5276
+  ]
+ },
+ "copper_spear": {
+  "metres_per_pixel": 0.001,
+  "origin_px": [
+   75.5,
+   1105.2
+  ],
+  "size_m": [
+   0.1283,
+   0.0586,
+   1.9932
+  ]
+ },
+ "copper_polearm": {
+  "metres_per_pixel": 0.001,
+  "origin_px": [
+   144.0,
+   1232.0
+  ],
+  "size_m": [
+   0.2447,
+   0.0586,
+   2.1
+  ]
+ },
+ "steel_hatchet": {
+  "metres_per_pixel": 0.001,
+  "origin_px": [
+   144.2,
+   490.1
+  ],
+  "size_m": [
+   0.1702,
+   0.0614,
+   0.6181
+  ]
+ },
+ "steel_dagger": {
+  "metres_per_pixel": 0.001,
+  "origin_px": [
+   73.6,
+   372.0
+  ],
+  "size_m": [
+   0.1233,
+   0.0351,
+   0.45
+  ]
+ },
+ "steel_sword": {
+  "metres_per_pixel": 0.001,
+  "origin_px": [
+   107.6,
+   832.0
+  ],
+  "size_m": [
+   0.1912,
+   0.046,
+   0.95
+  ]
+ },
+ "steel_curved_sword": {
+  "metres_per_pixel": 0.001,
+  "origin_px": [
+   87.7,
+   832.3
+  ],
+  "size_m": [
+   0.1513,
+   0.0416,
+   0.9503
+  ]
+ },
+ "steel_mace": {
+  "metres_per_pixel": 0.001,
+  "origin_px": [
+   80.8,
+   692.0
+  ],
+  "size_m": [
+   0.1376,
+   0.156,
+   0.87
+  ]
+ },
+ "steel_warhammer": {
+  "metres_per_pixel": 0.001,
+  "origin_px": [
+   236.0,
+   723.4
+  ],
+  "size_m": [
+   0.454,
+   0.12,
+   0.9814
+  ]
+ },
+ "steel_pickaxe": {
+  "metres_per_pixel": 0.001,
+  "origin_px": [
+   282.5,
+   591.5
+  ],
+  "size_m": [
+   0.541,
+   0.0614,
+   0.7995
+  ]
+ },
+ "steel_spear": {
+  "metres_per_pixel": 0.001,
+  "origin_px": [
+   64.0,
+   1112.0
+  ],
+  "size_m": [
+   0.104,
+   0.054,
+   2.0
+  ]
+ },
+ "steel_polearm": {
+  "metres_per_pixel": 0.001,
+  "origin_px": [
+   205.5,
+   1232.0
+  ],
+  "size_m": [
+   0.3638,
+   0.0614,
+   2.1
+  ]
+ },
+ "cinderbrand_hatchet": {
+  "metres_per_pixel": 0.001,
+  "origin_px": [
+   134.9,
+   495.6
+  ],
+  "size_m": [
+   0.1621,
+   0.0392,
+   0.6218
+  ]
+ },
+ "cinderbrand_dagger": {
+  "metres_per_pixel": 0.001,
+  "origin_px": [
+   72.2,
+   371.6
+  ],
+  "size_m": [
+   0.1204,
+   0.0374,
+   0.4483
+  ]
+ },
+ "cinderbrand_sword": {
+  "metres_per_pixel": 0.001,
+  "origin_px": [
+   104.0,
+   832.0
+  ],
+  "size_m": [
+   0.184,
+   0.052,
+   0.9481
+  ]
+ },
+ "cinderbrand_curved_sword": {
+  "metres_per_pixel": 0.001,
+  "origin_px": [
+   103.4,
+   827.9
+  ],
+  "size_m": [
+   0.1795,
+   0.0468,
+   0.944
+  ]
+ },
+ "cinderbrand_mace": {
+  "metres_per_pixel": 0.001,
+  "origin_px": [
+   109.4,
+   672.0
+  ],
+  "size_m": [
+   0.1947,
+   0.1947,
+   0.8468
+  ]
+ },
+ "cinderbrand_warhammer": {
+  "metres_per_pixel": 0.001,
+  "origin_px": [
+   233.2,
+   718.0
+  ],
+  "size_m": [
+   0.4529,
+   0.1258,
+   0.9721
+  ]
+ },
+ "cinderbrand_pickaxe": {
+  "metres_per_pixel": 0.001,
+  "origin_px": [
+   272.8,
+   587.8
+  ],
+  "size_m": [
+   0.4835,
+   0.0488,
+   0.789
+  ]
+ },
+ "cinderbrand_greatsword": {
+  "metres_per_pixel": 0.001,
+  "origin_px": [
+   177.6,
+   1292.0
+  ],
+  "size_m": [
+   0.3312,
+   0.0754,
+   1.5484
+  ]
+ },
+ "cinderbrand_spear": {
+  "metres_per_pixel": 0.001,
+  "origin_px": [
+   90.0,
+   1112.0
+  ],
+  "size_m": [
+   0.156,
+   0.054,
+   1.9946
+  ]
+ },
+ "cinderbrand_polearm": {
+  "metres_per_pixel": 0.001,
+  "origin_px": [
+   190.2,
+   1229.0
+  ],
+  "size_m": [
+   0.3498,
+   0.054,
+   2.0916
+  ]
+ },
+ "stillsilver_hatchet": {
+  "metres_per_pixel": 0.001,
+  "origin_px": [
+   159.6,
+   528.6
+  ],
+  "size_m": [
+   0.1806,
+   0.0599,
+   0.6562
+  ]
+ },
+ "stillsilver_dagger": {
+  "metres_per_pixel": 0.001,
+  "origin_px": [
+   84.4,
+   372.4
+  ],
+  "size_m": [
+   0.1348,
+   0.046,
+   0.4501
+  ]
+ },
+ "stillsilver_sword": {
+  "metres_per_pixel": 0.001,
+  "origin_px": [
+   123.4,
+   832.3
+  ],
+  "size_m": [
+   0.2072,
+   0.0638,
+   0.9498
+  ]
+ },
+ "stillsilver_curved_sword": {
+  "metres_per_pixel": 0.001,
+  "origin_px": [
+   100.8,
+   832.1
+  ],
+  "size_m": [
+   0.1654,
+   0.0575,
+   0.9496
+  ]
+ },
+ "stillsilver_mace": {
+  "metres_per_pixel": 0.001,
+  "origin_px": [
+   86.0,
+   718.0
+  ],
+  "size_m": [
+   0.148,
+   0.1385,
+   0.8952
+  ]
+ },
+ "stillsilver_warhammer": {
+  "metres_per_pixel": 0.001,
+  "origin_px": [
+   236.0,
+   733.0
+  ],
+  "size_m": [
+   0.4638,
+   0.1162,
+   0.99
+  ]
+ },
+ "stillsilver_pickaxe": {
+  "metres_per_pixel": 0.001,
+  "origin_px": [
+   282.6,
+   606.0
+  ],
+  "size_m": [
+   0.5208,
+   0.0819,
+   0.8102
+  ]
+ },
+ "stillsilver_greatsword": {
+  "metres_per_pixel": 0.001,
+  "origin_px": [
+   212.8,
+   1292.2
+  ],
+  "size_m": [
+   0.3732,
+   0.0926,
+   1.5499
+  ]
+ },
+ "stillsilver_spear": {
+  "metres_per_pixel": 0.001,
+  "origin_px": [
+   88.8,
+   1112.6
+  ],
+  "size_m": [
+   0.1395,
+   0.0539,
+   1.9982
+  ]
+ },
+ "stillsilver_polearm": {
+  "metres_per_pixel": 0.001,
+  "origin_px": [
+   150.8,
+   1232.2
+  ],
+  "size_m": [
+   0.2824,
+   0.0539,
+   2.0978
+  ]
+ },
+ "skirl_hatchet": {
+  "metres_per_pixel": 0.001,
+  "origin_px": [
+   149.2,
+   542.5
+  ],
+  "size_m": [
+   0.1932,
+   0.05,
+   0.6707
+  ]
+ },
+ "skirl_dagger": {
+  "metres_per_pixel": 0.001,
+  "origin_px": [
+   69.5,
+   371.6
+  ],
+  "size_m": [
+   0.1313,
+   0.0443,
+   0.4498
+  ]
+ },
+ "skirl_sword": {
+  "metres_per_pixel": 0.001,
+  "origin_px": [
+   100.8,
+   832.0
+  ],
+  "size_m": [
+   0.2026,
+   0.0615,
+   0.9503
+  ]
+ },
+ "skirl_curved_sword": {
+  "metres_per_pixel": 0.001,
+  "origin_px": [
+   82.4,
+   832.0
+  ],
+  "size_m": [
+   0.1826,
+   0.0554,
+   0.9503
+  ]
+ },
+ "skirl_mace": {
+  "metres_per_pixel": 0.001,
+  "origin_px": [
+   110.0,
+   722.0
+  ],
+  "size_m": [
+   0.1517,
+   0.1707,
+   0.9004
+  ]
+ },
+ "skirl_pickaxe": {
+  "metres_per_pixel": 0.001,
+  "origin_px": [
+   292.5,
+   617.6
+  ],
+  "size_m": [
+   0.5411,
+   0.0554,
+   0.8261
+  ]
+ },
+ "skirl_greatsword": {
+  "metres_per_pixel": 0.001,
+  "origin_px": [
+   173.4,
+   1292.0
+  ],
+  "size_m": [
+   0.3683,
+   0.0892,
+   1.5502
+  ]
+ },
+ "skirl_spear": {
+  "metres_per_pixel": 0.001,
+  "origin_px": [
+   102.6,
+   1112.0
+  ],
+  "size_m": [
+   0.2012,
+   0.0632,
+   2.0005
+  ]
+ },
+ "skirl_polearm": {
+  "metres_per_pixel": 0.001,
+  "origin_px": [
+   112.6,
+   1232.0
+  ],
+  "size_m": [
+   0.3184,
+   0.0632,
+   2.1005
+  ]
+ },
+ "mirewrought_hatchet": {
+  "metres_per_pixel": 0.001,
+  "origin_px": [
+   153.7,
+   445.8
+  ],
+  "size_m": [
+   0.182,
+   0.0415,
+   0.5683
+  ]
+ },
+ "mirewrought_dagger": {
+  "metres_per_pixel": 0.001,
+  "origin_px": [
+   74.0,
+   370.8
+  ],
+  "size_m": [
+   0.124,
+   0.0521,
+   0.4449
+  ]
+ },
+ "mirewrought_sword": {
+  "metres_per_pixel": 0.001,
+  "origin_px": [
+   108.0,
+   832.0
+  ],
+  "size_m": [
+   0.192,
+   0.0622,
+   0.9441
+  ]
+ },
+ "mirewrought_curved_sword": {
+  "metres_per_pixel": 0.001,
+  "origin_px": [
+   99.9,
+   823.3
+  ],
+  "size_m": [
+   0.1639,
+   0.0622,
+   0.9354
+  ]
+ },
+ "mirewrought_mace": {
+  "metres_per_pixel": 0.001,
+  "origin_px": [
+   86.0,
+   658.0
+  ],
+  "size_m": [
+   0.148,
+   0.148,
+   0.8262
+  ]
+ },
+ "mirewrought_warhammer": {
+  "metres_per_pixel": 0.001,
+  "origin_px": [
+   237.0,
+   718.6
+  ],
+  "size_m": [
+   0.441,
+   0.138,
+   0.9616
+  ]
+ },
+ "mirewrought_pickaxe": {
+  "metres_per_pixel": 0.001,
+  "origin_px": [
+   242.0,
+   590.0
+  ],
+  "size_m": [
+   0.45,
+   0.096,
+   0.776
+  ]
+ },
+ "mirewrought_greatsword": {
+  "metres_per_pixel": 0.001,
+  "origin_px": [
+   187.0,
+   1292.0
+  ],
+  "size_m": [
+   0.35,
+   0.0756,
+   1.5452
+  ]
+ },
+ "mirewrought_spear": {
+  "metres_per_pixel": 0.001,
+  "origin_px": [
+   89.2,
+   1112.0
+  ],
+  "size_m": [
+   0.1544,
+   0.0747,
+   1.988
+  ]
+ },
+ "mirewrought_polearm": {
+  "metres_per_pixel": 0.001,
+  "origin_px": [
+   181.2,
+   1225.6
+  ],
+  "size_m": [
+   0.2415,
+   0.0747,
+   2.0816
+  ]
+ },
+ "ashsteel_hatchet": {
+  "metres_per_pixel": 0.001,
+  "origin_px": [
+   174.4,
+   512.4
+  ],
+  "size_m": [
+   0.196,
+   0.0388,
+   0.6404
+  ]
+ },
+ "ashsteel_dagger": {
+  "metres_per_pixel": 0.001,
+  "origin_px": [
+   74.0,
+   372.0
+  ],
+  "size_m": [
+   0.1178,
+   0.0351,
+   0.45
+  ]
+ },
+ "ashsteel_sword": {
+  "metres_per_pixel": 0.001,
+  "origin_px": [
+   108.0,
+   832.0
+  ],
+  "size_m": [
+   0.1824,
+   0.048,
+   0.95
+  ]
+ },
+ "ashsteel_curved_sword": {
+  "metres_per_pixel": 0.001,
+  "origin_px": [
+   110.6,
+   832.0
+  ],
+  "size_m": [
+   0.167,
+   0.0432,
+   0.95
+  ]
+ },
+ "ashsteel_mace": {
+  "metres_per_pixel": 0.001,
+  "origin_px": [
+   84.0,
+   685.8
+  ],
+  "size_m": [
+   0.144,
+   0.1238,
+   0.8638
+  ]
+ },
+ "ashsteel_warhammer": {
+  "metres_per_pixel": 0.001,
+  "origin_px": [
+   246.0,
+   747.0
+  ],
+  "size_m": [
+   0.464,
+   0.1158,
+   1.005
+  ]
+ },
+ "ashsteel_pickaxe": {
+  "metres_per_pixel": 0.001,
+  "origin_px": [
+   282.0,
+   606.4
+  ],
+  "size_m": [
+   0.51,
+   0.064,
+   0.8144
+  ]
+ },
+ "ashsteel_greatsword": {
+  "metres_per_pixel": 0.001,
+  "origin_px": [
+   187.0,
+   1292.0
+  ],
+  "size_m": [
+   0.3325,
+   0.0696,
+   1.55
+  ]
+ },
+ "ashsteel_spear": {
+  "metres_per_pixel": 0.001,
+  "origin_px": [
+   90.0,
+   1112.0
+  ],
+  "size_m": [
+   0.13,
+   0.054,
+   2.0
+  ]
+ },
+ "ashsteel_polearm": {
+  "metres_per_pixel": 0.001,
+  "origin_px": [
+   203.4,
+   1232.0
+  ],
+  "size_m": [
+   0.264,
+   0.054,
+   2.1
+  ]
+ },
+ "hollowglass_hatchet": {
+  "metres_per_pixel": 0.001,
+  "origin_px": [
+   165.4,
+   534.8
+  ],
+  "size_m": [
+   0.1744,
+   0.0358,
+   0.6637
+  ]
+ },
+ "hollowglass_dagger": {
+  "metres_per_pixel": 0.001,
+  "origin_px": [
+   70.0,
+   372.0
+  ],
+  "size_m": [
+   0.1097,
+   0.0351,
+   0.4507
+  ]
+ },
+ "hollowglass_sword": {
+  "metres_per_pixel": 0.001,
+  "origin_px": [
+   101.9,
+   832.0
+  ],
+  "size_m": [
+   0.1701,
+   0.044,
+   0.951
+  ]
+ },
+ "hollowglass_curved_sword": {
+  "metres_per_pixel": 0.001,
+  "origin_px": [
+   83.2,
+   832.0
+  ],
+  "size_m": [
+   0.1392,
+   0.0396,
+   0.951
+  ]
+ },
+ "hollowglass_mace": {
+  "metres_per_pixel": 0.001,
+  "origin_px": [
+   100.0,
+   722.0
+  ],
+  "size_m": [
+   0.1584,
+   0.1381,
+   0.9016
+  ]
+ },
+ "hollowglass_warhammer": {
+  "metres_per_pixel": 0.001,
+  "origin_px": [
+   250.0,
+   772.0
+  ],
+  "size_m": [
+   0.478,
+   0.12,
+   1.032
+  ]
+ },
+ "hollowglass_pickaxe": {
+  "metres_per_pixel": 0.001,
+  "origin_px": [
+   292.0,
+   625.0
+  ],
+  "size_m": [
+   0.505,
+   0.056,
+   0.8344
+  ]
+ },
+ "hollowglass_greatsword": {
+  "metres_per_pixel": 0.001,
+  "origin_px": [
+   176.1,
+   1292.0
+  ],
+  "size_m": [
+   0.3106,
+   0.0638,
+   1.5508
+  ]
+ },
+ "hollowglass_spear": {
+  "metres_per_pixel": 0.001,
+  "origin_px": [
+   79.6,
+   1112.0
+  ],
+  "size_m": [
+   0.1274,
+   0.05,
+   2.0017
+  ]
+ },
+ "hollowglass_polearm": {
+  "metres_per_pixel": 0.001,
+  "origin_px": [
+   144.0,
+   1232.0
+  ],
+  "size_m": [
+   0.264,
+   0.05,
+   2.1017
+  ]
+ },
+ "deepwrought_hatchet": {
+  "metres_per_pixel": 0.001,
+  "origin_px": [
+   163.2,
+   518.0
+  ],
+  "size_m": [
+   0.1904,
+   0.0559,
+   0.646
+  ]
+ },
+ "deepwrought_dagger": {
+  "metres_per_pixel": 0.001,
+  "origin_px": [
+   74.0,
+   372.0
+  ],
+  "size_m": [
+   0.124,
+   0.0443,
+   0.45
+  ]
+ },
+ "deepwrought_sword": {
+  "metres_per_pixel": 0.001,
+  "origin_px": [
+   108.0,
+   832.0
+  ],
+  "size_m": [
+   0.192,
+   0.054,
+   0.95
+  ]
+ },
+ "deepwrought_curved_sword": {
+  "metres_per_pixel": 0.001,
+  "origin_px": [
+   88.0,
+   832.0
+  ],
+  "size_m": [
+   0.152,
+   0.0528,
+   0.95
+  ]
+ },
+ "deepwrought_mace": {
+  "metres_per_pixel": 0.001,
+  "origin_px": [
+   96.0,
+   662.0
+  ],
+  "size_m": [
+   0.168,
+   0.1634,
+   0.84
+  ]
+ },
+ "deepwrought_warhammer": {
+  "metres_per_pixel": 0.001,
+  "origin_px": [
+   242.0,
+   739.0
+  ],
+  "size_m": [
+   0.464,
+   0.162,
+   0.997
+  ]
+ },
+ "deepwrought_pickaxe": {
+  "metres_per_pixel": 0.001,
+  "origin_px": [
+   272.0,
+   602.0
+  ],
+  "size_m": [
+   0.52,
+   0.0954,
+   0.81
+  ]
+ },
+ "deepwrought_greatsword": {
+  "metres_per_pixel": 0.001,
+  "origin_px": [
+   187.0,
+   1292.0
+  ],
+  "size_m": [
+   0.35,
+   0.0783,
+   1.55
+  ]
+ },
+ "deepwrought_spear": {
+  "metres_per_pixel": 0.001,
+  "origin_px": [
+   87.4,
+   1112.0
+  ],
+  "size_m": [
+   0.1508,
+   0.0611,
+   2.0
+  ]
+ },
+ "deepwrought_polearm": {
+  "metres_per_pixel": 0.001,
+  "origin_px": [
+   137.4,
+   1232.0
+  ],
+  "size_m": [
+   0.2508,
+   0.0649,
+   2.1
+  ]
+ },
+ "dawnmetal_hatchet": {
+  "metres_per_pixel": 0.001,
+  "origin_px": [
+   178.2,
+   532.7
+  ],
+  "size_m": [
+   0.1889,
+   0.0403,
+   0.6607
+  ]
+ },
+ "dawnmetal_dagger": {
+  "metres_per_pixel": 0.001,
+  "origin_px": [
+   74.6,
+   372.0
+  ],
+  "size_m": [
+   0.1252,
+   0.0365,
+   0.45
+  ]
+ },
+ "dawnmetal_sword": {
+  "metres_per_pixel": 0.001,
+  "origin_px": [
+   108.6,
+   832.0
+  ],
+  "size_m": [
+   0.1932,
+   0.0399,
+   0.95
+  ]
+ },
+ "dawnmetal_curved_sword": {
+  "metres_per_pixel": 0.001,
+  "origin_px": [
+   88.6,
+   832.6
+  ],
+  "size_m": [
+   0.1792,
+   0.0365,
+   0.9506
+  ]
+ },
+ "dawnmetal_mace": {
+  "metres_per_pixel": 0.001,
+  "origin_px": [
+   78.0,
+   692.0
+  ],
+  "size_m": [
+   0.132,
+   0.1418,
+   0.87
+  ]
+ },
+ "dawnmetal_warhammer": {
+  "metres_per_pixel": 0.001,
+  "origin_px": [
+   232.0,
+   756.0
+  ],
+  "size_m": [
+   0.466,
+   0.116,
+   1.014
+  ]
+ },
+ "dawnmetal_pickaxe": {
+  "metres_per_pixel": 0.001,
+  "origin_px": [
+   282.5,
+   612.0
+  ],
+  "size_m": [
+   0.5409,
+   0.0539,
+   0.82
+  ]
+ },
+ "dawnmetal_greatsword": {
+  "metres_per_pixel": 0.001,
+  "origin_px": [
+   187.5,
+   1292.0
+  ],
+  "size_m": [
+   0.351,
+   0.057,
+   1.55
+  ]
+ },
+ "dawnmetal_spear": {
+  "metres_per_pixel": 0.001,
+  "origin_px": [
+   60.1,
+   1112.0
+  ],
+  "size_m": [
+   0.0963,
+   0.0368,
+   2.0
+  ]
+ },
+ "dawnmetal_polearm": {
+  "metres_per_pixel": 0.001,
+  "origin_px": [
+   149.7,
+   1232.8
+  ],
+  "size_m": [
+   0.336,
+   0.0386,
+   2.1008
   ]
  }
 }
