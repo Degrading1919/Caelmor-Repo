@@ -8,7 +8,7 @@ Texturing can start on torso, legs and hands. Hold the feet and head until the i
 If all five pieces will share one texture layout, wait for the feet and head before fixing that layout.
 
 Evidence: [steel_geometry_recheck.jpg](steel_geometry_recheck.jpg). Top row: my clay renders. Middle: heels in run, walk and run, toes standing,
-helmet alone. Bottom: hips in a two-handed swing (close, then far), crouch from the front and behind, casting (close, then far).
+helmet alone. Bottom: hips in a two-handed swing (close, then far), hips from behind in walk and run, casting (close, then far).
 I checked the must-fix list on my own renders first, then ran the movement test and took close views, then read the modeler's notes.
 Far views show the figure about 170 pixels tall, roughly its size at the default game camera. They are not the game camera itself.
 
