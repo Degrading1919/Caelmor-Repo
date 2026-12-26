@@ -42,26 +42,30 @@ def leather(p, stops=BELT, stitch=True, sheen=.50, edge=1.):
 
 # ---- Stillwater Serpent: hide, belly, reed. Colors are the approved standard's: #2c5f60 main, #1e4346 second, #b9c9a8 belly, #0d2225 shadow, #7db0aa highlight.
 SERPENT = ('#0d2225', '#1e4346', '#2c5f60', '#52898a', '#8fc0b9'); BELLY = ('#2f3b30', '#74866a', '#b2c2a1', '#d3dfc6', '#eef4e4'); REED = ('#231a10', '#544127', '#877044', '#bba677', '#e6d8b0'); BOOT = ('#0a0e0f', '#192021', '#2b3535', '#56625f', '#939f9a'); LINING = ('#06080a', '#0e1316', '#1a2327', '#34424a', '#5a6a70')
-def scales(p, size, long=1.25, flow=(0, .45, -1.)):
-    """Skin scales as a living animal has them: rounded, uneven in size, each lapping the one below, and fading out in places. Cut from a solid pattern, so there is no seam and no two rows line up.
-    Returns the light on each scale's lower lip, the shadow it drops on the next one, a tone of its own, and where scales show at all."""
-    s = np.broadcast_to(np.asarray(size, F), len(p.i)); f = np.array(flow, F); f /= np.linalg.norm(f); q = p.P / s[:, None]; q = q + .22 * np.stack([noise(q * .6, 51 + k) for k in range(3)], 1); i = np.floor(q).astype(np.int32); n = len(q)
-    top = np.full(n, 99., F); e1 = np.full(n, 1., F); rnd = np.zeros(n, F); C = []
-    for o in np.ndindex(3, 3, 3):
-        c = i + np.array(o) - 1; h = c.astype(np.uint32); h = h[:, 0] * np.uint32(73856093) ^ h[:, 1] * np.uint32(19349663) ^ h[:, 2] * np.uint32(83492791) ^ np.uint32(9001); h = (h ^ (h >> 15)) * np.uint32(2246822519); h ^= h >> 13
-        j = np.stack([h & 1023, h >> 10 & 1023, h >> 20 & 1023], 1).astype(F) / 1023 - .5; w = q - (c + .5 + .62 * j); g = w @ f; side = np.sqrt(((w * w).sum(1) - g * g).clip(0)); own = (h % 997) / 997.; e = np.hypot(side, g / long) / (.74 + .26 * own); C.append((e, g)); m = (e < 1) & ((top > 90) | (g > top)); top = np.where(m, g, top); e1 = np.where(m, e, e1); rnd = np.where(m, own, rnd)
-    cast = np.zeros(n, F)      # a scale higher up on the body lies on top; just past its lip the next one is in shadow
-    for e, g in C: cast = np.maximum(cast, step(1.32, 1., e) * (e >= 1) * step(.1, .6, g))
-    show = step(-.50, .35, noise(p.P / .085, 57)); lip = step(.62, .95, e1) * step(-.1, .5, top); return lip, cast * (1 - lip), rnd - .5, .30 + .70 * show
+def rows(f, c, size, grade=0., reach=.2, wander=.10):
+    """Turn metres along the flow (f) and across it (c) into scale units, so that scales get smaller along the flow. grade: how much smaller they are after `reach` metres."""
+    k = grade / reach; g = (1 - k * np.clip(f, -reach, reach * 1.6)).clip(.35, 1.6); F_ = np.where(k > 0, -np.log(g) / max(k, 1e-6), f) / size; C_ = c / (size * g); q = P3(F_ * .35, C_ * .35, 3.3)
+    return F_ + wander * noise(q, 51), C_ + wander * noise(q, 52)
+def scales(fc, seed=0, turns=None):
+    """Large scales in flowing rows: every scale points down the flow, laps the row below it, and differs a little in size and place. turns: number of scales round a closed limb, so the rows meet.
+    Returns the light on each scale's lower lip, the shadow it drops on the next row, a tone of its own, and the place from root 0 to lip 1."""
+    f, c = fc; n = len(f); i0 = np.floor(f); lip = np.zeros(n, F); cast = np.zeros(n, F); own = np.zeros(n, F); along = np.zeros(n, F); done = np.zeros(n, bool)
+    for di in (-1, 0, 1):      # the row nearer the root lies on top
+        r = i0 + di; odd = .5 * (r % 2); j0 = np.floor(c - odd)
+        for dj in (-1, 0, 1):
+            j = j0 + dj; w = j % turns if turns else j; h = lambda m: noise(P3(r * 1.37 + .31, w * 1.71 + .17, m + seed), 77)
+            big = 1 + .16 * h(1.5); x = (c - odd - j - .5 - .10 * h(2.5)) / big; y = (f - r - .08 * h(3.5)) / (1.42 * big); half = .60 * np.sqrt((1 - np.clip((y - .42) / .58, 0, 1) ** 2.2).clip(0)) * step(-.35, .25, y); e = np.where(y < 1, np.abs(x) - half, np.hypot(x, (y - 1) * 1.2)); inside = (e < 0) & (y > -.3) & (y < 1)
+            edge = np.minimum(-e, (1 - y) * .9); new = inside & ~done; lip = np.where(new, step(.17, .03, edge) * step(.35, .75, y), lip); own = np.where(new, h(4.5), own); along = np.where(new, y.clip(0, 1), along); done |= new
+            cast = np.maximum(cast, ~inside * ~new * step(.20, .0, np.maximum(e, 0)) * step(.45, .8, y) * step(1.25, 1.0, y) * ~done)
+    return lip, cast, own, along
 
 
-def serpent(p, size=.026, base=0., grad=.17, rim=0., sheen=None, lift=1.):
-    """Serpent hide: a quiet teal form first, soft uneven scales inside it, one long wet highlight (sheen: 0..1 mask), and an optional soft teal edge. Hide, so no metal and no center ridge."""
-    big = noise(p.P / .10, 3) + .4 * noise(p.P / .04, 4); lip, cast, own, show = scales(p, size); k = lift * show
-    v = .52 + base + grad * (.45 - p.t) + .13 * p.N[:, 2] + .035 * big + k * (.070 * lip - .100 * cast + .045 * own); v += rim * p.fade * (.16 * gauss(p.d, .0022) + .05 * step(.010, .003, p.d))
-    r = .52 + .05 * big + .12 * k * cast - .04 * k * lip + .15 * (1 - p.al)
-    if sheen is not None: v += .15 * sheen; r -= .07 * sheen
-    return v - shade(p, .42, .28), SERPENT, r.clip(.44, .9), np.zeros(len(v), F)
+def serpent(p, fc=None, show=0., base=0., grad=.17, streak=None, lift=1., seed=0, turns=None):
+    """Serpent hide: a quiet teal form first. Scales only where show (0..1) asks for them, in rows given by fc = rows(...). streak: 0..1 mask of one long soft highlight, painted rather than shiny. Hide, so no metal and no center ridge."""
+    big = noise(p.P / .10, 3) + .4 * noise(p.P / .04, 4); v = .52 + base + grad * (.45 - p.t) + .13 * p.N[:, 2] + .030 * big; r = .62 + .04 * big + .12 * (1 - p.al)
+    if fc is not None: lip, cast, own, along = scales(fc, seed, turns); k = lift * show; v += k * (.085 * lip - .130 * cast + .040 * own + .060 * (along - .5)); r += k * (.08 * cast - .04 * lip)
+    if streak is not None: v += .25 * streak; r -= .03 * streak
+    return v - shade(p, .42, .28), SERPENT, r.clip(.55, .9), np.zeros(len(v), F)
 
 
 def belly(p, along, base=0., seg=.017):
@@ -70,7 +74,8 @@ def belly(p, along, base=0., seg=.017):
     return v - shade(p, .34, .22), BELLY, .58 + .12 * step(.8, 1., f), np.zeros(len(v), F)
 
 
-def reed(p, along, across, half, band=.011):
-    """Plain diagonal weave of split reed: broad flat strands that turn at the middle, a darker gap between them, a bound edge."""
-    a = (along + np.abs(across) * .9) / band; r0 = np.floor(a); f = np.abs(a - r0 - .5) * 2; rnd = noise(P3(r0 * .73, np.sign(across) * 3.1, p.k), 71); e = np.abs(across) / half; v = .52 + .13 * p.N[:, 2] + .10 * rnd + .09 * (1 - f ** 2) - .20 * step(.68, 1., f) - .10 * gauss(across, .0011) + .10 * gauss(e - .93, .10) + .03 * noise(P3(a * 5, across / .004, p.k), 72)
-    return v - shade(p, .36, .22), REED, np.full(len(v), .72, F), np.zeros(len(v), F)
+def reed(p, along, across, half, strand=.0105):
+    """Flat diagonal weave: two sets of straight split-reed strands passing over and under each other, between two thin bound edges. Flat light, so it never turns into rope."""
+    e = np.abs(across) / half; a, b = (along + across) / strand, (along - across) / strand; i, j = np.floor(a), np.floor(b); over = (i + j) % 2 < 1; d = np.where(over, np.abs(a - i - .5), np.abs(b - j - .5)) * 2; rnd = np.where(over, noise(P3(i * .73, i * 0, 1.5), 71), noise(P3(j * .73, j * 0, 7.5), 71))
+    v = .47 + .05 * p.N[:, 2] + .06 * rnd + .09 * over - .24 * step(.62, 1., d); bound = step(.62, .74, e); v = v * (1 - bound) + (.68 + .05 * p.N[:, 2]) * bound - .16 * gauss(e - .62, .07)
+    return v - shade(p, .30, .18), REED, np.full(len(v), .80, F), np.zeros(len(v), F)

@@ -4,16 +4,21 @@ METHOD2 painting for the benchmark sets. 26 December 2026. **Steel, all five pie
 
 Pictures: [man](../review/steel_r3_male.jpg) and [woman](../review/steel_r3_female.jpg) (paint only, Landing, storm, close views; made with the reviewer's `lit.mjs`, reflection without sun), [casting at 3.84 s and 2.4 s](../review/steel_r3_cast.jpg) (man above, woman below), [the final body armor in motion](../review/steel_r4_motion.jpg), [cheap fallback](../review/steel_r2_fallback.jpg).
 
-## Stillwater Serpent: hood and boots (awaiting review)
+## Stillwater Serpent: hood and boots (second round, awaiting review)
 
-Built on commit bc90068, both bodies. Torso, hands and legs wait for their shapes. [Pictures](../review/serpent_r1.jpg): paint close up, then neutral, Landing and storm light, man above and woman below. The last two columns are gameplay size. The unpainted pieces there show the modeler's plain colors.
+Built on commit bc90068, both bodies. The boots move to the cleaned model when it is committed. Torso, hands and legs wait. [Pictures](../review/serpent_r2.jpg): paint close up, then neutral, Landing and storm light, man above and woman below. The last two columns are gameplay size. The unpainted pieces there show the modeler's plain colors. [First round](../review/serpent_r1.jpg).
+
+| Point from [paint review 1](../../benchmarks/review/SERPENT_TEXTURE.md) | Change |
+|---|---|
+| Scales turn many ways and cover everything | Rows in one direction: down and back on the hood, along the diagonal wrap on the boots. They show behind the hood's opening and under the upper edge of the boot panels, then fade to smooth hide |
+| Scale size | About 36 mm falling to about 23 mm on the hood by design, about 25 to 30 mm on the boots |
+| Ring and gray highlight on the back of the hood | Both folds run beside the S edge down to the hem. The highlight is one painted teal streak; the hide is rougher, so the light no longer grays it |
+| Reed band looks like rope | Flat two-way diagonal weave between two thin edges. The band gets twice the texel density (`GROW`) |
+| Dashed pale line on the lower wrap | Soft teal edge |
 
 - **Colors** come from the approved standard: hide #2c5f60 and #1e4346, belly edges #b9c9a8, shadow #0d2225, highlight #7db0aa.
-- **Hide** (`serpent()` in `recipes.py`): rounded scales of uneven size, each lapping the one below, with soft lips. They fade out in places, so the form reads first. They are cut from a solid pattern, so there are no seams and no even rows. Average size is about 34 mm at the top of the hood, falling to about 10 to 18 mm at its hem, 26 and 19 mm on the boots.
-- **Edges**: pale belly skin only where the modeler marked it, crossed by soft folds. The hood has two painted folds that follow its leading edge, and one long highlight.
-- **Boots**: reed band with a plain diagonal weave, matte charcoal shoe, brown sole.
-- **To adjust**: `SERPENT` (five color stops), `lift` (strength of the scales), `size`, and `sheen` in `stillwaterserpent.py`.
-- **Limits**: at gameplay size single scales are not readable; the pieces read by color, edges and band. The reed weave looks a little like rope close up. In storm light the hide is dark and its highlight turns orange with the sun. Not checked in motion or for shimmer.
+- **To adjust** in `stillwaterserpent.py`: `show` (where scales appear), `rows(...)` (direction and size), `lift` (strength), `streak`. Colors are `SERPENT`, `BELLY` and `REED` in `recipes.py`.
+- **Limits**: single scales and the weave are not readable at gameplay size. In storm light the hide goes dark. Not checked in motion or for shimmer.
 - `GLB=<folder> py paint_armor.py ...` paints an approved copy while the working files are being edited; `verify.py <folder> stillwaterserpent` checks one set. All 4 pieces match bc90068.
 
 ## Mail as rings
