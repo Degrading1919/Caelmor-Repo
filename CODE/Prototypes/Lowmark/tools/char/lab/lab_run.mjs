@@ -207,3 +207,48 @@ if (mode === 'near') {
  }, [arg('clip'), arg('item'), arg('at')]);
  await writeFile(OUT + `near_${arg('clip')}.jpg`, Buffer.from(url.split(',')[1], 'base64')); await b.close(); srv.close();
 }
+// Handling families: `moves --set slash_1h:sword,block:sword+shield,walk+carry_2h:axe --bodies ref5k --out name`.
+// Two views of each clip, evenly spaced. `+` before the colon lays a carry pose over a walk; `glb:` items load models.
+if (mode === 'moves') {
+ const b = await launch(), p = await go(b, ALL, 400, 400), N = +arg('--n', 8);
+ for (const n of arg('--bodies', 'ref5k').split(',')) {
+  const url = await p.evaluate(async ([n, set, N]) => {
+   const T = L.T, W = 250, H = 300, C = set.split(','), cv = document.createElement('canvas'); cv.width = W * N; cv.height = H * 2 * C.length; const g = cv.getContext('2d'); L.r.setSize(W, H); L.cam.aspect = W / H; const h = L.make(n); h.updateMatrixWorld(true); L.restOf(h); L.prep(h); L.seats(h); const c = h.userData.body;
+   for (const [j, e] of C.entries()) {
+    const k = e.indexOf(':'), ns = e.slice(0, k).split('+'), [R, Lh] = e.slice(k + 1).split('+'); await L.equip(h, R === '-' ? '' : R, Lh); const D = c.acts[ns[0]].getClip().duration;
+    for (let i = 0; i < N; i++) {const t = D * i / (N - 1) * .999; h.position.set(0, 0, 0); L.pose(h, ns.map(x => [x, t])); if (ns[0] === 'walk' || ns[0] === 'run') {const w = c.bones.hips.getWorldPosition(new T.Vector3()); h.position.set(-w.x, 0, -w.z); h.updateMatrixWorld(true)}
+     for (const [q, eye] of [[0, [-2.6, 1.7, 4.2]], [1, [4.9, 1.4, .8]]]) {view(eye, [0, 1.0, .1], 28); L.r.render(L.s, L.cam); g.drawImage(L.r.domElement, i * W, (j * 2 + q) * H)} g.fillStyle = '#fff'; g.font = '15px Arial'; g.fillText(`${i ? '' : e + '  '}${t.toFixed(2)}s`, i * W + 6, j * 2 * H + 18)}
+   }
+   h.removeFromParent(); return cv.toDataURL('image/jpeg', .86);
+  }, [n, arg('--set', ''), N]);
+  await writeFile(OUT + `moves_${arg('--out', 'x')}_${n}.jpg`, Buffer.from(url.split(',')[1], 'base64')); console.log('wrote', n);
+ }
+ await b.close(); srv.close();
+}
+// Items in the hands, close: `fit --set ready_1h@0:item,block@.3:-+shield --bodies ref5k,reff5k2 --out name`.
+// Four views per pose; also how deep the item goes into the body's skin away from the hands.
+if (mode === 'fit') {
+ const b = await launch(), p = await go(b, ALL, 400, 400);
+ for (const n of arg('--bodies', 'ref5k').split(',')) {
+  const res = await p.evaluate(async ([n, set]) => {
+   const T = L.T, W = 420, C = set.split(','), cv = document.createElement('canvas'); cv.width = W * 4; cv.height = W * C.length; const g = cv.getContext('2d'); L.r.setSize(W, W); L.cam.aspect = 1; const h = L.make(n); h.updateMatrixWorld(true); L.restOf(h); L.prep(h); L.seats(h); const c = h.userData.body, out = {}, V = () => new T.Vector3();
+   for (const [j, e] of C.entries()) {
+    const k = e.indexOf(':'), [clips, at] = e.slice(0, k).split('@'), [R, Lh] = e.slice(k + 1).split('+'); await L.equip(h, R === '-' ? '' : R, Lh); L.pose(h, clips.split('+').map(x => [x, +at]));
+    const a = c.bones.socket_hand_R.getWorldPosition(V()), l = c.bones.socket_hand_L.getWorldPosition(V()), m = R === '-' ? l : Lh ? l : a.clone();
+    // Body points inside the item's own volume, hands left out: cast from each skin point, odd crossings mean inside.
+    const M = c.body, idx = [...Array(M.geometry.attributes.position.count).keys()], P = L.verts(h, idx), rc = new T.Raycaster(), items = h.items.flatMap(o => {const x = []; o.traverse(q => {if (q.isMesh) {q.material.side = T.DoubleSide; x.push(q)}}); return x}), bx = new T.Box3(); let inside = 0; for (const it of items) bx.expandByObject(it);
+    const seen = new Set(); for (const v of P) {if (!bx.containsPoint(v) || v.distanceTo(a) < .13 || v.distanceTo(l) < .13) continue; const key = v.toArray().map(x => x.toFixed(4)).join(); if (seen.has(key)) continue; seen.add(key); let odd = 0; for (const d of [[1, .013, .021], [.017, 1, .011], [.019, .023, 1]]) {rc.set(v, new T.Vector3(...d).normalize()); for (const it of items) odd += rc.intersectObject(it, false).length % 2} if (odd >= 2) inside++}
+    // And the other way round: item points inside the body, away from the gripping hands.
+    let deep = 0; const mt = M.material; M.material = new T.MeshBasicMaterial({side: T.DoubleSide}); M.skeleton.update(); M.computeBoundingSphere(); M.computeBoundingBox();
+    const pt = V(); for (const it of items) {const A = it.geometry.attributes.position, st = Math.max(1, Math.floor(A.count / 400)); for (let i = 0; i < A.count; i += st) {pt.fromBufferAttribute(A, i); it.localToWorld(pt); if (pt.distanceTo(a) < .1 || pt.distanceTo(l) < .1) continue; let odd = 0; for (const d of [[1, .013, .021], [.017, 1, .011], [.019, .023, 1]]) {rc.set(pt, new T.Vector3(...d).normalize()); odd += rc.intersectObject(M, false).length % 2} if (odd >= 2) deep++}} M.material = mt;
+    // Where the forearm runs in the item's own axes, and how far the knuckles reach (shields).
+    const loc = v => h.items[0].worldToLocal(v.clone()).toArray().map(x => +x.toFixed(3)), hz = Lh ? Math.max(...P.filter(v => v.distanceTo(l) < .11).map(v => h.items[0].worldToLocal(v.clone()).z)) : 0;
+    out[clips + '@' + at + ' ' + e.slice(k + 1).replace(/glb:[^+]*[/]/g, '').replace(/[.]glb/g, '')] = {skinInItem: inside, itemInBody: deep, ...(Lh ? {elbow: loc(c.bones.forearm_L.getWorldPosition(V())), wrist: loc(c.bones.hand_L.getWorldPosition(V())), handFrontZ: +hz.toFixed(3)} : {})};
+    for (const [q, d, f] of [[0, [-1, .3, 1.6], 17], [1, [1.7, .2, .5], 17], [2, [.2, .5, -1.8], 17], [3, [-.9, .4, 2.6], 38]]) {view([m.x + d[0], m.y + d[1], m.z + d[2]], [m.x, m.y, m.z], f); L.cam.near = .05; L.cam.updateProjectionMatrix(); L.r.render(L.s, L.cam); g.drawImage(L.r.domElement, q * W, j * W)} g.fillStyle = '#fff'; g.font = '16px Arial'; g.fillText(`${L.LAB[n]}  ${clips} ${at}s`, 8, j * W + 20);
+   }
+   h.removeFromParent(); return {url: cv.toDataURL('image/jpeg', .87), out};
+  }, [n, arg('--set', '')]);
+  await writeFile(OUT + `fit_${arg('--out', 'x')}_${n}.jpg`, Buffer.from(res.url.split(',')[1], 'base64')); console.log(n, JSON.stringify(res.out));
+ }
+ await b.close(); srv.close();
+}

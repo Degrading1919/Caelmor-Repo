@@ -34,6 +34,7 @@ def fitted(ARM, clips, meta, rename):
     for k in ('slash', 'chop'):                          # two-handed takes whose left hand floats beside the haft
         if k in meta: meta[k]['secondHand'] = bool(lab_clips.second_hand(ARM, LAB, inv, k))
     meta['bow'] = lab_clips.bow_draw(ARM, LAB, inv, clips)
+    if os.environ.get('LAB_MOVES'): import lab_moves; lab_moves.build(ARM, LAB, inv, clips, meta)
 
 
 # 2. The fitted poses replace the fixed-angle fist.

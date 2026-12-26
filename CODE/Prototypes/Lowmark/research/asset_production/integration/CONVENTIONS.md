@@ -46,8 +46,8 @@ The right hand is always at the origin. Centre to centre, hands need at least 0.
 
 | Family | `grip_L` | State |
 |---|---|---|
-| Hafted (warhammer, battleaxe) | 0.18 m above the origin | existing slash and chop clips hold 0.12 m; clips to be re-solved to 0.18 |
-| Greatsword | 0.15 m below the origin | needs its own clip |
+| Hafted (warhammer, battleaxe) | 0.18 m above the origin | ready and wind-up use 0.18, the strike closes to 0.16; keep the butt within 0.27 m below the origin |
+| Greatsword | 0.18 m below the origin | needs its own clip |
 | Spear, polearm | 0.35 m above the origin | needs its own clip |
 | Staff | none, one hand | cast clip exists |
 
@@ -56,7 +56,7 @@ The right hand is always at the origin. Centre to centre, hands need at least 0.
 - Bow: left hand, origin at the grip, limbs along Y, the arrow leaves toward -X, string on +X as
   its own node `string`.
 - Shield: left hand, origin at the fist, +Y up, knuckles -X, elbow +X, face toward +Z. Forearm
-  strap about 0.20 m along +X. Keep 5 cm between the fist and the inside of the shield face.
+  strap about 0.20 m along +X. Inner face at z 0.085 at the fist and 0.095 or more behind the forearm (x 0.10 to 0.33); the fist itself reaches z 0.074.
 - Crossbow: right hand at the trigger grip (origin), bolt leaves toward +Y, `grip_L` under the fore-end.
 
 The live game holds bows in the right hand (`core/wield.js`), so adopting this needs a change there.

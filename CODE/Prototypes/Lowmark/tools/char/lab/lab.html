@@ -6,6 +6,7 @@
 // unmodified. ?n=own5k,own10k,tripo5k reads .work/char/lab/<name>.glb; "male" is the shipped body.
 import * as T from 'three';
 import * as B from '/kit/body.js';
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {wield, itemModel} from '/core/wield.js';
 const q = new URLSearchParams(location.search), names = (q.get('n') || 'own5k,own10k,tripo5k').split(',');
 const LAB = {own5k: '5k, Caelmor rig', own10k: '10k, Caelmor rig', tripo5k: '5k, Tripo rig', male: 'today\'s body', ref5k: '5k, refined', reff5k: 'female, refined', reff5k2: 'female, reworked', own5kb: 'male, old weights', ownf5k: 'female, old weights'};
@@ -67,7 +68,29 @@ function bowProps(h, t, on = true) {
  const dir = held ? G.clone().addScaledVector(up, .03).sub(nock).normalize() : fw.clone(), a0 = held ? nock : nock.clone().addScaledVector(fw, 30 * (t - rel)); if (held || t < rel + .25) {tube([a0, a0.clone().addScaledVector(dir, .74)], .0045, wood, 1); tube([a0.clone().addScaledVector(dir, .73), a0.clone().addScaledVector(dir, .78)], .008, new T.MeshStandardMaterial({color: 0x9aa0a4}), 1)}
  s.add(g); h.bow = g;
 }
-window.L = {bowProps, prep, hold, reach, haftOf, T, s, r, cam, floor, tex, names, make, at, zero, labGrip, restOf, verts, label, wield, LAB, B, sun};
+// Items by the published convention (research/asset_production/integration/CONVENTIONS.md): origin at the grip,
+// +Y to the tip, edge -X, thickness Z. Plain stand-ins until a model exists; `glb:<path>` loads a model.
+const PROXY = {
+ sword: [['w', 0, 0, .017, .15], ['m', 0, .10, .16, .03, .04], ['m', 0, .47, .045, .72, .012]], dagger: [['w', 0, 0, .016, .13], ['m', 0, .075, .09, .02, .03], ['m', 0, .20, .034, .24, .010]],
+ greatsword: [['w', 0, -.08, .017, .40], ['m', 0, .15, .26, .035, .04], ['m', 0, .70, .06, 1.06, .014]], hammer: [['w', 0, .22, .019, .86], ['m', 0, .62, .30, .14, .13]], axe: [['w', 0, .30, .019, 1.0], ['m', -.10, .70, .20, .24, .03]],
+ mace: [['w', 0, .14, .017, .46], ['m', 0, .42, .11, .13, .11]], spear: [['w', 0, .30, .017, 1.75], ['m', 0, 1.28, .05, .24, .014]], staff: [['w', 0, .12, .017, 1.5], ['m', 0, .90, .09, .11, .09]], pickaxe: [['w', 0, .24, .018, .80], ['m', 0, .60, .50, .045, .04]],
+ shield: [['m', .06, 0, .52, .66, .02, .07], ['w', 0, 0, .014, .12]]};
+const gl = new GLTFLoader(), glbs = {};
+async function item(id) {
+ if (id.startsWith('glb:')) {const g = glbs[id] ??= (await gl.loadAsync(id.slice(4))).scene; const o = g.clone(true); o.traverse(m => {if (m.isMesh) m.castShadow = true}); return o}
+ const g = new T.Group(), M = {w: new T.MeshStandardMaterial({color: 0x7a5530, roughness: .8}), m: new T.MeshStandardMaterial({color: 0x9aa0a4, roughness: .45, metalness: .5})};
+ for (const [k, x, y, a, b, c, z = 0] of PROXY[id]) {const m = new T.Mesh(k === 'w' ? new T.CylinderGeometry(a, a, b, 12) : new T.BoxGeometry(a, b, c), M[k]); m.position.set(x, y, z); m.castShadow = true; g.add(m)} return g;
+}
+// Call after prep(), in the bind pose: how an item sits in each hand.
+function seats(h) {
+ const b = h.userData.body.bones, m = h.userData.body.meta.labHaft; h.updateMatrixWorld(true); h.seat = {};
+ for (const [s, k] of [['R', 1], ['L', -1]]) {const up = new T.Vector3(k * m.dir[0], m.dir[2], -m.dir[1]).normalize(), fw = new T.Vector3(0, 1, 0).applyQuaternion(b['hand_' + s].getWorldQuaternion(new T.Quaternion())); fw.addScaledVector(up, -fw.dot(up)).normalize(); const X = fw.negate(), q = new T.Quaternion().setFromRotationMatrix(new T.Matrix4().makeBasis(X, up, X.clone().cross(up))); h.seat[s] = b['socket_hand_' + s].getWorldQuaternion(new T.Quaternion()).invert().multiply(q)}
+}
+async function equip(h, R, L) {for (const o of h.items || []) o.removeFromParent(); h.items = []; for (const [s, id] of [['R', R], ['L', L]]) if (id) {const o = await item(id); o.quaternion.copy(h.seat[s]); h.userData.body.bones['socket_hand_' + s].add(o); h.items.push(o)}}
+// One or more clips at once: later names lie over earlier ones (carry poses over a walk).
+function pose(h, list) {const c = h.userData.body; for (const a of c.mixer._actions) {a.setEffectiveWeight(0)} for (const [k, b] of Object.entries(c.bones)) b.quaternion.copy(h.userData.body.bind[k]);
+ for (const [n, t] of list) {const a = c.acts[n], K = a.getClip(); for (const tr of K.tracks) {const [bn, pr] = tr.name.split('.'), b = c.bones[bn]; if (!b || (n.startsWith('carry_') && (pr !== 'quaternion' || !/shoulder|arm|hand|Hand/.test(bn) || (n === 'carry_shield' && /_R$|Right/.test(bn)) || (n === 'carry_staff' && /_L$|Left/.test(bn))))) continue; const v = (tr._lab ??= tr.createInterpolant()).evaluate(t % (K.duration + 1e-6)); b[pr].fromArray(v)}} h.updateMatrixWorld(true)}
+window.L = {item, equip, seats, pose, PROXY, bowProps, prep, hold, reach, haftOf, T, s, r, cam, floor, tex, names, make, at, zero, labGrip, restOf, verts, label, wield, LAB, B, sun};
 window.view = (p, l, fov = 28) => {cam.fov = fov; cam.position.set(...p); cam.lookAt(...l); cam.updateProjectionMatrix()};
 window.ready = true;
 </script>
