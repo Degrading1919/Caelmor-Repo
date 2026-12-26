@@ -36,7 +36,7 @@ if (mode === 'measure') {
   return out;
  });
  const dist = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]), ang = (a, b) => 2 * Math.acos(Math.min(1, Math.abs(a[3] * b[3] + a[4] * b[4] + a[5] * b[5] + a[6] * b[6]))) * 57.3, avg = x => x.reduce((s, y) => s + y, 0) / x.length;
- const sock = {}; for (const n of ALL.split(',').filter(n => n !== 'own5k')) {sock[n] = {}; for (const s of ['R', 'L', 'H', 'B']) {const d = [], g = []; for (const k in res.own5k.sockets) res.own5k.sockets[k].forEach((x, i) => {d.push(dist(x[s], res[n].sockets[k][i][s])); g.push(ang(x[s], res[n].sockets[k][i][s]))}); sock[n][s] = {cm: +(100 * avg(d)).toFixed(1), deg: +avg(g).toFixed(1)}}}
+ const sock = {}; for (const n of ALL.split(',').filter(n => n !== 'own5k')) {sock[n] = {}; for (const s of ['R', 'L', 'H', 'B']) {const d = [], g = []; for (const k in res.own5k.sockets) if (res[n].sockets[k]) res.own5k.sockets[k].forEach((x, i) => {d.push(dist(x[s], res[n].sockets[k][i][s])); g.push(ang(x[s], res[n].sockets[k][i][s]))}); sock[n][s] = {cm: +(100 * avg(d)).toFixed(1), deg: +avg(g).toFixed(1)}}}
  const hands = {}; for (const n in res) {hands[n] = Object.fromEntries(['chop', 'shoot'].filter(k => res[n].sockets[k]).map(k => [k, res[n].sockets[k].filter((_, i) => i % 5 === 0).map(x => +dist(x.R, x.L).toFixed(2))])); delete res[n].sockets}
  const o = {bodies: res, socketDifferenceFrom5k: sock, handSeparation: hands}; await writeFile(OUT + 'measure.json', JSON.stringify(o, null, 1)); console.log(JSON.stringify(o)); await b.close();
 }
@@ -92,13 +92,13 @@ if (mode === 'film') {
   const type = ['video/mp4;codecs=avc1.640028', 'video/mp4', 'video/webm;codecs=vp9'].find(t => MediaRecorder.isTypeSupported(t));
   const rec = new MediaRecorder(cv.captureStream(30), {mimeType: type, videoBitsPerSecond: 2.2e6}), parts = []; rec.ondataavailable = e => parts.push(e.data); const done = new Promise(r => rec.onstop = r);
   // [title, seconds, clip or speed, item, camera side]
-  const S = [['Idle', 3, 'idle'], ['Walk, 3 m/s (game speed)', 5, 3], ['Run, 5.5 m/s (game speed)', 5, 5.5], ['Run from the side', 4, 5.5, '', 1], ['Woodcutting', 8, 'chop', 'crew_hatchet'], ...(L.names.includes('own10k') ? [] : [['Two-handed tool', 6, 'chop', 'long']]), ['One-hand swing', 4, 'swing', 'crew_hatchet'], ['Slash', 6.5, 'slash', 'crew_hatchet'], ['Bow', 9, 'shoot', ''], ['Cast', 5.4, 'cast', ''], ['Hit and fall', 3.2, 'fall', '']];
+  const S = [['Idle', 3, 'idle'], ['Walk, 3 m/s (game speed)', 5, 3], ['Run, 5.5 m/s (game speed)', 5, 5.5], ['Run from the side', 4, 5.5, '', 1], ['Woodcutting', 8, 'chop', 'crew_hatchet'], ...(L.names.includes('own10k') ? [] : [['Two-handed tool', 6, 'chop', 'long']]), ['One-hand swing', 4, 'swing', 'crew_hatchet'], ['Slash', 6.5, 'slash', 'crew_hatchet'], ['Slash from the side', 6.5, 'slash', 'crew_hatchet', 1], ...(L.names.every(n => L.bodies[0].userData.body.acts.bow) ? [['Bow', 8, 'bow', ''], ['Bow from the side', 8, 'bow', '', 1]] : [['Bow', 9, 'shoot', '']]), ['Cast', 5.4, 'cast', ''], ['Hit and fall', 3.2, 'fall', '']];
   const ms = L.bodies.map(() => ({v: 0, strike: -9, hurt: -9, defeat: -1, steps: 0}));
   rec.start(); let T0 = performance.now(), i = 0, last = T0, off = 0; L.holdAll('');
   await new Promise(end => {const f = now => {
    let [title, sec, what, item, side] = S[i], t = (now - T0) / 1000; const dt = Math.min(.05, (now - last) / 1000); last = now;
    if (t > sec) {i++; if (i >= S.length) return end(); T0 = now; L.holdAll(S[i][3] || ''); return requestAnimationFrame(f)}
-   L.bodies.forEach((h, k) => {const c = h.userData.body; if (typeof what === 'number') c.drive(Object.assign(ms[k], {v: what}), what, now / 1000, dt); else {const d = c.acts[what].getClip().duration; L.at(h, what, what === 'fall' ? t : t % d, item === 'long' && c.acts.grip_L ? ['grip_R', 'grip_L'] : item ? 1 : 0); if (item === 'long' && c.meta.labHaft) L.reach(h, h.longtool, .3)}; h.rotation.y = side ? Math.PI / 2 : 0; const B = c.bones.hips; h.position.set(0, 0, 0); h.updateMatrixWorld(true); const w = B.getWorldPosition(new L.T.Vector3()), x = (k - 1) * 1.6; h.position.set(typeof what === 'number' ? x : x - w.x, 0, typeof what === 'number' ? 0 : -w.z)});
+   L.bodies.forEach((h, k) => {const c = h.userData.body; if (typeof what === 'number') c.drive(Object.assign(ms[k], {v: what}), what, now / 1000, dt); else {const d = c.acts[what].getClip().duration; L.at(h, what, what === 'fall' ? t : t % d, item === 'long' && c.acts.grip_L ? ['grip_R', 'grip_L'] : item ? 1 : 0); if (item === 'long' && c.meta.labHaft) L.reach(h, h.longtool, .3)}; h.rotation.y = side ? Math.PI / 2 : 0; const B = c.bones.hips; h.position.set(0, 0, 0); h.updateMatrixWorld(true); const w = B.getWorldPosition(new L.T.Vector3()), x = (k - (L.bodies.length - 1) / 2) * 1.6; h.position.set(typeof what === 'number' ? x : x - w.x, 0, typeof what === 'number' ? 0 : -w.z); h.updateMatrixWorld(true); L.bowProps(h, t % 2, what === 'bow')});
    if (typeof what === 'number') {off += what * dt / .5; side ? L.tex.offset.set(off % 1, 0) : L.tex.offset.set(0, off % 1)}
    side ? view([0, 1.3, 6.8], [0, 1.0, 0], 26) : view([-1.3, 1.5, 6.6], [0, 1.0, 0], 27);
    L.r.render(L.s, L.cam); g.drawImage(L.r.domElement, 0, 0); g.font = '30px Arial'; g.fillStyle = '#f2ead8'; g.fillText(title, 24, 776); requestAnimationFrame(f)}; requestAnimationFrame(f)});
@@ -174,4 +174,36 @@ if (mode === 'tpose') {
  for (const on of [false, true]) {PATCH = on; const p = await go(b, 'male,female'); got[on] = await p.evaluate(() => Object.fromEntries(L.names.map(n => {const a = L.make(n).userData.body.acts.attack?.getClip(); return [n, a ? a.tracks.map(t => [t.name, [...t.values]]) : null]}))); await p.close()}
  for (const n of ['male', 'female']) {const a = got[false][n], c = got[true][n]; let d = 0, k = 0; a?.forEach(([, v], i) => v.forEach((x, j) => {d = Math.max(d, Math.abs(x - c[i][1][j])); k++})); console.log(n, a ? `${a.length} tracks, ${k} values, largest difference ${d}` : 'no drop-in clip')}
  await b.close(); srv.close();
+}
+// A film strip of one clip: `strip --clip slash --item crew_hatchet --bodies ref5k`, with the
+// left hand's distance to the haft at every step.
+if (mode === 'strip') {
+ const arg = k => {const i = process.argv.indexOf('--' + k); return i < 0 ? '' : process.argv[i + 1]}, b = await launch(), p = await go(b, ALL, 400, 520);
+ const res = await p.evaluate(async ([clip, item, N]) => {
+  const T = L.T, W = 300, H = 390, names = L.names, cv = document.createElement('canvas'); cv.width = W * N; cv.height = H * 2 * names.length; const g = cv.getContext('2d'), out = {}; L.r.setSize(W, H); L.cam.aspect = W / H; L.cam.updateProjectionMatrix();
+  for (const [j, n] of names.entries()) {
+   const h = L.make(n); h.updateMatrixWorld(true); L.restOf(h); L.prep(h); const c = h.userData.body; if (!c.acts[clip]) {out[n] = 'no clip'; continue} const o = item ? L.hold(h, item) : null; await new Promise(r => setTimeout(r, 200)); const D = c.acts[clip].getClip().duration, rows = [];
+   for (let i = 0; i < N; i++) {h.position.set(0, 0, 0); L.play ? L.play(h, clip, D * i / N, item, o) : L.at(h, clip, D * i / N, item ? 1 : 0); const w = c.bones.hips.getWorldPosition(new T.Vector3()); h.position.set(-w.x, 0, -w.z); h.updateMatrixWorld(true); L.bowProps(h, D * i / N, clip === 'bow'); const R = c.bones.socket_hand_R.getWorldPosition(new T.Vector3()), Q = c.bones.socket_hand_L.getWorldPosition(new T.Vector3()), row = {t: +(D * i / N).toFixed(2), hands: +(R.distanceTo(Q) * 100).toFixed(0)};
+    if (o) {const e = L.haftOf(o), v = Q.clone().sub(e.p), s = v.dot(e.d); row.along = +(s * 100).toFixed(0); row.off = +(v.addScaledVector(e.d, -s).length() * 100).toFixed(1)} rows.push(row);
+    for (const [k, eye] of [[0, [-1.2, 1.4, 4.6]], [1, [4.6, 1.4, .8]]]) {view(eye, [0, .95, 0], 26); L.r.render(L.s, L.cam); g.drawImage(L.r.domElement, i * W, (j * 2 + k) * H, W, H)} g.fillStyle = '#fff'; g.font = '18px Arial'; g.fillText(`${L.LAB[n] || n}  ${row.t}s`, i * W + 6, j * 2 * H + 20)}
+   out[n] = rows; L.bowProps(h, 0, false); h.removeFromParent();
+  }
+  return {out, url: cv.toDataURL('image/jpeg', .85)};
+ }, [arg('clip'), arg('item'), +(arg('n') || 10)]);
+ await writeFile(OUT + `strip_${arg('clip')}.jpg`, Buffer.from(res.url.split(',')[1], 'base64')); for (const n in res.out) console.log(n, JSON.stringify(res.out[n])); await b.close(); srv.close();
+}
+// Close views of the hands at given moments of a clip: `near --clip slash --item crew_hatchet --at 1.5,2,2.6`.
+if (mode === 'near') {
+ const arg = k => {const i = process.argv.indexOf('--' + k); return i < 0 ? '' : process.argv[i + 1]}, b = await launch(), p = await go(b, ALL, 400, 520);
+ const url = await p.evaluate(async ([clip, item, at]) => {
+  const T = L.T, W = 420, ts = at.split(',').map(Number), cv = document.createElement('canvas'); cv.width = W * ts.length * 2; cv.height = W * L.names.length; const g = cv.getContext('2d'); L.r.setSize(W, W); L.cam.aspect = 1; L.cam.updateProjectionMatrix();
+  for (const [j, n] of L.names.entries()) {
+   const h = L.make(n); h.updateMatrixWorld(true); L.restOf(h); L.prep(h); const c = h.userData.body; if (item) L.hold(h, item); await new Promise(r => setTimeout(r, 200)); let i = 0;
+   for (const t of ts) {L.at(h, clip, t, item ? 1 : 0); L.bowProps(h, t, clip === 'bow'); const m = c.bones.socket_hand_R.getWorldPosition(new T.Vector3()).lerp(c.bones.socket_hand_L.getWorldPosition(new T.Vector3()), .5);
+    for (const e of [[-.5, .25, 1.4], [1.5, .2, .3]]) {view([m.x + e[0], m.y + e[1], m.z + e[2]], [m.x, m.y, m.z], clip === 'bow' ? 34 : 19); L.r.render(L.s, L.cam); g.drawImage(L.r.domElement, i * W, j * W); g.fillStyle = '#fff'; g.font = '18px Arial'; g.fillText(`${L.LAB[n] || n}  ${t}s`, i * W + 6, j * W + 20); i++}}
+   L.bowProps(h, 0, false); h.removeFromParent();
+  }
+  return cv.toDataURL('image/jpeg', .88);
+ }, [arg('clip'), arg('item'), arg('at')]);
+ await writeFile(OUT + `near_${arg('clip')}.jpg`, Buffer.from(url.split(',')[1], 'base64')); await b.close(); srv.close();
 }

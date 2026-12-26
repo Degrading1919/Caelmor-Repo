@@ -85,7 +85,7 @@ def pick(sc, arm, clip, fn):
 
 POSES = [('A-pose rest', 'rest', None), ('idle', 'idle', 20), ('walk', 'walk', lambda A: (hp(A, 'foot_L') - hp(A, 'foot_R')).length), ('run', 'run', lambda A: (hp(A, 'foot_L') - hp(A, 'foot_R')).length),
          ('sprint 5.5 m/s (shared clip)', 'srun', .3), ('crouch (test pose)', crouch, None), ('chop: raised', 'chop', lambda A: hp(A, 'hand_R').z), ('chop: impact', 'chop', 28),
-         ('one-hand swing', 'swing', lambda A: hp(A, 'hand_R').z), ('slash', 'slash', 48), ('bow draw', 'shoot', lambda A: (hp(A, 'hand_R') - hp(A, 'hand_L')).length),
+         ('one-hand swing', 'swing', lambda A: hp(A, 'hand_R').z), ('slash', 'slash', 48), ('bow draw', 'bow', lambda A: (hp(A, 'hand_R') - hp(A, 'hand_L')).length),
          ('cast', 'cast', 52), ('arms overhead (test pose)', overhead, None), ('twist and elbow (test pose)', twist, None), ('fallen', 'fall', 72)]
 
 

@@ -66,10 +66,12 @@ def set_cuts(o, J, log=print):
         if abs(c[0]) < 1.5e-3 and mirror[i] == i: bm.verts[i].co.x = 0
     rep, rings = {}, {}
     for n, (a, b, lo, hi, R, half) in CUTS.items():
-        A, B = Vector(J[a]), Vector(J[b]); ax = (B - A); L = ax.length; ax.normalize()
+        whole = False; A, B = Vector(J[a]), Vector(J[b]); ax = (B - A); L = ax.length; ax.normalize()
         if n == 'neck': ax = (ax + Vector((0, 0, 1))).normalized()      # between level and square to the neck
         if n == 'waist': ax = Vector((0, 0, 1)); L = B.z - A.z
         got = [(r, t) for t in np.linspace(lo, hi, 13) if (r := search(bm, None, A + ax * L * t, ax, R, half))]
+        if not got and half:                           # no clean midline to split on: go all the way round
+            half = False; whole = True; got = [(r, t) for t in np.linspace(lo, hi, 13) if (r := search(bm, None, A + ax * L * t, ax, R, False))]
         if not got: rep[n] = None; log('cut', n, 'no ring'); continue
         (sc, ring, spread, cor), t = min(got, key=lambda g: g[0][0]); Q = A + ax * L * t
         h = {i: (bm.verts[i].co - Q).dot(ax) for i in ring}; m = (max(h.values()) + min(h.values())) / 2
@@ -91,8 +93,8 @@ def set_cuts(o, J, log=print):
             v.co = c
         for i in list(mv):
             j = mirror[i]
-            if j not in mv or half and P0[i][0] > 0: bm.verts[j].co = Vector((-bm.verts[i].co.x, bm.verts[i].co.y, bm.verts[i].co.z))
-        full = sorted(set(ring) | {mirror[i] for i in ring}); rings[n] = full
+            if j not in mv and not whole or half and P0[i][0] > 0: bm.verts[j].co = Vector((-bm.verts[i].co.x, bm.verts[i].co.y, bm.verts[i].co.z))
+        full = sorted(set(ring) if whole else set(ring) | {mirror[i] for i in ring}); rings[n] = full
         k = len(ring) if not half else len(full); rep[n] = {'verts': k, 'at': round(float(t), 2), 'uneven_before_mm': round(spread * 1000, 1), 'corners': cor}
     thin = lambda f: len(f.verts) == 4 and min(l.calc_angle() for l in f.loops) < math.radians(12)
     now = [v.co.copy() for v in bm.verts]

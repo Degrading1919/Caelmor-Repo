@@ -30,6 +30,10 @@ def fitted(ARM, clips, meta, rename):
                 for f in (0, 1): pb.keyframe_insert('rotation_quaternion', frame=f)
             clips.push(ARM, act, act_name + sd); meta[act_name + sd] = {'loop': True, 'duration': 1 / clips.FPS, 'pose': True}
             for pb in done: pb.rotation_quaternion = Quaternion()
+    sys.path.insert(0, HERE); import lab_clips
+    for k in ('slash', 'chop'):                          # two-handed takes whose left hand floats beside the haft
+        if k in meta: meta[k]['secondHand'] = bool(lab_clips.second_hand(ARM, LAB, inv, k))
+    meta['bow'] = lab_clips.bow_draw(ARM, LAB, inv, clips)
 
 
 # 2. The fitted poses replace the fixed-angle fist.

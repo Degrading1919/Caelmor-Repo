@@ -8,7 +8,7 @@ import * as T from 'three';
 import * as B from '/kit/body.js';
 import {wield, itemModel} from '/core/wield.js';
 const q = new URLSearchParams(location.search), names = (q.get('n') || 'own5k,own10k,tripo5k').split(',');
-const LAB = {own5k: '5k, Caelmor rig', own10k: '10k, Caelmor rig', tripo5k: '5k, Tripo rig', male: 'today\'s body', ref5k: '5k, refined', reff5k: 'female, refined'};
+const LAB = {own5k: '5k, Caelmor rig', own10k: '10k, Caelmor rig', tripo5k: '5k, Tripo rig', male: 'today\'s body', ref5k: '5k, refined', reff5k: 'female, refined', own5kb: 'male, old weights', ownf5k: 'female, old weights'};
 const DIR = q.get('d') || 'lab', file = n => /^(fe)?male$/.test(n) ? n : `../../.work/char/${DIR}/` + n;
 for (const n of names) B.FILES[n] = file(n);
 const r = new T.WebGLRenderer({antialias: true, powerPreference: 'high-performance'}); r.setSize(innerWidth, innerHeight); r.shadowMap.enabled = true; r.shadowMap.type = T.PCFSoftShadowMap; r.toneMapping = T.ACESFilmicToneMapping; document.body.append(r.domElement);
@@ -54,9 +54,20 @@ function reach(h, o, s) {
  h.updateMatrixWorld(true); const g = wp(G).sub(H.p); return g.addScaledVector(H.d, -g.dot(H.d)).length();
 }
 // Bind-pose facts a fitted body needs later: the item turn and the left palm's channel.
-const prep = h => {const cb = h.userData.body; cb.bind = {}; for (const [k, b] of Object.entries(cb.bones)) cb.bind[k] = b.quaternion.clone(); h.turn = fitTurn(h); const m = h.userData.body.meta.labHaft; if (m) h.haftL = new T.Vector3(-m.dir[0], m.dir[2], -m.dir[1]).applyQuaternion(h.userData.body.bones.hand_L.getWorldQuaternion(new T.Quaternion()).invert())};
+const prep = h => {const cb = h.userData.body; cb.bind = {}; for (const [k, b] of Object.entries(cb.bones)) cb.bind[k] = b.quaternion.clone(); h.turn = fitTurn(h); h.alongL = new T.Vector3(0, 1, 0); const m = h.userData.body.meta.labHaft; if (m) h.haftL = new T.Vector3(-m.dir[0], m.dir[2], -m.dir[1]).applyQuaternion(h.userData.body.bones.hand_L.getWorldQuaternion(new T.Quaternion()).invert())};
 const hold = (h, id) => {wield(h, id === 'long' ? '' : id); h.longtool?.removeFromParent(); h.longtool = null; let o = h.userData.wield?.obj; if (id === 'long') {o = h.longtool = longTool(); h.userData.body.socket('hand_R').add(o)} if (o && h.turn) o.quaternion.copy(h.turn); h.updateMatrixWorld(true); return o};
-window.L = {prep, hold, reach, haftOf, T, s, r, cam, floor, tex, names, make, at, zero, labGrip, restOf, verts, label, wield, LAB, B, sun};
+// The bow shot's props: a plain test bow in the LEFT hand, its string on the right hand until the loose.
+function bowProps(h, t, on = true) {
+ const c = h.userData.body, m = c.meta.labHaft, bc = c.acts.bow; h.bow?.removeFromParent(); h.bow = null; if (!on || !m || !bc) return;
+ const V = T.Vector3, D = bc.getClip().duration, rel = 1.25, wp = k => c.bones[k].getWorldPosition(new V()), G = wp('socket_hand_L'), R = wp('socket_hand_R'), q = c.bones.hand_L.getWorldQuaternion(new T.Quaternion());
+ const up = h.haftL.clone().applyQuaternion(q).normalize(), fw = h.alongL.clone().applyQuaternion(q); fw.addScaledVector(up, -fw.dot(up)).normalize(); const held = t < rel || t > D - .12, pull = held ? Math.max(0, R.clone().sub(G).dot(fw) * -1 - .19) : 0;
+ const g = new T.Group(), wood = new T.MeshStandardMaterial({color: 0x7a5530, roughness: .7}), dark = new T.MeshStandardMaterial({color: 0x3c2a1c, roughness: .9}), cord = new T.MeshStandardMaterial({color: 0xe4dcc2}), P = (a, b) => G.clone().addScaledVector(up, a).addScaledVector(fw, b), tube = (pts, r, mat, n = 20) => {const o = new T.Mesh(new T.TubeGeometry(new T.CatmullRomCurve3(pts), n, r, 8), mat); o.castShadow = true; g.add(o)};
+ const tip = [.56 - .16 * pull, -.16 - .34 * pull], mid = [.30, -.015 - .05 * pull]; tube([P(-tip[0], tip[1]), P(-mid[0], mid[1]), P(-.1, .012), P(0, 0), P(.1, .012), P(mid[0], mid[1]), P(...tip)], .0115, wood, 40); tube([P(-.06, .002), P(.06, .002)], .0165, dark, 2);
+ const nock = held ? R.clone() : P(0, tip[1]); tube([P(-tip[0], tip[1]), nock], .0022, cord, 1); tube([nock, P(...tip)], .0022, cord, 1);
+ const dir = held ? G.clone().addScaledVector(up, .03).sub(nock).normalize() : fw.clone(), a0 = held ? nock : nock.clone().addScaledVector(fw, 30 * (t - rel)); if (held || t < rel + .25) {tube([a0, a0.clone().addScaledVector(dir, .74)], .0045, wood, 1); tube([a0.clone().addScaledVector(dir, .73), a0.clone().addScaledVector(dir, .78)], .008, new T.MeshStandardMaterial({color: 0x9aa0a4}), 1)}
+ s.add(g); h.bow = g;
+}
+window.L = {bowProps, prep, hold, reach, haftOf, T, s, r, cam, floor, tex, names, make, at, zero, labGrip, restOf, verts, label, wield, LAB, B, sun};
 window.view = (p, l, fov = 28) => {cam.fov = fov; cam.position.set(...p); cam.lookAt(...l); cam.updateProjectionMatrix()};
 window.ready = true;
 </script>

@@ -1,10 +1,10 @@
-# 5k rig refinement: male results, 26 December 2026
+# 5k rig refinement: male and female, 26 December 2026
 
 **Status: experiment, for review.** The live game, both bodies and all shipped files are unchanged. No body is frozen and no production UV work has begun. Follows the [three-candidate comparison](../character_rig_comparison/README.md).
 
-**The female has not been run.** No A-posed female 5k was available. The older female sculpt is T-posed and fully triangulated, so it cannot stand in for one.
+The male sections come first, then [the slash and bow repairs](#slash-and-bow-repairs) and [the female](#female-5k).
 
-## Results
+## Male results
 
 | 5k male | Before | Refined | Tripo rig (benchmark) |
 |---|---|---|---|
@@ -45,7 +45,7 @@ What remains: with the arms raised in the chop, a softer version of the armpit r
 - The haft position and the finger angles are now fitted to a real haft by contact, instead of a fixed curl. The socket moved 5 cm, into the hand's opening.
 - Relaxed hand, fist, one-handed weapon and two-handed tool were all tested. The fitted poses exist for both hands.
 - **An extra finger bone is not worth adding.** It changed the average gap round the haft from 7.6 mm to 7.3 mm. The mitten keeps its three finger joints and two thumb joints.
-- Two-handed tools need a small runtime step that brings the left hand to the haft. No clip in the library does this by itself. It exists only in the lab page.
+- Two-handed tools need a small runtime step that brings the left hand to the haft. The slash and woodcutting clips now have this built in for hatchet-length hafts (below). Longer hafts still need the runtime step, which exists only in the lab page.
 - Still imperfect: small gaps remain round the haft, because the fingers are sculpted as one block.
 
 ![Hands](hands.jpg)
@@ -98,6 +98,66 @@ RuneScape's own refresh pairs its avatar with [matching chatheads](https://runes
 6. **Appearance:** one saved choice of skin, hair, beard and colours drives both heads.
 7. **Portrait:** shown with the neck and the top of the worn garment, so the clothing matches.
 
+## Slash and bow repairs
+
+The Director spotted both faults in the first footage.
+
+**Slash.** The source take is a two-handed swing, but its left hand floats 11 to 17 cm off the haft (9 to 16 cm on the female). Woodcutting is the same take, trimmed, so it had the same fault. The left hand is now placed on the haft just above the right, closes as it arrives and opens as it leaves. It averages 0.2 cm off while held, with a brief worst case of 4.6 cm (male) and 3.4 cm (female) near the edges of the hold. This is baked into each body's clips, so it needs no runtime code. It suits hatchet-length hafts only.
+
+![Slash](slash_strip.jpg)
+
+**Bow.** The `shoot` clip from Tripo's preset library is a kneeling rifle pose, so it was dropped, not adjusted. The replacement is an original clip: standing side-on, raise, draw to the jaw, hold, loose at 1.25 s, lower. It lasts 2 seconds. The bow, string and arrow are plain test props.
+
+RuneScape reference: its bows were once held in the right hand, which made every archer left-handed, and this was later corrected ([RuneScape Wiki, Bows](https://runescape.wiki/w/Bows)). Caelmor's shipped `core/wield.js` also puts the bow in the right hand. Adopting this clip means moving bows to the left hand, and giving the string and arrow a small runtime step.
+
+![New bow draw](bow_strip.jpg)
+![The old clip](old_shoot_strip.jpg)
+
+## Female 5k
+
+Source: `V4/5k_poly_female.fbx`, run at 1.663 m through the same tools, with the same 39 bones, names, sockets and eight cut lines. "Before" is the same mesh with the earlier weighting.
+
+| 14 poses, with the repaired clips | Female before | Female refined | Male before | Male refined |
+|---|---|---|---|---|
+| Stretched faces, shoulders | 102 | **21** | 455 | **38** |
+| Stretched faces, whole body | 148 | **69** | 484 | **46** |
+| Crushed faces, whole body | 502 | **498** | **547** | 587 |
+| New self-intersections | 2,372 | **2,185** | 1,577 | **1,320** |
+| Stretched faces in the bow draw | 6 | **2** | 38 | **0** |
+
+The male figures differ slightly from the first table because the bow, slash and woodcutting poses changed. The Tripo benchmark has not been re-run with the new clips, and there is no Tripo-rigged female.
+
+- **Clips:** separately loaded clips match to about 1 degree on the arms and 2 on the thighs. Foot slip is 17% walking and 9% running (male 13% and 8%).
+- **Tunic:** skin shows at 3 to 6% of tested points, 3 to 8% before.
+- **Shoulders:** the same soft armpit ridge as the male remains when the arms are raised to chop.
+
+| Cut | Female points | Male points |
+|---|---|---|
+| Neck | 20 | 24 |
+| Upper arm | 13 | 17 |
+| Forearm | 13 | 15 |
+| Wrist | 9 | 14 |
+| Waist | 28 | 30 |
+| Thigh | 16 | 15 |
+| Shin | 13 | 13 |
+| Ankle | 13 | 13 |
+
+The boundaries sit at matching places, but the point counts differ, so a garment or head must be fitted to each body and cannot share one edge.
+
+**Two things to settle in the sculpt:**
+
+1. **Hands.** Her fingers are sculpted apart and splayed, while the male's are one mitten. The shared bones close them as one block, so her grip encloses 67% of the haft against 81% for the male, her thumb stands off, and her fist stays partly open. A stricter fit and an extra finger bone did not help. Sculpting her fingers together like the male's would.
+2. **Face pieces.** Both eyebrows and one eye are separate pieces laid on the head, and there are 160 open edges around the brows, eyes and mouth. They were left alone, because filling them would change the face. One closed head would be safer for the dialogue head.
+
+![Female close-ups](female_closeups_1.jpg)
+![Female close-ups](female_closeups_2.jpg)
+![Female poses](female_poses_1.jpg)
+![Female poses](female_poses_2.jpg)
+![Hands](hands_both.jpg)
+![Female cut lines](female_cut_lines.jpg)
+![Female tunic](female_tunic.jpg)
+![Both bodies](both_footage_frames.jpg)
+
 ## Files
 
-`tools/char/lab/`: `lab_rig.py` (weights), `lab_topo.py` (hole and cut lines), `lab_grip.py` (grip fitting), `lab_import.py` (the shipped importer with the fitted grip), `body_patch.mjs` (clip fix), `lab_run.mjs` (`hands`, `dropin`, `tpose`, `measure`, `film`). Models stay on the Director's PC.
+`tools/char/lab/`: `lab_rig.py` (weights), `lab_topo.py` (hole and cut lines), `lab_grip.py` (grip fitting), `lab_import.py` (the shipped importer with the fitted grip), `lab_clips.py` (second hand and bow draw), `body_patch.mjs` (clip fix), `lab_run.mjs` (`hands`, `dropin`, `tpose`, `measure`, `strip`, `near`, `film`). Models stay on the Director's PC.
