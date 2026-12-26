@@ -53,6 +53,10 @@ Same triangles as the untextured build, and the same crossings within a few coun
 | Specks of skin at the nape | head fully down (stress), both | geometry | minor |
 | Hammer and shield pass through armor | carry, run, block | animation | not the armor |
 
+**Final paint, 3eeeae9:** the shoulder-top mail is now dark and no longer reads as skin (two-handed swing 0.6 s, both bodies). Positions, weights and
+triangles are byte for byte those of ea7f15a in all ten files, so the movement results stand. Comparison sheets were made from this commit with
+`board --sets models:steel,painted:steel --rev 3eeeae9`; they show the concept sheet, so they stay out of git.
+
 Casting is otherwise clean: the three shoulder plates stay stacked and the arm opening shows painted mail.
 The helmet must hide hair and beards, as before. In mixed outfits the Ridge Wool hood on Steel's collar is still the weakest pair.
 
