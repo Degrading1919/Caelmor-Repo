@@ -325,3 +325,26 @@ if (mode === 'duo') {
  }, G);
  await writeFile(OUT + 'duo.jpg', Buffer.from(url.split(',')[1], 'base64')); await b.close(); srv.close();
 }
+// Every hairstyle or beard on its head: `hair --bodies ref5k --only "^hair_" --out name`. Six views a style; `sunk` is the share of hair points inside the body
+// at rest and in each move (roots are always sunk a little, so read the change), `through` the skin points outside the hair.
+if (mode === 'hair') {
+ const {readdirSync} = await import('node:fs'), dir = 'research/asset_production/models/glb/', b = await launch(), p = await go(b, ALL, 260, 260);
+ for (const n of arg('--bodies', 'ref5k').split(',')) {
+  const sex = n.includes('reff') ? '_female.glb' : '_male.glb', part = +arg('--part', 0), files = readdirSync(dir).filter(f => f.endsWith(sex) && new RegExp(arg('--only', '^(hair|beard)_')).test(f)).filter((f, i) => !arg('--of') || i % +arg('--of') === part);
+  const res = await p.evaluate(async ([n, files, dir, also, turn, nod]) => {
+   const T = L.T, W = 240, cv = document.createElement('canvas'), C = 6, per = Math.ceil(files.length / 2); cv.width = W * C * 2; cv.height = W * per; const g = cv.getContext('2d'), out = {}; L.r.setSize(W, W); L.cam.aspect = 1; L.r.toneMappingExposure = 1.8; const h = L.make(n); h.updateMatrixWorld(true); L.restOf(h); L.prep(h); L.seats(h);
+   // One frozen copy of the head and shoulders per pose: every style is measured against the same five.
+   const hip0 = h.userData.body.bones.hips.position.clone(); const frozen = {}, dirs = [[1, .013, .021], [.017, 1, .011], [.019, .023, 1]].map(d => new T.Vector3(...d).normalize()), rc = new T.Raycaster(), freeze = key => {if (frozen[key]) return frozen[key]; const M = h.userData.body.body, I = M.geometry.index, m = h.userData.body.bones.head.getWorldPosition(new T.Vector3()), v = L.verts(h, [...Array(M.geometry.attributes.position.count).keys()]), pos = []; for (let f = 0; f < I.count; f += 3) {const t = [0, 1, 2].map(k => v[I.getX(f + k)]); if (t.some(q => q.distanceTo(m) < .45)) for (const q of t) pos.push(q.x, q.y, q.z)} const G = new T.BufferGeometry(); G.setAttribute('position', new T.Float32BufferAttribute(pos, 3)); return frozen[key] = new T.Mesh(G, new T.MeshBasicMaterial({side: T.DoubleSide}))};
+   const sunkOf = (o, key) => {const B = freeze(key), A = o.geometry.attributes.position, st = Math.max(1, Math.floor(A.count / 150)), q = new T.Vector3(); let k = 0, all = 0; for (let i = 0; i < A.count; i += st) {all++; o.localToWorld(q.fromBufferAttribute(A, i)); let odd = 0; for (const d of dirs) {rc.set(q, d); odd += new Set(rc.intersectObject(B, false).map(x => x.distance.toFixed(5))).size % 2} if (odd >= 2) k++} return Math.round(k / all * 100)};
+   for (const [j, f] of files.entries()) {
+    const c = h.userData.body, x0 = (j >= per ? C : 0) * W, y0 = (j % per) * W, bind = () => {for (const [k, q] of Object.entries(c.bind)) c.bones[k].quaternion.copy(q); for (const a of c.mixer._actions) a.setEffectiveWeight(0); c.bones.hips.position.copy(hip0); h.updateMatrixWorld(true)}; bind(); await L.wear(h, ['/' + dir + f, ...also.map(a => '/' + dir + a)]); if (also.some(a => /_torso_/.test(a))) L.cover(h, true); const o = h.worn[0], tris = (o.geometry.index?.count ?? o.geometry.attributes.position.count) / 3, row = [];
+    const hd = () => c.bones.head.getWorldPosition(new T.Vector3()).add(new T.Vector3(0, .04, 0)), shot = (k, d, fov = 13) => {const m = hd(); view([m.x + d[0], m.y + d[1], m.z + d[2]], [m.x, m.y, m.z], fov); L.r.render(L.s, L.cam); g.drawImage(L.r.domElement, x0 + k * W, y0)};
+    for (const [k, [clip, at]] of [['', 0], ['run', .2], ['bow', 1.1], ['impact_2h', .48], ['impact_2h', .76]].entries()) {if (clip) L.pose(h, [[clip, at]]); if ((turn || nod) && !k) {const q = new T.Quaternion().setFromEuler(new T.Euler(nod * Math.PI / 180, turn * Math.PI / 180, 0, 'YXZ')), P = c.bones.head.parent.getWorldQuaternion(new T.Quaternion()); c.bones.head.quaternion.premultiply(P.clone().invert().multiply(q).multiply(P)); h.updateMatrixWorld(true)} row.push(sunkOf(o, clip + at)); if (k === 0) {shot(0, [-1, .15, 1.9]); shot(1, [2.1, .1, .1]); shot(2, [.3, .3, -2.1], 15)} if (k === 1) shot(3, [1.7, .7, -1.2], 17); if (k === 2) shot(4, [1.2, .5, -1.7], 17); if (k === 3) shot(5, [-1.2, .5, -1.7], 17)}
+    out[f.replace('.glb', '')] = {tris, sunk: row.join('/')}; g.fillStyle = '#fff'; g.font = '14px Arial'; g.fillText(f.replace(/_(fe)?male.glb/, ''), x0 + 5, y0 + 16);
+   }
+   return {url: cv.toDataURL('image/jpeg', .87), out};
+  }, [n, files, dir, arg('--also', '').split(',').filter(Boolean), +arg('--turn', 0), +arg('--nod', 0)]);
+  await writeFile(OUT + `hair_${arg('--out', 'x')}_${n}.jpg`, Buffer.from(res.url.split(',')[1], 'base64')); for (const [k, v] of Object.entries(res.out)) console.log(k, v.tris, v.sunk);
+ }
+ await b.close(); srv.close();
+}

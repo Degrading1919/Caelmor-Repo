@@ -90,7 +90,7 @@ Centre heights in the A-pose, in metres. Each skin zone hides as a whole when a 
    body's own loops, so weights transfer cleanly.
 6. Model on the male, then fit to the female. Do not just scale: her waist is higher and narrower.
 
-7. Gloves hide the whole hand.
+7. Gloves hide the whole hand. Hair and beards hide no skin; a helmet hides only skin that moves with the head.
 8. Two plates that cross a joint share one weight blend, or keep 1.5 cm clearance at full bend.
 9. A plate that bends gets the same weights and the same triangle split on its inner and outer face, or no inner face.
 

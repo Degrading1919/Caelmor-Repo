@@ -31,12 +31,30 @@ The 24 weapons whose files changed in 25551be were rerun on both bodies, overlap
 | Piece | Poses tested | Result |
 |---|---|---|
 | base shirt and trousers | rest, chop, slash, run | pass; at most 10 visible skin points |
-| iron set, third fit (842940a; head, torso, legs, feet, hands) | chop wind-up and hit, thrust, block, two-handed slash, run; all viewed on both bodies | works as a set. Left to fix: dark slits on the shoulder caps and hip plates when they bend (chop, slash, run). These are the plates' own inner faces crossing the outer ones, shown by rendering inside faces in red |
+| iron set, fourth build (ed1345f) | chop wind-up and hit, two-handed slash, run; viewed on both bodies | works as a set. The dark slits on the shoulder caps and hip plates are gone. Thrust and block were viewed on the third fit |
 | iron set, first version | also walk and bow draw | not repeated on later fits |
-| hair_tousled, hair_low_bun, short beard | rest, run (bow draw and chop before the socket correction) | fit at hairline, ears and nape. The long bun touches nothing in these poses |
-| helmet over hair | rest, run | beard works; tall hair and the bun break through, so closed helmets must hide hair |
+| 30 hairstyles, 10 beards (ed1345f) | rest, run, bow draw, chop; all viewed (`hair_on_male.jpg`, `hair_on_female.jpg`, `beards_on_male.jpg`); each beard with hair_short_swept | hairline, ears and nape fit. None slides on the head |
+| 12 long styles and 2 long beards | head turned 55, nod 30 down, 25 back; bare and over the iron collar | see Long hair below |
+| iron helmet over 14 hairstyles, 2 beards | rest, run, bow draw, chop | all 14 hairstyles show through or stick out, so closed helmets must hide hair. Both beards look right and stay visible |
 
 Pictures: `iron_set_game_camera.jpg` (game's default camera and closer), `iron_set_both_bodies.jpg`, `weapon_fit_both_bodies.jpg`.
+
+### Long hair
+
+Share of hair points inside the bare body, at rest and at the worst head pose. Some is always sunk at the roots, so read the change.
+
+| Style | Rest | Worst | What shows |
+|---|---|---|---|
+| hair_straight | 7% | 17%, head back | ends sink into the shoulders; stands off the back on a nod; the iron collar cuts it in the bow draw |
+| hair_twin_braids | 11% | 23%, nod | braids pass into the chest; float forward with the head back |
+| hair_side_braid | 8% | 16%, nod | same as the twin braids |
+| hair_shoulder | 8% | 16%, head back | ends sink into the neck and the iron collar |
+| hair_waves | 5% | 10%, head back | slight |
+| beard_long_beard, beard_braided_beard | 19%, 16% | 20%, 19% | bare is fine; both sink into the iron collar on a nod |
+| hair_crest_braid | 8% | 13%, head back | slight |
+| hair_medium, hair_curly, hair_high_tail, hair_low_tail, hair_tied_back | | within 4 points | fine |
+
+Recommended, not done: let the lower part of straight, shoulder and waves follow the existing neck and upper spine bones. Give the two braid styles one swing bone per braid. Beards can stay rigid. The other styles need nothing.
 
 ## Movement families (`tools/char/lab/lab_moves.py`)
 
@@ -90,4 +108,5 @@ Middle of four runs, with the lowest and highest run in brackets. Milliseconds p
 ## For review
 
 - Closed helmets hide hair and keep beards.
+- Hair and beards never hide skin. A helmet hides only skin that moves with the head. My first version broke this and opened holes in the neck on a nod.
 - Both bodies, in particular whether her face still looks right.
