@@ -138,31 +138,31 @@
   "family": "steel",
   "tris": 882,
   "budget": 12000,
-  "gpu_verts": 566,
+  "gpu_verts": 568,
   "zones": 1,
   "draw_calls": 1,
   "open_edges": 0,
   "sliver_tris": 0,
   "size": [
-   0.265,
+   0.282,
    0.237,
    0.288
   ],
   "min": [
-   -0.133,
-   -0.123,
+   -0.141,
+   -0.119,
    1.42
   ],
   "max": [
-   0.133,
-   0.113,
+   0.141,
+   0.118,
    1.708
   ],
   "anchors": {},
   "set": "echohewn_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 27256
+  "glb_bytes": 27332
  },
  "echohewn_head_male": {
   "id": "echohewn_head_male",
@@ -171,31 +171,31 @@
   "family": "steel",
   "tris": 882,
   "budget": 12000,
-  "gpu_verts": 566,
+  "gpu_verts": 568,
   "zones": 1,
   "draw_calls": 1,
   "open_edges": 0,
   "sliver_tris": 0,
   "size": [
-   0.279,
-   0.249,
+   0.297,
+   0.255,
    0.293
   ],
   "min": [
-   -0.139,
-   -0.107,
+   -0.148,
+   -0.102,
    1.455
   ],
   "max": [
-   0.139,
-   0.142,
+   0.148,
+   0.152,
    1.748
   ],
   "anchors": {},
   "set": "echohewn_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 27256
+  "glb_bytes": 27328
  },
  "echohewn_legs_female": {
   "id": "echohewn_legs_female",
@@ -268,58 +268,58 @@
   "name": "Echohewn Mantle",
   "category": "torso",
   "family": "steel",
-  "tris": 5122,
+  "tris": 5050,
   "budget": 12000,
-  "gpu_verts": 3845,
+  "gpu_verts": 3836,
   "zones": 2,
   "draw_calls": 1,
   "open_edges": 0,
   "sliver_tris": 0,
   "size": [
-   0.729,
-   0.327,
-   0.542
+   0.737,
+   0.326,
+   0.541
   ],
   "min": [
-   -0.364,
+   -0.369,
    -0.161,
    0.947
   ],
   "max": [
-   0.364,
-   0.166,
+   0.369,
+   0.165,
    1.489
   ],
   "anchors": {},
   "set": "echohewn_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 259124
+  "glb_bytes": 258188
  },
  "echohewn_torso_male": {
   "id": "echohewn_torso_male",
   "name": "Echohewn Mantle",
   "category": "torso",
   "family": "steel",
-  "tris": 5118,
+  "tris": 5042,
   "budget": 12000,
-  "gpu_verts": 3841,
+  "gpu_verts": 3798,
   "zones": 2,
   "draw_calls": 1,
   "open_edges": 0,
   "sliver_tris": 0,
   "size": [
-   0.851,
+   0.876,
    0.403,
-   0.618
+   0.617
   ],
   "min": [
-   -0.426,
+   -0.438,
    -0.164,
    0.913
   ],
   "max": [
-   0.426,
+   0.438,
    0.24,
    1.531
   ],
@@ -327,7 +327,7 @@
   "set": "echohewn_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 259108
+  "glb_bytes": 256248
  },
  "steel_feet_female": {
   "id": "steel_feet_female",
