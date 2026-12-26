@@ -1,0 +1,31 @@
+# Stillwater Serpent: untextured review, round 3
+
+26 December 2026. Boots 2260d88; torso, hands and legs bc22f58. Both bodies. Advice only. Collin alone approves art.
+
+**Verdict: hands and legs pass, and so does the woman's torso. Two small fixes remain: the man's armhole and a gap in the boots.**
+
+![Evidence](serpent_geometry_round3.jpg)
+
+| Round 2 point | Result |
+|---|---|
+| 1. Pale chest panel | Fixed. It now reads as one diagonal band, front and back. It is still wide on the woman; accepted |
+| 2. Man's front armhole | **Not fixed.** The shirt is there, but the edge of the pale panel still has steps and a notch at the arm (top row, pictures 1, 2 and 4) |
+| 3. Bracer edge and straps | Fixed |
+| 4. Back straps at the hem | Fixed |
+| 5. Neck folds and slivers | Fixed |
+| 6. Run at 0.88 s | Fixed |
+| 7. Casting, front scales | Fixed |
+
+## Must fix
+1. **Man's armhole:** give the pale panel and the teal panel under it one smooth curved edge, as on the woman.
+2. **Boots, both bodies:** the rim is whole and the sole is one clean line. But from the front, a slit beside the toe shows the background straight through the shoe (middle row, pictures 1 and 2). Close it before the boots are painted.
+
+## Optional
+- A few pale slivers show between shoulder scales when casting and bending far forward.
+- A small scrap sits beside the front strap, just under the belt.
+
+## Left for the fitted review
+The bracer still cuts into the vest and belt in casting. The movement thread is checking whether the pose or the shape causes it.
+
+## Method
+view.py close views of both bodies, and 16 lab views per body in motion. Speed was not measured here.
