@@ -3,6 +3,16 @@
 Experimental, 26 December 2026. Covers section 8 of `benchmarks/BRIEF.md`, the speed half of section 5 and the
 matched views of section 9. Nothing here touches the live game. Fitting limits are in `BENCHMARK_LIMITS.md`.
 
+## Dawnmetal, untextured, 90648ca (December 27)
+
+First full movement test, both bodies, bare skin marked, no cast shadow. **Held for two faults.** Crossings 135 man, 115 woman. Skin 1 point at the head on the man, none counted on the woman.
+
+- **Run, from the front, .1, .2 and .5 s, both bodies, also .6 s and the hit reaction on the man (weighting or geometry):** dark pieces of the trousers come through the front plate just below the belt. Easy to see, dark on pale.
+- **Helmet, both bodies, in every pose (geometry):** a pinhole on the center line of the crown, in front of the top. Marked skin shows through it on the woman in casting at 2.4 s. The skin count on the woman misses it.
+- **Casting .8 to 2.4 s:** the shirt under the shoulder ends in a ragged edge at the top of the armhole, and small dark chips show beside it, both bodies. At 4.4 s a small dark nick behind the right shoulder, both bodies.
+- **Run:** the light center line kinks above the belt.
+- **Stress poses:** in the kneel the front plate folds over the thigh; with the arms overhead the woman's shoulder caps pass through the back plate.
+
 ## Hollowglass and Deepwrought, untextured, bd84d28 (December 27)
 
 First full movement test, both bodies, bare skin marked, no cast shadow. **Both pass, with the faults below.**
