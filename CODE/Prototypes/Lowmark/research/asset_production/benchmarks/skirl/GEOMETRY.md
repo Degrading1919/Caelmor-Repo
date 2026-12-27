@@ -1,6 +1,6 @@
 # Skirl: geometry
 
-27 December 2026. Second version, untextured, both bodies. Changed after review round 1; second review pending. Not in the game.
+27 December 2026. Third version, untextured, both bodies. New torso after review round 2; third review pending. Not in the game.
 
 Brief: `../briefs/plate/06_SKIRL.md`. Build: `skirl.py`. Pictures: `skirl_geometry.jpg`.
 
@@ -11,11 +11,11 @@ Thin horn blades lean back from the crown, shoulders, elbows and shins, as if th
 | Piece | Triangles | GPU vertices |
 |---|---|---|
 | head | 2,209 / 2,210 | 1,990 / 1,985 |
-| torso | 4,972 / 4,982 | 4,478 / 4,481 |
+| torso | 4,972 / 4,982 | 4,482 / 4,485 |
 | hands | 2,772 / 2,770 | 2,701 / 2,748 |
 | legs | 5,260 / 5,260 | 5,150 / 5,131 |
 | feet | 1,762 / 1,762 | 1,547 / 1,530 |
-| **Set** | 16,975 / 16,984 | 15,866 / 15,875 |
+| **Set** | 16,975 / 16,984 | 15,870 / 15,879 |
 
 ## How it is built
 - Helmet: narrow skull and a face that runs forward to a sharp keel. Two eye slits drop toward the nose, two slots in each cheek. The crest is one tall blade on the center line, rising to a sharp tip that leans back behind the crown, then running down to the nape.
@@ -36,8 +36,11 @@ Thin horn blades lean back from the crown, shoulders, elbows and shins, as if th
 ## Changes after review round 1
 Taller, thicker crest with a tip; shoulder blades with a long base in the cap; three wider ribs; a drawn-in waist on the man; breast and back plates that reach further round the armhole, so the dark opening in casting is narrower.
 
+## Changes after review round 2
+The free tips of the shoulder blades rise and lean back again. The three ribs start closer together and read as one fan.
+
 ## Movement test
-`lab_suite.mjs test`, 45 movements and poses on each body, 90 results, on the second version.
+`lab_suite.mjs test`, 45 movements and poses on each body, 90 results, repeated on the third version.
 - Skin in 6 results, 1 point each at the head, 2 to 3 mm.
 - Shape change in 74 results: mostly very short edges on the thin ribs, which bend with the chest plate, and the hip plates and tails, which follow the hips at the top and the thigh below.
 
@@ -45,6 +48,6 @@ Looked at on both bodies, with bare skin marked: standing, neck front and back, 
 
 ## Known faults
 - High step and kneel: the front cloth and the hip plate fold up over the raised thigh.
-- Casting at 1.2 s: the root of the left shoulder blade touches the collar, seen as a small tip.
+- Casting at 1.2 to 1.4 s, on the man: the tip of the left shoulder blade passes close to the jaw and shows as a small point between helmet and collar.
 - With the arms down, the elbow blade lies close to the hip plate.
 - Colors are placeholders.

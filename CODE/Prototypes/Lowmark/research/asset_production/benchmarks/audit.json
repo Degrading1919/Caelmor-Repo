@@ -2639,6 +2639,336 @@
   "concept": "",
   "glb_bytes": 229600
  },
+ "mirewrought_feet_female": {
+  "id": "mirewrought_feet_female",
+  "name": "Mirewrought Flat Boots",
+  "category": "feet",
+  "family": "steel",
+  "tris": 1886,
+  "budget": 9000,
+  "gpu_verts": 1647,
+  "zones": 2,
+  "draw_calls": 1,
+  "open_edges": 0,
+  "sliver_tris": 0,
+  "size": [
+   0.574,
+   0.313,
+   0.178
+  ],
+  "min": [
+   -0.287,
+   -0.158,
+   -0.002
+  ],
+  "max": [
+   0.287,
+   0.155,
+   0.176
+  ],
+  "anchors": {},
+  "set": "mirewrought_armour",
+  "painted_later": [],
+  "concept": "",
+  "glb_bytes": 116680
+ },
+ "mirewrought_feet_male": {
+  "id": "mirewrought_feet_male",
+  "name": "Mirewrought Flat Boots",
+  "category": "feet",
+  "family": "steel",
+  "tris": 1886,
+  "budget": 9000,
+  "gpu_verts": 1629,
+  "zones": 2,
+  "draw_calls": 1,
+  "open_edges": 0,
+  "sliver_tris": 0,
+  "size": [
+   0.564,
+   0.32,
+   0.18
+  ],
+  "min": [
+   -0.282,
+   -0.177,
+   -0.002
+  ],
+  "max": [
+   0.282,
+   0.143,
+   0.178
+  ],
+  "anchors": {},
+  "set": "mirewrought_armour",
+  "painted_later": [],
+  "concept": "",
+  "glb_bytes": 115856
+ },
+ "mirewrought_hands_female": {
+  "id": "mirewrought_hands_female",
+  "name": "Mirewrought Heavy-Cuffed Gauntlets",
+  "category": "hands",
+  "family": "steel",
+  "tris": 3002,
+  "budget": 9000,
+  "gpu_verts": 2988,
+  "zones": 2,
+  "draw_calls": 1,
+  "open_edges": 0,
+  "sliver_tris": 0,
+  "size": [
+   0.803,
+   0.228,
+   0.406
+  ],
+  "min": [
+   -0.401,
+   -0.1,
+   0.745
+  ],
+  "max": [
+   0.401,
+   0.128,
+   1.151
+  ],
+  "anchors": {},
+  "set": "mirewrought_armour",
+  "painted_later": [],
+  "concept": "",
+  "glb_bytes": 198492
+ },
+ "mirewrought_hands_male": {
+  "id": "mirewrought_hands_male",
+  "name": "Mirewrought Heavy-Cuffed Gauntlets",
+  "category": "hands",
+  "family": "steel",
+  "tris": 3004,
+  "budget": 9000,
+  "gpu_verts": 2884,
+  "zones": 2,
+  "draw_calls": 1,
+  "open_edges": 0,
+  "sliver_tris": 0,
+  "size": [
+   0.909,
+   0.229,
+   0.433
+  ],
+  "min": [
+   -0.454,
+   -0.096,
+   0.731
+  ],
+  "max": [
+   0.454,
+   0.133,
+   1.164
+  ],
+  "anchors": {},
+  "set": "mirewrought_armour",
+  "painted_later": [],
+  "concept": "",
+  "glb_bytes": 193084
+ },
+ "mirewrought_head_female": {
+  "id": "mirewrought_head_female",
+  "name": "Mirewrought Terraced Helm",
+  "category": "head",
+  "family": "steel",
+  "tris": 3234,
+  "budget": 9000,
+  "gpu_verts": 2940,
+  "zones": 3,
+  "draw_calls": 1,
+  "open_edges": 0,
+  "sliver_tris": 0,
+  "size": [
+   0.259,
+   0.272,
+   0.286
+  ],
+  "min": [
+   -0.13,
+   -0.159,
+   1.396
+  ],
+  "max": [
+   0.13,
+   0.113,
+   1.682
+  ],
+  "anchors": {},
+  "set": "mirewrought_armour",
+  "painted_later": [],
+  "concept": "",
+  "glb_bytes": 127052
+ },
+ "mirewrought_head_male": {
+  "id": "mirewrought_head_male",
+  "name": "Mirewrought Terraced Helm",
+  "category": "head",
+  "family": "steel",
+  "tris": 3234,
+  "budget": 9000,
+  "gpu_verts": 2948,
+  "zones": 3,
+  "draw_calls": 1,
+  "open_edges": 0,
+  "sliver_tris": 0,
+  "size": [
+   0.225,
+   0.27,
+   0.276
+  ],
+  "min": [
+   -0.112,
+   -0.139,
+   1.446
+  ],
+  "max": [
+   0.112,
+   0.13,
+   1.722
+  ],
+  "anchors": {},
+  "set": "mirewrought_armour",
+  "painted_later": [],
+  "concept": "",
+  "glb_bytes": 127296
+ },
+ "mirewrought_legs_female": {
+  "id": "mirewrought_legs_female",
+  "name": "Mirewrought Terraced Leg Armor",
+  "category": "legs",
+  "family": "steel",
+  "tris": 6178,
+  "budget": 9000,
+  "gpu_verts": 5906,
+  "zones": 2,
+  "draw_calls": 1,
+  "open_edges": 0,
+  "sliver_tris": 0,
+  "size": [
+   0.527,
+   0.389,
+   0.995
+  ],
+  "min": [
+   -0.263,
+   -0.169,
+   0.132
+  ],
+  "max": [
+   0.263,
+   0.22,
+   1.127
+  ],
+  "anchors": {},
+  "set": "mirewrought_armour",
+  "painted_later": [],
+  "concept": "",
+  "glb_bytes": 381060
+ },
+ "mirewrought_legs_male": {
+  "id": "mirewrought_legs_male",
+  "name": "Mirewrought Terraced Leg Armor",
+  "category": "legs",
+  "family": "steel",
+  "tris": 6178,
+  "budget": 9000,
+  "gpu_verts": 5894,
+  "zones": 2,
+  "draw_calls": 1,
+  "open_edges": 0,
+  "sliver_tris": 0,
+  "size": [
+   0.529,
+   0.41,
+   0.954
+  ],
+  "min": [
+   -0.264,
+   -0.18,
+   0.134
+  ],
+  "max": [
+   0.264,
+   0.23,
+   1.088
+  ],
+  "anchors": {},
+  "set": "mirewrought_armour",
+  "painted_later": [],
+  "concept": "",
+  "glb_bytes": 380740
+ },
+ "mirewrought_torso_female": {
+  "id": "mirewrought_torso_female",
+  "name": "Mirewrought Stacked Plate",
+  "category": "torso",
+  "family": "steel",
+  "tris": 6552,
+  "budget": 9000,
+  "gpu_verts": 6158,
+  "zones": 2,
+  "draw_calls": 1,
+  "open_edges": 0,
+  "sliver_tris": 0,
+  "size": [
+   0.707,
+   0.377,
+   0.521
+  ],
+  "min": [
+   -0.354,
+   -0.18,
+   0.948
+  ],
+  "max": [
+   0.354,
+   0.197,
+   1.469
+  ],
+  "anchors": {},
+  "set": "mirewrought_armour",
+  "painted_later": [],
+  "concept": "",
+  "glb_bytes": 397416
+ },
+ "mirewrought_torso_male": {
+  "id": "mirewrought_torso_male",
+  "name": "Mirewrought Stacked Plate",
+  "category": "torso",
+  "family": "steel",
+  "tris": 6530,
+  "budget": 9000,
+  "gpu_verts": 6034,
+  "zones": 2,
+  "draw_calls": 1,
+  "open_edges": 0,
+  "sliver_tris": 0,
+  "size": [
+   0.849,
+   0.411,
+   0.641
+  ],
+  "min": [
+   -0.424,
+   -0.195,
+   0.913
+  ],
+  "max": [
+   0.424,
+   0.217,
+   1.555
+  ],
+  "anchors": {},
+  "set": "mirewrought_armour",
+  "painted_later": [],
+  "concept": "",
+  "glb_bytes": 390688
+ },
  "ridgewool_feet_female": {
   "id": "ridgewool_feet_female",
   "name": "Ridge Wool Felt Shoes",
@@ -3570,14 +3900,14 @@
   "family": "steel",
   "tris": 4982,
   "budget": 9000,
-  "gpu_verts": 4481,
+  "gpu_verts": 4485,
   "zones": 2,
   "draw_calls": 1,
   "open_edges": 0,
   "sliver_tris": 4,
   "size": [
    0.707,
-   0.346,
+   0.356,
    0.531
   ],
   "min": [
@@ -3587,14 +3917,14 @@
   ],
   "max": [
    0.354,
-   0.176,
+   0.186,
    1.479
   ],
   "anchors": {},
   "set": "skirl_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 294004
+  "glb_bytes": 294228
  },
  "skirl_torso_male": {
   "id": "skirl_torso_male",
@@ -3603,7 +3933,7 @@
   "family": "steel",
   "tris": 4972,
   "budget": 9000,
-  "gpu_verts": 4478,
+  "gpu_verts": 4482,
   "zones": 2,
   "draw_calls": 1,
   "open_edges": 0,
@@ -3627,7 +3957,7 @@
   "set": "skirl_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 293900
+  "glb_bytes": 294124
  },
  "steel_feet_female": {
   "id": "steel_feet_female",
@@ -4096,9 +4426,9 @@
   "name": "Stillsilver Crested Helm",
   "category": "head",
   "family": "steel",
-  "tris": 2751,
+  "tris": 2839,
   "budget": 9000,
-  "gpu_verts": 2164,
+  "gpu_verts": 2218,
   "zones": 3,
   "draw_calls": 1,
   "open_edges": 0,
@@ -4106,7 +4436,7 @@
   "size": [
    0.236,
    0.269,
-   0.328
+   0.321
   ],
   "min": [
    -0.113,
@@ -4116,22 +4446,22 @@
   "max": [
    0.123,
    0.118,
-   1.724
+   1.717
   ],
   "anchors": {},
   "set": "stillsilver_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 96140
+  "glb_bytes": 98612
  },
  "stillsilver_head_male": {
   "id": "stillsilver_head_male",
   "name": "Stillsilver Crested Helm",
   "category": "head",
   "family": "steel",
-  "tris": 2752,
+  "tris": 2840,
   "budget": 9000,
-  "gpu_verts": 2164,
+  "gpu_verts": 2218,
   "zones": 3,
   "draw_calls": 1,
   "open_edges": 0,
@@ -4139,7 +4469,7 @@
   "size": [
    0.216,
    0.267,
-   0.32
+   0.311
   ],
   "min": [
    -0.105,
@@ -4149,13 +4479,13 @@
   "max": [
    0.111,
    0.135,
-   1.766
+   1.757
   ],
   "anchors": {},
   "set": "stillsilver_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 96320
+  "glb_bytes": 98792
  },
  "stillsilver_legs_female": {
   "id": "stillsilver_legs_female",

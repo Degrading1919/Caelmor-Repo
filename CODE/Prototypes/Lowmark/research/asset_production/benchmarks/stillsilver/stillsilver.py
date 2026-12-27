@@ -35,8 +35,8 @@ def curl(it, S, a, h, R, r, bind, dn=1, turn=1, start=0., turns=1.25, both=False
     cord(it, P, lambda t: r * (1 - .45 * t), None, bind, name, n=7, both=both, role='metal', up=lambda p, c=at(0, 0, -.06): p - c)
 def swell(it, snap, cy, ap, f):
     """The crest: a low wave on the crown. It climbs from the wearer's left, breaks over toward the right, and runs out on the skull in front and behind. snap(point, height) lays a point on the skull."""
-    pf = ((.084, -.004), (.070, .003), (.053, .010), (.036, .019), (.020, .027), (.005, .033), (-.009, .035), (-.019, .030), (-.013, .023), (-.004, .016), (-.004, .007), (-.016, -.004)); m = len(pf); n = 13; v = []; am = curve((0, 0), (.22, .62), (.45, 1), (.62, .92), (.82, .45), (1, 0)); xc = curve((0, -.010), (.35, .000), (.7, .010), (1, .030))
-    for i in range(n): t = i / (n - 1); a = am(t); y = mix(-.066, .112, t) * f; v += [snap(Vector(((xc(t) + x * mix(.45, 1, a)) * f, cy + y, ap)), (h * a if h > 0 else h) * f) for x, h in pf]
+    pf = ((.084, -.004), (.070, .003), (.053, .010), (.036, .019), (.020, .027), (.005, .033), (-.009, .035), (-.019, .030), (-.013, .023), (-.004, .016), (-.004, .007), (-.016, -.004)); m = len(pf); n = 17; v = []; am = curve((0, 0), (.16, .20), (.34, .52), (.52, .88), (.64, 1), (.76, .84), (.88, .42), (1, 0)); xc = curve((0, -.004), (.35, .000), (.7, .006), (1, .022)); fall = curve((0, 0), (.62, 0), (.76, .010), (.88, .034), (1, .070))
+    for i in range(n): t = i / (n - 1); a = am(t); y = mix(-.088, .142, t) * f; v += [snap(Vector(((xc(t) + x * mix(.40, 1, a)) * f, cy + y, ap - fall(t) * f)), (h * a if h > 0 else h) * f) for x, h in pf]
     F = [[i * m + j, i * m + j + 1, (i + 1) * m + j + 1, (i + 1) * m + j] for i in range(n - 1) for j in range(m - 1)]; g = (n // 2) * m + 2; way = (v[g + 1] - v[g]).cross(v[g + m] - v[g]).z > 0
     it.put(v, F if way else [q[::-1] for q in F], 'metal', HD, None, False, tone=.04, closed=False, name='crest', smooth=70)
 def bead(it, S, a, h, r, bind, dn=1, both=False, off=.002):

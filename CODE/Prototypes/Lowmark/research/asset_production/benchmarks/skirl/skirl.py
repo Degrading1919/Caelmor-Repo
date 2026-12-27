@@ -59,7 +59,7 @@ def torso(b):
     plate(it, H, 180, lambda t: 180 - sideb(t), top - .006, lambda s: low - .012 * f * (1 - s) ** 2, cols=C, rows=Rw, off=lambda s, t: .0085 + .003 * soft((t - .88) / .12), rim='br', edges='br', bind=SB, center=True, name='back_plate', lip=.03, th=.007, **R1)
     # three even ribs fan up from above the bend of the waist, in front and, longer, behind
     S9 = lambda a, h, o=0.: H(a, h, o + .0090); w_ = lambda k: (lambda t: k * math.sin(math.pi * clamp(t, .02, .98)) ** .55); z0 = m0 + .040 * f
-    for c, zt, a1, a2 in ((0, top - .108 * f, 9, 27), (180, top - .055 * f, 9, 29)):
+    for c, zt, a1, a2 in ((0, top - .100 * f, 5.5, 27), (180, top - .055 * f, 6, 29)):
         rib(it, S9, [(c, z0 - .012 * f), (c, mix(z0, zt, .5)), (c, zt)], w_(.0100), .0072, SB, both=False, n=8, name='flute' if not c else 'spine')
         sg = 1 if not c else -1; rib(it, S9, [(c + sg * mix(a1, a2, q), mix(z0, zt - .006, q)) for q in (0, .25, .5, .75, 1.)], w_(.0100), .0068, SB, n=8)
     # a dark band follows the point of the plate
@@ -89,7 +89,7 @@ def shoulders(it, b, f):
     K = lambda a, h_, o_=0.: G(a, h_, o_ + .006 * max(0., 1 - abs(a - 8) / 22) * soft((h_ - .12) / .1))
     plate(it, K, line((0, -40), (.2, -60), (.6, -82), (1, -74)), line((0, 40), (.2, 60), (.6, 84), (1, 76)), .02, lambda s: .385 + .115 * pt(s, .22), cols=C, rows=(.10, .28, .48, .68, .85), off=lambda s, t: .007 + .003 * (1 - soft(t / .15)) + .007 * soft((t - .55) / .45), rim='tblr', edges='tblr', bind=LA, name='cap', th=.006, lip=.025, **R1)
     # the blade: a long base that climbs along the cap's inner edge from the front, then the free tip, outward and back
-    al, hl = curve((0, -66), (.5, -30), (1, 0)), curve((0, .23), (.4, .20), (1, .31)); m = 10; T_ = Vector((h.x + .150 * f, h.y + .098 * f, h.z + .116 * f)); hi = curve((0, .002), (.35, .014), (.75, .030), (1, .037)); R, E = [], []
+    al, hl = curve((0, -66), (.5, -30), (1, 0)), curve((0, .23), (.4, .20), (1, .31)); m = 10; T_ = Vector((h.x + (.132, .124)[b.k] * f, h.y + (.122, .126)[b.k] * f, h.z + (.146, .160)[b.k] * f)); hi = curve((0, .002), (.35, .014), (.75, .030), (1, .037)); R, E = [], []
     base = lambda t: K(al(t), hl(t), .006)
     for i in range(m): t = i / (m - 1); g = (base(min(1, t + .03)) - base(max(0, t - .03))).normalized(); w = (K(al(t), hl(t), .05) - base(t)).normalized() + Vector((.10, .15, .45)); w = (w - g * w.dot(g)).normalized(); R.append(base(t)); E.append(base(t) + w * hi(t) * f)
     r, e_ = R[-1], E[-1]; gr, ge = (R[-1] - R[-2]).normalized() * .040 * f + Vector((.006, 0, .022)), (E[-1] - E[-2]).normalized() * .050 * f + Vector((.004, 0, .014))      # both edges run on in their own direction and meet in the tip

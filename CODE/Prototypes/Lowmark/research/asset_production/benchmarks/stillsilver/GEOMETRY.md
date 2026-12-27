@@ -1,6 +1,6 @@
 # Stillsilver: geometry
 
-27 December 2026. Third version, untextured, both bodies. Changed after review round 2; third review pending. Not in the game.
+27 December 2026. Fourth version, untextured, both bodies. New crest after review round 3; fourth review pending. Not in the game.
 
 Brief: `../briefs/plate/05_STILLSILVER.md`. Build: `stillsilver.py`. Pictures: `stillsilver_geometry.jpg`.
 
@@ -10,15 +10,15 @@ Pale metal that looks poured, with one wave running round the whole body: from t
 ## Counts, male / female
 | Piece | Triangles | GPU vertices |
 |---|---|---|
-| head | 2,752 / 2,751 | 2,164 / 2,164 |
+| head | 2,840 / 2,839 | 2,218 / 2,218 |
 | torso | 5,886 / 5,896 | 5,081 / 5,148 |
 | hands | 3,604 / 3,602 | 3,079 / 3,183 |
 | legs | 5,772 / 5,772 | 5,256 / 5,258 |
 | feet | 1,810 / 1,810 | 1,509 / 1,518 |
-| **Set** | 19,824 / 19,831 | 17,089 / 17,271 |
+| **Set** | 19,912 / 19,919 | 17,143 / 17,325 |
 
 ## How it is built
-- Helmet: smooth round skull. One raised band runs from behind the right cheek over the brow side. The crest is one low wave on the crown: it climbs from the wearer's left, breaks over toward the right and runs out on the skull in front and behind. The band picks it up behind and runs down to the left. Calm rounded face plate, curved eye slit, one soft upright slot a side, one bead at the left temple.
+- Helmet: smooth round skull. One raised band runs from behind the right cheek over the brow side. The crest is one long wave along the head, low near the brow and highest behind the crown. It climbs from the wearer's left, breaks over toward the right and runs out toward the nape. The band picks it up behind and runs down to the left. Calm rounded face plate, curved eye slit, one soft upright slot a side, one bead at the left temple.
 - Chest: breast and belly part along one long ripple, higher on the left. The wave is narrow at the right ribs, full over the breast, passes the bead and runs on over the left shoulder, where the back takes it up. The same wave falls wider and simpler over the back.
 - Shoulders: on the left the wave rolls over the cap and breaks the outline, and two plates step out below it. On the right a plain rounded cap with one plate below it, both with a clear S-edge.
 - Forearms: one shell with a wrapped seam from the inner elbow to the wrist and one curl. A smooth hand plate over two knuckle ripples.
@@ -34,8 +34,11 @@ Crest, chest wave, front of the skirt, knees and right shoulder as described abo
 ## Changes after review round 2
 New crest, hip leaves joined to the back sweeps, narrower knees with a gap on the man, and breast and back plates that reach further round the armhole, so the dark opening in casting is narrower.
 
+## Change after review round 3
+The crest is stretched along the head; before, it was a round ball from the side. Only the helmet changed.
+
 ## Movement test
-`lab_suite.mjs test`, 45 movements and poses on each body, 90 results, on the third version.
+`lab_suite.mjs test`, 45 movements and poses on each body, 90 results, repeated on the fourth version.
 - Skin in 6 results, 1 point each at the head, 2 to 3 mm.
 - Shape change in 74 results: the skirt, which follows the hips at the top and the thigh below.
 
