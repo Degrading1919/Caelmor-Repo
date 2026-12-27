@@ -950,3 +950,25 @@ Both bodies next to the sheet, untextured, standing and in 16 views in movement,
 **Triangles:** 20,850 is acceptable for now. Fewer tiers and one common armhole border should bring it down.
 
 Small: the shoulder points at 4.4 s and the terraces folding in the kneel, which I did not look at myself.
+
+## Mirewrought, round 2 (a2f796e)
+
+Both bodies next to the sheet, untextured, standing and in 20 views in movement, boots beside Iron. **Passes untextured, on both bodies.**
+
+![Mirewrought, round 2](mirewrought_2.jpg)
+
+- **Tiers:** two thick, blunt steps on the chest and three on the skirt, clearly visible at game distance. The torso now looks like stacked plates and no longer like cloth.
+- **Helmet:** the dome slopes to the back and the brow runs into the rear tier. From the side it is now one of the best plate helmets.
+- **Boots:** wide, square and flat on a thick slab. By eye the sole is about as broad as Iron's and flatter; I did not measure it.
+- **Knees:** a real step and a narrow gap.
+- **Armhole:** one border front and back, no more torn points in chopping on the man; on the woman the front tiers still overlap a little at 0.7 s. Casting is clean.
+- **Bow, two-handed slash and overhead:** clean on both bodies. In the kneel the terraces stand up over the thigh, as on the other sets.
+
+Small, for the next time the torso is opened: the stone narrows downward and has a pale top inside the loop, so it looks a little like a small bucket. Make it widest at the bottom, as on the sheet.
+
+## Small changes to four sets that had passed (0a8cb9f, 7491bdf)
+
+- **Skirl and Stillsilver, legs:** in the run at 0.1, 0.3 and 0.5 s from behind nothing shows through the plates, on both bodies. Standing looks right. On Stillsilver a small dark nick shows on the hip plate at 0.5 s.
+- **Homespun and Goat leather, torso:** no loose flap under the raised arm in chopping, and standing and running look right. The ragged edges at the woman's side remain open on Goat leather.
+
+All four still pass.
