@@ -275,3 +275,19 @@ Rendered from the commit on both bodies: standing in neutral, Landing and flood 
 2. **Pale slivers, man, bow at 0.64 s from behind.** Two small light spots show along a fold on the right side of the back. The woman has none. I can't tell from the picture if it is paint or a gap in the shape.
 
 **Greyharrow's shade, for Collin to weigh.** At default distance the chest is now about as bright as the cobbles (52 against 54 to 58 of 255; 60 before the correction). These are small samples from one picture. The face, belly panel and rims still show where the figure is, but it stands out less than before. This follows from the darker teal Collin asked for, so I would not change it without Collin. At inspection distance it reads well, and in daylight and at Brookhollow at every distance shown.
+
+## Echohewn shapes, round 2 (1e5d245)
+
+Both bodies, untextured, standing and in 12 views in movement. **The Echohewn shapes pass for painting on both bodies.**
+
+![Echohewn corrections, round 2](echohewn_corrections_2.jpg)
+
+- The sweep's lower corner is now a round curve that rolls in at the hem. The hard point is gone in front, side and back view.
+- Both holes in the man's mantle are gone in casting at 1.2 s, and none show at 1.6, 2.4 and 4.4 s.
+- Flare, layers and horns are unchanged from round 1, which met Collin's points.
+
+Small, no need to act:
+- Casting at 1.6 s: thin purple slivers show on the ivory front below the mantle's edge, on both bodies.
+- Run at 0.5 s from behind: the hem on the lifted side looks a little ragged for a moment, more on the woman.
+
+For Collin: the sheet's horns are larger and more hooked than ours. Collin approved the upper body and asked only how the horns sit, so this is a note and not a correction.
