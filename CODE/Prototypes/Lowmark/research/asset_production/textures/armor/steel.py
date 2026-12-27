@@ -172,7 +172,7 @@ def plates(s):
             o = step(up - .03, up + .03, p.P[:, 2]) * (1 if i == 0 else step(.10, .04, np.abs(p.P[:, 0]) - x0)); p.ao = p.ao + o * (p.ao.clip(.72) - p.ao); p.al = p.al + o * (p.al.clip(.62) - p.al); v, pal, r, m = mail(p); yield p, [(None, (v + .09 * o, pal, r, m), [])]
         for i, n, f, o in ((1, 'belly', F_, dict(rim=.5, ridge=.9, grad=.10)), (4, 'loin', B_, dict(rim=.5, ridge=.9, grad=.10)), (3, 'chest', F_, dict(rim=1.15, ridge=1., grad=.18, base=.01)), (6, 'back', B_, dict(rim=1.15, ridge=1., grad=.18, base=.01))):
             p = Plate(s, [i], BODY, f, n, True); dark = collar(s, p) if i in (3, 6) else 0.
-            if i in (1, 4): soft(p, .80)      # the chest's baked shadow showed as a smudge once the chest lifts
+            if i in (1, 4): soft(p, .90)      # the chest's baked shadow showed as a smudge once the chest lifts
             c = steel(p, **o); c = (c[0] - dark, *c[1:])
             if i in (3, 6): c = (c[0] + .10 * gauss(p.d, .0030) * step(.55, .8, np.abs(p.b)) * step(.75, .55, p.t), *c[1:])      # worn light edge round the arm openings
             if i == 3: c = chevron(p, c, .098 if s.body == 'male' else .100, 1.343 if s.body == 'male' else 1.335)      # inside one texture island, so no seam cuts it
@@ -182,7 +182,7 @@ def plates(s):
             if i == 5: p.ao = p.ao.clip(.85); p.al = p.al.clip(.80)      # tucked inside the waist plate at rest, open when the chest leans forward
             c = cloth(p, folds=.55); yield p, [(None, (c[0] + (.05 if i == 5 else 0.), *c[1:]), A[n])]
         for k, e, sx in ((0, 'l', 1), (1, 'r', -1)):
-            p = Plate(s, [7 + k], BODY, (sx, 0, 0), 'side_' + e); soft(p, .80); c = steel(p, rim=.7, grad=.12); yield p, [(None, c, A['side_' + e])]
+            p = Plate(s, [7 + k], BODY, (sx, 0, 0), 'side_' + e); soft(p, .90); c = steel(p, rim=.7, grad=.12); yield p, [(None, c, A['side_' + e])]
             for i in (9, 13): p = Plate(s, [i + k], BODY, (sx, 0, 0), 'strap'); yield p, [(None, leather(p, BELT, False), A['strap'])]
             for i in (11, 15): p, c = St(i + k, BODY, 'clasp', (sx, 0, 0), rim=1.1, base=.05, grad=.05); yield p, [(None, c, [])]
             p = Plate(s, [19 + k], BODY, None, 'hanger'); topmap(p); p.ao = p.ao.clip(.72); p.al = p.al.clip(.62); yield p, [(None, mail(p), [])]      # mail pad under the cap
