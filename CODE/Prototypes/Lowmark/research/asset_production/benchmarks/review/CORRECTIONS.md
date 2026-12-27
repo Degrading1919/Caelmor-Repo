@@ -1,0 +1,63 @@
+# Benchmark corrections: Collin's review and how I will check it
+
+Collin's review of 27 December 2026 (01:10 UTC), made after Sol reviewed the seven comparison sheets. His words are quoted; the checks are mine.
+
+**What it changes for me.** The review asks for work on points I had passed or listed as accepted: Steel's plates on the woman, Serpent's shoulders and soft sheen, Echohewn's color, sweep and folds. From here on I report a visible flaw or a clear difference from the sheet as an open point, not as accepted, unless Collin has accepted it.
+
+## Steel: "Approved with minor corrections"
+
+| Collin | Passes when |
+|---|---|
+| "Retain the lighter steel palette" | Metal color is unchanged beside the approved version |
+| "Improve visible articulated gauntlet protection" | Overlapping plates on the back of the hand and the fingers read at inspection distance, and the hand is not a dark glove at normal distance. The fist still closes round a weapon |
+| "Refine the ankle bands and sabaton proportions" | Stacked bands at the ankle as on the sheet, a longer and flatter foot, no rounded slipper. The ankle bends without a gap |
+| "Resolve the female plate deformation" | Plates stay rigid and whole on the woman in idle, walk, run, casting and weapon swings. See the picture |
+| "Restore the small guild stamp as a painted detail" | Small, painted, on the left chest as on the sheet, readable at inspection distance and quiet at normal distance |
+
+![Plate faults I found on the woman, painted 67360e5](steel_female_plates.jpg)
+
+## Stillwater Serpent: "Geometry approved"
+
+| Collin | Passes when |
+|---|---|
+| "Darken and desaturate the teal toward the concept" | Hide moves from about 47, 81, 84 toward the sheet's 42, 62, 66 in neutral light, and still separates from the trousers at normal distance |
+| "Darken the abdominal panel and warm the trim" | The panel no longer outshines the face. Trim is warm, not mint |
+| "Introduce a controlled satin sheen to the serpent scales" | One clear, soft highlight per panel that moves with the light. No plastic shine, no sparkle in motion |
+| "Strengthen material separation between scales, leather and cloth" | The three can be told apart in the paint-only view and in shade |
+| "Resolve shoulder artifacts and refine overlapping panel edges" | No layer shows through another in idle, walk, run, bow or casting, on either body. Panel edges are clean close up |
+
+## Echohewn Mantle: "Upper-body construction approved"
+
+| Collin | Passes when |
+|---|---|
+| "Shift toward muted dusty violet and warm ivory" | Near the sheet: mantle about #5f4961, robe about #7a627d, ivory toward #bea597. The mantle stays the darker cloth |
+| "Increase the lower robe's outward flare" | In front view the outer sweep curves out past the hem below it, as on the sheet, and does not tear in the run |
+| "Restore greater separation between outer and inner garment layers" | Visible depth between sweep, tails and underskirt. The pale lining shows from the front |
+| "Improve painted fabric folds and depth" | Broad folds that start at the belt, elbow or horn. No even streaks |
+| "Refine how the horn ornaments sit against the shoulders" | The horns lie along the shoulder, held by their loops. They neither float nor sink in idle, walk, run and casting |
+
+## Casting
+
+"Approve the correction for full-speed playback testing. Test both bodies and all three benchmark sets. Integrate into the development build once motion quality and clearance are verified."
+
+This is six combinations at full speed. The movement thread tests; I judge stills and frame sequences for clearance. I cannot judge the feel of motion from stills and will say so.
+
+## Under the game's lighting
+
+Collin asks for the real lighting, terrain and camera, with daylight, shade and lower light; default distance, maximum zoom and inspection distance; matching weapons; and updated performance and geometry numbers. That is at least nine views per set and body. I check that:
+- the pictures come from the development build and not the lab, with the location and commit named;
+- each set is recognizable at default distance in all three lights;
+- the materials still differ in shade and low light;
+- both bodies and the weapon are shown, with no weapon through the armor;
+- the numbers name the machine, the character count and the commit.
+
+## Remaining armor families (untextured only)
+
+Collin: "Preserve material-specific silhouettes and construction. Do not turn the three benchmark models into universal templates for every subsequent armor family." Bulk final textures wait until the benchmarks have been judged under game lighting.
+
+For each family, on both bodies:
+1. **Its own sheet.** What makes it recognizable on the concept sheet survives.
+2. **Black outline.** Beside the benchmark of its class and its neighboring materials, front and side, it can be named without color.
+3. **Construction.** It is built the way that material would be made: how plates join, how hide is cut, how cloth hangs.
+4. **Reuse.** Shared body measuring, skin clearing, weights and hidden undersuits are fine. A visible benchmark part with changed edges is not.
+5. **Movement.** Idle, walk, run and the class's main action, front, side and back, before it passes.
