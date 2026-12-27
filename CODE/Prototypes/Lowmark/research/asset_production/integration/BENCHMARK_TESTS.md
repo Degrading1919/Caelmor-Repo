@@ -30,6 +30,8 @@ Full movement test, both bodies, bare skin marked, no cast shadow; hands and the
 
 **Update, b803464c: passes.** The trousers are slimmer and the skirt has more room in front of the thighs. Full test repeated, crossings 134 man, 125 woman. Nothing comes through the panels in the walk at .3 to .95 s, the run at .6 s or the hit at .3 s, both bodies. From behind the nick in the run at .1 s is gone; a small dark one remains in the black half in the run at .5 s, man. In the run at .5 s and the kneel the trousers show in pieces where the skirt opens, without skin. The smaller points above were not worked on.
 
+**Update, b6d5a9f0: passes.** The reviewer asked for a wider hem, and the leg piece changed. Full test repeated, crossings 126 man, 103 woman. The thigh views stay clean in the walk, the run at .6 s and the hit; hands free standing and walking. The front swings further forward in the walk at .3 s and the run at .5 s and reads as cloth. In the crouch it stands out like a stiff apron, accepted as a stress pose; look again if a real movement goes that low. Small: fine crease lines on the right side of the red skirt at hand height.
+
 ## Cinderweave silk, untextured, 176e47ca (December 27)
 
 Full movement test, both bodies, bare skin marked, no cast shadow; hands also viewed without the marking. **Passes, with the faults below.** Crossings 174 man, 162 woman. The fingers are bare, so the skin count includes the hands.
