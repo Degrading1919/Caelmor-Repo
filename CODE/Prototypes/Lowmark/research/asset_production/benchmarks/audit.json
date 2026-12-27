@@ -928,9 +928,9 @@
   "name": "Cinderbrand Shackled Plate",
   "category": "torso",
   "family": "steel",
-  "tris": 5694,
+  "tris": 5806,
   "budget": 9000,
-  "gpu_verts": 5332,
+  "gpu_verts": 5409,
   "zones": 2,
   "draw_calls": 1,
   "open_edges": 0,
@@ -954,16 +954,16 @@
   "set": "cinderbrand_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 345904
+  "glb_bytes": 350888
  },
  "cinderbrand_torso_male": {
   "id": "cinderbrand_torso_male",
   "name": "Cinderbrand Shackled Plate",
   "category": "torso",
   "family": "steel",
-  "tris": 5682,
+  "tris": 5786,
   "budget": 9000,
-  "gpu_verts": 5239,
+  "gpu_verts": 5326,
   "zones": 2,
   "draw_calls": 1,
   "open_edges": 0,
@@ -987,7 +987,7 @@
   "set": "cinderbrand_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 340804
+  "glb_bytes": 346300
  },
  "copper_feet_female": {
   "id": "copper_feet_female",
@@ -1258,9 +1258,9 @@
   "name": "Copper Jerkin and Disc",
   "category": "torso",
   "family": "copper",
-  "tris": 6048,
+  "tris": 6160,
   "budget": 9000,
-  "gpu_verts": 4163,
+  "gpu_verts": 4239,
   "zones": 2,
   "draw_calls": 1,
   "open_edges": 0,
@@ -1284,16 +1284,16 @@
   "set": "copper_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 283160
+  "glb_bytes": 288088
  },
  "copper_torso_male": {
   "id": "copper_torso_male",
   "name": "Copper Jerkin and Disc",
   "category": "torso",
   "family": "copper",
-  "tris": 6054,
+  "tris": 6162,
   "budget": 9000,
-  "gpu_verts": 4185,
+  "gpu_verts": 4270,
   "zones": 2,
   "draw_calls": 1,
   "open_edges": 0,
@@ -1317,7 +1317,7 @@
   "set": "copper_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 284496
+  "glb_bytes": 289904
  },
  "echohewn_feet_female": {
   "id": "echohewn_feet_female",
@@ -2578,9 +2578,9 @@
   "name": "Iron Slab Armor",
   "category": "torso",
   "family": "steel",
-  "tris": 2911,
+  "tris": 3023,
   "budget": 9000,
-  "gpu_verts": 3495,
+  "gpu_verts": 3572,
   "zones": 2,
   "draw_calls": 1,
   "open_edges": 0,
@@ -2604,16 +2604,16 @@
   "set": "iron_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 226300
+  "glb_bytes": 231284
  },
  "iron_torso_male": {
   "id": "iron_torso_male",
   "name": "Iron Slab Armor",
   "category": "torso",
   "family": "steel",
-  "tris": 2907,
+  "tris": 3007,
   "budget": 9000,
-  "gpu_verts": 3456,
+  "gpu_verts": 3540,
   "zones": 2,
   "draw_calls": 1,
   "open_edges": 0,
@@ -2637,7 +2637,7 @@
   "set": "iron_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 224272
+  "glb_bytes": 229576
  },
  "ridgewool_feet_female": {
   "id": "ridgewool_feet_female",
@@ -3568,9 +3568,9 @@
   "name": "Steel Body Armor",
   "category": "torso",
   "family": "steel",
-  "tris": 4216,
+  "tris": 4376,
   "budget": 9000,
-  "gpu_verts": 4048,
+  "gpu_verts": 4156,
   "zones": 2,
   "draw_calls": 1,
   "open_edges": 0,
@@ -3594,16 +3594,16 @@
   "set": "steel_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 265048
+  "glb_bytes": 272056
  },
  "steel_torso_male": {
   "id": "steel_torso_male",
   "name": "Steel Body Armor",
   "category": "torso",
   "family": "steel",
-  "tris": 4220,
+  "tris": 4372,
   "budget": 9000,
-  "gpu_verts": 4008,
+  "gpu_verts": 4114,
   "zones": 2,
   "draw_calls": 1,
   "open_edges": 0,
@@ -3627,7 +3627,337 @@
   "set": "steel_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 263068
+  "glb_bytes": 269916
+ },
+ "stillsilver_feet_female": {
+  "id": "stillsilver_feet_female",
+  "name": "Stillsilver Rippled Shoes",
+  "category": "feet",
+  "family": "steel",
+  "tris": 1810,
+  "budget": 9000,
+  "gpu_verts": 1518,
+  "zones": 2,
+  "draw_calls": 1,
+  "open_edges": 0,
+  "sliver_tris": 0,
+  "size": [
+   0.567,
+   0.307,
+   0.178
+  ],
+  "min": [
+   -0.283,
+   -0.156,
+   -0.002
+  ],
+  "max": [
+   0.283,
+   0.151,
+   0.176
+  ],
+  "anchors": {},
+  "set": "stillsilver_armour",
+  "painted_later": [],
+  "concept": "",
+  "glb_bytes": 108948
+ },
+ "stillsilver_feet_male": {
+  "id": "stillsilver_feet_male",
+  "name": "Stillsilver Rippled Shoes",
+  "category": "feet",
+  "family": "steel",
+  "tris": 1810,
+  "budget": 9000,
+  "gpu_verts": 1509,
+  "zones": 2,
+  "draw_calls": 1,
+  "open_edges": 0,
+  "sliver_tris": 2,
+  "size": [
+   0.563,
+   0.314,
+   0.18
+  ],
+  "min": [
+   -0.281,
+   -0.174,
+   -0.002
+  ],
+  "max": [
+   0.281,
+   0.14,
+   0.178
+  ],
+  "anchors": {},
+  "set": "stillsilver_armour",
+  "painted_later": [],
+  "concept": "",
+  "glb_bytes": 108680
+ },
+ "stillsilver_hands_female": {
+  "id": "stillsilver_hands_female",
+  "name": "Stillsilver Poured Gauntlets",
+  "category": "hands",
+  "family": "steel",
+  "tris": 3602,
+  "budget": 9000,
+  "gpu_verts": 3183,
+  "zones": 2,
+  "draw_calls": 1,
+  "open_edges": 0,
+  "sliver_tris": 0,
+  "size": [
+   0.802,
+   0.231,
+   0.416
+  ],
+  "min": [
+   -0.401,
+   -0.1,
+   0.745
+  ],
+  "max": [
+   0.401,
+   0.131,
+   1.161
+  ],
+  "anchors": {},
+  "set": "stillsilver_armour",
+  "painted_later": [],
+  "concept": "",
+  "glb_bytes": 212952
+ },
+ "stillsilver_hands_male": {
+  "id": "stillsilver_hands_male",
+  "name": "Stillsilver Poured Gauntlets",
+  "category": "hands",
+  "family": "steel",
+  "tris": 3604,
+  "budget": 9000,
+  "gpu_verts": 3079,
+  "zones": 2,
+  "draw_calls": 1,
+  "open_edges": 0,
+  "sliver_tris": 0,
+  "size": [
+   0.907,
+   0.231,
+   0.442
+  ],
+  "min": [
+   -0.453,
+   -0.096,
+   0.731
+  ],
+  "max": [
+   0.453,
+   0.135,
+   1.173
+  ],
+  "anchors": {},
+  "set": "stillsilver_armour",
+  "painted_later": [],
+  "concept": "",
+  "glb_bytes": 207376
+ },
+ "stillsilver_head_female": {
+  "id": "stillsilver_head_female",
+  "name": "Stillsilver Crested Helm",
+  "category": "head",
+  "family": "steel",
+  "tris": 2757,
+  "budget": 9000,
+  "gpu_verts": 2075,
+  "zones": 3,
+  "draw_calls": 1,
+  "open_edges": 0,
+  "sliver_tris": 0,
+  "size": [
+   0.236,
+   0.269,
+   0.341
+  ],
+  "min": [
+   -0.113,
+   -0.152,
+   1.396
+  ],
+  "max": [
+   0.123,
+   0.118,
+   1.737
+  ],
+  "anchors": {},
+  "set": "stillsilver_armour",
+  "painted_later": [],
+  "concept": "",
+  "glb_bytes": 92976
+ },
+ "stillsilver_head_male": {
+  "id": "stillsilver_head_male",
+  "name": "Stillsilver Crested Helm",
+  "category": "head",
+  "family": "steel",
+  "tris": 2758,
+  "budget": 9000,
+  "gpu_verts": 2086,
+  "zones": 3,
+  "draw_calls": 1,
+  "open_edges": 0,
+  "sliver_tris": 0,
+  "size": [
+   0.216,
+   0.267,
+   0.333
+  ],
+  "min": [
+   -0.105,
+   -0.132,
+   1.446
+  ],
+  "max": [
+   0.111,
+   0.135,
+   1.779
+  ],
+  "anchors": {},
+  "set": "stillsilver_armour",
+  "painted_later": [],
+  "concept": "",
+  "glb_bytes": 93548
+ },
+ "stillsilver_legs_female": {
+  "id": "stillsilver_legs_female",
+  "name": "Stillsilver Sweeping Leg Armor",
+  "category": "legs",
+  "family": "steel",
+  "tris": 5996,
+  "budget": 9000,
+  "gpu_verts": 5484,
+  "zones": 2,
+  "draw_calls": 1,
+  "open_edges": 0,
+  "sliver_tris": 0,
+  "size": [
+   0.52,
+   0.351,
+   0.951
+  ],
+  "min": [
+   -0.267,
+   -0.163,
+   0.137
+  ],
+  "max": [
+   0.253,
+   0.188,
+   1.088
+  ],
+  "anchors": {},
+  "set": "stillsilver_armour",
+  "painted_later": [],
+  "concept": "",
+  "glb_bytes": 356172
+ },
+ "stillsilver_legs_male": {
+  "id": "stillsilver_legs_male",
+  "name": "Stillsilver Sweeping Leg Armor",
+  "category": "legs",
+  "family": "steel",
+  "tris": 5996,
+  "budget": 9000,
+  "gpu_verts": 5443,
+  "zones": 2,
+  "draw_calls": 1,
+  "open_edges": 0,
+  "sliver_tris": 0,
+  "size": [
+   0.522,
+   0.378,
+   0.905
+  ],
+  "min": [
+   -0.268,
+   -0.181,
+   0.14
+  ],
+  "max": [
+   0.255,
+   0.197,
+   1.044
+  ],
+  "anchors": {},
+  "set": "stillsilver_armour",
+  "painted_later": [],
+  "concept": "",
+  "glb_bytes": 354112
+ },
+ "stillsilver_torso_female": {
+  "id": "stillsilver_torso_female",
+  "name": "Stillsilver Wave Plate",
+  "category": "torso",
+  "family": "steel",
+  "tris": 6248,
+  "budget": 9000,
+  "gpu_verts": 5443,
+  "zones": 2,
+  "draw_calls": 1,
+  "open_edges": 0,
+  "sliver_tris": 0,
+  "size": [
+   0.707,
+   0.353,
+   0.531
+  ],
+  "min": [
+   -0.354,
+   -0.163,
+   0.948
+  ],
+  "max": [
+   0.354,
+   0.19,
+   1.479
+  ],
+  "anchors": {},
+  "set": "stillsilver_armour",
+  "painted_later": [],
+  "concept": "",
+  "glb_bytes": 355380
+ },
+ "stillsilver_torso_male": {
+  "id": "stillsilver_torso_male",
+  "name": "Stillsilver Wave Plate",
+  "category": "torso",
+  "family": "steel",
+  "tris": 6236,
+  "budget": 9000,
+  "gpu_verts": 5398,
+  "zones": 2,
+  "draw_calls": 1,
+  "open_edges": 0,
+  "sliver_tris": 0,
+  "size": [
+   0.849,
+   0.39,
+   0.614
+  ],
+  "min": [
+   -0.424,
+   -0.177,
+   0.913
+  ],
+  "max": [
+   0.424,
+   0.212,
+   1.527
+  ],
+  "anchors": {},
+  "set": "stillsilver_armour",
+  "painted_later": [],
+  "concept": "",
+  "glb_bytes": 353028
  },
  "stillwaterserpent_feet_female": {
   "id": "stillwaterserpent_feet_female",

@@ -5,7 +5,7 @@ from wear import Worn, shirt, trousers
 from plates import *
 from hide import shoe, cord
 from fur import local
-from plate import Hull, Sweep, Limb, crease, under, plate, curve, line, soft, clamp, mix
+from plate import Hull, Sweep, Limb, crease, under, gore, plate, curve, line, soft, clamp, mix
 from slab import normal, rivet, slat, along, slim, nape
 BLACK = ('#1d1c20', '#35333a', '#47444c', '#77737c'); BRAND = ('#2e1511', '#5b2b21', '#7d3f31', '#9a5a49'); MAIL = ('#121215', '#1e1e22', '#2c2c31', '#45454b'); BOOT = ('#131215', '#222126', '#323036', '#4a474e'); SOLE = ('#0e0d0f', '#1a191c', '#28262a', '#3c393f')
 new = lambda b, n, slot: Worn(b, 'x', 'Cinderbrand ' + n, slot, 'steel', 9000, metal=BLACK); Z = lambda b, m, f: (m, f)[b.k]; CH, WB, HP, TH, KN = {'Spine2': 1}, {'Spine1': 1}, {'Hips': 1}, {'LeftUpLeg': 1}, {'LeftLeg': 1}
@@ -55,9 +55,9 @@ def torso(b):
         P, N = along(H, 73, 107, z, z, 6, .0060); slat(it, P, N, .0115, .0065, WB if z < Z(b, 1.17, 1.18) else WB, 'clamp', bev=.003)
         for a in (77, 103): n = normal(H, a, z); it.stud(H(a, z) + n * .0125, n, .0060, .0040, 7, 'metal', WB, True, ramp=BRAND)
     brand(it, H, 0, Z(b, 1.325, 1.290), .031 * f, CH, .0100, both=False)
-    collar(it, b, H, f, top); shoulders(it, b, f)
+    collar(it, b, H, f, top); shoulders(it, b, f); SB = lambda v: (lambda w: {'Spine1': 1 - w, 'Spine2': w} if 0 < w < 1 else CH if w else WB)(soft((v.z - tip) / .08))
     it.clear(A.covers(b, 'torso'), only=('shirt',)); under(it, 'shirt', H, hem - .11, hem - .012, lambda a, z: False, share=.70, wide=2., bind=HP); under(it, 'shirt', H, hem - .012, hem + .035, lambda a, z: False, share=.79, wide=2.)
-    under(it, 'shirt', H, hem + .035, Z(b, 1.45, 1.385), lambda a, z: hem + .06 < z < Z(b, 1.42, 1.36) and (a < 42 or (a > 138 and not tip - .05 < z < tip + .19 * f)), bind=lambda v: (lambda w: {'Spine1': 1 - w, 'Spine2': w} if 0 < w < 1 else CH if w else WB)(soft((v.z - tip) / .08)), share=.88); slim(it, b, 'shirt'); return it
+    under(it, 'shirt', H, hem + .035, Z(b, 1.45, 1.385), lambda a, z: hem + .06 < z < Z(b, 1.42, 1.36) and (a < 42 or (a > 138 and not tip - .05 < z < tip + .19 * f)), bind=SB, share=.88); slim(it, b, 'shirt'); gore(it, b, H, SB, MAIL, tip + .02); return it
 
 def collar(it, b, H, f, top):
     # a plain gorget closes the neck, the shackle lies round it

@@ -4,7 +4,7 @@ import armour as A, wear
 from wear import Worn, shirt, trousers
 from plates import *
 from hide import shoe
-from plate import Hull, Limb, under, plate, curve, line, soft, clamp, mix
+from plate import Hull, Limb, under, gore, plate, curve, line, soft, clamp, mix
 from slab import Flat, normal, rivet, slat, along, slim, nape
 IRON = ('#26282b', '#4b4e52', '#6c7074', '#9a9ea1'); HIDE = ('#2a1a10', '#4d311e', '#6f4a2f', '#94694a'); MAIL = ('#17181b', '#26282c', '#383b40', '#565a61')
 new = lambda b, n, slot: Worn(b, 'x', 'Iron ' + n, slot, 'steel', 9000, metal=IRON); Z = lambda b, m, f: (m, f)[b.k]; CH, WB, HP, TH, KN = {'Spine2': 1}, {'Spine1': 1}, {'Hips': 1}, {'LeftUpLeg': 1}, {'LeftLeg': 1}
@@ -37,7 +37,7 @@ def torso(b):
         for a in (69, 111): n = normal(F, a, z); p = F(a, z) + n * .0125; it.block(p, (.0095, .0085, .0125), (U.cross(n), n, U), 'metal', .3, CH, True, name='block')
     collar(it, b, f); shoulders(it, b, f)
     it.clear(A.covers(b, 'torso'), only=('shirt',)); under(it, 'shirt', H, hem - .09, hem - .012, lambda a, z: False, share=.70, wide=2., bind=HP); under(it, 'shirt', H, hem - .012, hem + .035, lambda a, z: False, share=.79, wide=2.)
-    under(it, 'shirt', H, hem + .035, Z(b, 1.45, 1.385), lambda a, z: hem + .06 < z < Z(b, 1.43, 1.37) and (a < 45 or a > 140), bind=lambda v: (lambda w: {'Spine1': 1 - w, 'Spine2': w} if 0 < w < 1 else CH if w else WB)(soft((v.z - wt + .02) / .08)), share=.88); slim(it, b, 'shirt')
+    under(it, 'shirt', H, hem + .035, Z(b, 1.45, 1.385), lambda a, z: hem + .06 < z < Z(b, 1.43, 1.37) and (a < 45 or a > 140), bind=(SB := lambda v: (lambda w: {'Spine1': 1 - w, 'Spine2': w} if 0 < w < 1 else CH if w else WB)(soft((v.z - wt + .02) / .08))), share=.88); slim(it, b, 'shirt'); gore(it, b, H, SB, MAIL, wt + .01, off=-.026)
     for p in it.parts:      # the shirt stays behind the flat front plane
         if p['name'] == 'shirt':
             for v in p['v']:

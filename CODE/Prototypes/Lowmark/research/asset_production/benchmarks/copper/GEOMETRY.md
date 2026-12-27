@@ -11,11 +11,11 @@ A few plump, hammered domes tied over a leather jerkin. Every outline bulges, no
 | Piece | Triangles | GPU vertices |
 |---|---|---|
 | head | 1,514 / 1,514 | 1,188 / 1,200 |
-| torso | 6,054 / 6,048 | 4,185 / 4,163 |
+| torso | 6,162 / 6,160 | 4,270 / 4,239 |
 | hands | 2,948 / 2,946 | 2,284 / 2,315 |
 | legs | 5,912 / 5,912 | 4,313 / 4,311 |
 | feet | 1,830 / 1,830 | 1,514 / 1,492 |
-| **Set** | 18,258 / 18,250 | 13,484 / 13,481 |
+| **Set** | 18,366 / 18,362 | 13,569 / 13,557 |
 
 ## Changed after round 1
 - Shoulder caps: one egg-shaped dome cut by a single smooth edge with a full roll, over two separate rolled rings.
@@ -38,6 +38,9 @@ A few plump, hammered domes tied over a leather jerkin. Every outline bulges, no
 - Shape change in plates: only the upper hip petals, in 26 results, because they follow the thigh and the hips together. They shorten to 0.86 in the run and to about 0.76 in the crouch and high step.
 
 Looked at on both bodies: standing, walk, run, bow, overhead, casting, block, chop, one- and two-handed swing, kneel, crouch, head down.
+
+## Raised arms
+- 27 December: a panel behind each armhole now stays with the chest, and the shirt's own side there is gone. Before, chopping opened a hole into the armor. Looked at on both bodies at 0.6 to 0.9 s of the chop and standing; suite run again, no new skin or stretch in the chest.
 
 ## Known faults
 - Casting, arm pulled across the chest: the shirt and the edge of the jerkin show in the armhole, as on Steel and Iron.

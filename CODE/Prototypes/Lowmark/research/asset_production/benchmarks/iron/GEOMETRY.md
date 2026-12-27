@@ -11,11 +11,11 @@ Flat slabs with cut corners. The panels are flat between a few key points instea
 | Piece | Triangles | GPU vertices |
 |---|---|---|
 | head | 1,612 / 1,612 | 1,705 / 1,678 |
-| torso | 2,907 / 2,911 | 3,456 / 3,495 |
+| torso | 3,007 / 3,023 | 3,540 / 3,572 |
 | hands | 1,610 / 1,608 | 1,872 / 1,917 |
 | legs | 4,360 / 4,362 | 4,845 / 4,852 |
 | feet | 1,640 / 1,640 | 2,032 / 2,020 |
-| **Set** | 12,129 / 12,133 | 13,910 / 13,962 |
+| **Set** | 12,229 / 12,245 | 13,994 / 14,039 |
 
 GPU vertices are higher than triangles because flat faces cannot share corners.
 
@@ -42,6 +42,9 @@ GPU vertices are higher than triangles because flat faces cannot share corners.
 - Shape change in plates: the hip slabs and their straps squeeze in 27 results, because they follow the thigh and the hips together. The hip slabs shorten to 0.85 at most in the run and 0.74 in the high step pose; the straps to 0.75 in the crouch. No other piece changes shape.
 
 Looked at on both bodies: standing, walk, run, bow, overhead, casting, chop, two-handed swing, kneel, crouch, bend, head down, arms back.
+
+## Raised arms
+- 27 December: a panel behind each armhole now stays with the chest, and the shirt's own side there is gone. Before, chopping opened a hole into the armor. Looked at on both bodies at 0.6 to 0.9 s of the chop and standing; suite run again, no new skin or stretch in the chest.
 
 ## Known faults
 - Casting, arm pulled across the chest: the mail at the armhole shows as a dark patch, as on Steel.

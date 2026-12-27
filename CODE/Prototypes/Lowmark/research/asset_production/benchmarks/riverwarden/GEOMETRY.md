@@ -1,6 +1,6 @@
 # Riverwarden linen: geometry
 
-27 December 2026. Fourth version, after the third review, untextured, both bodies. Not in the game.
+27 December 2026. Fourth version, passed review round 4, untextured, both bodies. Not in the game.
 
 Brief: `../briefs/mage/03_RIVERWARDEN_LINEN.md`. Build: `riverwarden.py`. Pictures: `riverwarden_geometry.jpg`.
 
@@ -59,4 +59,5 @@ Looked at on both bodies, without cast shadow: standing, walk, run, casting at 2
 - Run at 0.5 s from behind, and crouch: a few thin dark marks remain at the lowest part of the right hem.
 - Run at 0.2 s: a small stepped edge where the right layer folds over beside the sash tail.
 - Standing, man: a narrow dark gap at the slanting chest edge just above the sash.
+- For whoever paints it: near the right hem, give the inner side of the front layer and the under-robe behind it nearly the tone of the front layer, so the thin marks do not show.
 - Colors are placeholders.

@@ -3,7 +3,7 @@ import armour as A, wear
 from wear import Worn, shirt, trousers
 from plates import *
 from hide import shoe, cord
-from plate import Hull, Sweep, Limb, crease, under, plate, curve, line, ridge, soft, clamp
+from plate import Hull, Sweep, Limb, crease, under, gore, plate, curve, line, ridge, soft, clamp
 STEEL = ('#3a3f47', '#6d747e', '#929ca5', '#cdd4da'); NAVY = ('#161d29', '#232d3c', '#2f3a4a', '#4c5a70'); MAIL = ('#17181b', '#26282c', '#383b40', '#565a61'); CH = {'Spine2': 1}
 new = lambda b, n, slot: Worn(b, 'x', 'Steel ' + n, slot, 'steel', 9000, metal=STEEL)
 Z = lambda b, m, f: (m, f)[b.k]
@@ -34,12 +34,12 @@ def torso(b):
     for z in (Z(b, 1.075, 1.108), Z(b, 1.125, 1.152)):      # two straps close the side under each arm
         plate(it, H, 72, 108, z + .010, z - .010, cols=(.25, .5, .75), rows=(), off=.0185, rim='', edges='tblr', lip=0, th=.007, bind=WB, role='wrap', ramp=NAVY, name='strap', smooth=50); p, q, n = H(80, z, .0205), H(82, z, .0205), H(80, z, .034); x = (q - p).normalized(); n = (n - p).normalized(); it.block(p, (.0085, .0035, .0135), (x, n, U), 'metal', .3, WB, True, name='buckle')
     gorget(it, b, f); shoulders(it, b, f)
-    arm = Z(b, 1.30, 1.265); it.clear(A.covers(b, 'torso'), only=('shirt',)); under(it, 'shirt', H, hem - .09, hem - .012, lambda a, z: False, share=.70, wide=2., bind={'Hips': 1}); under(it, 'shirt', H, hem - .012, hem + .035, lambda a, z: False, share=.79, wide=2.); under(it, 'shirt', H, hem + .035, Z(b, 1.45, 1.385), lambda a, z: hem + .06 < z < navy - .03 or (z < Z(b, 1.43, 1.37) and (a < 30 or a > 140)), bind=lambda v: (lambda w: {'Spine': 1 - w, 'Spine2': w} if 0 < w < 1 else CH if w else WB)(soft((v.z - navy + .02) / .10)), share=.90)
+    arm = Z(b, 1.30, 1.265); it.clear(A.covers(b, 'torso'), only=('shirt',)); under(it, 'shirt', H, hem - .09, hem - .012, lambda a, z: False, share=.70, wide=2., bind={'Hips': 1}); under(it, 'shirt', H, hem - .012, hem + .035, lambda a, z: False, share=.79, wide=2.); under(it, 'shirt', H, hem + .035, Z(b, 1.45, 1.385), lambda a, z: hem + .06 < z < navy - .03 or (z < Z(b, 1.43, 1.37) and (a < 30 or a > 140)), bind=(SB := lambda v: (lambda w: {'Spine': 1 - w, 'Spine2': w} if 0 < w < 1 else CH if w else WB)(soft((v.z - navy + .02) / .10))), share=.90)
     for p in it.parts:      # the shirt keeps clear of the plate that slides under the backplate
         if p['name'] == 'shirt':
             for i, v in enumerate(p['v']):
                 if v.y > .02 and navy - .07 < v.z < tip + .11 * f and abs(v.x) < H.w(v.z): p['v'][i] = Vector((v.x * .92, v.y - .016, v.z))
-    slim(it, b, 'shirt'); return it
+    slim(it, b, 'shirt'); gore(it, b, H, SB, MAIL, navy + .07 * f); return it
 
 def slim(it, b, name, pad=.0065):
     """The sleeve lies close to the forearm, so that it fits under the long gauntlet."""

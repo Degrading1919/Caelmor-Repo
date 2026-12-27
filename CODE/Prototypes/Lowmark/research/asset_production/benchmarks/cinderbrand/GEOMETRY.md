@@ -11,11 +11,11 @@ Black armor clamped shut like shackles. Every edge is scooped out between points
 | Piece | Triangles | GPU vertices |
 |---|---|---|
 | head | 2,483 / 2,483 | 2,136 / 2,127 |
-| torso | 5,682 / 5,694 | 5,239 / 5,332 |
+| torso | 5,786 / 5,806 | 5,326 / 5,409 |
 | hands | 2,812 / 2,810 | 2,660 / 2,687 |
 | legs | 6,028 / 6,024 | 6,202 / 6,231 |
 | feet | 2,482 / 2,482 | 2,366 / 2,410 |
-| **Set** | 19,487 / 19,493 | 18,603 / 18,787 |
+| **Set** | 19,591 / 19,605 | 18,690 / 18,864 |
 
 ## How it is built
 - Collar: a heavy closed ring with a raised rim above and below, two hinge leaves and a pin in front, and behind a thick round ring that hangs from a visible loop.
@@ -35,6 +35,9 @@ Black armor clamped shut like shackles. Every edge is scooped out between points
 - The shoulder plate crosses the mail shirt by up to 35 mm by the test's measure.
 
 Looked at on both bodies, without cast shadow: standing, run at 0.2 s, casting at 2.4 and 4.4 s, bow at 1.2 s, chopping at 0.9 s, two-handed slash at 0.6 s, crouch, kneel, bend, head down, head back, head turned. Also walk at 0.3 and 0.6 s, run at 0.1 and 0.3 s, high step and arms back.
+
+## Raised arms
+- 27 December: a panel behind each armhole now stays with the chest, and the shirt's own side there is gone. Before, chopping opened a hole into the armor. Looked at on both bodies at 0.6 to 0.9 s of the chop and standing; suite run again, no new skin or stretch in the chest.
 
 ## Known faults
 - Bend: the back plate lifts away from the plate below it and shows the mail between.

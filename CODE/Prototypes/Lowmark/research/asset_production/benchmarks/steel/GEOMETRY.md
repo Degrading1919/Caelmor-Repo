@@ -70,6 +70,9 @@ Crossings counted by the test, first version of these changes against this build
 
 Each body piece was also looked at worn alone on the bare body, both bodies: no torn edges, no open slots and no skin inside a boot. The helmet worn alone was checked for this version, standing, walking, running, drawing a bow and turning the head: no skin breaks through the mail.
 
+## Raised arms
+- 27 December: a panel behind each armhole now stays with the chest, and the shirt's own side there is gone. Before, chopping opened a hole into the armor. Looked at on both bodies at 0.6 to 0.9 s of the chop and standing; suite run again, no new skin or stretch in the chest.
+
 ## Known faults
 - Arm pulled right across the chest (casting, about 2.4 to 3 s): a dark patch of mail shows on the chest. The shoulder plates ride on the upper arm and turn away with it,
   which uncovers the armhole; the mail in it is the front of the shoulder. The movement thread tried other arm positions in the clip and the patch stayed.

@@ -4,7 +4,7 @@ import armour as A, wear
 from wear import Worn, shirt, trousers
 from plates import *
 from hide import shoe, cord, beneath
-from plate import Hull, Limb, under, plate, curve, line, soft, clamp, mix
+from plate import Hull, Limb, under, plate, curve, line, soft, clamp, mix, gore
 from slab import normal, slat, along, slim, nape
 from dish import spot, round_, dish, Dome, Cap, rolled, cross
 COP = ('#4e2519', '#8f4a2c', '#b8653a', '#eaa878'); HIDE = ('#20130c', '#3f2517', '#5c3a26', '#80563a'); CLOTH = ('#1b1613', '#322a24', '#4a4038', '#6b5e52'); RAW = ('#4a2c18', '#7d4d2a', '#a86f3f', '#cf9a62')
@@ -42,7 +42,7 @@ def torso(b):
     for p in [q for q in it.parts if q['name'] == 'shirt']:       # what shows between collar, jerkin and cap belongs to the jerkin
         up = lambda q: sum(p['v'][x].z for x in q) / len(q) > top - .060 * f; a = [i for i, q in enumerate(p['f']) if up(q)]; c = [i for i in range(len(p['f'])) if i not in set(a)]
         it.parts.append({**p, 'v': [v.copy() for v in p['v']], 'f': [p['f'][i] for i in a], 'tone': [p['tone'][i] - .02 for i in a], 'ramp': HIDE, 'name': 'jerkin'}); p['tone'] = [p['tone'][i] for i in c]; p['f'] = [p['f'][i] for i in c]
-    beneath([p for p in it.parts if p['name'] == 'shirt' or p['name'] == 'jerkin' and p is it.parts[-1]], [p for p in it.parts if p['name'] == 'yoke'], gap=.007, edge=.004, deep=.02); return it
+    beneath([p for p in it.parts if p['name'] == 'shirt' or p['name'] == 'jerkin' and p is it.parts[-1]], [p for p in it.parts if p['name'] == 'yoke'], gap=.007, edge=.004, deep=.02); gore(it, b, H, W, CLOTH, zw + .02); return it
 
 def collar_hull(b):
     if b.k == 0: r = [(1.42, .112, .088, .134, 2.1), (1.475, .101, .082, .124, 2.1), (1.525, .098, .084, .120, 2.1)]
