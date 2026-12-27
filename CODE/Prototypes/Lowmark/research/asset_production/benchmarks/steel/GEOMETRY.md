@@ -1,20 +1,29 @@
 # Steel benchmark: untextured geometry
 
-26 December 2026. Fifth version: only the torso changed, after the fitted review (`../review/STEEL_FITTED.md`). It still needs its recheck and new paint. Not approved, and not in the game.
+27 December 2026. Sixth version, with Collin's corrections of 27 December (`../review/CORRECTIONS.md`). It needs a new review, movement check and paint. Not in the game.
 Built by [steel.py](steel.py) with [plate.py](../tools/plate.py). Models: `../glb/steel_<head|torso|hands|legs|feet>_<male|female>.glb`.
 Pictures: [grey views and black outlines](steel_geometry.jpg), [both rear plate lengths in hard poses](steel_rear_plate_lengths.jpg)
 (top half full length, bottom half 8 cm shorter; made before the last clearance changes at the hips).
 
 | Piece | Triangles, male / female | GPU vertices | Where they went |
 |---|---|---|---|
-| head | 2,144 / 2,144 | 2,029 / 2,007 | Round dome, brow, ridged face plate with cheek planes, neck guard and mail drape |
-| torso | 4,172 / 4,168 | 3,956 / 3,995 | Three domed shoulder plates a side with closed undersides, two-tier collar, V plates, shaped waist with side panels |
-| hands | 2,228 / 2,226 | 1,970 / 1,994 | One long shaped forearm plate, closed inside, a wide hand plate and a knuckle plate |
+| head | 2,144 / 2,144 | 2,028 / 2,008 | Round dome, brow, ridged face plate with cheek planes, neck guard and mail drape |
+| torso | 4,172 / 4,168 | 3,962 / 4,003 | Three domed shoulder plates a side with closed undersides, two-tier collar, V plates, shaped waist with side panels |
+| hands | 4,196 / 4,194 | 3,961 / 4,003 | One long shaped forearm plate, a wide hand plate, a knuckle plate, three finger plates and two thumb plates a hand |
 | legs | 4,406 / 4,406 | 4,741 / 4,707 | Three plate rows a side, full rear, bordered navy panels, knee shields, shin and calf plates |
-| feet | 2,634 / 2,610 | 2,457 / 2,432 | A closed mail shoe with toe, two foot plates, heel plate and ankle collar over it |
-| Whole set | 15,584 / 15,554 | 15,153 / 15,135 | Prototype Steel: 5,743 / 5,679 triangles |
+| feet | 3,586 / 3,562 | 3,587 / 3,546 | A closed mail shoe with a toe plate, three instep bands, a deep heel plate and two stacked ankle bands |
+| Whole set | 18,504 / 18,474 | 18,279 / 18,267 | Prototype Steel: 5,743 / 5,679 triangles |
 
 One mesh and one material per piece. The colors are placeholders for the painted textures.
+
+## Collin's corrections, 27 December
+- **Gauntlets.** New finger plates (three rows, one for each finger joint) and two thumb plates. Each lies on one bone and slides under the row before it, so the closed fist reads as steel. The glove is drawn in behind them.
+- **Ankles and feet.** Two stacked ankle bands with a raised point in front, three narrow bands up the instep instead of two wide plates, a deeper heel plate, and a longer, flatter foot that is narrower toward the toe. The boot hides the foot, so it may be slimmer than the body's own broad foot.
+- **Woman's plates.** The visor is 1 to 2 cm shorter at the lower edge, so it no longer sinks into the chest plate in the run. The waist plate now follows the middle of the spine, which narrows the bare navy band behind in the run.
+  The chest plate's arm opening is smaller, so less mail shows when an arm crosses the chest. The mail in front between the panels moves as one sheet; before, it split in two in the idle and the walk.
+- **Both bodies** share the waist, arm opening, front mail and navy band changes. The front of the waist plate no longer pokes through the band in the walk.
+- Test: 44 movements on each body, nothing stretches. Skin in seven runs, 1 to 3 points: 2 to 3 mm at the neck, 20 mm in casting. That is the same six as before plus the corrected casting copy, which was added since.
+- Still open: mail shows at the arm opening when an arm is pulled right across the chest in casting; the navy band behind still widens in the run, more on the man; in the crouch, which the game does not have, the knee and hip plates stand off.
 
 ## Choices
 - **Rear center plate: full length.** It stays clear of the legs standing, crouched, kneeling and bent over, and it is the strongest shape on the back.
