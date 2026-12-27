@@ -3,6 +3,39 @@
 Experimental, 26 December 2026. Covers section 8 of `benchmarks/BRIEF.md`, the speed half of section 5 and the
 matched views of section 9. Nothing here touches the live game. Fitting limits are in `BENCHMARK_LIMITS.md`.
 
+## Final painted sets: movement, geometry and speed (night of December 26)
+
+All three sets as in da3c322 (Steel unchanged since fe01439, Echohewn since 579662b, the woman's Serpent since 1a2e9f6).
+
+**Movement:** nothing stretches except Steel's second hip row, as noted below. Crossings, man / woman: Steel 275 / 230, Serpent 228 / 227, Echohewn 185 / 171. Skin: Steel and Serpent only at the man's head
+(at most 3 points and 1 point), Echohewn only at the bare hands (at most 13 and 7).
+
+**Flicker**, man, default distance, walk / run: Steel 2.19 / 2.33, Echohewn 2.05 / 2.42, Serpent 1.64 / 1.85 (Serpent before its last torso change).
+
+**Geometry and textures**, armor only, without body, face or weapon:
+
+| Set | Triangles, man / woman | Vertices on the card, man / woman | Pieces and materials |
+|---|---|---|---|
+| Steel | 18,668 / 18,662 | 29,047 / 27,975 | 5 and 5 |
+| Stillwater Serpent | 21,298 / 21,126 | 36,563 / 36,790 | 5 and 5 |
+| Echohewn | 15,520 / 15,528 | 21,673 / 21,798 | 5 and 5 |
+
+Serpent is over the provisional 20,000 triangles; its torso alone has 7,784 and 7,614. Textures are the same for every set: color 1024 for torso and legs, 512 for head, feet and hands; a second map at half that size.
+
+**Speed:** milliseconds a frame at 25 / 50 / 100 characters, man, sword, shadows, 1600 by 900, painted with reflection, median of four shuffled rounds, laptop with RTX 5070 and Radeon 780M, Windows plan Silent.
+The other threads had paused. 0 of 240 rounds were flagged. Each set ran on its own, with the bare body in every run as the control.
+
+| | RTX 5070 | RTX 5070, pieces merged | Radeon 780M | Radeon 780M, merged |
+|---|---|---|---|---|
+| Steel | 5.8 / 8.8 / 16 | 3.4 / 7.1 / 12.4 | 6.9 / 11.2 / 22 | 6.1 / 10.3 / 19.5 |
+| Stillwater Serpent | 6.6 / 9.2 / 16.7 | 3.9 / 7.5 / 12.9 | 7.6 / 12.3 / 23.9 | 6.8 / 11.8 / 21.6 |
+| Echohewn | 6.3 / 9.3 / 16.4 | 3.4 / 7.2 / 12.4 | 7.1 / 11.7 / 22.3 | 6 / 10.4 / 19.8 |
+| Bare body | 2.2 to 2.2 / 4.5 to 4.9 / 9.9 to 10.5 | | 3.5 to 3.6 / 6 to 6.1 / 10.9 to 11.8 | |
+
+- The sets differ by at most about 1 ms at 50 characters. Serpent's extra triangles and vertices show only on the Radeon, by about 1 to 2 ms at 100.
+- Drawing five separate pieces costs more on the RTX than triangles do: merging saves 2 to 4 ms there and .5 to 2.5 ms on the Radeon.
+- These are crowds of the lab scene, not frame times of the game.
+
 ## Corrected sets, movement (night of December 26)
 
 | Set | Commit | Crossings, man / woman | Skin | Size change |
