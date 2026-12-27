@@ -125,10 +125,23 @@ def shell(it, C, w, top, layers, step=(7.5, .052), inner=None, inner_ramp=None, 
         it.put([at(v[i], lp(v[i])) for i in ids], [[ids[i] for i in (t[::-1] if (v[t[1]] - v[t[0]]).cross(v[t[2]] - v[t[0]]) > 0 else t)] for t in T], 'wrap', bind, None, False, ramp=inner_ramp or L[0]['ramp'], name='inside', smooth=60, closed=False, tone=.10)['ao'] = .15          # it shows when the cloth folds over a raised knee, so it must not carry the baked shade of a hidden side
     return bind
 
-def tight(it, b, make, zones, covers):
+def tight(it, b, make, zones, covers, slim=None):
     """Trousers in several colors by height. make(name, ramp) adds a complete pair; of each only the faces between the two heights stay. zones: (ramp, from, to)."""
     for ramp, z0, z1 in zones:
         n = len(it.parts); make('trousers', ramp)
         for p in it.parts[n:]:
             keep = [i for i, q in enumerate(p['f']) if z0 <= sum(p['v'][k].z for k in q) / len(q) < z1 and max(p['v'][k].z for k in q) < zones[-1][2]]; p['tone'] = [p['tone'][i] for i in keep]; p['f'] = [p['f'][i] for i in keep]; p['ao'] = .2; p['tone'] = [x + .08 for x in p['tone']]
     it.clear(covers, only=('trousers',))
+    if slim: thin(it, b, slim)
+
+def thin(it, b, d):
+    """Pull the trouser legs in by d(height) under a long skirt, so a raised thigh does not come through the cloth. They may go inside the body: the skin under a leg piece is taken away in the game. The middle seam stays where it is."""
+    hj, kn, an = b.J['LeftUpLeg'], b.J['LeftLeg'], b.J['LeftFoot']
+    for p in it.parts:
+        if p['name'] != 'trousers' or p.get('thin'): continue
+        p['thin'] = True
+        for i, v in enumerate(p['v']):
+            k = soft((hj.z + .10 - v.z) / .08) * soft((abs(v.x) - .012) / .045)
+            if k <= 0: continue
+            u, w = (hj, kn) if v.z > kn.z else (kn, an); t = max(0., min(1., (u.z - v.z) / (u.z - w.z))); c = Vector((mix(u.x, w.x, t) * (1 if v.x > 0 else -1), mix(u.y, w.y, t), v.z)); q = c - v
+            p['v'][i] = v + q * min(.5, d(v.z) * k / max(q.length, 1e-4))

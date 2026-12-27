@@ -6,7 +6,7 @@ from plates import *
 from plate import close_crown, Hull, Limb, under, plate, curve, line, soft, clamp, mix, gore
 from hide import Norm, Cape, beneath, tube, cord, shoe, seam
 from drape import cape_bind, cape_sleeve, pressed
-from robe import Robe, robe_bind
+from robe import Robe, robe_bind, high_low
 from shell import shell, ring, tight
 from mathutils.kdtree import KDTree
 CLOTH = ('#8a7c66', '#b3a58c', '#d6cab1', '#eee5d0'); SHADE = ('#6f6250', '#948670', '#b8aa91', '#d6cab1'); GOLD = ('#a8782a', '#d9a846', '#f3cf74', '#fff0b8'); SLEEVE = ('#7d6f5a', '#a4957c', '#c8baa0', '#e2d7c0'); SHOE = ('#7a6c57', '#a09179', '#c4b69b', '#ddd1b9'); SOLE = ('#55493a', '#75674f', '#968770', '#b3a58c'); INK = ('#3a3228', '#51473a', '#6b5f4e', '#85775f')
@@ -15,14 +15,14 @@ ZS = lambda b: Z(b, 1.030, 1.080)          # here the body piece ends and the sk
 
 def column(b):
     """The one surface of the robe, from the chest to the hem: follows the chest, narrows a little, then widens steadily."""
-    if b.k == 0: r = [(.08, .345, .268, .350, 2.1), (.30, .300, .238, .312, 2.1), (.50, .260, .218, .276, 2.2), (.70, .229, .198, .236, 2.35), (.85, .205, .172, .203, 2.35), (.97, .177, .143, .180, 2.2), (1.07, .166, .138, .149, 2.15), (1.16, .165, .138, .149, 2.2), (1.22, .172, .137, .160, 2.3), (1.29, .178, .134, .178, 2.4), (1.35, .178, .112, .180, 2.4), (1.42, .160, .080, .166, 2.3)]
-    else: r = [(.08, .336, .258, .338, 2.1), (.30, .290, .230, .304, 2.1), (.50, .250, .209, .270, 2.2), (.70, .219, .187, .240, 2.35), (.83, .205, .164, .216, 2.4), (.93, .178, .138, .194, 2.4), (1.03, .160, .125, .138, 2.15), (1.10, .146, .122, .114, 2.15), (1.17, .143, .127, .109, 2.2), (1.22, .149, .133, .116, 2.3), (1.265, .151, .131, .125, 2.35), (1.31, .146, .108, .126, 2.35), (1.38, .120, .068, .112, 2.2)]
+    if b.k == 0: r = [(.08, .345, .268, .354, 2.2), (.30, .300, .238, .316, 2.35), (.50, .260, .218, .282, 2.35), (.70, .229, .198, .236, 2.35), (.85, .205, .172, .203, 2.35), (.97, .177, .143, .180, 2.2), (1.07, .166, .138, .149, 2.15), (1.16, .165, .138, .149, 2.2), (1.22, .172, .137, .160, 2.3), (1.29, .178, .134, .178, 2.4), (1.35, .178, .112, .180, 2.4), (1.42, .160, .080, .166, 2.3)]
+    else: r = [(.08, .336, .258, .346, 2.25), (.30, .290, .230, .308, 2.35), (.50, .250, .209, .276, 2.35), (.70, .219, .187, .240, 2.35), (.83, .205, .164, .216, 2.4), (.93, .178, .138, .194, 2.4), (1.03, .160, .125, .138, 2.15), (1.10, .146, .122, .114, 2.15), (1.17, .143, .127, .109, 2.2), (1.22, .149, .133, .116, 2.3), (1.265, .151, .131, .125, 2.35), (1.31, .146, .108, .126, 2.35), (1.38, .120, .068, .112, 2.2)]
     return Robe(r, ZS(b), .10, deep=0., pinch=0., hand=(.55, .75)[b.k])
 
 EDGE = curve((.08, .172), (.5, .124), (.80, .088), (1.05, .066), (1.18, .066), (1.38, .080))          # half the width of the front panel by height
 def fall(b):
     """One set of weights for body and skirt: the hips at the join, the legs below, the chest above."""
-    zs = ZS(b); low = robe_bind(b, zs - .03, b.J['LeftUpLeg'].z - .20, front=(0., Z(b, .14, .12)), back=(0., .07), low=(0., Z(b, .23, .19)), even=True, side=(.17, .12, .62)); up = calm(b)
+    zs = ZS(b); hang = lambda s: robe_bind(b, zs - .03, b.J['LeftUpLeg'].z - .20, front=(0., Z(b, .14, .12)), back=(0., .07), low=(0., Z(b, .23, .19)), even=True, side=(.17, .12, s), knee_z=.06); low = high_low(hang(.08), hang(.62), .38, .62); up = calm(b)
     ease = curve((0, 0), (.9, .71), (1.5, 1.21), (2.8, 2.8), (9, 9))
     def leg(p):          # in front the cloth passes slowly from one leg to the other: any faster and the panel turns over on itself when the legs close
         e = EDGE(p.z) * (1., .93)[b.k]; k = soft((-p.y - .02) / .06) * soft((zs - p.z) / .20); x = abs(p.x); return low(Vector((math.copysign(mix(x, ease(x / e) * e, k), p.x), p.y, p.z)))
@@ -160,7 +160,7 @@ def legs(b):
     it = new(b, 'Robe Skirt', 'legs'); C = column(b); zs = ZS(b); top = zs + .045
     L, lining = panels(b, C, top, Z(b, .100, .100), skirt=True); shell(it, C, fall(b), top, L, step=(6., .050), under=lining, inner_ramp=CLOTH, seg_=.06)
     # trousers: they follow the leg itself, in the color of the cloth, so a raised thigh that presses against the robe reads as cloth lying tight over the leg
-    tight(it, b, lambda n, r: trousers(it, off=.004, low=-.002, ramp=r), ((SHADE, 0., .26), (CLOTH, .26, zs - .01)), A.covers(b, 'legs'))
+    tight(it, b, lambda n, r: trousers(it, off=.004, low=-.002, ramp=r), ((SHADE, 0., .26), (CLOTH, .26, zs - .01)), A.covers(b, 'legs'), slim=lambda z: .013 - .010 * soft((z - .42) / .12))
     for p in it.parts:
         if p['name'] == 'trousers': p['ao'] = .06          # where they show, they read as the robe
     return level(it, b)
