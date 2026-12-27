@@ -3,6 +3,19 @@
 Experimental, 26 December 2026. Covers section 8 of `benchmarks/BRIEF.md`, the speed half of section 5 and the
 matched views of section 9. Nothing here touches the live game. Fitting limits are in `BENCHMARK_LIMITS.md`.
 
+## Homespun and Ridge wool, untextured, 058a8e8 (December 27)
+
+Both pass on both bodies. Views were taken without cast shadow, at nine moments of the walk and six of the run.
+
+**Homespun, fourth test.** The boots no longer come through the hem and the under-robe wedge has not returned. Crossings: 264 man, 291 woman. Skin: at most 8 points at the hands, and at the man's head in 3 moves.
+Two small parts, by the modeler's account the rope ends, still change size, .45 to 1.81.
+
+**Ridge wool, first test.** Crossings: 266 man, 267 woman, most where hood and collar meet. Skin at the hands, at most 15 points man, 7 woman, and at the man's head in 1 move. Nothing stretches.
+Known: ragged front edge of the skirt in the run at .2 s, and there a bit of boot at the woman's hem; sleeve tip through the back of the cape in casting at 4.4 s; the man's hand partly through the cape in the
+two-handed slash at .6 s; ragged bits at the side of the chest while chopping at .9 s.
+
+Not done for either: speed, mixed outfits, painted version.
+
 ## Goat leather and Homespun, untextured, 39e889f (December 27)
 
 **Goat leather passes** on both bodies. Crossings: 343 man, 376 woman, most where the hood meets the fleece collar; they look like two soft rolls pressed together. Skin: 1 to 2 points in 6 and 5 moves. Nothing stretches.
