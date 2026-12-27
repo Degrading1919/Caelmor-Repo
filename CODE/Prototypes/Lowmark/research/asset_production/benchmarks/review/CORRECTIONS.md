@@ -803,3 +803,19 @@ Chopping, standing, run, casting and the two-handed slash, 12 views on each body
 - **Plate sides under the shoulder:** the flat patch with the dark edge on the backplate at 0.7 s is gone. The faint soft shadow that remains reads as a shadow.
 - **Standing:** unchanged to the eye from the front, back and both sides. Between 0.01 and 0.2 percent of each picture differs clearly, along the edges of the armhole.
 - **Flicker, man:** the same as before in all eight tests that finished (for example 2.19 against 2.19 when walking at the default camera). The slightly coarser texture on the torso makes no difference there. The program crashed before the near run and before the woman's tests, so for the woman flicker is not measured.
+
+## Raised arm: pass withdrawn (4c33b13 and 284b99a)
+
+**I passed the new panel behind the armhole too early, on the untextured plate sets and on the painted Steel. In casting it comes through the shirt on the man.** The movement thread found it; the texture thread confirmed it. I had looked at casting only once, at 2.4 s and from further away, and wrote that it looked right.
+
+![Panel in casting at 1.2 s, man](raised_arm_casting.jpg)
+
+Checked again in casting at 0.8, 1.2 and 2.4 s, from the front and from 30 degrees to the side, both bodies:
+
+- **Man, all five sets** (Steel, Iron, Copper, Cinderbrand, Stillsilver): a dark, sharp-edged patch in the open right shoulder at 0.8 and 1.2 s. At 2.4 s a small dark mark remains on Cinderbrand and Stillsilver, and a dark edge on Steel.
+- **Woman:** clean on Steel and Iron. On Copper, Cinderbrand and Stillsilver dark edges show in the same place, less clearly.
+- The version before had clean mail there, so the change caused it.
+
+**To fix:** the panel must stay behind the shirt when the arm comes forward, and still close the hole when the arm goes up. The fault is in the shape, not in the paint. The passed standing looks of these sets are not affected.
+
+**Next check, on every set with the panel:** casting at 0.8, 1.2 and 2.4 s from the front and from the side, chopping at 0.7 to 0.9 s, and standing, both bodies.
