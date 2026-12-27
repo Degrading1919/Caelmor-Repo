@@ -202,25 +202,25 @@
   "name": "Echohewn Robe Skirt",
   "category": "legs",
   "family": "steel",
-  "tris": 5188,
+  "tris": 5312,
   "budget": 12000,
-  "gpu_verts": 3840,
+  "gpu_verts": 3916,
   "zones": 2,
   "draw_calls": 1,
   "open_edges": 0,
   "sliver_tris": 0,
   "size": [
-   0.833,
+   0.785,
    0.499,
    0.946
   ],
   "min": [
-   -0.416,
+   -0.392,
    -0.171,
    0.154
   ],
   "max": [
-   0.416,
+   0.392,
    0.328,
    1.1
   ],
@@ -228,32 +228,32 @@
   "set": "echohewn_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 259296
+  "glb_bytes": 264296
  },
  "echohewn_legs_male": {
   "id": "echohewn_legs_male",
   "name": "Echohewn Robe Skirt",
   "category": "legs",
   "family": "steel",
-  "tris": 5188,
+  "tris": 5312,
   "budget": 12000,
-  "gpu_verts": 3839,
+  "gpu_verts": 3915,
   "zones": 2,
   "draw_calls": 1,
   "open_edges": 0,
   "sliver_tris": 0,
   "size": [
-   0.832,
+   0.807,
    0.521,
    0.897
   ],
   "min": [
-   -0.416,
+   -0.404,
    -0.18,
    0.155
   ],
   "max": [
-   0.416,
+   0.404,
    0.342,
    1.052
   ],
@@ -261,7 +261,7 @@
   "set": "echohewn_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 259532
+  "glb_bytes": 264532
  },
  "echohewn_torso_female": {
   "id": "echohewn_torso_female",
@@ -303,7 +303,7 @@
   "family": "steel",
   "tris": 5042,
   "budget": 12000,
-  "gpu_verts": 3798,
+  "gpu_verts": 3800,
   "zones": 2,
   "draw_calls": 1,
   "open_edges": 0,
@@ -327,7 +327,271 @@
   "set": "echohewn_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 256248
+  "glb_bytes": 256360
+ },
+ "iron_feet_female": {
+  "id": "iron_feet_female",
+  "name": "Iron Boots",
+  "category": "feet",
+  "family": "steel",
+  "tris": 1640,
+  "budget": 9000,
+  "gpu_verts": 1996,
+  "zones": 2,
+  "draw_calls": 1,
+  "open_edges": 0,
+  "sliver_tris": 0,
+  "size": [
+   0.558,
+   0.318,
+   0.176
+  ],
+  "min": [
+   -0.279,
+   -0.171,
+   -0.002
+  ],
+  "max": [
+   0.279,
+   0.148,
+   0.174
+  ],
+  "anchors": {},
+  "set": "iron_armour",
+  "painted_later": [],
+  "concept": "",
+  "glb_bytes": 134664
+ },
+ "iron_feet_male": {
+  "id": "iron_feet_male",
+  "name": "Iron Boots",
+  "category": "feet",
+  "family": "steel",
+  "tris": 1640,
+  "budget": 9000,
+  "gpu_verts": 1994,
+  "zones": 2,
+  "draw_calls": 1,
+  "open_edges": 0,
+  "sliver_tris": 0,
+  "size": [
+   0.571,
+   0.326,
+   0.178
+  ],
+  "min": [
+   -0.286,
+   -0.19,
+   -0.002
+  ],
+  "max": [
+   0.286,
+   0.136,
+   0.176
+  ],
+  "anchors": {},
+  "set": "iron_armour",
+  "painted_later": [],
+  "concept": "",
+  "glb_bytes": 134784
+ },
+ "iron_hands_female": {
+  "id": "iron_hands_female",
+  "name": "Iron Gauntlets",
+  "category": "hands",
+  "family": "steel",
+  "tris": 1608,
+  "budget": 9000,
+  "gpu_verts": 1877,
+  "zones": 2,
+  "draw_calls": 1,
+  "open_edges": 0,
+  "sliver_tris": 0,
+  "size": [
+   0.802,
+   0.232,
+   0.429
+  ],
+  "min": [
+   -0.401,
+   -0.1,
+   0.745
+  ],
+  "max": [
+   0.401,
+   0.132,
+   1.173
+  ],
+  "anchors": {},
+  "set": "iron_armour",
+  "painted_later": [],
+  "concept": "",
+  "glb_bytes": 127812
+ },
+ "iron_hands_male": {
+  "id": "iron_hands_male",
+  "name": "Iron Gauntlets",
+  "category": "hands",
+  "family": "steel",
+  "tris": 1610,
+  "budget": 9000,
+  "gpu_verts": 1832,
+  "zones": 2,
+  "draw_calls": 1,
+  "open_edges": 0,
+  "sliver_tris": 0,
+  "size": [
+   0.905,
+   0.236,
+   0.457
+  ],
+  "min": [
+   -0.452,
+   -0.096,
+   0.731
+  ],
+  "max": [
+   0.452,
+   0.14,
+   1.188
+  ],
+  "anchors": {},
+  "set": "iron_armour",
+  "painted_later": [],
+  "concept": "",
+  "glb_bytes": 125540
+ },
+ "iron_legs_female": {
+  "id": "iron_legs_female",
+  "name": "Iron Slab Skirt",
+  "category": "legs",
+  "family": "steel",
+  "tris": 4322,
+  "budget": 9000,
+  "gpu_verts": 4814,
+  "zones": 2,
+  "draw_calls": 1,
+  "open_edges": 0,
+  "sliver_tris": 0,
+  "size": [
+   0.456,
+   0.369,
+   0.95
+  ],
+  "min": [
+   -0.228,
+   -0.159,
+   0.146
+  ],
+  "max": [
+   0.228,
+   0.21,
+   1.096
+  ],
+  "anchors": {},
+  "set": "iron_armour",
+  "painted_later": [],
+  "concept": "",
+  "glb_bytes": 308572
+ },
+ "iron_legs_male": {
+  "id": "iron_legs_male",
+  "name": "Iron Slab Skirt",
+  "category": "legs",
+  "family": "steel",
+  "tris": 4322,
+  "budget": 9000,
+  "gpu_verts": 4829,
+  "zones": 2,
+  "draw_calls": 1,
+  "open_edges": 0,
+  "sliver_tris": 0,
+  "size": [
+   0.461,
+   0.395,
+   0.899
+  ],
+  "min": [
+   -0.231,
+   -0.175,
+   0.148
+  ],
+  "max": [
+   0.231,
+   0.22,
+   1.047
+  ],
+  "anchors": {},
+  "set": "iron_armour",
+  "painted_later": [],
+  "concept": "",
+  "glb_bytes": 309704
+ },
+ "iron_torso_female": {
+  "id": "iron_torso_female",
+  "name": "Iron Slab Armor",
+  "category": "torso",
+  "family": "steel",
+  "tris": 2897,
+  "budget": 9000,
+  "gpu_verts": 3440,
+  "zones": 2,
+  "draw_calls": 1,
+  "open_edges": 0,
+  "sliver_tris": 0,
+  "size": [
+   0.707,
+   0.311,
+   0.531
+  ],
+  "min": [
+   -0.354,
+   -0.148,
+   0.948
+  ],
+  "max": [
+   0.354,
+   0.163,
+   1.479
+  ],
+  "anchors": {},
+  "set": "iron_armour",
+  "painted_later": [],
+  "concept": "",
+  "glb_bytes": 223136
+ },
+ "iron_torso_male": {
+  "id": "iron_torso_male",
+  "name": "Iron Slab Armor",
+  "category": "torso",
+  "family": "steel",
+  "tris": 2893,
+  "budget": 9000,
+  "gpu_verts": 3416,
+  "zones": 2,
+  "draw_calls": 1,
+  "open_edges": 0,
+  "sliver_tris": 0,
+  "size": [
+   0.849,
+   0.362,
+   0.614
+  ],
+  "min": [
+   -0.424,
+   -0.16,
+   0.913
+  ],
+  "max": [
+   0.424,
+   0.202,
+   1.527
+  ],
+  "anchors": {},
+  "set": "iron_armour",
+  "painted_later": [],
+  "concept": "",
+  "glb_bytes": 221948
  },
  "steel_feet_female": {
   "id": "steel_feet_female",

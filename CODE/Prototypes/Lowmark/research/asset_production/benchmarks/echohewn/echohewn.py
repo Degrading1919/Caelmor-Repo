@@ -6,7 +6,7 @@ from mathutils.kdtree import KDTree
 from mathutils.bvhtree import BVHTree
 from mathutils.interpolate import poly_3d_calc
 from plate import Hull, Limb, under, plate, curve, line, soft, clamp, mix
-from hide import Norm, Cape, tube, fold, cord, strip, shoe, seam
+from hide import Norm, Cape, beneath, tube, fold, cord, strip, shoe, seam
 ROBE = ('#4a4058', '#6f6286', '#9788b0', '#b9add0'); DARK = ('#332c41', '#4d4362', '#6b5e85', '#8b7ea6'); INNER = ('#241f2f', '#393148', '#50466a', '#6b5e85')
 CREAM = ('#85795f', '#b9ac8d', '#e6dcc2', '#f6f0df'); LINING = ('#6d634e', '#9b8f74', '#c9bd9f', '#e6dcc2'); BROWN = ('#2a1c13', '#4a3323', '#6b4b34', '#8f6a4c'); HORN = ('#6a5c44', '#a3936f', '#d8c9a2', '#f3e9cb'); SHADE = ('#17131f', '#221d2d', '#2f283d', '#3f3651')
 new = lambda b, n, slot: Worn(b, 'x', 'Echohewn ' + n, slot, 'steel', 12000, metal=HORN, wrap=ROBE); Z = lambda b, m, f: (m, f)[b.k]; rad = math.radians
@@ -60,10 +60,11 @@ def skirt_bind(b, zt, zb):
         o = {'Hips': 1 - a, 'LeftUpLeg': a * s * (1 - g), 'LeftLeg': a * s * g, 'RightUpLeg': a * (1 - s) * (1 - g), 'RightLeg': a * (1 - s) * g}; return {k: v for k, v in o.items() if v > 1e-4}
     return w
 KNEE = .85
+roll = curve((0, 0), (.25, .13), (.5, .42), (.68, .80), (.80, .98), (.87, 1.), (.94, .88), (1, .66), (1.1, .30))      # how far the outer sweep stands off toward its hem: out in a round curve, then in again at the edge
 
 def legs(b):
     it = new(b, 'Robe Skirt', 'legs'); trousers(it, low=-.002, ramp=BROWN); C = Cloth(b); f = C.f; HP = {'Hips': 1}; belt, bb = Z(b, 1.046, 1.094), Z(b, .985, 1.035); top = Z(b, 1.012, 1.062)
-    raw = skirt_bind(b, bb - .03, b.J['LeftUpLeg'].z - .20); bd = raw; out = lambda o: (lambda z: .0045 + (o - .0045) * soft((top - .03 - z) / .16)); U_, T_, W0, Y_ = (out(o) for o in (-.030, -.008, .010, .020)); W_ = lambda z: W0(z) + .014 * soft((Z(b, .82, .84) - z) / .25) + .078 * clamp((Z(b, .64, .66) - z) / .27) ** 1.5; u0 = U_; U_ = lambda z: u0(z) - .020 * soft((Z(b, .70, .72) - z) / .30); LO = .16
+    raw = skirt_bind(b, bb - .03, b.J['LeftUpLeg'].z - .20); bd = raw; out = lambda o: (lambda z: .0045 + (o - .0045) * soft((top - .03 - z) / .16)); U_, T_, W0, Y_ = (out(o) for o in (-.030, -.008, .010, .020)); W_ = lambda z: W0(z) + .014 * soft((Z(b, .82, .84) - z) / .25) + .058 * roll((Z(b, .64, .66) - z) / .27); u0 = U_; U_ = lambda z: u0(z) - .020 * soft((Z(b, .70, .72) - z) / .30); LO = .16
     def sheet(a0, a1, zt, zb, o, z=None, **k):
         """A cloth panel: o(z) is the distance from the shared surface, taken at the real height of each point."""
         t0 = zt if callable(zt) else (lambda s: zt); t1 = zb if callable(zb) else (lambda s: zb); S = lambda a, h, q=0.: C(a, h, o(h) + q); k.setdefault('smooth', 62); k.setdefault('th', .004); k.setdefault('bind', bd); return plate(it, S, a0, a1, t0, t1, role='wrap', keep=True, **k)
@@ -88,8 +89,8 @@ def legs(b):
     hem = curve((0, LO), (.10, .185), (.30, .235), (.55, .225), (.80, .185), (.90, .20), (1, .27)); n = 13
     sheet(front, rear, top, hem, T_, cols=(.05, .12, .20, .29, .38, .47, .56, .65, .74, .83, .91, .96), rows=RW, rim='rb', rw=.0165, rise=.0016, bev=.002, taper=lambda u: .45 + .75 * soft(u * 1.2), edges='lbr', bevel='l', lip=.03, inside=2, back=('wrap', dict(ramp=LINING)), name='tail', th=.007, bind=over_back, **edged())
     # outer sweep: the front edge falls from the belt to a corner, then curves out and back; its rear end runs up into the back
-    zc, zl = Z(b, .62, .64), .37; sw = lambda t: C.at(mix(.066, .118, t) * f, mix(top, zc, t)); so = curve((0, zc), (.10, zc - .045), (.25, zc - .110), (.45, zl + .080), (.62, zl + .015), (.75, zl + .005), (.87, zl + .135), (1, zl + .36))
-    sheet(sw, lambda t: 150, top, so, W_, cols=(.105, .19, .28, .38, .47, .55, .63, .71, .79, .87, .94), rows=(.12, .25, .40, .55, .70, .84), rim='lb', rw=.021, rise=.0018, bev=.002, taper=lambda u: .40 + .75 * math.sin(math.pi * clamp(u * .55 + .22)), edges='lbr', bevel='r', lip=.03, inside=2, back=('wrap', dict(ramp=LINING)), name='sweep', th=.007, **edged())
+    zc, zl = Z(b, .62, .64), .37; sw = lambda t: C.at(mix(.066, .118, t) * f, mix(top, zc, t)); so = curve((0, zc), (.10, zc - .045), (.25, zc - .110), (.42, zl + .080), (.55, zl + .022), (.67, zl), (.78, zl + .018), (.89, zl + .125), (1, zl + .36))
+    sheet(sw, lambda t: 150, top, so, W_, cols=(.105, .19, .28, .38, .47, .55, .63, .71, .79, .87, .94), rows=(.12, .25, .40, .55, .69, .80, .90), rim='lb', rw=.021, rise=.0018, bev=.002, taper=lambda u: .40 + .75 * math.sin(math.pi * clamp(u * .55 + .22)), edges='lbr', bevel='r', lip=.03, inside=2, back=('wrap', dict(ramp=LINING)), name='sweep', th=.007, bind=over_back, **edged())
     # hip yoke: a short layer whose edge runs from the belt down to the hip and up again behind
     yk = lambda s: top - .030 - Z(b, .175, .170) * math.sin(math.pi * clamp(s)) ** 1.15; sheet(26, 148, top, yk, Y_, cols=(.07, .16, .27, .38, .5, .62, .73, .84, .93), rows=(.4, .75), rim='b', rw=.0085, rise=.0016, taper=lambda u: .5 + .6 * math.sin(math.pi * clamp(u)), edges='b', lip=.03, name='yoke', **edged())
     # apron: stiff, with a center flute, tucked behind the belt
@@ -130,7 +131,7 @@ def drape_bind(b):
     """Mantle cloth: chest near the neck, shoulder bone over the shoulder, and up to a third upper arm at the hem."""
     x0 = b.J['LeftArm'].x; cy = Z(b, .060, .045); CP = cape(b)
     def w(p):
-        x = abs(p.x); r = soft((p.y - cy + .03) / .14); q = mix(soft((x - .068) / .090) if b.k == 0 else soft((x - .062) / .150), clamp((x - .02) / (x0 + .09)) ** 1.2, r); u = mix(.80, .50, r) * soft((x - x0 + .01 + .03 * r) / (.13 + .05 * r)); S = 'Left' if p.x > 0 else 'Right'; o = {'Spine2': 1 - q, S + 'Shoulder': q * (1 - u), S + 'Arm': q * u}; return {k: v for k, v in o.items() if v > 1e-4}
+        x = abs(p.x); r = soft((p.y - cy + .03) / .14); q = mix(soft((x - .068) / .135) if b.k == 0 else soft((x - .062) / .150), clamp((x - .02) / (x0 + .09)) ** 1.2, r); u = mix(.80, .50, r) * soft((x - x0 + .01 + .03 * r) / (.13 + .05 * r)); S = 'Left' if p.x > 0 else 'Right'; o = {'Spine2': 1 - q, S + 'Shoulder': q * (1 - u), S + 'Arm': q * u}; return {k: v for k, v in o.items() if v > 1e-4}
     return on_surface(w, [CP(a * 4, h / 24) for a in range(90) for h in range(27)], (0., .028)[b.k])
 
 def torso(b):
@@ -172,6 +173,7 @@ def torso(b):
     for p in it.parts:          # the top and back of the shoulder sit lower, so they stay under the mantle when the arm swings
         if p['name'] in ('shirt', 'sleeve'):
             for v in p['v']: q = Vector((abs(v.x), v.y, v.z)) - J; h = q.dot(d); r = q - d * h; v -= Vector((math.copysign(r.x, v.x * r.x), r.y, r.z)).normalized() * (.014 + .008 * (r.y > 0)) * soft((abs(v.x) - J.x + (.055 if r.y < 0 else .085)) / .035) * (1 - soft((h - cut) / .055)) * soft((r.z + ((.005, .035)[b.k == 0] if r.y < 0 else .045)) / .025)
+    if b.k == 0: beneath([p for p in it.parts if p['name'] == 'shirt'], [p for p in it.parts if p['name'] == 'mantle'], gap=.032, edge=.012, deep=.03)      # on the man the shirt came through the mantle's front in casting
     join(); return it
 
 def mantle(it, b, f, CP, CN):
