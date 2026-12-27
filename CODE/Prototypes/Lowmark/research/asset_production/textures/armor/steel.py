@@ -166,14 +166,15 @@ def plates(s):
         x0 = .205 if s.body == 'male' else .172; up = 1.20 if s.body == 'male' else 1.17; F_, B_ = (0, -1, 0), (0, 1, 0); arm = {}
         def St(i, line, n, face=None, mid=False, **o): p = Plate(s, [i], line, face, n, mid); return p, steel(p, **o)
         for k, sx in ((0, 1), (1, -1)): sel = (s.C == 0) & (s.P[:, 0] * sx > x0); arm[k] = limb(s.P[sel]); s.C[sel] = 100 + k
-        for i, l in ((0, BODY), (100, arm[0]), (101, arm[1])):
+        for i, l in ((0, BODY), (100, arm[0]), (101, arm[1]), (27, BODY), (28, BODY)):      # 27 and 28: the chest panels behind the armholes, the same mail as the shirt they continue
             # mail in the arm opening must read as mail while casting: less occlusion there, a soft shadow only near the plate's edge
             p = Plate(s, [i], l, F_, 'round')
-            if i == 0: q = step(.085, .095, np.abs(p.P[:, 0])) > .5; fy = np.abs(p.N[:, 1]) >= np.abs(p.N[:, 0]); p.u = np.where(q, np.where(fy, p.P[:, 0], p.P[:, 1]), p.u)      # flat mapping where the shirt runs out into the sleeve
-            if i == 0: topmap(p)
-            o = step(up - .03, up + .03, p.P[:, 2]) * (1 if i == 0 else step(.10, .04, np.abs(p.P[:, 0]) - x0)); p.ao = p.ao + o * (p.ao.clip(.72) - p.ao); p.al = p.al + o * (p.al.clip(.62) - p.al); v, pal, r, m = mail(p); yield p, [(None, (v + .09 * o, pal, r, m), [])]
+            if i in (0, 27, 28): q = step(.085, .095, np.abs(p.P[:, 0])) > .5; fy = np.abs(p.N[:, 1]) >= np.abs(p.N[:, 0]); p.u = np.where(q, np.where(fy, p.P[:, 0], p.P[:, 1]), p.u)      # flat mapping where the shirt runs out into the sleeve
+            if i in (0, 27, 28): topmap(p)
+            o = step(up - .03, up + .03, p.P[:, 2]) * (1 if i in (0, 27, 28) else step(.10, .04, np.abs(p.P[:, 0]) - x0)); p.ao = p.ao + o * (p.ao.clip(.72) - p.ao); p.al = p.al + o * (p.al.clip(.62) - p.al); v, pal, r, m = mail(p); yield p, [(None, (v + .09 * o, pal, r, m), [])]
         for i, n, f, o in ((1, 'belly', F_, dict(rim=.5, ridge=.9, grad=.10)), (4, 'loin', B_, dict(rim=.5, ridge=.9, grad=.10)), (3, 'chest', F_, dict(rim=1.15, ridge=1., grad=.18, base=.01)), (6, 'back', B_, dict(rim=1.15, ridge=1., grad=.18, base=.01))):
             p = Plate(s, [i], BODY, f, n, True); dark = collar(s, p) if i in (3, 6) else 0.
+            if i in (3, 6): soft(p, .74)      # the sides lie under the shoulders at rest and show when an arm is raised
             if i in (1, 4): soft(p, .90)      # the chest's baked shadow showed as a smudge once the chest lifts
             c = steel(p, **o); c = (c[0] - dark, *c[1:])
             if i in (3, 6): c = (c[0] + .10 * gauss(p.d, .0030) * step(.55, .8, np.abs(p.b)) * step(.75, .55, p.t), *c[1:])      # worn light edge round the arm openings

@@ -197,3 +197,7 @@ Pale slivers on the man's back in the bow: I first took them for the layer benea
 ### Echohewn, final paint on the corrected robe and torso (1e5d245)
 
 Picture: `../review/echohewn_final.jpg`, man left, woman right. The lower robe and the back tails are a step darker than the outer sweep, with a wider shade under the sweep's hem, so the layers part in shade and not only by their pale rims. Folds follow the wider skirt, two in five reach the hem. `verify.py` BAD 0 of 10; the movement test ran on both bodies with this paint; flicker 1.08 to 1.20 gray levels (.99 to 1.18 before the corrections). The real game was checked on the man only, in three towns.
+
+### Steel torso on the closed armhole (4c33b13)
+
+Picture: `../review/steel_armhole.jpg`, man in the top two rows, woman below: four views of the chop, then chop from the other side, cast, run and standing. The model gained a mail panel behind each armhole (parts 28 and 29) and the man's shirt lost 8 side faces; every other face is unchanged. The panels carry the same mail as the shirt. The sides of the chest and back plates, which lie under the shoulders at rest, had almost no texture room and showed as a flat patch with a dark edge when an arm went up; they now have their own paint and a softer shadow. Standing views look the same as before. `verify.py` BAD 0 of 10; the movement test ran on both bodies with no skin showing in the listed poses. The flicker test was not repeated. The man's torso has about 5% less texel density than with the panels alone (7.5 against 7.9 px/cm at 2048).

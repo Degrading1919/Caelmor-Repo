@@ -59,7 +59,8 @@ def buried(o, rays=40):
 
 
 KEEP = None      # optional test (face, zone): buried at rest but seen in motion, so it keeps full texel density
-BURIED = .08      # scale of faces that are never seen; raise it where moving layers let them through, or they borrow a neighbour's colour
+BURIED = .08      # scale (or a function of the face) of faces that are never seen; raise it where moving layers let them through, or they borrow a neighbour's colour
+BURIED_LIMIT = None      # finer seam angle for buried patches only, when they fold over themselves
 GROW = None      # optional scale (face): extra texel density for parts with a fine pattern
 def unwrap(o, comp, margin, S, limit=58, tubes=True):
     """Seams at firm corners, one back seam on hafts and wraps, equal texel density, axis-aligned packing."""
@@ -89,7 +90,7 @@ def unwrap(o, comp, margin, S, limit=58, tubes=True):
         for f in bm.faces: f.select = False
         for f in g: f.select = True
         bmesh.update_edit_mesh(me)
-        if t is None: bpy.ops.uv.smart_project(angle_limit=math.radians(limit), island_margin=.002, area_weight=.0, correct_aspect=True, scale_to_bounds=False); continue
+        if t is None: bpy.ops.uv.smart_project(angle_limit=math.radians(min(limit, BURIED_LIMIT or limit) if gone else limit), island_margin=.002, area_weight=.0, correct_aspect=True, scale_to_bounds=False); continue
         # hafts and wraps: unrolled straight from their axis, grain along V, one seam on the far side
         a = Vector(t[0]); a = -a if a.z < 0 else a; whole_v = {v for f in whole[c] for v in f.verts}; mid = sum((v.co for v in whole_v), Vector()) / len(whole_v); y = (Vector((0, 1, 0)) - a * a.y).normalized() if abs(a.y) < .9 else Vector((1, 0, 0)); x = y.cross(a)
         caps = [f for f in g if abs(f.normal.dot(a)) > .8]; side = [f for f in g if f not in caps]; uv = bm.loops.layers.uv.active; 
@@ -108,7 +109,7 @@ def unwrap(o, comp, margin, S, limit=58, tubes=True):
                 for l in f.loops: l[uv].uv *= k
     for f in bm.faces:          # buried islands keep a token share of the sheet
         if f.index in hidden:
-            for l in f.loops: l[uv].uv *= BURIED if hidden[f.index] == 2 else .30
+            for l in f.loops: l[uv].uv *= (BURIED(f) if callable(BURIED) else BURIED) if hidden[f.index] == 2 else .30
     bmesh.update_edit_mesh(me)
     bpy.ops.uv.pack_islands(rotate=True, rotate_method='CARDINAL', scale=True, margin_method='SCALED', margin=margin, shape_method='CONVEX')
     bm = bmesh.from_edit_mesh(me); uv = bm.loops.layers.uv.active; bm.loops.index_update() if hasattr(bm.loops, 'index_update') else None; n = 0
