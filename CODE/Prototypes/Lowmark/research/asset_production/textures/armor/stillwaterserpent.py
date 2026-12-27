@@ -53,8 +53,8 @@ def panel(s, i, line, streak=.5, base=0., tip=None, lean=.25, grow=1., scale=Non
     if tip is None and not on.any(): a = np.array([0, 0, -1.], F)
     n = n / max(np.linalg.norm(n), 1e-6); a = a - n * (a @ n) * (np.linalg.norm(p.N.mean(0)) > .5); a /= np.linalg.norm(a); c = np.cross(n, a); c /= max(np.linalg.norm(c), 1e-6); q = p.P - c0; t = q @ a; lo, hi = np.percentile(t, (1, 99)); L = hi - lo; t = (t - lo) / L; x = q @ c; x = x - np.median(x); b = x / np.percentile(np.abs(x), 98); p.t = t.clip(0, 1)
     D = near(p.P, p.P[on], 20) if on.any() else np.full(len(p.i), 1., F); st = gauss(b + .22 - lean * (t - .5), .20) * step(.12, .40, t) * step(.95, .62, t) * step(.004, .014, D); fc, show = scale(p, t * L, x, D) if scale else (None, 0.)
-    v, pal, r, m = serpent(p, fc, show, base=base, grad=-.27, streak=.75 * streak * st, lift=1.4, seed=i); core = gauss(b + .24 - lean * (t - .5), .055) * step(.22, .45, t) * step(.86, .66, t) * step(.006, .016, D); v = v + .12 * min(streak + .15, .8) * core; r = r - .05 * step(.0, .5, st)      # half of the light is painted, the rest comes from the smoother skin and moves with the lamp
-    v = v + 0.; v = v - .055 * b.clip(-1.2, 1.2) ** 2 - .09 * gauss(D - .003, .004); f = grow * step(.1, .4, t)
+    v, pal, r, m = serpent(p, fc, show, base=base, grad=-.38, streak=.75 * streak * st, lift=1.4, seed=i); core = gauss(b + .24 - lean * (t - .5), .055) * step(.22, .45, t) * step(.86, .66, t) * step(.006, .016, D); v = v + .12 * min(streak + .15, .8) * core; r = r - .05 * step(.0, .5, st)      # half of the light is painted, the rest comes from the smoother skin and moves with the lamp
+    v = v + 0.; v = v - .055 * b.clip(-1.2, 1.2) ** 2 - .14 * gauss(D - .003, .0045); f = grow * step(.1, .4, t)
     for d in (.014, .028): v = v - .035 * f * gauss(D - d, .0032) + .025 * f * gauss(D - d - .005, .003)
     e = belly(p, x, -.03); return p, [(None, (v, pal, r, m), []), (soft_, (np.full(len(v), .40, F) + .08 * p.N[:, 2] - shade(p, .30, .18), TRIM, np.full(len(v), .62, F), np.zeros(len(v), F)), []), (pale, e, [])]
 def sash(s, i, face, pale=False, streak=.6, scales_=False, base=0.):
@@ -64,10 +64,11 @@ def sash(s, i, face, pale=False, streak=.6, scales_=False, base=0.):
     if pale:
         v = .47 + .10 * p.N[:, 2] + .05 * noise(p.P / .09, 62) + .02 * noise(p.P / .02, 63) - shade(p, .36, .24)
         for at, amt in ((.24, .8), (.50, 1.), (.76, .8)): x = (k - at - bend) * (hi - lo) / 1.19; fade = step(.0, .25, g) * step(1., .7, g + .15 * np.sin(at * 40)); v = v + amt * fade * (.055 * gauss(x - .006, .006) - .105 * gauss(x + .003, .0055))
-        v = v - .26 * step(.24, .0, k) - .26 * step(.76, 1., k) - .08 * step(.12, .0, g) - .08 * step(.88, 1., g) + .05 * gauss(k - .5, .22)      # rounded: darker toward its edges
+        v = v - .22 * step(.15, .0, k) - .22 * step(.85, 1., k) - .08 * step(.12, .0, g) - .08 * step(.88, 1., g) + .05 * gauss(k - .5, .22)      # rounded: darker toward its edges
         return p, [(None, (v, BELLY, np.full(len(v), .70, F), np.zeros(len(v), F)), [])]
     st = gauss(k - .58 - bend, .10) * step(.12, .4, g) * step(.92, .6, g); fc, show = (rows(al - a0, (w - lo) / 1.19, .030, .15, .2), step(.42, .22, k + .06 * noise(p.P / .05, 57)) * step(.04, .12, k) * step(.05, .2, g) * step(.98, .8, g)) if scales_ else (None, 0.)
-    v, pal, r, m = serpent(p, fc, show, base=base, grad=.14, streak=.7 * streak * st, seed=i); return p, [(None, (v, pal, r - .05 - .04 * st, m), [])]
+    v, pal, r, m = serpent(p, fc, show, base=base, grad=.14, streak=.7 * streak * st, seed=i); v = v + .13 * (step(.25, .75, k) - .5) - .12 * step(.14, .0, k)      # each wrap runs from dark to light, so the wraps part in shade, where no sheen helps
+    return p, [(None, (v, pal, r - .05 - .04 * st, m), [])]
 def strap(s, ids_line, i, side=False):
     """A reed strap. Round a limb it is measured from its own middle height; a hanging strap from its own middle line."""
     p = Plate(s, [i], ids_line, (0, -1, 0), 'round')

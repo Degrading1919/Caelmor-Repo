@@ -177,3 +177,7 @@ Picture: `../review/correction2_steel.jpg`, man left, woman right; the bottom ro
 ### Serpent and Echohewn, second samples
 
 Pictures: `../review/correction2_serpent.jpg`, `../review/correction2_echohewn.jpg`, on the models before their corrections. Serpent: half the painted highlight, smoother skin, warm buckle and brooch rim, thin warm trim on the upper scales, belly panel darker at its edges, darker boots. Flicker went down, not up (.64 to .91, was .70 to .99). Echohewn: two long folds in five reach the hem, shade under the sweep and tails, ivory a little toward yellow.
+
+### In the real game (old and corrected paint, three towns)
+
+Seen with `devshots.mjs scenes` on the man. The corrected Echohewn is no longer the brightest thing in shade and low light, and its folds show at play distance. Sheen nearly vanishes in shade, so Serpent's scales now run darker at the root and lighter at the tip, and each chest wrap from dark to light. The belly panel's middle stays light. Legs and hands have this; the torso gets it on its final shape.
