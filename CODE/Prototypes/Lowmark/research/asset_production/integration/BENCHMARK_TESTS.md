@@ -3,6 +3,33 @@
 Experimental, 26 December 2026. Covers section 8 of `benchmarks/BRIEF.md`, the speed half of section 5 and the
 matched views of section 9. Nothing here touches the live game. Fitting limits are in `BENCHMARK_LIMITS.md`.
 
+## Cinderbrand, Riverwarden and the sleeve fix, untextured (December 27)
+
+Cinderbrand at 30e0aed; Riverwarden linen, Ridge wool, Homespun and Goat leather at a1dd410. Seen without cast shadow. All five pass on both bodies, with one shared fault to fix before painting.
+
+| Set | Crossings man / woman | Skin, most points man / woman |
+|---|---|---|
+| Cinderbrand | 279 / 344 | 1 / 0 |
+| Riverwarden linen | 256 / 185 | 8 / 6, at the hands |
+| Ridge wool | 223 / 236 | 15 / 6, at the hands |
+| Homespun | 265 / 313 | 8 / 8, at the hands |
+| Goat leather | 305 / 312 | 1 / 2 |
+
+**The sleeve fix works.** In casting at 4.4 s no sleeve comes through the back of the cape on Ridge wool, Homespun, Goat leather or Riverwarden.
+
+**Shared fault, before painting: the side of the chest under a raised arm.** Seen while chopping, from the character's right.
+- Cinderbrand and Copper: an open hole into the armor from about .6 to 1.0 s. On the Cinderbrand man some bare body shows inside. The Copper entry below calls it only a ragged hole; it is larger than that and lasts as long.
+- Ridge wool, Goat leather and Riverwarden: ragged pieces of the side panel.
+- Homespun: loose flaps of the armhole hang below the arm, also with the bow drawn and in casting at 2.45 s (man). They were there at 058a8e8 too and were missed in that test.
+
+**Other known points.**
+- Cinderbrand: the hip rows and the belt and waist plates change shape, .59 to 1.33.
+- Two-handed slash at .6 s: a fingertip through the front of the mantle on the Homespun and Riverwarden woman; the hand partly through the front on the Ridge wool man.
+- Riverwarden: skirt and sash are clean in the walk, run and casting. Three small parts on the woman change size by at most 7 percent, in 2 moves.
+- Homespun: the two small parts at the rope still change size, .45 to 1.81.
+
+Not done for these: speed, mixed outfits, painted version.
+
 ## Ash hound pelt, untextured, c4287a2 (December 27)
 
 Passes on both bodies, seen without cast shadow. Crossings: 300 man, 275 woman; the largest are at the knee, where the trouser meets the knee guard. Skin: at most 2 points at the man's head in 11 moves, none on the woman. Nothing stretches.
