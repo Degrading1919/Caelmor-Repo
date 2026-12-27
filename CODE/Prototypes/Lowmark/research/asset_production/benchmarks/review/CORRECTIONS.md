@@ -333,6 +333,29 @@ In the game the man stands out well in all three lights, best of the three sets 
 
 Small, no need to act: in casting at 1.2 s the two marks on the man's chest widen, because the mantle stretches there; the slivers on the ivory front at 1.6 s and the ragged hem in the run at 0.5 s are as noted for the shapes.
 
+## All three sets in the real game, final
+
+Steel fe01439, Serpent da3c322 (man) and 1a2e9f6 (woman), Echohewn 579662b. The movement thread's pictures, both bodies, three places, default distance, closest zoom, inspection distance and with a weapon.
+
+![All three sets at default distance](game_light_final.jpg)
+
+**All three sets pass under the game's lighting on both bodies.** They can't be confused with each other, even at default distance.
+
+| Set | Strongest | Weakest |
+|---|---|---|
+| Steel | Daylight and shade | Brookhollow, where the metal is about as bright as the paving. Still readable |
+| Serpent | Daylight and Brookhollow | Greyharrow at default distance, where legs and boots nearly merge with the cobbles |
+| Echohewn | All three. The woman reads as clearly as the man | None that matters |
+
+**Numbers.** I counted triangles and vertices again from the committed files, and they match the table in `integration/BENCHMARK_TESTS.md`: 18,668 / 18,662 for Steel, 21,298 / 21,126 for Serpent, 15,520 / 15,528 for Echohewn. I did not repeat the speed run. It was measured in crowds of the lab scene on the man, so it compares the sets but doesn't give the game's frame time. The sets differ by at most about 1 ms at 50 characters.
+
+**For Collin to decide or accept:**
+1. Serpent at Greyharrow: keep the darker teal as it is, or lighten boots and shins.
+2. Serpent is over the provisional 20,000 triangles. In the speed run the difference is small.
+3. Steel in casting at about 2.4 s: mail shows at the open armhole.
+4. Serpent in casting at 1.2 and 2.4 s: the front shoulder scales cut into each other. In chopping at 0.6 to 0.9 s the undersleeve breaks through the wrap at the side of the chest (the movement thread's finding).
+5. The casting motion itself: only Collin can judge it, from the two videos.
+
 # New families, untextured
 
 ## Iron, round 1 (1528067)
