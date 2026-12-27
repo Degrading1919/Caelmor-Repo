@@ -3,6 +3,25 @@
 Experimental, 26 December 2026. Covers section 8 of `benchmarks/BRIEF.md`, the speed half of section 5 and the
 matched views of section 9. Nothing here touches the live game. Fitting limits are in `BENCHMARK_LIMITS.md`.
 
+## Stillsilver and Skirl, untextured, 3aeefc8 (December 27)
+
+First full movement test, both bodies, bare skin marked, no cast shadow. **Both pass, with the faults below.**
+
+| Set | Crossings man / woman | Skin, most points man / woman |
+|---|---|---|
+| Stillsilver | 288 / 307 | 1 / 0 |
+| Skirl | 224 / 197 | 1 / 0 |
+
+The chest stays closed under the raised arm in the bow, the chop and casting, and nothing shows through the shirt in casting at .8, 1.2 and 2.4 s.
+
+- **Run, .5 s, from behind (geometry or weighting):** a dark patch across the rear plate on Skirl, larger on the woman; small pale pieces on the back of the raised thigh on Stillsilver, both bodies. This is ordinary play, so it is the first one to fix.
+- **Crouch, from behind (stress pose):** a wide dark patch across the seat on both sets.
+- **Arms overhead, from behind (stress pose):** shoulder parts pass through the back plate: Stillsilver's points at the left shoulder, Skirl's horn blades near the middle, both more on the woman.
+- **Casting 1.3 s:** Skirl's left shoulder blade shows between helmet and collar on both bodies, not only on the man.
+- **Shape change:** in 29 to 36 of 45 moves on skirt plates, tails, ribs and shoulder parts. The skirt parts follow hips and thigh on purpose.
+
+Not done: speed, mixed outfits, painted versions.
+
 ## Raised arm, second version, 80f4f70, and the painted Steel, a5541d9 (December 27)
 
 Full movement test repeated on eight untextured sets and on the painted Steel, both bodies. **All pass.** Views without cast shadow, bare skin marked.
