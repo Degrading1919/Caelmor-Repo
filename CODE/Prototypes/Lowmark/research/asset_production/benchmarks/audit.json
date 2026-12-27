@@ -334,25 +334,25 @@
   "name": "Ashsteel Wedge Boots",
   "category": "feet",
   "family": "steel",
-  "tris": 1786,
+  "tris": 1660,
   "budget": 9000,
-  "gpu_verts": 1938,
+  "gpu_verts": 2056,
   "zones": 2,
   "draw_calls": 1,
   "open_edges": 0,
   "sliver_tris": 0,
   "size": [
-   0.56,
-   0.305,
+   0.546,
+   0.314,
    0.178
   ],
   "min": [
-   -0.28,
-   -0.158,
+   -0.273,
+   -0.167,
    -0.002
   ],
   "max": [
-   0.28,
+   0.273,
    0.148,
    0.176
   ],
@@ -360,32 +360,32 @@
   "set": "ashsteel_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 132312
+  "glb_bytes": 138164
  },
  "ashsteel_feet_male": {
   "id": "ashsteel_feet_male",
   "name": "Ashsteel Wedge Boots",
   "category": "feet",
   "family": "steel",
-  "tris": 1786,
+  "tris": 1660,
   "budget": 9000,
-  "gpu_verts": 1944,
+  "gpu_verts": 2026,
   "zones": 2,
   "draw_calls": 1,
   "open_edges": 0,
   "sliver_tris": 0,
   "size": [
-   0.556,
-   0.313,
+   0.558,
+   0.322,
    0.18
   ],
   "min": [
-   -0.278,
-   -0.176,
+   -0.279,
+   -0.186,
    -0.002
   ],
   "max": [
-   0.278,
+   0.279,
    0.136,
    0.178
   ],
@@ -393,7 +393,7 @@
   "set": "ashsteel_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 132884
+  "glb_bytes": 136720
  },
  "ashsteel_hands_female": {
   "id": "ashsteel_hands_female",
@@ -402,7 +402,7 @@
   "family": "steel",
   "tris": 1474,
   "budget": 9000,
-  "gpu_verts": 1899,
+  "gpu_verts": 2067,
   "zones": 2,
   "draw_calls": 1,
   "open_edges": 0,
@@ -426,7 +426,7 @@
   "set": "ashsteel_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 128260
+  "glb_bytes": 137668
  },
  "ashsteel_hands_male": {
   "id": "ashsteel_hands_male",
@@ -435,7 +435,7 @@
   "family": "steel",
   "tris": 1476,
   "budget": 9000,
-  "gpu_verts": 1834,
+  "gpu_verts": 2010,
   "zones": 2,
   "draw_calls": 1,
   "open_edges": 0,
@@ -459,16 +459,16 @@
   "set": "ashsteel_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 124868
+  "glb_bytes": 134724
  },
  "ashsteel_head_female": {
   "id": "ashsteel_head_female",
   "name": "Ashsteel Faceted Helm",
   "category": "head",
   "family": "steel",
-  "tris": 1472,
+  "tris": 1336,
   "budget": 9000,
-  "gpu_verts": 1850,
+  "gpu_verts": 1878,
   "zones": 3,
   "draw_calls": 1,
   "open_edges": 0,
@@ -492,16 +492,16 @@
   "set": "ashsteel_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 77180
+  "glb_bytes": 77372
  },
  "ashsteel_head_male": {
   "id": "ashsteel_head_male",
   "name": "Ashsteel Faceted Helm",
   "category": "head",
   "family": "steel",
-  "tris": 1472,
+  "tris": 1336,
   "budget": 9000,
-  "gpu_verts": 1810,
+  "gpu_verts": 1838,
   "zones": 3,
   "draw_calls": 1,
   "open_edges": 0,
@@ -525,32 +525,32 @@
   "set": "ashsteel_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 75736
+  "glb_bytes": 75928
  },
  "ashsteel_legs_female": {
   "id": "ashsteel_legs_female",
   "name": "Ashsteel Column Leg Armor",
   "category": "legs",
   "family": "steel",
-  "tris": 3970,
+  "tris": 3762,
   "budget": 9000,
-  "gpu_verts": 5056,
+  "gpu_verts": 5549,
   "zones": 2,
   "draw_calls": 1,
   "open_edges": 0,
   "sliver_tris": 0,
   "size": [
-   0.483,
-   0.406,
+   0.473,
+   0.407,
    0.994
   ],
   "min": [
-   -0.242,
-   -0.181,
+   -0.236,
+   -0.182,
    0.134
   ],
   "max": [
-   0.242,
+   0.236,
    0.225,
    1.128
   ],
@@ -558,32 +558,32 @@
   "set": "ashsteel_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 320092
+  "glb_bytes": 346392
  },
  "ashsteel_legs_male": {
   "id": "ashsteel_legs_male",
   "name": "Ashsteel Column Leg Armor",
   "category": "legs",
   "family": "steel",
-  "tris": 3970,
+  "tris": 3762,
   "budget": 9000,
-  "gpu_verts": 5010,
+  "gpu_verts": 5519,
   "zones": 2,
   "draw_calls": 1,
   "open_edges": 0,
   "sliver_tris": 0,
   "size": [
-   0.502,
+   0.491,
    0.426,
    0.952
   ],
   "min": [
-   -0.251,
+   -0.246,
    -0.192,
    0.135
   ],
   "max": [
-   0.251,
+   0.246,
    0.234,
    1.087
   ],
@@ -591,28 +591,28 @@
   "set": "ashsteel_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 317752
+  "glb_bytes": 344952
  },
  "ashsteel_torso_female": {
   "id": "ashsteel_torso_female",
   "name": "Ashsteel Faceted Plate",
   "category": "torso",
   "family": "steel",
-  "tris": 2514,
+  "tris": 2098,
   "budget": 9000,
-  "gpu_verts": 3063,
+  "gpu_verts": 2813,
   "zones": 2,
   "draw_calls": 1,
   "open_edges": 0,
   "sliver_tris": 0,
   "size": [
    0.707,
-   0.314,
+   0.308,
    0.531
   ],
   "min": [
    -0.354,
-   -0.165,
+   -0.159,
    0.948
   ],
   "max": [
@@ -624,28 +624,28 @@
   "set": "ashsteel_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 199688
+  "glb_bytes": 183192
  },
  "ashsteel_torso_male": {
   "id": "ashsteel_torso_male",
   "name": "Ashsteel Faceted Plate",
   "category": "torso",
   "family": "steel",
-  "tris": 2486,
+  "tris": 2070,
   "budget": 9000,
-  "gpu_verts": 3017,
+  "gpu_verts": 2779,
   "zones": 2,
   "draw_calls": 1,
   "open_edges": 0,
   "sliver_tris": 0,
   "size": [
    0.849,
-   0.377,
+   0.37,
    0.614
   ],
   "min": [
    -0.424,
-   -0.179,
+   -0.172,
    0.913
   ],
   "max": [
@@ -657,7 +657,7 @@
   "set": "ashsteel_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 197180
+  "glb_bytes": 181356
  },
  "boarhide_feet_female": {
   "id": "boarhide_feet_female",
@@ -3240,7 +3240,7 @@
   "family": "steel",
   "tris": 5302,
   "budget": 9000,
-  "gpu_verts": 4860,
+  "gpu_verts": 4863,
   "zones": 2,
   "draw_calls": 1,
   "open_edges": 0,
@@ -3264,7 +3264,7 @@
   "set": "mirewrought_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 317396
+  "glb_bytes": 317564
  },
  "mirewrought_torso_male": {
   "id": "mirewrought_torso_male",
@@ -3273,7 +3273,7 @@
   "family": "steel",
   "tris": 5280,
   "budget": 9000,
-  "gpu_verts": 4831,
+  "gpu_verts": 4834,
   "zones": 2,
   "draw_calls": 1,
   "open_edges": 0,
@@ -3297,7 +3297,7 @@
   "set": "mirewrought_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 315992
+  "glb_bytes": 316160
  },
  "ridgewool_feet_female": {
   "id": "ridgewool_feet_female",

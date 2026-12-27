@@ -1,6 +1,6 @@
 # Mirewrought: geometry
 
-27 December 2026. Second version, untextured, both bodies. Reworked after review round 1. Passed the independent review. Not in the game.
+27 December 2026. Second version, untextured, both bodies. Reworked after review round 1. Passed the independent review. After the movement check the soft pad under the shoulder slabs was cut back behind (it came through the back plate in casting at 4.4 s), and the stone is now widest at the bottom. Not in the game.
 
 Brief: `../briefs/plate/07_MIREWROUGHT.md`. Build: `mirewrought.py`. Pictures: `mirewrought_geometry.jpg`.
 
@@ -11,11 +11,11 @@ Thick, soft-lipped layers stacked like cut peat, heavier and wider the lower the
 | Piece | Triangles | GPU vertices |
 |---|---|---|
 | head | 2,914 / 2,914 | 2,574 / 2,560 |
-| torso | 5,280 / 5,302 | 4,831 / 4,860 |
+| torso | 5,280 / 5,302 | 4,834 / 4,863 |
 | hands | 3,004 / 3,002 | 2,884 / 2,988 |
 | legs | 5,986 / 5,986 | 5,731 / 5,729 |
 | feet | 1,886 / 1,886 | 1,679 / 1,675 |
-| **Set** | 19,070 / 19,090 | 17,699 / 17,812 |
+| **Set** | 19,070 / 19,090 | 17,702 / 17,815 |
 
 ## How it is built
 - Helmet: low dome whose edge is a thick ledge sloping down to the back, a brow ledge that runs round into the first tier behind, narrow eye slit, wide face plate with three short slots a side. Two more tiers follow behind and flare.
