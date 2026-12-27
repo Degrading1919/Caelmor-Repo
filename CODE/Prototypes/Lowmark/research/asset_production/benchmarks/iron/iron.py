@@ -12,20 +12,21 @@ PL = dict(rim='', bevel='tblr', edges='tblr', smooth=22); HV = dict(bw=.0085, bd
 cutc = lambda c, k: line((0, k), (c, 0), (1 - c, 0), (1, k))      # an edge with its two corners cut off
 
 def chest_hull(b):
-    if b.k == 0: r = [(1.02, .142, .118, .116, 2.6), (1.09, .134, .114, .106, 2.6), (1.16, .150, .123, .130, 2.7), (1.236, .180, .151, .174, 2.9), (1.30, .187, .139, .191, 2.9), (1.36, .186, .118, .191, 2.8), (1.41, .172, .090, .179, 2.5), (1.445, .142, .068, .157, 2.3), (1.475, .110, .060, .138, 2.1)]
-    else: r = [(1.05, .122, .103, .092, 2.5), (1.11, .111, .101, .076, 2.5), (1.17, .126, .113, .096, 2.6), (1.232, .152, .143, .131, 2.8), (1.28, .159, .131, .143, 2.8), (1.33, .156, .092, .134, 2.7), (1.37, .132, .069, .123, 2.4), (1.40, .104, .064, .110, 2.2), (1.425, .088, .064, .098, 2.1)]
+    if b.k == 0: r = [(1.02, .139, .118, .114, 2.6), (1.118, .151, .124, .132, 2.7), (1.236, .176, .142, .172, 2.8), (1.292, .188, .149, .191, 2.9), (1.36, .186, .118, .191, 2.8), (1.41, .172, .090, .179, 2.5), (1.445, .142, .068, .157, 2.3), (1.475, .110, .060, .138, 2.1)]
+    else: r = [(1.065, .119, .104, .090, 2.5), (1.142, .127, .117, .096, 2.6), (1.232, .152, .140, .131, 2.8), (1.264, .160, .143, .141, 2.8), (1.33, .156, .092, .134, 2.7), (1.37, .132, .069, .123, 2.4), (1.40, .104, .064, .110, 2.2), (1.425, .088, .064, .098, 2.1)]
     return Hull(r)
 
 def torso(b):
     it = new(b, 'Slab Armor', 'torso'); shirt(it, ramp=MAIL, hem=.028, collar=.006); nape(it, b); H = chest_hull(b); f = (1., .88)[b.k]
-    hem, wt, fold, top = Z(b, 1.034, 1.080), Z(b, 1.118, 1.142), Z(b, 1.236, 1.232), Z(b, 1.462, 1.398); mid = Z(b, 1.36, 1.325)
-    AF = (0, 43, 80, 103, 146, 180); HS = (hem - .01, wt, fold, mid, top); F = Flat(H, AF, HS); S = lambda a, h, o=0.: (lambda p: Vector((p.x, mix(F(43, h, o).y - .002 * (1 - abs(a) / 43), p.y, soft((abs(h - fold) - .11) / .06)), p.z)) if abs(a) < 43 else p)(F(a, h, o))      # one flat plane in front
+    hem, wt, fold, top = Z(b, 1.034, 1.080), Z(b, 1.118, 1.142), Z(b, 1.292, 1.264), Z(b, 1.462, 1.398); mid = Z(b, 1.36, 1.325)
+    AF = (0, 43, 80, 103, 146, 180); HS = (hem - .01, wt, fold, mid, top); F = Flat(H, AF, HS); S = lambda a, h, o=0.: (lambda p: Vector((p.x, mix(F(43, h, o).y - .002 * (1 - abs(a) / 43), p.y, soft((h - fold - .11) / .06)), p.z)) if abs(a) < 43 else p)(F(a, h, o))      # one flat plane in front
     # waist: a level band in two halves, under the chest slab
     for back in (0, 1):
         w = lambda q: 180 - q if back else q
-        plate(it, F, w(0), w(86 if back else 90), wt + .020, hem, cols=(.38,), rows=(.30, .65), off=lambda s, t, o=.0035 * (1 - back): o + .002 - .014 * (1 - soft(t / .26)) - .010 * soft((t - .82) / .18), bind=WB, center=True, name='waist', **{**PL, 'bevel': 'b', 'edges': 'br' if not back else 'b'})
+        plate(it, F, w(0), w(86 if back else 90), wt + .020, hem, cols=(.38,), rows=(.30, .65), off=lambda s, t, o=.0035 * (1 - back): o + .005 - .017 * (1 - soft(t / .26)) - .010 * soft((t - .82) / .18), bind=WB, center=True, name='waist', **{**PL, 'bevel': 'b', 'edges': 'br' if not back else 'b'})
         side = line((0, 80), (.22, 68), (.52, 62), (.80, 70), (1, 74)) if not back else line((0, 80), (.22, 70), (.52, 64), (.80, 72), (1, 76)); d = (.050, .010)[back] * f
-        plate(it, S if not back else F, w(0), lambda t, side=side: w(side(t)), curve((0, top - d), (.5, top - d * .4), (1, top)), wt, cols=(.25, .5, .75), rows=(.2, .4, .6, .8), off=.0085, bind=CH, center=True, name='breast', **{**PL, 'smooth': 14, **HV, 'bevel': 'rb', 'edges': 'rb'}, lip=.03)
+        V = lambda u, h, o=0., side=side: (lambda e: S((lambda q: 43 * q / .6 if q <= .6 else mix(43, e, (q - .6) / .4))(abs(u) / 100) * (1 if u >= 0 else -1), h, o))(side(clamp((top - h) / (top - wt))))      # a column on the fold between front and side
+        plate(it, V if not back else F, w(0), (lambda t, side=side: w(side(t))) if back else 100, curve((0, top - d), (.5, top - d * .4), (1, top)), wt, cols=(.25, .5, .75) if back else (.3, .6, .8), rows=(.2, .4, .6, .8), off=lambda s, t: .0085 - .0045 * soft((t - .55) / .45), bind=CH, center=True, name='breast', **{**PL, 'smooth': 14, **HV, 'bevel': 'rb', 'edges': 'rb'}, lip=.03)
         if back: plate(it, F, 180, line((0, 147), (.6, 147), (1, 160)), top - .004, top - .125 * f, cols=(.4, .75), rows=(.5,), off=.0145, bind=CH, center=True, name='yoke', **{**PL, 'bevel': 'rb', 'edges': 'rb'}); [rivet(it, F, a, z, .0145, CH) for a, z in ((151, top - .040 * f), (163, top - .112 * f))]
     # patch plate, only on the wearer's left
     zp = Z(b, 1.352, 1.318); a0, a1 = 15, 35; pz = .058 * f; plate(it, S, a0, a1, zp + pz / 2, zp - pz / 2, cols=(.5,), rows=(.5,), off=.0125, bind=CH, both=False, name='patch', **PL)

@@ -11,11 +11,11 @@ Flat slabs with cut corners. The panels are flat between a few key points instea
 | Piece | Triangles | GPU vertices |
 |---|---|---|
 | head | 1,612 / 1,612 | 1,705 / 1,678 |
-| torso | 2,907 / 2,911 | 3,478 / 3,468 |
+| torso | 2,907 / 2,911 | 3,456 / 3,495 |
 | hands | 1,610 / 1,608 | 1,872 / 1,917 |
 | legs | 4,360 / 4,362 | 4,845 / 4,852 |
 | feet | 1,640 / 1,640 | 2,032 / 2,020 |
-| **Set** | 12,129 / 12,133 | 13,932 / 13,935 |
+| **Set** | 12,129 / 12,133 | 13,910 / 13,962 |
 
 GPU vertices are higher than triangles because flat faces cannot share corners.
 
@@ -24,7 +24,7 @@ GPU vertices are higher than triangles because flat faces cannot share corners.
 |---|---|
 | Face plate open at the sides | It now has a cheek on each side that turns back, lies on the helmet wall and rises to the brow band |
 | Helmet tall and narrow, guard like a skirt | Wall 9 % wider on the man and 4 % on the woman, top 1 cm lower. The guard is a flat riveted band that lies on the wall |
-| Chest like a barrel | One flat plane in front, angled sides, 1 to 2 cm less depth, 1 cm narrower waist. The fold is nearly level |
+| Chest like a barrel | One flat plane in front and angled sides. The nearly level fold is at the widest line (1.29 m on the man, 1.26 m on the woman); from there straight planes taper to the belt, and the waist band continues them |
 | Forearm boards | Closer to the arm, six faces with a fold along the middle, cut corners at the elbow |
 | Collar | Upright and visible all round, with the riveted slabs on it |
 | Toes | A square block about 7 cm tall with a small bevel |
