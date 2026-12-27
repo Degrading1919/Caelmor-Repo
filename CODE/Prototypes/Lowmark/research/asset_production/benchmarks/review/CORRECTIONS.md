@@ -83,3 +83,23 @@ I rendered the man in Serpent and Echohewn from the texture thread's uncommitted
 
 **Steel stamp**
 - The chevron in a diamond is the right mark. It is too strong: hard, even, dark lines that catch the eye at normal distance. Make it about 4 cm, with thinner lines in mid gray and a fine light edge below, so it looks struck into the metal.
+
+## Steel shapes, round 1 (84c7c7d)
+
+Both bodies, untextured, standing and in 24 views in movement. **A clear step closer to the sheet. Four points are open; 3 and 4 matter most.**
+
+![Steel corrections](steel_corrections_1.jpg)
+
+| Correction | Result |
+|---|---|
+| Gauntlets | Mostly there. The hand now reads as armored at normal distance, and the fist closes. Point 2 is open |
+| Ankle bands and foot | Better. The foot is longer and flatter, and the bands move with the ankle. Point 1 is open |
+| Woman's plates | The visor is clear of the chest, and the front holds in idle and walk. Points 3 and 4 are open |
+| Guild stamp | With the texture thread |
+
+1. **Ankle, both bodies.** A dark gap shows between the bands and the heel cup from the side and behind, also standing. The sheet's heel is closed, and its ankle band drops to a point. Raise the heel cup under the lowest band, and give the band that point.
+2. **Fingers, both bodies.** The four finger plates end in one straight line, so the hand looks like a block when closed. Step the plates to the finger lengths. They also look darker than the rest of the gauntlet; make them the same steel, unless a darker metal is intended.
+3. **Back in the run, both bodies, worse on the man.** The upper back plate slides up and leaves a dark band about as tall as the plate itself. This is the view the player sees most. The lower back plate should reach higher, hidden under the upper one, so that steel shows when they slide apart.
+4. **Chest while casting, at 2.4 s, both bodies.** The arm still cuts a large bite out of the chest plate. Collin wants casting tested in all three sets, so it cannot stay. The plate should keep its edge, with the mail passing in front of it or under the shoulder.
+
+The knee and hip plates that tilt in the crouch come from a stress pose, not a game movement. I leave them open for Collin and would not spend time on them now.
