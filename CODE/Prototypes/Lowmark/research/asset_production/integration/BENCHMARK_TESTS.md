@@ -12,6 +12,8 @@ Full movement test, both bodies, bare skin marked, no cast shadow; hands and the
 - **Smaller:** an uneven line over the raised thigh in the run at .2 s; cape points stand off the left shoulder in casting at 1.2 and 1.3 s, more on the woman; crowded layers in the chop.
 - **Fine:** hands free standing, walking and running; no thigh through the skirt, front or back; hood from above, bow, slash, mining.
 
+**Update, 378699d5: still held.** What comes through is the trouser leg, not a second skirt layer as written above. The left leg is now black like the panel over it; the shape is unchanged. Full test repeated, crossings 161 man, 153 woman. On the man the walk and run look clean from the side. On the woman the black leg now cuts ragged notches into the edge of the red panel in the walk at .64 to .95 s; in the hit at .3 s a faint patch outline remains on both bodies; the nick from behind in the run at .1 s remains on the man. The colors are placeholders, so a matching color does not solve the crossing. Asked for the trouser legs to be pulled in under the skirt.
+
 ## Cinderweave silk, untextured, 176e47ca (December 27)
 
 Full movement test, both bodies, bare skin marked, no cast shadow; hands also viewed without the marking. **Passes, with the faults below.** Crossings 174 man, 162 woman. The fingers are bare, so the skin count includes the hands.
