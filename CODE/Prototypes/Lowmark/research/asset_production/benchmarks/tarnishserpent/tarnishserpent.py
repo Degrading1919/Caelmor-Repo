@@ -112,8 +112,13 @@ def legs(b):
     fw = lambda v: soft((-v.y - .01) / .07); B = lambda v: (lambda w, x: {n: y for n, y in {'LeftUpLeg': w * x, 'RightUpLeg': w * (1 - x), 'Hips': 1 - w}.items() if y > 1e-4})(mix(.90, 1., fw(v)) * soft((bb + mix(-.01, .01, fw(v)) - v.z) / mix(.21, .15, fw(v))), clamp(.5 + v.x / mix(.18, .15, fw(v))))
     sink = lambda t, d, l: -d * (1 - soft(t * l / .05))       # every layer goes in under the belt over the same 5 cm
     M = lambda v: (lambda w, x: {n: y for n, y in {'LeftUpLeg': w * x, 'RightUpLeg': w * (1 - x), 'Hips': 1 - w}.items() if y > 1e-4})(Z(b, .55, .55) * soft((bb - .03 - v.z) / .22), clamp(.5 + v.x / .90))      # the middle follows the hips and only its lower end gives way, so the bands stay level
+    def MR(v):          # behind, the cloth goes with the thighs below the wide band, or a leg swung back comes through it
+        t = soft((Z(b, .900, .935) - v.z) / .13); o = {n: x * (1 - t) for n, x in M(v).items()}
+        w = .96 * soft((bb - .01 - v.z) / .21); x = clamp(.5 + v.x / .13)
+        for n, q in (('LeftUpLeg', w * x), ('RightUpLeg', w * (1 - x)), ('Hips', 1 - w)): o[n] = o.get(n, 0) + q * t
+        return {n: x for n, x in o.items() if x > 1e-4}
     # olive cloth in the middle, front and back
-    for q, zl in ((0, Z(b, .700, .728)), (180, Z(b, .668, .698))): plate(it, H, q - 36, q + 36, bb + .010, zl, cols=SP(9), rows=SP(7), off=lambda s, t: -.012 + sink(t, .006, .3) + .003 * math.sin(math.pi * 5 * s) * t, rim='', bevel='b', edges='b', th=.005, lip=.02, bind=M, both=False, ramp=CLOTH, name='cloth', **W)
+    for q, zl in ((0, Z(b, .700, .728)), (180, Z(b, .668, .698))): plate(it, H, q - 36, q + 36, bb + .010, zl, cols=SP(9), rows=SP(7), off=lambda s, t, q=q: -.012 + sink(t, .006, .3) + .003 * math.sin(math.pi * 5 * s) * t + (.020 * soft((t - .35) / .5) if q else 0), rim='', bevel='b', edges='b', th=.005, lip=.02, bind=MR if q else M, both=False, ramp=CLOTH, name='cloth', **W)
     # hide panels at the sides
     plate(it, H, lambda t: 25 + 2 * t, lambda t: 157 - 2 * t, bb + .010, lambda s: Z(b, .640, .670) + .012 * abs(2 * s - 1) ** 4, cols=SP(11), rows=SP(6), off=lambda s, t: -.003 + sink(t, .012, .4) + .005 * t, rim='', bevel='blr', edges='blr', th=.007, lip=.02, bind=B, ramp=HIDE, name='panel', bw=.006, bd=.003, **inner, **W)
     # one long slab on each hip with its inner lower corner cut off, a small flap above it
@@ -163,7 +168,7 @@ def head(b):
     plate(it, S, 180, lambda t: A0(hh(t)), pt, lambda s: bk(s, 1.528) + .004, off=.0135, relief=rg, rim='', bevel='b', edges='b', th=.011, lip=.010, bw=.008, bd=.004, ramp=HORN, name='hood', **H_)
     for n_, o_ in (('hood_under', .001), ('hood', .0135)): close_crown(it, n_, Vector((0, cy, pt + o_)), .060, .009, ridge=True)
     hs = [bo] + [z(q) for q in (1.480, 1.510, 1.545, 1.575, 1.605, 1.632, 1.654, 1.6680)]; P = [S(A0(h), h, .0105) for h in hs]; P[-1].x = 0; Q = P + [Vector((-p.x, p.y, p.z)) for p in P[-2::-1]]; cord(it, Q, .0120 * f, HORN, HD, 'hood_rim', n=8, up=lambda p: p - Vector((0, cy, p.z)))
-    fr = [S(0, h, .0175) for h in (z(1.672), z(1.690), z(1.706))] + [Vector((0, cy, pt + .0165))] + [S(180, h, .0175) for h in (z(1.708), z(1.690), z(1.665), z(1.63), z(1.59), z(1.56), z(1.536))]; cord(it, fr, lambda t: .0118 * curve((0, .8), (.3, 1), (.8, 1), (1, .8))(t), HORN, HD, 'crown', n=7, up=lambda p: (1, 0, 0))
+    fr = [S(0, h, .0175) for h in (z(1.672), z(1.690), z(1.706))] + [Vector((0, cy, pt + .0165))] + [S(180, h, .0175) for h in (z(1.708), z(1.690), z(1.665), z(1.63), z(1.59), z(1.56), z(1.536))]; cord(it, fr, lambda t: .0118 * curve((0, .8), (.12, 1.25), (.30, 1.35), (.45, 1.1), (.8, 1), (1, .8))(t), HORN, HD, 'crown', n=7, up=lambda p: (1, 0, 0))
     m = len(Q); hl = curve((bo, 98), (z(1.505), 98), (z(1.55), 92), (z(1.60), 78), (z(1.64), 56), (z(1.652), 34), (ap, 0))      # dark lining back to the hairline, and behind the jaw
     def skin(a, h): o = Vector((0, Z(b, -.004, -.028), h)); d = Vector((math.sin(rad(a)), -math.cos(rad(a)), .0)); x = b.ray(o, d) or .08; return o + d * (min(x, .1) + .005)
     I = [skin(hl(h), min(h, z(1.645))) for h in hs]; I[-1].x = 0; I = I + [Vector((-p.x, p.y, p.z)) for p in I[-2::-1]]; rows = [Q, [p.lerp(i, .5) + (p - Vector((0, cy, p.z))).normalized() * .006 for p, i in zip(Q, I)], I]; ln = dict(ramp=INK, closed=False, name='lining', smooth=80)

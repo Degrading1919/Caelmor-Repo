@@ -7406,7 +7406,7 @@
   "size": [
    0.295,
    0.351,
-   0.306
+   0.311
   ],
   "min": [
    -0.148,
@@ -7416,7 +7416,7 @@
   "max": [
    0.148,
    0.163,
-   1.704
+   1.708
   ],
   "anchors": {},
   "set": "tarnishserpent_armour",
@@ -7438,8 +7438,8 @@
   "sliver_tris": 0,
   "size": [
    0.313,
-   0.358,
-   0.317
+   0.357,
+   0.321
   ],
   "min": [
    -0.156,
@@ -7449,7 +7449,7 @@
   "max": [
    0.156,
    0.188,
-   1.756
+   1.76
   ],
   "anchors": {},
   "set": "tarnishserpent_armour",
@@ -7464,14 +7464,14 @@
   "family": "steel",
   "tris": 4904,
   "budget": 9000,
-  "gpu_verts": 3310,
+  "gpu_verts": 3312,
   "zones": 2,
   "draw_calls": 1,
   "open_edges": 0,
   "sliver_tris": 0,
   "size": [
    0.482,
-   0.339,
+   0.358,
    0.964
   ],
   "min": [
@@ -7481,14 +7481,14 @@
   ],
   "max": [
    0.241,
-   0.186,
+   0.206,
    1.118
   ],
   "anchors": {},
   "set": "tarnishserpent_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 227936
+  "glb_bytes": 227992
  },
  "tarnishserpent_legs_male": {
   "id": "tarnishserpent_legs_male",
@@ -7497,14 +7497,14 @@
   "family": "steel",
   "tris": 4904,
   "budget": 9000,
-  "gpu_verts": 3307,
+  "gpu_verts": 3309,
   "zones": 2,
   "draw_calls": 1,
   "open_edges": 0,
   "sliver_tris": 0,
   "size": [
    0.485,
-   0.367,
+   0.387,
    0.919
   ],
   "min": [
@@ -7514,14 +7514,14 @@
   ],
   "max": [
    0.243,
-   0.197,
+   0.217,
    1.074
   ],
   "anchors": {},
   "set": "tarnishserpent_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 228004
+  "glb_bytes": 228060
  },
  "tarnishserpent_torso_female": {
   "id": "tarnishserpent_torso_female",
