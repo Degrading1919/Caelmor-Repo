@@ -3,6 +3,13 @@
 Experimental, 26 December 2026. Covers section 8 of `benchmarks/BRIEF.md`, the speed half of section 5 and the
 matched views of section 9. Nothing here touches the live game. Fitting limits are in `BENCHMARK_LIMITS.md`.
 
+## Boarhide, untextured, 95dc919 (night of December 26)
+
+Passes the movement test on both bodies. Crossings: 271 man, 285 woman, most where hood and collar meet in the run and chop. Skin: 1 to 2 points at the man's head in 11 moves, none on the woman. Nothing stretches.
+The mantle closes the shoulders in casting, bow and overhead, so the opening seen on Steel and Iron does not appear. Not done: speed, mixed outfits, painted version.
+
+Bare fingers: the lab now treats `homespun_hands` like `echohewn_hands` and hides only the skin under the wraps (`lab.html`, `cover`). Echohewn's result is unchanged. The live game has no such rule yet.
+
 ## Iron, untextured, 037f75f (night of December 26)
 
 Passes the movement test on both bodies. Crossings: 211 man, 237 woman. Skin: 1 point at the man's head in 6 moves, none on the woman. Only the hip slabs change size, on both thighs in some moves.
