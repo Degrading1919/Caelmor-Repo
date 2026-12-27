@@ -15,6 +15,8 @@ Full movement test, both bodies, bare skin marked, no cast shadow; hands, skirt 
 
 Not done: speed, mixed outfits, painted version.
 
+**Update, b803464c: passes.** The modeling thread confirmed the cause with colored test builds: calf and boot top. The trousers are slimmer below the knee and the robe has more room at the rear. Full test repeated, crossings 167 man, 144 woman. The walk at .3 and .8 s is clean on both bodies. In the hit at .3 s a speck remains on the man's left thigh and faint patches on the front panel. The test counts 7 mm of skin at the woman's left thigh in the run with a staff at .16 s; that combined pose cannot be pictured, and in the plain run at .16 s no thigh skin is visible from five sides. The smaller points above were not worked on.
+
 ## Flaremoth silk, untextured, 3e2200d2 (December 27)
 
 Full movement test, both bodies, bare skin marked, no cast shadow; hands and the left side of the skirt also viewed without the marking. **Held for one fault.** Crossings 161 man, 153 woman. The fingers are bare, so the skin count includes the hands.
@@ -25,6 +27,8 @@ Full movement test, both bodies, bare skin marked, no cast shadow; hands and the
 - **Fine:** hands free standing, walking and running; no thigh through the skirt, front or back; hood from above, bow, slash, mining.
 
 **Update, 378699d5: still held.** What comes through is the trouser leg, not a second skirt layer as written above. The left leg is now black like the panel over it; the shape is unchanged. Full test repeated, crossings 161 man, 153 woman. On the man the walk and run look clean from the side. On the woman the black leg now cuts ragged notches into the edge of the red panel in the walk at .64 to .95 s; in the hit at .3 s a faint patch outline remains on both bodies; the nick from behind in the run at .1 s remains on the man. The colors are placeholders, so a matching color does not solve the crossing. Asked for the trouser legs to be pulled in under the skirt.
+
+**Update, b803464c: passes.** The trousers are slimmer and the skirt has more room in front of the thighs. Full test repeated, crossings 134 man, 125 woman. Nothing comes through the panels in the walk at .3 to .95 s, the run at .6 s or the hit at .3 s, both bodies. From behind the nick in the run at .1 s is gone; a small dark one remains in the black half in the run at .5 s, man. In the run at .5 s and the kneel the trousers show in pieces where the skirt opens, without skin. The smaller points above were not worked on.
 
 ## Cinderweave silk, untextured, 176e47ca (December 27)
 
