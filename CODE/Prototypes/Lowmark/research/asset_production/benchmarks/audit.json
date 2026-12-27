@@ -1654,25 +1654,25 @@
   "name": "Deepwrought Block Boots",
   "category": "feet",
   "family": "steel",
-  "tris": 1228,
+  "tris": 1068,
   "budget": 9000,
-  "gpu_verts": 1298,
+  "gpu_verts": 1034,
   "zones": 2,
   "draw_calls": 1,
   "open_edges": 0,
-  "sliver_tris": 4,
+  "sliver_tris": 2,
   "size": [
-   0.56,
+   0.568,
    0.316,
    0.178
   ],
   "min": [
-   -0.28,
+   -0.284,
    -0.169,
    -0.002
   ],
   "max": [
-   0.28,
+   0.284,
    0.148,
    0.176
   ],
@@ -1680,32 +1680,32 @@
   "set": "deepwrought_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 93132
+  "glb_bytes": 77388
  },
  "deepwrought_feet_male": {
   "id": "deepwrought_feet_male",
   "name": "Deepwrought Block Boots",
   "category": "feet",
   "family": "steel",
-  "tris": 1228,
+  "tris": 1068,
   "budget": 9000,
-  "gpu_verts": 1304,
+  "gpu_verts": 1040,
   "zones": 2,
   "draw_calls": 1,
   "open_edges": 0,
-  "sliver_tris": 1,
+  "sliver_tris": 0,
   "size": [
-   0.575,
+   0.582,
    0.324,
    0.18
   ],
   "min": [
-   -0.288,
+   -0.291,
    -0.188,
    -0.002
   ],
   "max": [
-   0.288,
+   0.291,
    0.136,
    0.178
   ],
@@ -1713,16 +1713,16 @@
   "set": "deepwrought_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 93704
+  "glb_bytes": 77960
  },
  "deepwrought_hands_female": {
   "id": "deepwrought_hands_female",
   "name": "Deepwrought Block Gauntlets",
   "category": "hands",
   "family": "steel",
-  "tris": 1450,
+  "tris": 1506,
   "budget": 9000,
-  "gpu_verts": 1879,
+  "gpu_verts": 1927,
   "zones": 2,
   "draw_calls": 1,
   "open_edges": 0,
@@ -1746,16 +1746,16 @@
   "set": "deepwrought_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 127008
+  "glb_bytes": 130032
  },
  "deepwrought_hands_male": {
   "id": "deepwrought_hands_male",
   "name": "Deepwrought Block Gauntlets",
   "category": "hands",
   "family": "steel",
-  "tris": 1452,
+  "tris": 1508,
   "budget": 9000,
-  "gpu_verts": 1842,
+  "gpu_verts": 1890,
   "zones": 2,
   "draw_calls": 1,
   "open_edges": 0,
@@ -1779,7 +1779,7 @@
   "set": "deepwrought_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 125184
+  "glb_bytes": 128208
  },
  "deepwrought_head_female": {
   "id": "deepwrought_head_female",
@@ -1852,16 +1852,16 @@
   "name": "Deepwrought Coursed Leg Armor",
   "category": "legs",
   "family": "steel",
-  "tris": 3638,
+  "tris": 3746,
   "budget": 9000,
-  "gpu_verts": 4315,
+  "gpu_verts": 4345,
   "zones": 2,
   "draw_calls": 1,
   "open_edges": 0,
   "sliver_tris": 0,
   "size": [
    0.464,
-   0.349,
+   0.35,
    0.998
   ],
   "min": [
@@ -1871,30 +1871,30 @@
   ],
   "max": [
    0.232,
-   0.195,
+   0.196,
    1.127
   ],
   "anchors": {},
   "set": "deepwrought_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 276556
+  "glb_bytes": 278884
  },
  "deepwrought_legs_male": {
   "id": "deepwrought_legs_male",
   "name": "Deepwrought Coursed Leg Armor",
   "category": "legs",
   "family": "steel",
-  "tris": 3638,
+  "tris": 3746,
   "budget": 9000,
-  "gpu_verts": 4287,
+  "gpu_verts": 4325,
   "zones": 2,
   "draw_calls": 1,
   "open_edges": 0,
   "sliver_tris": 0,
   "size": [
    0.472,
-   0.369,
+   0.371,
    0.955
   ],
   "min": [
@@ -1904,56 +1904,56 @@
   ],
   "max": [
    0.236,
-   0.205,
+   0.206,
    1.086
   ],
   "anchors": {},
   "set": "deepwrought_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 275228
+  "glb_bytes": 278004
  },
  "deepwrought_torso_female": {
   "id": "deepwrought_torso_female",
   "name": "Deepwrought Keyed Plate",
   "category": "torso",
   "family": "steel",
-  "tris": 2612,
+  "tris": 2956,
   "budget": 9000,
-  "gpu_verts": 2864,
+  "gpu_verts": 3591,
   "zones": 2,
   "draw_calls": 1,
   "open_edges": 0,
   "sliver_tris": 0,
   "size": [
    0.707,
-   0.332,
+   0.324,
    0.531
   ],
   "min": [
    -0.354,
-   -0.161,
+   -0.159,
    0.948
   ],
   "max": [
    0.354,
-   0.17,
+   0.165,
    1.479
   ],
   "anchors": {},
   "set": "deepwrought_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 189140
+  "glb_bytes": 231972
  },
  "deepwrought_torso_male": {
   "id": "deepwrought_torso_male",
   "name": "Deepwrought Keyed Plate",
   "category": "torso",
   "family": "steel",
-  "tris": 2586,
+  "tris": 2930,
   "budget": 9000,
-  "gpu_verts": 2817,
+  "gpu_verts": 3551,
   "zones": 2,
   "draw_calls": 1,
   "open_edges": 0,
@@ -1965,19 +1965,19 @@
   ],
   "min": [
    -0.424,
-   -0.176,
+   -0.172,
    0.913
   ],
   "max": [
    0.424,
-   0.196,
+   0.2,
    1.527
   ],
   "anchors": {},
   "set": "deepwrought_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 186592
+  "glb_bytes": 229756
  },
  "echohewn_feet_female": {
   "id": "echohewn_feet_female",
@@ -2712,15 +2712,15 @@
   "family": "steel",
   "tris": 2370,
   "budget": 9000,
-  "gpu_verts": 2328,
+  "gpu_verts": 2291,
   "zones": 2,
   "draw_calls": 1,
   "open_edges": 0,
   "sliver_tris": 0,
   "size": [
    0.801,
-   0.241,
-   0.436
+   0.227,
+   0.434
   ],
   "min": [
    -0.4,
@@ -2729,14 +2729,14 @@
   ],
   "max": [
    0.4,
-   0.142,
-   1.181
+   0.128,
+   1.179
   ],
   "anchors": {},
   "set": "hollowglass_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 158072
+  "glb_bytes": 155940
  },
  "hollowglass_hands_male": {
   "id": "hollowglass_hands_male",
@@ -2745,7 +2745,7 @@
   "family": "steel",
   "tris": 2372,
   "budget": 9000,
-  "gpu_verts": 2303,
+  "gpu_verts": 2255,
   "zones": 2,
   "draw_calls": 1,
   "open_edges": 0,
@@ -2753,7 +2753,7 @@
   "size": [
    0.905,
    0.231,
-   0.462
+   0.463
   ],
   "min": [
    -0.452,
@@ -2769,82 +2769,82 @@
   "set": "hollowglass_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 157144
+  "glb_bytes": 154512
  },
  "hollowglass_head_female": {
   "id": "hollowglass_head_female",
   "name": "Hollowglass Broken Helm",
   "category": "head",
   "family": "steel",
-  "tris": 1587,
+  "tris": 1599,
   "budget": 9000,
-  "gpu_verts": 1367,
+  "gpu_verts": 1389,
   "zones": 3,
   "draw_calls": 1,
   "open_edges": 0,
   "sliver_tris": 0,
   "size": [
    0.225,
-   0.25,
+   0.269,
    0.29
   ],
   "min": [
    -0.112,
-   -0.151,
+   -0.16,
    1.396
   ],
   "max": [
    0.112,
-   0.099,
+   0.109,
    1.686
   ],
   "anchors": {},
   "set": "hollowglass_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 61040
+  "glb_bytes": 61904
  },
  "hollowglass_head_male": {
   "id": "hollowglass_head_male",
   "name": "Hollowglass Broken Helm",
   "category": "head",
   "family": "steel",
-  "tris": 1587,
+  "tris": 1599,
   "budget": 9000,
-  "gpu_verts": 1358,
+  "gpu_verts": 1382,
   "zones": 3,
   "draw_calls": 1,
   "open_edges": 0,
   "sliver_tris": 0,
   "size": [
    0.201,
-   0.247,
+   0.265,
    0.282
   ],
   "min": [
    -0.1,
-   -0.132,
+   -0.143,
    1.446
   ],
   "max": [
    0.1,
-   0.115,
+   0.122,
    1.728
   ],
   "anchors": {},
   "set": "hollowglass_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 60820
+  "glb_bytes": 61752
  },
  "hollowglass_legs_female": {
   "id": "hollowglass_legs_female",
   "name": "Hollowglass Uneven Leg Armor",
   "category": "legs",
   "family": "steel",
-  "tris": 5640,
+  "tris": 6021,
   "budget": 9000,
-  "gpu_verts": 5432,
+  "gpu_verts": 5789,
   "zones": 2,
   "draw_calls": 1,
   "open_edges": 0,
@@ -2868,16 +2868,16 @@
   "set": "hollowglass_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 353924
+  "glb_bytes": 376484
  },
  "hollowglass_legs_male": {
   "id": "hollowglass_legs_male",
   "name": "Hollowglass Uneven Leg Armor",
   "category": "legs",
   "family": "steel",
-  "tris": 5640,
+  "tris": 6021,
   "budget": 9000,
-  "gpu_verts": 5427,
+  "gpu_verts": 5775,
   "zones": 2,
   "draw_calls": 1,
   "open_edges": 0,
@@ -2901,49 +2901,49 @@
   "set": "hollowglass_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 354156
+  "glb_bytes": 376660
  },
  "hollowglass_torso_female": {
   "id": "hollowglass_torso_female",
   "name": "Hollowglass Broken Plate",
   "category": "torso",
   "family": "steel",
-  "tris": 3801,
+  "tris": 4075,
   "budget": 9000,
-  "gpu_verts": 3441,
+  "gpu_verts": 3722,
   "zones": 2,
   "draw_calls": 1,
   "open_edges": 0,
   "sliver_tris": 0,
   "size": [
    0.707,
-   0.397,
+   0.396,
    0.531
   ],
   "min": [
    -0.354,
-   -0.195,
+   -0.201,
    0.948
   ],
   "max": [
    0.354,
-   0.203,
+   0.195,
    1.479
   ],
   "anchors": {},
   "set": "hollowglass_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 230944
+  "glb_bytes": 247092
  },
  "hollowglass_torso_male": {
   "id": "hollowglass_torso_male",
   "name": "Hollowglass Broken Plate",
   "category": "torso",
   "family": "steel",
-  "tris": 3783,
+  "tris": 4057,
   "budget": 9000,
-  "gpu_verts": 3429,
+  "gpu_verts": 3705,
   "zones": 2,
   "draw_calls": 1,
   "open_edges": 0,
@@ -2955,19 +2955,19 @@
   ],
   "min": [
    -0.424,
-   -0.2,
+   -0.203,
    0.913
   ],
   "max": [
    0.424,
-   0.219,
+   0.217,
    1.527
   ],
   "anchors": {},
   "set": "hollowglass_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 230232
+  "glb_bytes": 246380
  },
  "homespun_feet_female": {
   "id": "homespun_feet_female",

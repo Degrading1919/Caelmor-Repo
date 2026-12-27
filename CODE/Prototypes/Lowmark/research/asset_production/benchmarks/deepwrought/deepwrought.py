@@ -47,18 +47,18 @@ def chest_hull(b):
     return Hull(r)
 
 def torso(b):
-    it = new(b, 'Keyed Plate', 'torso'); shirt(it, ramp=MAIL, hem=.028, collar=.006); nape(it, b); H = chest_hull(b); f = (1., .88)[b.k]; top, hem, m0 = Z(b, 1.460, 1.394), Z(b, 1.044, 1.088), Z(b, 1.172, 1.186)
+    it = new(b, 'Keyed Plate', 'torso'); shirt(it, ramp=MAIL, hem=.028, collar=.006); nape(it, b); H = chest_hull(b); f = (1., .88)[b.k]; HF = Flat(H, (-180, -146, -112, -70, -34, 34, 70, 112, 146, 180), Z(b, (1.03, 1.10, 1.17, 1.25, 1.36, 1.42, 1.475), (1.075, 1.12, 1.18, 1.245, 1.31, 1.36, 1.425)), True); top, hem, m0 = Z(b, 1.460, 1.394), Z(b, 1.044, 1.088), Z(b, 1.172, 1.186)
     SB = lambda v: (lambda w: {'Spine1': 1 - w, 'Spine2': w} if 0 < w < 1 else CH if w else WB)(soft((v.z - m0) / .08)); cut = Z(b, 1.375, 1.330)
     side = line((hem, 90), (Z(b, 1.13, 1.155), 86), (Z(b, 1.20, 1.21), 72), (Z(b, 1.30, 1.285), 69), (Z(b, 1.40, 1.35), 76), (top, 84)); nk = [lambda q: top - .050 * f * (1 - soft(q / .7)) - .018 * soft((q - .7) / .3), lambda q: top - .006 - .022 * soft((q - .3) / .4)]
     for back in (0, 1):
         def U(x, z, o=0., back=back):      # x runs over the plate from side to side, -100 to 100; its upper edge follows the neck
-            q = abs(x) / 100; z_ = z if z < cut else mix(cut, nk[back](q), (z - cut) / (top - cut)); a = x / 100 * side(z_); return H(180 - a if back else a, z_, o)
-        zj, d_ = (Z(b, 1.262, 1.262), .042 * f) if not back else (Z(b, 1.322, 1.300), .044 * f); X = [-100, -80, -50, -23, -8, 8, 23, 50, 80, 100] if not back else [-100, -76, -47, -17, 17, 47, 76, 100]
+            q = abs(x) / 100; z_ = z if z < cut else mix(cut, nk[back](q), (z - cut) / (top - cut)); a = x / 100 * side(z_); return HF(180 - a if back else a, z_, o)
+        zj, d_ = (Z(b, 1.262, 1.262), .058 * f) if not back else (Z(b, 1.312, 1.294), .058 * f); X = [-100, -82, -54, -27, 27, 54, 82, 100]
         # lower block, then the upper one, which bites into it with square teeth
-        low = Z(b, 1.15, 1.165); block(it, U, X, [zj + .034, zj - d_ * .5, mix(zj, low, .7), low - .03, hem], lambda i, j: True, lambda x, z: .001 - .012 * soft((z - zj + .01) / .03), lambda v: (lambda w: {'Spine1': 1 - w, 'Spine2': w} if 0 < w < 1 else CH if w else WB)(soft((v.z - m0) / .05)), 'lower_block', both=False)
-        tooth = (lambda i: i in (3, 4, 5, 1, 7)) if not back else (lambda i: i in (1, 3, 5))
-        block(it, U, X, [top, cut + .02, cut - .025, zj, zj - d_], lambda i, j: j < 3 or tooth(i), .0095, CH, 'upper_block', both=False, th=.013, c=.0085)
-    key_(it, U if False else (lambda a, z, o=0.: H(a, z, o + .0085)), 0, Z(b, 1.315, 1.300), .034 * f, CH, o=.012, both=False, core=DEEP)
+        low = Z(b, 1.15, 1.165); block(it, U, X, [zj + .034, zj + .004, zj - d_ * .5, zj - d_ - .012, mix(zj, low, .7), low - .03, hem], lambda i, j: True, lambda x, z: .004 - .012 * soft((z - zj - .004) / .03), lambda v: (lambda w: {'Spine1': 1 - w, 'Spine2': w} if 0 < w < 1 else CH if w else WB)(soft((v.z - m0) / .05)), 'lower_block', both=False)
+        tooth = lambda i: i in (1, 3, 5)
+        block(it, U, X, [top, cut + .02, cut - .025, zj, zj - d_], lambda i, j: j < 3 or tooth(i), .0125, CH, 'upper_block', both=False, th=.017, c=.0095)
+    key_(it, U if False else (lambda a, z, o=0.: HF(a, z, o + .0115)), 0, Z(b, 1.322, 1.304), .034 * f, CH, o=.0085, both=False, core=DEEP)
     collar(it, b, f); shoulders(it, b, f)
     it.clear(A.covers(b, 'torso'), only=('shirt',)); under(it, 'shirt', H, hem - .11, hem - .012, lambda a, z: False, share=.70, wide=2., bind=HP); under(it, 'shirt', H, hem - .012, hem + .035, lambda a, z: False, share=.78, wide=2.)
     under(it, 'shirt', H, hem + .035, Z(b, 1.45, 1.385), lambda a, z: hem + .06 < z < Z(b, 1.42, 1.36) and (a < 45 or a > 138), bind=SB, share=.86); slim(it, b, 'shirt'); gore(it, b, H, SB, MAIL, m0 - .04, off=lambda s, t: -.022 + .015 * (1 - soft((s - .12) / .25)), keep_front=62, sink=.010); return it
@@ -73,10 +73,9 @@ def shoulders(it, b, f):
     J = b.J; h, e = J['LeftArm'], b.E['LeftArm']; d = (e - h).normalized(); o = Vector((-d.z, 0, d.x)).normalized(); o = o if o.x > 0 else -o; q = lambda t, r: h + (e - h) * t + o * r; r0 = (.094, .088)[b.k]; LA = {'LeftArm': 1}
     P = [*Z(b, [(.112, 1.462), (.140, 1.474), (.168, 1.474)], [(.092, 1.402), (.114, 1.411), (.140, 1.412)]), (h.x + .042 * f, h.z + .090 * f), (h.x + .080 * f, h.z + .064 * f)] + [(p.x, p.z) for p in (q(.18, r0 * 1.08), q(.42, r0 * 1.03), q(.64, r0 * .99), q(.84, r0 * .97))]
     G = Sweep(P, ((0, .070), (.25, .096), (.5, .100), (1, .090)), ((0, .034 * f), (.12, .050 * f), (.30, .078 * f), (.5, .098 * f), (.75, .098 * f), (1, .086 * f)), ((0, h.y - .004), (.5, h.y - .006), (1, e.y + (h.y - e.y) * .3)))
-    plate(it, G, -88, 88, .52, .80, cols=SP(8), rows=(.5,), off=lambda s, t: .002 + .004 * t, bevel='b', edges='b', bind=LA, name='arm_band', role='wrap', ramp=CLOTH, th=.007, lip=.02, **PL)
     # the shoulder block: a level top, an upright outer face, front and back cut square
     top = h.z + .098 * f; x0, x1 = Z(b, .122, .100), h.x + .090 * f; ln = (q(.60, r0 * 1.10)); ye = .092 * f; yc = h.y - .006; zb = Z(b, 1.262, 1.278) - .012
-    prof = [(x0, top - .012), (mix(x0, x1, .55), top + .002), (x1, top - .004), (mix(x1, ln.x, .55), mix(top, ln.z, .5)), (ln.x, ln.z)]
+    prof = [(x0, top - .004), (mix(x0, x1, .55), top), (x1 - .004, top), (x1 + .014, top - .020), (ln.x, ln.z)]
     def B(x, y, o=0.):      # x: 0 front edge, 1 front corner, 2 back corner, 3 back edge; y: 0 to 4 along the profile
         j = clamp(int(y), 0, 3); u = y - j; p0, p1 = prof[j], prof[j + 1]; px, pz = mix(p0[0], p1[0], u), mix(p0[1], p1[1], u); a = max(0, min(3, y)) ; dn = Vector((p1[0] - p0[0], 0, p1[1] - p0[1])).normalized(); up = Vector((-dn.z, 0, dn.x)); up = up if up.z + up.x > 0 else -up
         w = ye * mix(.72, 1., soft(y / 1.6)); i = clamp(int(x), 0, 2); s = x - i; c0 = [(-w * 1.02, 1.), (-w, 0.), (w, 0.), (w * 1.02, 1.)]; yy = mix(c0[i][0], c0[i + 1][0], s); dp = mix(c0[i][1], c0[i + 1][1], s) * .062 * f; nrm = up if i == 1 else Vector((0, -1 if i == 0 else 1, 0)); k = .5 if x in (1, 2) else 0.
@@ -85,14 +84,17 @@ def shoulders(it, b, f):
         nrm = (up + Vector((0, -1 if x <= 1 else 1, 0)) * 1.).normalized() * 1.25 if x in (1, 2) else nrm
         return Vector((px, yc + yy, pz)) - up * dp + nrm * o
     block(it, B, [0, 1, 1.5, 2, 3], [0, 1, 2, 3, 4], lambda i, j: True, .006, LA, 'shoulder_block', th=.012, c=.0095)
+    # raised faces in front and behind, and the cloth sleeve as an even band along the lower edge
+    for x_ in ([.24, .84], [2.16, 2.76]): block(it, B, x_, [.95, 1.45, 2, 3, 3.62], lambda i, j: True, .0140, LA, 'shoulder_face', th=.012, c=.0065)
+    block(it, B, [-.30, .10, 1, 2, 2.90, 3.30], [2.3, 3, 3.75, 4.24], lambda i, j: i in (0, 4) or j == 2, -.004, LA, 'sleeve_band', th=.006, c=.003, ramp=CLOTH, role='wrap')
     # a second, higher face on top, the inner half of the block
-    block(it, B, [1.10, 1.5, 1.90], [.35, 1, 1.72], lambda i, j: True, .017, LA, 'shoulder_top', th=.016, c=.008); block(it, B, [1.10, 1.36, 1.64, 1.90], [2.25, 2.9, 3.35], lambda i, j: j == 0 or i != 1, .0145, LA, 'shoulder_face', th=.012, c=.0065)
+    block(it, B, [1.10, 1.5, 1.90], [.35, 1, 1.72], lambda i, j: True, .017, LA, 'shoulder_top', th=.016, c=.008); block(it, B, [1.10, 1.36, 1.64, 1.90], [3.16, 3.46, 3.74], lambda i, j: j == 0 or i != 1, .0145, LA, 'shoulder_face', th=.012, c=.0065)
 
 def hands(b):
     it = new(b, 'Block Gauntlets', 'hands'); glove(it, b, CLOTH); J, e = b.J['LeftForeArm'], b.E['LeftForeArm']; d = (e - J).normalized(); L = (e - J).length; B = {'LeftForeArm': 1}; f = (1., .9)[b.k]
     V = Limb(b, ('LeftForeArm',), J, d, (1, 0, .3), ((.012, .013), (.05, .013), (.10, .012), (.15, .011), (L - .02, .010))); K = [-180, -128, -46, 46, 128, 180]; F = Flat(V, K, (-.05, .055, L - .055, L + .005), True)
     X = [-128, -46, -16, 16, 46, 128]; y0, y1 = .000, L - .046 * f; yj = .070
-    block(it, F, X, [.050, mix(yj, y1, .5), y1], lambda i, j: True, .002, B, 'forearm', th=.010); block(it, F, X, [-.026 * f, .0, yj - .014, yj + .016], lambda i, j: (j == 1) or (j == 0 and i in (1, 2, 3)) or (j == 2 and i in (1, 3)), .0105, B, 'elbow_block', th=.013)
+    block(it, F, X, [-.020 * f, .050, mix(yj, y1, .5), y1], lambda i, j: True, .002, B, 'forearm', th=.010); block(it, F, X, [-.026 * f, .0, yj - .014, yj + .016], lambda i, j: (j == 1) or (j == 0 and i in (1, 2, 3)) or (j == 2 and i in (1, 3)), .0105, B, 'elbow_block', th=.013)
     block(it, F, [-180, -128, -46, 46, 128, 180], [y1 - .004, L + .004], lambda i, j: True, .0085, B, 'wrist_block', th=.014, c=.007); key_(it, lambda a, h, o=0.: F(a, h, o + .006), 0, (y1 + L) / 2, .0215 * f, B, o=.010, dn=1, core=DEEP)
     p, x, nn, u = hand_frame(b); hh, ht = b.J['LeftHand'], b.E['LeftHand']; hl = (ht - hh).length; hb = tuple(q for q in set(b.dom) if q.startswith('LeftHand') and 'Thumb' not in q); HB_ = {'LeftHand': 1}
     M = Limb(b, hb, hh, ht - hh, nn, [(k * hl, .0085) for k in (.05, .3, .6, .85, 1.)], second=(0, 1, 0), half=.012); N_ = Flat(M, (-62, -30, 74, 106), (-.10 * hl, .32 * hl, .62 * hl, .98 * hl), True)
@@ -118,11 +120,11 @@ def legs(b):
     k['both'] = True; plate(it, H, 42, 160, bb - .01, z(.650), cols=SP(9), rows=(.25, .5, .75), off=-.016, bind=B, name='cloth', **k)
     S = lambda a, h, o=0.: H(a, h, o - .012 * soft((h - bb + .05) / .05))
     # lowest first: outer side slab, second course, first course. Every free corner is cut in one square step
-    block(it, S, [66, 78, 95, 112, 122], [z(.82), z(.74), z(.685), z(.648)], lambda i, j: j < 2 or i in (1, 2), -.001, B, 'side_slab')
-    block(it, S, [20, 30, 48, 66, 84, 102], [z(.95), z(.86), z(.785), z(.740)], lambda i, j: j < 2 or i in (1, 2, 3, 4), .009, B, 'second_course')
-    block(it, S, [13, 25, 44, 64, 84, 104], [bb + .012, z(.955), z(.925), z(.888)], lambda i, j: j < 2 or i in (1, 2, 3, 4), .020, B, 'first_course')
+    block(it, S, [66, 78, 95, 112, 122], [z(.82), z(.74), z(.700), z(.648)], lambda i, j: True, -.001, B, 'side_slab')
+    block(it, S, [20, 36, 52, 68, 84, 102], [z(.95), z(.86), z(.800), z(.740)], lambda i, j: j < 2 or i > 0, .009, B, 'second_course')
+    block(it, S, [13, 29, 46, 64, 84, 104], [bb + .012, z(.975), z(.942), z(.888)], lambda i, j: j < 2 or i > 0, .020, B, 'first_course')
     # behind: a full wall, the upper course keyed into the lower, with a square gap in the middle
-    X = [101, 122, 140, 156, 169, 191, 204, 220, 238, 259]; block(it, S, X, [z(.95), z(.86), z(.805), z(.750)], lambda i, j: j < 2 or i != 4, .009, B, 'rear_wall', both=False); block(it, S, [101, 121, 146, 166, 194, 214, 239, 259], [bb + .012, z(.950), z(.888), z(.845)], lambda i, j: j < 2 or i in (1, 3, 5), .021, B, 'rear_course', both=False)
+    X = [101, 116, 134, 160, 169, 191, 200, 226, 244, 259]; block(it, S, X, [z(.950), z(.888), z(.840), z(.805), z(.750)], lambda i, j: j < 3 or i != 4, .009, B, 'rear_wall', both=False); block(it, S, X, [bb + .012, z(.950), z(.888), z(.840)], lambda i, j: j < 2 or i not in (2, 6), .021, B, 'rear_course', both=False)
     knees(it, b, f)
     for p in it.parts:
         if p['name'] == 'trousers': p.setdefault('over', {}).update({i: HP for i, v in enumerate(p['v']) if v.y > .045 and v.z > Z(b, .86, .885)})
@@ -143,19 +145,20 @@ def feet(b):
     it = new(b, 'Block Boots', 'feet'); f = (1., .94)[b.k]; FT = {'LeftFoot': 1}; top = Z(b, .178, .176)
     F, Q, hq, arch0 = shoe(it, b, DEEP, SOLE, top, finish=True, snug=.004, grow=.0060); D, d0, d1 = F.D, F.d0, F.d1; toe = d1 - .080 * f; u_ = lambda s: abs(2 * s - 1)
     def low(a, d, o=0.): p = arch0(a, d, o + .0065); p.z = max(p.z, .0172); return p
-    xb, dE = toe - .012, d1 + .010; WD = low(90, xb) - low(-90, xb); hw = WD.length / 2; WD.normalize(); cb = (low(90, xb) + low(-90, xb)) / 2; cb.z = .017; zT = low(0, xb).z - .017; nar, hi = .95, .056
+    xb, dE = toe - .012, d1 + .010; WD = low(90, xb) - low(-90, xb); hw = WD.length / 2; WD.normalize(); cb = (low(90, xb) + low(-90, xb)) / 2; cb.z = .017; zT = low(0, xb).z - .017; nar, hi = .98, .060 * f
     def arch(a, d, o=0.):
         p = low(a, min(d, xb), o)
         if d <= xb: return p
         k_ = (d - xb) / (dE - xb); q = p - cb; q = q - D * q.dot(D); e = cb + D * (dE - xb) + WD * q.dot(WD) * nar + U * q.z * (hi / zT); return (cb + D * (p - cb).dot(D) + q).lerp(e, k_)
     # a blunt block for a toe
-    KT = [-120, -84, -46, 46, 84, 120]; it.parts = [p for p in it.parts if p['name'] != 'toe']; TF = Flat(arch, KT, (xb - .016, dE)); TB = {'LeftToeBase': 1}; low_ = lambda p: Vector((p.x, p.y, max(.017, p.z - .012)))
+    KT = [-120, -84, -46, 46, 84, 120]; it.parts = [p for p in it.parts if p['name'] != 'toe']; TF = Flat(lambda a, d, o=0.: (lambda p: p + U * .009 * soft((p.z - .03) / .02))(arch(a, d, .0075)), KT, (xb - .016, dE)); TB = {'LeftToeBase': 1}; low_ = lambda p: Vector((p.x, p.y, max(.017, p.z - .010)))
     v = [TF(a, d) for d in (xb - .016, dE - .012) for a in KT] + [low_(TF(a, dE)) for a in KT]; it.put(v, [[r * 6 + i, r * 6 + i + 1, r * 6 + i + 7, r * 6 + i + 6] for r in (0, 1) for i in range(5)] + [list(range(12, 18))], 'wrap', TB, lambda p: p - cb - D * .03 - U * .01, True, ramp=DEEP, tone=[0.] * 5 + [.22] * 5 + [.02], closed=False, name='toe', smooth=10)
     S = Flat(arch, (-88, -46, 46, 88), (d0 + .08 * f, d0 + .125 * f, xb, dE)); X = [-86, -46, -15, 15, 46, 86]
-    sk = lambda a, d: .004 - .016 * soft((abs(a) - 60) / 26); block(it, S, X, [xb - .046 * f, xb - .002], lambda i, j: True, lambda a, d: .0045 + sk(a, d), FT, 'foot_block', th=.012, c=.006); block(it, S, X, [d0 + .088 * f, xb - .062 * f, xb - .036 * f], lambda i, j: j == 0 or i == 2, lambda a, d: .010 + sk(a, d), FT, 'foot_block', th=.016, c=.006)
+    sk = lambda a, d: .004 - .016 * soft((abs(a) - 60) / 26); block(it, S, X, [xb - .046 * f, xb - .002], lambda i, j: True, lambda a, d: .0045 + sk(a, d), FT, 'foot_block', th=.012, c=.006)
     for p in it.parts:
         if p['name'] == 'sole':
-            for i, v in enumerate(p['v']):      # the sole ends square under it
+            for i, v in enumerate(p['v']):      # a thick sole, ending square under the toe
+                if v.z > .008: v.z = .017 + (v.z - .017) + .009
                 u = Vector((abs(v.x), v.y, v.z)); d = u.dot(D)
                 if d < toe: continue
                 q = u - cb; s_ = 1 if q.dot(WD) > 0 else -1; dn_, cut = (dE + .007, .007) if d > d1 + .0065 else (dE, 0.) if d > d1 - .003 else (d, 0.); w_ = hw * (1 - (1 - nar) * (dn_ - xb) / (dE - xb)) + .006 - cut; m = cb + D * (dn_ - cb.dot(D)) + WD * s_ * w_; p['v'][i] = Vector((m.x if v.x > 0 else -m.x, m.y, v.z))
