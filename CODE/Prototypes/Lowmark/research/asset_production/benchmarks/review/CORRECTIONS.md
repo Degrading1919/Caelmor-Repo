@@ -865,3 +865,19 @@ Both bodies next to the sheet, untextured, standing and in 16 views in movement.
 **The modeling thread's questions:** the crest is not tall or pointed enough yet (point 1). Standing ribs are fine (point 3). The steeper cut at the hips is good and helps the outline. Leaving out the horn at the temples follows the brief, and I don't miss it.
 
 There is room for this at 17,100 triangles.
+
+## Painted Steel torso, round 2 (a5541d9)
+
+Casting at 0.8, 1.2 and 2.4 s, chopping at 0.7, 0.8 and 0.9 s and standing, both bodies, partly from very close. **Casting and standing pass on both bodies. One point is left in chopping, on the man.**
+
+![Painted Steel torso, round 2](steel_painted_arm_2.jpg)
+
+- **Casting: solved.** The dark patch is gone at all three moments. The thin crease in the shirt is small and older than this change.
+- **Standing:** looks as it did when the set passed.
+
+**To fix:**
+1. **Chopping, man, from behind on the right.** The panel now ends lower, and above it a pale, gray-brown surface with smeared texture shows in the armhole, from 0.7 to 0.9 s. It is brighter than the mail beside it, so the armhole looks open again, though no ground shows. On the woman only a narrow strip of it is visible. The previous version had dark mail there. I missed this when I passed the shape, because the unpainted surface is nearly black.
+
+If that surface has its own place in the texture, painting it as dark as the mail in shadow would be enough. Otherwise the panel has to reach a little higher at the back while staying low in front.
+
+The set can be used for game pictures of standing, walking and casting now. Flicker was not measured on this version.
