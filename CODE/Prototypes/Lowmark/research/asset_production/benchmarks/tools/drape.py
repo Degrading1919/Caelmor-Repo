@@ -60,3 +60,15 @@ def strands(it, S, A, top, tip, bind, ramp, n, name='bristle', w=.011, h=.007, l
 def nicks(seed=1, k=.22):
     """Width of a raw edge along its length: uneven, with a deeper cut now and then."""
     r = lambda i: (math.sin((i + seed * 31) * 12.9898) * 43758.5453) % 1; return line(*[(i / 24, 1 + k * (2 * r(i) - 1) - (.35 if i % 7 == seed % 7 else 0)) for i in range(25)])
+
+def pressed(C, w, a1=360, u1=1.16):
+    """Weights for several layers over one cape: each point takes the weights of the place on the bare cape C straight below it, so all layers bend side by side and cannot cross."""
+    from mathutils.kdtree import KDTree
+    P = [C(a, u1 * i / 58) for a in range(0, a1, 4) for i in range(59)]; T = KDTree(len(P)); [T.insert(p, i) for i, p in enumerate(P)]; T.balance(); W = {}
+    def f(p):
+        o = {}; q = [(i, 1 / (d + 1e-3) ** 2) for _, i, d in T.find_n(p, 5)]; s = sum(k for _, k in q)
+        for i, k in q:
+            if i not in W: W[i] = w(P[i])
+            for n, x in W[i].items(): o[n] = o.get(n, 0) + x * k / s
+        return {n: x for n, x in sorted(o.items(), key=lambda e: -e[1])[:4] if x > 1e-4}
+    return f

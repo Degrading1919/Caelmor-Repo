@@ -132,8 +132,13 @@ def legs(b):
     fw = lambda v: soft((-v.y - .01) / .07); B = lambda v: (lambda w, x: {n: y for n, y in {'LeftUpLeg': w * x, 'RightUpLeg': w * (1 - x), 'Hips': 1 - w}.items() if y > 1e-4})(mix(.90, 1., fw(v)) * soft((bb + mix(-.01, .01, fw(v)) - v.z) / mix(.21, .15, fw(v))), clamp(.5 + v.x / mix(.18, .15, fw(v))))
     sink = lambda t, d, l: -d * (1 - soft(t * l / .05))       # every layer goes in under the belt over the same 5 cm
     M = lambda v: (lambda w, x: {n: y for n, y in {'LeftUpLeg': w * x, 'RightUpLeg': w * (1 - x), 'Hips': 1 - w}.items() if y > 1e-4})(mix(.90, 1., fw(v)) * soft((bb + mix(-.01, .01, fw(v)) - v.z) / mix(.21, .15, fw(v))), clamp(.5 + v.x / .28))      # the middle shares both thighs, so the bands stay flat when one leg moves
+    def MC(v):          # the hanging cloth goes with the thighs, or a raised or swung leg comes through it
+        w = .97 * soft((bb - .01 - v.z) / mix(.21, .15, fw(v))); x = clamp(.5 + v.x / .13); return {n: q for n, q in {'LeftUpLeg': w * x, 'RightUpLeg': w * (1 - x), 'Hips': 1 - w}.items() if q > 1e-4}
     # olive cloth in the middle, front and back
-    for q, zl in ((0, Z(b, .780, .810)), (180, Z(b, .770, .800))): plate(it, H, q - 25, q + 25, bb + .010, zl, cols=SP(8), rows=SP(6), off=lambda s, t: -.010 + sink(t, .008, .3) + .003 * math.sin(math.pi * 4 * s) * t, rim='', bevel='blr', edges='blr', th=.005, lip=.02, bind=M, both=False, ramp=CLOTH, name='cloth', **W)
+    q = 180; plate(it, H, q - 25, q + 25, bb + .010, Z(b, .770, .800), cols=SP(8), rows=SP(6), off=lambda s, t: -.010 + sink(t, .008, .3) + .003 * math.sin(math.pi * 4 * s) * t + .018 * soft((t - .25) / .5), rim='', bevel='blr', edges='blr', th=.005, lip=.02, bind=MC, both=False, ramp=CLOTH, name='cloth', **W)
+    def MF(v): w = soft((bb + .01 - v.z) / .15); x = soft(.5 + v.x / .11); return {n: q for n, q in {'LeftUpLeg': w * x, 'RightUpLeg': w * (1 - x), 'Hips': 1 - w}.items() if q > 1e-4}
+    # in front long enough to lie over a raised thigh; a short one turns up behind the belt with it
+    plate(it, H, -28, 28, bb + .010, lambda s: Z(b, .690, .716) + .016 * abs(2 * s - 1), cols=SP(10), rows=SP(8), off=lambda s, t: .002 + sink(t, .018, .3) + .021 * soft(t / .8) + .003 * math.sin(math.pi * 4 * s) * t, rim='', bevel='blr', edges='blr', th=.005, lip=.02, bind=MF, both=False, ramp=CLOTH, name='cloth', **W)
     # three plates on each hip, the upper over the lower. Their inner corners are cut on a slant and each curls by its own amount
     for i, (zl, o, a_, ck, ct) in enumerate(((Z(b, .730, .760), .000, 24, .007, .110), (Z(b, .850, .885), .0140, 27, .010, .070), (Z(b, .955, .998), .0280, 31, .008, .045))):
         z0, z1_ = bb + .010, 180 - a_ - 3; lo = line((0, zl + ct), (.17, zl + .006), (.5, zl - .006), (.83, zl + .006), (1, zl + ct * .8))

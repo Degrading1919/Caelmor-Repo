@@ -87,14 +87,18 @@ def torso(b):
     for p in it.parts:          # the shoulder sits lower under the cape
         if p['name'] in ('shirt', 'sleeve'):
             for v in p['v']: q = Vector((abs(v.x), v.y, v.z)) - J; h = q.dot(d); r = q - d * h; v -= Vector((math.copysign(r.x, v.x * r.x), r.y, r.z)).normalized() * .012 * soft((abs(v.x) - J.x + .07) / .035) * (1 - soft((h - cut) / .055)) * soft((r.z + .02) / .025)
-    gore(it, b, H, vb, CLOTH, Z(b, 1.225, 1.190), off=.004, wide=Z(b, 1.07, 1.12), much=.7, covered=lambda a, z: hem + .01 < z < Z(b, 1.268, 1.224) + .100 * f * abs(math.cos(rad(a))) ** .9)
+    gore(it, b, H, SB, CLOTH, Z(b, 1.225, 1.190), off=.006, wide=Z(b, 1.13, 1.12), much=.7, covered=lambda a, z: hem + .01 < z < Z(b, 1.268, 1.224) + .100 * f * abs(math.cos(rad(a))) ** .9)
+    if b.k == 0:            # the shirt in front of the man's armpit steps back behind the side panel, or its edge lies over the dome when the arm crosses
+        for p in it.parts:
+            if p['name'] == 'shirt':
+                for v in p['v']: v.y += .040 * soft((abs(v.x) - .075) / .04) * soft((1.450 - v.z) / .04) * soft((-v.y - .005) / .045)
     N = lambda *n: [p for p in it.parts if p['name'] in n]; cp = N('cowl'); beneath(N('gore'), cp, gap=.050, edge=.012, deep=.060); beneath(N('shirt'), cp, gap=.042, edge=.012, deep=.050); beneath(N('vest'), cp, gap=.026, edge=.010, deep=.035); join(); return it
 
 class Bowl:
     """A round bowl over the shoulder. The pole looks away from the arm; angle 0 runs down the arm, 180 to the neck; h is the share from the pole to the rim."""
-    def __init__(s, c, u, d, r, rim, neck=0.): s.neck = neck; s.c, s.u, s.d, s.r, s.rim = c, u, d, r, rim
+    def __init__(s, c, u, d, r, rim, neck=0., cut=0.): s.neck, s.cut = neck, cut; s.c, s.u, s.d, s.r, s.rim = c, u, d, r, rim
     def __call__(s, a, h, o=0.):
-        q = rad(a); w = rad(s.rim(abs((a + 180) % 360 - 180))) * h; ru, rd, ry = (x + o for x in s.r); return s.c + s.u * ru * math.cos(w) + s.d * rd * (1 + s.neck * max(0., -math.cos(q)) ** 1.5) * math.sin(w) * math.cos(q) + Vector((0, 1, 0)) * ry * math.sin(w) * math.sin(q)
+        q = rad(a); w = rad(s.rim(abs((a + 180) % 360 - 180)) - s.cut * math.exp(-(((a % 360) - 245) / 42) ** 2)) * h; ru, rd, ry = (x + o for x in s.r); return s.c + s.u * ru * math.cos(w) + s.d * rd * (1 + s.neck * max(0., -math.cos(q)) ** 1.5) * math.sin(w) * math.cos(q) + Vector((0, 1, 0)) * ry * math.sin(w) * math.sin(q)
 
 def shoulders(it, b, f):
     """One great dome over each shoulder, round as a bowl, and a small dark shell beneath it. Both follow the upper arm; the cloth covers the end at the neck."""
@@ -102,7 +106,7 @@ def shoulders(it, b, f):
     B2 = Bowl(c + d * .100 * g, u, d, (.092 * g, .138 * g, .116 * g), lambda a: 86)
     plate(it, B2, -96, 96, .56, lambda s: .80 + .20 * arc(s, 2.2), cols=(.08, .22, .36, .5, .64, .78, .92), rows=(.4, .75), off=0., bevel='blr', edges='blr', bind=LA, name='under_shell', lip=.02, inside=True, **{**CASE, 'ramp': DEEP})
     q = rad(15); d1, u1 = d * math.cos(q) + u * math.sin(q), u * math.cos(q) - d * math.sin(q)  # the dome sits flatter than the arm hangs, so it stands out over the arm like a shell
-    B1 = Bowl(c + d * .040 * g - u * .004, u1, d1, (.118 * g, .162 * g, .146 * g), curve((0, 86), (60, 88), (100, 80), (130, 70), (155, 66), (180, 66)), neck=.06)
+    B1 = Bowl(c + d * .040 * g - u * .004, u1, d1, (.118 * g, .162 * g, .146 * g), curve((0, 86), (60, 88), (100, 80), (130, 70), (155, 66), (180, 66)), neck=.06, cut=Z(b, 16, 5))        # cut: the rim in front of the armpit is drawn back, so it does not dig into the chest when the arm crosses
     plate(it, B1, 180, 540, .03, 1., cols=SP(20), rows=(.16, .32, .48, .63, .77, .90), off=0., bevel='b', edges='b', bind=LA, name='dome', lip=.022, inside=True, **CASE); p = B1(0, 0); [close_crown(it, 'dome', Vector((x, p.y, p.z)), .014) for x in (p.x, -p.x)]
 
 def cowl(it, b, f, C, CN, cb):
@@ -150,8 +154,8 @@ def legs(b):
     M = lambda v: (lambda w, x: {n: y for n, y in {'LeftUpLeg': w * x, 'RightUpLeg': w * (1 - x), 'Hips': 1 - w}.items() if y > 1e-4})(mix(.90, 1., fw(v)) * soft((bb + mix(-.01, .01, fw(v)) - v.z) / mix(.21, .15, fw(v))), clamp(.5 + v.x / .28))      # the middle shares both thighs, so the bands stay flat when one leg moves
     # a pointed tab of hide in front, one smooth shell behind
     MT = lambda v: (lambda w, x: {n: y for n, y in {'LeftUpLeg': w * x, 'RightUpLeg': w * (1 - x), 'Hips': 1 - w}.items() if y > 1e-4})(.72 * soft((bb - .015 - v.z) / .19), clamp(.5 + v.x / .55))
-    plate(it, H, line((0, -23), (.55, -22), (1, -3)), line((0, 23), (.55, 22), (1, 3)), bb + .010, Z(b, .820, .852), cols=SP(6), rows=(.18, .36, .55, .75, .9), off=lambda s, t: -.002 + sink(t, .012, .24), rim='', bevel='blr', edges='blr', th=.007, lip=.02, bind=MT, both=False, ramp=HIDE, name='tab', **W)
-    plate(it, H, curve((0, 150), (.5, 151), (.80, 157), (1, 170)), curve((0, 210), (.5, 209), (.80, 203), (1, 190)), bb + .010, Z(b, .770, .802), cols=(.08, .24, .42, .58, .76, .92), rows=(.16, .34, .54, .74, .9), off=lambda s, t: .008 + sink(t, .016, .22) + .003 * t, relief=lambda s, t: .002 * rn(s) * soft(t / .4) + .008 * math.exp(-(abs(s - .5) / .06) ** 1.3) * (1 - .6 * t) - .008 * t * t, keep=True, bevel='blr', edges='blr', bind=MT, both=False, name='tail_shell', lip=.018, **inner, **CASE)
+    plate(it, H, line((0, -23), (.55, -22), (1, -3)), line((0, 23), (.55, 22), (1, 3)), bb + .010, Z(b, .820, .852), cols=SP(6), rows=(.18, .36, .55, .75, .9), off=lambda s, t: .002 + sink(t, .016, .24) + .012 * soft(t / .7), rim='', bevel='blr', edges='blr', th=.007, lip=.02, bind=B, both=False, ramp=HIDE, name='tab', **W)
+    plate(it, H, curve((0, 138), (.22, 144), (.5, 151), (.80, 157), (1, 170)), curve((0, 222), (.22, 216), (.5, 209), (.80, 203), (1, 190)), bb + .010, Z(b, .770, .802), cols=(.08, .24, .42, .58, .76, .92), rows=(.16, .34, .54, .74, .9), off=lambda s, t: .008 + sink(t, .016, .22) + .003 * t, relief=lambda s, t: .002 * rn(s) * soft(t / .4) + .008 * math.exp(-(abs(s - .5) / .06) ** 1.3) * (1 - .6 * t) - .008 * t * t, keep=True, bevel='blr', edges='blr', bind=MT, both=False, name='tail_shell', lip=.018, **inner, **CASE)
     # two round shells on each hip, the upper over the lower; their edges fall in one long curve from the belt
     for i, (zl, o, a_, k_) in enumerate(((Z(b, .722, .752), .001, 24, .011), (Z(b, .845, .880), .0125, 21, .012))):
         z0 = bb + .010 if i else Z(b, .972, 1.012); h_ = bb + .010 - zl; bot = lambda s, zl=zl, h_=h_, i=i: zl + (.44, .55)[i] * h_ * abs(2 * s - 1) ** 3.4

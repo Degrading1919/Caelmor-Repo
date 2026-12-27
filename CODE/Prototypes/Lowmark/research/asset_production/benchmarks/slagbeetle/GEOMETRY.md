@@ -1,6 +1,6 @@
 # Slag beetle plate: geometry
 
-27 December 2026. Second version after the review of the first, untextured, both bodies. Not reviewed again yet. Not in the game.
+27 December 2026. Third version after review round 2, untextured, both bodies. Waiting for round 3. Not in the game.
 
 Brief: `../briefs/ranged/08_SLAG_BEETLE_PLATE.md`. Build: `slagbeetle.py`. Pictures: `slagbeetle_geometry.jpg`.
 
@@ -11,11 +11,11 @@ Whole glossy beetle shells wired over black hide. Two smooth domes on the should
 | Piece | Triangles | GPU vertices |
 |---|---|---|
 | head | 1,370 / 1,369 | 864 / 863 |
-| torso | 7,032 / 7,034 | 5,283 / 5,299 |
+| torso | 7,024 / 7,034 | 5,269 / 5,298 |
 | hands | 2,604 / 2,602 | 2,254 / 2,308 |
-| legs | 4,362 / 4,362 | 3,125 / 3,125 |
+| legs | 4,362 / 4,362 | 3,125 / 3,124 |
 | feet | 4,086 / 4,086 | 3,345 / 3,339 |
-| **Set** | 19,454 / 19,453 | 14,871 / 14,934 |
+| **Set** | 19,446 / 19,453 | 14,857 / 14,932 |
 
 ## How it is built
 - Shells are one curved surface each (`CASE`, `swell`), without rims or facets. The ridges (`vein`) are laid on the finished face of a shell (`Lie`).
@@ -37,6 +37,7 @@ Whole glossy beetle shells wired over black hide. Two smooth domes on the should
 Looked at, with bare skin marked, not every version from every side: standing from all sides, walk, run at 0.1, 0.2, 0.5 and 0.6 s, casting at 0.8, 1.2, 2.4, 2.8 and 4.4 s, chopping at 0.7 and 0.8 s, bow, kneel, crouch, high step, lunge, overhead, head turned and bowed.
 
 ## Known faults
-- Casting at 1.2 s: the front edge of the dome cuts into the cloth at the armhole and looks angular, clearest on the man. At 2.4 s one small cloth point is left on the man.
-- Overhead: seen before the last changes, the domes come close to the hood lip.
+- Casting at 2.4 s: the side panel shows a straight dark edge on the chest, no torn points.
+- Raised knee in the run: the front tab turns up behind the belt with the thigh.
 - Colors are placeholders.
+
