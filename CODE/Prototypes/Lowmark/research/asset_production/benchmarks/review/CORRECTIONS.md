@@ -919,3 +919,34 @@ Optional: the three ribs now stand apart like separate notches, shortest on the 
 **Kneel, crouch and overhead:** the front cloth and hip plates fold up over the thighs, as noted before. Overhead is clean on both.
 
 Left as small: the shoulder points at 4.4 s and the flecks on Stillsilver's band; the small tip of Skirl's blade beside the collar at 1.2 s.
+
+## Stillsilver, round 4, and Skirl, round 3 (3aeefc8)
+
+New helmet on Stillsilver, new torso on Skirl. Both bodies standing, close up and in casting; Skirl also in the run. **Both pass untextured, on both bodies.**
+
+![Stillsilver round 4 and Skirl round 3](stillsilver_4_skirl_3.jpg)
+
+- **Stillsilver:** from the side the crest is now one long swell that runs out toward the nape, and the front view is kept.
+- **Skirl:** the blades rise from the cap and lean back, and they read as fins at game distance. The ribs stand closer together.
+
+Small, not blocking: Skirl's blades bend twice, so from the front they still have a little of a curved horn; a straighter edge would be cleaner if the torso is opened again. On the man a small tip shows beside the collar in casting at 1.2 s. The woman's outer ribs are short.
+
+To recheck when painted: both sets in casting at 2.4 s from behind.
+
+## Mirewrought, round 1 (3aeefc8)
+
+Both bodies next to the sheet, untextured, standing and in 16 views in movement, and the man beside Iron, Steel and Copper. **The idea is right and the set is not a reworked benchmark: level layers, low head without a collar, big belt and stepped skirt belong to no other set. It is still too light and too soft for "thick layers like cut peat". Five points.**
+
+![Mirewrought, round 1](mirewrought_1.jpg)
+
+1. **Tiers are too thin.** On chest, belly and skirt the steps are little more than narrow raised lines, so the torso looks like ribbed or quilted cloth. Make each lower edge a thick, blunt lip that stands out clearly from the plate below, and let each tier be visibly wider than the one above. Fewer, thicker steps are better than more. This matters most.
+2. **Helmet.** To the question: yes, the upper terrace reads as a lid. Its edge is a level line all the way round. Lower the dome, make the step a thick soft ledge, and let it slope down to the back. At the side the brow and the rear tiers end against each other in a cut corner; let the brow ledge run into the first rear tier.
+3. **Weight at the bottom.** Beside Iron the boots are narrower and rounder, although they should be the widest of all. Make them wider and flatter, with a thick square sole as on the sheet, and the ankle cuffs clearly thicker. The knees are flat bands that join into one wide panel when the legs are together: make the lower plate wider than the upper one with a real step between them, and leave a gap in the middle.
+4. **Stone.** It is a flat plate with a frame and looks like a luggage tag. It should be a thick, blunt block with uneven edges on a leather loop.
+5. **Armhole.** Each tier ends there with its own edge. In chopping, and in casting at 2.4 s, these edges bunch up into torn-looking points, on both bodies. Let the tiers end in one common, smooth border.
+
+**Good already:** shoulders, wide low neckline, forearms with their heavy cuffs, the skirt from behind, the plain iron buckle.
+
+**Triangles:** 20,850 is acceptable for now. Fewer tiers and one common armhole border should bring it down.
+
+Small: the shoulder points at 4.4 s and the terraces folding in the kneel, which I did not look at myself.
