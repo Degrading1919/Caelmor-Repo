@@ -29,7 +29,7 @@ One mesh and one material per piece. The colors are placeholders for the painted
 ## Changes after the painted set was reviewed (weights only, no shape changed)
 | Point | Change |
 |---|---|
-| Woman, mantle in the walk | The weights now run evenly over the front instead of in small steps, and start further from the center, so the painted slots and the hem stay whole. Her horns follow the shoulder at 72% and the chest at 28%, so the tips stay beside the slots |
+| Woman, mantle in the walk | The weights now run evenly over the front instead of in small steps, and start further from the center, so the painted slots and the hem stay whole. Her horns stay fully on the shoulder, like the man's, so in the walk their tips lie over part of the slots; the slots are to be moved in the paint |
 | Both bodies, back tail in casting | Behind, the tail shares the weights of the underskirt right below it (man 50%, woman 78%), so the underskirt no longer breaks the cream edge |
 
 Files changed: woman's torso, both legs. Checked by laying the new weights on the painted models in a scratch folder.
@@ -47,14 +47,13 @@ The brief estimated 9,100 to 13,200 triangles for the set. Torso and legs are ju
 - Slots and flutes are left for the paint.
 
 ## Motion test
-`lab_suite.mjs test`, 44 movements and poses on each body, run again after the last weight change: nothing stretches on the man; on the woman only the horns change length, in 4 movements (see Known faults).
+`lab_suite.mjs test`, 44 movements and poses on each body, run again after the last weight change: nothing stretches.
 Skin is found in 60 runs, all at the hands, where the palm or thumb base comes through the wraps, by 5 to 31 mm. None was noticed in the close views.
 The first version ran at 11.3 ms a frame on the RTX 5070 and 14.2 ms on the Radeon with 50 characters (`../../integration/BENCHMARK_TESTS.md`). This version has slightly fewer triangles and has not been measured again.
 
 Looked at closely on both bodies, some on this build and the rest on the few builds before it: standing, idle, walk and run from front, side and behind, casting with and without a staff, bow draw, crossbow, block, one-handed and two-handed swings, thrust, chop, mining, hit, fall, kneel, crouch, overhead, arms back, and head turned, down and back. Each piece was also looked at worn alone, except the hood.
 
 ## Known faults
-- Woman's horns: the lower part sinks into the mantle at the start of the cast (0.15 to 0.6 s). They also shrink by up to 15% for a moment in cast, chop and fall.
 - Woman, casting at 0.88 to 0.96 s from behind: a nick of a few millimetres in the tail's cream edge.
 - Layers cross in many movements, by up to 35 mm: hood and collar, robe and belt in the chop, sleeve and robe.
 - Casting, from behind: a nick of a few millimetres in the woman's mantle below the collar. At 1.8 s, with the arm across the back, a corner of the sleeve comes through beside the mantle.

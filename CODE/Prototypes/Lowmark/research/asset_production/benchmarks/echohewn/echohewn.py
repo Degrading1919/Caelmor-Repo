@@ -189,7 +189,7 @@ def mantle(it, b, f, CP, CN):
     r = [(1.42, .104, .084, .124, 2.1), (1.47, .090, .080, .118, 2.1), (1.525, .080, .076, .104, 2.1)] if b.k == 0 else [(1.36, .088, .074, .092, 2.1), (1.41, .078, .073, .086, 2.1), (1.462, .070, .076, .078, 2.1)]; t = Z(b, 1.505, 1.446)
     plate(it, Hull(r), 0, 180, curve((0, t - .070 * f), (.10, t - .046 * f), (.26, t - .006), (.6, t), (1, t + (.004, .030)[b.k])), t - .10 * f, cols=(.08, .18, .3, .42, .56, .7, .85), rows=(.45,), off=.003, rim='', bevel='t', edges='t', th=.006, lip=.04, bind='skin', center=True, role='wrap', ramp=CREAM, name='under_collar', smooth=66)
     # horn stays: thick end behind the shoulder's crown, tip on the front of the mantle, held by two leather loops
-    SB = ({'LeftShoulder': 1}, {'Spine2': .28, 'LeftShoulder': .72})[b.k]; A_, H_ = curve((0, 100), (.35, 80), (.7, 53), (1, 36)), curve((0, .60), (.3, .53), (.7, .56), (1, .70)); rr = lambda t: f * curve((0, .0020), (.07, .0095), (.18, .0185), (.36, .0255), (.58, .0210), (.8, .0125), (1, .0030))(t); n = 14; P = []
+    SB = {'LeftShoulder': 1}; A_, H_ = curve((0, 100), (.35, 80), (.7, 53), (1, 36)), curve((0, .60), (.3, .53), (.7, .56), (1, .70)); rr = lambda t: f * curve((0, .0020), (.07, .0095), (.18, .0185), (.36, .0255), (.58, .0210), (.8, .0125), (1, .0030))(t); n = 14; P = []
     for i in range(n): t = i / (n - 1); P.append(CN(A_(t), H_(t), .008 + rr(t) * .80 + .046 * f * max(0, 1 - t / .50) ** 2) + Vector((0, 0, .020 * f * max(0, 1 - t / .45) ** 2)))
     d0 = (P[0] - P[1]).normalized(); P = [P[0] + d0 * .002 * f] + P; cord(it, P, lambda t: rr(max(0, t * n - 1) / (n - 1)) * (.5 if t == 0 else 1), HORN, SB, 'horn', n=8, both=True, role='metal', tone=.04, up=lambda p: p - Vector((p.x * .5, CP.cy, p.z - .1)))
     for i in (5, 9):
