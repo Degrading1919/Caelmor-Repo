@@ -1,6 +1,6 @@
 # Ridge wool: geometry
 
-27 December 2026. Second version, after review round 1, untextured, both bodies. Not in the game.
+27 December 2026. Third version, after passing review round 2, untextured, both bodies. Not in the game.
 
 Brief: `../briefs/mage/02_RIDGE_WOOL.md`. Build: `ridgewool.py`. Pictures: `ridgewool_geometry.jpg`.
 
@@ -27,6 +27,9 @@ Felt has few folds, so the set stays well below 20,000.
 - Casting: the sleeve is slimmer under the cape.
 - Belt end: wider.
 
+## Changed after round 2
+- The hem in front of each shin follows its own leg more, as on Homespun, so the boots stay behind it and the underskirt no longer shows through in the run.
+
 ## Changes from the sheet
 - The curly surface is left out, as the brief rules.
 - The skirt has a few broad, shallow folds only.
@@ -35,7 +38,7 @@ Felt has few folds, so the set stays well below 20,000.
 
 ## Movement test
 `lab_suite.mjs test`, 45 movements and poses on each body, 90 results.
-- Skin in 60 results, all but one at the edge of the wraps on the bare hands, up to 20 mm at the thumb. The other is one point at the neck, 5 mm, in the twist pose.
+- Skin in 61 results, all but one at the edge of the wraps on the bare hands, up to 20 mm at the thumb. The other is one point at the neck, 5 mm, in the twist pose.
 - No stretched parts.
 - Each wide sleeve follows its own arm only, so it keeps its round opening beside the skirt.
 
@@ -43,6 +46,6 @@ Looked at on both bodies: standing, neck from front and back, walk and run witho
 
 ## Known faults
 - Casting, 4.4 s: a small tip of the sleeve still comes through the back of the cape above its hem.
-- Run: a small piece of the underskirt shows beside the front edge at .2 s, and the edge is nicked at its upper corner at .5 s.
+- Run: the front edge is a little ragged at .2 s and nicked at its upper corner at .5 s.
 - Casting: the hand resting at the waist comes through the hem of the cape.
 - Colors are placeholders.

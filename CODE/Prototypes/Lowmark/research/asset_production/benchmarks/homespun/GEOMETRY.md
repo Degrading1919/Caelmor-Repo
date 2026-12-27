@@ -1,6 +1,6 @@
 # Homespun: geometry
 
-27 December 2026. Fourth version, after review round 2 (passed) and the second movement test, untextured, both bodies. Not in the game.
+27 December 2026. Fifth version, after review round 2 (passed) and the third movement test, untextured, both bodies. Not in the game.
 
 Brief: `../briefs/mage/01_HOMESPUN.md`. Build: `homespun.py`, with the skirt surface, frayed hems and twisted rope in `../tools/robe.py`. Pictures: `homespun_geometry.jpg`.
 
@@ -13,9 +13,9 @@ A plump twisted rope with a full knot and two hanging ends, sleeves pushed up in
 | head | 1,044 / 1,044 | 652 / 652 |
 | torso | 4,386 / 4,404 | 2,975 / 2,981 |
 | hands | 3,120 / 3,120 | 2,689 / 2,687 |
-| legs | 8,171 / 7,938 | 6,261 / 6,078 |
+| legs | 8,171 / 7,938 | 6,258 / 6,071 |
 | feet | 2,342 / 2,342 | 1,768 / 1,762 |
-| **Set** | 19,063 / 18,848 | 14,345 / 14,160 |
+| **Set** | 19,063 / 18,848 | 14,342 / 14,153 |
 
 ## Changed after round 1
 - Patch: moved outward. The change from one leg to the other now lies near the slit, so both front panels stay flat and the patch keeps its size when standing and walking.
@@ -31,6 +31,7 @@ A plump twisted rope with a full knot and two hanging ends, sleeves pushed up in
 - Walk: the under-robe no longer breaks through beside the patch. The third version did not fix this; my check then used only front views with cast shadow, which hid it. Two causes: some points hung from five bones where the game keeps four, so neighbouring points moved differently, and the under-robe was offset sideways where the cloth slopes from leg to leg. Now no point needs a fifth bone, the change between the legs is wider, and the under-robe lies straight behind the outer cloth.
 - Run: the trouser leg no longer comes through the back of the skirt. The trousers follow the cloth lower down.
 - The tunic lies deeper under the cape, and the trousers end below the rope.
+- Boots: they came out in front of the hem in the walk and run. The hem in front of each shin now goes fully with its own leg, while the change between the legs stays wide higher up, and the skirt is 2 to 3 cm deeper in front.
 
 ## Changes from the sheet
 - Three hems instead of five, and no leather tabs on the cape, as the brief rules.
@@ -41,9 +42,8 @@ A plump twisted rope with a full knot and two hanging ends, sleeves pushed up in
 - Skin in 61 results. Nearly all are at the edge of the wraps on the bare hands. Three are at the head: 7 mm while chopping, 5 mm in the twist pose and 12 mm in the head turn pose. None at the legs.
 - 72 results report small parts that change size, at the hanging rope and the patch with its stitches, which bend with the skirt.
 
-Looked at on both bodies: standing, walk, run from four sides, casting. Walk, run and casting were looked at without cast shadow and from the side. Crouch and high step were looked at from the front. Kneel was not looked at again after the last change.
+Looked at on both bodies: standing, walk, run from four sides, casting. Walk, run and casting were looked at without cast shadow and from the side. Crouch, kneel and high step were looked at from the front.
 
 ## Known faults
-- Run, man, .2 s: a small dark wedge of the under-robe shows below the patch.
 - Kneel and high step: the patch turns out of sight as the cloth folds between the legs. The start of the hanging rope ends lifts off the hip.
 - Colors are placeholders.

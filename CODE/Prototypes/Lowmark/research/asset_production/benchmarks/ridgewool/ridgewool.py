@@ -87,7 +87,7 @@ def skirt(b):
     return Robe(r, Z(b, 1.0, 1.05), .16, F=((52, 15, .7), (96, 17, 1.), (140, 15, .8)), G=((70, 9, 1.), (106, 9, 1.), (146, 9, 1.)), f=(1., .97)[b.k], deep=.060, pinch=.014)
 
 def legs(b):
-    it = new(b, 'Bell Skirt', 'legs'); trousers(it, low=-.002, ramp=SHOE); C = skirt(b); f = C.f; HP = {'Hips': 1}; belt, bb = Z(b, 1.048, 1.096), Z(b, .996, 1.046); top = Z(b, 1.010, 1.060); bd = robe_bind(b, bb - .03, b.J['LeftUpLeg'].z - .20, front=(-.04, .26), back=(-.02, .23), side=(.24, .20, .30))
+    it = new(b, 'Bell Skirt', 'legs'); trousers(it, low=-.002, ramp=SHOE); C = skirt(b); f = C.f; HP = {'Hips': 1}; belt, bb = Z(b, 1.048, 1.096), Z(b, .996, 1.046); top = Z(b, 1.010, 1.060); bd = robe_bind(b, bb - .03, b.J['LeftUpLeg'].z - .20, front=(-.04, .26), back=(-.02, .23), side=(.24, .20, .30), low=(-.03, .22))
     out = lambda o, g=.003: (lambda z: g + (o - g) * soft((top - .02 - z) / .16)); U_, O_ = out(-.034, -.002), out(.004); lay = lambda o: (lambda p: bd(Vector((p.x, p.y, 0)) * (1 + o * soft((.01 - p.y) / .06) / max(.05, math.hypot(p.x, p.y))) + U * p.z)); k = dict(role='wrap', smooth=68, rim='', edges='', both=False)
     # the bell: one cloth from the left front edge round the back to the wide right front, which crosses over and is cut away to a corner
     ex = line((.18, -.112), (.26, -.112), (Z(b, .40, .41), -.108), (Z(b, .47, .48), -.070), (Z(b, .69, .71), .080), (Z(b, .74, .76), .074), (top, .040)); hm = curve((0, .205), (30, .225), (80, .262), (130, .250), (180, .232)); q0 = lambda t: C.at(.016 * f, mix(top, .205, t)); q1 = lambda t: (lambda z: C.at(ex(z) * f, z) + (0 if ex(z) < 0 else 360))(mix(top, .262, t)); an = lambda s: mix(8, 340, s)
