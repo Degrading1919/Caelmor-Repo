@@ -58,11 +58,11 @@ def rolled(it, S, a0, a1, t0, t1, roll='b', r=.0085, m=(14, 7), sit=.35, off=0.,
         cord(it, q, r, k.get('ramp'), k.get('bind', 'skin'), k.get('name', 'plate'), n=rn, loop=closed, both=k.get('both', True) , role=k.get('role', 'metal'), tone=.10)
 
 class Cap:
-    """A round shoulder cap: part of an egg shape, cut by one smooth round edge. c: middle, pole: where it bulges out, size: (along the pole, outward, front to back), reach: how far it comes down (degrees) toward (outside, front and back, neck)."""
-    def __init__(s, c, pole, size, reach): s.c, s.p, s.z, s.g = c, pole.normalized(), size, reach; s.o = Vector((s.p.z, 0, -s.p.x))
+    """A round shoulder cap: part of an egg shape, cut by one smooth round edge. c: middle, pole: where it bulges out, size: (along the pole, outward, front to back), reach: how far it comes down (degrees) toward (outside, front and back, neck). flare: how far the edge turns out."""
+    def __init__(s, c, pole, size, reach, flare=0.): s.flare = flare; s.c, s.p, s.z, s.g = c, pole.normalized(), size, reach; s.o = Vector((s.p.z, 0, -s.p.x))
     def edge(s, q): c = math.cos(q); o, f, n = s.g; return f + (o - f) * max(0, c) ** 2 + (n - f) * max(0, -c) ** 2
     def __call__(s, q, k, o=0.):
-        t = math.radians(s.edge(q)) * k; a, b, y = s.z; return s.c + s.p * (a + o) * math.cos(t) + (s.o * (b + o) * math.cos(q) + Vector((0, 1, 0)) * (y + o) * math.sin(q)) * math.sin(t)
+        t = math.radians(s.edge(q)) * k; a, b, y = s.z; o += s.flare * max(0, (k - .7) / .3) ** 2; return s.c + s.p * (a + o) * math.cos(t) + (s.o * (b + o) * math.cos(q) + Vector((0, 1, 0)) * (y + o) * math.sin(q)) * math.sin(t)
     def build(s, it, bind, r=.0095, n=22, rows=(.22, .44, .64, .82, 1.), name='cap', th=.006, ramp=None):
         from hide import cord
         out = lambda p: p - s.c; at = lambda i: math.tau * i / n; v = [s(0, 0)] + [s(at(i), k) for k in rows for i in range(n)]; f = [[0, 1 + i, 1 + (i + 1) % n] for i in range(n)]; ring = lambda j, i: 1 + j * n + i % n

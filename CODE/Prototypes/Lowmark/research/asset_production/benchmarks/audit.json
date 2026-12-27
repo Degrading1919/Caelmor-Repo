@@ -600,14 +600,14 @@
   "family": "copper",
   "tris": 5856,
   "budget": 9000,
-  "gpu_verts": 4005,
+  "gpu_verts": 4031,
   "zones": 2,
   "draw_calls": 1,
   "open_edges": 0,
   "sliver_tris": 0,
   "size": [
    0.707,
-   0.346,
+   0.355,
    0.531
   ],
   "min": [
@@ -617,14 +617,14 @@
   ],
   "max": [
    0.354,
-   0.173,
+   0.182,
    1.479
   ],
   "anchors": {},
   "set": "copper_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 273104
+  "glb_bytes": 274560
  },
  "copper_torso_male": {
   "id": "copper_torso_male",
@@ -633,7 +633,7 @@
   "family": "copper",
   "tris": 5862,
   "budget": 9000,
-  "gpu_verts": 3991,
+  "gpu_verts": 4018,
   "zones": 2,
   "draw_calls": 1,
   "open_edges": 0,
@@ -657,7 +657,7 @@
   "set": "copper_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 272536
+  "glb_bytes": 273936
  },
  "echohewn_feet_female": {
   "id": "echohewn_feet_female",
@@ -1060,66 +1060,66 @@
   "name": "Homespun Arm Wraps",
   "category": "hands",
   "family": "steel",
-  "tris": 3120,
+  "tris": 3546,
   "budget": 9000,
-  "gpu_verts": 2688,
+  "gpu_verts": 2973,
   "zones": 1,
   "draw_calls": 1,
   "open_edges": 0,
   "sliver_tris": 0,
   "size": [
-   0.787,
-   0.166,
-   0.257
+   0.793,
+   0.203,
+   0.351
   ],
   "min": [
-   -0.394,
-   -0.065,
-   0.845
+   -0.398,
+   -0.1,
+   0.745
   ],
   "max": [
-   0.394,
-   0.101,
-   1.102
+   0.395,
+   0.103,
+   1.096
   ],
   "anchors": {},
   "set": "homespun_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 182376
+  "glb_bytes": 201060
  },
  "homespun_hands_male": {
   "id": "homespun_hands_male",
   "name": "Homespun Arm Wraps",
   "category": "hands",
   "family": "steel",
-  "tris": 3120,
+  "tris": 3548,
   "budget": 9000,
-  "gpu_verts": 2689,
+  "gpu_verts": 2936,
   "zones": 1,
   "draw_calls": 1,
   "open_edges": 0,
   "sliver_tris": 0,
   "size": [
    0.894,
-   0.196,
-   0.283
+   0.208,
+   0.376
   ],
   "min": [
    -0.447,
-   -0.086,
-   0.83
+   -0.096,
+   0.731
   ],
   "max": [
    0.447,
-   0.11,
-   1.113
+   0.112,
+   1.106
   ],
   "anchors": {},
   "set": "homespun_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 182608
+  "glb_bytes": 199180
  },
  "homespun_head_female": {
   "id": "homespun_head_female",
@@ -1192,115 +1192,115 @@
   "name": "Homespun Robe Skirt",
   "category": "legs",
   "family": "steel",
-  "tris": 7340,
+  "tris": 7444,
   "budget": 9000,
-  "gpu_verts": 6180,
+  "gpu_verts": 6251,
   "zones": 2,
   "draw_calls": 1,
   "open_edges": 0,
   "sliver_tris": 0,
   "size": [
-   0.571,
-   0.451,
+   0.589,
+   0.46,
    0.95
   ],
   "min": [
-   -0.285,
-   -0.179,
+   -0.297,
+   -0.18,
    0.154
   ],
   "max": [
-   0.286,
-   0.272,
+   0.292,
+   0.28,
    1.105
   ],
   "anchors": {},
   "set": "homespun_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 403416
+  "glb_bytes": 408016
  },
  "homespun_legs_male": {
   "id": "homespun_legs_male",
   "name": "Homespun Robe Skirt",
   "category": "legs",
   "family": "steel",
-  "tris": 7567,
+  "tris": 7671,
   "budget": 9000,
-  "gpu_verts": 6407,
+  "gpu_verts": 6480,
   "zones": 2,
   "draw_calls": 1,
   "open_edges": 0,
-  "sliver_tris": 0,
+  "sliver_tris": 1,
   "size": [
-   0.583,
-   0.473,
+   0.601,
+   0.483,
    0.902
   ],
   "min": [
-   -0.291,
-   -0.19,
+   -0.303,
+   -0.191,
    0.155
   ],
   "max": [
-   0.293,
-   0.284,
+   0.298,
+   0.292,
    1.057
   ],
   "anchors": {},
   "set": "homespun_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 417784
+  "glb_bytes": 422440
  },
  "homespun_torso_female": {
   "id": "homespun_torso_female",
   "name": "Homespun Tunic",
   "category": "torso",
   "family": "steel",
-  "tris": 4076,
+  "tris": 4148,
   "budget": 9000,
-  "gpu_verts": 3006,
+  "gpu_verts": 2766,
   "zones": 1,
   "draw_calls": 1,
   "open_edges": 0,
   "sliver_tris": 0,
   "size": [
    0.71,
-   0.309,
+   0.313,
    0.525
   ],
   "min": [
    -0.355,
-   -0.152,
+   -0.157,
    0.947
   ],
   "max": [
    0.355,
-   0.158,
+   0.156,
    1.472
   ],
   "anchors": {},
   "set": "homespun_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 205856
+  "glb_bytes": 192964
  },
  "homespun_torso_male": {
   "id": "homespun_torso_male",
   "name": "Homespun Tunic",
   "category": "torso",
   "family": "steel",
-  "tris": 4058,
+  "tris": 4130,
   "budget": 9000,
-  "gpu_verts": 3027,
+  "gpu_verts": 2760,
   "zones": 1,
   "draw_calls": 1,
   "open_edges": 0,
   "sliver_tris": 0,
   "size": [
    0.851,
-   0.373,
+   0.378,
    0.612
   ],
   "min": [
@@ -1310,14 +1310,14 @@
   ],
   "max": [
    0.426,
-   0.212,
+   0.216,
    1.525
   ],
   "anchors": {},
   "set": "homespun_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 207160
+  "glb_bytes": 192756
  },
  "iron_feet_female": {
   "id": "iron_feet_female",

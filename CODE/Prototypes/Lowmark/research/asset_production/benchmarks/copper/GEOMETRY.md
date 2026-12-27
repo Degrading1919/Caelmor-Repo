@@ -1,6 +1,6 @@
 # Copper: geometry
 
-27 December 2026. Second version, after review round 1, untextured, both bodies. Not in the game.
+27 December 2026. Third version, after review round 2, untextured, both bodies. Not in the game.
 
 Brief: `../briefs/plate/01_COPPER.md`. Build: `copper.py`, with the round helpers in `../tools/dish.py`. Pictures: `copper_geometry.jpg`.
 
@@ -11,11 +11,11 @@ A few plump, hammered domes tied over a leather jerkin. Every outline bulges, no
 | Piece | Triangles | GPU vertices |
 |---|---|---|
 | head | 1,514 / 1,514 | 1,188 / 1,196 |
-| torso | 5,862 / 5,856 | 3,991 / 4,005 |
+| torso | 5,862 / 5,856 | 4,018 / 4,031 |
 | hands | 2,948 / 2,946 | 2,284 / 2,315 |
 | legs | 5,912 / 5,912 | 4,313 / 4,311 |
 | feet | 1,830 / 1,830 | 1,514 / 1,492 |
-| **Set** | 18,066 / 18,058 | 13,290 / 13,319 |
+| **Set** | 18,066 / 18,058 | 13,317 / 13,345 |
 
 ## Changed after round 1
 - Shoulder caps: one egg-shaped dome cut by a single smooth edge with a full roll, over two separate rolled rings.
@@ -23,9 +23,13 @@ A few plump, hammered domes tied over a leather jerkin. Every outline bulges, no
 - Full round rolls on caps, rings, petals, tail plate, forearms, shins and back plate.
 - The straps of the disc are gone, as on the sheet. The shin lacing sits in front.
 
+## Changed after round 2
+- Shoulder caps: a flatter, broader dome that reaches further down the arm. The rim flares out and is its widest point.
+- The shirt stays inside the collar and the jerkin closes over the shoulder, so no dark pieces show between collar and cap.
+
 ## Movement test
 `lab_suite.mjs test`, 45 movements and poses on each body, 90 results.
-- Skin: 6 results at the neck. Four are 1 point of 2 to 3 mm. The other two are in casting at 3.84 s, 7 points up to 13 mm under the collar; from behind at close range no skin shows there.
+- Skin: 10 results at the neck. Eight are 1 point of 2 to 4 mm. The other two are in casting at 3.84 s, 6 points up to 13 mm under the collar; from behind at close range no skin shows there.
 - Shape change in plates: only the upper hip petals, in 26 results, because they follow the thigh and the hips together. They shorten to 0.86 in the run and to about 0.76 in the crouch and high step.
 
 Looked at on both bodies: standing, walk, run, bow, overhead, casting, block, chop, one- and two-handed swing, kneel, crouch, head down.

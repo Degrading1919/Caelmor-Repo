@@ -22,8 +22,8 @@ def torso(b):
     hem, top = Z(b, 1.030, 1.076), Z(b, 1.462, 1.400); zw, zc = Z(b, 1.10, 1.135), Z(b, 1.265, 1.246); W = lambda v: (lambda w: {'Spine1': 1 - w, 'Spine2': w} if 0 < w < 1 else CH if w else WB)(soft((v.z - zw + .03) / .09))
     # leather jerkin, front over back at the sides
     k = dict(rim='', bevel='rb', edges='rb', lip=.02, th=.006, bind=W, center=True, name='jerkin', smooth=60, **LE); R = (.12, .24, .36, .47, .60, .74, .88)
-    plate(it, H, 180, lambda t: 180 - curve((0, 74), (.18, 66), (.34, 68), (.46, 92), (1, 96))(t), top - .010, hem, cols=SP(7), rows=R, off=lambda s, t: .0045 + .002 * (t > .9), **k)
-    plate(it, H, 0, curve((0, 70), (.18, 60), (.34, 63), (.46, 96), (1, 98)), curve((0, top - .050 * f), (.5, top - .018), (1, top)), hem, cols=SP(7), rows=R, off=lambda s, t: .008 + .0015 * (t > .9), **k)
+    plate(it, H, 180, lambda t: 180 - curve((0, 91), (.07, 84), (.18, 68), (.34, 68), (.46, 92), (1, 96))(t), top - .010, hem, cols=SP(7), rows=R, off=lambda s, t: .0045 + .002 * (t > .9), **k)
+    plate(it, H, 0, curve((0, 92), (.07, 82), (.18, 62), (.34, 63), (.46, 96), (1, 98)), curve((0, top - .050 * f), (.5, top - .018), (1, top)), hem, cols=SP(7), rows=R, off=lambda s, t: .008 + .0015 * (t > .9), **k)
     # front seam with its lacing, between the disc and the belt
     zs = Z(b, 1.108, 1.122); r = .115 * Z(b, 1, .84); cross(it, H, 0, zs, W, lift=.0095, ramp=RAW, both=False, w=.016, l=.017 * f * f)
     for s in (0,): P = [H(0, z, .0085) for z in (zc - r + .01, zs, hem + .03)]; slat(it, P, [-Y_] * 3, .0028, .0024, W, 'seam', both=False, role='wrap', ramp=('#0e0806', '#1a0f09', '#26170e', '#3a2416'), smooth=60)
@@ -33,7 +33,12 @@ def torso(b):
     lo = Z(b, 1.112, 1.150); rolled(it, H, 180, lambda t: 180 - curve((0, 30), (.10, 48), (.26, 58), (.5, 50), (.8, 47), (.93, 40), (1, 26))(t), lambda s: top - .012 - .010 * s * s + wob(s), lambda s: lo + .010 * s ** 3 + wob(s, 2), 'trb', .0085, (8, 10), cols=(.2, .4, .6, .8), rows=(.12, .26, .42, .58, .74, .88), off=lambda s, t: .0095 + .008 * math.sin(math.pi * clamp(t)) * (1 - s * s), bind=CH, center=True, name='back_plate', lip=.012, edges='rb', **RO)
     collar(it, b, f); shoulders(it, b, f)
     it.clear(A.covers(b, 'torso'), only=('shirt',)); under(it, 'shirt', H, hem - .09, hem - .012, lambda a, z: False, share=.72, wide=2., bind=HP); under(it, 'shirt', H, hem - .012, hem + .035, lambda a, z: False, share=.80, wide=2.)
-    under(it, 'shirt', H, hem + .035, Z(b, 1.45, 1.385), lambda a, z: hem + .06 < z < Z(b, 1.43, 1.37) and (a < 45 or a > 140), bind=W, share=.90); slim(it, b, 'shirt'); return it
+    under(it, 'shirt', H, hem + .035, Z(b, 1.45, 1.385), lambda a, z: hem + .06 < z < Z(b, 1.43, 1.37) and (a < 45 or a > 140), bind=W, share=.90); slim(it, b, 'shirt')
+    N = Hull([(1.40, .116, .090, .136, 2.1), (1.525, .098, .084, .120, 2.1)] if b.k == 0 else [(1.34, .102, .085, .108, 2.1), (1.46, .087, .079, .092, 2.1)]); under(it, 'shirt', N, top - .045 * f, 2., lambda a, z: False, share=.80, wide=1.45, reach=.2)      # the shirt stays inside the collar
+    for p in [q for q in it.parts if q['name'] == 'shirt']:       # what shows between collar, jerkin and cap belongs to the jerkin
+        up = lambda q: sum(p['v'][x].z for x in q) / len(q) > top - .060 * f; a = [i for i, q in enumerate(p['f']) if up(q)]; c = [i for i in range(len(p['f'])) if i not in set(a)]
+        it.parts.append({**p, 'v': [v.copy() for v in p['v']], 'f': [p['f'][i] for i in a], 'tone': [p['tone'][i] - .02 for i in a], 'ramp': HIDE, 'name': 'jerkin'}); p['tone'] = [p['tone'][i] for i in c]; p['f'] = [p['f'][i] for i in c]
+    return it
 
 def collar(it, b, f):
     if b.k == 0: r = [(1.42, .112, .088, .134, 2.1), (1.475, .101, .082, .124, 2.1), (1.525, .098, .084, .120, 2.1)]
@@ -47,7 +52,7 @@ def shoulders(it, b, f):
     S2 = Dome([q(.24, r0 * .96), q(.42, r0 * 1.0), q(.60, r0 * .98)], (.082 * g, .083 * g, .080 * g), (.085 * g, .085 * g, .082 * g), (0, .5, 1), y)
     # two separate rolled rings under one round cap
     for t0, t1, a, rr in ((.46, 1.0, .93, .0085), (.02, .52, .96, .0090)): o_ = .001 if t1 == 1.0 else .009; rolled(it, S2, -a, a, t0, lambda s, t1=t1: t1 + .02 * math.sin(math.pi * s), 'b', rr, (12, 4), cols=SP(8), rows=(.35, .7), off=lambda s, t, o_=o_: o_ + .004 * math.sin(math.pi * clamp(t)), edges='lr', bevel='lr', bind=B, name='shoulder_band', inside=True, th=.006, lip=.01, smooth=60)
-    Cap(Vector((h.x + .016 * f, y, h.z + (-.004, -.006)[b.k])), Vector((.46, 0, .89)), (.100 * g, .124 * g, .106 * g), (93, 98, 67)).build(it, B, .0118 * g)
+    Cap(Vector((h.x + .022 * f, y, h.z + (-.002, -.004)[b.k])), Vector((.54, 0, .84)), (.094 * g, .131 * g, .108 * g), (84, 87, 62), .007).build(it, B, .0118 * g)
 
 def hands(b):
     it = new(b, 'Gauntlets', 'hands'); glove(it, b, HIDE); J, e = b.J['LeftForeArm'], b.E['LeftForeArm']; d = (e - J).normalized(); L = (e - J).length; B = {'LeftForeArm': 1}; f = (1., .9)[b.k]

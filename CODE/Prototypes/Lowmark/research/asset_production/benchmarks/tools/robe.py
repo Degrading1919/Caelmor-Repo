@@ -1,0 +1,53 @@
+# Long robe skirts: one shared cloth surface for all layers, weights that let the layers move alike, frayed hems, and twisted rope. Works together with plate.py and hide.py.
+import math
+from mathutils import Vector
+from plate import Hull, plate, curve, line, soft, clamp, mix
+from hide import cord
+
+class Robe:
+    """A skirt surface: a hull with folds that grow toward the hem (F) and gathers that die out below the belt (G). F and G hold (angle, half width, strength), the same on both sides. a may run past 360."""
+    def __init__(s, rows, top, hem, F=(), G=(), f=1., deep=.040, pinch=.010): s.H = Hull(rows); s.top, s.hem, s.F, s.G, s.f, s.deep, s.pinch = top, hem, F, G, f, deep, pinch
+    def wave(s, a, z):
+        q = abs((a + 180) % 360 - 180); t = clamp((s.top - z) / (s.top - s.hem), 0, 1.1); g = soft(t / .06) * (1 - soft((t - .12) / .40)); b = lambda L: sum(k * math.exp(-((q - c) / w) ** 2) for c, w, k in L)
+        return s.f * (s.deep * t ** 1.7 * b(s.F) + s.pinch * g * b(s.G))
+    def __call__(s, a, z, o=0.): return s.H(a, z, o + s.wave(a, z))
+    def at(s, x, z, back=False):
+        """Angle where the front (or back) of the surface is x metres to the left of the middle; x may be negative."""
+        lo, hi = 0., 85.; q = abs(x); g = lambda m: abs(s(180 - m if back else m, z).x)
+        for _ in range(24):
+            m = (lo + hi) / 2
+            if g(m) < q: lo = m
+            else: hi = m
+        r = 180 - lo if back else lo; return r if x >= 0 else 360 - r
+
+def robe_bind(b, zt, zb, knee=.85, front=(.045, .115), back=(.010, .15)):
+    """Skirt cloth hangs from the hips. The middle is carried by both legs together, the sides go with their own leg. The bend at the knee is long and soft, so the layers fold without crossing."""
+    kz = b.J['LeftLeg'].z
+    def w(p):
+        a = .92 * soft((zt - p.z) / (zt - zb)); r = soft((p.y + .03) / .06); lo = soft((zt - .35 - p.z) / .35); s = soft((abs(p.x) - mix(front[0] + .040 * lo, back[0], r)) / mix(front[1], back[1], r)); s = .5 + .5 * math.copysign(s, p.x); g = knee * soft((kz + .16 - p.z) / .42)
+        return {k: v for k, v in {'Hips': 1 - a, 'LeftUpLeg': a * s * (1 - g), 'LeftLeg': a * s * g, 'RightUpLeg': a * (1 - s) * (1 - g), 'RightLeg': a * (1 - s) * g}.items() if v > 1e-4}
+    return w
+
+def fray(hem, n, seed=1, wavy=.006, nick=.018, every=3):
+    """A worn cloth edge over n columns: hem(s) with small uneven waves and a torn nick now and then. Returns (columns, edge)."""
+    r = lambda i, q: (math.sin(i * 12.9898 + (q + seed) * 78.233) * 43758.5453) % 1; S = [i / n for i in range(n + 1)]; S = [s + (r(i, 1) - .5) * .55 / n if 0 < i < n else s for i, s in enumerate(S)]
+    e = line(*[(s, wavy * (r(i, 2) * 2 - 1) + (nick * (.6 + .4 * r(i, 3)) if i % every == seed % every and 0 < i < n else 0)) for i, s in enumerate(S)]); return tuple(S[1:-1]), (lambda s: hem(s) + e(s))
+
+def rope(it, P, r, ramp, bind, name='rope', loop=False, both=False, twist=5.2, strands=3, n=6, tone=.04, **k):
+    """A twisted rope along points: its cross-section has strands that wind round it. twist: length of one full turn in rope radii."""
+    L = [0.]; Q = P + [P[0]] if loop else P
+    for p, q in zip(Q, Q[1:]): L.append(L[-1] + (q - p).length)
+    cu = [curve(*[(l, p[i]) for l, p in zip(L, Q)]) for i in range(3)]; step = r * twist / 6; m = max(4, round(L[-1] / step)); turns = L[-1] / (r * twist * 2); turns = max(1, round(turns * strands)) / strands if loop else turns
+    C = [Vector([c(L[-1] * i / (m if loop else m - 1)) for c in cu]) for i in range(m)]; v = []; f = []; t = []; x = None; X = []
+    for i, p in enumerate(C):
+        d = (C[(i + 1) % m] - C[i - 1]) if loop else C[min(m - 1, i + 1)] - C[max(0, i - 1)]; d.normalize(); x = x or d.orthogonal(); x = (x - d * x.dot(d)).normalized(); X.append((d, x.copy()))
+    w = 0.
+    if loop:            # close the frame without a jump
+        d, x = X[-1]; d0, x0 = X[0]; y = (x - d0 * x.dot(d0)).normalized(); w = math.atan2(y.cross(x0).dot(d0), y.dot(x0))
+    for i, p in enumerate(C):
+        d, x = X[i]; y = d.cross(x); ph = math.tau * turns * i / (m if loop else m - 1) + w * i / m
+        for j in range(n): a = math.tau * j / n; q = r * (.86 + .20 * math.cos(strands * a)); v.append(p + (x * math.cos(a + ph) + y * math.sin(a + ph)) * q)
+    for i in range(m if loop else m - 1):
+        for j in range(n): f.append([i * n + j, i * n + (j + 1) % n, (i + 1) % m * n + (j + 1) % n, (i + 1) % m * n + j]); t.append(tone + (.10 if j % 2 else -.04))
+    if not loop: f += [list(range(n))[::-1], list(range((m - 1) * n, m * n))]; t += [tone] * 2
+    near = lambda p: min(C, key=lambda q: (q - p).length); return it.put(v, f, 'wrap', bind, lambda p: p - near(p), both, ramp=ramp, name=name, smooth=70, closed=False, tone=t, **k)
