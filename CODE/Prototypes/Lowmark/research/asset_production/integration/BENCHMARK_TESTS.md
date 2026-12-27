@@ -57,6 +57,31 @@ female). The male's mail no longer breaks through the backplate at the armhole i
 dented. Mail on top of the shoulder reads as mail. The comparison sheets were remade from this commit. Speed was not measured again: same triangles, about 2 percent
 more GPU vertices.
 
+## Echohewn Mantle, final paint (8054980)
+
+Passes the full movement run on both bodies: nothing stretches, skin only at the hands, crossings 807 points on the male and 719 on the female. In idle, walk, run and casting nothing
+shows beyond the reviewer's accepted list. Comparison sheets made from this commit.
+
+- **Shimmer at the game's camera** (same method and scale as Serpent below, male / female; Steel is 67360e5):
+
+| Camera | Movement | Echohewn painted | Echohewn plain | Steel painted |
+|---|---|---|---|---|
+| Default, 7.5 m | slow turn | 1.54 / 1.53 | .64 / .66 | 1.20 / 1.15 |
+| Default, 7.5 m | walk | 2.14 / 2.07 | 1.11 / 1.08 | 2.17 / 2.14 |
+| Default, 7.5 m | run | 2.46 / 2.46 | 1.51 / 1.49 | 2.34 / 2.36 |
+| Close, 3.6 m | walk | 1.89 / 1.90 | 1.02 / 1.04 | 2.02 / 2.08 |
+| Far, 12 m | walk | 1.54 / 1.49 | .81 / .78 | 1.51 / 1.46 |
+
+  About the same as Steel when moving, somewhat higher in a slow turn.
+- **Speed**, male, milliseconds a frame. Little else was running; none of 104 rounds was disturbed:
+
+| Graphics chip | Characters | Pieces, untextured | Pieces, painted | One merged mesh, painted |
+|---|---|---|---|---|
+| RTX 5070 | 25 / 50 / 100 | 6.9 / 12.5 / 21.3 | 7.2 / 12.2 / 21.6 | 4.5 / 9.1 / 16.2 |
+| Radeon 780M | 25 / 50 / 100 | 7.3 / 12.5 / 26.1 | 8.3 / 12.8 / 26.0 | 6.0 / 11.5 / 21.7 |
+
+  Paint costs at most 1 ms. Merging the pieces saves more than any cut in triangles would.
+
 ## Echohewn Mantle, the woman's torso with solid horns (c8546de), untextured
 
 Passes. Full movement run on the female: nothing stretches, skin only at the hands, crossings 714 points (749 before). The horns keep their length and no longer sink into the mantle at the start
