@@ -51,3 +51,11 @@
 - The hood is a little rounder from the side, and each horn is held by two leather loops.
 
 **Not tested:** live game lighting, and speed with paint.
+
+## Weight fixes, first try (a77bf30, checked unpainted)
+
+- **Back tail while casting: passes on both bodies.** The cream edge stays whole on the man, and only a tiny nick is left on the woman. The run and walk from behind are as good as before.
+- **Woman's mantle in the walk: passes.** The front is smooth and the hem no longer kinks.
+- **Woman's horns: not yet.** To keep the tips off the slots, the horns now follow the shoulder less. As a result, the lower third of her left horn sinks into the mantle from about 0.15 to 0.6 s of the cast, and the horns shrink by up to 15% in some movements. Horn is hard and should not change size, and this is the start of the mage's main action.
+
+**Recommendation:** keep the smoothed mantle, put the horns back fully on the shoulder, and solve the overlap in paint by moving the woman's slots slightly toward the center.
