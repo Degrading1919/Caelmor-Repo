@@ -972,3 +972,23 @@ Small, for the next time the torso is opened: the stone narrows downward and has
 - **Homespun and Goat leather, torso:** no loose flap under the raised arm in chopping, and standing and running look right. The ragged edges at the woman's side remain open on Goat leather.
 
 All four still pass.
+
+## Ashsteel, round 1 (dd75313)
+
+Both bodies next to the sheet and the man beside Steel, untextured, standing and in 20 views in movement. **A strong first version. The upper body is recognizable at once; the lower body does not reach that level yet. Four points.**
+
+![Ashsteel, round 1](ashsteel_1.jpg)
+
+**What works:** the towers. They stay clear of the helmet in casting at 0.8, 1.2, 2.4 and 4.4 s, two-handed slash, block, chop, bow and overhead, on both bodies. The jutting brow, the open standing collar, the six-sided forearms and buckle and the single seam are right too.
+
+1. **Knees and top of the shins.** The knee is a small, separate lump that looks like a stone lying on the leg, and it tilts away from the shin when standing. Make it a large, upright wedge with a clear ridge line above and below its flat front, wide enough to cover the knee, and let it overlap the collar plate on the shin. The shin's top edge stands far off the leg at the outside and back, so one looks into an empty tube; bring it closer.
+2. **Front of the skirt.** The strips narrow like leaves, and the middle plate folds around the thighs, so its seam bends when standing with the legs together. That looks like pleated cloth, against "nothing curves". Give the strips straight parallel sides and square or six-sided ends, and make the middle plate one stiff, flat plate that follows the hips more than the thighs. The sides and back are better.
+3. **Boots.** The toes are round and soft, like shoes with straps. Make a wedge toe of a few flat planes, lifted slightly, on a square sole.
+4. **Clean planes.** On the upper chest, at its sides and around the helmet's crown the shading runs softly from one plane into the next, more on the woman, so the surface looks dented. Give each plane its own hard edge, as on towers and forearms.
+
+**The modeling thread's questions:**
+- *Casting at 1.2 s:* acceptable. The corners show as small points beside the seam for a moment and cannot be seen at game distance.
+- *Outline against Steel:* far enough. The towers and the brow separate them at once, from the front and from behind.
+- *Knees:* blunter is right, but see point 1.
+
+The higher towers are fine. In the kneel the thigh stands bare, and the dark nick on the rear plate at 0.5 s in the run is small; both can stay. At 11,200 triangles there is ample room.
