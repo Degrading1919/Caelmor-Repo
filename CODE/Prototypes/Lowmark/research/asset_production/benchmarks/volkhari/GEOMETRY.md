@@ -1,6 +1,6 @@
 # Volkhari flameward: geometry
 
-27 December 2026. Third version after review round 2, untextured, both bodies. Waiting for round 3. Not in the game.
+27 December 2026. Third version after review round 2, untextured, both bodies. Passed the independent review. Not in the game.
 
 Brief: `../briefs/ranged/09_VOLKHARI_FLAMEWARD.md`. Build: `volkhari.py`. Pictures: `volkhari_geometry.jpg`.
 
@@ -32,6 +32,7 @@ One long supple band the eye can follow from the left shoulder across the chest 
 
 ## Known faults
 - Chop at 0.8 s: a narrow strip of open air is left between band and cape near the neck, mostly on the woman.
+- Seen by the reviewer: casting at 1.2 s, woman, a corner of the scarf through the band at the neck; casting at 0.8 s, an uneven band edge at the left shoulder with a short dark slit on the woman.
 - Casting at 1.2 s from behind: a small uneven light corner at the left shoulder.
 - In the build pose only, man: a small gap beside the beads under the left arm. Not visible standing in the game pose.
 - Round 3 changes: band 19 mm thick, so its inner side no longer shows through; it lies closer to the back; the thin lower layer ends behind the shoulder.

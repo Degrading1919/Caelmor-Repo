@@ -532,9 +532,9 @@
   "name": "Ashsteel Column Leg Armor",
   "category": "legs",
   "family": "steel",
-  "tris": 3762,
+  "tris": 3790,
   "budget": 9000,
-  "gpu_verts": 5573,
+  "gpu_verts": 5539,
   "zones": 2,
   "draw_calls": 1,
   "open_edges": 0,
@@ -558,16 +558,16 @@
   "set": "ashsteel_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 347736
+  "glb_bytes": 346000
  },
  "ashsteel_legs_male": {
   "id": "ashsteel_legs_male",
   "name": "Ashsteel Column Leg Armor",
   "category": "legs",
   "family": "steel",
-  "tris": 3760,
+  "tris": 3788,
   "budget": 9000,
-  "gpu_verts": 5541,
+  "gpu_verts": 5513,
   "zones": 2,
   "draw_calls": 1,
   "open_edges": 0,
@@ -591,7 +591,7 @@
   "set": "ashsteel_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 346172
+  "glb_bytes": 344772
  },
  "ashsteel_torso_female": {
   "id": "ashsteel_torso_female",
@@ -2877,14 +2877,14 @@
   "family": "steel",
   "tris": 3596,
   "budget": 9000,
-  "gpu_verts": 3496,
+  "gpu_verts": 3494,
   "zones": 2,
   "draw_calls": 1,
   "open_edges": 0,
   "sliver_tris": 0,
   "size": [
    0.469,
-   0.415,
+   0.414,
    0.922
   ],
   "min": [
@@ -4618,6 +4618,336 @@
   "painted_later": [],
   "concept": "",
   "glb_bytes": 229600
+ },
+ "memorywarden_feet_female": {
+  "id": "memorywarden_feet_female",
+  "name": "Memorywarden Soft Boots",
+  "category": "feet",
+  "family": "steel",
+  "tris": 2622,
+  "budget": 9000,
+  "gpu_verts": 2042,
+  "zones": 1,
+  "draw_calls": 1,
+  "open_edges": 0,
+  "sliver_tris": 0,
+  "size": [
+   0.559,
+   0.298,
+   0.241
+  ],
+  "min": [
+   -0.279,
+   -0.156,
+   -0.002
+  ],
+  "max": [
+   0.279,
+   0.142,
+   0.239
+  ],
+  "anchors": {},
+  "set": "memorywarden_armour",
+  "painted_later": [],
+  "concept": "",
+  "glb_bytes": 143168
+ },
+ "memorywarden_feet_male": {
+  "id": "memorywarden_feet_male",
+  "name": "Memorywarden Soft Boots",
+  "category": "feet",
+  "family": "steel",
+  "tris": 2622,
+  "budget": 9000,
+  "gpu_verts": 2046,
+  "zones": 1,
+  "draw_calls": 1,
+  "open_edges": 0,
+  "sliver_tris": 2,
+  "size": [
+   0.558,
+   0.303,
+   0.246
+  ],
+  "min": [
+   -0.279,
+   -0.173,
+   -0.002
+  ],
+  "max": [
+   0.279,
+   0.13,
+   0.244
+  ],
+  "anchors": {},
+  "set": "memorywarden_armour",
+  "painted_later": [],
+  "concept": "",
+  "glb_bytes": 143628
+ },
+ "memorywarden_hands_female": {
+  "id": "memorywarden_hands_female",
+  "name": "Memorywarden Wraps",
+  "category": "hands",
+  "family": "steel",
+  "tris": 2528,
+  "budget": 9000,
+  "gpu_verts": 2072,
+  "zones": 1,
+  "draw_calls": 1,
+  "open_edges": 0,
+  "sliver_tris": 0,
+  "size": [
+   0.782,
+   0.16,
+   0.242
+  ],
+  "min": [
+   -0.391,
+   -0.063,
+   0.849
+  ],
+  "max": [
+   0.391,
+   0.098,
+   1.091
+  ],
+  "anchors": {},
+  "set": "memorywarden_armour",
+  "painted_later": [],
+  "concept": "",
+  "glb_bytes": 144280
+ },
+ "memorywarden_hands_male": {
+  "id": "memorywarden_hands_male",
+  "name": "Memorywarden Wraps",
+  "category": "hands",
+  "family": "steel",
+  "tris": 2528,
+  "budget": 9000,
+  "gpu_verts": 2068,
+  "zones": 1,
+  "draw_calls": 1,
+  "open_edges": 0,
+  "sliver_tris": 0,
+  "size": [
+   0.889,
+   0.19,
+   0.269
+  ],
+  "min": [
+   -0.445,
+   -0.084,
+   0.834
+  ],
+  "max": [
+   0.445,
+   0.107,
+   1.103
+  ],
+  "anchors": {},
+  "set": "memorywarden_armour",
+  "painted_later": [],
+  "concept": "",
+  "glb_bytes": 144292
+ },
+ "memorywarden_head_female": {
+  "id": "memorywarden_head_female",
+  "name": "Memorywarden Hood",
+  "category": "head",
+  "family": "steel",
+  "tris": 1183,
+  "budget": 9000,
+  "gpu_verts": 741,
+  "zones": 1,
+  "draw_calls": 1,
+  "open_edges": 0,
+  "sliver_tris": 0,
+  "size": [
+   0.314,
+   0.297,
+   0.292
+  ],
+  "min": [
+   -0.157,
+   -0.148,
+   1.411
+  ],
+  "max": [
+   0.157,
+   0.149,
+   1.703
+  ],
+  "anchors": {},
+  "set": "memorywarden_armour",
+  "painted_later": [],
+  "concept": "",
+  "glb_bytes": 35384
+ },
+ "memorywarden_head_male": {
+  "id": "memorywarden_head_male",
+  "name": "Memorywarden Hood",
+  "category": "head",
+  "family": "steel",
+  "tris": 1183,
+  "budget": 9000,
+  "gpu_verts": 741,
+  "zones": 1,
+  "draw_calls": 1,
+  "open_edges": 0,
+  "sliver_tris": 0,
+  "size": [
+   0.329,
+   0.321,
+   0.3
+  ],
+  "min": [
+   -0.164,
+   -0.133,
+   1.461
+  ],
+  "max": [
+   0.164,
+   0.189,
+   1.761
+  ],
+  "anchors": {},
+  "set": "memorywarden_armour",
+  "painted_later": [],
+  "concept": "",
+  "glb_bytes": 35376
+ },
+ "memorywarden_legs_female": {
+  "id": "memorywarden_legs_female",
+  "name": "Memorywarden Skirts",
+  "category": "legs",
+  "family": "steel",
+  "tris": 5920,
+  "budget": 9000,
+  "gpu_verts": 4765,
+  "zones": 2,
+  "draw_calls": 1,
+  "open_edges": 0,
+  "sliver_tris": 0,
+  "size": [
+   0.706,
+   0.586,
+   1.075
+  ],
+  "min": [
+   -0.353,
+   -0.271,
+   0.078
+  ],
+  "max": [
+   0.353,
+   0.315,
+   1.153
+  ],
+  "anchors": {},
+  "set": "memorywarden_armour",
+  "painted_later": [],
+  "concept": "",
+  "glb_bytes": 315776
+ },
+ "memorywarden_legs_male": {
+  "id": "memorywarden_legs_male",
+  "name": "Memorywarden Skirts",
+  "category": "legs",
+  "family": "steel",
+  "tris": 5920,
+  "budget": 9000,
+  "gpu_verts": 4762,
+  "zones": 2,
+  "draw_calls": 1,
+  "open_edges": 0,
+  "sliver_tris": 0,
+  "size": [
+   0.727,
+   0.61,
+   1.034
+  ],
+  "min": [
+   -0.364,
+   -0.283,
+   0.075
+  ],
+  "max": [
+   0.364,
+   0.327,
+   1.109
+  ],
+  "anchors": {},
+  "set": "memorywarden_armour",
+  "painted_later": [],
+  "concept": "",
+  "glb_bytes": 315788
+ },
+ "memorywarden_torso_female": {
+  "id": "memorywarden_torso_female",
+  "name": "Memorywarden Robe",
+  "category": "torso",
+  "family": "steel",
+  "tris": 5100,
+  "budget": 9000,
+  "gpu_verts": 3655,
+  "zones": 1,
+  "draw_calls": 1,
+  "open_edges": 0,
+  "sliver_tris": 0,
+  "size": [
+   0.765,
+   0.345,
+   0.526
+  ],
+  "min": [
+   -0.383,
+   -0.164,
+   0.947
+  ],
+  "max": [
+   0.383,
+   0.18,
+   1.474
+  ],
+  "anchors": {},
+  "set": "memorywarden_armour",
+  "painted_later": [],
+  "concept": "",
+  "glb_bytes": 248364
+ },
+ "memorywarden_torso_male": {
+  "id": "memorywarden_torso_male",
+  "name": "Memorywarden Robe",
+  "category": "torso",
+  "family": "steel",
+  "tris": 5098,
+  "budget": 9000,
+  "gpu_verts": 3660,
+  "zones": 1,
+  "draw_calls": 1,
+  "open_edges": 0,
+  "sliver_tris": 0,
+  "size": [
+   0.909,
+   0.401,
+   0.619
+  ],
+  "min": [
+   -0.454,
+   -0.158,
+   0.913
+  ],
+  "max": [
+   0.454,
+   0.243,
+   1.532
+  ],
+  "anchors": {},
+  "set": "memorywarden_armour",
+  "painted_later": [],
+  "concept": "",
+  "glb_bytes": 248868
  },
  "mirewrought_feet_female": {
   "id": "mirewrought_feet_female",

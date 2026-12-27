@@ -13,9 +13,9 @@ Hide hardened over embers: flat faces, straight edges and lower rims that curl o
 | head | 836 / 836 | 657 / 671 |
 | torso | 5,028 / 5,030 | 4,263 / 4,348 |
 | hands | 2,596 / 2,594 | 2,947 / 3,011 |
-| legs | 3,596 / 3,596 | 3,496 / 3,489 |
+| legs | 3,596 / 3,596 | 3,494 / 3,489 |
 | feet | 3,598 / 3,598 | 3,380 / 3,365 |
-| **Set** | 15,654 / 15,654 | 14,743 / 14,884 |
+| **Set** | 15,654 / 15,654 | 14,741 / 14,884 |
 
 ## How it is built
 - Plates are cut from flat faces (`flat`) and curl at the lower edge (`curl`); few columns and a low smoothing angle keep the facets.
@@ -39,7 +39,7 @@ Looked at on both bodies, with bare skin marked: standing from all sides, walk, 
 - Armhole rebuilt the way Fell Stag has it.
 
 ## Known faults
-- Front cloth: the change from one thigh to the other is spread over the whole width. In the run at 0.1 and 0.2 s the hem still has a step beside the raised thigh, and at 0.5 s the upper corner lies over the buckle.
+- Front cloth: at 0.2 s in the run the hem has a small step, and at 0.5 s the upper corner lies over the buckle. The man's cloth is as wide and even as the woman's now.
 - Casting at 4.4 s from behind, woman: a dark hole and a slit in the lower cape layer.
 - Chop at 0.8 s: ragged green cloth ends under the arm.
 - Colors are placeholders.

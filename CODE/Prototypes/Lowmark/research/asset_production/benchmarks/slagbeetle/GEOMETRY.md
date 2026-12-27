@@ -1,6 +1,6 @@
 # Slag beetle plate: geometry
 
-27 December 2026. Third version after review round 2, untextured, both bodies. Waiting for round 3. Not in the game.
+27 December 2026. Third version after review round 2, untextured, both bodies. Passed the independent review and the movement check. Not in the game.
 
 Brief: `../briefs/ranged/08_SLAG_BEETLE_PLATE.md`. Build: `slagbeetle.py`. Pictures: `slagbeetle_geometry.jpg`.
 
@@ -39,5 +39,7 @@ Looked at, with bare skin marked, not every version from every side: standing fr
 ## Known faults
 - Casting at 2.4 s: the side panel shows a straight dark edge on the chest, no torn points.
 - Raised knee in the run: the front tab turns up behind the belt with the thigh.
+- Casting at 2.4 s: small pale pieces at the armhole. Chop at 0.7 s: ragged cloth ends beside the shoulder.
+- For whoever paints it: keep the front tab the brown of the trousers, or fix the tab first, because the raised thigh hides half of it in the run.
 - Colors are placeholders.
 

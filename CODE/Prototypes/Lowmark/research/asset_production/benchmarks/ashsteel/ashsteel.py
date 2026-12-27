@@ -116,7 +116,12 @@ def legs(b):
         plate(it, F, lambda t: am - hw_(t), lambda t: am + hw_(t), top, e, cols=(.24, .76), rows=rows, off=lambda s, t: o + sag * .8 - .010 * (max(0., abs(2 * s - 1) - .68) / .32) - .026 * (1 - soft(t / .30)), bind=mid(k_), name=name, **{**PL, **HV, 'bevel': 'lrb', 'edges': 'lrb'}, lip=.03)
     z1, z2, z3, z4 = Z(b, (.950, .820, .690, .625), (.985, .850, .715, .645))
     strip(75, 113, bb + .01, z4, .004, .86); strip(150, 176, bb + .01, z3 + .02, -.012, .86, -.006)
-    strip(17, 45, bb + .01, z3 + .062, -.004, .86, .006); strip(41, 79, bb + .01, z3, .011, .86, .004); strip(109, 153, bb + .01, z3 - .022, .011, .86, -.004)
+    # the two inner plates meet in the middle below the short plate and form its point; each goes with its own thigh, so the gap opens only when a leg is raised
+    def own(v):
+        w = soft((bb + .01 - v.z) / .13); k_ = .78 + .22 * soft(abs(v.x) / .05); me, he = ('LeftUpLeg', 'RightUpLeg') if v.x > 0 else ('RightUpLeg', 'LeftUpLeg'); return {n_: q for n_, q in {me: w * k_, he: w * (1 - k_), 'Hips': 1 - w}.items() if q > 1e-4}
+    zi = Z(b, .722, .746)
+    plate(it, Flat(H, (0, 22, 46), (zi - .01, mix(zi, bb, .45), mix(zi, bb, .8), bb + .01)), lambda t: math.degrees((.0022 + Z(b, .021, .016) * soft((t - .25) / .75)) / H.w(mix(bb, zi, t))), lambda t: mix(38, 45, t), bb + .01, lambda s: zi + .085 * s, cols=(.25, .5, .75), rows=(.22, .48, .75), off=lambda s, t: .004 - .018 * (1 - soft(t / .30)), bind=own, name='inner_plate', **{**PL, **HV, 'bevel': 'lrb', 'edges': 'lrb'}, lip=.03)
+    strip(41, 79, bb + .01, z3, .011, .86, .004); strip(109, 153, bb + .01, z3 - .022, .011, .86, -.004)
     for a0, a1, z in ((24, 52, z1), (56, 96, z1 - .035), (100, 138, z1 - .010)): strip(a0, a1, bb + .014, z, .024, .86, name='hip_tab', rows=(.45,))
     # the long middle plates, in front and behind, each split by the seam
     for back in (0, 1):
