@@ -259,6 +259,10 @@ export function armIn(h, side) {
  let count = 0, mm = 0; const c = V(), F = new L.T.Triangle(); for (const i of A[side]) {const p = at(i); let w = 0; for (const t of tri) {const [a, b, d] = t.map(x => x.clone().sub(p)), x = a.length(), y = b.length(), z = d.length(); w += Math.atan2(a.dot(b.clone().cross(d)), x * y * z + a.dot(b) * z + b.dot(d) * x + d.dot(a) * y)} if (Math.abs(w) / (2 * Math.PI) < .5) continue; count++; let near = 9; for (const t of tri) near = Math.min(near, F.set(...t).closestPointToPoint(p, c).distanceTo(p)); mm = Math.max(mm, near * 1000)}
  return {n: count, mm: Math.round(mm), tris: tri.length, pts: A[side].length};
 }
+// Turn one bone about one of the trunk's own axes by `deg`: y positive swings the figure's right arm outward, x positive lowers a raised arm, z positive lifts the right shoulder.
+export function swing(h, bone, deg, axis = 'y') {
+ armSets(h); const b = h.userData.body.bones[bone], w = Q().setFromAxisAngle(AX[axis].clone().applyQuaternion(trunkQ(h)), (axis === 'x' ? 1 : -1) * deg * Math.PI / 180), p = b.parent.getWorldQuaternion(Q()); b.quaternion.copy(p.clone().invert().multiply(w).multiply(p).multiply(b.quaternion)); h.updateMatrixWorld(true);
+}
 // Swing the upper arm forward just enough to leave `margin` in front of the skin, spread over time so that nothing jumps.
 export function clearArm(h, from, side, margin, spread = .09, fps = 30) {
  armSets(h); const B = h.userData.body.bones, up = B['upperarm_' + side], n = Math.round(length(h, from) * fps), D = [...Array(n + 1)].map(V), time = f => Math.min(f / fps, length(h, from) - 1e-4), turn = r => {const a = r.length(); if (a < 1e-6) return; const w = Q().setFromAxisAngle(r.clone().divideScalar(a).applyQuaternion(trunkQ(h)), a), p = up.parent.getWorldQuaternion(Q()); up.quaternion.copy(p.clone().invert().multiply(w).multiply(p).multiply(up.quaternion)); h.updateMatrixWorld(true)};
