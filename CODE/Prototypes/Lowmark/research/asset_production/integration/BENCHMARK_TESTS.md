@@ -3,6 +3,21 @@
 Experimental, 26 December 2026. Covers section 8 of `benchmarks/BRIEF.md`, the speed half of section 5 and the
 matched views of section 9. Nothing here touches the live game. Fitting limits are in `BENCHMARK_LIMITS.md`.
 
+## Copper and Homespun, untextured, 07e34af (December 27)
+
+**Copper passes** on both bodies. Crossings: 295 man, 303 woman. Skin: 1 to 4 points at the man's head, none on the woman. The four thigh plates shrink to .76 at most.
+
+- Casting at 1.2 and 2.45 s: undersuit shows at the right shoulder, as on Steel and Iron. Waits for Collin's answer on Steel.
+- Chopping at .6 to .9 s: the leather opens at the side of the chest in a large ragged hole. Known, not fixed.
+
+**Homespun is held** for two spots, on both bodies. Crossings: 250 man, 272 woman. Skin only at the bare hands (at most 8 points) and the man's head. One small leg part changes size, .62 to 1.40.
+
+- Walk at .2 to .4 s: the under-robe breaks through the outer skirt between green patch and front slit.
+- Run at .2 s: a small dark hole low in the back of the skirt.
+- Known, not a reason to hold it: on the woman, part of a hand comes through the cape in the two-handed slash at .6 s.
+
+Not done for either: speed, mixed outfits, painted version.
+
 ## Boarhide, untextured, 95dc919 (night of December 26)
 
 Passes the movement test on both bodies. Crossings: 271 man, 285 woman, most where hood and collar meet in the run and chop. Skin: 1 to 2 points at the man's head in 11 moves, none on the woman. Nothing stretches.
