@@ -202,25 +202,25 @@
   "name": "Ash Hound Hip Panels",
   "category": "legs",
   "family": "steel",
-  "tris": 6560,
+  "tris": 4256,
   "budget": 9000,
-  "gpu_verts": 5089,
+  "gpu_verts": 3179,
   "zones": 2,
   "draw_calls": 1,
   "open_edges": 0,
   "sliver_tris": 0,
   "size": [
-   0.508,
+   0.487,
    0.327,
    0.952
   ],
   "min": [
-   -0.258,
+   -0.245,
    -0.146,
    0.154
   ],
   "max": [
-   0.25,
+   0.242,
    0.181,
    1.107
   ],
@@ -228,32 +228,32 @@
   "set": "ashhound_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 337528
+  "glb_bytes": 216744
  },
  "ashhound_legs_male": {
   "id": "ashhound_legs_male",
   "name": "Ash Hound Hip Panels",
   "category": "legs",
   "family": "steel",
-  "tris": 6560,
+  "tris": 4256,
   "budget": 9000,
-  "gpu_verts": 5081,
+  "gpu_verts": 3180,
   "zones": 2,
   "draw_calls": 1,
   "open_edges": 0,
   "sliver_tris": 0,
   "size": [
-   0.51,
+   0.489,
    0.354,
    0.902
   ],
   "min": [
-   -0.259,
+   -0.246,
    -0.164,
    0.156
   ],
   "max": [
-   0.251,
+   0.243,
    0.19,
    1.057
   ],
@@ -261,23 +261,23 @@
   "set": "ashhound_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 337372
+  "glb_bytes": 217092
  },
  "ashhound_torso_female": {
   "id": "ashhound_torso_female",
   "name": "Ash Hound Vest and Pelt",
   "category": "torso",
   "family": "steel",
-  "tris": 7516,
+  "tris": 5156,
   "budget": 9000,
-  "gpu_verts": 5558,
+  "gpu_verts": 3612,
   "zones": 1,
   "draw_calls": 1,
   "open_edges": 0,
   "sliver_tris": 0,
   "size": [
    0.71,
-   0.365,
+   0.375,
    0.525
   ],
   "min": [
@@ -287,30 +287,30 @@
   ],
   "max": [
    0.355,
-   0.176,
+   0.185,
    1.472
   ],
   "anchors": {},
   "set": "ashhound_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 369648
+  "glb_bytes": 246400
  },
  "ashhound_torso_male": {
   "id": "ashhound_torso_male",
   "name": "Ash Hound Vest and Pelt",
   "category": "torso",
   "family": "steel",
-  "tris": 7498,
+  "tris": 5138,
   "budget": 9000,
-  "gpu_verts": 5513,
+  "gpu_verts": 3599,
   "zones": 1,
   "draw_calls": 1,
   "open_edges": 0,
   "sliver_tris": 0,
   "size": [
    0.851,
-   0.429,
+   0.443,
    0.612
   ],
   "min": [
@@ -320,14 +320,14 @@
   ],
   "max": [
    0.426,
-   0.237,
+   0.252,
    1.525
   ],
   "anchors": {},
   "set": "ashhound_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 367308
+  "glb_bytes": 245852
  },
  "boarhide_feet_female": {
   "id": "boarhide_feet_female",
@@ -2638,6 +2638,336 @@
   "painted_later": [],
   "concept": "",
   "glb_bytes": 211908
+ },
+ "riverwarden_feet_female": {
+  "id": "riverwarden_feet_female",
+  "name": "Riverwarden Soft Boots",
+  "category": "feet",
+  "family": "steel",
+  "tris": 2622,
+  "budget": 9000,
+  "gpu_verts": 2044,
+  "zones": 1,
+  "draw_calls": 1,
+  "open_edges": 0,
+  "sliver_tris": 0,
+  "size": [
+   0.555,
+   0.298,
+   0.285
+  ],
+  "min": [
+   -0.278,
+   -0.156,
+   -0.002
+  ],
+  "max": [
+   0.278,
+   0.142,
+   0.283
+  ],
+  "anchors": {},
+  "set": "riverwarden_armour",
+  "painted_later": [],
+  "concept": "",
+  "glb_bytes": 143276
+ },
+ "riverwarden_feet_male": {
+  "id": "riverwarden_feet_male",
+  "name": "Riverwarden Soft Boots",
+  "category": "feet",
+  "family": "steel",
+  "tris": 2622,
+  "budget": 9000,
+  "gpu_verts": 2050,
+  "zones": 1,
+  "draw_calls": 1,
+  "open_edges": 0,
+  "sliver_tris": 2,
+  "size": [
+   0.558,
+   0.303,
+   0.286
+  ],
+  "min": [
+   -0.279,
+   -0.173,
+   -0.002
+  ],
+  "max": [
+   0.279,
+   0.13,
+   0.284
+  ],
+  "anchors": {},
+  "set": "riverwarden_armour",
+  "painted_later": [],
+  "concept": "",
+  "glb_bytes": 143848
+ },
+ "riverwarden_hands_female": {
+  "id": "riverwarden_hands_female",
+  "name": "Riverwarden Wraps",
+  "category": "hands",
+  "family": "steel",
+  "tris": 2768,
+  "budget": 9000,
+  "gpu_verts": 2268,
+  "zones": 1,
+  "draw_calls": 1,
+  "open_edges": 0,
+  "sliver_tris": 0,
+  "size": [
+   0.782,
+   0.16,
+   0.242
+  ],
+  "min": [
+   -0.391,
+   -0.063,
+   0.849
+  ],
+  "max": [
+   0.391,
+   0.098,
+   1.091
+  ],
+  "anchors": {},
+  "set": "riverwarden_armour",
+  "painted_later": [],
+  "concept": "",
+  "glb_bytes": 156748
+ },
+ "riverwarden_hands_male": {
+  "id": "riverwarden_hands_male",
+  "name": "Riverwarden Wraps",
+  "category": "hands",
+  "family": "steel",
+  "tris": 2768,
+  "budget": 9000,
+  "gpu_verts": 2261,
+  "zones": 1,
+  "draw_calls": 1,
+  "open_edges": 0,
+  "sliver_tris": 0,
+  "size": [
+   0.889,
+   0.19,
+   0.269
+  ],
+  "min": [
+   -0.445,
+   -0.084,
+   0.834
+  ],
+  "max": [
+   0.445,
+   0.107,
+   1.103
+  ],
+  "anchors": {},
+  "set": "riverwarden_armour",
+  "painted_later": [],
+  "concept": "",
+  "glb_bytes": 156648
+ },
+ "riverwarden_head_female": {
+  "id": "riverwarden_head_female",
+  "name": "Riverwarden Hood",
+  "category": "head",
+  "family": "steel",
+  "tris": 1108,
+  "budget": 9000,
+  "gpu_verts": 694,
+  "zones": 1,
+  "draw_calls": 1,
+  "open_edges": 0,
+  "sliver_tris": 0,
+  "size": [
+   0.288,
+   0.277,
+   0.281
+  ],
+  "min": [
+   -0.144,
+   -0.138,
+   1.419
+  ],
+  "max": [
+   0.144,
+   0.14,
+   1.7
+  ],
+  "anchors": {},
+  "set": "riverwarden_armour",
+  "painted_later": [],
+  "concept": "",
+  "glb_bytes": 33236
+ },
+ "riverwarden_head_male": {
+  "id": "riverwarden_head_male",
+  "name": "Riverwarden Hood",
+  "category": "head",
+  "family": "steel",
+  "tris": 1108,
+  "budget": 9000,
+  "gpu_verts": 694,
+  "zones": 1,
+  "draw_calls": 1,
+  "open_edges": 0,
+  "sliver_tris": 0,
+  "size": [
+   0.302,
+   0.302,
+   0.288
+  ],
+  "min": [
+   -0.151,
+   -0.122,
+   1.47
+  ],
+  "max": [
+   0.151,
+   0.18,
+   1.758
+  ],
+  "anchors": {},
+  "set": "riverwarden_armour",
+  "painted_later": [],
+  "concept": "",
+  "glb_bytes": 33232
+ },
+ "riverwarden_legs_female": {
+  "id": "riverwarden_legs_female",
+  "name": "Riverwarden Skirts",
+  "category": "legs",
+  "family": "steel",
+  "tris": 8402,
+  "budget": 9000,
+  "gpu_verts": 5847,
+  "zones": 2,
+  "draw_calls": 1,
+  "open_edges": 0,
+  "sliver_tris": 0,
+  "size": [
+   0.728,
+   0.495,
+   1.06
+  ],
+  "min": [
+   -0.354,
+   -0.203,
+   0.095
+  ],
+  "max": [
+   0.374,
+   0.292,
+   1.156
+  ],
+  "anchors": {},
+  "set": "riverwarden_armour",
+  "painted_later": [],
+  "concept": "",
+  "glb_bytes": 391036
+ },
+ "riverwarden_legs_male": {
+  "id": "riverwarden_legs_male",
+  "name": "Riverwarden Skirts",
+  "category": "legs",
+  "family": "steel",
+  "tris": 8402,
+  "budget": 9000,
+  "gpu_verts": 5844,
+  "zones": 2,
+  "draw_calls": 1,
+  "open_edges": 0,
+  "sliver_tris": 0,
+  "size": [
+   0.746,
+   0.521,
+   1.023
+  ],
+  "min": [
+   -0.361,
+   -0.217,
+   0.087
+  ],
+  "max": [
+   0.385,
+   0.304,
+   1.11
+  ],
+  "anchors": {},
+  "set": "riverwarden_armour",
+  "painted_later": [],
+  "concept": "",
+  "glb_bytes": 391104
+ },
+ "riverwarden_torso_female": {
+  "id": "riverwarden_torso_female",
+  "name": "Riverwarden Robe",
+  "category": "torso",
+  "family": "steel",
+  "tris": 6066,
+  "budget": 9000,
+  "gpu_verts": 4135,
+  "zones": 2,
+  "draw_calls": 1,
+  "open_edges": 0,
+  "sliver_tris": 0,
+  "size": [
+   0.75,
+   0.35,
+   0.714
+  ],
+  "min": [
+   -0.375,
+   -0.17,
+   0.758
+  ],
+  "max": [
+   0.375,
+   0.18,
+   1.472
+  ],
+  "anchors": {},
+  "set": "riverwarden_armour",
+  "painted_later": [],
+  "concept": "",
+  "glb_bytes": 281036
+ },
+ "riverwarden_torso_male": {
+  "id": "riverwarden_torso_male",
+  "name": "Riverwarden Robe",
+  "category": "torso",
+  "family": "steel",
+  "tris": 6048,
+  "budget": 9000,
+  "gpu_verts": 4131,
+  "zones": 2,
+  "draw_calls": 1,
+  "open_edges": 0,
+  "sliver_tris": 0,
+  "size": [
+   0.89,
+   0.393,
+   0.8
+  ],
+  "min": [
+   -0.445,
+   -0.168,
+   0.725
+  ],
+  "max": [
+   0.445,
+   0.225,
+   1.525
+  ],
+  "anchors": {},
+  "set": "riverwarden_armour",
+  "painted_later": [],
+  "concept": "",
+  "glb_bytes": 280996
  },
  "steel_feet_female": {
   "id": "steel_feet_female",
