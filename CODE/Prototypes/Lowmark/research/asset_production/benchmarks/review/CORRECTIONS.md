@@ -291,3 +291,14 @@ Small, no need to act:
 - Run at 0.5 s from behind: the hem on the lifted side looks a little ragged for a moment, more on the woman.
 
 For Collin: the sheet's horns are larger and more hooked than ours. Collin approved the upper body and asked only how the horns sit, so this is a note and not a correction.
+
+## Serpent in the real game, trial pictures (e38054f)
+
+The movement thread's pictures, both bodies, same places and distances as Steel. The final ones follow after the small paint fix, with the same colors.
+
+![Serpent in the game](serpent_game_light.jpg)
+
+- **Daylight and Brookhollow pass** on both bodies at every distance. The belly panel, trim and scales read clearly, and the bow matches the set.
+- **Greyharrow's shade is weak at default distance, on both bodies.** The hood, face, belly panel and rims show where the figure is, but the legs and boots nearly merge with the cobbles. At inspection distance it reads well. This is weaker than Steel at Brookhollow.
+
+I would not hold the set back for this, and I would not lighten the teal, because Collin asked for the darker one. **It is Collin's choice.** If Collin wants more separation there, I suggest lighter boots and slightly lighter shin scales first: they are the parts that disappear, and the teal of the upper body could stay as approved.
