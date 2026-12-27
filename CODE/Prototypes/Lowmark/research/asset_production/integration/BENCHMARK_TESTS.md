@@ -27,6 +27,8 @@ Full movement test repeated on eight untextured sets and on the painted Steel, b
 
 This replaces the hold on 284b99a below.
 
+**Update, 4e8e251:** the pale surface in the armhole is painted dark. Chop at .6 to .9 s and casting at 1.2 and 2.4 s viewed on both bodies, next to a5541d9: passes, nothing else changed. By the texture thread's account only paint changed, so the counts above stand.
+
 ## Painted Steel with the chest panel, 284b99a (December 27)
 
 **Held, for the shape and not the paint.** On the man, in casting at .8 and 1.2 s, the new panel shows through the mail as a dark, sharp-edged rectangle in the open shoulder. fe01439 does not have it.
