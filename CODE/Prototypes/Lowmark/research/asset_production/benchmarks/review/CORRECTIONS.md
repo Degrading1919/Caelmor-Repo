@@ -1069,3 +1069,28 @@ Both bodies, untextured, standing from all sides and in 11 to 12 views in moveme
 The shoulder over the brass key at 1.2 s is acceptable now; only a small corner shows.
 
 I did not repeat kneel, bow, block and overhead on these versions.
+
+## Hollowglass and Deepwrought, round 3 (bd84d28)
+
+![Hollowglass and Deepwrought, round 3](hollowglass_deepwrought_3.jpg)
+
+**Hollowglass passes on both bodies.** The chest now has broad flat faces with firm sides and reads as severe plate beside the glass. The center edge shows on the back and down the helmet in the game's test light, though faintly on this dark metal, so the paint should give those edges a light touch. The break under the chest runs through evenly on the woman. I looked at casting at 1.2 and 2.4 s from the front, chopping at 0.7 s and the run, and saw no body through the shirt; I did not look for the one reported point from other sides.
+
+**Deepwrought passes on both bodies.** The scattered scraps in casting are gone. What is left at 2.4 s is one narrow strip of plate beside the man's shoulder and a small chip at the lower armhole on both. That is small and short; worth closing if the torso is opened again.
+
+## Dawnmetal, round 1 (bd84d28)
+
+Both bodies next to the sheet, untextured, standing and in 24 views in movement. **The idea is right and has its own outline: long forms, no rims, one pale line. A set this plain has nowhere to hide faults, and four points show.**
+
+![Dawnmetal, round 1](dawnmetal_1.jpg)
+
+**What works:** the helmet with its line, the long forearms, the shins with their fork, the hip plates in the run and from the side, the fork on chest and back.
+
+1. **Chest.** To the question whether it is calm or inflated: calm on the woman, inflated on the man. His chest is an even barrel from collar to waist. Without adding detail, give it a form: fullest at chest height, a long hollow toward the waist, and a very soft center ridge under the line, as the sheet suggests. The line must also stay straight in ordinary movement. It bends to the side above the waist in the walk, not only in the run, and it is the first thing one looks at. Spread the bend over a longer stretch or let the front plate move as one piece.
+2. **Armhole and shoulder edges.** The plate's edge is ragged, and dark cloth breaks over it in torn flaps: standing from behind, casting at 1.2 s, and casting at 4.4 s, where it covers the end of the pale line. On the man at 1.2 s a thin edge also stands off beside the armhole like a wire. This needs a clean curve and cloth that stays beneath it.
+3. **Hips from the front.** They look unfinished. The small oval sits above a large dark gap, and on the man the mail strip beneath hangs as a stiff, blocky flap. The brief names the remedy: bring back a second hip plate, long and smooth, that narrows the gap. Or let the front oval run clearly longer. The mail should lie as one smooth surface.
+4. **Toe.** To the question about the seam: it stands open with a wavy, broken edge, and the tip has a flat patch cut into it. The foot is also broad and round where the brief asks for slim. One smooth plate over the whole shoe, without a seam, suits this set best.
+
+Small: the back of the collar has a dark notched opening beside the shoulder, seen from the side.
+
+The kneeling fold over the raised thigh is acceptable; that pose is rare.
