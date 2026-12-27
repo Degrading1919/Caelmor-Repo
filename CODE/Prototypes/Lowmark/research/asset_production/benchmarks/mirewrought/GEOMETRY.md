@@ -1,6 +1,6 @@
 # Mirewrought: geometry
 
-27 December 2026. Second version, untextured, both bodies. Reworked after review round 1; second review pending. Not in the game.
+27 December 2026. Second version, untextured, both bodies. Reworked after review round 1. Passed the independent review. Not in the game.
 
 Brief: `../briefs/plate/07_MIREWROUGHT.md`. Build: `mirewrought.py`. Pictures: `mirewrought_geometry.jpg`.
 
