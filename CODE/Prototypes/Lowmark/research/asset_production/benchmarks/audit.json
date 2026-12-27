@@ -3172,108 +3172,108 @@
   "name": "Riverwarden Skirts",
   "category": "legs",
   "family": "steel",
-  "tris": 8402,
+  "tris": 8318,
   "budget": 9000,
-  "gpu_verts": 5847,
+  "gpu_verts": 5824,
   "zones": 2,
   "draw_calls": 1,
   "open_edges": 0,
   "sliver_tris": 0,
   "size": [
-   0.728,
-   0.495,
-   1.06
+   0.789,
+   0.564,
+   1.056
   ],
   "min": [
-   -0.354,
-   -0.203,
-   0.095
+   -0.41,
+   -0.249,
+   0.1
   ],
   "max": [
-   0.374,
-   0.292,
+   0.379,
+   0.315,
    1.156
   ],
   "anchors": {},
   "set": "riverwarden_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 391036
+  "glb_bytes": 389244
  },
  "riverwarden_legs_male": {
   "id": "riverwarden_legs_male",
   "name": "Riverwarden Skirts",
   "category": "legs",
   "family": "steel",
-  "tris": 8402,
+  "tris": 8284,
   "budget": 9000,
-  "gpu_verts": 5844,
+  "gpu_verts": 5797,
   "zones": 2,
   "draw_calls": 1,
   "open_edges": 0,
   "sliver_tris": 0,
   "size": [
-   0.746,
-   0.521,
-   1.023
+   0.809,
+   0.583,
+   1.014
   ],
   "min": [
-   -0.361,
-   -0.217,
-   0.087
+   -0.419,
+   -0.255,
+   0.097
   ],
   "max": [
-   0.385,
-   0.304,
+   0.39,
+   0.328,
    1.11
   ],
   "anchors": {},
   "set": "riverwarden_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 391104
+  "glb_bytes": 387652
  },
  "riverwarden_torso_female": {
   "id": "riverwarden_torso_female",
   "name": "Riverwarden Robe",
   "category": "torso",
   "family": "steel",
-  "tris": 6066,
+  "tris": 6296,
   "budget": 9000,
-  "gpu_verts": 4135,
+  "gpu_verts": 4279,
   "zones": 2,
   "draw_calls": 1,
   "open_edges": 0,
   "sliver_tris": 0,
   "size": [
    0.75,
-   0.35,
-   0.714
+   0.334,
+   0.671
   ],
   "min": [
    -0.375,
    -0.17,
-   0.758
+   0.801
   ],
   "max": [
    0.375,
-   0.18,
+   0.164,
    1.472
   ],
   "anchors": {},
   "set": "riverwarden_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 281036
+  "glb_bytes": 290536
  },
  "riverwarden_torso_male": {
   "id": "riverwarden_torso_male",
   "name": "Riverwarden Robe",
   "category": "torso",
   "family": "steel",
-  "tris": 6048,
+  "tris": 6278,
   "budget": 9000,
-  "gpu_verts": 4131,
+  "gpu_verts": 4267,
   "zones": 2,
   "draw_calls": 1,
   "open_edges": 0,
@@ -3281,12 +3281,12 @@
   "size": [
    0.89,
    0.393,
-   0.8
+   0.761
   ],
   "min": [
    -0.445,
    -0.168,
-   0.725
+   0.764
   ],
   "max": [
    0.445,
@@ -3297,7 +3297,7 @@
   "set": "riverwarden_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 280996
+  "glb_bytes": 289992
  },
  "steel_feet_female": {
   "id": "steel_feet_female",
