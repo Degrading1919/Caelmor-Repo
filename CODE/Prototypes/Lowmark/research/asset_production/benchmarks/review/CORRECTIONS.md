@@ -256,3 +256,22 @@ The movement thread's final pictures: development build, both bodies, daylight a
 Optional: the shin plates look darker than the feet and the chest, mostly in daylight, so the feet stand out a little. On the sheet they are the same steel. A slightly lighter shin would tie them together.
 
 Still missing for Steel: the speed and geometry numbers, which will come with all three sets.
+
+## Stillwater Serpent, full paint (e38054f)
+
+Rendered from the commit on both bodies: standing in neutral, Landing and flood cloud light, paint only, and 12 views in movement. The game pictures are the texture thread's, man only. **Collin's color and material points are met. One small paint fix and one check remain.**
+
+![Serpent, full paint](serpent_final_paint.jpg)
+
+| Collin | Result |
+|---|---|
+| "Darken and desaturate the teal toward the concept" | Met |
+| "Darken the abdominal panel and warm the trim" | Met. The panel is a muted sage with darker edges; the trim is warm cream |
+| "Introduce a controlled satin sheen to the serpent scales" | Met. Soft highlights on scales and hood, none on the cloth. The hip scale is the brightest spot in daylight |
+| "Strengthen material separation between scales, leather and cloth" | Met, also in paint only |
+| "Resolve shoulder artifacts and refine overlapping panel edges" | Met standing, in walk and run. Casting at 1.2 and 2.4 s stays open for Collin, as noted above |
+
+1. **Hard edge above the belt.** Beside the belly panel the teal changes from dark to light along a straight vertical line. It shows from behind on both bodies and from the front on the man. It looks like a painted shadow that stops at a seam. Fade it out or remove it.
+2. **Pale slivers, man, bow at 0.64 s from behind.** Two small light spots show along a fold on the right side of the back. The woman has none. I can't tell from the picture if it is paint or a gap in the shape.
+
+**Greyharrow's shade, for Collin to weigh.** At default distance the chest is now about as bright as the cobbles (52 against 54 to 58 of 255; 60 before the correction). These are small samples from one picture. The face, belly panel and rims still show where the figure is, but it stands out less than before. This follows from the darker teal Collin asked for, so I would not change it without Collin. At inspection distance it reads well, and in daylight and at Brookhollow at every distance shown.
