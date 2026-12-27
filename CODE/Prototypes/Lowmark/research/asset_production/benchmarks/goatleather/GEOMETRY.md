@@ -1,6 +1,6 @@
 # Goat leather: geometry
 
-27 December 2026. Third version, after passing review round 2, untextured, both bodies. Not in the game.
+27 December 2026. Fourth version: sleeve weights changed after the set had passed; casting to be checked again, untextured, both bodies. Not in the game.
 
 Brief: `../briefs/ranged/02_GOAT_LEATHER.md`. Build: `goatleather.py`, with the quilting, fleece and horn toggles in `../tools/soft.py`. Pictures: `goatleather_geometry.jpg`.
 
@@ -37,9 +37,12 @@ The set is about 2,000 triangles over the provisional 20,000: the round cushions
 - Diamonds: about three across the chest, modeled as valleys. The sides of the coat under the arms are plain.
 - The diamonds on the hood and skirt sides are larger than on the sheet.
 
+## Changed after the review of Riverwarden
+- The armhole and the top of the sleeve now take the weights of the cape itself (`cape_sleeve` in `tools/drape.py`), so the sleeve no longer comes through the back of the cape in casting at 4.4 s.
+
 ## Movement test
 `lab_suite.mjs test`, 45 movements and poses on each body, 90 results.
-- Skin in 11 results, 1 to 2 points each at the head and neck, 7 mm at most. The hood button was added after this run and moves with the hood.
+- Skin in 11 results, 1 to 2 points each at the head and neck, 7 mm at most. The movement test was repeated after the sleeve change, with the same counts.
 - No stretched parts.
 
 Looked at on both bodies: standing from six sides, the neck from front and back, run, casting with and without a staff, bow, two-handed swing, mining, crouch, kneel, high step, head turn, head down, head back, arms back.

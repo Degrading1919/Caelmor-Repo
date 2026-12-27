@@ -6,7 +6,7 @@ from plates import *
 from plate import Hull, Limb, under, plate, curve, line, soft, clamp, mix
 from hide import Norm, Cape, beneath, tube, fold, cord, strip, shoe, seam
 from slab import slat, slim
-from drape import cape_bind
+from drape import cape_sleeve, cape_bind
 from robe import Robe, robe_bind, fray, rope, layer, behind
 OAT = ('#5a4d38', '#8c7b5c', '#b7a582', '#d8c9a8'); MOSS = ('#2f2a1b', '#4d4730', '#6d6547', '#918864'); DEEP = ('#282417', '#403b28', '#5b543b', '#7b7354'); LINEN = ('#5e5644', '#8f866e', '#bbb196', '#ddd5bd'); WRAP = ('#1e1814', '#352b25', '#4e4138', '#6f5f53')
 ROPE = ('#5a4424', '#8f6f3f', '#bd9a60', '#e2c48c'); WOOD = ('#4a2814', '#7d4823', '#a86a37', '#cf9458'); SHOE = ('#24150d', '#432a1b', '#61402a', '#875d3f'); SOLE = ('#1a100a', '#2f1e13', '#4a3020', '#694730'); DYE = ('#262c18', '#3f4a28', '#59663a', '#7a8855'); INK = ('#15120b', '#201c12', '#2e291b', '#3f3927')
@@ -43,14 +43,14 @@ def torso(b):
     for i, (h0, h1, am, o) in enumerate(((.12, .34, .012, .010), (-.02, .19, .016, .015))):
         cn = lambda s, i=i: .006 * math.sin(s * 9 + i * 2); plate(it, CN, 0, 180, lambda s, h0=h0: mid(180 * s) + h0 * g(180 * s) + cn(s), lambda s, h1=h1: mid(180 * s) + h1 * g(180 * s) + cn(s), cols=SP(11), rows=(.18, .42, .68, .88), off=o, relief=lambda s, t, am=am: am * f * (1 + .25 * s) * math.sin(math.pi * clamp(t)) ** .75, keep=True, rim='', bevel='b', edges='b', th=.006, lip=.014, center=True, bind=lambda p: SPN, role='wrap', ramp=MOSS, name='cowl', smooth=72)
     # sleeves: a short wide one, then the long one pushed up in two fat rolls, then a thin linen sleeve on the arm
-    d = (e - J).normalized(); L = (e - J).length; cut = .32 * L; rolls = [(.745, .030), (.90, .031)]; F = [fold(.45, .007 * f, 200, .06, .05), fold(.80, .006 * f, 60, .06, -.05)]
-    tube(it, b, [('LeftArm', t) for t in (.32, .42, .51, .59, .65, .675, .69)], 12, lambda i, a, u: ((.012, .018, .023, .027, .028, .018, .004)[i] * f + sum(q(a, u) for q in F) * (i < 5) + .004 * math.sin(rad(a * 3 + 50)) * (i in (3, 4, 5))), 'sleeve', OAT, cap=Z(b, .062, .060), start=.5)
+    d = (e - J).normalized(); L = (e - J).length; cut = .32 * L; wb, sb = cape_sleeve(b, vb, cb, J, d, cut); rolls = [(.745, .030), (.90, .031)]; F = [fold(.45, .007 * f, 200, .06, .05), fold(.80, .006 * f, 60, .06, -.05)]
+    tube(it, b, [('LeftArm', t) for t in (.32, .42, .51, .59, .65, .675, .69)], 12, lambda i, a, u: ((.012, .018, .023, .027, .028, .018, .004)[i] * f + sum(q(a, u) for q in F) * (i < 5) + .004 * math.sin(rad(a * 3 + 50)) * (i in (3, 4, 5))), 'sleeve', OAT, cap=Z(b, .062, .060), start=.5, bind=sb)
     pr = curve((.60, .016), (.625, .034), (.67, .043), (.72, .045), (.765, .039), (.795, .029), (.82, .036), (.86, .041), (.905, .041), (.94, .031), (.96, .018), (.975, .006))      # soft folds: they lie at a slant and run into each other on one side
-    RS = [('LeftArm', t) for t in (.60, .625, .67, .72, .765, .795, .82, .86, .905, .94, .96, .975)]; tube(it, b, RS, 13, lambda i, a, u: (pr(RS[i][1] + .034 * math.sin(rad(a + 30)) * math.sin(math.pi * clamp((RS[i][1] - .60) / .375)) ** .8) + .014 * math.exp(-((RS[i][1] + .034 * math.sin(rad(a + 30)) - .795) / .028) ** 2) * soft((math.cos(rad(a - 150)) + .1) / .7) + .003 * math.sin(rad(a * 2 + i * 35)) * (0 < i < 10)) * f, 'roll', MOSS, cap=Z(b, .064, .062), smooth=74)
+    RS = [('LeftArm', t) for t in (.60, .625, .67, .72, .765, .795, .82, .86, .905, .94, .96, .975)]; tube(it, b, RS, 13, lambda i, a, u: (pr(RS[i][1] + .034 * math.sin(rad(a + 30)) * math.sin(math.pi * clamp((RS[i][1] - .60) / .375)) ** .8) + .014 * math.exp(-((RS[i][1] + .034 * math.sin(rad(a + 30)) - .795) / .028) ** 2) * soft((math.cos(rad(a - 150)) + .1) / .7) + .003 * math.sin(rad(a * 2 + i * 35)) * (0 < i < 10)) * f, 'roll', MOSS, cap=Z(b, .064, .062), smooth=74, bind=sb)
     tube(it, b, [('LeftArm', t) for t in (.80, .90)] + [('LeftForeArm', t) for t in (.0, .08, .16, .24, .34)], 12, lambda i, a, u: .0055 + .0025 * (i in (2, 4)) - .003 * (i == 6), 'undersleeve', LINEN, cap=Z(b, .062, .060))
     for p in it.parts:
-        if p['name'] == 'shirt': p['bind'] = vb; keep = [i for i, q in enumerate(p['f']) if not all((Vector((abs(p['v'][x].x), p['v'][x].y, p['v'][x].z)) - J).dot(d) > cut - .008 and abs(p['v'][x].x) > J.x - .05 for x in q)]; p['tone'] = [p['tone'][i] for i in keep]; p['f'] = [p['f'][i] for i in keep]
-    join = seam(it, 'sleeve', 'shirt', J, d, cut, 12, vb); it.clear(A.covers(b, 'torso'), only=('shirt', 'sleeve', 'undersleeve')); under(it, 'shirt', H, hem - .09, Z(b, 1.285, 1.245), lambda a, z: hem + .03 < z < Z(b, 1.23, 1.19), share=.84, wide=1.5, reach=J.x + .008)
+        if p['name'] == 'shirt': p['bind'] = wb; keep = [i for i, q in enumerate(p['f']) if not all((Vector((abs(p['v'][x].x), p['v'][x].y, p['v'][x].z)) - J).dot(d) > cut - .008 and abs(p['v'][x].x) > J.x - .05 for x in q)]; p['tone'] = [p['tone'][i] for i in keep]; p['f'] = [p['f'][i] for i in keep]
+    join = seam(it, 'sleeve', 'shirt', J, d, cut, 12, wb); it.clear(A.covers(b, 'torso'), only=('shirt', 'sleeve', 'undersleeve')); under(it, 'shirt', H, hem - .09, Z(b, 1.285, 1.245), lambda a, z: hem + .03 < z < Z(b, 1.23, 1.19), share=.84, wide=1.5, reach=J.x + .008)
     for p in it.parts:          # the shoulder sits lower under the cape
         if p['name'] in ('shirt', 'sleeve'):
             for v in p['v']: q = Vector((abs(v.x), v.y, v.z)) - J; h = q.dot(d); r = q - d * h; v -= Vector((math.copysign(r.x, v.x * r.x), r.y, r.z)).normalized() * .012 * soft((abs(v.x) - J.x + .07) / .035) * (1 - soft((h - cut) / .055)) * soft((r.z + .02) / .025)

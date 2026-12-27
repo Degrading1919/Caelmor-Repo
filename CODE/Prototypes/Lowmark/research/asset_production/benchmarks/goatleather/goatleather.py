@@ -5,7 +5,7 @@ from wear import Worn, shirt, trousers
 from plates import *
 from plate import Hull, Limb, under, plate, curve, line, soft, clamp, mix
 from hide import Norm, Cape, beneath, tube, fold, cord, strap, shoe, seam
-from drape import cape_bind, ride
+from drape import cape_sleeve, cape_bind, ride
 from slab import normal
 from soft import quilt, fleece, toggle
 TAN = ('#4d3216', '#80552a', '#a97840', '#cfa066'); BROWN = ('#2b1b10', '#4b321f', '#6b4a30', '#8f6847'); DARK = ('#20140c', '#3a2517', '#553923', '#765338'); WOOL = ('#6d5a3e', '#9d8661', '#c4ae88', '#e2d2b1'); HORN = ('#5d4a30', '#97805a', '#c9b48c', '#efe2c2')
@@ -48,20 +48,20 @@ def torso(b):
     p = CN(0, .52); p = Vector((0, p.y - .040 * f, p.z)); X = Vector((1, 0, 0)); w = .056 * f; cord(it, [p + X * w * q for q in (-1, -.88, -.5, 0, .5, .88, 1)], lambda t: .0175 * f * curve((0, .50), (.07, .95), (.27, .84), (.5, .74), (.73, .84), (.93, .95), (1, .50))(t), HORN, CH, 'toggle', n=9, role='metal', tone=.04)
     for s in (-1, 1): cord(it, [p + X * s * .030 * f + (U * math.cos(t) + Vector((0, 1, 0)) * math.sin(t)) * .0195 * f for t in [math.tau * i / 10 for i in range(10)]], .0062 * f, DARK, CH, 'toggle', n=6, loop=True); q = CN(s * 17, .52, .012); cord(it, [p + X * s * .030 * f + Vector((0, .016 * f, 0)), p + X * s * .052 * f + Vector((0, .024 * f, 0)), q], .0075 * f, DARK, cb, 'toggle', n=6)
     # full quilted sleeve, fleece above the elbow, thin sleeve below
-    d = (e - J).normalized(); L = (e - J).length; cut = .32 * L; sleeve(it, b, f, J, d, L)
+    d = (e - J).normalized(); L = (e - J).length; cut = .32 * L; wb, sb = cape_sleeve(b, vb, cb, J, d, cut); sleeve(it, b, f, J, d, L, sb)
     for p in it.parts:
-        if p['name'] == 'shirt': p['bind'] = vb; keep = [i for i, q in enumerate(p['f']) if not all((Vector((abs(p['v'][x].x), p['v'][x].y, p['v'][x].z)) - J).dot(d) > cut - .008 and abs(p['v'][x].x) > J.x - .05 for x in q)]; p['tone'] = [p['tone'][i] for i in keep]; p['f'] = [p['f'][i] for i in keep]
-    join = seam(it, 'sleeve', 'shirt', J, d, cut, 12, vb); it.clear(A.covers(b, 'torso'), only=('shirt', 'sleeve', 'undersleeve')); under(it, 'shirt', H, hem - .09, Z(b, 1.285, 1.245), lambda a, z: hem + .03 < z < Z(b, 1.23, 1.19), share=.84, wide=1.5, reach=J.x + .008)
+        if p['name'] == 'shirt': p['bind'] = wb; keep = [i for i, q in enumerate(p['f']) if not all((Vector((abs(p['v'][x].x), p['v'][x].y, p['v'][x].z)) - J).dot(d) > cut - .008 and abs(p['v'][x].x) > J.x - .05 for x in q)]; p['tone'] = [p['tone'][i] for i in keep]; p['f'] = [p['f'][i] for i in keep]
+    join = seam(it, 'sleeve', 'shirt', J, d, cut, 12, wb); it.clear(A.covers(b, 'torso'), only=('shirt', 'sleeve', 'undersleeve')); under(it, 'shirt', H, hem - .09, Z(b, 1.285, 1.245), lambda a, z: hem + .03 < z < Z(b, 1.23, 1.19), share=.84, wide=1.5, reach=J.x + .008)
     for p in it.parts:          # the shoulder sits lower under the cape
         if p['name'] in ('shirt', 'sleeve'):
             for v in p['v']: q = Vector((abs(v.x), v.y, v.z)) - J; h = q.dot(d); r = q - d * h; v -= Vector((math.copysign(r.x, v.x * r.x), r.y, r.z)).normalized() * .012 * soft((abs(v.x) - J.x + .07) / .035) * (1 - soft((h - cut) / .055)) * soft((r.z + .02) / .025)
     cp = [p for p in it.parts if p['name'] == 'cape']; qu = [p for p in it.parts if p['name'] == 'quilt']; beneath([p for p in it.parts if p['name'] in ('shirt', 'coat_side')] + qu[2:], cp, gap=.050, edge=.012, deep=.055); beneath(qu[:2], cp, gap=.024, edge=.010, deep=.035); join(); return it
 
-def sleeve(it, b, f, J, d, L):
+def sleeve(it, b, f, J, d, L, sb):
     """Plain cloth under the cape, then quilted down to the fleece roll."""
-    tube(it, b, [('LeftArm', t) for t in (.32, .42, .50)], 12, lambda i, a, u: (.012, .017, .018)[i] * f, 'sleeve', BROWN, cap=Z(b, .062, .060), start=.5)
-    M = Limb(b, ('LeftArm',), J, d, (0, -1, 0), [(q * L, o * f) for q, o in ((.40, .017), (.50, .021), (.62, .025), (.74, .027), (.84, .024), (.92, .018))], (1, 0, 0), half=.02); LB = lambda v: b.weights(v)
-    quilt(it, M, 0, 360, .42 * L, .90 * L, 3, 1.5, .0095, LB, BROWN, name='sleeve_quilt'); fleece(it, [M(a, .90 * L + .004 * math.sin(rad(2 * a)), .004) for a in range(0, 360, 24)], .0235 * f, 'skin', WOOL, loop=True, seed=5, up=lambda p: d)
+    tube(it, b, [('LeftArm', t) for t in (.32, .42, .50)], 12, lambda i, a, u: (.012, .017, .018)[i] * f, 'sleeve', BROWN, cap=Z(b, .062, .060), start=.5, bind=sb)
+    M = Limb(b, ('LeftArm',), J, d, (0, -1, 0), [(q * L, o * f) for q, o in ((.40, .017), (.50, .021), (.62, .025), (.74, .027), (.84, .024), (.92, .018))], (1, 0, 0), half=.02)
+    quilt(it, M, 0, 360, .42 * L, .90 * L, 3, 1.5, .0095, sb, BROWN, name='sleeve_quilt'); fleece(it, [M(a, .90 * L + .004 * math.sin(rad(2 * a)), .004) for a in range(0, 360, 24)], .0235 * f, 'skin', WOOL, loop=True, seed=5, up=lambda p: d)
     tube(it, b, [('LeftArm', t) for t in (.82, .92)] + [('LeftForeArm', t) for t in (.0, .08, .16, .26, .40)], 12, lambda i, a, u: .0065, 'undersleeve', SHIRT, cap=Z(b, .062, .060))
 
 def neck(it, b, f, vb):

@@ -24,6 +24,17 @@ def cape_bind(b, C, arm=.60, back=.45, start=.065):
         return {k: v for k, v in {'Spine2': 1 - q, S + 'Shoulder': q * (1 - u), S + 'Arm': q * u}.items() if v > 1e-4}
     return on_surface(w, [C(a * 4, h / 24) for a in range(90) for h in range(27)])
 
+def cape_sleeve(b, vb, cb, J, d, cut, arm=None):
+    """Weights for what lies under a cape: the armhole and the top of the sleeve take the cape's own, so neither can come through it when an arm crosses the chest. vb: weights of the trunk cloth, cb: of the cape. arm(p): weights of the free sleeve (default: the body's).
+    Returns those for the armhole and those for the sleeve, which passes over to `arm` within 16 cm below `cut`."""
+    def both(A, B, q):
+        o = {}
+        for a, m in ((A, 1 - q), (B, q)):
+            for k, x in a.items(): o[k] = o.get(k, 0) + x * m
+        return {k: x for k, x in o.items() if x > 1e-4}
+    wb = lambda p: both(vb(p), cb(p), soft((abs(p.x) - J.x + .07) / .05))
+    return wb, lambda p: both(wb(p), (arm or b.weights)(p), soft(((Vector((abs(p.x), p.y, p.z)) - J).dot(d) - cut) / .16))
+
 def tufts(it, S, A, top, tip, bind, ramp, n, name='bristle', teeth=3, lift=(.004, .016), fat=.008, over=.18, both=True, sweep=0., jit=1., **k):
     """A row of thick, pointed tufts lying on a surface. A(s): the angle along the row. top(s), tip(s): where they start and end. Each tuft ends in a few uneven teeth and lies partly over the last one."""
     rnd = lambda i, q: (math.sin(i * 12.9898 + q * 78.233) * 43758.5453) % 1

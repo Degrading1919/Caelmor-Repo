@@ -1,6 +1,6 @@
 # Homespun: geometry
 
-27 December 2026. Fifth version, after review round 2 (passed) and the third movement test, untextured, both bodies. Not in the game.
+27 December 2026. Sixth version: sleeve weights changed after the set had passed; casting to be checked again, untextured, both bodies. Not in the game.
 
 Brief: `../briefs/mage/01_HOMESPUN.md`. Build: `homespun.py`, with the skirt surface, frayed hems and twisted rope in `../tools/robe.py`. Pictures: `homespun_geometry.jpg`.
 
@@ -37,9 +37,12 @@ A plump twisted rope with a full knot and two hanging ends, sleeves pushed up in
 - Three hems instead of five, and no leather tabs on the cape, as the brief rules.
 - A thin linen sleeve covers the elbow, because the chest piece hides the skin of the whole arm.
 
+## Changed after the review of Riverwarden
+- The armhole and the top of the sleeve now take the weights of the cape itself (`cape_sleeve` in `tools/drape.py`), so the sleeve no longer comes through the back of the cape in casting at 4.4 s.
+
 ## Movement test
 `lab_suite.mjs test`, 45 movements and poses on each body, 90 results.
-- Skin in 61 results. Nearly all are at the edge of the wraps on the bare hands. Three are at the head: 7 mm while chopping, 5 mm in the twist pose and 12 mm in the head turn pose. None at the legs.
+- Skin in 61 results. Nearly all are at the edge of the wraps on the bare hands. Three are at the head: 7 mm while chopping, 5 mm in the twist pose and 12 mm in the head turn pose. None at the legs. The movement test was repeated after the sleeve change, with the same counts.
 - 72 results report small parts that change size, at the hanging rope and the patch with its stitches, which bend with the skirt.
 
 Looked at on both bodies: standing, walk, run from four sides, casting. Walk, run and casting were looked at without cast shadow and from the side. Crouch, kneel and high step were looked at from the front.
