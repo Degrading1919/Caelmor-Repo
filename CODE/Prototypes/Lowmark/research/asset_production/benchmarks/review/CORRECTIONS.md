@@ -123,3 +123,25 @@ I rendered Steel on both bodies, standing and in 12 views in movement. For Serpe
 - The folds reach the hem, and the darker cloth under the sweep and tails separates the layers. The ivory is warm. The remaining difference from the sheet is shape: the flare and the horns.
 
 **Not checked:** Serpent and Echohewn in movement with the new paint. The flicker numbers are the texture thread's own.
+
+## Casting at full speed, and a first look in the game (0533fc8)
+
+From the movement thread's frame sheets and pictures (`.work/char/suite/`, not committed). Both use the old models and paint.
+
+**Casting: clearance passes in all six combinations.** I looked at the frames of both bodies in all three sets, from the front and one side, and at every second frame of the fast moments. No arm goes through the body, and the start and end blend without a jump. The movement thread measured no hand or forearm point inside the bare body in 386 frames per run. Two things stay open:
+- **How it feels.** Neither of us can watch it play. Someone should watch the two videos before the motion counts as verified.
+- **Steel's chest plate** is still cut by the arm at about 2.4 s. That is the model's fault (Steel shapes, point 4), not the clip's.
+
+The development build is the real game with the new bodies, sets and clip on its own port, so using the clip there leaves the live game alone.
+
+**Game light, man only.** These are the three sets at the default distance, enlarged:
+
+![Three sets at the default distance in the game](game_light_early.jpg)
+
+- All three sets are recognizable in all three lights, and each differs clearly from the others.
+- **Steel in low light** is the weakest. At Brookhollow the gray metal comes close to the gray cobbles, and the navy does most of the work. The new paint keeps the light metal, so compare again before changing anything.
+- **Serpent in shade** needs care. The old, brighter teal already sits close to the dark cobbles at Greyharrow, and Collin asked for a darker one. The cream trim and the belly panel must carry the shape there.
+- **Echohewn** stands out most. The mantle, the robe and the ivory stay separate in every light. The muted colors should bring it closer to the other two.
+- The sheen on metal and scales shows in daylight and almost disappears in shade. That is natural, but it means that sheen alone can't separate the materials.
+
+**For the final pictures:** both bodies, corrected models and paint; no townsperson in front; short grass at the Landing so the feet show; Steel's sword turned so its flat side is visible, because it now shows only its edge; and performance and geometry numbers.
