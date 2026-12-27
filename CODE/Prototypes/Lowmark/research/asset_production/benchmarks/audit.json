@@ -1654,66 +1654,66 @@
   "name": "Dawnmetal Slim Shoes",
   "category": "feet",
   "family": "steel",
-  "tris": 1634,
+  "tris": 1398,
   "budget": 9000,
-  "gpu_verts": 1293,
+  "gpu_verts": 1040,
   "zones": 2,
   "draw_calls": 1,
   "open_edges": 0,
-  "sliver_tris": 0,
+  "sliver_tris": 2,
   "size": [
-   0.56,
-   0.305,
+   0.544,
+   0.301,
    0.178
   ],
   "min": [
-   -0.28,
-   -0.158,
+   -0.272,
+   -0.156,
    -0.002
   ],
   "max": [
-   0.28,
-   0.148,
+   0.272,
+   0.145,
    0.176
   ],
   "anchors": {},
   "set": "dawnmetal_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 95280
+  "glb_bytes": 79696
  },
  "dawnmetal_feet_male": {
   "id": "dawnmetal_feet_male",
   "name": "Dawnmetal Slim Shoes",
   "category": "feet",
   "family": "steel",
-  "tris": 1634,
+  "tris": 1366,
   "budget": 9000,
-  "gpu_verts": 1292,
+  "gpu_verts": 1028,
   "zones": 2,
   "draw_calls": 1,
   "open_edges": 0,
-  "sliver_tris": 0,
+  "sliver_tris": 2,
   "size": [
-   0.556,
-   0.313,
+   0.546,
+   0.308,
    0.18
   ],
   "min": [
-   -0.278,
-   -0.176,
+   -0.273,
+   -0.174,
    -0.002
   ],
   "max": [
-   0.278,
-   0.136,
+   0.273,
+   0.134,
    0.178
   ],
   "anchors": {},
   "set": "dawnmetal_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 95460
+  "glb_bytes": 79068
  },
  "dawnmetal_hands_female": {
   "id": "dawnmetal_hands_female",
@@ -1852,21 +1852,21 @@
   "name": "Dawnmetal Leaf Leg Armor",
   "category": "legs",
   "family": "steel",
-  "tris": 4376,
+  "tris": 4444,
   "budget": 9000,
-  "gpu_verts": 3343,
+  "gpu_verts": 3384,
   "zones": 2,
   "draw_calls": 1,
   "open_edges": 0,
   "sliver_tris": 0,
   "size": [
    0.458,
-   0.338,
+   0.348,
    0.97
   ],
   "min": [
    -0.229,
-   -0.158,
+   -0.168,
    0.137
   ],
   "max": [
@@ -1878,28 +1878,28 @@
   "set": "dawnmetal_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 226540
+  "glb_bytes": 229300
  },
  "dawnmetal_legs_male": {
   "id": "dawnmetal_legs_male",
   "name": "Dawnmetal Leaf Leg Armor",
   "category": "legs",
   "family": "steel",
-  "tris": 4376,
+  "tris": 4444,
   "budget": 9000,
-  "gpu_verts": 3329,
+  "gpu_verts": 3371,
   "zones": 2,
   "draw_calls": 1,
   "open_edges": 0,
   "sliver_tris": 0,
   "size": [
    0.458,
-   0.358,
+   0.365,
    0.926
   ],
   "min": [
    -0.229,
-   -0.171,
+   -0.178,
    0.139
   ],
   "max": [
@@ -1911,28 +1911,28 @@
   "set": "dawnmetal_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 225996
+  "glb_bytes": 228812
  },
  "dawnmetal_torso_female": {
   "id": "dawnmetal_torso_female",
   "name": "Dawnmetal Unbroken Plate",
   "category": "torso",
   "family": "steel",
-  "tris": 4206,
+  "tris": 4210,
   "budget": 9000,
-  "gpu_verts": 3086,
+  "gpu_verts": 3083,
   "zones": 2,
   "draw_calls": 1,
   "open_edges": 0,
   "sliver_tris": 0,
   "size": [
    0.707,
-   0.341,
+   0.345,
    0.531
   ],
   "min": [
    -0.354,
-   -0.166,
+   -0.17,
    0.948
   ],
   "max": [
@@ -1944,40 +1944,40 @@
   "set": "dawnmetal_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 211136
+  "glb_bytes": 210992
  },
  "dawnmetal_torso_male": {
   "id": "dawnmetal_torso_male",
   "name": "Dawnmetal Unbroken Plate",
   "category": "torso",
   "family": "steel",
-  "tris": 4208,
+  "tris": 4224,
   "budget": 9000,
-  "gpu_verts": 3095,
+  "gpu_verts": 3097,
   "zones": 2,
   "draw_calls": 1,
   "open_edges": 0,
   "sliver_tris": 0,
   "size": [
    0.849,
-   0.375,
+   0.388,
    0.614
   ],
   "min": [
    -0.424,
-   -0.176,
+   -0.189,
    0.913
   ],
   "max": [
    0.424,
-   0.199,
+   0.2,
    1.527
   ],
   "anchors": {},
   "set": "dawnmetal_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 211888
+  "glb_bytes": 212096
  },
  "deepwrought_feet_female": {
   "id": "deepwrought_feet_female",
@@ -2639,6 +2639,336 @@
   "concept": "",
   "glb_bytes": 256360
  },
+ "fellstag_feet_female": {
+  "id": "fellstag_feet_female",
+  "name": "Fell Stag Runner Boots",
+  "category": "feet",
+  "family": "steel",
+  "tris": 4362,
+  "budget": 9000,
+  "gpu_verts": 3534,
+  "zones": 2,
+  "draw_calls": 1,
+  "open_edges": 0,
+  "sliver_tris": 0,
+  "size": [
+   0.552,
+   0.302,
+   0.475
+  ],
+  "min": [
+   -0.276,
+   -0.156,
+   -0.002
+  ],
+  "max": [
+   0.276,
+   0.147,
+   0.473
+  ],
+  "anchors": {},
+  "set": "fellstag_armour",
+  "painted_later": [],
+  "concept": "",
+  "glb_bytes": 237156
+ },
+ "fellstag_feet_male": {
+  "id": "fellstag_feet_male",
+  "name": "Fell Stag Runner Boots",
+  "category": "feet",
+  "family": "steel",
+  "tris": 4362,
+  "budget": 9000,
+  "gpu_verts": 3557,
+  "zones": 2,
+  "draw_calls": 1,
+  "open_edges": 0,
+  "sliver_tris": 2,
+  "size": [
+   0.558,
+   0.315,
+   0.462
+  ],
+  "min": [
+   -0.279,
+   -0.173,
+   -0.002
+  ],
+  "max": [
+   0.279,
+   0.142,
+   0.46
+  ],
+  "anchors": {},
+  "set": "fellstag_armour",
+  "painted_later": [],
+  "concept": "",
+  "glb_bytes": 238676
+ },
+ "fellstag_hands_female": {
+  "id": "fellstag_hands_female",
+  "name": "Fell Stag Long Bracers",
+  "category": "hands",
+  "family": "steel",
+  "tris": 2602,
+  "budget": 9000,
+  "gpu_verts": 2385,
+  "zones": 2,
+  "draw_calls": 1,
+  "open_edges": 0,
+  "sliver_tris": 0,
+  "size": [
+   0.793,
+   0.207,
+   0.433
+  ],
+  "min": [
+   -0.398,
+   -0.1,
+   0.745
+  ],
+  "max": [
+   0.395,
+   0.108,
+   1.178
+  ],
+  "anchors": {},
+  "set": "fellstag_armour",
+  "painted_later": [],
+  "concept": "",
+  "glb_bytes": 162244
+ },
+ "fellstag_hands_male": {
+  "id": "fellstag_hands_male",
+  "name": "Fell Stag Long Bracers",
+  "category": "hands",
+  "family": "steel",
+  "tris": 2604,
+  "budget": 9000,
+  "gpu_verts": 2335,
+  "zones": 2,
+  "draw_calls": 1,
+  "open_edges": 0,
+  "sliver_tris": 0,
+  "size": [
+   0.89,
+   0.214,
+   0.464
+  ],
+  "min": [
+   -0.445,
+   -0.096,
+   0.731
+  ],
+  "max": [
+   0.445,
+   0.118,
+   1.195
+  ],
+  "anchors": {},
+  "set": "fellstag_armour",
+  "painted_later": [],
+  "concept": "",
+  "glb_bytes": 159684
+ },
+ "fellstag_head_female": {
+  "id": "fellstag_head_female",
+  "name": "Fell Stag Hood",
+  "category": "head",
+  "family": "steel",
+  "tris": 1238,
+  "budget": 9000,
+  "gpu_verts": 768,
+  "zones": 1,
+  "draw_calls": 1,
+  "open_edges": 0,
+  "sliver_tris": 0,
+  "size": [
+   0.293,
+   0.294,
+   0.292
+  ],
+  "min": [
+   -0.146,
+   -0.155,
+   1.398
+  ],
+  "max": [
+   0.146,
+   0.139,
+   1.69
+  ],
+  "anchors": {},
+  "set": "fellstag_armour",
+  "painted_later": [],
+  "concept": "",
+  "glb_bytes": 36672
+ },
+ "fellstag_head_male": {
+  "id": "fellstag_head_male",
+  "name": "Fell Stag Hood",
+  "category": "head",
+  "family": "steel",
+  "tris": 1238,
+  "budget": 9000,
+  "gpu_verts": 768,
+  "zones": 1,
+  "draw_calls": 1,
+  "open_edges": 0,
+  "sliver_tris": 0,
+  "size": [
+   0.31,
+   0.3,
+   0.297
+  ],
+  "min": [
+   -0.155,
+   -0.135,
+   1.447
+  ],
+  "max": [
+   0.155,
+   0.164,
+   1.744
+  ],
+  "anchors": {},
+  "set": "fellstag_armour",
+  "painted_later": [],
+  "concept": "",
+  "glb_bytes": 36660
+ },
+ "fellstag_legs_female": {
+  "id": "fellstag_legs_female",
+  "name": "Fell Stag Split Coat",
+  "category": "legs",
+  "family": "steel",
+  "tris": 4376,
+  "budget": 9000,
+  "gpu_verts": 3233,
+  "zones": 2,
+  "draw_calls": 1,
+  "open_edges": 0,
+  "sliver_tris": 0,
+  "size": [
+   0.519,
+   0.423,
+   0.949
+  ],
+  "min": [
+   -0.259,
+   -0.152,
+   0.154
+  ],
+  "max": [
+   0.259,
+   0.271,
+   1.104
+  ],
+  "anchors": {},
+  "set": "fellstag_armour",
+  "painted_later": [],
+  "concept": "",
+  "glb_bytes": 220372
+ },
+ "fellstag_legs_male": {
+  "id": "fellstag_legs_male",
+  "name": "Fell Stag Split Coat",
+  "category": "legs",
+  "family": "steel",
+  "tris": 4376,
+  "budget": 9000,
+  "gpu_verts": 3234,
+  "zones": 2,
+  "draw_calls": 1,
+  "open_edges": 0,
+  "sliver_tris": 0,
+  "size": [
+   0.525,
+   0.451,
+   0.899
+  ],
+  "min": [
+   -0.262,
+   -0.165,
+   0.156
+  ],
+  "max": [
+   0.262,
+   0.286,
+   1.055
+  ],
+  "anchors": {},
+  "set": "fellstag_armour",
+  "painted_later": [],
+  "concept": "",
+  "glb_bytes": 220668
+ },
+ "fellstag_torso_female": {
+  "id": "fellstag_torso_female",
+  "name": "Fell Stag Laced Coat",
+  "category": "torso",
+  "family": "steel",
+  "tris": 6006,
+  "budget": 9000,
+  "gpu_verts": 4534,
+  "zones": 2,
+  "draw_calls": 1,
+  "open_edges": 0,
+  "sliver_tris": 0,
+  "size": [
+   0.71,
+   0.328,
+   0.527
+  ],
+  "min": [
+   -0.355,
+   -0.164,
+   0.947
+  ],
+  "max": [
+   0.355,
+   0.164,
+   1.474
+  ],
+  "anchors": {},
+  "set": "fellstag_armour",
+  "painted_later": [],
+  "concept": "",
+  "glb_bytes": 303016
+ },
+ "fellstag_torso_male": {
+  "id": "fellstag_torso_male",
+  "name": "Fell Stag Laced Coat",
+  "category": "torso",
+  "family": "steel",
+  "tris": 5996,
+  "budget": 9000,
+  "gpu_verts": 4520,
+  "zones": 2,
+  "draw_calls": 1,
+  "open_edges": 0,
+  "sliver_tris": 0,
+  "size": [
+   0.851,
+   0.393,
+   0.618
+  ],
+  "min": [
+   -0.426,
+   -0.169,
+   0.913
+  ],
+  "max": [
+   0.426,
+   0.224,
+   1.531
+  ],
+  "anchors": {},
+  "set": "fellstag_armour",
+  "painted_later": [],
+  "concept": "",
+  "glb_bytes": 302408
+ },
  "goatleather_feet_female": {
   "id": "goatleather_feet_female",
   "name": "Goat Leather Boots",
@@ -3174,7 +3504,7 @@
   "family": "steel",
   "tris": 6021,
   "budget": 9000,
-  "gpu_verts": 5789,
+  "gpu_verts": 5787,
   "zones": 2,
   "draw_calls": 1,
   "open_edges": 0,
@@ -3198,7 +3528,7 @@
   "set": "hollowglass_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 376484
+  "glb_bytes": 376372
  },
  "hollowglass_legs_male": {
   "id": "hollowglass_legs_male",

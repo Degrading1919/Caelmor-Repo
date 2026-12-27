@@ -1,6 +1,6 @@
 # Deepwrought: geometry
 
-27 December 2026. Third version, after review round 2: the back plate's front edge keeps further back at the top, so it no longer shows on the shirt while casting. Untextured, both bodies. Waiting for its recheck. Not in the game.
+27 December 2026. Third version, after review round 2: the back plate's front edge keeps further back at the top, so it no longer shows on the shirt while casting. Untextured, both bodies. Passed the review and the movement check. Not in the game.
 
 Brief: `../briefs/plate/10_DEEPWROUGHT.md`. Build: `deepwrought.py`. Pictures: `deepwrought_geometry.jpg`.
 

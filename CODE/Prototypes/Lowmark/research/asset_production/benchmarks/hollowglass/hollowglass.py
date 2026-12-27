@@ -130,7 +130,7 @@ def legs(b):
     for x0, x1, z0, z1 in ((-w, w, h - t_, h), (-w, w, -h, -h + t_), (-w, -w + t_, -h + t_, h - t_), (w - t_, w, -h + t_, h - t_)): it.block(((x0 + x1) / 2, y - .003, zc + (z0 + z1) / 2), ((x1 - x0) / 2, .0060, (z1 - z0) / 2), None, 'metal', .3, {'Spine': 1}, False, ramp=IRON, name='buckle')
     it.block((w * .15, y - .005, zc), (w * .84, .0042, .0036), None, 'metal', .3, {'Spine': 1}, False, ramp=IRON, name='buckle')
     # mail in the gap
-    k = dict(role='wrap', ramp=MAIL, rim='', name='mail', edges='b', lip=.012); plate(it, H, -44, 44, bb - .02, Z(b, .700, .722), cols=SP(8), rows=(.2, .45, .72), off=-.014, bind=B, both=False, smooth=60, **k)
+    k = dict(role='wrap', ramp=MAIL, rim='', name='mail', edges='b', lip=.012); plate(it, H, -44, 44, bb - .02, Z(b, .700, .722), cols=SP(8), rows=(.2, .45, .72), off=-.014 if b.k == 0 else -.028, bind=B, both=False, smooth=60, **k)
     # uneven leaves. Negative angles are the right side
     def leaf(a0, a1, top, bot, o, cols, name='leaf', flare=.012, rows=(.15, .32, .52, .75), sides='blr'):
         plate(it, H, a0, a1, top, bot, cols=cols, rows=rows, off=lambda s, t: o - .024 * (1 - soft(t / .30)) + flare * t, rim=sides, edges=sides, bind=B, both=False, name=name, lip=.03, th=.007, **R1)
@@ -147,7 +147,7 @@ def legs(b):
     knees(it, b, f)
     for p in it.parts:
         if p['name'] == 'trousers': p.setdefault('over', {}).update({i: HP for i, v in enumerate(p['v']) if v.y > .045 and v.z > Z(b, .86, .885)})
-    it.clear(A.covers(b, 'legs'), only=('trousers',)); under(it, 'trousers', H, Z(b, .60, .62), Z(b, .80, .82), lambda a, z: False, share=.90, wide=1.5); under(it, 'trousers', H, Z(b, .80, .82), 1.2, lambda a, z: False, share=.82, wide=1.5); under(it, 'trousers', H, bb - .004, 1.2, lambda a, z: False, share=.76, wide=1.5, bind=HP); under(it, 'trousers', H, Z(b, .89, .93), bb - .004, lambda a, z: False, share=.72, wide=1.5, bind=HP); seat(it, H, Z(b, .770, .795), bb - .004, B, share=.60); it.shin.tuck(it, 'trousers', .030, .60, .010); it.kneecap.tuck(it, 'trousers', -.09, .10, .012); return it
+    it.clear(A.covers(b, 'legs'), only=('trousers',)); under(it, 'trousers', H, Z(b, .60, .62), Z(b, .80, .75), lambda a, z: False, share=Z(b, .90, .84), wide=1.5); under(it, 'trousers', H, Z(b, .80, .75), 1.2, lambda a, z: False, share=Z(b, .82, .74), wide=1.5, bind=B if b.k else None); under(it, 'trousers', H, bb - .004, 1.2, lambda a, z: False, share=.76, wide=1.5, bind=HP); under(it, 'trousers', H, Z(b, .89, .93), bb - .004, lambda a, z: False, share=.72, wide=1.5, bind=HP); seat(it, H, Z(b, .770, .795), bb - .004, B, share=.60); it.shin.tuck(it, 'trousers', .030, .60, .010); it.kneecap.tuck(it, 'trousers', -.09, .10, .012); return it
 
 def knees(it, b, f):
     J, hip, ank = b.J['LeftLeg'], b.J['LeftUpLeg'], b.J['LeftFoot']; up = (J - hip).normalized(); dn = (ank - J).normalized(); FR, O = (0, -1, 0), (1, 0, 0); hz = lambda z: J.z - z; L = (ank - J).length; RK = rb(KN)

@@ -1,6 +1,6 @@
 # Hollowglass: geometry
 
-27 December 2026. Untextured, both bodies. Third version, after review round 2; torso and helmet are new. Waiting for its recheck. Not in the game.
+27 December 2026. Untextured, both bodies. Passed its third review (torso and helmet were new). Since then the trousers under the woman's hip plates move with the plates, so no cloth comes through in the run; waiting for the movement recheck. Not in the game.
 
 Brief: `../briefs/plate/09_HOLLOWGLASS.md`. Build: `hollowglass.py`. Pictures: `hollowglass_geometry.jpg`.
 
@@ -13,9 +13,9 @@ A plain black soldier's armor with pieces of it replaced by red glass. Broken le
 | head | 1,599 / 1,599 | 1,411 / 1,412 |
 | torso | 3,889 / 3,899 | 3,861 / 3,918 |
 | hands | 2,372 / 2,370 | 2,255 / 2,291 |
-| legs | 6,021 / 6,021 | 5,775 / 5,789 |
+| legs | 6,021 / 6,021 | 5,775 / 5,787 |
 | feet | 1,570 / 1,570 | 1,319 / 1,325 |
-| **Set** | 15,451 / 15,459 | 14,621 / 14,735 |
+| **Set** | 15,451 / 15,459 | 14,621 / 14,733 |
 
 ## How it is built
 - Glass driven into steel: `shard`, a thick slab with a broken outline, two broad faces that meet in one soft crease, a slanted rim and a thin metal lip that sags round it. Used for chest, brow and right hip. `spike` is the point that comes out of the back.
