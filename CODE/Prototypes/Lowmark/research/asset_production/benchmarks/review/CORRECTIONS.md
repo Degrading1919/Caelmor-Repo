@@ -744,3 +744,23 @@ The four points of round 2 and the robe in 26 views, among them crouching and kn
 **Checked, no fault:** the opening in the under-robe on the right. I saw no hole or empty space in the crouch, kneel, run, walk or casting. I did not look at the lunge, high step or fall.
 
 Small: the narrow dark gap at the chest edge on the man, and the stepped edge beside the sash tail in the run at 0.2 s.
+
+## Riverwarden linen, round 4 (6d44c41b)
+
+The slits of round 3, and the set once more in standing, walk and run, both bodies. **Riverwarden linen's shapes pass on both bodies.**
+
+![Riverwarden linen, round 4](riverwarden_4.jpg)
+
+Still open, small:
+
+1. Slits: casting from 2.8 to 3.2 s leaves one short dark mark on the woman and a dot on the man; the run at 0.5 s and the crouch leave a few thin marks at the lowest part of the hem. The mark on the woman can still be found at game distance if one looks for it. When the set is painted, giving the inner side and the under-robe behind it nearly the tone of the front layer near this hem would hide most of it. Check it again then.
+2. The narrow gap at the man's chest edge, and the stepped edge beside the sash tail in the run at 0.2 s.
+3. The set is at about 21,000 triangles, over the provisional 20,000, like Serpent and Goat leather.
+
+## Sleeve under the cape: Ridge wool, Homespun, Goat leather (a1dd410)
+
+Eight views each on both bodies: casting at 1.2, 2.4 and 4.4 s, standing, run, and the two-handed slash or the bow. **Solved on all three sets. The sleeve stays under the cape in casting at 4.4 s on both bodies, and I found no new fault from the change.**
+
+![Sleeves in casting at 4.4 s](sleeve_fix.jpg)
+
+This closes the open sleeve point of Ridge wool, Homespun and Goat leather. Ridge wool's short dark crease at the elbow is visible on the woman in the run and in casting; it is small and reads as a fold.
