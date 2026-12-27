@@ -3,6 +3,17 @@
 Experimental, 26 December 2026. Covers section 8 of `benchmarks/BRIEF.md`, the speed half of section 5 and the
 matched views of section 9. Nothing here touches the live game. Fitting limits are in `BENCHMARK_LIMITS.md`.
 
+## Painted Steel with the chest panel, 284b99a (December 27)
+
+**Held, for the shape and not the paint.** On the man, in casting at .8 and 1.2 s, the new panel shows through the mail as a dark, sharp-edged rectangle in the open shoulder. fe01439 does not have it.
+The texture thread also sees it at 2.4 s at the edge of the chest plate. The darker patch noted below on the untextured Steel man is this panel; Copper and Iron show the same kind of patch.
+A thin strip of bare body also remains in the chop on the man. Both went back to the modeling thread. Until the next shape, fe01439 stays the version for game pictures.
+
+- Movement: crossings 276 man, 237 woman. Skin: at most 3 points at the man's head in 7 moves, none on the woman. Size change: second hip row only, as before.
+- Triangles, man / woman: 18,820 / 18,822 (18,668 / 18,662 before). Vertices on the card: 28,574 / 28,166 (29,047 / 27,975 before). Still 5 pieces, one material each.
+- Flicker, woman, default distance, walk / run: 2.18 / 2.33, the same as fe01439 measured today.
+- Speed: not measured again. Other threads were working, and the set grew by less than 1 percent.
+
 ## Chest panel on the plate sets, untextured, 4c33b13 (December 27)
 
 Steel, Iron, Copper and Cinderbrand have a new panel behind each armhole that stays with the chest. Full movement test repeated on both bodies, and the chop viewed from .6 to 1.0 s on both sides.
