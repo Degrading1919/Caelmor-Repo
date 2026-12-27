@@ -1266,3 +1266,26 @@ Both bodies next to the sheet, untextured, standing and in 24 views in movement,
 5. **Skirt from behind.** Smooth, rounded tiers that follow the seat. The sheet has flat panels that overlap on a slant. Take that over, so that the diagonal lines continue around the back.
 
 The marks on the cloth stay paint, and Collin has to approve them first.
+
+## Slag beetle plate, round 3, and Ember-hardened hide, the longer front cloth (15588c4)
+
+![Slag beetle plate and Ember-hardened hide](slag_beetle_3_ember_4.jpg)
+
+**Slag beetle plate passes on both bodies.** The black teeth over the dome and the torn points on the chest are gone, and so are the gaps behind the belt. The dark area on the left dome that I asked about is most likely a shadow: close up from two sides the dome is one unbroken surface. Two small remarks can stay open: the straight dark edge on the man's chest at 2.4 s of casting, which the paint must not make lighter, and small dark cloth ends under the arm in chopping.
+
+**Ember-hardened hide: the longer cloth is right, its movement is not yet.** The length suits the sheet, and no thigh comes through in the walk, the run or the lunge. But the pass of the set does not cover the new cloth, and it has one fault:
+
+1. **Front cloth in movement.** The half over the raised thigh is pulled up on its own, with a hard step near the middle. In the walk at 0.7 s the hem has a square notch, clearest on the man; in the run at 0.1 and 0.3 s and in the lunge a square flap seems to lie on a second cloth, on both bodies. Players see this in every run. Spread the change from one thigh to the other over the whole width of the cloth, so that it lifts in one slanting fold.
+
+At 0.5 s of the run its corner also lies over the buckle, on the man as the notes say; this should go away with the same change. The rest of the set still passes.
+
+## Volkhari flameward, round 2 (15588c4)
+
+![Volkhari flameward, round 2](volkhari_2.jpg)
+
+**Three of five points are solved.** The knot is flat and folded with the long end coming out of it, the bands at forearm and knee are flat, and the skirt has slanted panels behind. Standing, the band now lies on the shoulder. The large tears in casting are gone on both bodies. Two points are left:
+
+1. **Band in chopping.** From 0.7 to 0.8 s it still arches free over the left shoulder blade, with open ground to be seen between band and back, on both bodies, widest on the woman. Chopping is among the most repeated movements in the game, and the band is the whole idea of this set. Give it the weights of the cape beneath it there, or join the two behind the shoulder.
+2. **Casting at 1.2 s.** On the woman a dark pointed end stands up in front of the band, and at the neck a small piece of the scarf pokes through it. On the man there is one dark hole in the band. All are in plain view from the front. End the thin lower layer further back under the band.
+
+Small: from behind, a bright frayed edge shows on the left shoulder at 1.2 s, on both bodies. With about 20,470 triangles it lies just above the provisional 20,000; the bands on the boots are a place to save.
