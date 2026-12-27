@@ -3,6 +3,8 @@ import armour as A, wear
 from wear import Worn, shirt, trousers
 from plates import *
 from mathutils.kdtree import KDTree
+from mathutils.bvhtree import BVHTree
+from mathutils.interpolate import poly_3d_calc
 from plate import Hull, Limb, under, plate, curve, line, soft, clamp, mix
 from hide import Norm, Cape, tube, fold, cord, strip, shoe, seam
 ROBE = ('#4a4058', '#6f6286', '#9788b0', '#b9add0'); DARK = ('#332c41', '#4d4362', '#6b5e85', '#8b7ea6'); INNER = ('#241f2f', '#393148', '#50466a', '#6b5e85')
@@ -11,11 +13,19 @@ new = lambda b, n, slot: Worn(b, 'x', 'Echohewn ' + n, slot, 'steel', 12000, met
 edged = lambda ramp=ROBE, tone=.03: dict(ramp=CREAM, fill=('wrap', dict(ramp=ramp)), rim_tone=tone)
 SPLIT = lambda n: tuple(i / n for i in range(1, n))
 
-def on_surface(w, pts):
+def on_surface(w, pts, soft_r=0.):
     """Weights w taken at the nearest place on one surface, so both faces of a layer and the layers above and below it move alike."""
     T = KDTree(len(pts))
     for i, g in enumerate(pts): T.insert(g, i)
     T.balance()
+    if soft_r:              # even blend over a small area, so painted marks stay straight
+        def f(p):
+            q = T.find_n(p, 28); d0 = q[0][2]; o = {}; m = 0
+            for g, _, d in q:
+                k = math.exp(-((d * d - d0 * d0) / soft_r ** 2)); m += k
+                for n, x in w(g).items(): o[n] = o.get(n, 0) + x * k
+            return {n: x / m for n, x in o.items()}
+        return f
     def f(p): q = [(g, 1 / (d + 1e-4) ** 2) for g, _, d in T.find_n(p, 4)]; return w(sum((g * k for g, k in q), Vector()) / sum(k for _, k in q))
     return f
 
@@ -65,10 +75,18 @@ def legs(b):
     sheet(0, ca, top, lambda s: LO + .030 * s ** 1.2, U_, cols=(.10, .40, .46, .54, .90), rows=RW, rim='', bevel='b', edges='b', lip=.007, center=True, ramp=CREAM, name='under_front', relief=lambda s, t: soft(t / .12) * pl(s) * (.45 + .95 * t), inside=False)
     sheet(ca, lambda t: 62, top, lambda s: LO + .030 + .055 * s, U_, cols=(.33, .67), rows=RW, rim='', bevel='b', edges='b', lip=.02, ramp=ROBE, name='under_side', relief=lambda s, t: -.003)
     sheet(180, lambda t: 128, top, lambda s: LO + .010 + .075 * s, U_, cols=(.035, .2, .4, .6, .8), rows=RW, rim='', bevel='b', edges='b', lip=.02, center=True, ramp=ROBE, name='under_back', relief=lambda s, t: .004 * (s < .036) - .020 * soft((s - .30) / .2) * soft(t / .3) * (1 - soft((t - .55) / .25)))
+    ub = [p for p in it.parts if p['name'] == 'under_back']; uv = [Vector(v) for p in ub for v in p['v']]; uf = []; n0 = 0
+    for p in ub: uf += [[n0 + i for i in q] for q in p['f']]; n0 += len(p['v'])
+    BV = BVHTree.FromPolygons(uv, uf)
+    def over_back(p):           # behind, the tail takes the weights of the underskirt right below it, so the two cannot cross
+        k = (.5, .78)[b.k] * soft((p.y - .02) / .06); o = {}; g, _, i, _ = BV.find_nearest(p); q = uf[i]
+        for m, x in [(raw(p), 1 - k)] + [(raw(uv[j]), k * c) for j, c in zip(q, poly_3d_calc([uv[j] for j in q], g))]:
+            for n, y in m.items(): o[n] = o.get(n, 0) + x * y
+        return o
     # coat tail: from a front edge beside the apron round to the rear split
     zs = Z(b, .80, .84); ts = lambda t: mix(top, .22, t); front = lambda t: C.at(mix(.072, .150, soft(t)) * f, ts(t)); rear = lambda t: 179.6 - 19.5 * clamp((zs - ts(t)) / (zs - .24)) ** .9
     hem = curve((0, LO), (.10, .185), (.30, .235), (.55, .225), (.80, .185), (.90, .20), (1, .27)); n = 13
-    sheet(front, rear, top, hem, T_, cols=(.05, .12, .20, .29, .38, .47, .56, .65, .74, .83, .91, .96), rows=RW, rim='rb', rw=.0165, rise=.0016, bev=.002, taper=lambda u: .45 + .75 * soft(u * 1.2), edges='lbr', bevel='l', lip=.03, inside=2, back=('wrap', dict(ramp=LINING)), name='tail', th=.007, **edged())
+    sheet(front, rear, top, hem, T_, cols=(.05, .12, .20, .29, .38, .47, .56, .65, .74, .83, .91, .96), rows=RW, rim='rb', rw=.0165, rise=.0016, bev=.002, taper=lambda u: .45 + .75 * soft(u * 1.2), edges='lbr', bevel='l', lip=.03, inside=2, back=('wrap', dict(ramp=LINING)), name='tail', th=.007, bind=over_back, **edged())
     # outer sweep: the front edge falls from the belt to a corner, then curves out and back; its rear end runs up into the back
     zc, zl = Z(b, .62, .64), .37; sw = lambda t: C.at(mix(.066, .118, t) * f, mix(top, zc, t)); so = curve((0, zc), (.10, zc - .055), (.25, zc - .135), (.45, zl + .035), (.62, zl), (.76, zl + .045), (.88, zl + .17), (1, zl + .36))
     sheet(sw, lambda t: 150, top, so, W_, cols=(.105, .19, .28, .38, .47, .55, .63, .71, .79, .87, .94), rows=(.12, .25, .40, .55, .70, .84), rim='lb', rw=.021, rise=.0018, bev=.002, taper=lambda u: .40 + .75 * math.sin(math.pi * clamp(u * .55 + .22)), edges='lbr', bevel='r', lip=.03, inside=2, back=('wrap', dict(ramp=LINING)), name='sweep', th=.007, **edged())
@@ -112,8 +130,8 @@ def drape_bind(b):
     """Mantle cloth: chest near the neck, shoulder bone over the shoulder, and up to a third upper arm at the hem."""
     x0 = b.J['LeftArm'].x; cy = Z(b, .060, .045); CP = cape(b)
     def w(p):
-        x = abs(p.x); r = soft((p.y - cy + .03) / .14); q = mix(soft((x - .068) / .090), clamp((x - .02) / (x0 + .09)) ** 1.2, r); u = mix(.80, .50, r) * soft((x - x0 + .01 + .03 * r) / (.13 + .05 * r)); S = 'Left' if p.x > 0 else 'Right'; o = {'Spine2': 1 - q, S + 'Shoulder': q * (1 - u), S + 'Arm': q * u}; return {k: v for k, v in o.items() if v > 1e-4}
-    return on_surface(w, [CP(a * 4, h / 24) for a in range(90) for h in range(27)])
+        x = abs(p.x); r = soft((p.y - cy + .03) / .14); q = mix(soft((x - .068) / .090) if b.k == 0 else soft((x - .062) / .150), clamp((x - .02) / (x0 + .09)) ** 1.2, r); u = mix(.80, .50, r) * soft((x - x0 + .01 + .03 * r) / (.13 + .05 * r)); S = 'Left' if p.x > 0 else 'Right'; o = {'Spine2': 1 - q, S + 'Shoulder': q * (1 - u), S + 'Arm': q * u}; return {k: v for k, v in o.items() if v > 1e-4}
+    return on_surface(w, [CP(a * 4, h / 24) for a in range(90) for h in range(27)], (0., .028)[b.k])
 
 def torso(b):
     it = new(b, 'Mantle', 'torso'); shirt(it, ramp=ROBE, hem=.028, collar=.002); f = (1., .9)[b.k]; H = trunk_hull(b); hem = Z(b, 1.006, 1.056); CP = cape(b); CN = Norm(CP); J, e = b.J['LeftArm'], b.E['LeftArm']
@@ -171,7 +189,7 @@ def mantle(it, b, f, CP, CN):
     r = [(1.42, .104, .084, .124, 2.1), (1.47, .090, .080, .118, 2.1), (1.525, .080, .076, .104, 2.1)] if b.k == 0 else [(1.36, .088, .074, .092, 2.1), (1.41, .078, .073, .086, 2.1), (1.462, .070, .076, .078, 2.1)]; t = Z(b, 1.505, 1.446)
     plate(it, Hull(r), 0, 180, curve((0, t - .070 * f), (.10, t - .046 * f), (.26, t - .006), (.6, t), (1, t + (.004, .030)[b.k])), t - .10 * f, cols=(.08, .18, .3, .42, .56, .7, .85), rows=(.45,), off=.003, rim='', bevel='t', edges='t', th=.006, lip=.04, bind='skin', center=True, role='wrap', ramp=CREAM, name='under_collar', smooth=66)
     # horn stays: thick end behind the shoulder's crown, tip on the front of the mantle, held by two leather loops
-    SB = {'LeftShoulder': 1}; A_, H_ = curve((0, 100), (.35, 80), (.7, 53), (1, 36)), curve((0, .60), (.3, .53), (.7, .56), (1, .70)); rr = lambda t: f * curve((0, .0020), (.07, .0095), (.18, .0185), (.36, .0255), (.58, .0210), (.8, .0125), (1, .0030))(t); n = 14; P = []
+    SB = ({'LeftShoulder': 1}, {'Spine2': .28, 'LeftShoulder': .72})[b.k]; A_, H_ = curve((0, 100), (.35, 80), (.7, 53), (1, 36)), curve((0, .60), (.3, .53), (.7, .56), (1, .70)); rr = lambda t: f * curve((0, .0020), (.07, .0095), (.18, .0185), (.36, .0255), (.58, .0210), (.8, .0125), (1, .0030))(t); n = 14; P = []
     for i in range(n): t = i / (n - 1); P.append(CN(A_(t), H_(t), .008 + rr(t) * .80 + .046 * f * max(0, 1 - t / .50) ** 2) + Vector((0, 0, .020 * f * max(0, 1 - t / .45) ** 2)))
     d0 = (P[0] - P[1]).normalized(); P = [P[0] + d0 * .002 * f] + P; cord(it, P, lambda t: rr(max(0, t * n - 1) / (n - 1)) * (.5 if t == 0 else 1), HORN, SB, 'horn', n=8, both=True, role='metal', tone=.04, up=lambda p: p - Vector((p.x * .5, CP.cy, p.z - .1)))
     for i in (5, 9):

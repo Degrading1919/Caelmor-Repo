@@ -26,6 +26,14 @@ One mesh and one material per piece. The colors are placeholders for the painted
 | 6. Horns | Both ends taper. The two loops are kept |
 | Collar sliver | It was the end of the hood's rim coming through the woman's collar. The hood is narrower there |
 
+## Changes after the painted set was reviewed (weights only, no shape changed)
+| Point | Change |
+|---|---|
+| Woman, mantle in the walk | The weights now run evenly over the front instead of in small steps, and start further from the center, so the painted slots and the hem stay whole. Her horns follow the shoulder at 72% and the chest at 28%, so the tips stay beside the slots |
+| Both bodies, back tail in casting | Behind, the tail shares the weights of the underskirt right below it (man 50%, woman 78%), so the underskirt no longer breaks the cream edge |
+
+Files changed: woman's torso, both legs. Checked by laying the new weights on the painted models in a scratch folder.
+
 ## Over the brief's estimates
 The brief estimated 9,100 to 13,200 triangles for the set. Torso and legs are just above their ranges; hands and feet are well above.
 - Torso and legs: the mantle, tails, sweep and apron have a real inside face, because it shows in motion.
@@ -46,6 +54,8 @@ The first version ran at 11.3 ms a frame on the RTX 5070 and 14.2 ms on the Rade
 Looked at closely on both bodies, some on this build and the rest on the few builds before it: standing, idle, walk and run from front, side and behind, casting with and without a staff, bow draw, crossbow, block, one-handed and two-handed swings, thrust, chop, mining, hit, fall, kneel, crouch, overhead, arms back, and head turned, down and back. Each piece was also looked at worn alone, except the hood.
 
 ## Known faults
+- Woman's horns: the lower part sinks into the mantle at the start of the cast (0.15 to 0.6 s). They also shrink by up to 15% for a moment in cast, chop and fall.
+- Woman, casting at 0.88 to 0.96 s from behind: a nick of a few millimetres in the tail's cream edge.
 - Layers cross in many movements, by up to 35 mm: hood and collar, robe and belt in the chop, sleeve and robe.
 - Casting, from behind: a nick of a few millimetres in the woman's mantle below the collar. At 1.8 s, with the arm across the back, a corner of the sleeve comes through beside the mantle.
 - Casting at 1.2 s, from the front: a small dark nick and a light speck on the man's mantle near the front hem.
