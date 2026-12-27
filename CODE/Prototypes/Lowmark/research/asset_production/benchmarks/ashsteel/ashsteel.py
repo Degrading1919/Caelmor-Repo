@@ -118,9 +118,11 @@ def legs(b):
     strip(75, 113, bb + .01, z4, .004, .86); strip(150, 176, bb + .01, z3 + .02, -.012, .86, -.006)
     # the two inner plates meet in the middle below the short plate and form its point; each goes with its own thigh, so the gap opens only when a leg is raised
     def own(v):
-        w = soft((bb + .01 - v.z) / .13); k_ = .78 + .22 * soft(abs(v.x) / .05); me, he = ('LeftUpLeg', 'RightUpLeg') if v.x > 0 else ('RightUpLeg', 'LeftUpLeg'); return {n_: q for n_, q in {me: w * k_, he: w * (1 - k_), 'Hips': 1 - w}.items() if q > 1e-4}
+        w = .90 * soft((bb - .02 - v.z) / .25); k_ = .78 + .22 * soft(abs(v.x) / .05); me, he = ('LeftUpLeg', 'RightUpLeg') if v.x > 0 else ('RightUpLeg', 'LeftUpLeg'); return {n_: q for n_, q in {me: w * k_, he: w * (1 - k_), 'Hips': 1 - w}.items() if q > 1e-4}
     zi = Z(b, .722, .746)
-    plate(it, Flat(H, (0, 22, 46), (zi - .01, mix(zi, bb, .45), mix(zi, bb, .8), bb + .01)), lambda t: math.degrees((.0022 + Z(b, .021, .016) * soft((t - .25) / .75)) / H.w(mix(bb, zi, t))), lambda t: mix(38, 45, t), bb + .01, lambda s: zi + .085 * s, cols=(.25, .5, .75), rows=(.22, .48, .75), off=lambda s, t: .004 - .018 * (1 - soft(t / .30)), bind=own, name='inner_plate', **{**PL, **HV, 'bevel': 'lrb', 'edges': 'lrb'}, lip=.03)
+    zu = Z(b, .925, .955)          # they begin just above the lower edge of the short plate, so nothing rises over the belt
+    plate(it, Flat(H, (0, 22, 46), (zi - .01, mix(zi, zu, .5), zu + .01)), lambda t: math.degrees((.0022 + Z(b, .021, .016) * soft(t)) / H.w(mix(zu, zi, t))), lambda t: mix(40, 45, t), zu, lambda s: zi + .085 * s, cols=(.25, .5, .75), rows=(.22, .48, .75), off=lambda s, t: .004 - .006 * (1 - soft(t / .30)), bind=own, name='inner_plate', **{**PL, **HV, 'bevel': 'lrb', 'edges': 'lrb'}, lip=.03)
+    plate(it, Flat(H, (0, 22, 46), (zu - .06, zu, bb + .01)), 6, 45, bb + .01, zu - .045, cols=(.4, .75), rows=(.5,), off=-.012, bind=HP, name='inner_top', **{**PL, **HV, 'bevel': '', 'edges': ''}, lip=.02)          # fixed to the hips, closes the space between belt and inner plate
     strip(41, 79, bb + .01, z3, .011, .86, .004); strip(109, 153, bb + .01, z3 - .022, .011, .86, -.004)
     for a0, a1, z in ((24, 52, z1), (56, 96, z1 - .035), (100, 138, z1 - .010)): strip(a0, a1, bb + .014, z, .024, .86, name='hip_tab', rows=(.45,))
     # the long middle plates, in front and behind, each split by the seam
