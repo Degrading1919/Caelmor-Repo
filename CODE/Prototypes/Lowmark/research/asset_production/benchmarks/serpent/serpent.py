@@ -60,8 +60,8 @@ def torso(b):
         if p['name'] == 'shirt': keep = [i for i, q in enumerate(p['f']) if not all(p['v'][x].z < hem + .012 and abs(p['v'][x].x) < .21 for x in q)]; p['tone'] = [p['tone'][i] for i in keep]; p['f'] = [p['f'][i] for i in keep]
     for p in it.parts:          # the top of the shoulder sits a little lower, so it stays under the scales when the arm swings back
         if p['name'] in ('shirt', 'sleeve'):
-            for v in p['v']: q = Vector((abs(v.x), v.y, v.z)) - J; h = q.dot(d); r = q - d * h; v -= Vector((math.copysign(r.x, v.x * r.x), r.y, r.z)).normalized() * (.016 + .008 * (r.y > 0)) * soft((abs(v.x) - J.x + (.055 if r.y < 0 else .085)) / .035) * (1 - soft((h - cut) / .055)) * soft((r.z + (.005 if r.y < 0 else .045)) / .025)
-    beneath([p for p in it.parts if p['name'] in ('shirt', 'undermantle', 'collar')], it.front, gap=.015, edge=.012); beneath([p for p in it.parts if p['name'] == 'cowl'], LO_UP(it), gap=.008, deep=.0045)      # the cloth stays below the front scales
+            for v in p['v']: q = Vector((abs(v.x), v.y, v.z)) - J; h = q.dot(d); r = q - d * h; v -= Vector((math.copysign(r.x, v.x * r.x), r.y, r.z)).normalized() * (.016 + (.008, .0)[b.k] * (r.y > 0)) * soft((abs(v.x) - J.x + (.055 if r.y < 0 else .085)) / .035) * (1 - soft((h - cut) / .055)) * soft((r.z + (.005 if r.y < 0 else (.025, .008)[b.k])) / .025)
+    beneath([p for p in it.parts if p['name'] in ('shirt', 'undermantle')], it.front, gap=.015, edge=.012); beneath([p for p in it.parts if p['name'] == 'vest'], it.rear, gap=.024, edge=.012, deep=.02); beneath([p for p in it.parts if p['name'] == 'cowl'], LO_UP(it), gap=.008, deep=.0045)      # the cloth stays below the front scales
     for p, S, L in seam:
         for i, k in enumerate(L): p['v'][i] = S['v'][k].copy()
     return it
@@ -82,7 +82,7 @@ def weld(it, a, b, J, d, cut, n=10):
 def mantle(it, b, f, C, CN):
     SH = lambda a: 'Left' if math.sin(rad(a)) > 0 else 'Right'
     def bone(a, h):          # share of chest, shoulder and arm at an angle; h runs 0 at the neck to 1 at the hem. It changes slowly, so neighbours and layers stay together. In front the chest leads.
-        q, c = abs(math.sin(rad(a))), math.cos(rad(a)); k = soft(c / .4); w = mix(soft((q - mix(.50, .60, h)) / .45), .70 * soft((q - .55) / .45), k); u = mix(.10, mix(.50, .12, k), h) * soft((q - .80) / .20); o = {'Spine2': 1 - w, SH(a) + 'Shoulder': w * (1 - u), SH(a) + 'Arm': w * u}; return {n: x for n, x in o.items() if x > .02}
+        q, c = abs(math.sin(rad(a))), math.cos(rad(a)); k = soft(c / .4); w = mix(soft((q - mix(.28, .34, h)) / .70), .70 * soft((q - .55) / .45), k); u = mix(.10, mix(.50, .12, k), h) * soft((q - .80) / .20); o = {'Spine2': 1 - w, SH(a) + 'Shoulder': w * (1 - u), SH(a) + 'Arm': w * u}; return {n: x for n, x in o.items() if x > .02}
     ub = lambda p: bone(math.degrees(math.atan2(p.x, C.cy - p.y)), soft((Z(b, 1.445, 1.39) - p.z) / .10))
     for p in it.parts:          # behind, the shirt under the mantle moves with it, so it stays under the scales
         if p['name'] == 'shirt':
@@ -94,9 +94,9 @@ def mantle(it, b, f, C, CN):
                 return o
             p['bind'] = under_back
     # flexible layer under the scales
-    N = 32; fr = lambda a: mix(.50, 1, soft((abs((a + 180) % 360 - 180) - 25) / 55)); R = [[CN(360 * j / N, h * fr(360 * j / N), o) for j in range(N)] for h, o in ((.06, -.008), (.20, -.010), (.34, -.010), (.48, -.010), (.60, -.012), (.72, -.030))]; c = Vector((0, C.cy, Z(b, 1.25, 1.21))); it.grid(R, 'wrap', lambda p: p - c, ub, True, .004, False, name='undermantle', ramp=HIDE, smooth=64); it.clear(A.covers(b, 'torso'), .004, only=('undermantle',))
+    N = 32; fr = lambda a: mix(.50, 1, soft((abs((a + 180) % 360 - 180) - 25) / 55)) * (1 - .10 * soft((abs((a + 180) % 360 - 180) - 70) / 35)); R = [[CN(360 * j / N, h * fr(360 * j / N), o) for j in range(N)] for h, o in ((.06, -.008), (.20, -.010), (.34, -.010), (.48, -.013), (.60, -.020), (.72, -.036))]; c = Vector((0, C.cy, Z(b, 1.25, 1.21))); it.grid(R, 'wrap', lambda p: p - c, ub, True, .004, False, name='undermantle', ramp=HIDE, smooth=64); it.clear(A.covers(b, 'torso'), .004, only=('undermantle',))
     fold_a = lambda a: abs((a + 180) % 360 - 180)
-    low = curve((0, .52), (30, .60), (60, .84), (90, 1.0), (120, .93), (150, .86), (165, .88), (180, 1.02)); up = curve((0, .40), (45, .50), (90, .66), (135, .60), (180, .60)); sl, su = C.share(.72), C.share(.42)
+    low = curve((0, .52), (30, .60), (60, .84), (90, .90), (110, .81), (130, .81), (150, .82), (165, .88), (180, 1.02)); up = curve((0, .40), (45, .50), (90, .66), (135, .60), (180, .60)); sl, su = C.share(.72), C.share(.42)
     sweep = lambda a: 20 * (1 - soft((fold_a(a) - 45) / 95)) * (1 if math.sin(rad(a)) > 0 else -1); out = lambda q, a, k=1.: (lambda t: q + k * sweep(a) * t ** 1.15); pointed = leaf(.24, 1.75, 1.35)
     def tucked(a, e, h):     # the edge of a shoulder scale that lies under its neighbour in front (middle a, outer edge e) moves with that neighbour, so it cannot come through it
         def w(p):
@@ -107,16 +107,16 @@ def mantle(it, b, f, C, CN):
         return w
     LO, UP = {}, {}; FINE = (.05, .13, .24, .37, .5, .63, .76, .87, .95)
     for i in range(1, 11):
-        t = .5 + (i - 5) * .0845; w = .056 + .010 * (i == 5); a0, a1, a = sl(t - w), sl(t + w), sl(t); d = 0 if i == 5 else 1 if i < 5 else -1; tip = low(fold_a(a)) if i else .40
-        n0 = len(it.parts); scale(it, CN, out(a0, a), out(a1, a), .12 if i in (0, 1, 10) else .34, tip, tucked(sl(t - .0845), sl(t - .0845 + w), 1) if i == 2 and b.k else tucked(sl(t + .0845), sl(t + .0845 - w), 1) if i == 8 and b.k else ub if 2 <= i <= 8 else bone(a, 1), HIDE, PALE, shape=pointed if i in (0, 1, 9, 10) else leaf(.20, 2., 1.7), belly=.007, lift=(.001, .015 + .003 * (i == 5)), twist=.008 * d, rw=.0085, rise=.003, off=.003 * (i == 5) + .004 * (i == 0), lip=0 if i in (1, 9, 10) else .022, tuck=.012 * (i in (0, 1, 9, 10)), cols=FINE); LO[i] = it.parts[n0:]
+        t = .5 + (i - 5) * .0845; w = .056 + .010 * (i == 5); near = i in (3, 4, 6, 7); a0, a1, a = sl(t - w), sl(t + w), sl(t); d = 0 if i == 5 else 1 if i < 5 else -1; tip = low(fold_a(a)) if i else .40
+        n0 = len(it.parts); scale(it, CN, out(a0, a), out(a1, a), .04 if i in (0, 1, 10) else .34, tip, tucked(sl(t - .0845), sl(t - .0845 + w), 1) if i == 2 and b.k else tucked(sl(t + .0845), sl(t + .0845 - w), 1) if i == 8 and b.k else ub if 2 <= i <= 8 else bone(a, 1), HIDE, PALE, shape=pointed if i in (0, 1, 9, 10) else leaf(.20, 2., 1.7), belly=.007, lift=(.001, .015 + .003 * (i == 5) - .003 * near), both=near, twist=.008 * d, rw=.0085, rise=.003, off=.003 * (i == 5) + .004 * (i == 0), lip=0 if i in (1, 9, 10) else .022, tuck=.012 * (i in (0, 1, 9, 10)), cols=FINE); LO[i] = it.parts[n0:]
     for i in range(10):
         t = .5 + (i - 4.5) * .0905; w = .058; a0, a1, a = su(t - w), su(t + w), su(t); d = 1 if i < 5 else -1
         if i < 2: continue                    # the large scale by the brooch takes this place
-        n0 = len(it.parts); scale(it, CN, out(a0, a, .8), out(a1, a, .8), .10, up(fold_a(a)), tucked(su(t + .0905), su(t + .0905 - w), 0) if i == 7 and b.k else ub if 2 <= i <= 7 else bone(a, 0), HIDE, LIT, shape=pointed if i in (1, 9) else leaf(.22, 2., 1.7), belly=.007, rw=.0046, rise=.0016, lift=(.012, .020) if i < 8 else (.015, .027 - .003 * b.k), lip=0 if i > 7 else .022, twist=.007 * d, cols=FINE); UP[i] = it.parts[n0:]
-    n0 = len(it.parts); a0, a1 = su(.012), su(.135); scale(it, CN, lambda t: a0 + 22 * t ** 1.15, lambda t: a1 + 20 * t ** 1.15, .10, .60, {'Spine2': 1}, HIDE, PALE, shape=leaf(.24, 1.75, 1.35, .1), belly=.009, lift=(.017, .029), twist=.002, tuck=.020, lip=0, rw=.0075, rows=(.25, .5, .75))
+        n0 = len(it.parts); scale(it, CN, out(a0, a, .8), out(a1, a, .8), .10 if 2 <= i <= 7 else .03, up(fold_a(a)), tucked(su(t + .0905), su(t + .0905 - w), 0) if i == 7 and b.k else ub if 2 <= i <= 7 else bone(a, 0), HIDE, LIT, shape=pointed if i in (1, 9) else leaf(.22, 2., 1.7), belly=.007, rw=.0046, rise=.0016, lift=(.012, .020) if i < 8 else (.015, .027 - .003 * b.k), lip=0 if i > 7 else .022, twist=.007 * d, cols=FINE); UP[i] = it.parts[n0:]
+    n0 = len(it.parts); a0, a1 = su(.012) - 4, su(.135); scale(it, CN, lambda t: a0 + 22 * t ** 1.15, lambda t: a1 + 20 * t ** 1.15, .02, .60, {'Spine2': 1}, HIDE, PALE, shape=leaf(.24, 1.75, 1.35, .1), belly=.009, lift=(.017, .029), twist=.002, tuck=.020, lip=0, rw=.0075, rows=(.25, .5, .75))
     # Every hidden edge goes down below the scale over it. In the lower row each scale lies over the one behind it, and the middle one lies over both neighbours; the upper row lies on the lower; the scale by the brooch is on top.
     top = it.parts[n0:]
-    it.front = LO[1] + LO[2] + LO[9] + LO[10] + UP[8] + UP[9]; beneath(UP[2], LO[1], gap=.015); beneath(UP[2][2:], LO[1], gap=.018, edge=.03); beneath(UP[8], UP[9], gap=.012, edge=.001)
+    it.rear = sum((LO[k] for k in range(3, 8)), []); it.front = LO[1] + LO[2] + LO[9] + LO[10] + UP[8] + UP[9]; beneath(UP[2], LO[1], gap=.015); beneath(UP[2][2:], LO[1], gap=.018, edge=.03); beneath(UP[8], UP[9], gap=.012, edge=.001)
     for lo, hi in ((7, 8), (6, 7), (3, 2), (4, 3), (5, 4), (5, 6)): beneath(UP[lo], UP[hi])
     for i in range(2, 9):
         for k in range(2, 9): beneath(LO[i], UP[k])

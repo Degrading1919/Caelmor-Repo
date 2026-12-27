@@ -1,17 +1,17 @@
 # Stillwater Serpent benchmark: untextured geometry
 
-27 December 2026. Fifth version: Collin approved the geometry on 27 December and asked for clean shoulders and refined panel edges. That correction is here and waits for the independent review. Not in the game.
+27 December 2026. Sixth version: Collin approved the geometry on 27 December and asked for clean shoulders and refined panel edges. Those corrections are here, with the reviewer's second round, and wait for a last look. Not in the game.
 Built by [serpent.py](serpent.py) with [hide.py](../tools/hide.py). Models: `../glb/stillwaterserpent_<head|torso|hands|legs|feet>_<male|female>.glb`.
 Picture: [both bodies and black outlines](serpent_geometry.jpg). Brief: [02_STILLWATER_SERPENT.md](../briefs/02_STILLWATER_SERPENT.md).
 
 | Piece | Triangles, male / female | GPU vertices | Where they went |
 |---|---|---|---|
 | head | 944 / 944 | 656 / 656 | Pointed hood with a rolled pale edge, a dark lining and a wrapped seam at the back |
-| torso | 7,063 / 6,894 | 6,438 / 6,345 | Two rows of separate scales over a soft under-mantle, neck folds, wrapped vest, shirt and sleeves |
+| torso | 7,784 / 7,614 | 7,244 / 7,238 | Two rows of separate scales over a soft under-mantle, neck folds, wrapped vest, shirt and sleeves |
 | hands | 4,456 / 4,454 | 3,731 / 3,785 | Wrapped bracer with crossed flat straps, scale layers, glove and hand guard |
-| legs | 4,580 / 4,580 | 3,952 / 3,942 | Belt and buckle, wrapped skirt, side scale tiers, hanging straps, trousers with a finished cuff |
-| feet | 3,534 / 3,534 | 2,812 / 2,808 | Leather shoe with toe and vamp, sole, wrapped shaft with a flat strap and pale edges |
-| Whole set | 20,577 / 20,406 | 17,589 / 17,536 | |
+| legs | 4,580 / 4,580 | 3,936 / 3,927 | Belt and buckle, wrapped skirt, side scale tiers, hanging straps, trousers with a finished cuff |
+| feet | 3,534 / 3,534 | 2,803 / 2,803 | Leather shoe with toe and vamp, sole, wrapped shaft with a flat strap and pale edges |
+| Whole set | 21,298 / 21,126 | 18,370 / 18,409 | |
 
 One mesh and one material per piece. The colors are placeholders for the painted textures.
 
@@ -21,7 +21,7 @@ The brief estimated 10,500 to 14,100 triangles for the set. Torso, hands and fee
 - Hands: the crossed straps and scale layers are modeled.
 - Feet: the shoe, sole, wrapped shaft, strap and two rims are separate shapes.
 
-The second version (19,760 / 19,586 triangles) passed the movement and speed tests (`../../integration/BENCHMARK_TESTS.md`). So did the third (19,998 / 19,906). This one has about 500 more triangles in the torso than the fourth and its speed has not been measured again.
+The second version (19,760 / 19,586 triangles) passed the movement and speed tests (`../../integration/BENCHMARK_TESTS.md`). So did the third (19,998 / 19,906). This one has about 1,200 more triangles in the torso than the fourth and its speed has not been measured again.
 
 ## Collin's corrections, 27 December
 Only the torso changed, on both bodies. The other four pieces are the same files as before.
@@ -30,6 +30,14 @@ Only the torso changed, on both bodies. The other four pieces are the same files
 |---|---|
 | Shoulder artifacts | Pale chips and slits on the shoulder came from hidden parts of one scale poking through the scale over it. Each scale now lies fully below the ones that cover it, and the soft layer, shirt collar and neck folds lie below the front scales |
 | Panel edges | Scale rims have more points and are rounder. On the chest, the hidden top of each strip stays under the lapped edge above it, so no strip ends in a loose line |
+
+Second round, after the review of 7ee5b0d:
+
+| Point | Change |
+|---|---|
+| Thin loops beside the arms, from the front | The scales behind the arm are shorter and have a closed inside. A small tip still shows below the front scales |
+| Rims that ended in stubs, opening beside the brooch | The front scales now start under the neck folds, so their rims run on until something covers them |
+| Mantle splitting in casting at 4.4 s | The turn from chest to shoulder is spread over more of the back, and the soft layer and vest lie lower under the rear scales |
 
 ## Changes after the third review
 | Point | Change |
@@ -69,7 +77,7 @@ Only the torso changed, on both bodies. The other four pieces are the same files
 
 ## Motion test
 `lab_suite.mjs test`, 44 movements and poses on each body, run on this version: nothing stretches in any of the 88 runs.
-Skin is found in 11 runs, 1 or 2 points each, all at the neck against the shirt collar: 2 to 7 mm in ten and 12 mm with the head turned 60 degrees.
+Skin is found in 11 runs, 1 point each, all at the neck against the shirt collar: 2 to 7 mm in ten and 12 mm with the head turned 60 degrees.
 No skin was seen in the close views looked at.
 
 Looked at on both bodies, most on this build and the rest on the few builds before it: standing, run, walk, bow draw, crossbow, casting, chop, mining, one-handed and two-handed swings, fall, overhead, kneel, bend, twist, and head turned, down and back.
@@ -78,7 +86,7 @@ Each piece was also looked at worn alone. The crouch was looked at from the fron
 ## Known faults
 - Layers still cross in many movements, by up to 35 mm: neighboring mantle scales, the vest at the belt and the side scales against the shirt.
 - In casting and the bow draw, seen from behind, a pale line crosses a shoulder scale on the drawn-in side, and small dark nicks show at some lower scale edges on the woman.
-- In casting, the scales on the shoulder that swings forward still cut each other from the front (1.2 and 2.4 s, both bodies), and the woman's back shows broken pale rims and dark nicks at 4.4 s.
+- In casting, the scales on the shoulder that swings forward still cut each other from the front (1.2 and 2.4 s, both bodies). From behind at 4.4 s one lower left scale is still cut at its edge.
 - Man, walk at 0.8 s: a small dark nick at the armhole end of the pale panel. Two hairline marks on the front scales show at rest, close-up only.
 - In casting at 2.4 s the bracer cuts into the vest, which shows a pale fringe above the belt. The animation causes it: a bare forearm enters the body at the same moment.
 - Run, from the front: the raised thigh parts the skirt, and the strap over it shows a cut edge at 0.1 s. The reviewer accepted this.
