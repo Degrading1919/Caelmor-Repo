@@ -61,3 +61,25 @@ For each family, on both bodies:
 3. **Construction.** It is built the way that material would be made: how plates join, how hide is cut, how cloth hangs.
 4. **Reuse.** Shared body measuring, skin clearing, weights and hidden undersuits are fine. A visible benchmark part with changed edges is not.
 5. **Movement.** Idle, walk, run and the class's main action, front, side and back, before it passes.
+
+# Results
+
+## Paint samples (c8d02f5), early look
+
+I rendered the man in Serpent and Echohewn from the texture thread's uncommitted files, beside the sheets, and judged the Steel stamp from its picture. Pictures: `../../textures/review/correction1_*.jpg`. **All three go in the right direction. The colors are now close to the sheets.** Nothing is passed yet, because the shapes are still changing.
+
+**Serpent**
+- Hide, trousers and gloves: right. Scales, leather and cloth can be told apart in paint only.
+- Highlight: on the skirt it reads as a painted streak. Halve the painted part and let lower roughness do the rest, so it moves with the light. The wraps on the chest have almost no sheen, and the sheet shows it clearly there.
+- Trim: warm, but so tan that it nearly matches the reed straps. Go half a step paler, toward warm cream. Give the upper mantle scales a thin, muted version of the same trim, not teal.
+- Buckle: warm it, as on the sheet. The brooch is too bright and draws the eye before the face. Mute it.
+- Belly panel: the brightness is right, but it is flat. Darken it toward its edges.
+- Boots: they turn light gray in Landing light. The sheet's are dark green-gray.
+
+**Echohewn**
+- Mantle and robe: right, and clearly two cloths.
+- Ivory: slightly pink. Collin asked for warm ivory, so move it a little toward yellow.
+- Folds: they do not carry far enough. Take two or three per panel down to the hem, getting wider and softer, and darken the cloth under the sweep and tails to separate the layers.
+
+**Steel stamp**
+- The chevron in a diamond is the right mark. It is too strong: hard, even, dark lines that catch the eye at normal distance. Make it about 4 cm, with thinner lines in mid gray and a fine light edge below, so it looks struck into the metal.
