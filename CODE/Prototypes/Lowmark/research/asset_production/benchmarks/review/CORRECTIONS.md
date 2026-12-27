@@ -895,3 +895,27 @@ Chopping at 0.7, 0.8 and 0.9 s, casting at 0.8, 2.4 and 4.4 s, running at 0.1, 0
 Small, no new round needed: in the run at 0.5 s, from behind, the repainted patch at the back of the armpit is a warm brown without rings beside the blue-gray mail. If the torso is opened again, shift that dark tone toward the mail's cool gray. The small pale flap at the right edge of the armhole at 0.9 s remains.
 
 Flicker and the movement test were not repeated; only paint changed.
+
+## Stillsilver, round 3, and Skirl, round 2 (eb74b77)
+
+Both bodies next to the sheets, standing and in 22 views in movement each, including kneel, crouch and overhead. **Both are close: one point left on each.**
+
+![Stillsilver, round 3](stillsilver_3.jpg)
+
+**Stillsilver.** The hip ends close in clean curves; with the legs apart small steps remain at the outer edge, which is fine. The man's knees are solved. The crest is right from the front and from behind, where the wave leans to the side and the blue band runs into it.
+
+1. **Crest from the side and at an angle.** There it is a round ball on top of the skull, like a bun, and casting at 1.2 s shows it as a knob. Stretch the wave along the head: let it start low near the brow, rise to its highest point behind the crown and run out toward the nape, so that it is a long swell from the side. Keep the front view as it is.
+
+![Skirl, round 2](skirl_2.jpg)
+
+**Skirl.** The crest is solved and makes the set easy to recognize. The ribs stay clean in the run. The man's waist is drawn in enough.
+
+1. **Shoulder blades.** The long base on the cap is right, but the free tip now lies almost level and points sideways, so from the front they look like small bull horns. On the sheet and in the brief they rise. In round 1 the tip was higher and cleared the helmet in every moment I looked at. Keep the new base and lift the tip again, leaning it back, not inward. About the height of round 1 is enough.
+
+Optional: the three ribs now stand apart like separate notches, shortest on the woman. If their lower ends come closer together, they will read as one fan.
+
+**Casting at 2.4 s from behind, both sets.** The opening is closed with dark cloth and is no larger than I would accept: painted Steel has a similar one, broken up by its straps, and it lasts only a moment. No more shape work is needed. It looks like a hole now because the unpainted cloth is nearly black. When these sets are painted, that cloth must be readable mail, not black, and I will check this moment again.
+
+**Kneel, crouch and overhead:** the front cloth and hip plates fold up over the thighs, as noted before. Overhead is clean on both.
+
+Left as small: the shoulder points at 4.4 s and the flecks on Stillsilver's band; the small tip of Skirl's blade beside the collar at 1.2 s.
