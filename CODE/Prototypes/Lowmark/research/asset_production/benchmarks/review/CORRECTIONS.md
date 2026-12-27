@@ -221,3 +221,38 @@ Both bodies, untextured, standing and in 16 views in movement. **The Serpent tor
 The set now has 21,298 triangles on the man and 21,126 on the woman (the modeling thread's count), above the provisional 20,000. The speed test with the final sets should show whether that matters. Collin should see the number.
 
 **Steel's armhole in casting.** The modeling thread tried a smaller opening twice, and the mail came through the added steel. A top lame on the shoulder bone had already failed in an earlier version. It stops there, and I agree. The mail at the armhole stays, and Collin decides whether that is acceptable.
+
+## Echohewn shapes, round 1 (5de1a57)
+
+Both bodies, untextured, standing and in 24 views in movement. **The flare, the layers and the horns now follow the sheet. Two small points remain before painting.**
+
+![Echohewn corrections, round 1](echohewn_corrections_1.jpg)
+
+| Collin | Result |
+|---|---|
+| "Increase the lower robe's outward flare" | Met. The sweep curves out past the hem in front and back view, and the skirt holds in walk, run and casting |
+| "Restore greater separation between outer and inner garment layers" | Met. Sweep, tails and underskirt stand clearly apart. The pale lining shows when the skirt swings, and a little from the front |
+| "Refine how the horn ornaments sit against the shoulders" | Met. They lie along the shoulder, held by both loops, and stay seated in idle, walk, run and casting |
+| "Upper-body construction approved" | Unchanged apart from the horns |
+
+1. **Sweep corners, both bodies, standing.** The lowest corner of the sweep ends in a hard point that sticks out like a flag. On the sheet it is a broad, round curve that rolls inward. Round the corner over a hand's width.
+2. **Mantle, man, casting at 1.2 s.** Two small holes or slivers show on the chest, one of them near the front rim. The woman has none.
+
+Small, no need to act: on the woman the boot top pokes through the hem from behind in the run; the layer below shows through on the thighs in the deep crouch (the modeling thread's note), which is a stress pose.
+
+## Steel in the real game (fe01439)
+
+The movement thread's final pictures: development build, both bodies, daylight at Whisperflow Landing, shade at Greyharrow, low light at Brookhollow, each at default distance, closest zoom, inspection distance and with sword and shield.
+
+![Steel in the game](steel_game_light.jpg)
+
+**Steel passes under the game's lighting.**
+- Daylight is the strongest: bright metal, clear plates, blue as the second color.
+- In shade it stands out well from the dark cobbles.
+- **Brookhollow is the weakest.** The metal has almost the same brightness as the paving and loses its highlights. The blue cloth, the dark mail and the outline keep the figure readable at default distance. I would not change the paint for this one place: lighter metal would look chalky in daylight.
+- The gauntlets, ankle bands and feet read at inspection distance. The stamp is quiet in the game and hardly visible at the closest zoom; it is a detail for inspection.
+- Sword and shield sit well in the hands and do not cut the armor.
+
+Optional: the shin plates look darker than the feet and the chest, mostly in daylight, so the feet stand out a little. On the sheet they are the same steel. A slightly lighter shin would tie them together.
+
+Still missing for Steel: the speed and geometry numbers, which will come with all three sets.
