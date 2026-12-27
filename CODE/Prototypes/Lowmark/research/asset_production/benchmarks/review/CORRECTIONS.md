@@ -610,3 +610,19 @@ The longer clumps are no problem: length is not what makes them look like leaves
 ## Homespun and Ridge wool, new weights at the front hem (058a8e8)
 
 Eight views each on both bodies, standing, walk and run. **Both still pass.** The front hem stays before the boots in the walk. On Ridge wool the small torn pieces at 0.2 s and the nick at 0.5 s in the run remain, as noted in round 2.
+
+## Ash hound pelt, round 2 (2bf6506)
+
+Both bodies, untextured, standing and in 16 views in movement. **Better, but it does not pass yet. From the back at game distance it now reads as a ragged pelt. From the front and up close it reads as torn paper or bark.**
+
+![Ash hound pelt, round 2](ashhound_2.jpg)
+
+Solved: the fur crosses the chest to the knot, the scarf is one thin fold, the shirt no longer shows through the vest, the shin plates have the right size, the cuffs lie closer, and in casting at 4.4 s the back stays closed.
+
+1. **Chest and shoulder tops.** The fur here is flat, pale plates with cut, angular edges. On the sheet it is a thick, dark, soft mass that only turns pale at the ends. Three things make the difference: the pale color covers whole plates instead of the ends; the tips are flat, without a rounded section; and there are no furrows on the surface.
+2. **Back.** The tips now lie on top of each other as flat, angular plates, close to feathers again. The draft picture the modeling thread sent me before this version, with long furrows running up into the sheet, was closer to the sheet. I would go back to that surface and keep this version's wider groups at the lower edge.
+3. **Bow at 1.2 s from behind, most on the man.** The fur under the raised arm crumples into sharp spikes. The draw is this set's main action, so it should become a soft fold. Fewer layers there, or one layer under the arm, should do it.
+
+Small: the hip fur is still thin, sharp slivers; the same surface as in point 2 would solve it. On the woman, a few tiny specks show on the front of the trousers.
+
+The set has about 23,800 triangles, well over the provisional 20,000. The overlapping plates cost much of that. One thick sheet with furrows and fewer tips should look better and cost less.
