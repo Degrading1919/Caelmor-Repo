@@ -1320,3 +1320,28 @@ To the question whether it hurts the outline: **yes, and I take back the pass fo
 1. **Close the center again without the long plate.** Keep the short plate, and widen the inner plate on each side until the two meet below it in the middle, each following its own thigh. Cut their lower edges on a slant, so that together they form the sheet's point. The gap between them then opens only when a leg is raised.
 
 The rest of Ashsteel still passes.
+
+## Ember-hardened hide and Ashsteel, last look (1388e704)
+
+![Ember-hardened hide and Ashsteel](ember_6_ashsteel_front_2.jpg)
+
+**Both pass again, on both bodies.**
+
+- **Ember-hardened hide:** the man's cloth hangs wide and even when standing, and the square flap in the run is gone. Open remark: at 0.1 and 0.2 s of the run the hem ends in short steps beside the raised thigh, now about the same on both bodies.
+- **Ashsteel:** the wedge below the belt is closed, standing and walking, and the two slanted plates bring back the sheet's point. Open remarks: at 0.3 s of the run an inner plate cuts across the short plate with a jagged edge, and the small step at the tip on the man when standing.
+
+## Memorywarden wrap, round 1 (1388e704)
+
+Both bodies next to the sheet, untextured, standing and in 24 views in movement, with the head from above. **The layout is right and it is clearly its own set: the only one that reaches the ground, with clay toggles and a banded hood. But the terraces, its main idea, get lost in the game's standing pose. Five points.**
+
+![Memorywarden wrap, round 1](memorywarden_1.jpg)
+
+**What works:** the stacked wrap from the front, the toggles, the crossed cloth, the double cuffs and dark wrappings with bare fingers, the belt, the walk. The hood is closed at the crown, and casting is clean from the front.
+
+1. **Front panels when standing.** In the build pose they form three steps. In the game the legs stand together and the panels are squeezed into a thin pointed wedge, on both bodies, so that the lower two steps disappear. Most players will see exactly this view. Let the panels follow the hips and the middle between both legs, not each thigh, so that they keep their width.
+2. **Skirt in the run.** At 0.5 s the front balloons into a round dome with dark ragged teeth, large on the man and smaller on the woman. From behind, the right hip bulges out and a torn strip shows beside it on the man. The kneel shows torn edges along the panels. The run is the most used movement, so this has to be clean.
+3. **Terraces.** The skirt is nearly a smooth cone with lines around it. On the sheet each tier stands out clearly over the next and throws a shadow, and the bound edges are broad. Let every tier flare more at its hem, by at least the 2 cm in the brief and better 3 to 4, and make the ochre bands about half as wide again.
+4. **Cape.** From the side and behind it is a smooth ball with an almost straight edge. The sheet has a heavy cloth with a clear blunt point in the middle of the back. Take over the point, flatten the shoulders a little, and let the lower layer stand off visibly.
+5. **Hood.** Round like a helmet and drawn in at the bottom. The brief says wide and heavy: let it widen toward the lower edge, as the sheet's does from behind.
+
+Small: the slit and dark cloth ends at 0.7 and 0.8 s of chopping, and the uneven left shoulder from behind at 1.2 s of casting.
