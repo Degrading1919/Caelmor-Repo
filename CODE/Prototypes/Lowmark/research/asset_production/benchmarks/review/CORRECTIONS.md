@@ -1049,3 +1049,23 @@ Both bodies next to the sheet and the man beside Mirewrought, untextured, standi
 Small: the notch at the top of the forearm shows as a dark window when standing; close it behind.
 
 At 10,500 triangles there is ample room.
+
+## Hollowglass and Deepwrought, round 2 (8c4d513)
+
+Both bodies, untextured, standing from all sides and in 11 to 12 views in movement each. **Both are much better, and one point is left on each.**
+
+![Hollowglass, round 2](hollowglass_2.jpg)
+
+**Hollowglass.** The glass is solved: thick slabs with broad faces, a slanted rim and long points, and the shoulder no longer looks like a ball in the run. The chest shard is the center of the set, and the point on the back explains it. The knee sits in its cup and wraps round the leg.
+
+1. **Plain steel.** The question was whether the ridge and the line carry: they don't. From behind I see neither the helmet ridge nor the line on the back, close up or at game distance, and the chest ridge only as a faint fold. The chest is still round like a padded shirt, on the man most of all. Use real planes, not a soft crease: two broad, nearly flat front faces meeting in a visible center edge, firm sides, and the same on the back and along the helmet's crown. On the woman the break under the chest also pinches into two small points beside the shard; let it run through evenly.
+
+![Deepwrought, round 2](deepwrought_2.jpg)
+
+**Deepwrought.** All four points are solved. The three teeth run across the whole chest and back and can be seen at game distance, the shoulders are blocks from every side, the boots are blunt and heavy, and the skirt edges are calm. It now looks built, like masonry.
+
+1. **Casting at 2.4 s, front.** Beside the right armhole loose pieces of the chest plate's edge show on top of the dark shirt, like scraps, on both bodies and most clearly on the woman; also at 2.8 s. The arm's cloth covers the rest of the plate. Pull the plate's front armhole edge in or let it follow the chest more than the arm, so that it is either fully in front or fully hidden.
+
+The shoulder over the brass key at 1.2 s is acceptable now; only a small corner shows.
+
+I did not repeat kneel, bow, block and overhead on these versions.
