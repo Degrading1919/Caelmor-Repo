@@ -3,6 +3,25 @@
 Experimental, 26 December 2026. Covers section 8 of `benchmarks/BRIEF.md`, the speed half of section 5 and the
 matched views of section 9. Nothing here touches the live game. Fitting limits are in `BENCHMARK_LIMITS.md`.
 
+## Hollowglass and Deepwrought, untextured, bd84d28 (December 27)
+
+First full movement test, both bodies, bare skin marked, no cast shadow. **Both pass, with the faults below.**
+
+| Set | Crossings man / woman | Skin, most points man / woman |
+|---|---|---|
+| Hollowglass | 176 / 202 | 1 / 0 |
+| Deepwrought | 49 / 94 | 1 / 0 |
+
+The chest stays closed under the raised arm in the bow, the chop and casting. The skin point the test finds at the chest of the Hollowglass man in casting (27 mm at 1.2 s) is not visible in the views made at that moment.
+
+- **Hollowglass, run from the front, woman (weighting or geometry):** a piece of the front cloth comes through the right hip plate at .5 s, about the size of the buckle, and a small spot shows on the left one at .2 s. First to fix.
+- **Hollowglass, casting:** ragged small ends at the top of the armhole at .8 to 2.4 s, more on the man. The left shoulder glass touches the chest shard at 1.3 s.
+- **Deepwrought, run .1 s, from behind, both bodies:** two small dark nicks on the rear plate.
+- **Deepwrought, casting:** a small dark chip beside the shoulder on the man at .8 and 1.2 s, a small pale chip low at the armhole on both at 2.4 s. The left shoulder block reaches the brass key on the chest at 1.3 s.
+- **Kneel (stress pose):** the front cloth opens beside the raised thigh on both sets.
+
+Not done: speed, mixed outfits, painted versions.
+
 ## Ashsteel, untextured, cc8d215 (December 27)
 
 First full movement test, both bodies, bare skin marked, no cast shadow. **Held for one fault in the run.** Crossings 19 man, 66 woman, the lowest of the untextured sets so far. Skin 1 point at the head on the man, none on the woman.
