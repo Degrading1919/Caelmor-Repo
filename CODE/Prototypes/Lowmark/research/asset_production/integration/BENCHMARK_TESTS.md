@@ -10,6 +10,8 @@ Full movement test, both bodies, bare skin marked, no cast shadow. **Held for on
 - **Holds the set:** the raised thigh comes through the green front cloth in the run at .1, .2 and .5 s, both bodies. Clean at .4 and .6 s and in the walk.
 - **Smaller:** a dark hole and a slit in the cape's lower layer from behind in casting at 4.4 s (woman); a nick in the front cloth in the hit at .3 s (woman); a notch in the rear hem in the run at .5 s (woman); ragged cloth ends under the arm in the chop at .8 s; the hip plates cut into each other in the crouch.
 
+**Update, 15588c4: passes.** Only the legs changed: the front cloth is longer, lies further out and moves with both thighs. Full test repeated, crossings 258 man, 186 woman, skin as before. No thigh through the front or rear cloth in the run or walk, both bodies. In the run at .5 s and in the kneel the cloth's upper corner folds up over the belt as a stiff flap; the front cloths of Steel and Deepwrought rise the same way. Standing, the hem has a step. The cape hole in casting and the cloth ends in the chop are unchanged.
+
 ## Tarnish serpent, untextured, d0e0ca4 (December 27)
 
 Full movement test, both bodies, bare skin marked, no cast shadow. **Held for one fault.** Crossings 277 man, 250 woman. Skin: up to 7 points at the man's head, none on the woman; the views show skin only in the hood opening.
@@ -93,6 +95,8 @@ First full movement test, both bodies, bare skin marked, no cast shadow. **Held 
 - **Kneel (stress pose):** the thigh stands bare between the strips, the same fault as in the run.
 
 **Update, 8dabced: passes.** The front strips now lie on the raised thigh in the run, both bodies. The thigh shows in the opening between them and the middle plate, which stays with the hips, so thigh and middle plate still cross along its edge at .2 and .5 s. It reads as a skirt that opens. In the crouch the front of the thighs stands bare. Full test repeated: crossings 30 man, 73 woman (19 and 66 before), skin as before. The nick at the back and the triangle in casting are unchanged.
+
+**Reopened, 8dabced (seen again at 15588c4): held.** The crossing between thigh and middle plate described above was judged too gently. In the run at .1 to .6 s, clearest at .2 and .5 s, the raised thigh cuts away the lower part of the middle plate up to the orange line, both bodies. Ember-hardened hide was held for the same fault, so the same standard applies here. The walk is clean.
 
 ## Mirewrought, untextured, a2f796e (December 27)
 
