@@ -28,6 +28,7 @@ Full movement test repeated on eight untextured sets and on the painted Steel, b
 This replaces the hold on 284b99a below.
 
 **Update, 4e8e251:** the pale surface in the armhole is painted dark. Chop at .6 to .9 s and casting at 1.2 and 2.4 s viewed on both bodies, next to a5541d9: passes, nothing else changed. By the texture thread's account only paint changed, so the counts above stand.
+The review passed it too. Rendered in the development build at 4e8e251, both bodies, in daylight, shade and low light, at the three distances and with sword and shield: no faults seen. The figures are standing still there; chopping and casting were viewed in the lab only.
 
 ## Painted Steel with the chest panel, 284b99a (December 27)
 
