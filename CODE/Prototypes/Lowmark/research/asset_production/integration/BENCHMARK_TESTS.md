@@ -3,6 +3,18 @@
 Experimental, 26 December 2026. Covers section 8 of `benchmarks/BRIEF.md`, the speed half of section 5 and the
 matched views of section 9. Nothing here touches the live game. Fitting limits are in `BENCHMARK_LIMITS.md`.
 
+## Firstlight vestments, untextured, 378699d5 (December 27)
+
+Full movement test, both bodies, bare skin marked, no cast shadow; hands, skirt sides, hem and waist also viewed without the marking. **Held for one fault.** Crossings 195 man, 192 woman. The fingers are bare, so the skin count includes the hands.
+
+- **Holds the set (what looks like the lower leg through the robe):** in the walk at .3 s a ragged pale strip stands out of the rear side fold at calf height on the left, both bodies, longest on the woman, where it reaches the hem. In the walk at .8 s a smaller one on the right, both bodies.
+- **Probably the same cause:** a pale patch on the left thigh in the hit at .3 s, both bodies, larger on the man.
+- **Run from behind, .1 and .6 s:** the raised foot lifts the hem into an angular fold, and calf and shoe come out beneath it.
+- **Smaller:** an uneven line over the raised thigh in the run at .2 and .5 s; a thin dotted line at the waist behind in the run; the yoke crumples at the left shoulder in casting at 1.2 and 1.3 s, more on the woman; cloth ends under the arm in the chop.
+- **Fine:** hands free standing, walking and running; no thigh through the front or rear cloth in the walk; hood from above, bow, slash, mining.
+
+Not done: speed, mixed outfits, painted version.
+
 ## Flaremoth silk, untextured, 3e2200d2 (December 27)
 
 Full movement test, both bodies, bare skin marked, no cast shadow; hands and the left side of the skirt also viewed without the marking. **Held for one fault.** Crossings 161 man, 153 woman. The fingers are bare, so the skin count includes the hands.
