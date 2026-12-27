@@ -1,6 +1,6 @@
 # Goat leather: geometry
 
-27 December 2026. Second version, after review round 1, untextured, both bodies. Not in the game.
+27 December 2026. Third version, after passing review round 2, untextured, both bodies. Not in the game.
 
 Brief: `../briefs/ranged/02_GOAT_LEATHER.md`. Build: `goatleather.py`, with the quilting, fleece and horn toggles in `../tools/soft.py`. Pictures: `goatleather_geometry.jpg`.
 
@@ -10,12 +10,12 @@ Thick rolls of fleece at every opening, large soft quilted diamonds, and horn to
 ## Counts, male / female
 | Piece | Triangles | GPU vertices |
 |---|---|---|
-| head | 2,012 / 1,996 | 2,598 / 2,592 |
-| torso | 7,272 / 6,990 | 8,705 / 8,398 |
+| head | 2,088 / 2,072 | 2,650 / 2,627 |
+| torso | 7,352 / 6,990 | 8,894 / 8,398 |
 | hands | 3,308 / 3,306 | 3,010 / 3,078 |
 | legs | 4,912 / 5,040 | 5,306 / 5,530 |
 | feet | 4,558 / 4,630 | 4,114 / 4,223 |
-| **Set** | 22,062 / 21,962 | 23,733 / 23,821 |
+| **Set** | 22,218 / 22,038 | 23,974 / 23,856 |
 
 The set is about 2,000 triangles over the provisional 20,000: the round cushions and the fuller collar need them. The GPU count is higher than in other sets, because color changes along every seam and between tufts of fleece.
 
@@ -28,6 +28,10 @@ The set is about 2,000 triangles over the provisional 20,000: the round cushions
 - Fleece along the cape hem is thicker.
 - Renamed from `goat` to `goatleather`, like the overnight pieces.
 
+## Changed after round 2
+- Casting, 2.4 s: the man's collar sits lower beside the neck and leaves the mouth free.
+- Hood: the seams meet in a small leather button that closes the tip.
+
 ## Changes from the sheet
 - The center panels end in a soft, rounded lozenge, as the brief rules.
 - Diamonds: about three across the chest, modeled as valleys. The sides of the coat under the arms are plain.
@@ -35,7 +39,7 @@ The set is about 2,000 triangles over the provisional 20,000: the round cushions
 
 ## Movement test
 `lab_suite.mjs test`, 45 movements and poses on each body, 90 results.
-- Skin in 11 results, 1 to 2 points each at the head and neck, 7 mm at most.
+- Skin in 11 results, 1 to 2 points each at the head and neck, 7 mm at most. The hood button was added after this run and moves with the hood.
 - No stretched parts.
 
 Looked at on both bodies: standing from six sides, the neck from front and back, run, casting with and without a staff, bow, two-handed swing, mining, crouch, kneel, high step, head turn, head down, head back, arms back.

@@ -1126,9 +1126,9 @@
   "name": "Goat Leather Hood",
   "category": "head",
   "family": "steel",
-  "tris": 1996,
+  "tris": 2072,
   "budget": 9000,
-  "gpu_verts": 2592,
+  "gpu_verts": 2627,
   "zones": 1,
   "draw_calls": 1,
   "open_edges": 0,
@@ -1136,7 +1136,7 @@
   "size": [
    0.281,
    0.276,
-   0.281
+   0.286
   ],
   "min": [
    -0.141,
@@ -1146,22 +1146,22 @@
   "max": [
    0.141,
    0.134,
-   1.696
+   1.702
   ],
   "anchors": {},
   "set": "goatleather_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 118172
+  "glb_bytes": 120320
  },
  "goatleather_head_male": {
   "id": "goatleather_head_male",
   "name": "Goat Leather Hood",
   "category": "head",
   "family": "steel",
-  "tris": 2012,
+  "tris": 2088,
   "budget": 9000,
-  "gpu_verts": 2598,
+  "gpu_verts": 2650,
   "zones": 1,
   "draw_calls": 1,
   "open_edges": 0,
@@ -1169,7 +1169,7 @@
   "size": [
    0.295,
    0.294,
-   0.287
+   0.293
   ],
   "min": [
    -0.147,
@@ -1179,13 +1179,13 @@
   "max": [
    0.147,
    0.167,
-   1.738
+   1.744
   ],
   "anchors": {},
   "set": "goatleather_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 118476
+  "glb_bytes": 120664
  },
  "goatleather_legs_female": {
   "id": "goatleather_legs_female",
@@ -1291,9 +1291,9 @@
   "name": "Goat Leather Coat",
   "category": "torso",
   "family": "steel",
-  "tris": 7272,
+  "tris": 7352,
   "budget": 9000,
-  "gpu_verts": 8705,
+  "gpu_verts": 8894,
   "zones": 2,
   "draw_calls": 1,
   "open_edges": 0,
@@ -1301,7 +1301,7 @@
   "size": [
    0.851,
    0.436,
-   0.637
+   0.638
   ],
   "min": [
    -0.426,
@@ -1311,13 +1311,13 @@
   "max": [
    0.426,
    0.24,
-   1.55
+   1.551
   ],
   "anchors": {},
   "set": "goatleather_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 595336
+  "glb_bytes": 608080
  },
  "homespun_feet_female": {
   "id": "homespun_feet_female",
@@ -1522,9 +1522,9 @@
   "name": "Homespun Robe Skirt",
   "category": "legs",
   "family": "steel",
-  "tris": 7816,
+  "tris": 7938,
   "budget": 9000,
-  "gpu_verts": 6003,
+  "gpu_verts": 6078,
   "zones": 2,
   "draw_calls": 1,
   "open_edges": 0,
@@ -1548,16 +1548,16 @@
   "set": "homespun_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 396472
+  "glb_bytes": 401404
  },
  "homespun_legs_male": {
   "id": "homespun_legs_male",
   "name": "Homespun Robe Skirt",
   "category": "legs",
   "family": "steel",
-  "tris": 8049,
+  "tris": 8171,
   "budget": 9000,
-  "gpu_verts": 6181,
+  "gpu_verts": 6261,
   "zones": 2,
   "draw_calls": 1,
   "open_edges": 0,
@@ -1581,7 +1581,7 @@
   "set": "homespun_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 408188
+  "glb_bytes": 413404
  },
  "homespun_torso_female": {
   "id": "homespun_torso_female",
@@ -2118,20 +2118,20 @@
   "family": "steel",
   "tris": 1096,
   "budget": 9000,
-  "gpu_verts": 680,
+  "gpu_verts": 664,
   "zones": 1,
   "draw_calls": 1,
   "open_edges": 0,
   "sliver_tris": 0,
   "size": [
    0.298,
-   0.298,
-   0.287
+   0.297,
+   0.28
   ],
   "min": [
    -0.149,
-   -0.162,
-   1.42
+   -0.161,
+   1.426
   ],
   "max": [
    0.149,
@@ -2142,7 +2142,7 @@
   "set": "ridgewool_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 32656
+  "glb_bytes": 32080
  },
  "ridgewool_head_male": {
   "id": "ridgewool_head_male",
@@ -2151,20 +2151,20 @@
   "family": "steel",
   "tris": 1096,
   "budget": 9000,
-  "gpu_verts": 680,
+  "gpu_verts": 664,
   "zones": 1,
   "draw_calls": 1,
   "open_edges": 0,
   "sliver_tris": 0,
   "size": [
    0.313,
-   0.321,
-   0.291
+   0.32,
+   0.285
   ],
   "min": [
    -0.156,
-   -0.148,
-   1.459
+   -0.147,
+   1.466
   ],
   "max": [
    0.156,
@@ -2175,139 +2175,139 @@
   "set": "ridgewool_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 32648
+  "glb_bytes": 32072
  },
  "ridgewool_legs_female": {
   "id": "ridgewool_legs_female",
   "name": "Ridge Wool Bell Skirt",
   "category": "legs",
   "family": "steel",
-  "tris": 5024,
+  "tris": 5324,
   "budget": 9000,
-  "gpu_verts": 3129,
+  "gpu_verts": 3437,
   "zones": 1,
   "draw_calls": 1,
   "open_edges": 0,
   "sliver_tris": 0,
   "size": [
-   0.775,
-   0.568,
-   0.982
+   0.856,
+   0.577,
+   0.983
   ],
   "min": [
-   -0.388,
-   -0.242,
-   0.131
+   -0.428,
+   -0.248,
+   0.13
   ],
   "max": [
-   0.386,
-   0.327,
+   0.428,
+   0.329,
    1.113
   ],
   "anchors": {},
   "set": "ridgewool_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 218556
+  "glb_bytes": 237492
  },
  "ridgewool_legs_male": {
   "id": "ridgewool_legs_male",
   "name": "Ridge Wool Bell Skirt",
   "category": "legs",
   "family": "steel",
-  "tris": 5024,
+  "tris": 5324,
   "budget": 9000,
-  "gpu_verts": 3132,
+  "gpu_verts": 3433,
   "zones": 1,
   "draw_calls": 1,
   "open_edges": 0,
   "sliver_tris": 0,
   "size": [
-   0.796,
-   0.592,
-   0.934
+   0.881,
+   0.602,
+   0.935
   ],
   "min": [
-   -0.399,
-   -0.254,
-   0.131
+   -0.44,
+   -0.261,
+   0.13
   ],
   "max": [
-   0.397,
-   0.339,
+   0.441,
+   0.341,
    1.065
   ],
   "anchors": {},
   "set": "ridgewool_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 218960
+  "glb_bytes": 237500
  },
  "ridgewool_torso_female": {
   "id": "ridgewool_torso_female",
   "name": "Ridge Wool Bell Coat",
   "category": "torso",
   "family": "steel",
-  "tris": 4584,
+  "tris": 4828,
   "budget": 9000,
-  "gpu_verts": 2602,
+  "gpu_verts": 3042,
   "zones": 2,
   "draw_calls": 1,
   "open_edges": 0,
   "sliver_tris": 0,
   "size": [
    0.814,
-   0.363,
-   0.554
+   0.36,
+   0.559
   ],
   "min": [
    -0.407,
    -0.183,
-   0.918
+   0.913
   ],
   "max": [
    0.407,
-   0.179,
+   0.177,
    1.472
   ],
   "anchors": {},
   "set": "ridgewool_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 186296
+  "glb_bytes": 212452
  },
  "ridgewool_torso_male": {
   "id": "ridgewool_torso_male",
   "name": "Ridge Wool Bell Coat",
   "category": "torso",
   "family": "steel",
-  "tris": 4566,
+  "tris": 4810,
   "budget": 9000,
-  "gpu_verts": 2591,
+  "gpu_verts": 3029,
   "zones": 2,
   "draw_calls": 1,
   "open_edges": 0,
   "sliver_tris": 0,
   "size": [
-   0.961,
-   0.43,
-   0.62
+   0.962,
+   0.426,
+   0.626
   ],
   "min": [
-   -0.48,
+   -0.481,
    -0.186,
-   0.906
+   0.899
   ],
   "max": [
-   0.48,
-   0.243,
-   1.526
+   0.481,
+   0.24,
+   1.525
   ],
   "anchors": {},
   "set": "ridgewool_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 185804
+  "glb_bytes": 211908
  },
  "steel_feet_female": {
   "id": "steel_feet_female",

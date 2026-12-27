@@ -39,7 +39,7 @@ def torso(b):
     P = [CN(mix(A0 + 5 * soft(lo(0)), 180, s), lo(s), .008) for s in [0, .02, .05, .09, .14] + [.14 + .86 * i / 16 for i in range(1, 17)]]; P = [CN(A0 + 1, .42, .010), CN(A0 + 2.5, .52, .010)] + P + [P[-2].copy()]; P[-1].x *= -1
     fleece(it, P[:-1], .0210 * f, cb, WOOL, seed=2, ends=.6)
     # the big double collar
-    m = curve((0, .13), (35, Z(b, .175, .135)), (80, Z(b, .125, .075)), (125, .01), (180, -.02)); a_ = [4 + 176 * i / 13 for i in range(14)]; full = lambda q: [CN(a, *q(a)) for a in a_] + [CN(360 - a, *q(a)) for a in a_[-2::-1]]; CH = {'Spine2': 1}; up = lambda p: (0, 0, 1)
+    m = curve((0, .13), (35, Z(b, .222, .135)), (80, Z(b, .180, .075)), (125, .01), (180, -.02)); a_ = [4 + 176 * i / 13 for i in range(14)]; full = lambda q: [CN(a, *q(a)) for a in a_] + [CN(360 - a, *q(a)) for a in a_[-2::-1]]; CH = {'Spine2': 1}; up = lambda p: (0, 0, 1)
     k = dict(name='collar', both=False, n=10, step=.66, lump=.11, ends=.72, up=up); drop = lambda a, w: 1 - soft((a - 2) / w)
     R_ = full(lambda a: (m(a) + .25 + .13 * drop(a, 62) + .03 * soft((a - 100) / 60), .026 * f)); fleece(it, R_, lambda t: .038 * f * (.70 + .30 * math.sin(math.pi * t) ** .5), ride(cb, R_), WOOL, seed=3, **k)
     R_ = full(lambda a: (m(a) + .02 + .24 * drop(a, 60), .034 * f)); fleece(it, R_, lambda t: .036 * f * (.68 + .32 * math.sin(math.pi * t) ** .5), ride(cb, R_), WOOL, seed=4, **k)
@@ -139,6 +139,7 @@ def head(b):
     wp = curve((0, 0), (.125, .045), (.25, .13), (.375, .24), (.5, .38), (.625, .53), (.75, .69), (.875, .85), (1, 1)); hh = lambda t: mix(pt, bo, t)
     quilt(it, S, 180, lambda t: A0(hh(t)), pt, bo, 2, 2, .0110, HD, BROWN, off=.004, warp=wp)
     cord(it, [S(180, h, .006) for h in (pt - .002, z(1.714), z(1.696), z(1.672), z(1.64), z(1.60), z(1.55), z(1.51), z(1.478))], .0045, DARK, HD, 'hood_seam', n=5, both=False, up=lambda p: p - Vector((0, cy, z(1.60))))
+    cord(it, [Vector((0, cy, pt + q)) for q in (-.010, .002, .010, .016, .020)], lambda t: .0170 * f * curve((0, .9), (.45, 1.), (.8, .72), (1, .30))(t), DARK, HD, 'hood_seam', n=8, both=False, up=lambda p: (0, 1, 0))          # the seams meet in a small leather button
     hs = [bo, z(1.470), z(1.482), z(1.505), z(1.53), z(1.56), z(1.595), z(1.625), z(1.648), z(1.662), z(1.6719)]; P = [S(A0(h), h, .004) for h in hs]; P[-1].x = 0; Q = P + [Vector((-p.x, p.y, p.z)) for p in P[-2::-1]]; fleece(it, Q, .0150 * f, HD, WOOL, name='hood_fleece', both=False, seed=9, ends=.8, up=lambda p: p - Vector((0, cy, p.z)))
     fleece(it, [S(a, z(1.474), .004) for a in [58 + 244 * i / 14 for i in range(15)]], .0150 * f, HD, WOOL, name='hood_fleece', both=False, seed=10, ends=.8, up=lambda p: p - Vector((0, cy, p.z)))
     m = len(Q); hl = curve((bo, 98), (z(1.505), 98), (z(1.55), 92), (z(1.60), 78), (z(1.64), 56), (z(1.660), 34), (ap, 0))      # dark lining back to the hairline, and behind the jaw

@@ -21,17 +21,26 @@ class Robe:
             else: hi = m
         r = 180 - lo if back else lo; return r if x >= 0 else 360 - r
 
-def robe_bind(b, zt, zb, knee=.85, front=(.045, .115), back=(.010, .15)):
-    """Skirt cloth hangs from the hips. The middle is carried by both legs together, the sides go with their own leg. The bend at the knee is long and soft, so the layers fold without crossing."""
+def robe_bind(b, zt, zb, knee=.85, front=(.045, .115), back=(.010, .15), side=(.1, .1, 0.)):
+    """Skirt cloth hangs from the hips. The middle is carried by both legs together, the sides go with their own leg. The bend at the knee is long and soft, so the layers fold without crossing. side: (from, over, share), by how much less the cloth at the sides follows the legs, so a wide hem stays wide when the legs close.
+    The game keeps four bones per point. The hips are out before the knee begins, and `side` should begin where only one leg is left, or neighbouring points lose different bones and the layers tear through each other."""
     kz = b.J['LeftLeg'].z
     def w(p):
-        a = .92 * soft((zt - p.z) / (zt - zb)); r = soft((p.y + .03) / .06); lo = soft((zt - .35 - p.z) / .35); s = soft((abs(p.x) - mix(front[0] + .040 * lo, back[0], r)) / mix(front[1], back[1], r)); s = .5 + .5 * math.copysign(s, p.x); g = knee * soft((kz + .16 - p.z) / .42)
-        return {k: v for k, v in {'Hips': 1 - a, 'LeftUpLeg': a * s * (1 - g), 'LeftLeg': a * s * g, 'RightUpLeg': a * (1 - s) * (1 - g), 'RightLeg': a * (1 - s) * g}.items() if v > 1e-4}
+        a = soft((zt - p.z) / (zt - zb)) * (1 - side[2] * soft((abs(p.x) - side[0]) / side[1])); r = soft((p.y + .03) / .06); lo = soft((zt - .35 - p.z) / .35); s = soft((abs(p.x) - mix(front[0] + .040 * lo, back[0], r)) / mix(front[1], back[1], r)); s = .5 + .5 * math.copysign(s, p.x); g = knee * soft((kz + .16 - p.z) / .42)
+        o = {'Hips': 1 - a, 'LeftUpLeg': a * s * (1 - g), 'LeftLeg': a * s * g, 'RightUpLeg': a * (1 - s) * (1 - g), 'RightLeg': a * (1 - s) * g}
+        return {k: v for k, v in o.items() if v > 1e-4}
     return w
 
-def layer(C, inner, outer, w, z0, z1):
-    """Weights for a cloth layer: in front, each place takes those of the outer cloth exactly in front of it (same angle and height on C), so the two bend alike. Behind, it keeps its own."""
-    G = [(C(a * 3, mix(z0, z1, h / 60), inner(mix(z0, z1, h / 60))), C(a * 3, mix(z0, z1, h / 60), outer(mix(z0, z1, h / 60)))) for a in range(120) for h in range(61)]; T = KDTree(len(G))
+def behind(C, UA, inner, outer, top, push=.008, wide=(.18, .06)):
+    """An under-robe whose columns lie behind those of the outer cloth. UA(share round, height): angle of the outer cloth there. Near the front it lies straight behind the outer cloth, not along its normal, so the step from leg to leg cannot push it through from either side.
+    Returns the surface S(share, height, offset) and the pairs (place on it, place on the outer cloth) for `layer`."""
+    def both(u, h, x=0.):
+        q = UA(u, h); p, o = C(q, h, inner(h) + x), C(q, h, outer(h)); r = soft((.01 - o.y) / .06) * (1 - soft((abs(o.x) - wide[0]) / wide[1])) * soft((top - .10 - h) / .15); return Vector((mix(p.x, o.x, r), p.y + push * r, p.z)), o
+    return (lambda u, h, x=0.: both(u, h, x)[0]), [both(i / 180, mix(.12, top, j / 60)) for i in range(180) for j in range(61)]
+
+def layer(C, inner, outer, w, z0, z1, G=None):
+    """Weights for a cloth layer: in front, each place takes those of the outer cloth exactly in front of it (same angle and height on C), so the two bend alike. Behind, it keeps its own. G: use these pairs (place on the layer, place on the outer cloth) instead."""
+    G = G or [(C(a * 3, mix(z0, z1, h / 60), inner(mix(z0, z1, h / 60))), C(a * 3, mix(z0, z1, h / 60), outer(mix(z0, z1, h / 60)))) for a in range(120) for h in range(61)]; T = KDTree(len(G))
     for i, (g, _) in enumerate(G): T.insert(g, i)
     T.balance()
     def f(p):

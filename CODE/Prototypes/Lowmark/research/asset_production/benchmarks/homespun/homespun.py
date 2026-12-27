@@ -7,7 +7,7 @@ from plate import Hull, Limb, under, plate, curve, line, soft, clamp, mix
 from hide import Norm, Cape, beneath, tube, fold, cord, strip, shoe, seam
 from slab import slat, slim
 from drape import cape_bind
-from robe import Robe, robe_bind, fray, rope, layer
+from robe import Robe, robe_bind, fray, rope, layer, behind
 OAT = ('#5a4d38', '#8c7b5c', '#b7a582', '#d8c9a8'); MOSS = ('#2f2a1b', '#4d4730', '#6d6547', '#918864'); DEEP = ('#282417', '#403b28', '#5b543b', '#7b7354'); LINEN = ('#5e5644', '#8f866e', '#bbb196', '#ddd5bd'); WRAP = ('#1e1814', '#352b25', '#4e4138', '#6f5f53')
 ROPE = ('#5a4424', '#8f6f3f', '#bd9a60', '#e2c48c'); WOOD = ('#4a2814', '#7d4823', '#a86a37', '#cf9458'); SHOE = ('#24150d', '#432a1b', '#61402a', '#875d3f'); SOLE = ('#1a100a', '#2f1e13', '#4a3020', '#694730'); DYE = ('#262c18', '#3f4a28', '#59663a', '#7a8855'); INK = ('#15120b', '#201c12', '#2e291b', '#3f3927')
 new = lambda b, n, slot: Worn(b, 'x', 'Homespun ' + n, slot, 'steel', 9000, metal=WOOD, wrap=OAT); Z = lambda b, m, f: (m, f)[b.k]; rad = math.radians; SP = lambda n: tuple(i / n for i in range(1, n)); fa = lambda a: abs((a + 180) % 360 - 180)
@@ -73,18 +73,21 @@ def skirt(b):
     return Robe(r, Z(b, 1.0, 1.05), .16, F=((40, 9, .5), (68, 10, .9), (98, 11, 1.1), (126, 10, .8), (152, 10, 1.), (173, 7, .8)), G=((62, 6, 1.), (84, 6, 1.2), (112, 6, 1.), (136, 6, 1.2), (160, 5, 1.)), f=(1., .97)[b.k], deep=.042, pinch=.013)
 
 def legs(b):
-    it = new(b, 'Robe Skirt', 'legs'); trousers(it, low=-.002, ramp=SHOE); C = skirt(b); f = C.f; HP = {'Hips': 1}; belt, bb = Z(b, 1.050, 1.098), Z(b, .992, 1.042); top = Z(b, 1.010, 1.060); bd = robe_bind(b, bb - .03, b.J['LeftUpLeg'].z - .20, front=(.020, .075), back=(.010, .15)); out = lambda o, g=.003: (lambda z: g + (o - g) * soft((top - .02 - z) / .16))
+    it = new(b, 'Robe Skirt', 'legs'); trousers(it, low=-.002, ramp=SHOE); C = skirt(b); f = C.f; HP = {'Hips': 1}; belt, bb = Z(b, 1.050, 1.098), Z(b, .992, 1.042); top = Z(b, 1.010, 1.060); bd = robe_bind(b, bb - .03, b.J['LeftUpLeg'].z - .20, front=(-.04, .26), back=(-.02, .23)); out = lambda o, g=.003: (lambda z: g + (o - g) * soft((top - .02 - z) / .16))
     # the change from leg to leg lies near the slit, so the front panels stay flat
     U_, O_, Y_ = out(-.036, -.002), out(.004), out(.024, .008); RW = lambda h: tuple((top - z) / (top - h) for z in (.93, .84, .75, .66, .585, .51, .435, .36)); k = dict(role='wrap', bind=bd, smooth=64, th=.0045, rim='', bevel='b')
     def sheet(a0, a1, zb, o, zt=top, rows=(.2, .4, .6, .8), **q): return plate(it, lambda a, h, x=0.: C(a, h, o(h) + x), a0, a1, zt, zb, rows=rows, **{**k, **q})
     # outer cloth: one piece from the left front edge round the back to the right front edge, a little open left of the middle
     q0, q1 = lambda t: C.at(mix(.026, .064, soft(t)) * f, mix(top, .27, t)), lambda t: C.at(mix(.012, -.020, soft(t)) * f, mix(top, .27, t)) + (0 if mix(.012, -.020, soft(t)) < 0 else 360)
     hm = curve((0, .262), (18, .285), (50, .325), (90, .340), (135, .318), (165, .290), (180, .278)); an = lambda s: mix(12, 356, s); cs, ed = fray(lambda s: hm(fa(an(s))), 58, 1, .010, .030, 4)
-    sheet(q0, q1, ed, O_, cols=cs, rows=RW(.30), edges='blr', bevel='blr', lip=.007, both=False, ramp=OAT, name='outer_robe')
+    sheet(q0, q1, ed, O_, cols=cs, rows=RW(.30), edges='blr', bevel='blr', lip=.004, both=False, ramp=OAT, name='outer_robe')
     # darker robe underneath, all round, longest in front of the shins; its columns are those of the outer cloth, so the two bend alike
     lay = lambda o: (lambda p: bd(Vector((p.x, p.y, 0)) * (1 + o * soft((.01 - p.y) / .06) / max(.05, math.hypot(p.x, p.y))) + U * p.z))      # each layer takes the weights of the outer cloth right in front of it (behind, both keep their own)
     K = (q1(.5) - q0(.5)) / 360; cu, eu = fray(lambda s: .185 + .012 * math.sin(math.tau * 4 * s + 1), 0, 3, .009, .026, 4, cols=[c * K for c in cs] + [mix(K, 1, q) for q in (0, .33, .67)])
-    sheet(q0, lambda t: q0(t) + 360, eu, U_, cols=cu, rows=RW(.185) + (.93,), edges='b', lip=.03, both=False, ramp=DEEP, name='under_robe', bind=layer(C, U_, O_, bd, .15, top))
+    def UA(u, h):       # share of the way round -> angle, with every column exactly behind the same column of the outer cloth, also where the front edges slant
+        t = clamp((top - h) / (top - hm(fa(an(clamp(u / K)))))); x, y = q0(t), q1(t); return mix(x, y, u / K) if u < K else mix(y, x + 360, (u - K) / (1 - K))
+    US, G = behind(C, UA, U_, O_, top, push=Z(b, .018, .011), wide=(.24, .07))
+    plate(it, US, 0, 1, top, eu, cols=cu, rows=RW(.185) + ((top - .305) / (top - .185), (top - .245) / (top - .185)), edges='b', both=False, ramp=DEEP, name='under_robe', **{**k, 'lip': .03, 'bind': layer(C, 0, 0, bd, 0, 0, G)})
     # short side flaps, cut on a slant
     cs, ed = fray(lambda s: curve((0, bb - .02), (.10, Z(b, .86, .90)), (.30, Z(b, .785, .815)), (.55, Z(b, .760, .790)), (.80, Z(b, .775, .805)), (.94, Z(b, .83, .87)), (1, Z(b, .90, .94)))(s), 18, 2, .008, .024, 4); sheet(38, 146, ed, Y_, cols=cs, edges='blr', bevel='blr', lip=.02, ramp=MOSS, name='side_flap', bind=lay(-.020))
     # the patch: square, plain and slightly crooked, with eight stitches

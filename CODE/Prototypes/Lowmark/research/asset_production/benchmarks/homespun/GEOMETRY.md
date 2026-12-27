@@ -1,6 +1,6 @@
 # Homespun: geometry
 
-27 December 2026. Third version, after review round 2 (passed) and the movement test, untextured, both bodies. Not in the game.
+27 December 2026. Fourth version, after review round 2 (passed) and the second movement test, untextured, both bodies. Not in the game.
 
 Brief: `../briefs/mage/01_HOMESPUN.md`. Build: `homespun.py`, with the skirt surface, frayed hems and twisted rope in `../tools/robe.py`. Pictures: `homespun_geometry.jpg`.
 
@@ -13,9 +13,9 @@ A plump twisted rope with a full knot and two hanging ends, sleeves pushed up in
 | head | 1,044 / 1,044 | 652 / 652 |
 | torso | 4,386 / 4,404 | 2,975 / 2,981 |
 | hands | 3,120 / 3,120 | 2,689 / 2,687 |
-| legs | 8,049 / 7,816 | 6,181 / 6,003 |
+| legs | 8,171 / 7,938 | 6,261 / 6,078 |
 | feet | 2,342 / 2,342 | 1,768 / 1,762 |
-| **Set** | 18,941 / 18,726 | 14,265 / 14,085 |
+| **Set** | 19,063 / 18,848 | 14,345 / 14,160 |
 
 ## Changed after round 1
 - Patch: moved outward. The change from one leg to the other now lies near the slit, so both front panels stay flat and the patch keeps its size when standing and walking.
@@ -28,7 +28,7 @@ A plump twisted rope with a full knot and two hanging ends, sleeves pushed up in
 - Bare fingers: the glove is gone. The test page treats this set like Echohewn since 6123626. The game needs the same rule when the set is integrated.
 
 ## Changed after round 2 and the movement test
-- Walk: the under-robe no longer breaks through beside the patch. In front, each place on it now bends exactly like the outer cloth before it.
+- Walk: the under-robe no longer breaks through beside the patch. The third version did not fix this; my check then used only front views with cast shadow, which hid it. Two causes: some points hung from five bones where the game keeps four, so neighbouring points moved differently, and the under-robe was offset sideways where the cloth slopes from leg to leg. Now no point needs a fifth bone, the change between the legs is wider, and the under-robe lies straight behind the outer cloth.
 - Run: the trouser leg no longer comes through the back of the skirt. The trousers follow the cloth lower down.
 - The tunic lies deeper under the cape, and the trousers end below the rope.
 
@@ -38,12 +38,12 @@ A plump twisted rope with a full knot and two hanging ends, sleeves pushed up in
 
 ## Movement test
 `lab_suite.mjs test`, 45 movements and poses on each body, 90 results.
-- Skin in 61 results. Nearly all are 2 to 8 points at the edge of the wraps on the bare hands, up to 21 mm at the thumb. The rest are at the head and neck, up to 7 mm in game movements and 12 mm in the head turn pose. None at the legs.
-- 71 results report small parts that change size, at the hanging rope and the patch with its stitches, which bend with the skirt.
+- Skin in 61 results. Nearly all are at the edge of the wraps on the bare hands. Three are at the head: 7 mm while chopping, 5 mm in the twist pose and 12 mm in the head turn pose. None at the legs.
+- 72 results report small parts that change size, at the hanging rope and the patch with its stitches, which bend with the skirt.
 
-Looked at on both bodies: standing, walk, run from four sides, casting, crouch, kneel, high step.
+Looked at on both bodies: standing, walk, run from four sides, casting. Walk, run and casting were looked at without cast shadow and from the side. Crouch and high step were looked at from the front. Kneel was not looked at again after the last change.
 
 ## Known faults
-- Crouch: one or two small specks of the under-robe come through the outer cloth over the right thigh.
+- Run, man, .2 s: a small dark wedge of the under-robe shows below the patch.
 - Kneel and high step: the patch turns out of sight as the cloth folds between the legs. The start of the hanging rope ends lifts off the hip.
 - Colors are placeholders.
