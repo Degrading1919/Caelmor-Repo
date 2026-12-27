@@ -57,6 +57,15 @@ female). The male's mail no longer breaks through the backplate at the armhole i
 dented. Mail on top of the shoulder reads as mail. The comparison sheets were remade from this commit. Speed was not measured again: same triangles, about 2 percent
 more GPU vertices.
 
+## Echohewn Mantle, new weights (a77bf30), untextured
+
+Passes. Full movement run on both bodies: skin only at the hands; crossings 817 points on the male and 749 on the female (846 and 785 before).
+
+- **Fixed:** the back tail is whole in casting (8 moments from behind) and the run (16); the female's mantle is smooth in front in the idle, walk and run.
+- **Small, weighting:** the female's horns shrink by up to 15% for a moment in casting, the chop and the fall. It is the only part of any benchmark set that changes length. Hard to see.
+  At the start of her casting clip the lower half of the right horn sinks into the mantle. Both acceptable.
+- The female's ragged brown tip at the hem in the run (.19, .25 and .875 s) is still there.
+
 ## Echohewn Mantle, second build (a7c9a7f; the woman's legs from 9adab45), untextured
 
 Passes; ready for paint. Full movement run on both bodies, the female on 9adab45: nothing stretches, no skin outside the hands, crossings 846 points on the male and
