@@ -881,3 +881,17 @@ Casting at 0.8, 1.2 and 2.4 s, chopping at 0.7, 0.8 and 0.9 s and standing, both
 If that surface has its own place in the texture, painting it as dark as the mail in shadow would be enough. Otherwise the panel has to reach a little higher at the back while staying low in front.
 
 The set can be used for game pictures of standing, walking and casting now. Flicker was not measured on this version.
+
+## Painted Steel torso, round 3 (4e8e251)
+
+Chopping at 0.7, 0.8 and 0.9 s, casting at 0.8, 2.4 and 4.4 s, running at 0.1, 0.3 and 0.5 s from behind, and standing, both bodies. **Passes on both bodies. The raised-arm fix is now finished for Steel, in shape and paint.**
+
+![Painted Steel torso, round 3](steel_painted_arm_3.jpg)
+
+- **Chopping: solved.** The pale surface is now dark, and the armhole looks like shadow inside the armor, close up and at game distance.
+- **Casting and standing:** as before.
+- **Running:** the arm still shows its rings.
+
+Small, no new round needed: in the run at 0.5 s, from behind, the repainted patch at the back of the armpit is a warm brown without rings beside the blue-gray mail. If the torso is opened again, shift that dark tone toward the mail's cool gray. The small pale flap at the right edge of the armhole at 0.9 s remains.
+
+Flicker and the movement test were not repeated; only paint changed.
