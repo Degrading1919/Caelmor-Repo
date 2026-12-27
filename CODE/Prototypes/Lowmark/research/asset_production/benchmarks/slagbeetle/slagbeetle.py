@@ -15,7 +15,7 @@ CASE = dict(rim='', bw=.0040, bd=.0020, th=.0080, smooth=58, role='metal', ramp=
 swell = lambda k: (lambda s, t: k * (math.sin(math.pi * clamp(s, .01, .99)) * math.sin(math.pi * clamp(t, .01, .99))) ** .62)
 arc = lambda s, p=2.6: 1 - abs(2 * s - 1) ** p
 rn = lambda s, p=2.2: math.sqrt(max(0., 1 - abs(2 * s - 1) ** p))
-wire = lambda it, P, bind, both=True: cord(it, P, .0026, WIRE, bind, 'wire', n=5, both=both)
+wire = lambda it, P, bind, both=True: cord(it, P, .0028, WIRE, bind, 'wire', n=4, both=both)
 
 class Lie:
     """The visible face of a plate as a surface: angle and height in, a point on the finished shell out."""
@@ -65,11 +65,13 @@ def torso(b):
     co = lambda s, t: .012 - .016 * (1 - soft(t / .40)); cr = lambda s, t: .017 * f * (1 - s * s) ** .6 * math.sin(math.pi * clamp(t * .94 + .02)) ** .7 + .004 * math.exp(-(s / .10) ** 1.4); R7 = (.10, .24, .39, .54, .69, .82, .92)
     plate(it, H, lambda t: 0., hw, ct, cb_, cols=(.07, .24, .43, .62, .79, .92), rows=R7, off=co, relief=cr, keep=True, bevel='br', edges='tbr', bind=SB, center=True, name='chest', lip=.014, **CASE)
     F = Lie(H, lambda t: 0., hw, ct, cb_, co, cr); z = lambda m, w: Z(b, m, w)
-    vein(it, F, [(.6, z(1.128, 1.158)), (11, z(1.168, 1.190)), (24, z(1.226, 1.232)), (Z(b, 37, 32), z(1.254, 1.248))], SB); vein(it, F, [(.6, z(1.206, 1.218)), (8, z(1.246, 1.250)), (17, z(1.300, 1.292)), (Z(b, 24, 21), z(1.330, 1.312))], SB)
-    ho = curve(*Z(b, ((0, 40), (.28, 50), (.55, 46), (.80, 36), (1, 22)), ((0, 37), (.28, 45), (.55, 41), (.80, 32), (1, 20)))); hi = curve((0, .3), (.62, .3), (.84, 2.8), (1, 11)); ub = top(0) - .022 * f; a0, a1 = (lambda t: 180 - ho(t)), (lambda t: 180 - hi(t))
-    wt = lambda s: ub - .024 * f * (1 - s) ** 1.6; wb_ = lambda s: zb - .004 + .030 * abs(2 * s - 1) ** 3; wo = lambda s, t: .010 - .005 * (1 - soft(t / .40)); wr = lambda s, t: .016 * f * math.sin(math.pi * clamp(s * .86 + .10, .02, .98)) ** .62 * math.sin(math.pi * clamp(t * .92 + .03)) ** .6
-    plate(it, H, a0, a1, wt, wb_, cols=(.08, .22, .40, .58, .76, .90), rows=R7, off=wo, relief=wr, keep=True, bevel='blr', edges='tblr', bind=SB, name='wing_case', lip=.014, **CASE)
-    K = Lie(H, a0, a1, wt, wb_, wo, wr); vein(it, K, [(178.6, z(1.152, 1.176)), (169, z(1.198, 1.208)), (157, z(1.250, 1.246)), (Z(b, 146, 150), z(1.270, 1.258))], SB); vein(it, K, [(178.6, z(1.232, 1.238)), (170, z(1.290, 1.282)), (160, z(1.344, 1.322)), (Z(b, 154, 156), z(1.362, 1.336))], SB)
+    # the ridges grow out of one center ridge, thin out and run to the edge of the shell
+    cord(it, [F(0, z(h, g), .0006) for h, g in ((1.350, 1.312), (1.31, 1.282), (1.26, 1.250), (1.20, 1.205), (1.14, 1.160), (1.10, 1.134))], lambda t: .0072 * curve((0, .35), (.35, .9), (.75, 1), (1, .5))(t), SHELL, SB, 'vein', n=6, up=lambda p: (1, 0, 0), role='metal', both=False)
+    ED = dict(ends=(.9, .03), n=12, w=.0105, up=.0052); vein(it, F, [(.3, z(1.120, 1.150)), (3.5, z(1.158, 1.180)), (12, z(1.200, 1.212)), (27, z(1.234, 1.234)), (Z(b, 45, 39), z(1.246, 1.240))], SB, **ED); vein(it, F, [(.3, z(1.205, 1.214)), (3, z(1.244, 1.244)), (10, z(1.284, 1.274)), (22, z(1.318, 1.300)), (Z(b, 38, 34), z(1.335, 1.312))], SB, **ED)
+    ho = curve(*Z(b, ((0, 36), (.25, 49), (.55, 51), (.80, 42), (.93, 29), (1, 16)), ((0, 33), (.25, 44), (.55, 46), (.80, 38), (.93, 26), (1, 14)))); hi = curve((0, .5), (.70, .5), (.88, 2.2), (1, 8)); ub = top(0) + .012 * f; a0, a1 = (lambda t: 180 - ho(t)), (lambda t: 180 - hi(t)); wz = Z(b, 1.054, 1.098)
+    wt = lambda s: ub - .040 * f * (1 - s) ** 1.6; wb_ = lambda s: wz + .012 * abs(2 * s - 1) ** 3; wo = lambda s, t: .010 - .012 * (1 - soft(t / .34)); wr = lambda s, t: .015 * f * math.sin(math.pi * clamp(s * .84 + .10, .02, .98)) * math.sin(math.pi * clamp(t * .90 + .05)) ** .7
+    plate(it, H, a0, a1, wt, wb_, cols=(.10, .24, .40, .56, .72, .88), rows=(.12, .26, .40, .54, .68, .81, .92), off=wo, relief=wr, keep=True, bevel='blr', edges='blr', bind=SB, name='wing_case', lip=.014, **CASE)
+    K = Lie(H, a0, a1, wt, wb_, wo, wr); vein(it, K, [(160, z(1.365, 1.322)), (157, z(1.290, 1.268)), (Z(b, 156, 158), z(1.210, 1.210)), (Z(b, 158, 160), z(1.135, 1.158)), (165, z(1.075, 1.114))], SB, ends=(.1, .1), n=14, w=.0105, up=.0052)
     # charred wire laced across the open sides
     for zc in Z(b, (1.196, 1.128), (1.204, 1.150)):
         for sg in (-1, 1): wire(it, [H(mix(Z(b, 46, 40), Z(b, 137, 141), i / 9), zc + sg * .014 * f * (1 - 2 * i / 9), .0085 + .004 * (abs(i - 4.5) > 4) + (.0012 if sg > 0 else -.0008)) for i in range(10)], SB)
@@ -85,17 +87,23 @@ def torso(b):
     for p in it.parts:          # the shoulder sits lower under the cape
         if p['name'] in ('shirt', 'sleeve'):
             for v in p['v']: q = Vector((abs(v.x), v.y, v.z)) - J; h = q.dot(d); r = q - d * h; v -= Vector((math.copysign(r.x, v.x * r.x), r.y, r.z)).normalized() * .012 * soft((abs(v.x) - J.x + .07) / .035) * (1 - soft((h - cut) / .055)) * soft((r.z + .02) / .025)
-    gore(it, b, H, vb, CLOTH, Z(b, 1.225, 1.190), off=-.014, wide=Z(b, 1.07, 1.12), much=.7, covered=lambda a, z: hem + .01 < z < Z(b, 1.268, 1.224) + .100 * f * abs(math.cos(rad(a))) ** .9)
+    gore(it, b, H, vb, CLOTH, Z(b, 1.225, 1.190), off=.004, wide=Z(b, 1.07, 1.12), much=.7, covered=lambda a, z: hem + .01 < z < Z(b, 1.268, 1.224) + .100 * f * abs(math.cos(rad(a))) ** .9)
     N = lambda *n: [p for p in it.parts if p['name'] in n]; cp = N('cowl'); beneath(N('gore'), cp, gap=.050, edge=.012, deep=.060); beneath(N('shirt'), cp, gap=.042, edge=.012, deep=.050); beneath(N('vest'), cp, gap=.026, edge=.010, deep=.035); join(); return it
 
+class Bowl:
+    """A round bowl over the shoulder. The pole looks away from the arm; angle 0 runs down the arm, 180 to the neck; h is the share from the pole to the rim."""
+    def __init__(s, c, u, d, r, rim, neck=0.): s.neck = neck; s.c, s.u, s.d, s.r, s.rim = c, u, d, r, rim
+    def __call__(s, a, h, o=0.):
+        q = rad(a); w = rad(s.rim(abs((a + 180) % 360 - 180))) * h; ru, rd, ry = (x + o for x in s.r); return s.c + s.u * ru * math.cos(w) + s.d * rd * (1 + s.neck * max(0., -math.cos(q)) ** 1.5) * math.sin(w) * math.cos(q) + Vector((0, 1, 0)) * ry * math.sin(w) * math.sin(q)
+
 def shoulders(it, b, f):
-    """One great dome over each shoulder, smooth as a bowl, and a small dark shell beneath it. Both follow the upper arm; the cloth covers their inner end."""
-    J = b.J; h, e = J['LeftArm'], b.E['LeftArm']; d = (e - h).normalized(); o = Vector((-d.z, 0, d.x)).normalized(); o = o if o.x > 0 else -o; q = lambda t, r: (h + (e - h) * t + o * r); r0 = (.122, .112)[b.k]; LA = {'LeftArm': 1}
-    P = [*Z(b, [(.112, 1.462), (.140, 1.474), (.172, 1.478)], [(.092, 1.402), (.114, 1.412), (.142, 1.417)]), (h.x + .056 * f, h.z + .098 * f), (h.x + .108 * f, h.z + .060 * f)] + [(p.x, p.z) for p in (q(.24, r0 * 1.06), q(.46, r0 * 1.09), q(.68, r0 * 1.10), q(.88, r0 * 1.06))]
-    G = Sweep(P, ((0, .066), (.25, .106), (.5, .126), (.75, .132), (1, .126)), ((0, .034 * f), (.12, .056 * f), (.30, .098 * f), (.5, .128 * f), (.75, .134 * f), (1, .126 * f)), ((0, h.y - .004), (.5, h.y - .006), (1, e.y + (h.y - e.y) * .3)))
-    plate(it, G, line((0, -50), (1, -36)), line((0, 56), (1, 46)), .50, lambda s: .735 + .11 * arc(s, 2.3), cols=(.08, .22, .36, .5, .64, .78, .92), rows=(.35, .7), off=lambda s, t: -.030 + .002 * t, bevel='blr', edges='blr', bind=LA, name='under_shell', lip=.02, inside=True, **{**CASE, 'ramp': DEEP})
-    A0, A1 = line((0, -34), (.18, -62), (.45, -86), (1, -58)), line((0, 34), (.18, 62), (.5, 88), (1, 70))
-    plate(it, G, A0, A1, .10, lambda s: .49 + .225 * arc(s, 2.3), cols=(.06, .15, .25, .35, .45, .55, .65, .75, .85, .94), rows=(.08, .19, .32, .46, .60, .74, .87), off=lambda s, t: .003 + .009 * math.sin(math.pi * clamp(t * .9 + .05)) - .014 * (1 - soft(t / .16)), bevel='blr', edges='blr', bind=LA, name='dome', lip=.025, inside=True, **CASE)
+    """One great dome over each shoulder, round as a bowl, and a small dark shell beneath it. Both follow the upper arm; the cloth covers the end at the neck."""
+    J = b.J; h, e = J['LeftArm'], b.E['LeftArm']; d = (e - h).normalized(); u = Vector((-d.z, 0, d.x)).normalized(); u = u if u.x > 0 else -u; LA = {'LeftArm': 1}; g = (1., .90)[b.k]; c = h + Vector((0, -.004, 0))
+    B2 = Bowl(c + d * .100 * g, u, d, (.092 * g, .138 * g, .116 * g), lambda a: 86)
+    plate(it, B2, -96, 96, .56, lambda s: .80 + .20 * arc(s, 2.2), cols=(.08, .22, .36, .5, .64, .78, .92), rows=(.4, .75), off=0., bevel='blr', edges='blr', bind=LA, name='under_shell', lip=.02, inside=True, **{**CASE, 'ramp': DEEP})
+    q = rad(15); d1, u1 = d * math.cos(q) + u * math.sin(q), u * math.cos(q) - d * math.sin(q)  # the dome sits flatter than the arm hangs, so it stands out over the arm like a shell
+    B1 = Bowl(c + d * .040 * g - u * .004, u1, d1, (.118 * g, .162 * g, .146 * g), curve((0, 86), (60, 88), (100, 80), (130, 70), (155, 66), (180, 66)), neck=.06)
+    plate(it, B1, 180, 540, .03, 1., cols=SP(20), rows=(.16, .32, .48, .63, .77, .90), off=0., bevel='b', edges='b', bind=LA, name='dome', lip=.022, inside=True, **CASE); p = B1(0, 0); [close_crown(it, 'dome', Vector((x, p.y, p.z)), .014) for x in (p.x, -p.x)]
 
 def cowl(it, b, f, C, CN, cb):
     if b.k == 0: r = [(1.42, .110, .088, .130, 2.1), (1.47, .101, .086, .130, 2.1), (1.525, .096, .086, .122, 2.1)]
@@ -117,7 +125,7 @@ def hands(b):
     w = curve((0, 7), (.10, 34), (.26, 55), (.50, 62), (.80, 53), (1, 42)); ht, hl_ = -.066 * f, L + .002; a0, a1 = (lambda t: -w(t)), w; tp, bt = (lambda s: ht), (lambda s: hl_ - .008 * abs(2 * s - 1) ** 2); of = lambda s, t: .0080 + .010 * (1 - soft(t / .30)); rl = lambda s, t: .013 * f * (rn(s) * math.sin(math.pi * clamp(t * .92 + .06)) ** .7)
     plate(it, V, a0, a1, tp, bt, cols=(.07, .2, .35, .5, .65, .8, .93), rows=(.08, .19, .32, .46, .60, .74, .87, .95), off=of, relief=rl, keep=True, bevel='tblr', edges='tblr', bind=B, name='arm_shell', lip=.012, **CASE)
     vein(it, Lie(V, a0, a1, tp, bt, of, rl), [(0, ht + .030), (-13, .030 * f), (-17, .5 * L), (3, L - .030)], B, w=.0085, up=.0055, n=12)
-    for h in (.075 * f, .095 * f, L - .070 * f, L - .052 * f): wire(it, [V(a, h + .010 * f * math.sin(rad(a * 1.0 - 60)) * (1 if h < .5 * L else -1), .0030 + .0075 * (a in (42, 318))) for a in range(42, 319, 23)], B)
+    for h in (.080 * f, .100 * f, L - .058 * f): wire(it, [V(a, h + .010 * f * math.sin(rad(a * 1.0 - 60)) * (1 if h < .5 * L else -1), .0030 + .0075 * (a in (42, 318))) for a in (42, 74, 106, 143, 180, 217, 254, 286, 318)], B)
     hh, ht_ = b.J['LeftHand'], b.E['LeftHand']; hl = (ht_ - hh).length; n = hand_frame(b)[2]; hb = tuple(q for q in set(b.dom) if q.startswith('LeftHand') and 'Thumb' not in q); M = Limb(b, hb, hh, ht_ - hh, n, [(q * hl, .0085) for q in (.05, .3, .6, .9)], second=(0, 1, 0), half=.012)
     plate(it, M, -44, 78, .05 * hl, lambda s: hl * (.36 + .19 * rn(s)), cols=(.12, .3, .5, .7, .88), rows=(.35, .7), off=.0005, relief=lambda s, t: .006 * rn(s), keep=True, bevel='tblr', edges='tblr', bind={'LeftHand': 1}, name='hand_shell', lip=.008, **{**CASE, 'th': .006, 'bw': .004})
     V.tuck(it, 'glove', .0, L - .004, .006); it.clear(A.covers(b, 'hands'), .002, only=('glove',)); return it
@@ -143,11 +151,11 @@ def legs(b):
     # a pointed tab of hide in front, one smooth shell behind
     MT = lambda v: (lambda w, x: {n: y for n, y in {'LeftUpLeg': w * x, 'RightUpLeg': w * (1 - x), 'Hips': 1 - w}.items() if y > 1e-4})(.72 * soft((bb - .015 - v.z) / .19), clamp(.5 + v.x / .55))
     plate(it, H, line((0, -23), (.55, -22), (1, -3)), line((0, 23), (.55, 22), (1, 3)), bb + .010, Z(b, .820, .852), cols=SP(6), rows=(.18, .36, .55, .75, .9), off=lambda s, t: -.002 + sink(t, .012, .24), rim='', bevel='blr', edges='blr', th=.007, lip=.02, bind=MT, both=False, ramp=HIDE, name='tab', **W)
-    plate(it, H, curve((0, 154), (.4, 153), (.75, 163), (1, 176)), curve((0, 206), (.4, 207), (.75, 197), (1, 184)), bb + .010, Z(b, .835, .868), cols=(.08, .24, .42, .58, .76, .92), rows=(.16, .34, .54, .74, .9), off=lambda s, t: .008 + sink(t, .016, .22) + .003 * t, relief=lambda s, t: .005 * rn(s) * soft(t / .4) + .004 * math.exp(-((s - .5) / .07) ** 2) - .012 * t * t, keep=True, bevel='blr', edges='blr', bind=MT, both=False, name='tail_shell', lip=.018, **inner, **CASE)
+    plate(it, H, curve((0, 150), (.5, 151), (.80, 157), (1, 170)), curve((0, 210), (.5, 209), (.80, 203), (1, 190)), bb + .010, Z(b, .770, .802), cols=(.08, .24, .42, .58, .76, .92), rows=(.16, .34, .54, .74, .9), off=lambda s, t: .008 + sink(t, .016, .22) + .003 * t, relief=lambda s, t: .002 * rn(s) * soft(t / .4) + .008 * math.exp(-(abs(s - .5) / .06) ** 1.3) * (1 - .6 * t) - .008 * t * t, keep=True, bevel='blr', edges='blr', bind=MT, both=False, name='tail_shell', lip=.018, **inner, **CASE)
     # two round shells on each hip, the upper over the lower; their edges fall in one long curve from the belt
     for i, (zl, o, a_, k_) in enumerate(((Z(b, .722, .752), .001, 24, .011), (Z(b, .845, .880), .0125, 21, .012))):
         z0 = bb + .010 if i else Z(b, .972, 1.012); h_ = bb + .010 - zl; bot = lambda s, zl=zl, h_=h_, i=i: zl + (.44, .55)[i] * h_ * abs(2 * s - 1) ** 3.4
-        plate(it, H, lambda t, a_=a_: a_ + 6 * t, lambda t, a_=a_: 178 - a_ - 4 * t, z0, bot, cols=(.06, .15, .27, .39, .5, .61, .73, .85, .94), rows=((.12, .28, .44, .60, .76, .90), (.20, .42, .64, .85))[i], off=lambda s, t, o=o, i=i: o + (sink(t, .022, .17) if i else -.004 * (1 - soft(t / .3))) + .003 * t, relief=lambda s, t, k_=k_, i=i: k_ * rn(s) ** .8 * math.sin(math.pi * clamp((t if i else .35 + .65 * t) * .80 + .02)) ** .8, keep=True, edges='blr', bevel='blr', bind=B, name='hip_shell', lip=.018, **inner, **CASE)
+        plate(it, H, lambda t, a_=a_: a_ + 6 * t, lambda t, i=i: (150, 142)[i] - (4, 10)[i] * t, z0, bot, cols=(.06, .15, .27, .39, .5, .61, .73, .85, .94), rows=((.12, .28, .44, .60, .76, .90), (.20, .42, .64, .85))[i], off=lambda s, t, o=o, i=i: o + (sink(t, .022, .17) if i else -.004 * (1 - soft(t / .3))) + .003 * t, relief=lambda s, t, k_=k_, i=i: k_ * (1 - .75 * soft((s - .50) / .40)) * rn(s) ** .8 * math.sin(math.pi * clamp((t if i else .35 + .65 * t) * .80 + .02)) ** .8, keep=True, edges='blr', bevel='blr', bind=B, name='hip_shell', lip=.018, **inner, **CASE)
     zc = (belt + bb) / 2; plate(it, H, 0, 180, belt, bb, cols=SP(10), rows=(.5,), off=.022, rim='', bevel='tb', edges='tb', lip=.014, th=.009, bw=.006, bd=.0025, bind=BT, center=True, ramp=BELT, name='belt', **W); buckle(it, H, 0, zc, {'Spine': 1}, IRON, .029, .031, .0305, r=.0056, dn=-1, both=False)
     # full trousers with soft folds above the boot
     F = [fold(.52, .008, 60, .08, .05), fold(.68, .012, 100, .060, .05), fold(.83, .016, 60, .055, -.05)]; st = [('LeftUpLeg', t) for t in (.24, .33, .42, .52, .62, .71, .79, .87, .94)] + [('LeftLeg', t) for t in (.0, .055, .11, .165, .23)]
@@ -175,7 +183,7 @@ def feet(b):
     plate(it, G, a0, a1, tp, bt, cols=(.06, .18, .30, .42, .5, .58, .70, .82, .94), rows=(.08, .20, .36, .52, .68, .82, .92), off=of, relief=rl, keep=True, edges='tblr', bevel='tblr', bind=KN, name='shin_shell', lip=.014, **CASE)
     Q = Lie(G, a0, a1, tp, bt, of, rl); L_ = zb - zt
     for s0, s1, s2 in ((-58, -18, 4), (58, 22, 8)): vein(it, Q, [(s0, zt + .10 * L_), (s1 * 1.5, zt + .30 * L_), (s1 * .7, zt + .55 * L_), (s2, zt + .86 * L_)], KN, w=.0085, up=.0055, n=12)
-    for z in (Z(b, .345, .355), Z(b, .328, .338), Z(b, .226, .230), Z(b, .210, .214)): wire(it, [G(a, hs(z + .010 * math.sin(rad(a))), .0030 + .010 * (a in (74, 286))) for a in [74 + 212 * i / 12 for i in range(13)]], KN)
+    for z in (Z(b, .345, .355), Z(b, .328, .338), Z(b, .226, .230), Z(b, .210, .214)): wire(it, [G(a, hs(z + .010 * math.sin(rad(a))), .0030 + .010 * (a in (74, 286))) for a in [74 + 212 * i / 8 for i in range(9)]], KN)
     return it
 
 def head(b):

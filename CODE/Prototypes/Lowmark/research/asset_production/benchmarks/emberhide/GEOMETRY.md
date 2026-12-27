@@ -1,6 +1,6 @@
 # Ember-hardened hide: geometry
 
-27 December 2026. Second version after review round 1, untextured, both bodies. Waiting for round 2. Not in the game.
+27 December 2026. Third version after review round 2 (hip plates moved apart), untextured, both bodies. Waiting for round 3. Not in the game.
 
 Brief: `../briefs/ranged/07_EMBER_HARDENED_HIDE.md`. Build: `emberhide.py`. Pictures: `emberhide_geometry.jpg`.
 
@@ -13,9 +13,9 @@ Hide hardened over embers: flat faces, straight edges and lower rims that curl o
 | head | 836 / 836 | 657 / 671 |
 | torso | 5,028 / 5,030 | 4,263 / 4,348 |
 | hands | 2,596 / 2,594 | 2,947 / 3,011 |
-| legs | 3,496 / 3,496 | 3,430 / 3,427 |
+| legs | 3,496 / 3,496 | 3,430 / 3,423 |
 | feet | 3,598 / 3,598 | 3,380 / 3,365 |
-| **Set** | 15,554 / 15,554 | 14,677 / 14,822 |
+| **Set** | 15,554 / 15,554 | 14,677 / 14,818 |
 
 ## How it is built
 - Plates are cut from flat faces (`flat`) and curl at the lower edge (`curl`); few columns and a low smoothing angle keep the facets.
