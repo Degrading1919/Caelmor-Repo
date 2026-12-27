@@ -57,7 +57,7 @@ def torso(b):
     brand(it, H, 0, Z(b, 1.325, 1.290), .031 * f, CH, .0100, both=False)
     collar(it, b, H, f, top); shoulders(it, b, f); SB = lambda v: (lambda w: {'Spine1': 1 - w, 'Spine2': w} if 0 < w < 1 else CH if w else WB)(soft((v.z - tip) / .08))
     it.clear(A.covers(b, 'torso'), only=('shirt',)); under(it, 'shirt', H, hem - .11, hem - .012, lambda a, z: False, share=.70, wide=2., bind=HP); under(it, 'shirt', H, hem - .012, hem + .035, lambda a, z: False, share=.79, wide=2.)
-    under(it, 'shirt', H, hem + .035, Z(b, 1.45, 1.385), lambda a, z: hem + .06 < z < Z(b, 1.42, 1.36) and (a < 42 or (a > 138 and not tip - .05 < z < tip + .19 * f)), bind=SB, share=.88); slim(it, b, 'shirt'); gore(it, b, H, SB, MAIL, tip + .02); return it
+    under(it, 'shirt', H, hem + .035, Z(b, 1.45, 1.385), lambda a, z: hem + .06 < z < Z(b, 1.42, 1.36) and (a < 20 or (a > 138 and not tip - .05 < z < tip + .19 * f)), bind=SB, share=.88); slim(it, b, 'shirt'); gore(it, b, H, SB, MAIL, tip + .02, off=lambda s, t: -.022 + .017 * (1 - soft((s - .12) / .25)), keep_front=62, sink=.028); return it
 
 def collar(it, b, H, f, top):
     # a plain gorget closes the neck, the shackle lies round it

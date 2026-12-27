@@ -11,11 +11,11 @@ Thin linen in crossing layers: every hem runs in a slanting wave and turns over 
 | Piece | Triangles | GPU vertices |
 |---|---|---|
 | head | 1,108 / 1,108 | 694 / 694 |
-| torso | 6,278 / 6,296 | 4,267 / 4,283 |
+| torso | 6,366 / 6,376 | 4,322 / 4,346 |
 | hands | 2,768 / 2,768 | 2,261 / 2,268 |
-| legs | 7,944 / 7,976 | 5,656 / 5,683 |
+| legs | 7,944 / 7,974 | 5,659 / 5,682 |
 | feet | 2,622 / 2,622 | 2,042 / 2,038 |
-| **Set** | 20,720 / 20,770 | 14,920 / 14,966 |
+| **Set** | 20,808 / 20,848 | 14,978 / 15,028 |
 
 ## How it is built
 - Skirt: a dark under-robe to the ankle, a left layer, a right layer that crosses in front and behind, and a short swag on the right hip. The folds at the hems really turn over, so the inside shows.
@@ -61,3 +61,7 @@ Looked at on both bodies, without cast shadow: standing, walk, run, casting at 2
 - Standing, man: a narrow dark gap at the slanting chest edge just above the sash.
 - For whoever paints it: near the right hem, give the inner side of the front layer and the under-robe behind it nearly the tone of the front layer, so the thin marks do not show.
 - Colors are placeholders.
+
+## Raised arms
+- 27 December: with a raised arm the hidden shirt tore and its pieces came through the side of the tunic. A panel (`gore` in `../tools/plate.py`) now stays with the chest behind each armhole, and the shirt is gone where another layer hides it. Looked at on both bodies with bare skin marked: casting 0.8, 1.2 and 2.4 s, chop 0.8 s, bow 1 s, run 0.2 s, standing. No skin beyond face and hands. The panel shows as a slightly darker area under the raised arm, in the same cloth.
+- Movement test repeated on the second version: skin in 61 of 90 results. The hands and head are as before; new are points of the right upper arm behind the armhole, up to 35 mm in casting. Looked at in casting and mining: covered by the cape and sleeve, apart from a speck behind the arm in mining. In the artificial overhead pose one small patch of skin shows at the right armpit on the man.

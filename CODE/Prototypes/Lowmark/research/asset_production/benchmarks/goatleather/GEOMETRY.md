@@ -11,11 +11,11 @@ Thick rolls of fleece at every opening, large soft quilted diamonds, and horn to
 | Piece | Triangles | GPU vertices |
 |---|---|---|
 | head | 2,088 / 2,072 | 2,650 / 2,627 |
-| torso | 7,352 / 6,990 | 8,894 / 8,398 |
+| torso | 7,444 / 7,074 | 8,951 / 8,464 |
 | hands | 3,308 / 3,306 | 3,010 / 3,078 |
 | legs | 4,912 / 5,040 | 5,306 / 5,530 |
 | feet | 4,558 / 4,630 | 4,114 / 4,223 |
-| **Set** | 22,218 / 22,038 | 23,974 / 23,856 |
+| **Set** | 22,310 / 22,122 | 24,031 / 23,922 |
 
 The set is about 2,000 triangles over the provisional 20,000: the round cushions and the fuller collar need them. The GPU count is higher than in other sets, because color changes along every seam and between tufts of fleece.
 
@@ -51,3 +51,7 @@ Looked at on both bodies: standing from six sides, the neck from front and back,
 - Kneel and high step: the raised thigh comes out through the front opening of the skirt.
 - Casting, 2.4 s: the collar touches the chin when the head bends down.
 - Colors are placeholders.
+
+## Raised arms
+- 27 December: with a raised arm the hidden shirt tore and its pieces came through the side of the tunic. A panel (`gore` in `../tools/plate.py`) now stays with the chest behind each armhole, and the shirt is gone where another layer hides it. Looked at on both bodies with bare skin marked: casting 0.8, 1.2 and 2.4 s, chop 0.8 s, bow 1 s, run 0.2 s, standing. No skin beyond face and hands. The panel shows as a slightly darker area under the raised arm, in the same cloth.
+- Movement test repeated on the second version: skin in 16 of 90 results (11 before). The new ones are single points of the right upper arm behind the armhole, up to 30 mm in casting. Looked at in casting and rod casting from four sides: they lie under the cape and do not show.

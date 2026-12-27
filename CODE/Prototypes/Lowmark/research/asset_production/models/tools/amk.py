@@ -184,7 +184,8 @@ class Item:
     def build(s, coll):
         """One object per node ('' is the item): material zones stay as slots, tones in Col, zone in _PART."""
         out = []; bv, bf = [], []
-        for p in s.parts: bf += [[len(bv) + i for i in f] for f in p['f']]; bv += p['v']
+        for p in s.parts:      # 'ghost' parts cast no baked shade: a thin rib over a corner of a plate would darken the whole face
+            if not p.get('ghost'): bf += [[len(bv) + i for i in f] for f in p['f']]; bv += p['v']
         tree = BVHTree.FromPolygons(bv, bf); rnd = random.Random(7); lo, hi = min(v.z for v in bv), max(v.z for v in bv)
         dirs = [Vector((rnd.gauss(0, 1), rnd.gauss(0, 1), rnd.gauss(0, 1))).normalized() for _ in range(28)]; key = Vector((-.42, -.62, .66)).normalized(); s.open = 0
         reach = max(.02, min(.07, (hi - lo) * .07))

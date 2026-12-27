@@ -1,6 +1,6 @@
 # Stillsilver: geometry
 
-27 December 2026. First version, untextured, both bodies. Not reviewed yet. Not in the game.
+27 December 2026. Second version, untextured, both bodies. Changed after review round 1; second review pending. Not in the game.
 
 Brief: `../briefs/plate/05_STILLSILVER.md`. Build: `stillsilver.py`. Pictures: `stillsilver_geometry.jpg`.
 
@@ -10,34 +10,37 @@ Pale metal that looks poured, with one wave running round the whole body: from t
 ## Counts, male / female
 | Piece | Triangles | GPU vertices |
 |---|---|---|
-| head | 2,758 / 2,757 | 2,086 / 2,075 |
-| torso | 6,236 / 6,248 | 5,398 / 5,443 |
+| head | 2,850 / 2,849 | 2,141 / 2,138 |
+| torso | 5,886 / 5,896 | 5,087 / 5,155 |
 | hands | 3,604 / 3,602 | 3,079 / 3,183 |
-| legs | 5,996 / 5,996 | 5,443 / 5,484 |
+| legs | 5,772 / 5,772 | 5,233 / 5,238 |
 | feet | 1,810 / 1,810 | 1,509 / 1,518 |
-| **Set** | 20,404 / 20,413 | 17,515 / 17,703 |
+| **Set** | 19,922 / 19,929 | 17,049 / 17,232 |
 
 ## How it is built
-- Helmet: smooth round skull. One raised band runs from behind the right cheek over the brow side and swells into a crest that lies on the crown and lifts only at its tip. Calm rounded face plate, curved eye slit, one soft upright slot a side, one bead at the left temple.
-- Chest: breast and belly part along one long ripple, higher on the left. The wave is narrow at the right ribs, full over the breast, and ends in a curl round the bead. The same wave falls wider and simpler over the back.
-- Shoulders: on the left the wave rolls over the cap and breaks the outline, and two plates step out below it. On the right a plain rounded cap with two plates lying close.
+- Helmet: smooth round skull. One raised band runs from behind the right cheek over the brow side. Behind it the skull itself rises into a broad crest whose flanks run out on the skull; only its curled tip leaves the helmet, at the back. Calm rounded face plate, curved eye slit, one soft upright slot a side, one bead at the left temple.
+- Chest: breast and belly part along one long ripple, higher on the left. The wave is narrow at the right ribs, full over the breast, passes the bead and runs on over the left shoulder, where the back takes it up. The same wave falls wider and simpler over the back.
+- Shoulders: on the left the wave rolls over the cap and breaks the outline, and two plates step out below it. On the right a plain rounded cap with one plate below it, both with a clear S-edge.
 - Forearms: one shell with a wrapped seam from the inner elbow to the wrist and one curl. A smooth hand plate over two knuckle ripples.
-- Skirt: two sweeps a side, front and back turned against each other, over blue-gray inner panels. Each side follows its own leg, and the seam lies under the counter-sweep. Outer thigh plates sit under the sweep.
-- Knees: one long drop of metal, tip down, a little flatter on the inside. Shin bands taper out without a curl, as ruled in the brief.
+- Skirt: in front two curved leaves a side part from the center, one over the other, and end in rolled edges. Behind, two sweeps a side cross. All lie over blue-gray inner panels. Each side follows its own leg, and the seam lies under the counter-sweep. Outer thigh plates sit under the sweep.
+- Knees: one long, narrow drop of metal, its tip leading into the shin, narrower and flatter on the inside. Shin bands taper out without a curl, as ruled in the brief.
 - Feet: slim shoe, soft point, two rippled plates.
 - The bands (`wave`), curls and bead seats are functions in `stillsilver.py`.
-- Behind each armhole a mail panel stays with the chest (`gore` in `../tools/plate.py`), so a raised arm does not open the armor.
+- Behind each armhole a mail panel stays with the chest (`gore` in `../tools/plate.py`), so a raised arm does not open the armor. Its upper front lies deeper, so it does not come through the shirt in casting (second version, 27 December).
+
+## Changes after review round 1
+Crest, chest wave, front of the skirt, knees and right shoulder as described above. The belly plate no longer breaks the line above the waistband on the man, and the back shoulder plates no longer show as points in casting at 4.4 s.
 
 ## Movement test
-`lab_suite.mjs test`, 45 movements and poses on each body, 90 results.
+`lab_suite.mjs test`, 45 movements and poses on each body, 90 results, on the second version.
 - Skin in 6 results, 1 point each at the head, 2 to 3 mm.
-- Shape change in 74 results, 1 to 9 edges each: mostly the skirt sweeps, which follow the hips at the top and the thigh below (down to 0.4 in chopping, up to 1.4 in walking with a shield).
+- Shape change in 74 results, 1 to 9 edges each: the skirt, which follows the hips at the top and the thigh below.
 
-Looked at on both bodies, without cast shadow: standing, walk, run, bow, casting at 2.4 and 4.4 s, two-handed slash, chopping at 0.6 to 0.9 s, overhead, crouch, kneel, high step, bend, head down, back and turned. The bow, slash, kneel, high step, bend and head poses were looked at before the last change to the shoulders.
+Looked at on both bodies, with bare skin marked: standing, walk, run, bow, casting at 0.8, 1.2, 2.4 and 4.4 s, two-handed slash, chopping at 0.8 s, overhead, crouch, kneel, high step, lunge, head back. The right shoulder, crest and chest wave are the final ones in all of these; front panels, thigh plates and knees were narrowed afterwards and looked at again standing, walking, running and casting.
 
 ## Known faults
-- High step and kneel: the sweeps fold up over the raised thigh.
-- A small pale corner of the breast plate's edge shows under the arm when standing.
-- Casting at 2.4 s: the front and back sweeps meet at the right hip in a visible patch.
+- High step, kneel and crouch: the leaves and panels fold up over the raised thigh and cross.
+- A small pale corner of the breast plate's edge shows under the arm.
+- A thin dark crease in the shirt shows in the open armhole in casting.
 - A tiny mark stays at the back of the waist where two sweeps overlap.
 - Colors are placeholders.

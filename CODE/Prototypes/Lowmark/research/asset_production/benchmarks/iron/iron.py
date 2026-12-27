@@ -37,7 +37,7 @@ def torso(b):
         for a in (69, 111): n = normal(F, a, z); p = F(a, z) + n * .0125; it.block(p, (.0095, .0085, .0125), (U.cross(n), n, U), 'metal', .3, CH, True, name='block')
     collar(it, b, f); shoulders(it, b, f)
     it.clear(A.covers(b, 'torso'), only=('shirt',)); under(it, 'shirt', H, hem - .09, hem - .012, lambda a, z: False, share=.70, wide=2., bind=HP); under(it, 'shirt', H, hem - .012, hem + .035, lambda a, z: False, share=.79, wide=2.)
-    under(it, 'shirt', H, hem + .035, Z(b, 1.45, 1.385), lambda a, z: hem + .06 < z < Z(b, 1.43, 1.37) and (a < 45 or a > 140), bind=(SB := lambda v: (lambda w: {'Spine1': 1 - w, 'Spine2': w} if 0 < w < 1 else CH if w else WB)(soft((v.z - wt + .02) / .08))), share=.88); slim(it, b, 'shirt'); gore(it, b, H, SB, MAIL, wt + .01, off=-.026)
+    under(it, 'shirt', H, hem + .035, Z(b, 1.45, 1.385), lambda a, z: hem + .06 < z < Z(b, 1.43, 1.37) and (a < 45 or a > 140), bind=(SB := lambda v: (lambda w: {'Spine1': 1 - w, 'Spine2': w} if 0 < w < 1 else CH if w else WB)(soft((v.z - wt + .02) / .08))), share=.88); slim(it, b, 'shirt'); gore(it, b, H, SB, MAIL, wt + .01, off=-.022, a=(28, 156), keep_front=62, sink=.010)
     for p in it.parts:      # the shirt stays behind the flat front plane
         if p['name'] == 'shirt':
             for v in p['v']:

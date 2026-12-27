@@ -11,11 +11,11 @@ Black armor clamped shut like shackles. Every edge is scooped out between points
 | Piece | Triangles | GPU vertices |
 |---|---|---|
 | head | 2,483 / 2,483 | 2,136 / 2,127 |
-| torso | 5,786 / 5,806 | 5,326 / 5,409 |
+| torso | 5,802 / 5,820 | 5,328 / 5,411 |
 | hands | 2,812 / 2,810 | 2,660 / 2,687 |
 | legs | 6,028 / 6,024 | 6,202 / 6,231 |
 | feet | 2,482 / 2,482 | 2,366 / 2,410 |
-| **Set** | 19,591 / 19,605 | 18,690 / 18,864 |
+| **Set** | 19,607 / 19,619 | 18,692 / 18,866 |
 
 ## How it is built
 - Collar: a heavy closed ring with a raised rim above and below, two hinge leaves and a pin in front, and behind a thick round ring that hangs from a visible loop.
@@ -38,6 +38,8 @@ Looked at on both bodies, without cast shadow: standing, run at 0.2 s, casting a
 
 ## Raised arms
 - 27 December: a panel behind each armhole now stays with the chest, and the shirt's own side there is gone. Before, chopping opened a hole into the armor. Looked at on both bodies at 0.6 to 0.9 s of the chop and standing; suite run again, no new skin or stretch in the chest.
+- Second version, same day: in casting (0.8 to 2.4 s) the first panel came through the shirt on the man as a dark patch. Its upper front now lies deeper, so it stays behind the shirt when the arm comes forward and still closes the opening when the arm goes up. Looked at on both bodies with bare skin marked: casting 0.8, 1.2 and 2.4 s, chop 0.8 s, bow 1 s, run 0.2 s, standing. No skin and no patch. A thin dark crease in the shirt near the front edge is older than the panel and stays.
+- Movement test repeated on the second version: skin in 9 of 90 results, 3 mm at most, at the head: as before.
 
 ## Known faults
 - Bend: the back plate lifts away from the plate below it and shows the mail between.

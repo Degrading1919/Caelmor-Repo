@@ -3,7 +3,7 @@
 import armour as A, wear
 from wear import Worn, shirt, trousers
 from plates import *
-from plate import Hull, Limb, under, plate, curve, line, soft, clamp, mix
+from plate import Hull, Limb, under, plate, curve, line, soft, clamp, mix, gore
 from hide import Norm, Cape, beneath, tube, fold, cord, strap, shoe, seam
 from drape import cape_sleeve, cape_bind, ride
 from slab import normal
@@ -55,6 +55,7 @@ def torso(b):
     for p in it.parts:          # the shoulder sits lower under the cape
         if p['name'] in ('shirt', 'sleeve'):
             for v in p['v']: q = Vector((abs(v.x), v.y, v.z)) - J; h = q.dot(d); r = q - d * h; v -= Vector((math.copysign(r.x, v.x * r.x), r.y, r.z)).normalized() * .012 * soft((abs(v.x) - J.x + .07) / .035) * (1 - soft((h - cut) / .055)) * soft((r.z + .02) / .025)
+    gore(it, b, H, vb, BROWN, Z(b, 1.225, 1.190), off=-.014, wide=1.12, much=0.7, covered=lambda a, z: hem + .01 < z < Z(b, 1.268, 1.224) + .100 * f * abs(math.cos(rad(a))) ** .9); beneath([p for p in it.parts if p['name'] == 'gore'], [p for p in it.parts if p['name'] == 'cape'], gap=0.060, edge=.012, deep=0.068)
     cp = [p for p in it.parts if p['name'] == 'cape']; qu = [p for p in it.parts if p['name'] == 'quilt']; beneath([p for p in it.parts if p['name'] in ('shirt', 'coat_side')] + qu[2:], cp, gap=.050, edge=.012, deep=.055); beneath(qu[:2], cp, gap=.024, edge=.010, deep=.035); join(); return it
 
 def sleeve(it, b, f, J, d, L, sb):

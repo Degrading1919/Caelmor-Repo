@@ -154,11 +154,13 @@ def under(it, name, H, z0, z1, gone, share=.94, bind=None, wide=1.22, reach=None
             if gone(math.degrees(math.atan2(abs(v.x), -v.y)), v.z): dead.add(i)
         keep = [i for i, q in enumerate(p['f']) if not all(x in dead for x in q)]; p['tone'] = [p['tone'][i] for i in keep]; p['f'] = [p['f'][i] for i in keep]
 
-def gore(it, b, H, bind, ramp, low, top=None, off=-.022, a=(28, 152), name='gore', role='wrap', cut='shirt', **k):
-    """The closed side of the chest behind an armhole. The shirt there goes with the arm; this layer stays with the chest, so a raised arm never opens the armor. At rest it lies hidden just inside the shirt."""
+def gore(it, b, H, bind, ramp, low, top=None, off=-.022, a=(18, 156), name='gore', role='wrap', cut='shirt', covered=None, wide=1.03, much=1., keep_front=0, sink=0, **k):
+    """The closed side of the chest behind an armhole. The shirt there goes with the arm; this layer stays with the chest, so a raised arm never opens the armor. At rest it lies hidden just inside the shirt.
+    covered(angle, height): where another layer hides the shirt as well, so it can go there too. wide: how far out from the hull the cut reaches. much: the share of a face's corners that must lie in the cut; below 1 also the faces between chest and sleeve go, which can bare skin. keep_front: the shirt in front of this angle stays, to cover the skin that swings forward with the arm. sink: how much deeper the upper front lies, so the shirt does not fall behind it when the arm swings forward."""
+    o = off if callable(off) else (lambda s, t, c=off: c); off = lambda s, t: o(s, t) - sink * soft((s - .1) / .15) * (1 - soft((s - .68) / .2)) * (1 - soft((t - .45) / .3))
     top = b.J['LeftArm'].z + .012 if top is None else top
     for p in [p for p in it.parts if p['name'] == cut]:      # the shirt's own side would tear across the panel, so only its sleeve and what lies outside the panel stay
         def dead(v):
-            q = H.q(v.z); e = (abs(v.x / H.w(v.z)) ** q + abs(v.y / (H.f if v.y < 0 else H.b)(v.z)) ** q) ** (1 / q); g = math.degrees(math.atan2(abs(v.x), -v.y)); return low + .02 < v.z < top - .015 and a[0] + 4 < g < a[1] - 4 and e < 1.03
-        keep = [i for i, q in enumerate(p['f']) if not all(dead(p['v'][x]) for x in q)]; p['tone'] = [p['tone'][i] for i in keep]; p['f'] = [p['f'][i] for i in keep]
+            q = H.q(v.z); e = (abs(v.x / H.w(v.z)) ** q + abs(v.y / (H.f if v.y < 0 else H.b)(v.z)) ** q) ** (1 / q); g = math.degrees(math.atan2(abs(v.x), -v.y)); return e < wide and (low + .02 < v.z < top - .015 and max(a[0] + 4, keep_front) < g < a[1] - 4 or covered is not None and abs(v.x) < b.J['LeftArm'].x - .012 and covered(g, v.z))
+        keep = [i for i, q in enumerate(p['f']) if sum(dead(p['v'][x]) for x in q) < much * len(q)]; p['tone'] = [p['tone'][i] for i in keep]; p['f'] = [p['f'][i] for i in keep]
     return plate(it, H, a[0], a[1], top, low, cols=(.1, .22, .35, .5, .65, .78, .9), rows=(.2, .4, .6, .8), off=off, rim='', edges='', bind=bind, role=role, ramp=ramp, name=name, smooth=70, **k)

@@ -42,7 +42,7 @@ def torso(b):
     for p in [q for q in it.parts if q['name'] == 'shirt']:       # what shows between collar, jerkin and cap belongs to the jerkin
         up = lambda q: sum(p['v'][x].z for x in q) / len(q) > top - .060 * f; a = [i for i, q in enumerate(p['f']) if up(q)]; c = [i for i in range(len(p['f'])) if i not in set(a)]
         it.parts.append({**p, 'v': [v.copy() for v in p['v']], 'f': [p['f'][i] for i in a], 'tone': [p['tone'][i] - .02 for i in a], 'ramp': HIDE, 'name': 'jerkin'}); p['tone'] = [p['tone'][i] for i in c]; p['f'] = [p['f'][i] for i in c]
-    beneath([p for p in it.parts if p['name'] == 'shirt' or p['name'] == 'jerkin' and p is it.parts[-1]], [p for p in it.parts if p['name'] == 'yoke'], gap=.007, edge=.004, deep=.02); gore(it, b, H, W, CLOTH, zw + .02); return it
+    beneath([p for p in it.parts if p['name'] == 'shirt' or p['name'] == 'jerkin' and p is it.parts[-1]], [p for p in it.parts if p['name'] == 'yoke'], gap=.007, edge=.004, deep=.02); gore(it, b, H, W, CLOTH, zw + .02, sink=.028); return it
 
 def collar_hull(b):
     if b.k == 0: r = [(1.42, .112, .088, .134, 2.1), (1.475, .101, .082, .124, 2.1), (1.525, .098, .084, .120, 2.1)]

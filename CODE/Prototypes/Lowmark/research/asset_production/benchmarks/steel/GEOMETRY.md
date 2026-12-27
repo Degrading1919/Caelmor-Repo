@@ -72,6 +72,8 @@ Each body piece was also looked at worn alone on the bare body, both bodies: no 
 
 ## Raised arms
 - 27 December: a panel behind each armhole now stays with the chest, and the shirt's own side there is gone. Before, chopping opened a hole into the armor. Looked at on both bodies at 0.6 to 0.9 s of the chop and standing; suite run again, no new skin or stretch in the chest.
+- Second version, same day: in casting (0.8 to 2.4 s) the first panel came through the shirt on the man as a dark patch. Its upper front now lies deeper, so it stays behind the shirt when the arm comes forward and still closes the opening when the arm goes up. Looked at on both bodies with bare skin marked: casting 0.8, 1.2 and 2.4 s, chop 0.8 s, bow 1 s, run 0.2 s, standing. No skin and no patch. A thin dark crease in the shirt near the front edge is older than the panel and stays.
+- Movement test repeated on the second version: skin in 7 of 90 results, 20 mm at most, at the head: as before.
 
 ## Known faults
 - Arm pulled right across the chest (casting, about 2.4 to 3 s): a dark patch of mail shows on the chest. The shoulder plates ride on the upper arm and turn away with it,

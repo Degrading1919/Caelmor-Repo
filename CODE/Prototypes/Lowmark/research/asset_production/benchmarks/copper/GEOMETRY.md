@@ -11,11 +11,11 @@ A few plump, hammered domes tied over a leather jerkin. Every outline bulges, no
 | Piece | Triangles | GPU vertices |
 |---|---|---|
 | head | 1,514 / 1,514 | 1,188 / 1,200 |
-| torso | 6,162 / 6,160 | 4,270 / 4,239 |
+| torso | 6,158 / 6,156 | 4,270 / 4,237 |
 | hands | 2,948 / 2,946 | 2,284 / 2,315 |
 | legs | 5,912 / 5,912 | 4,313 / 4,311 |
 | feet | 1,830 / 1,830 | 1,514 / 1,492 |
-| **Set** | 18,366 / 18,362 | 13,569 / 13,557 |
+| **Set** | 18,362 / 18,358 | 13,569 / 13,555 |
 
 ## Changed after round 1
 - Shoulder caps: one egg-shaped dome cut by a single smooth edge with a full roll, over two separate rolled rings.
@@ -41,6 +41,8 @@ Looked at on both bodies: standing, walk, run, bow, overhead, casting, block, ch
 
 ## Raised arms
 - 27 December: a panel behind each armhole now stays with the chest, and the shirt's own side there is gone. Before, chopping opened a hole into the armor. Looked at on both bodies at 0.6 to 0.9 s of the chop and standing; suite run again, no new skin or stretch in the chest.
+- Second version, same day: in casting (0.8 to 2.4 s) the first panel came through the shirt on the man as a dark patch. Its upper front now lies deeper, so it stays behind the shirt when the arm comes forward and still closes the opening when the arm goes up. Looked at on both bodies with bare skin marked: casting 0.8, 1.2 and 2.4 s, chop 0.8 s, bow 1 s, run 0.2 s, standing. No skin and no patch. A thin dark crease in the shirt near the front edge is older than the panel and stays.
+- Movement test repeated on the second version: skin in 10 of 90 results, 13 mm at most, at the head: as before.
 
 ## Known faults
 - Casting, arm pulled across the chest: the shirt and the edge of the jerkin show in the armhole, as on Steel and Iron.

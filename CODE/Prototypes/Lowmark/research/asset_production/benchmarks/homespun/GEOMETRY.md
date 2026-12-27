@@ -11,11 +11,11 @@ A plump twisted rope with a full knot and two hanging ends, sleeves pushed up in
 | Piece | Triangles | GPU vertices |
 |---|---|---|
 | head | 1,044 / 1,044 | 652 / 652 |
-| torso | 4,386 / 4,404 | 2,975 / 2,981 |
+| torso | 4,502 / 4,502 | 3,056 / 3,062 |
 | hands | 3,120 / 3,120 | 2,689 / 2,687 |
 | legs | 8,171 / 7,938 | 6,258 / 6,071 |
 | feet | 2,342 / 2,342 | 1,768 / 1,762 |
-| **Set** | 19,063 / 18,848 | 14,342 / 14,153 |
+| **Set** | 19,179 / 18,946 | 14,423 / 14,234 |
 
 ## Changed after round 1
 - Patch: moved outward. The change from one leg to the other now lies near the slit, so both front panels stay flat and the patch keeps its size when standing and walking.
@@ -50,3 +50,7 @@ Looked at on both bodies: standing, walk, run from four sides, casting. Walk, ru
 ## Known faults
 - Kneel and high step: the patch turns out of sight as the cloth folds between the legs. The start of the hanging rope ends lifts off the hip.
 - Colors are placeholders.
+
+## Raised arms
+- 27 December: with a raised arm the hidden shirt tore and its pieces came through the side of the tunic. A panel (`gore` in `../tools/plate.py`) now stays with the chest behind each armhole, and the shirt is gone where another layer hides it. Looked at on both bodies with bare skin marked: casting 0.8, 1.2 and 2.4 s, chop 0.8 s, bow 1 s, run 0.2 s, standing. No skin beyond face and hands. The panel shows as a slightly darker area under the raised arm, in the same cloth.
+- Movement test repeated on the second version: skin in 61 of 90 results, nearly all at the wraps on the bare hands: as before.
