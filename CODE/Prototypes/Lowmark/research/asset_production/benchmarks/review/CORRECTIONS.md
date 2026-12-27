@@ -716,3 +716,31 @@ Both bodies, untextured, standing and in 24 views in movement. **Four of the fiv
 2. Casting at 2.4 s: under the raised arm the rims and upper clamp at the side of the chest cross each other like loose strips, more on the man.
 3. Run at 0.1 s: under the bent knee one sees into the hollow cap, with slivers of the shield inside. Closing the cap from below would solve it.
 4. The loop that holds the ring behind is hard to see on the man; on the woman it is clear.
+
+## Cinderbrand, round 3 (30e0aed)
+
+Knees standing, walking and running, the ring, and the whole set once more, both bodies. **Cinderbrand's shapes pass on both bodies.**
+
+![Cinderbrand, round 3](cinderbrand_3.jpg)
+
+The caps now meet with flat inner sides and stay two separate knees, and the broad outer hooks remain. From straight in front the inner rims still touch; that reads as contact.
+
+Still open, small: the crossing rims under the raised arm in casting at 2.4 s, the view into the hollow cap in the run at 0.1 s, and the ring's loop on the man, which is still largely hidden under the collar.
+
+## Riverwarden linen, round 3 (5bf52c5)
+
+The four points of round 2 and the robe in 26 views, among them crouching and kneeling, both bodies. **Sash, boot and sash tail are solved. One fault is left before the set passes: dark slits in the front layer.**
+
+![Riverwarden linen, round 3](riverwarden_3.jpg)
+
+**To fix:**
+1. **Slits in the front layer.** The patch at 2.4 s is gone, but the same fault shows elsewhere:
+   - Casting from 2.6 to 3.4 s: two long dark slits on the woman, small marks on the man. The body holds this pose for about a second, and casting is what this set is for.
+   - Run at 0.5 s from behind on the right: a comb of dark slits beside the hem, on both bodies. This is not in the notes.
+   - Crouch, woman, from the right: a few slits at the same place. Crouch, both, behind on the right hip: a small dark patch where the swag folds.
+
+   If the inner side of the layer comes through the outer side, as the notes say of 2.4 s, one change should cure all of them: let both sides move exactly alike, or keep the inner side only near the hem, where it can be seen.
+
+**Checked, no fault:** the opening in the under-robe on the right. I saw no hole or empty space in the crouch, kneel, run, walk or casting. I did not look at the lunge, high step or fall.
+
+Small: the narrow dark gap at the chest edge on the man, and the stepped edge beside the sash tail in the run at 0.2 s.
