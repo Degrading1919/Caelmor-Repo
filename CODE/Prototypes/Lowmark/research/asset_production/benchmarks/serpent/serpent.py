@@ -3,7 +3,7 @@ import armour as A, wear
 from wear import Worn, shirt, trousers
 from plates import *
 from plate import Hull, Limb, under, plate, curve, line, soft, clamp, mix
-from hide import Norm, Cape, leaf, scale, tube, fold, cord, strip, strap, land, shoe
+from hide import beneath, Norm, Cape, leaf, scale, tube, fold, cord, strip, strap, land, shoe
 HIDE = ('#13282b', '#1e4346', '#2c5f60', '#4b8580'); DEEP = ('#0f2023', '#183639', '#234c4e', '#3b6c69'); PALE = ('#5c6a54', '#8c9d80', '#b9c9a8', '#dde7cd'); BELLY = ('#4d5b47', '#728268', '#97a885', '#b9c9a8')
 LIT = ('#2c5f60', '#4b8580', '#6b9f96', '#94bdb2'); CLOTH = ('#101314', '#1b2021', '#282f2e', '#414a47'); BROWN = ('#1c120c', '#38251a', '#553a28', '#80593d'); REED = ('#46321a', '#76582f', '#a3824c', '#ccb07a'); SILVER = ('#4a5358', '#7f8b90', '#aeb9bc', '#e0e6e6'); GLASS = ('#2f5a4a', '#5d927a', '#93c3a5', '#d3eeda')
 new = lambda b, n, slot: Worn(b, 'x', 'Stillwater Serpent ' + n, slot, 'steel', 12000, metal=SILVER); Z = lambda b, m, f: (m, f)[b.k]
@@ -28,15 +28,18 @@ def calm(b, k=1., far=.035):
 def torso(b):
     it = new(b, 'Body Armor', 'torso'); shirt(it, ramp=CLOTH, hem=.028, collar=.004); f = (1., .9)[b.k]; H = trunk_hull(b); hem = Z(b, 1.040, 1.082); C = cape(b); CN = Norm(C)
     # vest: strips that climb round the trunk toward the left, each laid over the one below
-    k = .00158 * f; swell = lambda a: .5 + .5 * math.cos(rad(a - 14)); helix = lambda c, w=0.: (lambda a: c + k * a + .010 * f * math.sin(rad(2 * a)) + w * f * swell(a)); z0 = Z(b, 1.040, 1.082); cap = lambda a: Z(b, 1.278, 1.232) + (.112 if math.cos(rad(a)) > 0 else .085) * f * abs(math.cos(rad(a))) ** .9; turn = k * 360
+    k = .00158 * f; swell = lambda a: .5 + .5 * math.cos(rad(a - 14)); helix = lambda c, w=0.: (lambda a: c + k * a + .010 * f * math.sin(rad(2 * a)) + w * f * swell(a)); z0 = Z(b, 1.040, 1.082); cap = lambda a: Z(b, 1.278, 1.232) + (.142 if math.cos(rad(a)) > 0 else .085) * f * abs(math.cos(rad(a))) ** .9; turn = k * 360
     E = [c * f + z0 for c in (.085, .190, .290, .365, .475)]; E.append(E[0] + turn); W = (-.014, .020, .010, .050, -.050, -.014); over = .016
+    VS = []
     for i in range(5):
-        lo, hi = helix(E[i], W[i]), helix(E[i + 1], W[i + 1]); L = lambda a: max(lo(a), hem + .013); T = lambda a: min(hi(a) + over, cap(a)); ok = [a for a in range(-540, 541, 5) if T(a) - L(a) > .022]; a0, a1 = min(ok), max(ok); n = max(4, round((a1 - a0) / 20)); ramp = BELLY if i == 0 else DEEP if i == 2 else HIDE
+        nv = len(it.parts); lo, hi = helix(E[i], W[i]), helix(E[i + 1], W[i + 1]); L = lambda a: max(lo(a), hem + .013); T = lambda a: min(hi(a) + over, cap(a)); ok = [a for a in range(-540, 541, 5) if T(a) - L(a) > .022]; a0, a1 = min(ok), max(ok); n = max(4, round((a1 - a0) / 20)); ramp = BELLY if i == 0 else DEEP if i == 2 else HIDE
         seg = [(a0, a1, ramp)] if i != 3 else [(a0, -96, BELLY), (-96, a1, HIDE)]      # the pale band comes round the back and narrows under the arm
         for s0, s1, rp in seg:
             if s1 - s0 < 25: continue
             n = max(4, round((s1 - s0) / (14 if b.k == 0 and i == 0 else 20))); at = lambda s, s0=s0, s1=s1: mix(s0, s1, s); edge = False
             plate(it, H, s0, s1, lambda s: T(at(s)), lambda s: L(at(s)), cols=tuple(q / n for q in range(1, n)), rows=(.2, .4, .6, .8), off=lambda s, t: .0025 + .0080 * t - .012 * b.k * soft((-math.cos(rad(at(s))) - .80) / .14) * soft((mix(T(at(s)), L(at(s)), t) - 1.225) / .025), relief=lambda s, t: .0012 * math.sin(math.pi * clamp(t)), keep=True, rim='b' if edge else '', bevel='' if edge else 'b', edges='b', th=.0065, lip=.012, rw=.007, rise=.0025, bind=calm(b), role='wrap', both=False, name='vest', smooth=64, **(pale() if edge else dict(ramp=rp)))
+        VS.append(it.parts[nv:])
+    for lo, hi in ((0, 1), (1, 2), (2, 3), (3, 4), (4, 0)): beneath(VS[lo], VS[hi], gap=.0085, edge=.001, deep=.012)      # the hidden top of a strip stays under the lapped edge above it
     plate(it, H, 0, 180, lambda s: hem + (.026 + .006 * math.cos(rad(s * 360))) * f, hem - .022, cols=(.12, .26, .38, .5, .62, .74, .88), rows=(.4, .7), off=lambda s, t: .0165 - .0165 * soft((t - .30) / .45), relief=lambda s, t: .002, rim='', bevel='t', edges='tb', lip=.012, th=.006, bind='skin', center=True, role='wrap', ramp=HIDE, name='waistband', smooth=60)      # a hide band above the belt
     for p in it.parts:
         if p['name'] == 'shirt': p['bind'] = calm(b)
@@ -58,6 +61,7 @@ def torso(b):
     for p in it.parts:          # the top of the shoulder sits a little lower, so it stays under the scales when the arm swings back
         if p['name'] in ('shirt', 'sleeve'):
             for v in p['v']: q = Vector((abs(v.x), v.y, v.z)) - J; h = q.dot(d); r = q - d * h; v -= Vector((math.copysign(r.x, v.x * r.x), r.y, r.z)).normalized() * (.016 + .008 * (r.y > 0)) * soft((abs(v.x) - J.x + (.055 if r.y < 0 else .085)) / .035) * (1 - soft((h - cut) / .055)) * soft((r.z + (.005 if r.y < 0 else .045)) / .025)
+    beneath([p for p in it.parts if p['name'] in ('shirt', 'undermantle', 'collar')], it.front, gap=.015, edge=.012); beneath([p for p in it.parts if p['name'] == 'cowl'], LO_UP(it), gap=.008, deep=.0045)      # the cloth stays below the front scales
     for p, S, L in seam:
         for i, k in enumerate(L): p['v'][i] = S['v'][k].copy()
     return it
@@ -101,14 +105,24 @@ def mantle(it, b, f, C, CN):
                 for n, x in m.items(): o[n] = o.get(n, 0) + x * q
             return o
         return w
+    LO, UP = {}, {}; FINE = (.05, .13, .24, .37, .5, .63, .76, .87, .95)
     for i in range(1, 11):
         t = .5 + (i - 5) * .0845; w = .056 + .010 * (i == 5); a0, a1, a = sl(t - w), sl(t + w), sl(t); d = 0 if i == 5 else 1 if i < 5 else -1; tip = low(fold_a(a)) if i else .40
-        scale(it, CN, out(a0, a), out(a1, a), .12 if i in (0, 1, 10) else .34, tip, tucked(sl(t - .0845), sl(t - .0845 + w), 1) if i == 2 and b.k else tucked(sl(t + .0845), sl(t + .0845 - w), 1) if i == 8 and b.k else ub if 2 <= i <= 8 else bone(a, 1), HIDE, PALE, shape=pointed if i in (0, 1, 9, 10) else leaf(.20, 2., 1.7), belly=.007, lift=(.001, .015 + .003 * (i == 5)), twist=.008 * d, rw=.0085, rise=.003, off=.003 * (i == 5) + .004 * (i == 0), lip=0 if i in (1, 9, 10) else .022, tuck=.012 * (i in (0, 1, 9, 10)))
+        n0 = len(it.parts); scale(it, CN, out(a0, a), out(a1, a), .12 if i in (0, 1, 10) else .34, tip, tucked(sl(t - .0845), sl(t - .0845 + w), 1) if i == 2 and b.k else tucked(sl(t + .0845), sl(t + .0845 - w), 1) if i == 8 and b.k else ub if 2 <= i <= 8 else bone(a, 1), HIDE, PALE, shape=pointed if i in (0, 1, 9, 10) else leaf(.20, 2., 1.7), belly=.007, lift=(.001, .015 + .003 * (i == 5)), twist=.008 * d, rw=.0085, rise=.003, off=.003 * (i == 5) + .004 * (i == 0), lip=0 if i in (1, 9, 10) else .022, tuck=.012 * (i in (0, 1, 9, 10)), cols=FINE); LO[i] = it.parts[n0:]
     for i in range(10):
         t = .5 + (i - 4.5) * .0905; w = .058; a0, a1, a = su(t - w), su(t + w), su(t); d = 1 if i < 5 else -1
         if i < 2: continue                    # the large scale by the brooch takes this place
-        scale(it, CN, out(a0, a, .8), out(a1, a, .8), .10, up(fold_a(a)), tucked(su(t + .0905), su(t + .0905 - w), 0) if i == 7 and b.k else ub if 2 <= i <= 7 else bone(a, 0), HIDE, LIT, shape=pointed if i in (1, 9) else leaf(.22, 2., 1.7), belly=.007, rw=.0046, rise=.0016, lift=(.012, .020) if i < 8 else (.015, .027 - .003 * b.k), lip=0 if i > 7 else .022, twist=.007 * d)
-    a0, a1 = su(.012), su(.135); scale(it, CN, lambda t: a0 + 22 * t ** 1.15, lambda t: a1 + 20 * t ** 1.15, .10, .60, {'Spine2': 1}, HIDE, PALE, shape=leaf(.24, 1.75, 1.35, .1), belly=.009, lift=(.017, .029), twist=.002, tuck=.020, lip=0, rw=.0075, rows=(.25, .5, .75))
+        n0 = len(it.parts); scale(it, CN, out(a0, a, .8), out(a1, a, .8), .10, up(fold_a(a)), tucked(su(t + .0905), su(t + .0905 - w), 0) if i == 7 and b.k else ub if 2 <= i <= 7 else bone(a, 0), HIDE, LIT, shape=pointed if i in (1, 9) else leaf(.22, 2., 1.7), belly=.007, rw=.0046, rise=.0016, lift=(.012, .020) if i < 8 else (.015, .027 - .003 * b.k), lip=0 if i > 7 else .022, twist=.007 * d, cols=FINE); UP[i] = it.parts[n0:]
+    n0 = len(it.parts); a0, a1 = su(.012), su(.135); scale(it, CN, lambda t: a0 + 22 * t ** 1.15, lambda t: a1 + 20 * t ** 1.15, .10, .60, {'Spine2': 1}, HIDE, PALE, shape=leaf(.24, 1.75, 1.35, .1), belly=.009, lift=(.017, .029), twist=.002, tuck=.020, lip=0, rw=.0075, rows=(.25, .5, .75))
+    # Every hidden edge goes down below the scale over it. In the lower row each scale lies over the one behind it, and the middle one lies over both neighbours; the upper row lies on the lower; the scale by the brooch is on top.
+    top = it.parts[n0:]
+    it.front = LO[1] + LO[2] + LO[9] + LO[10] + UP[8] + UP[9]; beneath(UP[2], LO[1], gap=.015); beneath(UP[2][2:], LO[1], gap=.018, edge=.03); beneath(UP[8], UP[9], gap=.012, edge=.001)
+    for lo, hi in ((7, 8), (6, 7), (3, 2), (4, 3), (5, 4), (5, 6)): beneath(UP[lo], UP[hi])
+    for i in range(2, 9):
+        for k in range(2, 9): beneath(LO[i], UP[k])
+    for lo, hi in ((3, 2), (4, 3), (7, 8), (6, 7), (4, 5), (6, 5)): beneath(LO[lo], LO[hi])
+
+def LO_UP(it): return it.front[:2] + it.front[-2:]      # the two front scales the neck folds slip under
 
 def cowl(it, b, f, C, CN):
     # a standing inner collar, then three soft folds that gather at the brooch; the right end crosses over the left

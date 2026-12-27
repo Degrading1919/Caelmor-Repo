@@ -928,9 +928,9 @@
   "name": "Stillwater Serpent Body Armor",
   "category": "torso",
   "family": "steel",
-  "tris": 6394,
+  "tris": 6894,
   "budget": 12000,
-  "gpu_verts": 5806,
+  "gpu_verts": 6345,
   "zones": 2,
   "draw_calls": 1,
   "open_edges": 0,
@@ -954,28 +954,28 @@
   "set": "stillwaterserpent_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 376612
+  "glb_bytes": 409908
  },
  "stillwaterserpent_torso_male": {
   "id": "stillwaterserpent_torso_male",
   "name": "Stillwater Serpent Body Armor",
   "category": "torso",
   "family": "steel",
-  "tris": 6564,
+  "tris": 7063,
   "budget": 12000,
-  "gpu_verts": 5852,
+  "gpu_verts": 6438,
   "zones": 2,
   "draw_calls": 1,
   "open_edges": 0,
   "sliver_tris": 0,
   "size": [
    0.851,
-   0.352,
+   0.351,
    0.612
   ],
   "min": [
    -0.426,
-   -0.141,
+   -0.14,
    0.913
   ],
   "max": [
@@ -987,6 +987,6 @@
   "set": "stillwaterserpent_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 380500
+  "glb_bytes": 416368
  }
 }

@@ -113,6 +113,22 @@ def land(it, S, reach=.05, skip=()):
     def f(a, h):
         p, q = S(a, h, reach), S(a, h, 0.); d = T.ray_cast(p, (q - p).normalized(), reach + .012)[3]; return None if d is None else reach - d
     return f
+def beneath(low, high, gap=.0095, edge=.004, deep=.03):
+    """Press the part of scale `low` that lies under scale `high` down until it is `gap` below the outer face of `high`, so no edge of it can come through. Both are lists of parts."""
+    from mathutils.bvhtree import BVHTree
+    for h in high:
+        t = []
+        for q in h['f']:
+            for i in range(1, len(q) - 1):
+                a, b, d = h['v'][q[0]], h['v'][q[i]], h['v'][q[i + 1]]; n = (b - a).cross(d - a)
+                if n.length > 1e-10 and n.normalized().dot(Vector((a.x + b.x + d.x, a.y + b.y + d.y, .30)).normalized()) > .15: t.append((q[0], q[i], q[i + 1]))
+        T = BVHTree.FromPolygons(h['v'], t)
+        for p in low:
+            for i, v in enumerate(p['v']):
+                q, n, _, d = T.find_nearest(v, deep + .01)
+                if q is None: continue
+                e = (v - q).dot(n)
+                if -gap < e < deep and (v - q - n * e).length < edge: p['v'][i] = v - n * (e + gap)
 def strap(it, S, a0, a1, z, w, ramp, bind, n=15, lift=.0022, th=.0028, base=.006, loop=False, tail=None, close=False, **k):
     """A flat woven strap that lies on whatever is already there: its distance is measured from the pieces beneath it."""
     L = land(it, S); m = 2 * n; at = lambda G, i: G[i % m] if loop else G[clamp(i, 0, m)]; E = []
