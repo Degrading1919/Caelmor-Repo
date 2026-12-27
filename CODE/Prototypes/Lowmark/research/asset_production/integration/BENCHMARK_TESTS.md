@@ -3,6 +3,20 @@
 Experimental, 26 December 2026. Covers section 8 of `benchmarks/BRIEF.md`, the speed half of section 5 and the
 matched views of section 9. Nothing here touches the live game. Fitting limits are in `BENCHMARK_LIMITS.md`.
 
+## Mirewrought, untextured, a2f796e (December 27)
+
+First full movement test, both bodies, bare skin marked, no cast shadow. **Passes, with the faults below.** Crossings 218 man, 216 woman. Skin at most 4 points on the man (neck, casting at 2.7 s) and 1 on the woman; looked at from three sides at that moment, none is visible.
+
+- **Clean:** the run from behind at .1 and .5 s, the crouch from behind, the chest under the raised arm in the bow and the chop, casting at .8 and 2.4 s.
+- **Casting 4.4 s, from behind, both bodies (geometry or weighting):** a dark piece of the shirt comes through the back plate beside the right shoulder. The first one to fix.
+- **Chop .7 s, woman:** the front tiers overlap at the armhole edge and their ends stand off a little. Thin folds of the shirt show inside the armhole on both bodies.
+- **Casting 1.2 s, woman:** the chest plate and the shirt cross in a small ragged patch beside the armhole.
+- **Arms overhead, from behind (stress pose):** the shoulder plates pass through the back plate, more on the woman.
+- **Kneel (stress pose):** the skirt tiers fold up over the thigh and cross.
+- **Shape change:** in up to 36 of 45 moves, on the skirt, which follows hips and thigh on purpose.
+
+Not done: speed, mixed outfits, painted version.
+
 ## Fixes in the run and on the sleeves, 0a8cb9f and 7491bdf (December 27)
 
 Full movement test repeated on the four changed sets, both bodies. **All pass.**
