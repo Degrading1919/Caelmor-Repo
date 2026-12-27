@@ -1,6 +1,6 @@
 # Steel benchmark: untextured geometry
 
-27 December 2026. Sixth version, with Collin's corrections of 27 December (`../review/CORRECTIONS.md`). It needs a new review, movement check and paint. Not in the game.
+27 December 2026. Seventh version: Collin's corrections of 27 December and the reviewer's second round (`../review/CORRECTIONS.md`). It needs a new review, movement check and paint. Not in the game.
 Built by [steel.py](steel.py) with [plate.py](../tools/plate.py). Models: `../glb/steel_<head|torso|hands|legs|feet>_<male|female>.glb`.
 Pictures: [grey views and black outlines](steel_geometry.jpg), [both rear plate lengths in hard poses](steel_rear_plate_lengths.jpg)
 (top half full length, bottom half 8 cm shorter; made before the last clearance changes at the hips).
@@ -8,11 +8,11 @@ Pictures: [grey views and black outlines](steel_geometry.jpg), [both rear plate 
 | Piece | Triangles, male / female | GPU vertices | Where they went |
 |---|---|---|---|
 | head | 2,144 / 2,144 | 2,028 / 2,008 | Round dome, brow, ridged face plate with cheek planes, neck guard and mail drape |
-| torso | 4,172 / 4,168 | 3,962 / 4,003 | Three domed shoulder plates a side with closed undersides, two-tier collar, V plates, shaped waist with side panels |
-| hands | 4,196 / 4,194 | 3,961 / 4,003 | One long shaped forearm plate, a wide hand plate, a knuckle plate, three finger plates and two thumb plates a hand |
-| legs | 4,406 / 4,406 | 4,741 / 4,707 | Three plate rows a side, full rear, bordered navy panels, knee shields, shin and calf plates |
-| feet | 3,586 / 3,562 | 3,587 / 3,546 | A closed mail shoe with a toe plate, three instep bands, a deep heel plate and two stacked ankle bands |
-| Whole set | 18,504 / 18,474 | 18,279 / 18,267 | Prototype Steel: 5,743 / 5,679 triangles |
+| torso | 4,220 / 4,216 | 4,008 / 4,048 | Three domed shoulder plates a side with closed undersides, two-tier collar, V plates, shaped waist with side panels |
+| hands | 4,196 / 4,194 | 3,971 / 4,007 | One long shaped forearm plate, a wide hand plate, a knuckle plate, three finger plates and two thumb plates a hand |
+| legs | 4,450 / 4,450 | 4,813 / 4,775 | Three plate rows a side, full rear, bordered navy panels, knee shields, shin and calf plates |
+| feet | 3,658 / 3,658 | 3,699 / 3,673 | A closed mail shoe with a toe plate, three instep bands, a deep heel plate and two stacked ankle bands |
+| Whole set | 18,668 / 18,662 | 18,519 / 18,511 | Prototype Steel: 5,743 / 5,679 triangles |
 
 One mesh and one material per piece. The colors are placeholders for the painted textures.
 
@@ -23,12 +23,26 @@ One mesh and one material per piece. The colors are placeholders for the painted
   The chest plate's arm opening is smaller, so less mail shows when an arm crosses the chest. The mail in front between the panels moves as one sheet; before, it split in two in the idle and the walk.
 - **Both bodies** share the waist, arm opening, front mail and navy band changes. The front of the waist plate no longer pokes through the band in the walk.
 - Test: 44 movements on each body, nothing stretches. Skin in seven runs, 1 to 3 points: 2 to 3 mm at the neck, 20 mm in casting. That is the same six as before plus the corrected casting copy, which was added since.
-- Still open: mail shows at the arm opening when an arm is pulled right across the chest in casting; the navy band behind still widens in the run, more on the man; in the crouch, which the game does not have, the knee and hip plates stand off.
+- Still open: in the crouch, which the game does not have, the knee and hip plates stand off.
+
+### Second round
+| Point | Change |
+|---|---|
+| Ankle | The heel plate goes up under the ankle bands, the lower band drops to a point over each ankle bone, and the mail no longer shows between heel and instep |
+| Fingers | The finger plates end at four different lengths. The divisions stay at quarters of the width |
+| Back in the run | The backplate reaches 2 cm lower. Below the navy band, a new steel plate slides out of the waist with it, so the opening is a navy band over steel |
+| Hip plates in casting | The gray patch was the second hip row coming through the first. The second row now takes 38 percent of its turn from the hips and 62 percent from the thigh |
+| Belt in casting | The waist plate tucks in further, so it no longer cuts the belt's top edge. The belt's lower edge still meets the first hip row in a slightly uneven line |
+| Speck by the man's left armhole | The navy band is drawn in there |
+| Chest in casting | Not solved, see Known faults |
+
+- The second hip row is the one plate that follows two bones, so it gets shorter when the thigh lifts: by the test's measure up to 21 percent in the run and up to 38 percent in the stress poses. It is flagged in 36 of 90 results for this reason. On one bone it cut through the first row in the same moments. No other plate changes size.
+- Test on this version: skin in the same seven runs, 1 to 3 points. Hip rows no longer appear in the list of crossings.
 
 ## Choices
 - **Rear center plate: full length.** It stays clear of the legs standing, crouched, kneeling and bent over, and it is the strongest shape on the back.
 - Edges follow the three grades in the brief. Rims widen toward a point and fade at the ends.
-- Every metal plate moves with one bone. The mail flap behind the rear plate is the only skirt part shared between hip and thigh.
+- Every metal plate moves with one bone, except the second hip row (see above). The mail flap behind the rear plate is the only skirt part shared between hip and thigh.
 - The waist plate, buckle and front of the belt lean together. The back of the belt stays on the hips.
 - The first hip row and the rear plate flare at the hem, so the lower rows swing under them.
 - The bottom of the tail plate stands further out again. Set closer, the thigh came through it when a leg swung back.
@@ -57,10 +71,9 @@ Crossings counted by the test, first version of these changes against this build
 Each body piece was also looked at worn alone on the bare body, both bodies: no torn edges, no open slots and no skin inside a boot. The helmet worn alone was checked for this version, standing, walking, running, drawing a bow and turning the head: no skin breaks through the mail.
 
 ## Known faults
-- Arm pulled right across the chest (casting, some swings): the shoulder plate swings away and uncovers the breastplate's arm opening, so a dark patch of mail shows on the chest.
-  The mail lies inside the opening's steel edge and does not come through the plate: slimming the sleeve left the outline of the patch unchanged.
-  Tying the sleeve to the chest or slimming it made other poses worse (tears in the shoulder plate, bare skin), so the mail is unchanged.
-  A smaller patch needs a smaller arm opening, which is a change to the breastplate. The shoulder plate also crosses the breastplate in these moments.
+- Arm pulled right across the chest (casting, about 2.4 to 3 s): a dark patch of mail shows on the chest. The upper arm passes through the breastplate.
+  An earlier note here said the mail lay inside the arm opening. That was wrong: with a much smaller opening the patch kept its size and outline.
+  The bare body hides it because the chest skin stretches forward with the arm, which a rigid plate cannot do. It needs a change to the clip.
 - Deep crouch: small dark slits remain at the back of the belt, clearest on the female and seen from the side. On the male, the buckle tilts.
 - Casting, leg swung back: the thigh still touches the rear plates, up to 35 mm by the test's measure.
 - The waist plate can cross the chest plate by about 25 mm in 10 movements when the body leans.

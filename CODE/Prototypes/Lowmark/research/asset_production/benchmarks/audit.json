@@ -334,9 +334,9 @@
   "name": "Steel Boots",
   "category": "feet",
   "family": "steel",
-  "tris": 3562,
+  "tris": 3658,
   "budget": 9000,
-  "gpu_verts": 3546,
+  "gpu_verts": 3673,
   "zones": 2,
   "draw_calls": 1,
   "open_edges": 0,
@@ -360,16 +360,16 @@
   "set": "steel_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 233004
+  "glb_bytes": 240696
  },
  "steel_feet_male": {
   "id": "steel_feet_male",
   "name": "Steel Boots",
   "category": "feet",
   "family": "steel",
-  "tris": 3586,
+  "tris": 3658,
   "budget": 9000,
-  "gpu_verts": 3587,
+  "gpu_verts": 3699,
   "zones": 2,
   "draw_calls": 1,
   "open_edges": 0,
@@ -393,7 +393,7 @@
   "set": "steel_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 235680
+  "glb_bytes": 242384
  },
  "steel_hands_female": {
   "id": "steel_hands_female",
@@ -402,7 +402,7 @@
   "family": "steel",
   "tris": 4194,
   "budget": 9000,
-  "gpu_verts": 4003,
+  "gpu_verts": 4007,
   "zones": 2,
   "draw_calls": 1,
   "open_edges": 0,
@@ -426,7 +426,7 @@
   "set": "steel_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 262392
+  "glb_bytes": 262616
  },
  "steel_hands_male": {
   "id": "steel_hands_male",
@@ -435,7 +435,7 @@
   "family": "steel",
   "tris": 4196,
   "budget": 9000,
-  "gpu_verts": 3961,
+  "gpu_verts": 3971,
   "zones": 2,
   "draw_calls": 1,
   "open_edges": 0,
@@ -459,7 +459,7 @@
   "set": "steel_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 260288
+  "glb_bytes": 260848
  },
  "steel_head_female": {
   "id": "steel_head_female",
@@ -532,9 +532,9 @@
   "name": "Steel Leg Armor",
   "category": "legs",
   "family": "steel",
-  "tris": 4406,
+  "tris": 4450,
   "budget": 9000,
-  "gpu_verts": 4707,
+  "gpu_verts": 4775,
   "zones": 2,
   "draw_calls": 1,
   "open_edges": 0,
@@ -558,16 +558,16 @@
   "set": "steel_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 303084
+  "glb_bytes": 307156
  },
  "steel_legs_male": {
   "id": "steel_legs_male",
   "name": "Steel Leg Armor",
   "category": "legs",
   "family": "steel",
-  "tris": 4406,
+  "tris": 4450,
   "budget": 9000,
-  "gpu_verts": 4741,
+  "gpu_verts": 4813,
   "zones": 2,
   "draw_calls": 1,
   "open_edges": 0,
@@ -591,16 +591,16 @@
   "set": "steel_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 305228
+  "glb_bytes": 309524
  },
  "steel_torso_female": {
   "id": "steel_torso_female",
   "name": "Steel Body Armor",
   "category": "torso",
   "family": "steel",
-  "tris": 4168,
+  "tris": 4216,
   "budget": 9000,
-  "gpu_verts": 4003,
+  "gpu_verts": 4048,
   "zones": 2,
   "draw_calls": 1,
   "open_edges": 0,
@@ -624,16 +624,16 @@
   "set": "steel_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 262240
+  "glb_bytes": 265048
  },
  "steel_torso_male": {
   "id": "steel_torso_male",
   "name": "Steel Body Armor",
   "category": "torso",
   "family": "steel",
-  "tris": 4172,
+  "tris": 4220,
   "budget": 9000,
-  "gpu_verts": 3962,
+  "gpu_verts": 4008,
   "zones": 2,
   "draw_calls": 1,
   "open_edges": 0,
@@ -657,7 +657,7 @@
   "set": "steel_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 260204
+  "glb_bytes": 263068
  },
  "stillwaterserpent_feet_female": {
   "id": "stillwaterserpent_feet_female",
