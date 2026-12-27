@@ -252,6 +252,13 @@ export function armGap(h, side) {
  for (const i of A[side]) {const v = loc(i); let front = -9, back = 9; for (const t of tr) if (Math.abs(t.x - v.x) < R && Math.abs(t.y - v.y) < R) {front = Math.max(front, t.z); back = Math.min(back, t.z)} if (front < -8 || v.z < back - .02) continue; const gap = v.z - front; if (gap < best.gap) best = {gap, p: V().set(P[i * 3], P[i * 3 + 1], P[i * 3 + 2])}}
  return best;
 }
+// The same question without the trunk-front rule, which reads wrongly when an arm hangs beside the body: which forearm and hand points are truly enclosed
+// by the trunk (winding number over .5), and how deep the deepest one is.
+export function armIn(h, side) {
+ const A = armSets(h), M = h.userData.body.body, P = posed(M), at = i => V().set(P[i * 3], P[i * 3 + 1], P[i * 3 + 2]), T = new Set(A.trunk), I = M.geometry.index, n = I ? I.count : P.length / 3, tri = []; for (let i = 0; i < n; i += 3) {const t = [0, 1, 2].map(k => I ? I.getX(i + k) : i + k); if (t.every(x => T.has(x))) tri.push(t.map(at))}
+ let count = 0, mm = 0; const c = V(), F = new L.T.Triangle(); for (const i of A[side]) {const p = at(i); let w = 0; for (const t of tri) {const [a, b, d] = t.map(x => x.clone().sub(p)), x = a.length(), y = b.length(), z = d.length(); w += Math.atan2(a.dot(b.clone().cross(d)), x * y * z + a.dot(b) * z + b.dot(d) * x + d.dot(a) * y)} if (Math.abs(w) / (2 * Math.PI) < .5) continue; count++; let near = 9; for (const t of tri) near = Math.min(near, F.set(...t).closestPointToPoint(p, c).distanceTo(p)); mm = Math.max(mm, near * 1000)}
+ return {n: count, mm: Math.round(mm), tris: tri.length, pts: A[side].length};
+}
 // Swing the upper arm forward just enough to leave `margin` in front of the skin, spread over time so that nothing jumps.
 export function clearArm(h, from, side, margin, spread = .09, fps = 30) {
  armSets(h); const B = h.userData.body.bones, up = B['upperarm_' + side], n = Math.round(length(h, from) * fps), D = [...Array(n + 1)].map(V), time = f => Math.min(f / fps, length(h, from) - 1e-4), turn = r => {const a = r.length(); if (a < 1e-6) return; const w = Q().setFromAxisAngle(r.clone().divideScalar(a).applyQuaternion(trunkQ(h)), a), p = up.parent.getWorldQuaternion(Q()); up.quaternion.copy(p.clone().invert().multiply(w).multiply(p).multiply(up.quaternion)); h.updateMatrixWorld(true)};

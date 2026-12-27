@@ -3,6 +3,27 @@
 Experimental, 26 December 2026. Covers section 8 of `benchmarks/BRIEF.md`, the speed half of section 5 and the
 matched views of section 9. Nothing here touches the live game. Fitting limits are in `BENCHMARK_LIMITS.md`.
 
+## Casting at full speed in the development build (Collin's review of December 26)
+
+The build (`tools/char/lab/devgame.mjs`) is the real game with the new bodies, the benchmark sets and the corrected cast, on its own port. Nothing live changes. The live game
+has no spellcasting and its shipped bodies are not these, so this build is where the clip is integrated; F9 plays it, F6 to F8 change armor, weapon and body.
+
+- Played at 60 frames a second at Whisperflow Landing, both bodies, all three sets (paint 8054980), front and side, 386 frames each, half a second of idle before and after.
+- Clearance: `devshots.mjs inside` tests which forearm and hand points are truly enclosed by the bare trunk. Corrected: none, either arm, any frame, both bodies, blends included.
+  The same test on the original clip finds up to 68 of 230 points, 56 mm deep (male), and 67 of 259, 41 mm (female), in the three known moments. Every 30th of a second for the original.
+- The older front-of-trunk measure reads wrongly when an arm hangs beside the body, so its negative values for the right arm and for the idle are not faults.
+  Its 189 and 152 mm above are distances behind the front of the skin, not depth.
+- Armor: no stretching in any frame. Steel and Serpent arms do not cross the body armor. Echohewn sleeves graze robe and mantle at up to 5 points, as already accepted. Skin at most 13 points, at Echohewn's bare hands.
+- Motion: the first run started too abruptly (left hand 5.1 m/s in the first tenth of a second), so the blend is now .4 s in and .45 s out. After that the left hand peaks at 2.6 m/s (male) and 2.3
+  (female), largest change between frames .73 and .56. The right hand's thrust at 2.4 s is the original's own, 3.8 and 3.3 m/s. No pop seen in the fast moments viewed frame by frame.
+- Judged from frames and numbers, not by watching it play.
+
+## Corrected Steel models, untextured (84c7c7d)
+
+Passed on both bodies. No stretching; skin 1 to 3 points at the man's head in seven moves, none on the woman; 332 and 288 crossings, equal to the modeling thread's own run.
+Fists viewed from four sides holding sword, warhammer, spear, shield and bow on the man, bow only on the woman: the plates close round the handle and stay on the fingers.
+Attachment, not geometry: at full draw the arrow runs through the left fist, as it did through the bare glove in 67360e5.
+
 ## How to run (from the Lowmark folder; pictures and numbers go to `.work/char/suite/`, not committed)
 
 | Command: `node tools/char/lab/lab_suite.mjs ...` | What it does | Time |
