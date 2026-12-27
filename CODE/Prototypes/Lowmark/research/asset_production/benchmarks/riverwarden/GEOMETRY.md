@@ -29,7 +29,7 @@ In every caped set so far the sleeve came through the back of the cape in castin
 ## Movement test
 `lab_suite.mjs test`, 45 movements and poses on each body, 90 results.
 - Skin in 12 results, 1 point each at the head, up to 7 mm.
-- Stretched in 2 results: 3 edges of the sash in the high step, both bodies.
+- Stretched in 2 results, woman only: 3 edges of the sash in the crouch and in the high step.
 
 The lab hides the skin of the fingers under this set, so the hands look cut off at the wraps. The fingers are meant to be bare.
 
