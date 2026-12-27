@@ -819,3 +819,32 @@ Checked again in casting at 0.8, 1.2 and 2.4 s, from the front and from 30 degre
 **To fix:** the panel must stay behind the shirt when the arm comes forward, and still close the hole when the arm goes up. The fault is in the shape, not in the paint. The passed standing looks of these sets are not affected.
 
 **Next check, on every set with the panel:** casting at 0.8, 1.2 and 2.4 s from the front and from the side, chopping at 0.7 to 0.9 s, and standing, both bodies.
+
+## Raised arm, round 2, nine sets (80f4f70)
+
+Casting at 0.8, 1.2 and 2.4 s close up from the front, at 1.2 s from the side, chopping at 0.7, 0.8 and 0.9 s and standing, both bodies, on all nine sets.
+
+![Raised arm, round 2](raised_arm_2.jpg)
+
+**Steel, Iron, Copper, Cinderbrand and Stillsilver pass.** The dark patch in casting is gone on both bodies, and the armhole stays closed in chopping. The thin dark crease in the shirt at 2.4 s remains and is small. The painted Steel can now be repainted on these shapes.
+
+**Homespun, Ridge wool, Goat leather and Riverwarden pass, with an open point.** The hole is closed, casting shows nothing new, and the men look clearly better than before. On the woman, the side still shows jagged, torn-looking edges under the raised arm: most on Ridge wool and Goat leather, less on Riverwarden and Homespun. These were there before the change. At game distance only a small dark spot remains on Ridge wool. Worth cleaning up when those torsos are next opened; giving the panel the same color as the cloth beside it will help too.
+
+I did not look at mining or at the overhead pose, where the notes name specks of skin on Riverwarden.
+
+## Stillsilver, round 2 (80f4f70)
+
+Both bodies next to the sheet, standing and in 23 views in movement. **The chest wave, the front of the skirt and the right shoulder are solved, and the set now has its own flowing look. Three points are left.**
+
+![Stillsilver, round 2](stillsilver_2.jpg)
+
+- **Chest wave: solved.** It runs past the bead over the left shoulder and is taken up on the back. It is the best part of the set.
+- **Skirt, front: solved.** The leaves part from the center with S-edges.
+- **Right shoulder: clear enough.** Two plates with an S-edge; from the front it is no longer Steel's.
+
+**To fix:**
+1. **Crest.** The wide base is right, but the tip now hooks backward and down like a nightcap. From behind the dark underside of the hook looks like a bird on the helmet, and from the front only a round knob is left. On the sheet the wave climbs from the right, leans to the left and curls upward, so it is seen from the front. Shorten the overhang, turn the tip up and to the side, and let the blue band run into it.
+2. **Ends at the hips.** In front, the leaves end at the sides in several thin, hanging strips, clearest on the man beside the hands. From the front they look frayed. Join them to the sweeps from behind, or let them end in one broad curve.
+3. **Knees, man.** Better on the woman, where two long drops can be told apart. On the man they are still wide and pressed together into one round shape. Narrow them as on the woman and leave a gap.
+
+Small: in casting at 4.4 s thin points of the far shoulder still show behind the back on both bodies, although the notes call them gone; small white flecks on the band near the left shoulder; the mark at the back of the waist.
