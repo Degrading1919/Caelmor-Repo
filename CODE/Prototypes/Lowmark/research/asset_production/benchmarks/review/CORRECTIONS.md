@@ -1459,3 +1459,22 @@ Both bodies next to the sheet, untextured, standing and in 24 views in movement,
 6. **Raised thigh.** The fold in the run has a saw-toothed edge with loose bits. The other robes hide this in dark cloth; here everything is pale and it shows. Smooth the edge.
 
 Small: the two arms of the fork end beside the center line instead of joining it; the line breaks up into dots in places at the game's distance, so lift it slightly or leave its edges to the paint; a dark nick beside the front panel on the man's left thigh.
+
+## Flaremoth silk, round 3 (3e2200d2)
+
+![Flaremoth silk, round 3](flaremoth_3.jpg)
+
+**Passes on both bodies.** The sleeve as one stepped shell closes the holes in the walk, the run and casting, and the spikes behind are gone. Before painting, small: a few cloth ends on the woman's left shoulder from behind at 1.2 s of casting, and as before the hair-thin line on the hood, the strip in the kneel and chopping.
+
+## Firstlight vestments, round 2 (3e2200d2)
+
+![Firstlight vestments, round 2](firstlight_2.jpg)
+
+**Standing it is now the set from the sheet.** The folds draw the center panel even at the game's distance, in front and behind, the sleeves have the right shape, and nothing marks a waist any more. The fork meets the line. What is left are places where cloth is pierced, and in this pale, plain set each one shows. Four points:
+
+1. **Raised foot in the run, from behind.** At 0.1 and 0.6 s the back panel lies over the heel like a small box, with a black opening under it, on both bodies. This is the view the player has most of the time, so it matters more than the trousers it replaced. Let the hem of the back panel follow the lower leg less and fall behind the foot, or slide off it in a soft curve.
+2. **Trousers through the front.** A gray patch with a ragged edge comes through beside the left fold at shin height in the walk at 0.3 s, on both bodies. A smaller one sits on the front panel at the man's left thigh when he only stands, and more appear in the kneel and the high step. Take the trousers further in or away under the skirt where no pose bares the leg; in the skirt's own color the rest would hardly show.
+3. **Under the raised arm.** In chopping the dark pocket with loose cloth ends is still plain to see on the man, also from further away. On the woman it is small enough. Since cutting the shirt bared the arm, a gusset may do it: a few faces that close the gap between sleeve and body and stretch with the arm.
+4. **Slits beside the line on the woman's chest.** Two narrow dark slits lie left and right of the gold line below the yoke when she stands.
+
+Small: the fold over the raised thigh is still uneven at 0.5 s, now acceptable; a row of fine dots across the back at the hip in the run; behind, the line has a gap between hood and yoke; the uneven armhole at 1.2 s of casting.
