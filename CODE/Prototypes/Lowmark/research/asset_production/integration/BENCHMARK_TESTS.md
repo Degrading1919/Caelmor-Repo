@@ -3,6 +3,15 @@
 Experimental, 26 December 2026. Covers section 8 of `benchmarks/BRIEF.md`, the speed half of section 5 and the
 matched views of section 9. Nothing here touches the live game. Fitting limits are in `BENCHMARK_LIMITS.md`.
 
+## Ash hound pelt, untextured, c4287a2 (December 27)
+
+Passes on both bodies, seen without cast shadow. Crossings: 300 man, 275 woman; the largest are at the knee, where the trouser meets the knee guard. Skin: at most 2 points at the man's head in 11 moves, none on the woman. Nothing stretches.
+Known, from this test: the trouser laps over the upper rim of the knee guard with a ragged edge in the walk; small dark slits between the fur locks at the chest in casting at 1.2 s and the one-handed slash at .5 s;
+two specks on the seat in the deep crouch.
+Known, from the review: sharp points in the fur fold with the bow drawn at 1.2 s; the man's sleeve tip through the pelt in casting at 4.4 s; small gaps at the man's chest at 2.4 s; specks on the woman's right thigh.
+
+Not done: speed, mixed outfits, painted version.
+
 ## Homespun and Ridge wool, untextured, 058a8e8 (December 27)
 
 Both pass on both bodies. Views were taken without cast shadow, at nine moments of the walk and six of the run.
