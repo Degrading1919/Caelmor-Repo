@@ -3,12 +3,23 @@
 Experimental, 26 December 2026. Covers section 8 of `benchmarks/BRIEF.md`, the speed half of section 5 and the
 matched views of section 9. Nothing here touches the live game. Fitting limits are in `BENCHMARK_LIMITS.md`.
 
+## Pinhole in helmet crowns (December 27)
+
+After Dawnmetal, the crowns of ten more closed helmets were looked at from above, both bodies, bare skin marked. **My earlier passes missed this fault.**
+
+- **Steel, untextured and painted (4e8e251):** a pinhole at the top of the crown, both bodies, with the head showing through. A few dark dots run along the ridge beside it on the man.
+- **Copper:** a thin gap around the rivet at the top of the crown, both bodies.
+- **Cinderbrand:** no hole seen, a few faint dark dots near the top.
+- **Iron, Stillsilver, Skirl, Mirewrought, Ashsteel, Hollowglass, Deepwrought:** nothing seen, at a smaller size than the three above.
+
+It is about one or two pixels at these close views, so it hardly shows at play distance. It is a fault of the shape, not of movement.
+
 ## Dawnmetal, untextured, 90648ca (December 27)
 
 First full movement test, both bodies, bare skin marked, no cast shadow. **Held for two faults.** Crossings 135 man, 115 woman. Skin 1 point at the head on the man, none counted on the woman.
 
 - **Run, from the front, .1, .2 and .5 s, both bodies, also .6 s and the hit reaction on the man (weighting or geometry):** dark pieces of the trousers come through the front plate just below the belt. Easy to see, dark on pale.
-- **Helmet, both bodies, in every pose (geometry):** a pinhole on the center line of the crown, in front of the top. Marked skin shows through it on the woman in casting at 2.4 s. The skin count on the woman misses it.
+- **Helmet, both bodies, in every pose (geometry):** a pinhole on the center line of the crown, in front of the top. Marked skin shows through it on the woman in casting at 2.4 s. The skin count does not find it: its head point is lower, against the chest piece.
 - **Casting .8 to 2.4 s:** the shirt under the shoulder ends in a ragged edge at the top of the armhole, and small dark chips show beside it, both bodies. At 4.4 s a small dark nick behind the right shoulder, both bodies.
 - **Run:** the light center line kinks above the belt.
 - **Stress poses:** in the kneel the front plate folds over the thigh; with the arms overhead the woman's shoulder caps pass through the back plate.
