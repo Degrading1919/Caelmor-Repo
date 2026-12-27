@@ -1238,3 +1238,31 @@ To the question about the **hood's outline**: distinct. The three ridges and the
 5. **Armhole in casting.** At 2.4 s the dark cloth on the man's chest breaks into sharp pieces, with a pale sliver between them. At 1.2 s the left dome pushes into the neck cloth on both bodies; test this again once the domes are larger.
 
 With about 20,630 triangles it lies just above the provisional 20,000. The wire and the ridges are the places to save.
+
+## Slag beetle plate, round 2, and Ember-hardened hide, round 3 (d0e0ca4)
+
+![Slag beetle plate and Ember-hardened hide](slag_beetle_2_ember_3.jpg)
+
+**Ember-hardened hide passes on both bodies.** The right hip plates now lie in clean steps, standing and walking, from four directions behind. I did not repeat the crouch.
+
+**Slag beetle plate: four of five points are solved, and the set has become what the brief promised.** The domes are round bowls from every side, the ridges grow out of the chest shell, the wing cases give a strong back view, and the hips look like shells in the run as well.
+
+1. **Armhole in casting, man.** At 1.2 s black cloth teeth cut across the light dome, and at 2.4 s torn cloth points with pale slivers remain on the chest. This is in plain view from the front. The woman is acceptable at both times.
+
+Small: from behind, two dark gaps show between the belt and the rear shells. While drawing the bow and at 0.8 s of casting, a dark area with a sharp edge covers part of the left dome. I could not tell whether it is a shadow or the sleeve coming through; please check.
+
+## Volkhari flameward, round 1 (d0e0ca4)
+
+Both bodies next to the sheet, untextured, standing and in 24 views in movement, with the head from above. **A set of its own: the only one built from a wrapped band, and close to the sheet from the front. Five points.**
+
+![Volkhari flameward, round 1](volkhari_1.jpg)
+
+**What works:** the crossing band from the front, the neck folds, the hood (closed at the crown), the sash in the walk and the run, the wrapped skirt from the front, the spiral on the boots.
+
+1. **Left shoulder in casting.** To the question: yes, this blocks it. From 0.8 to 1.2 s the band and the cape layer cut through each other in large torn pieces on both bodies, and on the woman a spike stands out behind. Let one layer end under the other here, or give both the same weights at the shoulder.
+2. **Band at the shoulder.** From the side it stands off the arm like a stiff collar, and in chopping there is open air between band and body. A supple band lies on the shoulder. Bring it down onto the cape and let it bend with the arm.
+3. **Knot.** It looks like a ball in a ring. This is the center of the set. Make a flat, folded knot, with the band visibly going in and the long end coming out of it.
+4. **Rolls at the forearms and below the knee.** They are as thick as fur cuffs. The brief asks for folded bands: flat, about a third of the thickness, with a visible fold. The forearms also show a dark open slit on the outer side.
+5. **Skirt from behind.** Smooth, rounded tiers that follow the seat. The sheet has flat panels that overlap on a slant. Take that over, so that the diagonal lines continue around the back.
+
+The marks on the cloth stay paint, and Collin has to approve them first.
