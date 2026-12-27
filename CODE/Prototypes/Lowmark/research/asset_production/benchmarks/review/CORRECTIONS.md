@@ -1345,3 +1345,34 @@ Both bodies next to the sheet, untextured, standing and in 24 views in movement,
 5. **Hood.** Round like a helmet and drawn in at the bottom. The brief says wide and heavy: let it widen toward the lower edge, as the sheet's does from behind.
 
 Small: the slit and dark cloth ends at 0.7 and 0.8 s of chopping, and the uneven left shoulder from behind at 1.2 s of casting.
+
+## Ashsteel, front of the skirt (c085bf51)
+
+**Confirmed, the pass stands on both bodies.** Standing and walking it looks as before, and in the run nothing rises through the belt or buckle any more. The uneven upper edge of the inner plate at 0.1 and 0.3 s of the run stays an open remark.
+
+## Memorywarden wrap, round 2 (c085bf51)
+
+![Memorywarden wrap, round 2](memorywarden_2.jpg)
+
+**Three of five points are solved:** the tiers stand out from each other with broad bands, the cape has its blunt point and flatter shoulders, and the hood is wide at the bottom. The two points about movement are not solved in my pictures, and the run has become worse than in round 1.
+
+1. **Front panels when standing.** The upper panel keeps its width now. Below it the side tiers of both legs still close over the panels: the middle one is a narrow strip, the lowest a thin wedge, and near the feet dark torn pieces show, on both bodies. Lay the panels over the side tiers all the way down, and let the inner edges of the tiers follow the middle as the panels do.
+2. **Skirt in the run.** At 0.2 and 0.5 s the front is torn open over the raised knee, with large ragged holes and loose pieces of the bands, on both bodies. The notes say this is gone. I rendered the files of this commit, so please check whether the pictures were made with the same ones. From behind, the torn strip on the right side is still there too.
+
+Small, as before: the slit in chopping, and the uneven left shoulder from behind at 1.2 s of casting.
+
+## Cinderweave silk, round 1 (c085bf51)
+
+Both bodies next to the sheet, untextured, standing and in 24 views in movement, with the head from above. **A set of its own: dark, tailored and drawn with thin orange lines; nothing else in the mage class is close. Standing and walking from the front it is already convincing. Five points.**
+
+![Cinderweave silk, round 1](cinderweave_1.jpg)
+
+**What works:** the fitted coat with its seams, the pin and the six-sided buckle, the pointed front panel, which keeps its width when standing, the walk, the pointed panel behind, the crown.
+
+1. **Skirt in the run.** At 0.2 and 0.5 s the pleats and the front panel tear open over the raised knee, with ragged dark holes on both bodies. The same fault as on Memorywarden, so one solution should serve both, and Flaremoth and Firstlight after them.
+2. **Shoulders.** The brief asks for flat, angular and sharp. In the game's standing pose they become two round, puffed layers, from the side almost a ball, with a few facets that look accidental. On the sheet the collar piece is small and flat, with crisp corners. Make it smaller and build it from a few clear planes with hard edges between them.
+3. **Pleats.** They are what sets this family apart, and they hardly show: from the side and behind, the smooth side layers and the wide back panel cover them down to the last quarter. The sheet has them running from belt to hem. Make the side layers narrower and shorter, and show three open pleats on each side of the back panel, as in the brief. In the run the side layers also bulge like a hip pad.
+4. **Hood.** Crisp and pointed in the brief; here smooth, round and drawn in at the bottom. Give it a sharp center edge and let it widen below.
+5. **Cape in casting.** At 0.8 and 1.2 s the lower layer comes up through the upper one with a wavy edge, clearest on the man, and the left shoulder crumples on both bodies.
+
+Small: on the woman one chest seam is broken by a red piece; short dark nicks on the collar piece from the side; the bands on the forearm are round like rope, where the sheet has flat leather; dark cloth ends in chopping.
