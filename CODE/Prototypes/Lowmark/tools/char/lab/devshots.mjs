@@ -24,14 +24,18 @@ try {
  if (mode === 'scenes') {
   // Cameras: the game's default (7.5 m, 32 degrees, lens 58), its closest zoom (3.3 m) and the close character view of the creation screen (5.4 m, 9 degrees, lens 34).
   const CAM = {default: [1.17, 7.5, 32, 58], 'closest zoom': [1.17, 3.3, 32, 58], inspection: [.92, 5.4, 9, 34]}, POSE = {steel: [['ready_1h', .3], ['carry_shield', 0]], stillwaterserpent: [['bow', 1]], echohewn: [['ready_staff', .3]]};
-  const LIGHT = {daylight: ['Whisperflow Landing', 11, -5, .5], shade: ['Greyharrow square', 871, 250, .4], 'low light': ['Brookhollow', 179, 299, .4]}, only = arg('--only', ''), name = arg('--out', 'game'), Q = 720, shots = {};
+  const LIGHT = {daylight: ['Whisperflow Landing', 8, -3, .5], shade: ['Greyharrow square', 871, 250, .4], 'low light': ['Brookhollow', 179, 299, .4]}, only = arg('--only', ''), name = arg('--out', 'game'), Q = 720, shots = {};
   for (const [light, [place, x, z, yaw]] of Object.entries(LIGHT)) {if (only && only !== light) continue;
    const p = await open(1280, Q); await p.evaluate(a => {lab.streamBudget = 30; lab.focus = {x: a[0], z: a[1]}; dev.place = a}, [x, z, yaw + .35]); await p.waitForTimeout(3500); await settle(p, 2500);
    for (const body of BODIES) for (const set of SETS) {const row = shots[set + '_' + NAME[body]] ??= [];
     for (const [cam, [y, d, pitch, lens]] of [...Object.entries(CAM), ['with weapon', CAM.inspection]]) {const armed = cam === 'with weapon';
-     await p.evaluate(async ([s, b, armed, pose]) => {if (!dev.now || dev.now !== s + b + armed) {dev.set = s; dev.arms = armed; dev.pose = null; await dev.body(b); dev.now = s + b + armed} dev.pose = armed ? pose : null}, [set, body, armed, POSE[set]]); await p.waitForTimeout(700);
+     await p.evaluate(async ([s, b, armed, pose, x, z, f]) => {if (!dev.now || dev.now !== s + b + armed) {dev.set = s; dev.arms = armed; dev.pose = null; await dev.body(b); dev.now = s + b + armed} dev.pose = armed ? pose : null; dev.place = [x, z, f]}, [set, body, armed, POSE[set], x, z, yaw + (armed && set === 'steel' ? .8 : .35)]); await p.waitForTimeout(700);
      if (armed && set === 'stillwaterserpent') await p.evaluate(() => {lab.freeze = true; dev.L.drawBow(lab.player, 1)});
-     const pic = await p.evaluate(([y, d, pitch, lens, yaw, x, z]) => {lab.freeze = true; lab.shot([x, lab.world.seat(x, z) + y, z, d, yaw, pitch, lens]); let t = lab.player.userData.body.now; for (let i = 0; i < 4; i++) lab.frame(t += 1 / 60, 1 / 60); const u = lab.r.domElement.toDataURL('image/jpeg', .93); lab.freeze = false; return u}, [y, armed ? 5.4 : d, pitch, lens, yaw, x, z]);
+     // Wait until nobody walks between the camera and the figure or close beside it.
+     await p.waitForFunction(([x, z, yaw, d]) => {const V = new dev.T.Vector3(), near = (px, pz) => {const dx = px - x, dz = pz - z, a = dx * Math.sin(yaw) + dz * Math.cos(yaw), side = Math.abs(dx * Math.cos(yaw) - dz * Math.sin(yaw)); return a > -2.5 && a < d + 1 && side < 1.7}; let hit = false;
+      for (const l of lab.places.list) if (l.state === 'resident') for (const f of l.loc.folk?.() || []) {const w = f.o ? f.o.getWorldPosition(V) : f; hit ||= near(w.x, w.z)}
+      lab.scene.traverse(o => {if (o !== lab.player && o.userData.motion) {o.getWorldPosition(V); hit ||= near(V.x, V.z)}}); return !hit}, [x, z, yaw, d], {timeout: 60000}).catch(() => console.log('someone stayed near', light, cam));
+     const pic = await p.evaluate(([y, d, pitch, lens, yaw, x, z]) => {lab.freeze = true; lab.shot([x, lab.world.seat(x, z) + y, z, d, yaw, pitch, lens]); let t = lab.player.userData.body.now; for (let i = 0; i < 4; i++) lab.frame(t += 1 / 60, 1 / 60); const u = lab.r.domElement.toDataURL('image/jpeg', .93); lab.freeze = false; return u}, [y, d, pitch, lens, yaw, x, z]);
      row.push([`${light}, ${cam}`, pic, place])}
     console.log(light, set, NAME[body])}
    await p.context().close()}

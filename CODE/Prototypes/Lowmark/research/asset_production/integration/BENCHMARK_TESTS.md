@@ -16,7 +16,7 @@ has no spellcasting and its shipped bodies are not these, so this build is where
 - Armor: no stretching in any frame. Steel and Serpent arms do not cross the body armor. Echohewn sleeves graze robe and mantle at up to 5 points, as already accepted. Skin at most 13 points, at Echohewn's bare hands.
 - Motion: the first run started too abruptly (left hand 5.1 m/s in the first tenth of a second), so the blend is now .4 s in and .45 s out. After that the left hand peaks at 2.6 m/s (male) and 2.3
   (female), largest change between frames .73 and .56. The right hand's thrust at 2.4 s is the original's own, 3.8 and 3.3 m/s. No pop seen in the fast moments viewed frame by frame.
-- Judged from frames and numbers, not by watching it play.
+- Judged from frames and numbers, not by watching it play. The independent review passes clearance; motion quality stays open until Collin has watched the two videos.
 
 ## Corrected Steel models, untextured (84c7c7d)
 
