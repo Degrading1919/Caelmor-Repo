@@ -1172,3 +1172,37 @@ The game's camera looks down on the figure, so these need closing. The likely pl
 **Only in the bowed pose:** skin at the back of the neck, on the woman in Copper and in most hoods. The pose is extreme. If a head piece or collar is opened anyway, Copper on the woman is the one worth closing.
 
 From now on every review includes this view.
+
+## Closed crowns (f3b275c, painted heads 9a6fac0)
+
+I looked at all seven again with the head bowed and the skin marked, on both bodies. **All seven are closed**, and so is Goat leather's gap above the brow. **The painted Steel and Stillwater serpent heads pass** with unchanged paint; standing and in the run they look as before. The pale seam ending in a point suits Stillwater, and the 0.6 mm ring at the tip cannot be seen at any distance in the game. Both can stay.
+
+**One new fault: Dawnmetal.** Closing the hole left a small star-shaped crease beside the pale line at the crown, on both bodies, visible from above. On this set the smooth surface is everything, so please smooth the shading there. Dawnmetal's pass otherwise stands.
+
+## Tarnish serpent, round 2 (f3b275c)
+
+![Tarnish serpent, round 2, and crowns](tarnish_serpent_2_crowns.jpg)
+
+**Three of five points are solved, and most of the other two.** The shoulders are broad flat plates with square ends, the bands have crisp edges and three clear steps, the front bands stay level in the walk and the run, the straps are fixed, and the hood has its own outline from the side and behind.
+
+1. **Hood, details.** On the man two dark openings show beside the ridge with the head bowed, large enough to see from the game's camera. On both bodies the brow trim sinks in and out of the shell and looks wavy when casting.
+2. **Armhole while chopping.** Not solved. At 0.7 and 0.8 s the dark cloth under the arm still breaks into ragged pieces on both bodies, worst on the woman. Fell stag's build solved exactly this.
+
+The slit in the woman's skirt did not show in the run.
+
+## Ember-hardened hide, round 1 (f3b275c)
+
+Both bodies next to the sheet and beside Fell stag and Ash hound, untextured, standing and in 22 views in movement. **A strong first version with its own character: dark lacquered plates in flat faces, iron pins, the cape with its six-sided pin. Four points.**
+
+![Ember-hardened hide, round 1](ember_hide_1.jpg)
+
+**What works:** the chest wedge, the hip plates in the run, the long forearm and elbow plates, the shin plates, the belt, casting and drawing the bow.
+
+To the question about the **hood**: distinct enough. From the side and behind the flat faces set it apart from both others; only from straight in front are the three close, and there color and rim carry it.
+
+1. **Trousers.** They balloon out below the hip plates and show a hard step around the thigh, so that they look like short breeches over a second pair. The sheet has plain trousers with a few folds. Bring them in close to the leg and remove the step.
+2. **Cape from behind.** One large smooth bell that hides the whole back. Give it a few broad folds that run to the pin, and let it end in a clear point at the middle, as on the sheet, so that more of the back plates shows.
+3. **Curled edges.** They are the one feature no other set has, and on the chest I cannot see them: the rims look like a cord laid on a flat plate. Lift the lower edges and above all the corners off the body so that they throw a shadow, by different amounts from plate to plate. The hip plates show the way already.
+4. **Armhole while chopping.** Better than Tarnish serpent, but at 0.8 s an angular dark piece of cloth still stands out under the man's arm, and the woman's green cloth folds sharply.
+
+Small: the bright slivers in the crouch and the dark spot at 0.8 s of casting are acceptable as open remarks.
