@@ -3832,75 +3832,75 @@
   "name": "Firstlight Robe Skirt",
   "category": "legs",
   "family": "steel",
-  "tris": 4792,
+  "tris": 6398,
   "budget": 9000,
-  "gpu_verts": 3600,
+  "gpu_verts": 4821,
   "zones": 1,
   "draw_calls": 1,
   "open_edges": 0,
   "sliver_tris": 0,
   "size": [
-   0.658,
-   0.629,
+   0.653,
+   0.655,
    1.025
   ],
   "min": [
-   -0.329,
-   -0.274,
+   -0.327,
+   -0.287,
    0.1
   ],
   "max": [
-   0.329,
-   0.354,
+   0.327,
+   0.368,
    1.125
   ],
   "anchors": {},
   "set": "firstlight_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 243420
+  "glb_bytes": 321596
  },
  "firstlight_legs_male": {
   "id": "firstlight_legs_male",
   "name": "Firstlight Robe Skirt",
   "category": "legs",
   "family": "steel",
-  "tris": 4742,
+  "tris": 6254,
   "budget": 9000,
-  "gpu_verts": 3560,
+  "gpu_verts": 4712,
   "zones": 1,
   "draw_calls": 1,
   "open_edges": 0,
   "sliver_tris": 0,
   "size": [
+   0.671,
    0.676,
-   0.65,
    0.975
   ],
   "min": [
-   -0.338,
-   -0.284,
+   -0.336,
+   -0.297,
    0.1
   ],
   "max": [
-   0.338,
-   0.366,
+   0.336,
+   0.379,
    1.075
   ],
   "anchors": {},
   "set": "firstlight_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 241128
+  "glb_bytes": 314712
  },
  "firstlight_torso_female": {
   "id": "firstlight_torso_female",
   "name": "Firstlight Robe",
   "category": "torso",
   "family": "steel",
-  "tris": 4414,
+  "tris": 4540,
   "budget": 9000,
-  "gpu_verts": 3370,
+  "gpu_verts": 3512,
   "zones": 1,
   "draw_calls": 1,
   "open_edges": 0,
@@ -3924,16 +3924,16 @@
   "set": "firstlight_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 228504
+  "glb_bytes": 237436
  },
  "firstlight_torso_male": {
   "id": "firstlight_torso_male",
   "name": "Firstlight Robe",
   "category": "torso",
   "family": "steel",
-  "tris": 4914,
+  "tris": 5108,
   "budget": 9000,
-  "gpu_verts": 3690,
+  "gpu_verts": 3910,
   "zones": 1,
   "draw_calls": 1,
   "open_edges": 0,
@@ -3957,7 +3957,7 @@
   "set": "firstlight_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 249656
+  "glb_bytes": 263592
  },
  "flaremoth_feet_female": {
   "id": "flaremoth_feet_female",
@@ -4228,9 +4228,9 @@
   "name": "Flaremoth Broken Cape",
   "category": "torso",
   "family": "steel",
-  "tris": 5206,
+  "tris": 5322,
   "budget": 9000,
-  "gpu_verts": 3647,
+  "gpu_verts": 4064,
   "zones": 2,
   "draw_calls": 1,
   "open_edges": 0,
@@ -4254,22 +4254,22 @@
   "set": "flaremoth_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 248660
+  "glb_bytes": 272708
  },
  "flaremoth_torso_male": {
   "id": "flaremoth_torso_male",
   "name": "Flaremoth Broken Cape",
   "category": "torso",
   "family": "steel",
-  "tris": 5260,
+  "tris": 5376,
   "budget": 9000,
-  "gpu_verts": 3691,
+  "gpu_verts": 4052,
   "zones": 2,
   "draw_calls": 1,
   "open_edges": 0,
   "sliver_tris": 0,
   "size": [
-   0.905,
+   0.904,
    0.401,
    0.616
   ],
@@ -4287,7 +4287,7 @@
   "set": "flaremoth_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 251624
+  "glb_bytes": 272536
  },
  "goatleather_feet_female": {
   "id": "goatleather_feet_female",

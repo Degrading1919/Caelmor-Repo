@@ -8,6 +8,7 @@ from hide import Norm, Cape, beneath, tube, fold, cord, shoe, seam
 from drape import cape_bind, cape_sleeve, pressed
 from robe import Robe, robe_bind
 from shell import shell, ring, tight
+from shell import ring as shell_ring
 from mathutils.bvhtree import BVHTree
 CLOTH = ('#100e0f', '#1f1b1c', '#342d2e', '#50474a'); RED = ('#2a0d0a', '#571f18', '#863527', '#b5573a'); WINE = ('#1c0c0c', '#3a1a19', '#5b2b28', '#80433b'); DEEP = ('#0b0a0a', '#161213', '#241d1e', '#393031'); GOLD = ('#5a2c10', '#a35a22', '#d58d3c', '#f2c274'); AMBER = ('#6b2f0c', '#b8661c', '#e69a3a', '#ffd890')
 BELT = ('#1c110b', '#38241a', '#543a2a', '#7a5a44'); WIRE = ('#17130f', '#2d2620', '#4a4037', '#75685a'); WRAP = ('#17110e', '#2f231d', '#493830', '#6b5548'); SHOE = ('#1d120d', '#38241a', '#54392a', '#785844'); SOLE = ('#130c08', '#241710', '#38261b', '#503a2c'); INK = ('#070606', '#0e0c0c', '#171414', '#231f1f')
@@ -102,15 +103,18 @@ def torso(b):
         i = min(int(u), m - 2); q, w = ring(i), ring(i + 1); P = [a.lerp(c, u - i) if u <= m - 1 else c + (c - a) * (u - m + 1) for a, c in zip(q, w)]; c = ctr(P); return [p + (p - c).normalized() * o for p in P]
     jl = min(range(n_), key=lambda j: ring(m - 1)[j].z)          # the lowest side of the arm
     c_ = ctr(ring(m - 3)); jb = max(range(n_), key=lambda j: (ring(m - 3)[j] - c_).y * .8 - (ring(m - 3)[j] - c_).z * .6); tw = 1 if ring(m - 3)[(jb + 3) % n_].x > ring(m - 3)[(jb - 3) % n_].x else -1          # the point sits behind the elbow, the long slant runs over the outside
-    def petals(u0, E_, o0, o1, ramp):
-        """One thin layer round the arm; E_: (end at its one main point behind the elbow, shortest end), in stations; the hem runs up to it in one long slant and breaks off steeply on the other side."""
-        ts = (0., .3, .6, .85, 1.); R = [[None] * n_ for _ in ts]
-        for j in range(n_):
-            x_ = ((j - jb) * tw + n_ / 2) % n_ - n_ / 2; e_ = mix(E_[1], E_[0], clamp(1 - (x_ / 8.5 if x_ > 0 else -x_ / 3.2)) ** 1.15) + (.7 if x_ in (-5, -6) else 0.); ridge = .007 * (x_ == 0)
-            for r_, t in enumerate(ts): R[r_][j] = at(mix(u0, e_, t), (mix(o0, o1, t ** 1.3) + ridge * t) * f)[j]
-        cs = [ctr(q) for q in R]; F = [[r_ * n_ + j, r_ * n_ + (j + 1) % n_, r_ * n_ + n_ + (j + 1) % n_, r_ * n_ + n_ + j] for r_ in range(len(ts) - 1) for j in range(n_)]; V = [p for q in R for p in q]; to = lambda p: min(cs, key=lambda c: (c - p).length) - p; k = dict(closed=False, smooth=34)
-        it.put(V, F, 'wrap', sb, lambda p: -to(p), True, ramp=ramp, name='petal', **k); it.put([p + to(p).normalized() * .008 for p in V], F, 'wrap', sb, to, True, ramp=ramp, name='petal_in', tone=-.12, **k)
-    petals(2.6, (12.6, 7.8), .011, .058, WINE); petals(1.9, (9.6, 5.8), .016, .052, RED); petals(1.0, (6.6, 3.8), .020, .042, WINE)
+    # three thin layers, one stepped shell: angle round the arm (0 at the point behind the elbow), height = -stations * .03
+    US = .03; M_ = Vector((-1, 1, 1)); rs = [[p.copy() for p in ring(i)] for i in range(m)]
+    def round_(a, h, o):
+        u = max(0., -h / US); i = min(int(u), m - 2); x_ = (a / 360 * n_ * tw + jb) % n_; k = int(x_); r = x_ - k; pt = lambda i: rs[i][k % n_].lerp(rs[i][(k + 1) % n_], r); P, Q = pt(i), pt(i + 1); c0, c1 = ctr(rs[i]), ctr(rs[i + 1]); p = P.lerp(Q, u - i); c = c0.lerp(c1, u - i); return p + (p - c).normalized() * o * f
+    n0 = (round_(10, -.15, 0) - round_(-10, -.15, 0)).cross(round_(0, -.12, 0) - round_(0, -.18, 0)); sg = 1 if n0.dot(round_(0, -.15, .01) - round_(0, -.15, 0)) > 0 else -1
+    def layer_(E_, u0, o0, o1, ramp, name):
+        end = lambda a: mix(E_[1], E_[0], clamp(1 - (a / 218 if a > 0 else -a / 82)) ** 1.15) + .7 * math.exp(-((a + 135) / 14) ** 2)
+        off = lambda a, h: mix(o0, o1, clamp((-h / US - u0) / (end(a) - u0)) ** 1.3) + .007 * max(0, 1 - abs(a) / 25) * clamp((-h / US - u0) / (end(a) - u0)); return name, end, off, ramp
+    LS = [layer_((12.6, 7.8), 1.0, .009, .058, WINE, 'petal'), layer_((9.6, 5.8), 1.0, .013, .052, RED, 'petal'), layer_((6.6, 3.8), 1.0, .016, .042, WINE, 'petal')]; pts = [-180, -160, -140, -120, -100, -80, -60, -40, -20, 0, 24, 50, 80, 110, 140, 162]
+    for side in (1, -1):
+        s_ = sg * side; CA = (lambda a, h, o=0.: round_(a * sg, h, o)) if side == 1 else (lambda a, h, o=0.: round_(-a * sg, h, o) * M_)
+        shell(it, CA, sb, -US, [dict(name=n__, path=shell_ring(lambda a, e_=e_: -US * e_(a * s_ if a * s_ > -180 else 180.), -US, pts=[a if s_ == 1 else (-a if a > -180 else -180) for a in pts]), off=lambda h: 0., relief=lambda a, h, o_=o_: o_(a * s_, h), ramp=r__, smooth=34) for n__, e_, o_, r__ in LS], step=(24, .034), under=lambda a, h: LS[0][2](a * s_, h) - .0045, inner_ramp=WINE, inner_to=9., seg_=.09)
     for p in it.parts:
         if p['name'] == 'shirt': p['bind'] = wb; keep = [i for i, q in enumerate(p['f']) if not all((Vector((abs(p['v'][x].x), p['v'][x].y, p['v'][x].z)) - J).dot(d) > cut - .008 and abs(p['v'][x].x) > J.x - .05 for x in q)]; p['tone'] = [p['tone'][i] for i in keep]; p['f'] = [p['f'][i] for i in keep]
     join = seam(it, 'sleeve', 'shirt', J, d, cut, n_, wb); it.clear(A.covers(b, 'torso'), only=('shirt',)); under(it, 'shirt', H, hem - .09, Z(b, 1.285, 1.245), lambda a, z: hem + .03 < z < Z(b, 1.23, 1.19), share=.84, wide=1.5, reach=J.x + .008)

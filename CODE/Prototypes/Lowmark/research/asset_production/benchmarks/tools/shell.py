@@ -28,10 +28,10 @@ def gap(p, a, b):
     dx, dy = b[0] - a[0], b[1] - a[1]; q = dx * dx + dy * dy; t = clamp(((p[0] - a[0]) * dx + (p[1] - a[1]) * dy) / q) if q > 1e-12 else 0.
     return math.hypot(a[0] + dx * t - p[0], a[1] + dy * t - p[1])
 
-def shell(it, C, w, top, layers, step=(7.5, .052), inner=None, inner_ramp=None, inner_to=.62, seg_=.05, smooth=40):
+def shell(it, C, w, top, layers, step=(7.5, .052), inner=None, inner_ramp=None, inner_to=.62, seg_=.05, smooth=40, under=None):
     """C(angle, height, offset): the bare surface. w(point): weights of a place on it. layers, from the inside out, are dicts:
     name, path (from `outline` or `ring`), off(height), ramp; optional rim (width), rim_side (its width along steep edges), rim_ramp, rise (of the rim), wall_ramp (color of the step at its edge), relief(angle, height), plain (flat planes: no points besides those of path and lines), lines (creases, lists of (angle, height)), smooth.
-    inner(height): offset of the inside, which reaches up to inner_to. Over a raised knee the skirt folds and shows it, so it has the color of the cloth."""
+    inner(height): offset of the inside, which reaches up to inner_to. Over a raised knee the skirt folds and shows it, so it has the color of the cloth. under(angle, height): the same where it also depends on the angle."""
     lo = -180 * K; hi = 180 * K; L = []
     for l in layers:
         P = [(a * K, z) for a, z in l['path']]; cop = [d * 360 * K for d in (-1, 0, 1) if max(x for x, _ in P) + d * 360 * K > lo and min(x for x, _ in P) + d * 360 * K < hi]
@@ -104,7 +104,7 @@ def shell(it, C, w, top, layers, step=(7.5, .052), inner=None, inner_ramp=None, 
     for t, g in zip(F, G):
         if g:
             for a, b in zip(t, (*t[1:], t[0])): side[(min(a, b), max(a, b))].append((g, sum((v[i] for i in t), Vector((0, 0))) / 3))
-    walls = defaultdict(lambda: ([], [])); low = inner or (lambda z: min(l['off'](z) for l in L) - .006)
+    walls = defaultdict(lambda: ([], [])); low = inner or (lambda z: min(l['off'](z) for l in L) - .006); lp = (lambda p: under((p.x / K + 180) % 360 - 180, p.y)) if under else (lambda p: low(p.y))
     def wall(r, P, d):
         vv, ff = walls[r]; n = len(vv); q = [n, n + 1, n + 2, n + 3]; e = [P[1] - P[0], P[2] - P[0], P[3] - P[0]]; m = e[0].cross(e[1]) + e[1].cross(e[2]); vv.extend(P); ff.append(q if m.dot(d) > 0 else q[::-1])
     for (i, j), T in side.items():
@@ -117,12 +117,12 @@ def shell(it, C, w, top, layers, step=(7.5, .052), inner=None, inner_ramp=None, 
             if s < 0: g, h, a, b, A, B = h, g, b, a, B, A
             d = C(b.x / K, b.y, 0.) - C(a.x / K, a.y, 0.); wall(edge(g), [at(p, A[0]), at(q, A[1]), at(q, B[1]), at(p, B[0])], d)
         elif len(T) == 1 and (p + q).y / 2 < top - .003 and not (abs(p.x - q.x) < 1e-4 and min(abs(p.x - lo), abs(p.x - hi)) < 2e-3):
-            g = T[0][0]; wall(edge(g), [at(p, off(g, p)), at(q, off(g, q)), at(q, low(q.y)), at(p, low(p.y))], Vector((0, 0, -1)))
+            g = T[0][0]; wall(edge(g), [at(p, off(g, p)), at(q, off(g, q)), at(q, lp(q)), at(p, lp(p))], Vector((0, 0, -1)))
     for r, (vv, ff) in walls.items(): it.put(vv, ff, 'wrap', bind, None, False, ramp=r, name='step', smooth=10, closed=False, tone=.05)
     T = [t for t, g in zip(F, G) if g and sum(v[i].y for i in t) / 3 < inner_to]
     if T:
         ids = {i: k for k, i in enumerate(dict.fromkeys(i for t in T for i in t))}
-        it.put([at(v[i], low(v[i].y)) for i in ids], [[ids[i] for i in (t[::-1] if (v[t[1]] - v[t[0]]).cross(v[t[2]] - v[t[0]]) > 0 else t)] for t in T], 'wrap', bind, None, False, ramp=inner_ramp or L[0]['ramp'], name='inside', smooth=60, closed=False, tone=.10)['ao'] = .15          # it shows when the cloth folds over a raised knee, so it must not carry the baked shade of a hidden side
+        it.put([at(v[i], lp(v[i])) for i in ids], [[ids[i] for i in (t[::-1] if (v[t[1]] - v[t[0]]).cross(v[t[2]] - v[t[0]]) > 0 else t)] for t in T], 'wrap', bind, None, False, ramp=inner_ramp or L[0]['ramp'], name='inside', smooth=60, closed=False, tone=.10)['ao'] = .15          # it shows when the cloth folds over a raised knee, so it must not carry the baked shade of a hidden side
     return bind
 
 def tight(it, b, make, zones, covers):

@@ -1,6 +1,6 @@
 # Flaremoth silk: geometry
 
-27 December 2026. Second version after review round 1, untextured, both bodies. Waiting for round 2. Not in the game.
+27 December 2026. Third version after review round 2, untextured, both bodies. Waiting for round 3. Not in the game.
 
 Brief: `../briefs/mage/07_FLAREMOTH_SILK.md`. Build: `flaremoth.py`. Pictures: `flaremoth_geometry.jpg`.
 
@@ -11,11 +11,11 @@ Thin red-gold layers that hang like broken glass over black. Nothing is the same
 | Piece | Triangles | GPU vertices |
 |---|---|---|
 | head | 1,299 / 1,296 | 850 / 856 |
-| torso | 5,260 / 5,206 | 3,691 / 3,647 |
+| torso | 5,376 / 5,322 | 4,052 / 4,064 |
 | hands | 2,528 / 2,528 | 2,068 / 2,071 |
 | legs | 4,720 / 4,752 | 3,571 / 3,634 |
 | feet | 3,182 / 3,182 | 2,578 / 2,579 |
-| **Set** | 16,989 / 16,964 | 12,758 / 12,787 |
+| **Set** | 17,105 / 17,080 | 13,119 / 13,204 |
 
 ## How it is built
 - Skirt: one stepped shell (`../tools/shell.py`), each place belongs to its topmost layer only. Four outer layers and a narrow ribbon over a black under-robe with a broken hem. Short at the left front, long at the right and behind, with one great point behind the right leg.
@@ -39,6 +39,9 @@ Looked at on both bodies: standing from four sides, run at 0.2 and 0.5 s from th
 - Left shoulder from behind in casting: coat and shirt lie deeper under the cape and no longer break through.
 - Beside the hanging hands the skirt is narrower and its layers lie closer together, so bare hands no longer sink into it.
 - The inside of the cloth is lighter, so a fold over the raised thigh stands out less.
+
+## Changed after the second review
+- The three sleeve layers are one stepped shell, like the skirt and the cape. The holes and the dark spikes in casting are gone.
 
 ## Known faults
 - Run at 0.5 s from the side: over the raised thigh the edges break off along an uneven line.
