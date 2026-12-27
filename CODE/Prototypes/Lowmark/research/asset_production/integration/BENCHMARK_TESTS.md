@@ -16,6 +16,9 @@ matched views of section 9. Nothing here touches the live game. Fitting limits a
 - Run at .2 s: a small dark hole low in the back of the skirt.
 - Known, not a reason to hold it: on the woman, part of a hand comes through the cape in the two-handed slash at .6 s.
 
+**Homespun again, f5a8a23: still held.** The hole in the run is closed. The under-robe wedge in the walk is only a little smaller, on both bodies, and widest from 20 to 80 degrees round to the figure's left.
+It is geometry, not a cast shadow: it stays with the sun's shadow off (`near --no-shadow`). Crossings: 280 man, 309 woman. Skin at the hands, at most 8 points, and at the man's head in 3 moves.
+
 Not done for either: speed, mixed outfits, painted version.
 
 ## Boarhide, untextured, 95dc919 (night of December 26)
