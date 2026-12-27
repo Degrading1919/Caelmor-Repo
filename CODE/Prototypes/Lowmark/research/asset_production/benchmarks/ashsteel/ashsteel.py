@@ -103,7 +103,8 @@ def hip_hull(b):
 
 def legs(b):
     it = new(b, 'Column Leg Armor', 'legs'); trousers(it, low=-.004, ramp=MAIL); H = hip_hull(b); f = (1., .97)[b.k]; belt = Z(b, 1.076, 1.118); bb = belt - .050; BT = lambda v: (lambda w: {'Spine': w, 'Hips': 1 - w} if 0 < w < 1 else {'Spine': 1} if w else HP)(1 - soft((v.y + .03) / .12))
-    mid = lambda k_: lambda v: (lambda w, x: {'LeftUpLeg': w * x, 'RightUpLeg': w * (1 - x), 'Hips': 1 - w} if w > 0 else HP)(k_ * soft((bb - .02 - v.z) / .22), clamp(.5 + v.x / .16))
+    fw = lambda v: soft((-v.y - .01) / .07)      # in front the strips go fully with the thigh, or it comes through them in the run
+    mid = lambda k_: lambda v: (lambda w, x: {'LeftUpLeg': w * x, 'RightUpLeg': w * (1 - x), 'Hips': 1 - w} if w > 0 else HP)(mix(k_, 1., fw(v)) * soft((bb - mix(.02, -.01, fw(v)) - v.z) / mix(.22, .13, fw(v))), clamp(.5 + v.x / mix(.16, .11, fw(v))))
     plate(it, H, 0, 180, belt, bb, cols=(.12, .26, .38, .5, .62, .74, .88), rows=(.5,), off=lambda s, t: .016 + .002 * t, rim='', bevel='tb', edges='tb', lip=.014, th=.007, bind=BT, center=True, role='wrap', ramp=HIDE, name='belt', smooth=50)
     zc = (belt + bb) / 2; y = H(0, zc, .018).y; w, h = .043 * f, .036 * f; ho = lambda k, d: [Vector((w * k * x, y - d, zc + h * k * z)) for x, z in ((-1, 0), (-.55, -1), (.55, -1), (1, 0), (.55, 1), (-.55, 1))]      # plain six-sided buckle
     v = ho(1., 0.) + ho(1., .006) + ho(.90, .010) + ho(.66, .010) + ho(.60, .002); it.put(v, [q for r in range(4) for i in range(6) for q in [[r * 6 + (i + 1) % 6, r * 6 + i, r * 6 + 6 + i, r * 6 + 6 + (i + 1) % 6][::-1]]], 'metal', {'Spine': 1}, None, False, closed=False, name='buckle', smooth=20)
@@ -115,7 +116,7 @@ def legs(b):
         plate(it, F, lambda t: am - hw_(t), lambda t: am + hw_(t), top, e, cols=(.24, .76), rows=rows, off=lambda s, t: o + sag * .8 - .010 * (max(0., abs(2 * s - 1) - .68) / .32) - .026 * (1 - soft(t / .30)), bind=mid(k_), name=name, **{**PL, **HV, 'bevel': 'lrb', 'edges': 'lrb'}, lip=.03)
     z1, z2, z3, z4 = Z(b, (.950, .820, .690, .625), (.985, .850, .715, .645))
     strip(75, 113, bb + .01, z4, .004, .86); strip(150, 176, bb + .01, z3 + .02, -.012, .86, -.006)
-    strip(17, 45, bb + .01, z2 - .035, .000, .86, .006); strip(41, 79, bb + .01, z3, .011, .86, .004); strip(109, 153, bb + .01, z3 - .022, .011, .86, -.004)
+    strip(17, 45, bb + .01, z3 + .062, -.004, .86, .006); strip(41, 79, bb + .01, z3, .011, .86, .004); strip(109, 153, bb + .01, z3 - .022, .011, .86, -.004)
     for a0, a1, z in ((24, 52, z1), (56, 96, z1 - .035), (100, 138, z1 - .010)): strip(a0, a1, bb + .014, z, .024, .86, name='hip_tab', rows=(.45,))
     # the long middle plates, in front and behind, each split by the seam
     for back in (0, 1):

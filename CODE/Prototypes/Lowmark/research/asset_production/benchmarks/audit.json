@@ -567,7 +567,7 @@
   "family": "steel",
   "tris": 3762,
   "budget": 9000,
-  "gpu_verts": 5519,
+  "gpu_verts": 5523,
   "zones": 2,
   "draw_calls": 1,
   "open_edges": 0,
@@ -591,7 +591,7 @@
   "set": "ashsteel_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 344952
+  "glb_bytes": 345176
  },
  "ashsteel_torso_female": {
   "id": "ashsteel_torso_female",
@@ -2308,6 +2308,336 @@
   "painted_later": [],
   "concept": "",
   "glb_bytes": 611880
+ },
+ "hollowglass_feet_female": {
+  "id": "hollowglass_feet_female",
+  "name": "Hollowglass Heavy Boots",
+  "category": "feet",
+  "family": "steel",
+  "tris": 1570,
+  "budget": 9000,
+  "gpu_verts": 1325,
+  "zones": 2,
+  "draw_calls": 1,
+  "open_edges": 0,
+  "sliver_tris": 0,
+  "size": [
+   0.56,
+   0.305,
+   0.178
+  ],
+  "min": [
+   -0.28,
+   -0.158,
+   -0.002
+  ],
+  "max": [
+   0.28,
+   0.148,
+   0.176
+  ],
+  "anchors": {},
+  "set": "hollowglass_armour",
+  "painted_later": [],
+  "concept": "",
+  "glb_bytes": 96976
+ },
+ "hollowglass_feet_male": {
+  "id": "hollowglass_feet_male",
+  "name": "Hollowglass Heavy Boots",
+  "category": "feet",
+  "family": "steel",
+  "tris": 1570,
+  "budget": 9000,
+  "gpu_verts": 1319,
+  "zones": 2,
+  "draw_calls": 1,
+  "open_edges": 0,
+  "sliver_tris": 0,
+  "size": [
+   0.556,
+   0.313,
+   0.18
+  ],
+  "min": [
+   -0.278,
+   -0.176,
+   -0.002
+  ],
+  "max": [
+   0.278,
+   0.136,
+   0.178
+  ],
+  "anchors": {},
+  "set": "hollowglass_armour",
+  "painted_later": [],
+  "concept": "",
+  "glb_bytes": 96876
+ },
+ "hollowglass_hands_female": {
+  "id": "hollowglass_hands_female",
+  "name": "Hollowglass Half-Glass Gauntlets",
+  "category": "hands",
+  "family": "steel",
+  "tris": 2370,
+  "budget": 9000,
+  "gpu_verts": 2328,
+  "zones": 2,
+  "draw_calls": 1,
+  "open_edges": 0,
+  "sliver_tris": 0,
+  "size": [
+   0.801,
+   0.241,
+   0.436
+  ],
+  "min": [
+   -0.4,
+   -0.1,
+   0.745
+  ],
+  "max": [
+   0.4,
+   0.142,
+   1.181
+  ],
+  "anchors": {},
+  "set": "hollowglass_armour",
+  "painted_later": [],
+  "concept": "",
+  "glb_bytes": 158072
+ },
+ "hollowglass_hands_male": {
+  "id": "hollowglass_hands_male",
+  "name": "Hollowglass Half-Glass Gauntlets",
+  "category": "hands",
+  "family": "steel",
+  "tris": 2372,
+  "budget": 9000,
+  "gpu_verts": 2303,
+  "zones": 2,
+  "draw_calls": 1,
+  "open_edges": 0,
+  "sliver_tris": 0,
+  "size": [
+   0.905,
+   0.231,
+   0.462
+  ],
+  "min": [
+   -0.452,
+   -0.096,
+   0.731
+  ],
+  "max": [
+   0.452,
+   0.135,
+   1.193
+  ],
+  "anchors": {},
+  "set": "hollowglass_armour",
+  "painted_later": [],
+  "concept": "",
+  "glb_bytes": 157144
+ },
+ "hollowglass_head_female": {
+  "id": "hollowglass_head_female",
+  "name": "Hollowglass Broken Helm",
+  "category": "head",
+  "family": "steel",
+  "tris": 1587,
+  "budget": 9000,
+  "gpu_verts": 1367,
+  "zones": 3,
+  "draw_calls": 1,
+  "open_edges": 0,
+  "sliver_tris": 0,
+  "size": [
+   0.225,
+   0.25,
+   0.29
+  ],
+  "min": [
+   -0.112,
+   -0.151,
+   1.396
+  ],
+  "max": [
+   0.112,
+   0.099,
+   1.686
+  ],
+  "anchors": {},
+  "set": "hollowglass_armour",
+  "painted_later": [],
+  "concept": "",
+  "glb_bytes": 61040
+ },
+ "hollowglass_head_male": {
+  "id": "hollowglass_head_male",
+  "name": "Hollowglass Broken Helm",
+  "category": "head",
+  "family": "steel",
+  "tris": 1587,
+  "budget": 9000,
+  "gpu_verts": 1358,
+  "zones": 3,
+  "draw_calls": 1,
+  "open_edges": 0,
+  "sliver_tris": 0,
+  "size": [
+   0.201,
+   0.247,
+   0.282
+  ],
+  "min": [
+   -0.1,
+   -0.132,
+   1.446
+  ],
+  "max": [
+   0.1,
+   0.115,
+   1.728
+  ],
+  "anchors": {},
+  "set": "hollowglass_armour",
+  "painted_later": [],
+  "concept": "",
+  "glb_bytes": 60820
+ },
+ "hollowglass_legs_female": {
+  "id": "hollowglass_legs_female",
+  "name": "Hollowglass Uneven Leg Armor",
+  "category": "legs",
+  "family": "steel",
+  "tris": 5640,
+  "budget": 9000,
+  "gpu_verts": 5432,
+  "zones": 2,
+  "draw_calls": 1,
+  "open_edges": 0,
+  "sliver_tris": 0,
+  "size": [
+   0.48,
+   0.376,
+   0.994
+  ],
+  "min": [
+   -0.243,
+   -0.16,
+   0.131
+  ],
+  "max": [
+   0.237,
+   0.216,
+   1.125
+  ],
+  "anchors": {},
+  "set": "hollowglass_armour",
+  "painted_later": [],
+  "concept": "",
+  "glb_bytes": 353924
+ },
+ "hollowglass_legs_male": {
+  "id": "hollowglass_legs_male",
+  "name": "Hollowglass Uneven Leg Armor",
+  "category": "legs",
+  "family": "steel",
+  "tris": 5640,
+  "budget": 9000,
+  "gpu_verts": 5427,
+  "zones": 2,
+  "draw_calls": 1,
+  "open_edges": 0,
+  "sliver_tris": 0,
+  "size": [
+   0.487,
+   0.401,
+   0.951
+  ],
+  "min": [
+   -0.246,
+   -0.175,
+   0.133
+  ],
+  "max": [
+   0.241,
+   0.226,
+   1.084
+  ],
+  "anchors": {},
+  "set": "hollowglass_armour",
+  "painted_later": [],
+  "concept": "",
+  "glb_bytes": 354156
+ },
+ "hollowglass_torso_female": {
+  "id": "hollowglass_torso_female",
+  "name": "Hollowglass Broken Plate",
+  "category": "torso",
+  "family": "steel",
+  "tris": 3801,
+  "budget": 9000,
+  "gpu_verts": 3441,
+  "zones": 2,
+  "draw_calls": 1,
+  "open_edges": 0,
+  "sliver_tris": 0,
+  "size": [
+   0.707,
+   0.397,
+   0.531
+  ],
+  "min": [
+   -0.354,
+   -0.195,
+   0.948
+  ],
+  "max": [
+   0.354,
+   0.203,
+   1.479
+  ],
+  "anchors": {},
+  "set": "hollowglass_armour",
+  "painted_later": [],
+  "concept": "",
+  "glb_bytes": 230944
+ },
+ "hollowglass_torso_male": {
+  "id": "hollowglass_torso_male",
+  "name": "Hollowglass Broken Plate",
+  "category": "torso",
+  "family": "steel",
+  "tris": 3783,
+  "budget": 9000,
+  "gpu_verts": 3429,
+  "zones": 2,
+  "draw_calls": 1,
+  "open_edges": 0,
+  "sliver_tris": 0,
+  "size": [
+   0.849,
+   0.419,
+   0.614
+  ],
+  "min": [
+   -0.424,
+   -0.2,
+   0.913
+  ],
+  "max": [
+   0.424,
+   0.219,
+   1.527
+  ],
+  "anchors": {},
+  "set": "hollowglass_armour",
+  "painted_later": [],
+  "concept": "",
+  "glb_bytes": 230232
  },
  "homespun_feet_female": {
   "id": "homespun_feet_female",

@@ -1,6 +1,6 @@
 # Ashsteel: geometry
 
-27 December 2026. Second version, untextured, both bodies. Reworked after review round 1; second review pending. Not in the game.
+27 December 2026. Second version, untextured, both bodies. Reworked after review round 1. Passed the independent review. Not in the game.
 
 Brief: `../briefs/plate/08_ASHSTEEL.md`. Build: `ashsteel.py`. Pictures: `ashsteel_geometry.jpg`.
 
@@ -13,9 +13,9 @@ Pale stone columns split by one ember seam. Upright six-sided tower shoulders, l
 | head | 1,336 / 1,336 | 1,838 / 1,878 |
 | torso | 2,070 / 2,098 | 2,779 / 2,813 |
 | hands | 1,476 / 1,474 | 2,010 / 2,067 |
-| legs | 3,762 / 3,762 | 5,519 / 5,549 |
+| legs | 3,762 / 3,762 | 5,523 / 5,549 |
 | feet | 1,660 / 1,660 | 2,026 / 2,056 |
-| **Set** | 10,304 / 10,330 | 14,172 / 14,363 |
+| **Set** | 10,304 / 10,330 | 14,176 / 14,363 |
 
 ## How it is built
 - Shoulders: class `Tower`, a six-sided prism with rows for cap, roof, ledge, column and foot rim. It leans inward by about 11 degrees in the fitting pose, so that it stands nearly upright when the arm hangs. It follows the upper arm, with one small plate beneath. A lid closes the roof from below.
@@ -23,7 +23,7 @@ Pale stone columns split by one ember seam. Upright six-sided tower shoulders, l
 - Seam: two plates with a gap of about 8 mm, and a narrow floor of its own color about 5 mm deep. It runs over crown, chest, back, middle plates, shins and feet.
 - Collar: six-sided, open at the throat, on a sloped base.
 - Helmet: faceted cone, brow roof jutting forward, face plate slanting out toward the chin, eight slots, six-sided boss, flared guard in flat panels.
-- Skirt: upright strips side by side, cut at different lengths, every second one standing forward; three short tabs a side over them; long middle plates in front and behind. Strips have parallel sides and six-sided ends. They and the rear plates share one field of weights (`mid`), so they do not cross in the run. The front middle plate is stiffer (`stiff`) and follows the hips more than the thighs.
+- Skirt: upright strips side by side, cut at different lengths, every second one standing forward; three short tabs a side over them; long middle plates in front and behind. Strips have parallel sides and six-sided ends. They and the rear plates share one field of weights (`mid`), so they do not cross in the run. The front middle plate is stiffer (`stiff`) and follows the hips more than the thighs. In front the strips go fully with the thigh and are long enough to lie on it when it is raised in the run.
 - Knees: a large upright wedge with a six-sided flat front and a ridge above and below it. Its foot laps over the angled collar on the shin. Boots: a wedge toe of three flat planes on a square sole, three faceted plates in two halves, toe lifted by 1 cm.
 - Gauntlets: six-sided plate, wide at the elbow, six-sided wrist ring, hand plate, two knuckle blocks.
 
