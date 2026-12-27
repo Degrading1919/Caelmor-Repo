@@ -532,3 +532,38 @@ Both bodies next to the sheet, untextured, standing and in 16 views in movement.
 5. **Casting, 4.4 s, from behind:** two dark openings in the cape on both bodies, as on the first Homespun cape.
 
 Small: the fleece along the cape hem is thinner than on the sheet.
+
+## Goat leather, round 2 (f5a8a23)
+
+Both bodies, untextured, standing and in 24 views in movement. **Goat leather's shapes pass on both bodies.**
+
+![Goat leather, round 2](goat_2.jpg)
+
+The quilting now reads as large, soft cushions, the double fleece collar is full and meets at the toggle, the toggle lies flat, the cape hem is thicker, and the cape stays closed at 4.4 s.
+
+Two small points to take along, no new round needed:
+
+1. **Casting, man, 2.4 s:** the collar still covers the mouth, more than the chin the notes mention. At 2.1 and 2.7 s it is clear of it, and on the woman it reaches the chin and lower lip.
+2. **Tip of the hood, both bodies:** a small dark opening where the cushions meet. The game's camera looks down on it.
+
+The set has about 22,000 triangles, 2,000 over the provisional limit, like Serpent. The cushions are worth it in my view; the limit is Collin's to decide.
+
+## Homespun, third version (f5a8a23)
+
+A short look at both bodies, standing, walk and run, 12 views each. **It still passes.** The under-robe no longer breaks through beside the patch in the walk, and the back of the skirt stays closed in the run. The pale speck on the cape is gone. A thin brown line still shows between tunic and rope on the man in the run at 0.5 s; not worth another change by itself.
+
+## Ridge wool, round 1 (f5a8a23)
+
+Both bodies next to the sheet, untextured, standing and in 24 views in movement. **The construction is its own: bell sleeves, round cape, horn pin and stripe set it apart from Homespun and Echohewn. The heavy felt bell is not there yet.**
+
+![Ridge wool, round 1](ridgewool_1.jpg)
+
+**What works:** the round cape, the big sleeves with their round openings, the horn pin, the belt, the stripe, and very quiet movement in walk and casting.
+
+1. **The bell disappears at rest.** With the legs together, the skirt falls as a narrow column and the sleeves are wider than the hem. The bell is this set's first mark, and standing is the most common view. The hem should keep most of its width when the legs close.
+2. **Collar.** Two thin, smooth loops hang around an open neck like cords, and the rim of the hood ends in two blunt tubes beside the throat. The sheet has a soft, thick standing collar that wraps the neck closely and runs into the hood.
+3. **Edges.** They read as pale cord sewn onto the cloth. On the sheet hems and cuffs are broad, heavy turned edges of the same felt. Make them about twice as wide, flatter toward the cloth, and give them the color of the cloth. The rolled hem below the stripe is the most important one.
+4. **Front overlap.** On the sheet the upper cloth sweeps across in a clear diagonal and ends in a turned-back corner, and its thick edge also runs up the chest beneath the cape. Ours is a soft S-shaped line, and the chest is plain.
+5. **Pieces coming through.** Casting at 4.4 s from behind: the sleeve comes through the cape, a sliver on one side and a peak on the other, on the man most clearly. Run at 0.1 and 0.2 s from the right: dark, torn pieces at the front fold, on both bodies.
+
+Small: the hand comes through the hem of the cape in casting, as the notes say. The hanging belt end is narrower than on the sheet.
