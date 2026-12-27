@@ -470,3 +470,29 @@ Both bodies, untextured, standing and in 16 views in movement. **Boarhide's shap
 - It holds in walk, run, bow and casting.
 
 Small, no need to act: close up, single strands are broad and pointed; paint can split them with thin lines.
+
+## Copper, round 3 (e2d0ecd)
+
+Both bodies, untextured, standing and in eight views each in movement. **The shoulder caps pass on both bodies:** broad, flared domes with the rim as widest point, as on the sheet. The ragged pieces between collar and cap are gone. Three small spots at the neck remain; once they are closed, Copper passes.
+
+![Copper, round 3](copper_3.jpg)
+
+1. **Man, front:** on both sides of the collar, between collar and jerkin, you can see straight through to the background.
+2. **Back of the neck:** the gray shirt comes through the dark leather, a clear patch on the woman, two specks on the man.
+3. **Woman, front:** the dark leather ends in a jagged edge below the face guard, inside the collar.
+
+## Homespun, round 1 (e2d0ecd)
+
+Both bodies next to the sheet, untextured, standing and in 24 views in movement. **Homespun has its own silhouette and construction and is not a reworked Echohewn. It needs another pass.**
+
+![Homespun, round 1](homespun_1.jpg)
+
+**What works:** the straight fall, the hood, the bloused tunic with darker sides, the side flaps, the forearm wraps, the hanging rope ends and the three hem heights. The linen at the elbow is a fair solution.
+
+1. **Patch.** With the legs together, the normal standing pose, the cloth folds under it. On the man it shrinks to a thin strip, on the woman to about half its width. It is one of the set's four marks and must stay readable at rest. Move it outward, away from the fold, or keep that part of the cloth flat.
+2. **Openings and pieces coming through.** Casting at 4.4 s from behind: a dark, jagged opening in the cape on both bodies. Walk at 0.15 s: dark pieces through the lower front strip. Run at 0.5 s from the side: large dark pieces through the front. A small black dot sits at the top of the hood on both bodies.
+3. **Rope and knot.** The rope reads as thin, twisted ribbon with sharp edges, and the knot as a crumpled ring with a hole. The sheet has a plump rope with shallow grooves and a full, rounded knot. Also, pale points of cloth stick out just below the rope at the side flaps.
+4. **Cape.** Its front is almost round and its hem nearly smooth. The sheet has a clear point in front and a frayed edge.
+5. **Frayed hems.** The nicks on the skirt are large enough at game distance, but few and even, so they read as scallops. Mix large and small nicks at uneven distances.
+
+Small: the two sleeve rolls are fat enough, but look like two separate rings. On the sheet they are soft, slanted folds that run into each other. The gloved fingers can wait for the answer about bare hands.
