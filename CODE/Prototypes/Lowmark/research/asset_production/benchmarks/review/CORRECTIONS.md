@@ -103,3 +103,23 @@ Both bodies, untextured, standing and in 24 views in movement. **A clear step cl
 4. **Chest while casting, at 2.4 s, both bodies.** The arm still cuts a large bite out of the chest plate. Collin wants casting tested in all three sets, so it cannot stay. The plate should keep its edge, with the mail passing in front of it or under the shoulder.
 
 The knee and hip plates that tilt in the crouch come from a stress pose, not a game movement. I leave them open for Collin and would not spend time on them now.
+
+## Paint, round 2 (ee451bd)
+
+I rendered Steel on both bodies, standing and in 12 views in movement. For Serpent and Echohewn I used the texture thread's uncommitted files, both bodies, standing only: ee451bd holds their recipes and pictures, but not the repainted models. **My notes from the first look are done, except the belly panel. The colors can go onto the corrected shapes.** Steel's paint passes with two small points; the set stays open for its four shape points.
+
+![Paint, round 2](paint_corrections_2.jpg)
+
+**Steel**
+- The stamp is right: quiet at normal distance, readable close up. The lighter steel is kept. The finger plates are now as light as the rest of the gauntlet, so the color part of shape point 2 is closed.
+- Point 1, man: a small dark speck shows on the chest plate beside the left armhole, also standing. It looks like cloth coming through the plate, so it may belong to the model.
+- Point 2, both bodies: at 2.4 s in casting a gray patch remains on the waist plate, and the plate cuts the belt in a ragged line. I can't tell from a still whether the patch is paint or a real shadow. The belt is a shape fault.
+
+**Serpent**
+- Chest sheen, warm buckle, quieter brooch, cream trim and dark boots: right.
+- Point 3: the belly panel is still flat in the files I had. The texture thread says it darkened the edges further after its picture, so I will look again on the final paint.
+
+**Echohewn**
+- The folds reach the hem, and the darker cloth under the sweep and tails separates the layers. The ivory is warm. The remaining difference from the sheet is shape: the flare and the horns.
+
+**Not checked:** Serpent and Echohewn in movement with the new paint. The flicker numbers are the texture thread's own.
