@@ -1122,3 +1122,31 @@ Both bodies next to the sheet, untextured, standing and in 22 views in movement,
 5. **Chopping.** Large ragged pieces of dark cloth hang under the arm on both bodies. It is a common action and seen from close by, so this needs fixing. The shirt showing in the overhead pose is acceptable.
 
 Small: on the woman two dark slits show in the bodice seams on the chest. Leaving out the instep plate is fine.
+
+## Dawnmetal, round 3, and Fell stag, round 2 (90648ca)
+
+![Dawnmetal and Fell stag](dawnmetal_3_fell_stag_2.jpg)
+
+**Dawnmetal passes on both bodies.** The front plate now ends over plain dark trousers, clean with the legs together, in the walk and in the run. The kneeling fold remains, as accepted.
+
+**Fell stag passes on both bodies.** All five points are solved: the cape has two long points that carry at game distance, the coat shows its corners beside the shins, the hood is tall and drawn forward and no longer Ash hound's, the scarf closes the neck, and the armhole stays clean while chopping. To close before painting:
+
+- The dark tab above the knot. It sits in the middle of the chest and looks like a hole when seen close by, on both bodies.
+- The broad folds on the cape are barely visible in the shape; the cape still looks smooth. The paint can carry them.
+- The two dark slits in the woman's bodice seams did not stand out in this round's pictures.
+
+## Tarnish serpent, round 1 (90648ca)
+
+Both bodies next to the sheet and beside Stillwater serpent, untextured, standing and in 20 views in movement. **It is a family of its own: wide level bands, a broad belt, heavy and low. Nobody will take it for a recolored Stillwater. But the plates look padded, like cushions, where they should look like horn. Five points.**
+
+![Tarnish serpent, round 1](tarnish_serpent_1.jpg)
+
+**What works:** the band idea on front and back, the wide belt, the folded cloth, the skirt slabs with their cut corners, the wrapped forearms, drawing the bow.
+
+1. **Shoulders.** To the question whether they are flat and square enough: no. They are round balls that look like sports pads, most of all in the run on the man. Make two broad plates that lie almost flat over the shoulder, each with a nearly straight lower edge and blunt square corners, the upper one clearly stepped over the lower.
+2. **Plates in general.** Chest bands, shin cuffs and ankle bands are puffed with rolled edges. A belly plate is one firm layer: a slight curve across, a crisp lower edge about 8 mm thick, and a clear shadow step onto the next one. The third step above the belt disappears, because it lies level with the body; let it stand out like the other two. The cuff below the knee should be a broad slanted plate and not a roll.
+3. **Front bands in walk and run.** They tilt far to the side with the leading leg and look like wrapped cloth. The level bands are the idea of this set and walking is its most common movement, so please fix it. Let them follow the hips, with only the lowest one giving way a little.
+4. **Hood.** To the question whether it is distinct: only the ridge is. The shape is the same round hood as on other ranged sets, and the ridge ends in a small stub on the crown. The brief has the answer: two large firm shells that meet in a center ridge, lower and flatter, with a thick stepped edge behind that stops short of the neck cloth.
+5. **Loose ends in movement.** The red collar straps end in the air; when casting and chopping they stick out like tags. Fix both ends to a plate. While chopping, ragged dark cloth hangs under the arm, clearest on the woman; the fix used on Fell stag should work here.
+
+Small: from behind in the run a dark slit opens in the woman's green skirt cloth.
