@@ -3,6 +3,30 @@
 Experimental, 26 December 2026. Covers section 8 of `benchmarks/BRIEF.md`, the speed half of section 5 and the
 matched views of section 9. Nothing here touches the live game. Fitting limits are in `BENCHMARK_LIMITS.md`.
 
+## Raised arm, second version, 80f4f70, and the painted Steel, a5541d9 (December 27)
+
+Full movement test repeated on eight untextured sets and on the painted Steel, both bodies. **All pass.** Views without cast shadow, bare skin marked.
+
+| Set | Crossings man / woman | Skin, most points man / woman |
+|---|---|---|
+| Steel | 267 / 213 | 3 / 0 |
+| Iron | 218 / 249 | 1 / 0 |
+| Copper | 276 / 287 | 4 / 0 |
+| Cinderbrand | 274 / 339 | 1 / 0 |
+| Homespun | 268 / 354 | 9 / 8 |
+| Ridge wool | 227 / 246 | 15 / 6 |
+| Goat leather | 331 / 339 | 1 / 2 |
+| Riverwarden | 261 / 236 | 9 / 6 |
+| Steel, painted | 267 / 224 | 3 / 0 |
+
+- **Plate sets:** the panel no longer shows through the shirt in casting at .8, 1.2 and 2.4 s, the chest stays closed in the chop, and no bare body shows there.
+- **Cloth sets:** closed under the raised arm. The side still looks ragged in the chop, most on Goat leather. **Homespun's loose flaps below the arm are still there**: bow at 1 s, chop at .8 s from 120 degrees, casting at 2.4 s (man).
+- **Goat leather and Riverwarden man:** the test finds bare skin at the right upper arm in 5 and 13 moves, up to 1 and 9 points and 30 and 35 mm. In 12 views of those moments the cape covers it. It would matter only if the cape is ever removed or made shorter.
+- **Painted Steel, left over:** a pale surface inside the man's armhole in the chop (the review holds chopping pictures for it), and a thin slit in the shirt beside the chest plate in casting.
+- **Painted Steel, geometry:** triangles 18,828 / 18,830, vertices on the card 27,926 / 28,191. Flicker at default distance, walk / run: 2.19 / 2.31 man, 2.18 / 2.34 woman, as before. Speed not measured again; the set is less than 1 percent larger than the measured one.
+
+This replaces the hold on 284b99a below.
+
 ## Painted Steel with the chest panel, 284b99a (December 27)
 
 **Held, for the shape and not the paint.** On the man, in casting at .8 and 1.2 s, the new panel shows through the mail as a dark, sharp-edged rectangle in the open shoulder. fe01439 does not have it.
