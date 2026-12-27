@@ -19,6 +19,8 @@ Full movement test, both bodies, bare skin marked, no cast shadow. **Both pass.*
 
 Not done: speed, mixed outfits, painted versions of these two families.
 
+**Update, 973cd52:** Fell Stag's cape front follows the shoulder from further in. Compared side by side with f3b275c in 16 views on both bodies, and full test repeated: passes, crossings 239 man, 111 woman, skin as before. In casting at 1.3 s the woman is clean and the man has one dark notch beside the knot instead of several torn pieces. At 1.2 s a small ragged spot shows beside the scarf on the woman. Chop, bow, mining, slash and run are no worse. Dawnmetal's crown: the crease is gone; a faint line across the center strip remains.
+
 ## Pinhole in helmet crowns (December 27)
 
 After Dawnmetal, the crowns of ten more closed helmets were looked at from above, both bodies, bare skin marked. **My earlier passes missed this fault.**
