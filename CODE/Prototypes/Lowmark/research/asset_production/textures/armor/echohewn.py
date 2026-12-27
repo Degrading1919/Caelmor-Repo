@@ -6,7 +6,7 @@ from steel import soft
 from stillwaterserpent import near, curve, folds, JOINT, ARM
 SIZE = dict(head=512, torso=1024, hands=512, legs=1024, feet=512); TARGET = ('robe', '#9788b0'); STEEL_IDS = dict(head=[0], torso=[1, 15, 16], hands=[0], legs=[0], feet=[0])
 ROBE = ('#302a42', '#665a80', '#9788b0', '#b6aaca', '#cfc5df'); STIFF = ('#1e1929', '#463c5c', '#6b5e85', '#8d80a6', '#bcb1cf'); INSIDE = ('#15111d', '#2b2439', '#4a4060', '#6b5e85', '#8d80a6')
-CREAM = ('#65563f', '#ad9d7d', '#e6dcc2', '#f1e9d6', '#fbf7ec'); HORN = ('#3a2a1b', '#8a6f4b', '#d6c6a0', '#ede2c6', '#fbf6e6'); STRAP = ('#150d09', '#2c1b12', '#4a3021', '#7b5940', '#b08f70')
+CREAM = ('#7a6a50', '#b8a988', '#e6dcc2', '#f1e9d6', '#fbf7ec'); HORN = ('#3a2a1b', '#8a6f4b', '#d6c6a0', '#ede2c6', '#fbf6e6'); STRAP = ('#150d09', '#2c1b12', '#4a3021', '#7b5940', '#b08f70')
 full = lambda p, x: np.full(len(p.i), x, F)
 def grain(p, k=1.): return k * (.012 * p.brush(.0022, .0022, 9) + .010 * p.brush(.0016, .012, 4))
 def streaks(p, x, along, seed, wide=.013, long=.30):
@@ -14,10 +14,10 @@ def streaks(p, x, along, seed, wide=.013, long=.30):
     n = noise(P3(x / wide, along / long, seed), 71) + .5 * noise(P3(x / wide * 2.3, along / long * 1.6, seed), 72); return step(.25, 1.1, n)
 def light(p, x, along, seed=0, base=0., pal=ROBE):
     """Soft, thin wool: rounds gently, catches light in long streaks, matte."""
-    broad = noise(P3(x / .075, along / .40, seed), 73); v = .52 + base + .10 * p.N[:, 2] + .060 * broad + .070 * streaks(p, x, along, seed) - .055 * streaks(p, x + .017, along, seed + 3, .016) + grain(p); return v - shade(p, .34, .22), pal, full(p, .86), full(p, 0)
+    broad = noise(P3(x / .075, along / .40, seed), 73); v = .52 + base + .10 * p.N[:, 2] + .060 * broad + .048 * streaks(p, x, along, seed, .017) - .035 * streaks(p, x + .021, along, seed + 3, .020) + grain(p); return v - shade(p, .34, .22), pal, full(p, .86), full(p, 0)
 def stiff(p, x, along, D, seed=0, base=0., pal=STIFF):
     """Thick fulled wool: flat planes, hardly any fold, a dark step beside its cream border and one stitched line inside it. D: metres to the cream border."""
-    v = .48 + base + .13 * p.N[:, 2] + .055 * noise(p.P / .10, 74 + seed) + .060 * streaks(p, x, along, seed, .012, .24) - .035 * streaks(p, x + .015, along, seed + 5, .014, .24) + grain(p, 1.2); v = v - .13 * gauss(D - .001, .0035) - .05 * gauss(D - .004, .010)
+    v = .435 + base + .065 * p.N[:, 2] + .045 * noise(p.P / .10, 74 + seed) + .035 * streaks(p, x, along, seed, .012, .24) - .035 * streaks(p, x + .015, along, seed + 5, .014, .24) + grain(p, 1.2); v = v - .13 * gauss(D - .001, .0035) - .05 * gauss(D - .004, .010)
     a = (p.P[:, 0] + p.P[:, 1] * .7 + p.P[:, 2] * .9) / .0085; a = a - np.floor(a); v = v - .10 * gauss(D - .0130, .0026) + .20 * gauss(D - .0130, .0015) * step(.12, .22, a) * step(.80, .68, a); return v - shade(p, .32, .20), pal, full(p, .80), full(p, 0)
 def cream(p, base=0., rub=1.):
     """The border: a folded band of undyed wool, warm in its folds, pale on its outer edge, a little rubbed."""
@@ -35,6 +35,19 @@ def woven(c, on, d=None):
     """Lay a cream mark into the cloth: pale thread, a dark line round it where it sinks in."""
     v, pal, r, m = c; return v if d is None else v - .16 * gauss(d - .0014, .0014)
 def marks(p, on): v = .56 + .08 * p.N[:, 2] + .03 * noise(p.P / .004, 81) - shade(p, .2, .12); return on, (v, CREAM, full(p, .80), full(p, 0)), []
+
+BOOT = ('#1c110b', '#46301f', '#765339', '#9a7453', '#c39f79'); TROUSER = ('#1a110c', '#3a281c', '#5e4431', '#7d5f47', '#a08366'); LINING = ('#5a4d38', '#a19273', '#d2c6a9', '#e6dcc2', '#f3ecdb')
+def hang(p, C, top, fade, amt=1., seed=0):
+    """Folds of a hanging skirt: born at the belt, uneven, wider as they fall, gone where the cloth hangs free. Follows the flare, so nothing runs straight down like a column."""
+    a = np.arctan2(p.P[:, 0] - C[0], -(p.P[:, 1] - C[1])); z = p.P[:, 2]; x = a * .19 + .006 * noise(P3(a / .5, z / .22, seed), 86); f = noise(P3(x / .026, z / .60, seed), 87); g = step(fade, top, z) ** 1.3; long = noise(P3(x / .060, z / .9, seed + 7), 88)
+    return a, amt * (.23 * f * g + .12 * long + .08 * step(.35, .8, f) * g)
+def boot(p, base=0., stitch=True):
+    """Soft, oiled hide: matte, rubbed pale where it creases and scuffed near the ground."""
+    v, pal, r, m = leather(p, BOOT, stitch, .66, .8); z = p.P[:, 2]; return v + base + .05 * noise(p.P / .035, 89) - .10 * step(.035, .0, z) + .07 * step(.3, .9, noise(p.P / .018, 90)) * step(.07, .02, z), pal, r, m
+def strips(p, w=.021, seed=0, turn=.012):
+    """Linen wound round and round: each turn laps over the last, with a dark line under its edge, a pale edge and soft creases along the strip."""
+    th = p.u / p.R; q = (p.v + turn * np.sin(th + seed) + turn * th / np.pi + .0025 * noise(P3(np.cos(th) * 2, np.sin(th) * 2, p.v / .03), 91)) / w; f = q - np.floor(q); k = np.floor(q); v, pal, r, m = cream(p, -.02, .5)
+    tone_ = np.sin(k * 12.9898 + seed) * 43758.5453; tone_ = tone_ - np.floor(tone_); v = v + .05 * (tone_ - .5) + .11 * (f - .5) - .24 * step(.10, .0, f) + .09 * gauss(f - .93, .05) + .045 * noise(P3(th * 1.6, p.v / .004, seed), 92); return v, pal, r, m
 
 
 def plates(s):
@@ -56,18 +69,19 @@ def plates(s):
         p = whole(1); x, y, z = p.P.T; v, pal, r, m = light(p, p.u, p.v, 1); lo, hi = z.min(), z.max(); t = (z - lo) / (hi - lo); v = v + .10 * noise(P3(p.u / .020, z / .22, 5), 83) * step(.42, .02, t)      # gathers that start at the belt
         for a, b in ((.100, .068),): sx = np.abs(x) - k * (b + (a - b) * t); v = v + (-.13 * gauss(sx, .0016) + .06 * gauss(sx - .004, .002)) * step(-.05, .0, -np.abs(p.N[:, 0]) + .95)
         yield p, [(None, (v, pal, r, m), []), (pale[p.i], cream(p), [])]
-        p = whole(2); x, y, z = p.P.T; v, pal, r, m = cream(p, -.01, .4); lo, hi = z.min(), z.max(); t = (z - lo) / (hi - lo); v = v - .24 * gauss(x, .0016) + .06 * gauss(np.abs(x) - .0048, .0024)      # the closing line
-        for off, amt in ((.020, .8), (.036, .6)): w = off * (.75 + .5 * t); v = v + amt * (.06 * gauss(np.abs(x) - w - .004, .004) - .10 * gauss(np.abs(x) - w, .0026)) * step(1., .7, t) * step(-.02, .15, t)
+        p = whole(2, lo=.86); x, y, z = p.P.T; lo, hi = z.min(), z.max(); t = (z - lo) / (hi - lo); v = .52 + .08 * p.N[:, 2] + .03 * noise(p.P / .05, 75) + grain(p, .7) - shade(p, .30, .18); pal, r, m = CREAM, full(p, .82), full(p, 0); v = v - .20 * gauss(x, .0016) + .05 * gauss(np.abs(x) - .0048, .0024)      # the closing line
+        for x0, x1, top_, amt in ((.024, .040, .52, 1.), (-.018, -.036, .44, .9), (.044, .052, .30, .7)):      # soft folds the belt pulls into the cloth: they rise, lean outward and die by mid chest
+            e = x - k * (x0 + (x1 - x0) * t / top_ + .003 * np.sin(t * 9 + x0 * 90)); w = .0045 + .009 * t / top_; g = amt * step(top_, top_ * .15, t); v = v - .13 * g * gauss(e, w) + .09 * g * gauss(e - 1.7 * w * np.sign(x0), w * 1.1)
         yield p, [(None, (v, pal, r, m), [])]
         # the mantle: outside stiff and flat, inside dark, marks front and back
         p = whole(3, lo=.82); x, y, z = p.P.T; D = band(p); rad = p.P - np.array([0, .03, 1.30 if man else 1.26]); out = (p.N * rad).sum(1) > 0; v, pal, r, m = stiff(p, p.u, p.v, D, 2)
-        top = (z - z.min()) / np.ptp(z); v = v + .09 * gauss(top - .68, .16) - .07 * step(.45, .05, top) - .05 * step(.85, 1., top); front, back = out & (y < .03) & (p.N[:, 1] < .15), out & (y > .03) & (p.N[:, 1] > .0); on = np.zeros(len(x), F); zc = s.P[s.C == 7][:, 2].min() + .004
+        top = (z - z.min()) / np.ptp(z); v = v + .035 * gauss(top - .62, .16) - .05 * step(.45, .05, top) - .04 * step(.85, 1., top); front, back = out & (y < .03) & (p.N[:, 1] < .15), out & (y > .03) & (p.N[:, 1] > .0); on = np.zeros(len(x), F); zc = s.P[s.C == 7][:, 2].min() + .004
         for sx in (1, -1):
             for n, xc in enumerate((.092, .118)): q, d = bar(sx * x - xc * k, z - zc + .006 * n, .0085, .058 * k, .12); on = np.maximum(on, q * front); v = v - .15 * gauss(d - .0018, .0017) * front
         zb = z.min() + .175 * k
         for xc, h in ((-.030, .105), (0, .160), (.030, .105)): q = flute(x - xc * k, z - zb, h * k, .0062); on = np.maximum(on, q * back); v = v - .11 * gauss(np.abs(x - xc * k) - .0045, .0018) * back * (np.abs(z - zb) < h * k / 2.1)
         inn = light(p, p.u, p.v, 6, -.06, INSIDE); yield p, [(None, (v, pal, r, m), []), marks(p, on), (~out, inn, []), (pale[p.i], cream(p), [])]
-        p = whole(4, lo=.72); D = band(p); yield p, [(None, stiff(p, p.u, p.v, D, 3, .02), []), (pale[p.i], cream(p), [])]
+        p = whole(4, lo=.72); D = band(p); yield p, [(None, stiff(p, p.u, p.v, D, 3), []), (pale[p.i], cream(p), [])]
         p = whole(5, lo=.70); v, pal, r, m = light(p, p.u, p.v, 7, -.03, INSIDE); yield p, [(None, (v, pal, r, m), []), (pale[p.i], cream(p), [])]
         p = whole(6, lo=.62); yield p, [(None, cream(p, -.03), [])]
         for i, sx in ((7, 1), (8, -1)):
@@ -81,5 +95,35 @@ def plates(s):
             v = v + .15 * noise(P3(np.cos(th) * 3.2, np.sin(th) * 3.2, sl), 85) * step(.075, .010, h) - .10 * gauss(h, .006); yield p, [(None, (v, pal, r, m), []), (pale[p.i], cream(p), [])]      # gathered into the cuff
             p = whole(cu, limb(s.P[s.C == cu]), .62); v, pal, r, m = cream(p); v = v - .09 * gauss(np.abs(p.t - .5) - .36, .05); yield p, [(None, (v, pal, r, m), [])]
             p = whole(fl, lo=.78); D = band(p); q = p.P - A; along = q @ a1; no = p.N[~pale[p.i]]; o = np.array([sx * .75, .15, .3]); o -= a1 * (o @ a1); o /= np.linalg.norm(o); c = np.cross(o, a1); side = q @ c; out = (p.N @ o) > -.1; lo_, hi_ = np.percentile(along, (1, 99)); mid = np.median(side[out])
-            v, pal, r, m = stiff(p, side, along, D, 4, .10); k_, d = bar(side - mid, along - (lo_ + .42 * (hi_ - lo_)), .0125, .062 * k); k_ = k_ * out; ring = step(.0034, .0022, np.abs(d - .0004) + .001) * out
+            v, pal, r, m = stiff(p, side, along, D, 4, .02); k_, d = bar(side - mid, along - (lo_ + .42 * (hi_ - lo_)), .0125, .062 * k); k_ = k_ * out; ring = step(.0034, .0022, np.abs(d - .0004) + .001) * out
             yield p, [(None, (v, pal, r, m), []), marks(p, ring * (1 - k_ * 0)), (k_ * step(-.0010, -.0020, d), (full(p, .22) + .05 * p.N[:, 2], INSIDE, full(p, .9), full(p, 0)), []), (~out & ~pale[p.i], light(p, p.u, p.v, 9, -.05, INSIDE), []), (pale[p.i], cream(p), [])]
+    elif s.slot == 'legs':
+        J = JOINT[s.body]; k = 1. if man else .86; top = s.P[s.C == 1][:, 2].max(); C = (0., .025); rad = lambda p: ((p.P[:, 0] - C[0]) * p.N[:, 0] + (p.P[:, 1] - C[1]) * p.N[:, 1]) / np.hypot(p.P[:, 0] - C[0], p.P[:, 1] - C[1])
+        # trousers: brown below, dark violet above mid thigh, so a glimpse beside the apron or above the belt stays quiet
+        p = whole(0, lo=.72); z = p.P[:, 2]; v, pal, r, m = cloth(p, TROUSER, .8); mid = (J['hip'][2] + J['knee'][2]) / 2; w = step(mid - .10, mid + .02, z + .015 * noise(p.P / .04, 93)); yield p, [(None, (v, pal, r, m), []), (w, (v - .10, INSIDE, r, m), [])]
+        # front: cream pleats behind, stiff apron before them
+        p = whole(1, lo=.87); vi = s.P[(s.C == 1) & ~pale]; near_ = near(p.P, vi, 8); on = pale[p.i]; apron = ~on | (near_ < .0125 * k + .002); x, y, z = p.P.T; a, h = hang(p, C, top, top - .45, .5, 1)
+        v = .52 + .08 * p.N[:, 2] - .06 * np.abs(p.N[:, 0]) ** 1.5 + .035 * noise(p.P / .07, 75) + .5 * h - .05 * step(.24, .16, z) + grain(p, .6) - shade(p, .34, .20); pal, r, m = CREAM, full(p, .82), full(p, 0)
+        lo = vi[:, 2].min(); e = apron & on & ((np.abs(x) > .042 * k) | (z < lo + .07)); D = near(p.P, p.P[e], 6); c = stiff(p, x, z, np.where(apron, D, 1.), 5); ln = np.zeros(len(x), F); vv = c[0]; zc = lo + .47 * (top - lo); fr_ = p.N[:, 1] < -.2
+        for xc, hh in ((-.0215, .150), (0, .215), (.0215, .150)): q = flute(x - xc * k, z - zc, hh * k, .0068); ln = np.maximum(ln, q * fr_ * ~on); vv = vv - .11 * gauss(np.abs(x - xc * k) - .0050, .0020) * (np.abs(z - zc) < hh * k / 2.1)
+        yield p, [(None, (v, pal, r, m), []), (apron, (vv, c[1], c[2], c[3]), []), marks(p, ln * apron), (apron & on, cream(p, .03), [])]
+        for i in (2, 3, 4):
+            p = whole(i, lo=.78); a, h = hang(p, C, top, top - .5, .8, i); v, pal, r, m = light(p, a * .19, p.P[:, 2], i, -.05); x = p.P[:, 0]; lay = [(None, (v + h, pal, r, m), [])]
+            if i == 4: l_ = step(.0036, .0024, np.abs(x)); lay = [(None, (v + h - .13 * gauss(np.abs(x) - .0050, .0022), pal, r, m), []), marks(p, l_)]
+            yield p, lay
+        for i in range(5, 11):
+            p = whole(i, lo=.84); up = .84 + .14 * step(top - .26, top - .12, p.P[:, 2]); p.ao, p.al = np.maximum(p.ao, up), np.maximum(p.al, up); on = pale[p.i]; inn = rad(p) < -.25; D = near(p.P, s.P[(s.C == i) & pale & (((s.P[:, 0] - C[0]) * s.N[:, 0] + (s.P[:, 1] - C[1]) * s.N[:, 1]) > 0)], 10); a, h = hang(p, C, top, top - (.55 if i < 7 else .40 if i < 9 else .16), {5: 1., 6: 1., 7: .8, 8: .8, 9: .5, 10: .5}[i], i)
+            v, pal, r, m = light(p, a * .19, p.P[:, 2], i, {5: 0, 6: 0, 7: .02, 8: .02, 9: .0, 10: .0}[i]); v = v + h - .12 * gauss(D - .001, .0035) - .05 * gauss(D - .004, .010); lv = cream(p, -.05, .3); q = (lv[0] + h * .6 + .05 * streaks(p, a * .19, p.P[:, 2], i + 9), LINING, lv[2], lv[3])
+            yield p, [(None, (v, pal, r, m), []), (on & ~inn, cream(p), []), (on & inn, q, []), (~on & inn, (v - .12, INSIDE, r, m), [])]
+        for i in (11, 12):
+            p = whole(i, lo=.74); th = np.arctan2(p.P[:, 0], -p.P[:, 1]); z = p.P[:, 2]; t = (z - z.min()) / np.ptp(z); q = noise(P3(th * 1.1, (t + .22 * np.sin(th + i)) / .30, i), 95); c = stiff(p, th * .15, z, full(p, 1.), 6, -.04); yield p, [(None, (c[0] + .10 * q - .07 * step(.3, .8, -q), c[1], c[2], c[3]), [])]
+        for i in (13, 14): p = whole(i, lo=.7); yield p, [(None, horn(p, full(p, .66) + .12 * noise(p.P / .02, 96)), [])]
+    elif s.slot == 'hands':
+        for i in range(8):
+            p = whole(i, limb(s.P[s.C == i]), .70); c = strips(p, {0: .021, 1: .021, 2: .018, 3: .018, 4: .020, 5: .020, 6: .030, 7: .030}[i], i // 2 * 1.7, .010 if i < 4 else .014); yield p, [(None, c, [])]
+    elif s.slot == 'feet':
+        for i in range(16):
+            p = whole(i, limb(s.P[s.C == i]) if i in (8, 9, 10, 11) else down, .68)
+            if i >= 14: yield p, [(None, horn(p, full(p, .7)), [])]
+            elif i in (6, 7): v, pal, r, m = leather(p, STRAP, False, .74, .6); yield p, [(None, (v - .04, pal, r, m), [])]
+            else: yield p, [(None, boot(p, {0: .02, 1: .02, 10: .06, 11: .06, 12: -.05, 13: -.05}.get(i, 0.), i not in (8, 9)), [])]

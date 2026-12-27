@@ -139,3 +139,17 @@ py paint_armor.py <work> 0 steel_legs_male ...
 py verify.py ../../benchmarks/glb
 ```
 Delete the large `.npz` files in the work folder afterwards.
+
+## Echohewn Mantle, round 2 (26 December 2026)
+
+Recipe: [echohewn.py](echohewn.py). Shapes: a7c9a7f, woman's legs 9adab45. Not approved, and not in the game.
+
+- Two cloths. Stiff (mantle, hood, collar, sleeve flaps, apron, belt): secondary violet #6b5e85, nearly no folds, a stitched line inside the cream border. Light (robe, sleeves, skirt): primary violet #9788b0, folds that start at the belt, elbow and cuff, a few long pale streaks.
+- Marks are plain woven lines on the hood, mantle, apron and sleeve flaps only.
+- After the first review: mantle and apron darker, the cream front panel has a closing line and three soft folds instead of narrow streaks, pleats without grain.
+- Trousers are dark violet to mid thigh and fade to brown, so nothing brown shows beside the apron in the run.
+- Baked shadow is lifted under the belt and hip layer, where it showed as smudges in the run.
+- Checks: `verify.py` BAD 0 of 10. Shimmer .99 to 1.18 gray levels against .92 to 1.26 for the unpainted model, so it comes from the shapes and cream edges, not from the paint (Steel: .74 to .88).
+- Still open, in the shapes: at 0.96 s of the cast, seen from behind, the underskirt pokes through the back tail on both bodies.
+
+Pictures: `../review/echohewn_r2_{male,female,motion}.jpg`.
