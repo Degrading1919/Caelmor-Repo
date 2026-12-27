@@ -27,3 +27,19 @@ def tufts(it, S, A, top, tip, bind, ramp, n, name='bristle', teeth=3, lift=(.004
         s0, s1 = (i - over) / n, (i + 1 + over) / n; m = 2 * teeth; pts = [(j / m, (.70 + .10 * rnd(i, j)) if j % 2 == 0 else 1. - .16 * jit * rnd(i, j + 9)) for j in range(m + 1)]; pts[0] = (0, .45); pts[-1] = (1, .45); z = line(*pts); c = (i + .5) / n
         lo = lambda s, z=z, c=c: mix(top(c), tip(c), z(s)); up = .0035 * (i % 2)
         plate(it, S, lambda t, s0=s0: A(s0) + sweep * t, lambda t, s1=s1: A(s1) + sweep * t, lambda s, c=c: top(c), lo, cols=tuple(j / m for j in range(1, m)), rows=(.45,), off=lambda s, t, up=up: up + mix(*lift, t), relief=lambda s, t: fat * (1 - (2 * s - 1) ** 2) * (1 - .55 * t) * soft(t / .2 + .15), keep=True, rim='', bevel='', edges='blr', th=.005, lip=.012, bind=bind, role='wrap', ramp=ramp, both=both, name=name, smooth=34, tone=.10 * (rnd(i, 5) - .5), **k)
+
+def strands(it, S, A, top, tip, bind, ramp, n, name='bristle', w=.011, h=.007, lift=(.010, .020), slant=.0, jit=.30, seed=1, both=True, tone=0., **k):
+    """A row of narrow, stiff strands of uneven length on a surface, each a three-sided spike with a ridge. A(s): angle along the row, top(s) and tip(s): where they start and end, lift: height over the surface at root and tip, slant: how far (in angle) a tip may lean to either side."""
+    rnd = lambda i, q: (math.sin(i * 12.9898 + (q + seed * 17) * 78.233) * 43758.5453) % 1; v = []; f = []; t = []
+    for i in range(n):
+        s = clamp((i + .5 + .5 * (rnd(i, 1) - .5)) / n); a0 = A(s); a1 = a0 + slant * (2 * rnd(i, 2) - 1); z0 = top(s); z1 = mix(z0, tip(s), 1 - jit * rnd(i, 3)); up = .004 * (i % 2) + .003 * rnd(i, 4); b0 = len(v)
+        C = [S(mix(a0, a1, u), mix(z0, z1, u), mix(*lift, u) + up) for u in (0, .5, 1)]; O = [S(mix(a0, a1, u), mix(z0, z1, u), mix(*lift, u) + up + .02) for u in (0, .5, 1)]
+        for j, q in enumerate((.85, 1.)):
+            x = (C[j + 1] - C[j]).normalized(); y = (O[j] - C[j]).normalized(); e = x.cross(y).normalized() * w * q * (.8 + .4 * rnd(i, 5)) / 2; v += [C[j] - e - y * .003, C[j] + y * h * (.7, 1.)[j], C[j] + e - y * .003]
+        v.append(C[2]); g = tone + .10 * (rnd(i, 6) - .5)
+        for a, b, c, d in ((0, 3, 4, 1), (1, 4, 5, 2)): f.append([b0 + a, b0 + b, b0 + c, b0 + d]); t.append(g - .06)
+        f += [[b0 + 3, b0 + 6, b0 + 4], [b0 + 4, b0 + 6, b0 + 5]]; t += [g + .10] * 2
+    m = [S(A(i / 40), mix(top(i / 40), tip(i / 40), .5), -.05) for i in range(41)]; return it.put(v, f, 'wrap', bind, lambda p: p - min(m, key=lambda q: (q - p).length), both, ramp=ramp, closed=False, name=name, smooth=30, tone=t, **k)
+def nicks(seed=1, k=.22):
+    """Width of a raw edge along its length: uneven, with a deeper cut now and then."""
+    r = lambda i: (math.sin((i + seed * 31) * 12.9898) * 43758.5453) % 1; return line(*[(i / 24, 1 + k * (2 * r(i) - 1) - (.35 if i % 7 == seed % 7 else 0)) for i in range(25)])

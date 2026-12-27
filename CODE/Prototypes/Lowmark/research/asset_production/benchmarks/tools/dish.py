@@ -40,3 +40,32 @@ def cross(it, S, a, h, bind, w=.017, l=.021, lift=.004, ramp=None, both=True, na
     n = normal(S, a, h); p = S(a, h) + n * lift; u = (S(a, h + .01) - S(a, h - .01)).normalized(); x = u.cross(n).normalized()
     for k in (1, -1):
         d = x * w * k + u * l; P = [p + d * t + n * (.0025 * (1 - t * t) * (1 + .9 * (k > 0)) - .004 * (abs(t) > .95) - bend * (w * t) ** 2) for t in (-1, -.5, 0, .5, 1)]; slat(it, P, [n] * 5, r, .0042, bind, name, role='wrap', ramp=ramp, both=both, smooth=60, tone=.05)
+
+def rolled(it, S, a0, a1, t0, t1, roll='b', r=.0085, m=(14, 7), sit=.35, off=0., rn=6, loop=False, **k):
+    """A plate whose edges are bent over a wire: a full round roll along the sides named in roll ('l', 'r', 't', 'b', joined where they meet). m: points along a horizontal and an upright side. sit: how far the roll stands out of the plate, as a share of r."""
+    from hide import cord
+    c = lambda q: q if callable(q) else (lambda _: q); A0, A1, T0, T1, O = c(a0), c(a1), c(t0), c(t1), off if callable(off) else (lambda s, t: off)
+    plate(it, S, a0, a1, t0, t1, off=off, rim='', **k); P = lambda s, t: S(mix(A0(t), A1(t), s), mix(T0(s), T1(s), t), O(s, t) + r * sit); mh, mv = m; E = {'l': [(0, i / mv) for i in range(mv + 1)], 'b': [(i / mh, 1) for i in range(mh + 1)], 'r': [(1, 1 - i / mv) for i in range(mv + 1)], 't': [(1 - i / mh, 0) for i in range(mh + 1)]}; paths = []
+    for e in 'lbrt':
+        if e not in roll: continue
+        if paths and paths[-1][-1] == E[e][0]: paths[-1] += E[e][1:]
+        else: paths.append(list(E[e]))
+    if len(paths) > 1 and paths[-1][-1] == paths[0][0]: paths[0] = paths.pop() + paths[0][1:]
+    for p in paths:
+        q = [P(*x) for x in p]; closed = loop or (q[0] - q[-1]).length < 1e-4
+        for _ in range(2): q = [q[0]] + [(q[i - 1] + q[i] * 4 + q[i + 1]) / 6 for i in range(1, len(q) - 1)] + [q[-1]]
+        if closed: q = q[:-1]
+        cord(it, q, r, k.get('ramp'), k.get('bind', 'skin'), k.get('name', 'plate'), n=rn, loop=closed, both=k.get('both', True) , role=k.get('role', 'metal'), tone=.10)
+
+class Cap:
+    """A round shoulder cap: part of an egg shape, cut by one smooth round edge. c: middle, pole: where it bulges out, size: (along the pole, outward, front to back), reach: how far it comes down (degrees) toward (outside, front and back, neck)."""
+    def __init__(s, c, pole, size, reach): s.c, s.p, s.z, s.g = c, pole.normalized(), size, reach; s.o = Vector((s.p.z, 0, -s.p.x))
+    def edge(s, q): c = math.cos(q); o, f, n = s.g; return f + (o - f) * max(0, c) ** 2 + (n - f) * max(0, -c) ** 2
+    def __call__(s, q, k, o=0.):
+        t = math.radians(s.edge(q)) * k; a, b, y = s.z; return s.c + s.p * (a + o) * math.cos(t) + (s.o * (b + o) * math.cos(q) + Vector((0, 1, 0)) * (y + o) * math.sin(q)) * math.sin(t)
+    def build(s, it, bind, r=.0095, n=22, rows=(.22, .44, .64, .82, 1.), name='cap', th=.006, ramp=None):
+        from hide import cord
+        out = lambda p: p - s.c; at = lambda i: math.tau * i / n; v = [s(0, 0)] + [s(at(i), k) for k in rows for i in range(n)]; f = [[0, 1 + i, 1 + (i + 1) % n] for i in range(n)]; ring = lambda j, i: 1 + j * n + i % n
+        for j in range(len(rows) - 1): f += [[ring(j, i), ring(j, i + 1), ring(j + 1, i + 1), ring(j + 1, i)] for i in range(n)]
+        it.put(v, f, 'metal', bind, out, True, ramp=ramp, closed=False, name=name, smooth=60); w = [s(at(i), k, -th) for k in (1., .72) for i in range(n)]; it.put(w, [[i, (i + 1) % n, n + (i + 1) % n, n + i] for i in range(n)], 'metal', bind, lambda p: s.c - p, True, ramp=ramp, closed=False, name=name, smooth=60, tone=-.2)
+        cord(it, [s(at(i), 1., -th * .3) for i in range(n)], r, ramp, bind, name, n=6, loop=True, both=True, role='metal', tone=.10)

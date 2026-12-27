@@ -4,17 +4,17 @@
   "name": "Boarhide Boots",
   "category": "feet",
   "family": "steel",
-  "tris": 4134,
+  "tris": 4246,
   "budget": 9000,
-  "gpu_verts": 3880,
+  "gpu_verts": 4638,
   "zones": 1,
   "draw_calls": 1,
   "open_edges": 0,
   "sliver_tris": 0,
   "size": [
    0.555,
-   0.312,
-   0.485
+   0.322,
+   0.492
   ],
   "min": [
    -0.278,
@@ -23,31 +23,31 @@
   ],
   "max": [
    0.278,
-   0.156,
-   0.483
+   0.166,
+   0.49
   ],
   "anchors": {},
   "set": "boarhide_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 255204
+  "glb_bytes": 298384
  },
  "boarhide_feet_male": {
   "id": "boarhide_feet_male",
   "name": "Boarhide Boots",
   "category": "feet",
   "family": "steel",
-  "tris": 4134,
+  "tris": 4246,
   "budget": 9000,
-  "gpu_verts": 3904,
+  "gpu_verts": 4644,
   "zones": 1,
   "draw_calls": 1,
   "open_edges": 0,
   "sliver_tris": 2,
   "size": [
    0.558,
-   0.326,
-   0.474
+   0.336,
+   0.48
   ],
   "min": [
    -0.279,
@@ -56,31 +56,31 @@
   ],
   "max": [
    0.279,
-   0.153,
-   0.472
+   0.163,
+   0.478
   ],
   "anchors": {},
   "set": "boarhide_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 256788
+  "glb_bytes": 298900
  },
  "boarhide_hands_female": {
   "id": "boarhide_hands_female",
   "name": "Boarhide Bracers",
   "category": "hands",
   "family": "steel",
-  "tris": 3178,
+  "tris": 3194,
   "budget": 9000,
-  "gpu_verts": 2925,
+  "gpu_verts": 3100,
   "zones": 1,
   "draw_calls": 1,
   "open_edges": 0,
   "sliver_tris": 0,
   "size": [
    0.793,
-   0.227,
-   0.393
+   0.245,
+   0.419
   ],
   "min": [
    -0.398,
@@ -89,31 +89,31 @@
   ],
   "max": [
    0.395,
-   0.127,
-   1.137
+   0.146,
+   1.163
   ],
   "anchors": {},
   "set": "boarhide_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 195940
+  "glb_bytes": 205836
  },
  "boarhide_hands_male": {
   "id": "boarhide_hands_male",
   "name": "Boarhide Bracers",
   "category": "hands",
   "family": "steel",
-  "tris": 3180,
+  "tris": 3196,
   "budget": 9000,
-  "gpu_verts": 2887,
+  "gpu_verts": 3060,
   "zones": 1,
   "draw_calls": 1,
   "open_edges": 0,
   "sliver_tris": 0,
   "size": [
    0.89,
-   0.228,
-   0.42
+   0.251,
+   0.445
   ],
   "min": [
    -0.445,
@@ -122,23 +122,23 @@
   ],
   "max": [
    0.445,
-   0.132,
-   1.151
+   0.155,
+   1.176
   ],
   "anchors": {},
   "set": "boarhide_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 194108
+  "glb_bytes": 203836
  },
  "boarhide_head_female": {
   "id": "boarhide_head_female",
   "name": "Boarhide Hood",
   "category": "head",
   "family": "steel",
-  "tris": 1088,
+  "tris": 1204,
   "budget": 9000,
-  "gpu_verts": 814,
+  "gpu_verts": 958,
   "zones": 1,
   "draw_calls": 1,
   "open_edges": 0,
@@ -162,16 +162,16 @@
   "set": "boarhide_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 37428
+  "glb_bytes": 43308
  },
  "boarhide_head_male": {
   "id": "boarhide_head_male",
   "name": "Boarhide Hood",
   "category": "head",
   "family": "steel",
-  "tris": 1088,
+  "tris": 1204,
   "budget": 9000,
-  "gpu_verts": 814,
+  "gpu_verts": 958,
   "zones": 1,
   "draw_calls": 1,
   "open_edges": 0,
@@ -195,7 +195,7 @@
   "set": "boarhide_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 37416
+  "glb_bytes": 43300
  },
  "boarhide_legs_female": {
   "id": "boarhide_legs_female",
@@ -204,31 +204,31 @@
   "family": "steel",
   "tris": 3364,
   "budget": 9000,
-  "gpu_verts": 2560,
+  "gpu_verts": 2564,
   "zones": 2,
   "draw_calls": 1,
   "open_edges": 0,
   "sliver_tris": 0,
   "size": [
-   0.485,
-   0.332,
+   0.487,
+   0.333,
    0.952
   ],
   "min": [
-   -0.242,
+   -0.243,
    -0.147,
    0.154
   ],
   "max": [
-   0.242,
-   0.185,
+   0.243,
+   0.186,
    1.107
   ],
   "anchors": {},
   "set": "boarhide_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 176612
+  "glb_bytes": 176836
  },
  "boarhide_legs_male": {
   "id": "boarhide_legs_male",
@@ -237,23 +237,23 @@
   "family": "steel",
   "tris": 3364,
   "budget": 9000,
-  "gpu_verts": 2561,
+  "gpu_verts": 2565,
   "zones": 2,
   "draw_calls": 1,
   "open_edges": 0,
   "sliver_tris": 0,
   "size": [
-   0.484,
+   0.486,
    0.358,
    0.902
   ],
   "min": [
-   -0.242,
+   -0.243,
    -0.164,
    0.156
   ],
   "max": [
-   0.242,
+   0.243,
    0.194,
    1.058
   ],
@@ -261,23 +261,23 @@
   "set": "boarhide_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 176904
+  "glb_bytes": 177132
  },
  "boarhide_torso_female": {
   "id": "boarhide_torso_female",
   "name": "Boarhide Vest and Cape",
   "category": "torso",
   "family": "steel",
-  "tris": 5036,
+  "tris": 4728,
   "budget": 9000,
-  "gpu_verts": 5138,
+  "gpu_verts": 5275,
   "zones": 1,
   "draw_calls": 1,
   "open_edges": 0,
   "sliver_tris": 0,
   "size": [
    0.71,
-   0.323,
+   0.321,
    0.529
   ],
   "min": [
@@ -287,23 +287,23 @@
   ],
   "max": [
    0.355,
-   0.17,
+   0.169,
    1.476
   ],
   "anchors": {},
   "set": "boarhide_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 331020
+  "glb_bytes": 337852
  },
  "boarhide_torso_male": {
   "id": "boarhide_torso_male",
   "name": "Boarhide Vest and Cape",
   "category": "torso",
   "family": "steel",
-  "tris": 5018,
+  "tris": 4710,
   "budget": 9000,
-  "gpu_verts": 5091,
+  "gpu_verts": 5268,
   "zones": 1,
   "draw_calls": 1,
   "open_edges": 0,
@@ -327,7 +327,7 @@
   "set": "boarhide_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 328516
+  "glb_bytes": 337588
  },
  "copper_feet_female": {
   "id": "copper_feet_female",
@@ -400,17 +400,17 @@
   "name": "Copper Gauntlets",
   "category": "hands",
   "family": "copper",
-  "tris": 2546,
+  "tris": 2946,
   "budget": 9000,
-  "gpu_verts": 2346,
+  "gpu_verts": 2315,
   "zones": 2,
   "draw_calls": 1,
   "open_edges": 0,
   "sliver_tris": 0,
   "size": [
    0.805,
-   0.235,
-   0.421
+   0.241,
+   0.428
   ],
   "min": [
    -0.402,
@@ -419,31 +419,31 @@
   ],
   "max": [
    0.402,
-   0.135,
-   1.166
+   0.142,
+   1.172
   ],
   "anchors": {},
   "set": "copper_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 162344
+  "glb_bytes": 162952
  },
  "copper_hands_male": {
   "id": "copper_hands_male",
   "name": "Copper Gauntlets",
   "category": "hands",
   "family": "copper",
-  "tris": 2548,
+  "tris": 2948,
   "budget": 9000,
-  "gpu_verts": 2317,
+  "gpu_verts": 2284,
   "zones": 2,
   "draw_calls": 1,
   "open_edges": 0,
   "sliver_tris": 0,
   "size": [
    0.913,
-   0.237,
-   0.449
+   0.246,
+   0.455
   ],
   "min": [
    -0.457,
@@ -452,162 +452,162 @@
   ],
   "max": [
    0.457,
-   0.141,
-   1.179
+   0.15,
+   1.186
   ],
   "anchors": {},
   "set": "copper_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 161136
+  "glb_bytes": 161856
  },
  "copper_head_female": {
   "id": "copper_head_female",
   "name": "Copper Helmet",
   "category": "head",
   "family": "copper",
-  "tris": 1374,
+  "tris": 1514,
   "budget": 9000,
-  "gpu_verts": 1114,
+  "gpu_verts": 1196,
   "zones": 3,
   "draw_calls": 1,
   "open_edges": 0,
   "sliver_tris": 0,
   "size": [
-   0.299,
-   0.317,
+   0.301,
+   0.319,
    0.319
   ],
   "min": [
-   -0.15,
-   -0.175,
+   -0.151,
+   -0.176,
    1.4
   ],
   "max": [
-   0.15,
-   0.142,
+   0.151,
+   0.143,
    1.72
   ],
   "anchors": {},
   "set": "copper_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 50016
+  "glb_bytes": 53916
  },
  "copper_head_male": {
   "id": "copper_head_male",
   "name": "Copper Helmet",
   "category": "head",
   "family": "copper",
-  "tris": 1374,
+  "tris": 1514,
   "budget": 9000,
-  "gpu_verts": 1102,
+  "gpu_verts": 1188,
   "zones": 3,
   "draw_calls": 1,
   "open_edges": 0,
   "sliver_tris": 0,
   "size": [
-   0.275,
-   0.312,
+   0.277,
+   0.314,
    0.307
   ],
   "min": [
-   -0.138,
-   -0.155,
+   -0.139,
+   -0.156,
    1.456
   ],
   "max": [
-   0.138,
-   0.157,
+   0.139,
+   0.158,
    1.764
   ],
   "anchors": {},
   "set": "copper_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 49576
+  "glb_bytes": 53692
  },
  "copper_legs_female": {
   "id": "copper_legs_female",
   "name": "Copper Petals",
   "category": "legs",
   "family": "copper",
-  "tris": 4552,
+  "tris": 5912,
   "budget": 9000,
-  "gpu_verts": 4154,
+  "gpu_verts": 4311,
   "zones": 2,
   "draw_calls": 1,
   "open_edges": 0,
   "sliver_tris": 0,
   "size": [
-   0.493,
-   0.356,
-   0.951
+   0.488,
+   0.369,
+   0.962
   ],
   "min": [
-   -0.246,
-   -0.141,
-   0.145
+   -0.244,
+   -0.146,
+   0.134
   ],
   "max": [
-   0.246,
-   0.215,
+   0.244,
+   0.223,
    1.096
   ],
   "anchors": {},
   "set": "copper_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 273444
+  "glb_bytes": 290284
  },
  "copper_legs_male": {
   "id": "copper_legs_male",
   "name": "Copper Petals",
   "category": "legs",
   "family": "copper",
-  "tris": 4552,
+  "tris": 5912,
   "budget": 9000,
-  "gpu_verts": 4156,
+  "gpu_verts": 4313,
   "zones": 2,
   "draw_calls": 1,
   "open_edges": 0,
   "sliver_tris": 0,
   "size": [
-   0.498,
-   0.384,
-   0.901
+   0.5,
+   0.396,
+   0.912
   ],
   "min": [
-   -0.249,
-   -0.159,
-   0.147
+   -0.25,
+   -0.163,
+   0.135
   ],
   "max": [
-   0.249,
-   0.225,
+   0.25,
+   0.233,
    1.048
   ],
   "anchors": {},
   "set": "copper_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 273852
+  "glb_bytes": 290576
  },
  "copper_torso_female": {
   "id": "copper_torso_female",
   "name": "Copper Jerkin and Disc",
   "category": "torso",
   "family": "copper",
-  "tris": 5244,
+  "tris": 5856,
   "budget": 9000,
-  "gpu_verts": 4302,
+  "gpu_verts": 4005,
   "zones": 2,
   "draw_calls": 1,
   "open_edges": 0,
   "sliver_tris": 0,
   "size": [
    0.707,
-   0.344,
+   0.346,
    0.531
   ],
   "min": [
@@ -617,23 +617,23 @@
   ],
   "max": [
    0.354,
-   0.172,
+   0.173,
    1.479
   ],
   "anchors": {},
   "set": "copper_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 286064
+  "glb_bytes": 273104
  },
  "copper_torso_male": {
   "id": "copper_torso_male",
   "name": "Copper Jerkin and Disc",
   "category": "torso",
   "family": "copper",
-  "tris": 5250,
+  "tris": 5862,
   "budget": 9000,
-  "gpu_verts": 4268,
+  "gpu_verts": 3991,
   "zones": 2,
   "draw_calls": 1,
   "open_edges": 0,
@@ -657,7 +657,7 @@
   "set": "copper_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 284432
+  "glb_bytes": 272536
  },
  "echohewn_feet_female": {
   "id": "echohewn_feet_female",
@@ -988,6 +988,336 @@
   "painted_later": [],
   "concept": "",
   "glb_bytes": 256360
+ },
+ "homespun_feet_female": {
+  "id": "homespun_feet_female",
+  "name": "Homespun Ankle Boots",
+  "category": "feet",
+  "family": "steel",
+  "tris": 2342,
+  "budget": 9000,
+  "gpu_verts": 1762,
+  "zones": 1,
+  "draw_calls": 1,
+  "open_edges": 0,
+  "sliver_tris": 0,
+  "size": [
+   0.555,
+   0.298,
+   0.283
+  ],
+  "min": [
+   -0.278,
+   -0.156,
+   -0.002
+  ],
+  "max": [
+   0.278,
+   0.142,
+   0.281
+  ],
+  "anchors": {},
+  "set": "homespun_armour",
+  "painted_later": [],
+  "concept": "",
+  "glb_bytes": 125792
+ },
+ "homespun_feet_male": {
+  "id": "homespun_feet_male",
+  "name": "Homespun Ankle Boots",
+  "category": "feet",
+  "family": "steel",
+  "tris": 2342,
+  "budget": 9000,
+  "gpu_verts": 1768,
+  "zones": 1,
+  "draw_calls": 1,
+  "open_edges": 0,
+  "sliver_tris": 2,
+  "size": [
+   0.558,
+   0.303,
+   0.284
+  ],
+  "min": [
+   -0.279,
+   -0.173,
+   -0.002
+  ],
+  "max": [
+   0.279,
+   0.13,
+   0.282
+  ],
+  "anchors": {},
+  "set": "homespun_armour",
+  "painted_later": [],
+  "concept": "",
+  "glb_bytes": 126364
+ },
+ "homespun_hands_female": {
+  "id": "homespun_hands_female",
+  "name": "Homespun Arm Wraps",
+  "category": "hands",
+  "family": "steel",
+  "tris": 3120,
+  "budget": 9000,
+  "gpu_verts": 2688,
+  "zones": 1,
+  "draw_calls": 1,
+  "open_edges": 0,
+  "sliver_tris": 0,
+  "size": [
+   0.787,
+   0.166,
+   0.257
+  ],
+  "min": [
+   -0.394,
+   -0.065,
+   0.845
+  ],
+  "max": [
+   0.394,
+   0.101,
+   1.102
+  ],
+  "anchors": {},
+  "set": "homespun_armour",
+  "painted_later": [],
+  "concept": "",
+  "glb_bytes": 182376
+ },
+ "homespun_hands_male": {
+  "id": "homespun_hands_male",
+  "name": "Homespun Arm Wraps",
+  "category": "hands",
+  "family": "steel",
+  "tris": 3120,
+  "budget": 9000,
+  "gpu_verts": 2689,
+  "zones": 1,
+  "draw_calls": 1,
+  "open_edges": 0,
+  "sliver_tris": 0,
+  "size": [
+   0.894,
+   0.196,
+   0.283
+  ],
+  "min": [
+   -0.447,
+   -0.086,
+   0.83
+  ],
+  "max": [
+   0.447,
+   0.11,
+   1.113
+  ],
+  "anchors": {},
+  "set": "homespun_armour",
+  "painted_later": [],
+  "concept": "",
+  "glb_bytes": 182608
+ },
+ "homespun_head_female": {
+  "id": "homespun_head_female",
+  "name": "Homespun Hood",
+  "category": "head",
+  "family": "steel",
+  "tris": 928,
+  "budget": 9000,
+  "gpu_verts": 582,
+  "zones": 1,
+  "draw_calls": 1,
+  "open_edges": 0,
+  "sliver_tris": 0,
+  "size": [
+   0.28,
+   0.267,
+   0.281
+  ],
+  "min": [
+   -0.14,
+   -0.137,
+   1.418
+  ],
+  "max": [
+   0.14,
+   0.13,
+   1.7
+  ],
+  "anchors": {},
+  "set": "homespun_armour",
+  "painted_later": [],
+  "concept": "",
+  "glb_bytes": 28112
+ },
+ "homespun_head_male": {
+  "id": "homespun_head_male",
+  "name": "Homespun Hood",
+  "category": "head",
+  "family": "steel",
+  "tris": 928,
+  "budget": 9000,
+  "gpu_verts": 582,
+  "zones": 1,
+  "draw_calls": 1,
+  "open_edges": 0,
+  "sliver_tris": 0,
+  "size": [
+   0.293,
+   0.291,
+   0.286
+  ],
+  "min": [
+   -0.147,
+   -0.121,
+   1.454
+  ],
+  "max": [
+   0.147,
+   0.169,
+   1.74
+  ],
+  "anchors": {},
+  "set": "homespun_armour",
+  "painted_later": [],
+  "concept": "",
+  "glb_bytes": 28104
+ },
+ "homespun_legs_female": {
+  "id": "homespun_legs_female",
+  "name": "Homespun Robe Skirt",
+  "category": "legs",
+  "family": "steel",
+  "tris": 7340,
+  "budget": 9000,
+  "gpu_verts": 6180,
+  "zones": 2,
+  "draw_calls": 1,
+  "open_edges": 0,
+  "sliver_tris": 0,
+  "size": [
+   0.571,
+   0.451,
+   0.95
+  ],
+  "min": [
+   -0.285,
+   -0.179,
+   0.154
+  ],
+  "max": [
+   0.286,
+   0.272,
+   1.105
+  ],
+  "anchors": {},
+  "set": "homespun_armour",
+  "painted_later": [],
+  "concept": "",
+  "glb_bytes": 403416
+ },
+ "homespun_legs_male": {
+  "id": "homespun_legs_male",
+  "name": "Homespun Robe Skirt",
+  "category": "legs",
+  "family": "steel",
+  "tris": 7567,
+  "budget": 9000,
+  "gpu_verts": 6407,
+  "zones": 2,
+  "draw_calls": 1,
+  "open_edges": 0,
+  "sliver_tris": 0,
+  "size": [
+   0.583,
+   0.473,
+   0.902
+  ],
+  "min": [
+   -0.291,
+   -0.19,
+   0.155
+  ],
+  "max": [
+   0.293,
+   0.284,
+   1.057
+  ],
+  "anchors": {},
+  "set": "homespun_armour",
+  "painted_later": [],
+  "concept": "",
+  "glb_bytes": 417784
+ },
+ "homespun_torso_female": {
+  "id": "homespun_torso_female",
+  "name": "Homespun Tunic",
+  "category": "torso",
+  "family": "steel",
+  "tris": 4076,
+  "budget": 9000,
+  "gpu_verts": 3006,
+  "zones": 1,
+  "draw_calls": 1,
+  "open_edges": 0,
+  "sliver_tris": 0,
+  "size": [
+   0.71,
+   0.309,
+   0.525
+  ],
+  "min": [
+   -0.355,
+   -0.152,
+   0.947
+  ],
+  "max": [
+   0.355,
+   0.158,
+   1.472
+  ],
+  "anchors": {},
+  "set": "homespun_armour",
+  "painted_later": [],
+  "concept": "",
+  "glb_bytes": 205856
+ },
+ "homespun_torso_male": {
+  "id": "homespun_torso_male",
+  "name": "Homespun Tunic",
+  "category": "torso",
+  "family": "steel",
+  "tris": 4058,
+  "budget": 9000,
+  "gpu_verts": 3027,
+  "zones": 1,
+  "draw_calls": 1,
+  "open_edges": 0,
+  "sliver_tris": 0,
+  "size": [
+   0.851,
+   0.373,
+   0.612
+  ],
+  "min": [
+   -0.426,
+   -0.161,
+   0.913
+  ],
+  "max": [
+   0.426,
+   0.212,
+   1.525
+  ],
+  "anchors": {},
+  "set": "homespun_armour",
+  "painted_later": [],
+  "concept": "",
+  "glb_bytes": 207160
  },
  "iron_feet_female": {
   "id": "iron_feet_female",

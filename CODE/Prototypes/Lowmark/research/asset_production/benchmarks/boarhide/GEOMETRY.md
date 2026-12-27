@@ -1,6 +1,6 @@
 # Boarhide: geometry
 
-27 December 2026. First version for review, untextured, both bodies. Not in the game.
+27 December 2026. Second version, after review round 1, untextured, both bodies. Not in the game.
 
 Brief: `../briefs/ranged/01_BOARHIDE.md`. Build: `boarhide.py`, with the cape weights and bristle tufts in `../tools/drape.py`. Pictures: `boarhide_geometry.jpg`.
 
@@ -10,16 +10,22 @@ A few thick slabs with a pale raw edge, joined by stitches as big as a hand, und
 ## Counts, male / female
 | Piece | Triangles | GPU vertices |
 |---|---|---|
-| head | 1,088 / 1,088 | 814 / 814 |
-| torso | 5,018 / 5,036 | 5,091 / 5,138 |
-| hands | 3,180 / 3,178 | 2,887 / 2,925 |
-| legs | 3,364 / 3,364 | 2,561 / 2,560 |
-| feet | 4,134 / 4,134 | 3,904 / 3,880 |
-| **Set** | 16,784 / 16,800 | 15,257 / 15,317 |
+| head | 1,204 / 1,204 | 958 / 958 |
+| torso | 4,710 / 4,728 | 5,268 / 5,275 |
+| hands | 3,196 / 3,194 | 3,060 / 3,100 |
+| legs | 3,364 / 3,364 | 2,565 / 2,564 |
+| feet | 4,246 / 4,246 | 4,644 / 4,638 |
+| **Set** | 16,720 / 16,736 | 16,495 / 16,535 |
+
+## Changed after round 1
+- Bristles: 70 narrow, ridged strands of uneven length on each side, in two rows over a base strip. The boot tops are a thick roll with two rows of the same strands.
+- Cape, hip slabs and cuffs have a flat, wide, uneven raw edge. Cape and hip slabs are thicker.
+- Man: the cape stands further out behind the arm and the sleeve is slimmer under it, so the cape lies over the sleeve.
+- Clasp: a round leather disc with a cross. Forearm cuffs: flat, flared bands.
+- Hood: the seam runs down to the edge above the forehead and carries a cross. The trousers are wider and fold over the boots.
 
 ## Changes from the brief
-- The bristles are 9 tufts on each side with four teeth each, 18 in all.
-- 16 stitches instead of 12: the hip slabs carry one in front and one behind.
+- 18 stitches instead of 12, about as many as on the sheet.
 - The trousers are plain cloth, but the boots, cuffs and everything over the trousers are this set's own.
 
 ## Movement test

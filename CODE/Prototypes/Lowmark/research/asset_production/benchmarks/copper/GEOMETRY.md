@@ -1,6 +1,6 @@
 # Copper: geometry
 
-27 December 2026. First version for review, untextured, both bodies. Not in the game.
+27 December 2026. Second version, after review round 1, untextured, both bodies. Not in the game.
 
 Brief: `../briefs/plate/01_COPPER.md`. Build: `copper.py`, with the round helpers in `../tools/dish.py`. Pictures: `copper_geometry.jpg`.
 
@@ -10,16 +10,22 @@ A few plump, hammered domes tied over a leather jerkin. Every outline bulges, no
 ## Counts, male / female
 | Piece | Triangles | GPU vertices |
 |---|---|---|
-| head | 1,374 / 1,374 | 1,102 / 1,114 |
-| torso | 5,250 / 5,244 | 4,268 / 4,302 |
-| hands | 2,548 / 2,546 | 2,317 / 2,346 |
-| legs | 4,552 / 4,552 | 4,156 / 4,154 |
+| head | 1,514 / 1,514 | 1,188 / 1,196 |
+| torso | 5,862 / 5,856 | 3,991 / 4,005 |
+| hands | 2,948 / 2,946 | 2,284 / 2,315 |
+| legs | 5,912 / 5,912 | 4,313 / 4,311 |
 | feet | 1,830 / 1,830 | 1,514 / 1,492 |
-| **Set** | 15,554 / 15,546 | 13,357 / 13,408 |
+| **Set** | 18,066 / 18,058 | 13,290 / 13,319 |
+
+## Changed after round 1
+- Shoulder caps: one egg-shaped dome cut by a single smooth edge with a full roll, over two separate rolled rings.
+- Helmet: the dome and brim come down at the back, the brim slopes, the face guard narrows to the chin, and the dark leather now follows the head and neck.
+- Full round rolls on caps, rings, petals, tail plate, forearms, shins and back plate.
+- The straps of the disc are gone, as on the sheet. The shin lacing sits in front.
 
 ## Movement test
 `lab_suite.mjs test`, 45 movements and poses on each body, 90 results.
-- Skin: 8 results at the neck. Four are 1 point of 2 to 3 mm. The other four are in casting: 7 points up to 13 mm on one body, 1 point of 14 mm on the other, both under the collar. No skin was seen there from behind at close range.
+- Skin: 6 results at the neck. Four are 1 point of 2 to 3 mm. The other two are in casting at 3.84 s, 7 points up to 13 mm under the collar; from behind at close range no skin shows there.
 - Shape change in plates: only the upper hip petals, in 26 results, because they follow the thigh and the hips together. They shorten to 0.86 in the run and to about 0.76 in the crouch and high step.
 
 Looked at on both bodies: standing, walk, run, bow, overhead, casting, block, chop, one- and two-handed swing, kneel, crouch, head down.
