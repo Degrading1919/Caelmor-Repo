@@ -121,13 +121,13 @@ def plates(s):
         for xc, hh in ((-.0215, .150), (0, .215), (.0215, .150)): q = flute(x - xc * k, z - zc, hh * k, .0068); ln = np.maximum(ln, q * fr_ * ~on); vv = vv - .11 * gauss(np.abs(x - xc * k) - .0050, .0020) * (np.abs(z - zc) < hh * k / 2.1)
         yield p, [(None, (v, pal, r, m), []), (apron, (vv, c[1], c[2], c[3]), []), marks(p, ln * apron), (apron & on, cream(p, .03), [])]
         for i in (2, 3, 4):
-            p = whole(i, lo=.78); a, h = hang(p, C, top, top - .5, .35, i); h = h + drape(p, C, top, .95, i); v, pal, r, m = light(p, a * .19, p.P[:, 2], i, -.05); x = p.P[:, 0]; lay = [(None, (v + h, pal, r, m), [])]
+            p = whole(i, lo=.78); a, h = hang(p, C, top, top - .5, .35, i); h = h + drape(p, C, top, .95, i); v, pal, r, m = light(p, a * .19, p.P[:, 2], i, -.09); x = p.P[:, 0]; lay = [(None, (v + h, pal, r, m), [])]
             under = .13 * step(.075, .012, near(p.P, s.P[(s.C >= 5) & (s.C <= 8)], 30)); h = h - under; lay = [(None, (v + h, pal, r, m), [])]      # the layers above keep it in their shade
             if i == 4: l_ = step(.0036, .0024, np.abs(x)); lay = [(None, (v + h - .13 * gauss(np.abs(x) - .0050, .0022), pal, r, m), []), marks(p, l_)]
             yield p, lay
         for i in range(5, 11):
             p = whole(i, lo=.84); up = .84 + .14 * step(top - .26, top - .12, p.P[:, 2]); p.ao, p.al = np.maximum(p.ao, up), np.maximum(p.al, up); on = pale[p.i]; inn = rad(p) < -.25; D = near(p.P, s.P[(s.C == i) & pale & (((s.P[:, 0] - C[0]) * s.N[:, 0] + (s.P[:, 1] - C[1]) * s.N[:, 1]) > 0)], 10); a, h = hang(p, C, top, top - (.55 if i < 7 else .40 if i < 9 else .16), {5: .4, 6: .4, 7: .35, 8: .35, 9: .3, 10: .3}[i], i); h = h + drape(p, C, top, 1. if i < 9 else .6, 20 + (i + 1) // 2)
-            v, pal, r, m = light(p, a * .19, p.P[:, 2], i, {5: 0, 6: 0, 7: .02, 8: .02, 9: .0, 10: .0}[i]); h = h - (.11 * step(.075, .012, near(p.P, s.P[(s.C == 7) | (s.C == 8)], 30)) if i < 7 else 0.); v = v + h - .12 * gauss(D - .001, .0035) - .05 * gauss(D - .004, .010); lv = cream(p, -.05, .3); q = (lv[0] + h * .6 + .05 * streaks(p, a * .19, p.P[:, 2], i + 9), LINING, lv[2], lv[3])
+            v, pal, r, m = light(p, a * .19, p.P[:, 2], i, {5: -.055, 6: -.055, 7: .02, 8: .02, 9: .0, 10: .0}[i]); h = h - (.15 * step(.105, .012, near(p.P, s.P[(s.C == 7) | (s.C == 8)], 30)) if i < 7 else 0.); v = v + h - .12 * gauss(D - .001, .0035) - .05 * gauss(D - .004, .010); lv = cream(p, -.05, .3); q = (lv[0] + h * .6 + .05 * streaks(p, a * .19, p.P[:, 2], i + 9), LINING, lv[2], lv[3])
             yield p, [(None, (v, pal, r, m), []), (on & ~inn, cream(p), []), (on & inn, q, []), (~on & inn, (v - .12, INSIDE, r, m), [])]
         for i in (11, 12):
             p = whole(i, lo=.74); th = np.arctan2(p.P[:, 0], -p.P[:, 1]); z = p.P[:, 2]; t = (z - z.min()) / np.ptp(z); q = noise(P3(th * 1.1, (t + .22 * np.sin(th + i)) / .30, i), 95); c = stiff(p, th * .15, z, full(p, 1.), 6, -.04); yield p, [(None, (c[0] + .10 * q - .07 * step(.3, .8, -q), c[1], c[2], c[3]), [])]
