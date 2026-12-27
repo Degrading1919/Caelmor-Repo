@@ -3,6 +3,16 @@
 Experimental, 26 December 2026. Covers section 8 of `benchmarks/BRIEF.md`, the speed half of section 5 and the
 matched views of section 9. Nothing here touches the live game. Fitting limits are in `BENCHMARK_LIMITS.md`.
 
+## Ashsteel, untextured, cc8d215 (December 27)
+
+First full movement test, both bodies, bare skin marked, no cast shadow. **Held for one fault in the run.** Crossings 19 man, 66 woman, the lowest of the untextured sets so far. Skin 1 point at the head on the man, none on the woman.
+
+- **Run, from the front, .1, .2, .5 and .6 s, both bodies (weighting or geometry):** the raised thigh comes out through the front strip beside the middle plate, up to just below the belt. Ordinary play and easy to see. The crossing count does not show it; the pictures do.
+- **Clean:** walk from the front, the tower shoulders beside the head in casting at 1.2 and 2.4 s, the bow, the chop from both sides, the back in casting at 4.4 s, arms overhead.
+- **Casting .8 s, man:** a small dark triangle beside the armhole, where two layers cross.
+- **Run .5 s, from behind:** a small dark nick on the rear middle plate, both bodies, and the edge of the strip beside it steps.
+- **Kneel (stress pose):** the thigh stands bare between the strips, the same fault as in the run.
+
 ## Mirewrought, untextured, a2f796e (December 27)
 
 First full movement test, both bodies, bare skin marked, no cast shadow. **Passes, with the faults below.** Crossings 218 man, 216 woman. Skin at most 4 points on the man (neck, casting at 2.7 s) and 1 on the woman; looked at from three sides at that moment, none is visible.
