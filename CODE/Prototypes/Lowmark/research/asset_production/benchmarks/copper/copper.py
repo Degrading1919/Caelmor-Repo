@@ -4,7 +4,7 @@ import armour as A, wear
 from wear import Worn, shirt, trousers
 from plates import *
 from hide import shoe, cord, beneath
-from plate import Hull, Limb, under, plate, curve, line, soft, clamp, mix, gore
+from plate import close_crown, Hull, Limb, under, plate, curve, line, soft, clamp, mix, gore
 from slab import normal, slat, along, slim, nape
 from dish import spot, round_, dish, Dome, Cap, rolled, cross
 COP = ('#4e2519', '#8f4a2c', '#b8653a', '#eaa878'); HIDE = ('#20130c', '#3f2517', '#5c3a26', '#80563a'); CLOTH = ('#1b1613', '#322a24', '#4a4038', '#6b5e52'); RAW = ('#4a2c18', '#7d4d2a', '#a86f3f', '#cf9a62')
@@ -121,7 +121,7 @@ def feet(b):
 def head(b):
     it = new(b, 'Helmet', 'head'); M = Head(b, .013); HD = {'Head': 1}; f = (1., .96)[b.k]; rx, ry, cy = M.rx, M.ry, M.cy; br, chin, top = Z(b, 1.648, 1.600), Z(b, 1.488, 1.438), Z(b, 1.752, 1.708); fr = lambda x, y, h: Vector((x, cy - y, h)); ex, ey = rx + .012, ry + .014; dip = lambda t: -.036 * f * (.5 - .5 * math.cos(t)) + .004
     dome = lambda a, h, o=0.: (lambda t, p: Vector(((ex + o) * math.cos(p) ** .86 * math.sin(t), cy - (ey + o) * math.cos(p) ** .86 * math.cos(t), mix(br + dip(t), top, math.sin(p)) + o * math.sin(p))))(math.radians(a), h * math.pi / 2)
-    plate(it, dome, 0, 180, .96, 0, cols=SP(9), rows=(.12, .28, .46, .64, .82), off=0., rim='', edges='', bind=HD, center=True, name='skull', smooth=70); it.stud(dome(0, .95).lerp(dome(180, .95), .5) + U * -.003, U, .013, .015, 10, 'metal', HD, False); it.stud(dome(0, .42, .001), (0, -1, .5), .0085, .006, 8, 'metal', HD, False)
+    plate(it, dome, 0, 180, .96, 0, cols=SP(9), rows=(.12, .28, .46, .64, .82), off=0., rim='', edges='', bind=HD, center=True, name='skull', smooth=70); close_crown(it, 'skull', dome(0, .96).lerp(dome(180, .96), .5), .018); it.stud(dome(0, .95).lerp(dome(180, .95), .5) + U * -.003, U, .013, .015, 10, 'metal', HD, False); it.stud(dome(0, .42, .001), (0, -1, .5), .0085, .006, 8, 'metal', HD, False)
     # the brim: a thick roll all the way round, a little uneven
     n = 26; E = lambda i, o, z=0.: (lambda t: Vector(((ex + o) * math.sin(t), cy - (ey + o) * math.cos(t), br + dip(t) + z + .0025 * math.sin(2 * t + 1))))(math.tau * i / n); ring = [(-.004, .018), (.012, .013), (.026, .003), (.033, -.004), (.036, -.014), (.029, -.024), (.018, -.022), (.004, -.012), (-.008, -.008)]; m = len(ring); v = [E(i, *q) for i in range(n) for q in ring]
     it.put(v, [[i * m + j, i * m + j + 1, (i + 1) % n * m + j + 1, (i + 1) % n * m + j] for i in range(n) for j in range(m - 1)], 'metal', HD, lambda p: (lambda r: p - Vector((0, cy, br)) - r * (ex + .012))(Vector((p.x, p.y - cy, 0)).normalized()), False, tone=[(.02, .02, .10, .16, .06, -.05, -.2, -.3)[j] for i in range(n) for j in range(m - 1)], closed=False, name='brim', smooth=60)
@@ -148,6 +148,6 @@ def drape(it, b, H, br, chin, f):
         z_ = max(z, z0 + .02); r = [skin(a + da, z_ + dz) for a in (a, -a) for da in (-16, -8, 0, 8, 16) for dz in (-.016, 0, .016)]; r = min(max(r) + .0065, .125); r = max(r, .06) + .007 * soft((abs(a) - 80) / 40) * (1 - soft((z - chin - .030) / .03)); d = Vector((math.sin(math.radians(a)), -math.cos(math.radians(a)), 0)); p = Vector((0, cy, z)) + d * (r + o); k = soft((z - z0 - .015 - .022 * b.k) / .03); q = N(a, z, o + .012 * b.k * soft(1 - abs(a) / 45) * soft((z - chin + .025) / .02)).lerp(p, k)
         return q.lerp(H(a, z, o - .006), (1 - soft((a - 62) / 34)) * soft((z - chin + .004) / .04))
     up = lambda s: mix(chin + .040, br - .034 * f * soft((s - .3) / .6), soft((s - .22) / .12))
-    plate(it, S, 0, 180, up, curve((0, z0 - .030), (.32, z0 - .018), (.55, z0), (.75, z0 + .020), (1, z0 + .022)), cols=(.10, .20, .28, .36, .46, .58, .72, .86), rows=(.16, .32, .48, .64, .82), off=0., rim='', bevel='b', edges='b', th=.005, lip=.012, bind=lambda v: (lambda w: {'Head': w, 'Neck': 1 - w} if w > 0 else {'Neck': 1})(clamp((v.z - chin + .01) / .04)), center=True, name='drape', smooth=66, **LE)
+    plate(it, S, 0, 180, up, curve((0, z0 - .030), (.32, z0 - .018), (.55, z0), (.75, z0 + Z(b, .020, .006)), (1, z0 + Z(b, .022, .000))), cols=(.10, .20, .28, .36, .46, .58, .72, .86), rows=(.16, .32, .48, .64, .82), off=lambda s, t: -.007 * b.k * soft((t - .70) / .25) * soft((s - .62) / .2), rim='', bevel='b', edges='b', th=.005, lip=.012, bind=lambda v: (lambda w: {'Head': w, 'Neck': 1 - w} if w > 0 else {'Neck': 1})(clamp((v.z - chin + .01) / .04)), center=True, name='drape', smooth=66, **LE)
 
 A.SETS['copper'] = dict(torso=torso, hands=hands, legs=legs, feet=feet, head=head)

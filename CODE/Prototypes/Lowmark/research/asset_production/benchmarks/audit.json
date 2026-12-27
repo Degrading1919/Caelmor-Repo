@@ -1786,9 +1786,9 @@
   "name": "Dawnmetal Dawn Helm",
   "category": "head",
   "family": "steel",
-  "tris": 1600,
+  "tris": 1750,
   "budget": 9000,
-  "gpu_verts": 1200,
+  "gpu_verts": 1291,
   "zones": 3,
   "draw_calls": 1,
   "open_edges": 0,
@@ -1796,7 +1796,7 @@
   "size": [
    0.219,
    0.279,
-   0.292
+   0.297
   ],
   "min": [
    -0.11,
@@ -1806,22 +1806,22 @@
   "max": [
    0.11,
    0.127,
-   1.688
+   1.693
   ],
   "anchors": {},
   "set": "dawnmetal_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 54660
+  "glb_bytes": 58840
  },
  "dawnmetal_head_male": {
   "id": "dawnmetal_head_male",
   "name": "Dawnmetal Dawn Helm",
   "category": "head",
   "family": "steel",
-  "tris": 1600,
+  "tris": 1750,
   "budget": 9000,
-  "gpu_verts": 1204,
+  "gpu_verts": 1295,
   "zones": 3,
   "draw_calls": 1,
   "open_edges": 0,
@@ -1829,7 +1829,7 @@
   "size": [
    0.197,
    0.276,
-   0.284
+   0.289
   ],
   "min": [
    -0.099,
@@ -1839,13 +1839,13 @@
   "max": [
    0.099,
    0.144,
-   1.73
+   1.735
   ],
   "anchors": {},
   "set": "dawnmetal_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 54796
+  "glb_bytes": 58976
  },
  "dawnmetal_legs_female": {
   "id": "dawnmetal_legs_female",
@@ -1854,7 +1854,7 @@
   "family": "steel",
   "tris": 4444,
   "budget": 9000,
-  "gpu_verts": 3384,
+  "gpu_verts": 3385,
   "zones": 2,
   "draw_calls": 1,
   "open_edges": 0,
@@ -1878,7 +1878,7 @@
   "set": "dawnmetal_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 229244
+  "glb_bytes": 229300
  },
  "dawnmetal_legs_male": {
   "id": "dawnmetal_legs_male",
@@ -1887,7 +1887,7 @@
   "family": "steel",
   "tris": 4444,
   "budget": 9000,
-  "gpu_verts": 3371,
+  "gpu_verts": 3372,
   "zones": 2,
   "draw_calls": 1,
   "open_edges": 0,
@@ -2639,6 +2639,336 @@
   "concept": "",
   "glb_bytes": 256360
  },
+ "emberhide_feet_female": {
+  "id": "emberhide_feet_female",
+  "name": "Ember-Hardened Shin Plates",
+  "category": "feet",
+  "family": "steel",
+  "tris": 3598,
+  "budget": 9000,
+  "gpu_verts": 3365,
+  "zones": 2,
+  "draw_calls": 1,
+  "open_edges": 0,
+  "sliver_tris": 0,
+  "size": [
+   0.557,
+   0.303,
+   0.442
+  ],
+  "min": [
+   -0.278,
+   -0.156,
+   -0.002
+  ],
+  "max": [
+   0.278,
+   0.147,
+   0.44
+  ],
+  "anchors": {},
+  "set": "emberhide_armour",
+  "painted_later": [],
+  "concept": "",
+  "glb_bytes": 223280
+ },
+ "emberhide_feet_male": {
+  "id": "emberhide_feet_male",
+  "name": "Ember-Hardened Shin Plates",
+  "category": "feet",
+  "family": "steel",
+  "tris": 3598,
+  "budget": 9000,
+  "gpu_verts": 3380,
+  "zones": 2,
+  "draw_calls": 1,
+  "open_edges": 0,
+  "sliver_tris": 2,
+  "size": [
+   0.558,
+   0.314,
+   0.427
+  ],
+  "min": [
+   -0.279,
+   -0.173,
+   -0.002
+  ],
+  "max": [
+   0.279,
+   0.14,
+   0.425
+  ],
+  "anchors": {},
+  "set": "emberhide_armour",
+  "painted_later": [],
+  "concept": "",
+  "glb_bytes": 224244
+ },
+ "emberhide_hands_female": {
+  "id": "emberhide_hands_female",
+  "name": "Ember-Hardened Wedge Bracers",
+  "category": "hands",
+  "family": "steel",
+  "tris": 2594,
+  "budget": 9000,
+  "gpu_verts": 3011,
+  "zones": 2,
+  "draw_calls": 1,
+  "open_edges": 0,
+  "sliver_tris": 0,
+  "size": [
+   0.793,
+   0.214,
+   0.45
+  ],
+  "min": [
+   -0.398,
+   -0.1,
+   0.745
+  ],
+  "max": [
+   0.395,
+   0.114,
+   1.194
+  ],
+  "anchors": {},
+  "set": "emberhide_armour",
+  "painted_later": [],
+  "concept": "",
+  "glb_bytes": 197320
+ },
+ "emberhide_hands_male": {
+  "id": "emberhide_hands_male",
+  "name": "Ember-Hardened Wedge Bracers",
+  "category": "hands",
+  "family": "steel",
+  "tris": 2596,
+  "budget": 9000,
+  "gpu_verts": 2947,
+  "zones": 2,
+  "draw_calls": 1,
+  "open_edges": 0,
+  "sliver_tris": 0,
+  "size": [
+   0.904,
+   0.213,
+   0.483
+  ],
+  "min": [
+   -0.452,
+   -0.096,
+   0.731
+  ],
+  "max": [
+   0.452,
+   0.117,
+   1.213
+  ],
+  "anchors": {},
+  "set": "emberhide_armour",
+  "painted_later": [],
+  "concept": "",
+  "glb_bytes": 194040
+ },
+ "emberhide_head_female": {
+  "id": "emberhide_head_female",
+  "name": "Ember-Hardened Hood",
+  "category": "head",
+  "family": "steel",
+  "tris": 836,
+  "budget": 9000,
+  "gpu_verts": 671,
+  "zones": 1,
+  "draw_calls": 1,
+  "open_edges": 0,
+  "sliver_tris": 0,
+  "size": [
+   0.292,
+   0.296,
+   0.291
+  ],
+  "min": [
+   -0.146,
+   -0.155,
+   1.402
+  ],
+  "max": [
+   0.146,
+   0.14,
+   1.693
+  ],
+  "anchors": {},
+  "set": "emberhide_armour",
+  "painted_later": [],
+  "concept": "",
+  "glb_bytes": 30772
+ },
+ "emberhide_head_male": {
+  "id": "emberhide_head_male",
+  "name": "Ember-Hardened Hood",
+  "category": "head",
+  "family": "steel",
+  "tris": 836,
+  "budget": 9000,
+  "gpu_verts": 657,
+  "zones": 1,
+  "draw_calls": 1,
+  "open_edges": 0,
+  "sliver_tris": 0,
+  "size": [
+   0.31,
+   0.301,
+   0.299
+  ],
+  "min": [
+   -0.155,
+   -0.136,
+   1.438
+  ],
+  "max": [
+   0.155,
+   0.165,
+   1.737
+  ],
+  "anchors": {},
+  "set": "emberhide_armour",
+  "painted_later": [],
+  "concept": "",
+  "glb_bytes": 30264
+ },
+ "emberhide_legs_female": {
+  "id": "emberhide_legs_female",
+  "name": "Ember-Hardened Curled Hip Plates",
+  "category": "legs",
+  "family": "steel",
+  "tris": 3424,
+  "budget": 9000,
+  "gpu_verts": 3393,
+  "zones": 2,
+  "draw_calls": 1,
+  "open_edges": 0,
+  "sliver_tris": 0,
+  "size": [
+   0.465,
+   0.329,
+   0.967
+  ],
+  "min": [
+   -0.233,
+   -0.147,
+   0.154
+  ],
+  "max": [
+   0.233,
+   0.183,
+   1.121
+  ],
+  "anchors": {},
+  "set": "emberhide_armour",
+  "painted_later": [],
+  "concept": "",
+  "glb_bytes": 223636
+ },
+ "emberhide_legs_male": {
+  "id": "emberhide_legs_male",
+  "name": "Ember-Hardened Curled Hip Plates",
+  "category": "legs",
+  "family": "steel",
+  "tris": 3424,
+  "budget": 9000,
+  "gpu_verts": 3394,
+  "zones": 2,
+  "draw_calls": 1,
+  "open_edges": 0,
+  "sliver_tris": 0,
+  "size": [
+   0.469,
+   0.355,
+   0.922
+  ],
+  "min": [
+   -0.234,
+   -0.164,
+   0.156
+  ],
+  "max": [
+   0.234,
+   0.191,
+   1.077
+  ],
+  "anchors": {},
+  "set": "emberhide_armour",
+  "painted_later": [],
+  "concept": "",
+  "glb_bytes": 223932
+ },
+ "emberhide_torso_female": {
+  "id": "emberhide_torso_female",
+  "name": "Ember-Hardened Pinned Plates",
+  "category": "torso",
+  "family": "steel",
+  "tris": 5094,
+  "budget": 9000,
+  "gpu_verts": 4351,
+  "zones": 2,
+  "draw_calls": 1,
+  "open_edges": 0,
+  "sliver_tris": 0,
+  "size": [
+   0.71,
+   0.353,
+   0.525
+  ],
+  "min": [
+   -0.355,
+   -0.174,
+   0.947
+  ],
+  "max": [
+   0.355,
+   0.179,
+   1.472
+  ],
+  "anchors": {},
+  "set": "emberhide_armour",
+  "painted_later": [],
+  "concept": "",
+  "glb_bytes": 287420
+ },
+ "emberhide_torso_male": {
+  "id": "emberhide_torso_male",
+  "name": "Ember-Hardened Pinned Plates",
+  "category": "torso",
+  "family": "steel",
+  "tris": 5076,
+  "budget": 9000,
+  "gpu_verts": 4278,
+  "zones": 2,
+  "draw_calls": 1,
+  "open_edges": 0,
+  "sliver_tris": 0,
+  "size": [
+   0.851,
+   0.418,
+   0.612
+  ],
+  "min": [
+   -0.426,
+   -0.177,
+   0.913
+  ],
+  "max": [
+   0.426,
+   0.241,
+   1.525
+  ],
+  "anchors": {},
+  "set": "emberhide_armour",
+  "painted_later": [],
+  "concept": "",
+  "glb_bytes": 283404
+ },
  "fellstag_feet_female": {
   "id": "fellstag_feet_female",
   "name": "Fell Stag Runner Boots",
@@ -2776,9 +3106,9 @@
   "name": "Fell Stag Hood",
   "category": "head",
   "family": "steel",
-  "tris": 1238,
+  "tris": 1186,
   "budget": 9000,
-  "gpu_verts": 769,
+  "gpu_verts": 734,
   "zones": 1,
   "draw_calls": 1,
   "open_edges": 0,
@@ -2786,7 +3116,7 @@
   "size": [
    0.266,
    0.322,
-   0.306
+   0.303
   ],
   "min": [
    -0.133,
@@ -2796,22 +3126,22 @@
   "max": [
    0.133,
    0.138,
-   1.702
+   1.699
   ],
   "anchors": {},
   "set": "fellstag_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 36708
+  "glb_bytes": 35136
  },
  "fellstag_head_male": {
   "id": "fellstag_head_male",
   "name": "Fell Stag Hood",
   "category": "head",
   "family": "steel",
-  "tris": 1238,
+  "tris": 1186,
   "budget": 9000,
-  "gpu_verts": 769,
+  "gpu_verts": 734,
   "zones": 1,
   "draw_calls": 1,
   "open_edges": 0,
@@ -2819,7 +3149,7 @@
   "size": [
    0.28,
    0.329,
-   0.31
+   0.307
   ],
   "min": [
    -0.14,
@@ -2829,13 +3159,13 @@
   "max": [
    0.14,
    0.165,
-   1.758
+   1.755
   ],
   "anchors": {},
   "set": "fellstag_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 36700
+  "glb_bytes": 35128
  },
  "fellstag_legs_female": {
   "id": "fellstag_legs_female",
@@ -2910,7 +3240,7 @@
   "family": "steel",
   "tris": 6238,
   "budget": 9000,
-  "gpu_verts": 4668,
+  "gpu_verts": 4672,
   "zones": 2,
   "draw_calls": 1,
   "open_edges": 0,
@@ -2934,7 +3264,7 @@
   "set": "fellstag_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 311912
+  "glb_bytes": 312136
  },
  "fellstag_torso_male": {
   "id": "fellstag_torso_male",
@@ -2943,7 +3273,7 @@
   "family": "steel",
   "tris": 6228,
   "budget": 9000,
-  "gpu_verts": 4674,
+  "gpu_verts": 4675,
   "zones": 2,
   "draw_calls": 1,
   "open_edges": 0,
@@ -2967,7 +3297,7 @@
   "set": "fellstag_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 312420
+  "glb_bytes": 312476
  },
  "goatleather_feet_female": {
   "id": "goatleather_feet_female",
@@ -3106,9 +3436,9 @@
   "name": "Goat Leather Hood",
   "category": "head",
   "family": "steel",
-  "tris": 2072,
+  "tris": 2096,
   "budget": 9000,
-  "gpu_verts": 2627,
+  "gpu_verts": 2649,
   "zones": 1,
   "draw_calls": 1,
   "open_edges": 0,
@@ -3132,16 +3462,16 @@
   "set": "goatleather_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 120320
+  "glb_bytes": 121220
  },
  "goatleather_head_male": {
   "id": "goatleather_head_male",
   "name": "Goat Leather Hood",
   "category": "head",
   "family": "steel",
-  "tris": 2088,
+  "tris": 2112,
   "budget": 9000,
-  "gpu_verts": 2650,
+  "gpu_verts": 2668,
   "zones": 1,
   "draw_calls": 1,
   "open_edges": 0,
@@ -3165,7 +3495,7 @@
   "set": "goatleather_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 120664
+  "glb_bytes": 121528
  },
  "goatleather_legs_female": {
   "id": "goatleather_legs_female",
@@ -6416,7 +6746,7 @@
   "size": [
    0.287,
    0.259,
-   0.291
+   0.289
   ],
   "min": [
    -0.143,
@@ -6426,13 +6756,13 @@
   "max": [
    0.144,
    0.126,
-   1.707
+   1.705
   ],
   "anchors": {},
   "set": "stillwaterserpent_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 30908
+  "glb_bytes": 30912
  },
  "stillwaterserpent_head_male": {
   "id": "stillwaterserpent_head_male",
@@ -6449,7 +6779,7 @@
   "size": [
    0.302,
    0.271,
-   0.295
+   0.293
   ],
   "min": [
    -0.151,
@@ -6459,7 +6789,7 @@
   "max": [
    0.151,
    0.155,
-   1.747
+   1.745
   ],
   "anchors": {},
   "set": "stillwaterserpent_armour",
@@ -6604,17 +6934,17 @@
   "name": "Tarnish Serpent Plated Boots",
   "category": "feet",
   "family": "steel",
-  "tris": 4366,
+  "tris": 4142,
   "budget": 9000,
-  "gpu_verts": 3515,
+  "gpu_verts": 3458,
   "zones": 1,
   "draw_calls": 1,
   "open_edges": 0,
   "sliver_tris": 0,
   "size": [
    0.557,
-   0.31,
-   0.474
+   0.298,
+   0.488
   ],
   "min": [
    -0.278,
@@ -6623,31 +6953,31 @@
   ],
   "max": [
    0.278,
-   0.154,
-   0.472
+   0.142,
+   0.486
   ],
   "anchors": {},
   "set": "tarnishserpent_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 236360
+  "glb_bytes": 231824
  },
  "tarnishserpent_feet_male": {
   "id": "tarnishserpent_feet_male",
   "name": "Tarnish Serpent Plated Boots",
   "category": "feet",
   "family": "steel",
-  "tris": 4366,
+  "tris": 4142,
   "budget": 9000,
-  "gpu_verts": 3522,
+  "gpu_verts": 3474,
   "zones": 1,
   "draw_calls": 1,
   "open_edges": 0,
   "sliver_tris": 2,
   "size": [
    0.558,
-   0.322,
-   0.464
+   0.307,
+   0.478
   ],
   "min": [
    -0.279,
@@ -6656,14 +6986,14 @@
   ],
   "max": [
    0.279,
-   0.149,
-   0.462
+   0.134,
+   0.476
   ],
   "anchors": {},
   "set": "tarnishserpent_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 236932
+  "glb_bytes": 232900
  },
  "tarnishserpent_hands_female": {
   "id": "tarnishserpent_hands_female",
@@ -6672,15 +7002,15 @@
   "family": "steel",
   "tris": 2986,
   "budget": 9000,
-  "gpu_verts": 2465,
+  "gpu_verts": 2460,
   "zones": 1,
   "draw_calls": 1,
   "open_edges": 0,
   "sliver_tris": 0,
   "size": [
    0.793,
-   0.217,
-   0.417
+   0.219,
+   0.418
   ],
   "min": [
    -0.398,
@@ -6689,14 +7019,14 @@
   ],
   "max": [
    0.395,
-   0.117,
-   1.162
+   0.119,
+   1.163
   ],
   "anchors": {},
   "set": "tarnishserpent_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 169448
+  "glb_bytes": 169224
  },
  "tarnishserpent_hands_male": {
   "id": "tarnishserpent_hands_male",
@@ -6705,7 +7035,7 @@
   "family": "steel",
   "tris": 2988,
   "budget": 9000,
-  "gpu_verts": 2429,
+  "gpu_verts": 2427,
   "zones": 1,
   "draw_calls": 1,
   "open_edges": 0,
@@ -6713,7 +7043,7 @@
   "size": [
    0.89,
    0.22,
-   0.448
+   0.449
   ],
   "min": [
    -0.445,
@@ -6723,79 +7053,79 @@
   "max": [
    0.445,
    0.123,
-   1.179
+   1.18
   ],
   "anchors": {},
   "set": "tarnishserpent_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 167784
+  "glb_bytes": 167672
  },
  "tarnishserpent_head_female": {
   "id": "tarnishserpent_head_female",
   "name": "Tarnish Serpent Hood",
   "category": "head",
   "family": "steel",
-  "tris": 1592,
+  "tris": 1648,
   "budget": 9000,
-  "gpu_verts": 1006,
+  "gpu_verts": 1036,
   "zones": 1,
   "draw_calls": 1,
   "open_edges": 0,
   "sliver_tris": 0,
   "size": [
-   0.286,
-   0.308,
-   0.292
+   0.295,
+   0.343,
+   0.297
   ],
   "min": [
-   -0.143,
-   -0.157,
+   -0.148,
+   -0.185,
    1.401
   ],
   "max": [
-   0.143,
-   0.152,
-   1.693
+   0.148,
+   0.158,
+   1.698
   ],
   "anchors": {},
   "set": "tarnishserpent_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 47392
+  "glb_bytes": 48844
  },
  "tarnishserpent_head_male": {
   "id": "tarnishserpent_head_male",
   "name": "Tarnish Serpent Hood",
   "category": "head",
   "family": "steel",
-  "tris": 1592,
+  "tris": 1648,
   "budget": 9000,
-  "gpu_verts": 1007,
+  "gpu_verts": 1044,
   "zones": 1,
   "draw_calls": 1,
   "open_edges": 0,
   "sliver_tris": 0,
   "size": [
-   0.304,
-   0.314,
-   0.302
+   0.313,
+   0.349,
+   0.307
   ],
   "min": [
-   -0.152,
-   -0.137,
+   -0.156,
+   -0.166,
    1.443
   ],
   "max": [
-   0.152,
-   0.177,
-   1.745
+   0.156,
+   0.183,
+   1.75
   ],
   "anchors": {},
   "set": "tarnishserpent_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 47420
+  "glb_bytes": 49088
  },
  "tarnishserpent_legs_female": {
   "id": "tarnishserpent_legs_female",
@@ -6804,7 +7134,7 @@
   "family": "steel",
   "tris": 4904,
   "budget": 9000,
-  "gpu_verts": 3294,
+  "gpu_verts": 3310,
   "zones": 2,
   "draw_calls": 1,
   "open_edges": 0,
@@ -6816,7 +7146,7 @@
   ],
   "min": [
    -0.241,
-   -0.153,
+   -0.152,
    0.154
   ],
   "max": [
@@ -6828,7 +7158,7 @@
   "set": "tarnishserpent_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 227040
+  "glb_bytes": 227936
  },
  "tarnishserpent_legs_male": {
   "id": "tarnishserpent_legs_male",
@@ -6837,13 +7167,13 @@
   "family": "steel",
   "tris": 4904,
   "budget": 9000,
-  "gpu_verts": 3299,
+  "gpu_verts": 3307,
   "zones": 2,
   "draw_calls": 1,
   "open_edges": 0,
   "sliver_tris": 0,
   "size": [
-   0.486,
+   0.485,
    0.367,
    0.919
   ],
@@ -6861,28 +7191,28 @@
   "set": "tarnishserpent_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 227556
+  "glb_bytes": 228004
  },
  "tarnishserpent_torso_female": {
   "id": "tarnishserpent_torso_female",
   "name": "Tarnish Serpent Belly Plates",
   "category": "torso",
   "family": "steel",
-  "tris": 6436,
+  "tris": 6194,
   "budget": 9000,
-  "gpu_verts": 5184,
-  "zones": 1,
+  "gpu_verts": 4892,
+  "zones": 2,
   "draw_calls": 1,
   "open_edges": 0,
   "sliver_tris": 0,
   "size": [
    0.71,
-   0.308,
+   0.307,
    0.529
   ],
   "min": [
    -0.355,
-   -0.156,
+   -0.154,
    0.947
   ],
   "max": [
@@ -6894,28 +7224,28 @@
   "set": "tarnishserpent_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 342020
+  "glb_bytes": 324216
  },
  "tarnishserpent_torso_male": {
   "id": "tarnishserpent_torso_male",
   "name": "Tarnish Serpent Belly Plates",
   "category": "torso",
   "family": "steel",
-  "tris": 6418,
+  "tris": 6176,
   "budget": 9000,
-  "gpu_verts": 4935,
-  "zones": 1,
+  "gpu_verts": 4776,
+  "zones": 2,
   "draw_calls": 1,
   "open_edges": 0,
   "sliver_tris": 0,
   "size": [
    0.851,
-   0.368,
+   0.366,
    0.612
   ],
   "min": [
    -0.426,
-   -0.158,
+   -0.156,
    0.913
   ],
   "max": [
@@ -6927,6 +7257,6 @@
   "set": "tarnishserpent_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 328204
+  "glb_bytes": 317848
  }
 }

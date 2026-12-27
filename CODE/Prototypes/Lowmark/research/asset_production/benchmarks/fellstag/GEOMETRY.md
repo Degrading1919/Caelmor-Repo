@@ -10,12 +10,12 @@ A long split coat whose lower edge falls from the front strips to a corner at th
 ## Counts, male / female
 | Piece | Triangles | GPU vertices |
 |---|---|---|
-| head | 1,238 / 1,238 | 769 / 769 |
-| torso | 6,228 / 6,238 | 4,674 / 4,668 |
+| head | 1,186 / 1,186 | 734 / 734 |
+| torso | 6,228 / 6,238 | 4,675 / 4,672 |
 | hands | 2,604 / 2,602 | 2,335 / 2,385 |
 | legs | 4,568 / 4,568 | 3,356 / 3,359 |
 | feet | 4,362 / 4,362 | 3,557 / 3,534 |
-| **Set** | 19,000 / 19,008 | 14,691 / 14,715 |
+| **Set** | 18,948 / 18,956 | 14,657 / 14,684 |
 
 ## How it is built
 - Every hide edge is a thin pale cut edge (`CUT`), 6 mm wide and barely raised, as its own color.

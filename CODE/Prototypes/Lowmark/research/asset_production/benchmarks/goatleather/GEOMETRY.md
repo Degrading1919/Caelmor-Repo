@@ -10,12 +10,12 @@ Thick rolls of fleece at every opening, large soft quilted diamonds, and horn to
 ## Counts, male / female
 | Piece | Triangles | GPU vertices |
 |---|---|---|
-| head | 2,088 / 2,072 | 2,650 / 2,627 |
+| head | 2,112 / 2,096 | 2,668 / 2,649 |
 | torso | 7,444 / 7,074 | 8,951 / 8,464 |
 | hands | 3,308 / 3,306 | 3,010 / 3,078 |
 | legs | 4,912 / 5,040 | 5,306 / 5,530 |
 | feet | 4,558 / 4,630 | 4,114 / 4,223 |
-| **Set** | 22,310 / 22,122 | 24,031 / 23,922 |
+| **Set** | 22,334 / 22,146 | 24,049 / 23,944 |
 
 The set is about 2,000 triangles over the provisional 20,000: the round cushions and the fuller collar need them. The GPU count is higher than in other sets, because color changes along every seam and between tufts of fleece.
 

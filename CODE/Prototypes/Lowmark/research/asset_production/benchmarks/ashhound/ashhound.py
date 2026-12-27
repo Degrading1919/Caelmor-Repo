@@ -3,7 +3,7 @@
 import armour as A, wear
 from wear import Worn, shirt, trousers
 from plates import *
-from plate import Hull, Limb, under, plate, curve, line, soft, clamp, mix
+from plate import close_crown, Hull, Limb, under, plate, curve, line, soft, clamp, mix
 from hide import Norm, Cape, beneath, tube, fold, cord, strap, shoe, seam
 from slab import slat, normal
 from drape import cape_bind, ride
@@ -162,6 +162,7 @@ def head(b):
     r = [(h, w * f, a * f, c * f, q) for h, w, a, c, q in r]; S = Norm(Hull(r, lambda x, y, h: Vector((x, cy - y, h))), lambda p: Vector((0, cy, min(p.z - .001, z(1.60)))), dh=.004); ap = z(1.675); bo = z(1.462)
     op = curve((bo, 54), (z(1.480), 62), (z(1.505), 68), (z(1.55), 63), (z(1.60), 52), (z(1.64), 37), (z(1.660), 20), (ap, 0)); A0 = lambda h: op(h) if h < ap else 0.; hh = lambda t: mix(pt, bo, t); T = tuple((pt - z(q)) / (pt - bo) for q in (1.722, 1.702, 1.6751, 1.659, 1.64, 1.61, 1.58, 1.545, 1.505, 1.480))
     plate(it, S, 180, lambda t: A0(hh(t)), pt, lambda s: mix(z(1.478), bo, soft((s - .30) / .5)), cols=(.12, .25, .38, .52, .66, .80, .91), rows=T, off=.004, relief=lambda s, t: .005 * math.exp(-((s - .30) / .12) ** 2) * soft((t - .5) / .3), keep=True, rim='', edges='b', th=.008, lip=.012, bind=HD, center=True, role='wrap', ramp=HOOD, smooth=66, name='hood')
+    close_crown(it, 'hood', Vector((0, cy, pt + .003)), .017)
     # raised seam where the two slabs meet, over the crown and down behind
     zs = [z(1.700), z(1.716), z(1.728)]; Pm = [S(0, z(1.6765), .006), S(0, z(1.688), .004)] + [S(0, h, .004) for h in zs] + [Vector((0, cy, pt + .004))] + [S(180, h, .004) for h in zs[::-1] + [z(1.68), z(1.64), z(1.60), z(1.56), z(1.52), z(1.485)]]; c = Vector((0, cy, z(1.60))); from slab import slat; slat(it, Pm, [(p - c).normalized() for p in Pm], .0055, .0055, HD, 'crown_seam', role='wrap', ramp=HOOD, both=False, smooth=60)
     hs = [bo, z(1.470), z(1.482), z(1.505), z(1.53), z(1.56), z(1.595), z(1.625), z(1.648), z(1.664), z(1.6749)]; P = [S(A0(h), h, .003) for h in hs]; P[-1].x = 0; Q = P + [Vector((-p.x, p.y, p.z)) for p in P[-2::-1]]; cord(it, Q, .0072 * f, HOOD, HD, 'hood_rim', n=7, up=lambda p: p - Vector((0, cy, p.z)))

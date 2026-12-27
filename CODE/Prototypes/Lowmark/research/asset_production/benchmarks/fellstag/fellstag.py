@@ -3,7 +3,7 @@
 import armour as A, wear
 from wear import Worn, shirt, trousers
 from plates import *
-from plate import Hull, Limb, under, plate, curve, line, soft, clamp, mix, gore
+from plate import close_crown, Hull, Limb, under, plate, curve, line, soft, clamp, mix, gore
 from hide import Norm, Cape, beneath, tube, fold, cord, strap, shoe, seam
 from slab import slat, normal
 from drape import cape_bind, cape_sleeve
@@ -63,7 +63,7 @@ def torso(b):
     def half(a1, o, name, S, s_):
         an = lambda s: 4 + (a1(1) - 4) * s; c0 = 80 / (a1(1) - 4); T = line(*[(i / 48, low(an(i / 48))) for i in range(49)] + [(c0, low(84))])
         rel = lambda s, t: .014 * f * soft((t - .22) / .3) * (math.exp(-((an(s) - mix(26, 80, t)) / 10) ** 2) + .7 * math.exp(-((an(s) - mix(8, 52, t)) / 8) ** 2) + math.exp(-((an(s) - mix(156, 94, t)) / 12) ** 2) + .8 * math.exp(-((an(s) - mix(176, 126, t)) / 10) ** 2))
-        plate(it, S, lambda t: 4 - 6 * (1 - soft((t - .38) / .25)), a1, .03, T, cols=tuple(sorted([c0 * k for k in (.12, .28, .45, .62, .78, .90, .96, 1.)] + [mix(c0, 1, k) for k in (.04, .10, .2, .33, .47, .61, .75, .89)])), rows=(.2, .4, .6, .8), off=lambda s, t: o + .003 * t, relief=rel, keep=True, rim='br', edges='br', th=.007, lip=.02, bind=cb, both=False, name=name, smooth=58, back=('wrap', dict(ramp=LINE)), **CUT)
+        plate(it, S, lambda t: 4 - 6 * (1 - soft((t - .74) / .16)), a1, .03, T, cols=tuple(sorted([c0 * k for k in (.12, .28, .45, .62, .78, .90, .96, 1.)] + [mix(c0, 1, k) for k in (.04, .10, .2, .33, .47, .61, .75, .89)])), rows=(.2, .4, .6, .8), off=lambda s, t: o + .003 * t, relief=rel, keep=True, rim='br', edges='br', th=.007, lip=.02, bind=cb, both=False, name=name, smooth=58, back=('wrap', dict(ramp=LINE)), **CUT)
     M = lambda a, h, o=0.: (lambda p: Vector((-p.x, p.y, p.z)))(CN(a, h, o)); half(lambda t: 186, .005, 'cape_r', M, -1); half(lambda t: mix(158, 216, soft(t)), .022, 'cape_l', CN, 1)
     scarf(it, b, f, CN, cb, vb)
     # slim dark sleeve; over its top a smaller second layer of hide that ends in a point
@@ -163,7 +163,7 @@ def head(b):
     r = [(h, w * f, a * f, c * f, q) for h, w, a, c, q in r]; S = Norm(Hull(r, lambda x, y, h: Vector((x, cy - y, h))), lambda p: Vector((0, cy, min(p.z - .001, z(1.60)))), dh=.004); ap = z(1.680); bo = z(1.455)
     op = curve((bo, 60), (z(1.480), 66), (z(1.510), 68), (z(1.55), 62), (z(1.60), 48), (z(1.64), 31), (z(1.662), 17), (ap, 0)); A0 = lambda h: op(h) if h < ap else 0.; hh = lambda t: mix(pt, bo, t); T = tuple((pt - z(q)) / (pt - bo) for q in (1.720, 1.702, 1.6801, 1.664, 1.64, 1.61, 1.58, 1.545, 1.510, 1.480))
     plate(it, S, 180, lambda t: A0(hh(t)), pt, lambda s: mix(z(1.450), bo, soft((s - .30) / .5)), cols=(.12, .25, .38, .52, .66, .80, .91), rows=T, off=.004, relief=lambda s, t: .005 * math.exp(-(s / .07) ** 1.3) * soft(t / .15), keep=True, rim='', edges='b', th=.008, lip=.012, bind=HD, center=True, role='wrap', ramp=HIDE, smooth=60, name='hood')
-    cord(it, [Vector((0, cy, pt + q)) for q in (-.014, -.006, .002, .006)], lambda t: .0125 * curve((0, 1), (.4, .85), (.75, .55), (1, .15))(t), HIDE, HD, 'hood_seam', n=7, up=lambda p: (0, 1, 0))
+    close_crown(it, 'hood', Vector((0, cy, pt + .003)), .014)
     cord(it, [S(180, h, .004) for h in (z(1.722), z(1.702), z(1.675), z(1.64), z(1.60), z(1.55), z(1.51), z(1.474))], .0034, HIDE, HD, 'hood_seam', n=5, up=lambda p: p - Vector((0, cy, z(1.60))), tone=.12)
     cord(it, [S(a, mix(z(1.450), bo, soft(((180 - a) / 120 - .30) / .5)) + .003, .005) for a in [60 + 240 * i / 24 for i in range(25)]], .0042, EDGE, HD, 'hood_edge', n=5, up=lambda p: p - Vector((0, cy, p.z)))
     hs = [bo, z(1.466), z(1.482), z(1.510), z(1.535), z(1.565), z(1.60), z(1.63), z(1.652), z(1.668), z(1.6799)]; P = [S(A0(h), h, .003) for h in hs]; P[-1].x = 0; Q = P + [Vector((-p.x, p.y, p.z)) for p in P[-2::-1]]; cord(it, Q, .0060 * f, EDGE, HD, 'hood_rim', n=7, up=lambda p: p - Vector((0, cy, p.z)))

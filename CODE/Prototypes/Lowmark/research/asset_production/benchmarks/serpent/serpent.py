@@ -2,7 +2,7 @@
 import armour as A, wear
 from wear import Worn, shirt, trousers
 from plates import *
-from plate import Hull, Limb, under, plate, curve, line, soft, clamp, mix
+from plate import close_crown, Hull, Limb, under, plate, curve, line, soft, clamp, mix
 from hide import beneath, Norm, Cape, leaf, scale, tube, fold, cord, strip, strap, land, shoe
 HIDE = ('#13282b', '#1e4346', '#2c5f60', '#4b8580'); DEEP = ('#0f2023', '#183639', '#234c4e', '#3b6c69'); PALE = ('#5c6a54', '#8c9d80', '#b9c9a8', '#dde7cd'); BELLY = ('#4d5b47', '#728268', '#97a885', '#b9c9a8')
 LIT = ('#2c5f60', '#4b8580', '#6b9f96', '#94bdb2'); CLOTH = ('#101314', '#1b2021', '#282f2e', '#414a47'); BROWN = ('#1c120c', '#38251a', '#553a28', '#80593d'); REED = ('#46321a', '#76582f', '#a3824c', '#ccb07a'); SILVER = ('#4a5358', '#7f8b90', '#aeb9bc', '#e0e6e6'); GLASS = ('#2f5a4a', '#5d927a', '#93c3a5', '#d3eeda')
@@ -224,6 +224,7 @@ def head(b):
     q = dict(bind=HD, both=False, role='wrap', smooth=66, name='hood', rows=tuple(T))
     plate(it, S, lambda t: ed(hh(t)) - 26, lambda t: 360 - A0(hh(t)), pt, bo, cols=cs, off=.004, rim='', edges='b', th=.006, lip=0, ramp=HIDE, **q)
     plate(it, S, lambda t: A0(hh(t)), lambda t: ed(hh(t)), pt, bo, cols=cs, off=lambda s, t: .004 + .011 * soft((s - .30) / .7) * soft(t / .08), rim='r', rw=.0065, rise=.0022, edges='br', th=.007, lip=.02, taper=lambda u: .5 + .7 * math.sin(math.pi * clamp(u)), **pale(), **q)
+    close_crown(it, 'hood', Vector((0, cy, pt + .003)), .022, .009, k=.06)
     # rolled pale rim along the opening
     hs = [bo, z(1.470), z(1.482), z(1.505), z(1.53), z(1.56), z(1.595), z(1.625), z(1.648), z(1.665), z(1.6769)]; P = [S(A0(h), h, .002) for h in hs]; P[-1].x = 0; Q = P + [Vector((-p.x, p.y, p.z)) for p in P[-2::-1]]; cord(it, Q, lambda t: .0088 * f * (.75 + .5 * abs(math.sin(math.tau * t)) ** 1.), PALE, HD, 'hood_rim', n=7, up=lambda p: p - Vector((0, cy, p.z)))
     # dark lining: from the rim back to the hairline, closing in at the temples, and down behind the jaw

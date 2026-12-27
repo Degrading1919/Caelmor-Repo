@@ -3,7 +3,7 @@ import armour as A, wear
 from wear import Worn, shirt, trousers
 from plates import *
 from hide import shoe, cord
-from plate import Hull, Sweep, Limb, crease, under, gore, plate, curve, line, ridge, soft, clamp
+from plate import close_crown, Hull, Sweep, Limb, crease, under, gore, plate, curve, line, ridge, soft, clamp
 STEEL = ('#3a3f47', '#6d747e', '#929ca5', '#cdd4da'); NAVY = ('#161d29', '#232d3c', '#2f3a4a', '#4c5a70'); MAIL = ('#17181b', '#26282c', '#383b40', '#565a61'); CH = {'Spine2': 1}
 new = lambda b, n, slot: Worn(b, 'x', 'Steel ' + n, slot, 'steel', 9000, metal=STEEL)
 Z = lambda b, m, f: (m, f)[b.k]
@@ -210,6 +210,7 @@ def head(b):
     S = Hull([(z, w * rx, a * rf, c * rb, k) for z, w, a, c, k in r], fr); S.keel = lambda a, h: (.015 * max(0, 1 - abs(a) / 13) + .014 * max(0, 1 - abs(180 - a) / 12)) * clamp((ap - h) / .05)
     bz = curve((0, eye + .010), (55, eye + .030), (80, eye + .034), (100, eye + .010), (180, eye - .020)); A2 = lambda s: 180 * s; J = b.J; C = (.045, .10, .18, .28, .38, .49, .60, .71, .82, .915, .962)
     plate(it, S, 0, 180, ap, lambda s: bz(180 * s), cols=C, rows=(.07, .125, .16, .22, .32, .46, .64, .82), off=.002, rim='', edges='', bind=HD, center=True, name='skull', smooth=30)
+    close_crown(it, 'skull', Vector((0, cy, ap)), .0045, k=.12)
     plate(it, S, 0, 82, lambda s: bz(82 * s) + (.024 - .012 * s) * f, lambda s: bz(82 * s) - .002, cols=(.10, .28, .5, .75), rows=(), off=.0085, rim='', bevel='tbr', edges='tbr', lip=.008, bind=HD, center=True, name='brow', smooth=28)
     slit = lambda s: bz(82 * s) - .022 * f + .004 * s; plate(it, S, 0, 78, lambda s: bz(78 * s) + .006, lambda s: slit(s) - .045, cols=(.3, .65), rows=(.4,), off=-.0045, rim='', edges='', bind=HD, center=True, name='slit', role='dark', ramp=('#060607', '#0b0c0e', '#121317', '#1b1d22'), smooth=50)
     VS = Hull([(z, w * rx * (.80 if z < chin + .01 else .90 if z < chin + .04 else 1), a * rf, c * rb, k) for z, w, a, c, k in r], fr)

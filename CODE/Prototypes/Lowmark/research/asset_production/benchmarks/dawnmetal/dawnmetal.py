@@ -3,6 +3,7 @@
 import armour as A, wear
 from wear import Worn, shirt, trousers
 from plates import *
+from hide import cord
 from hide import shoe
 from fur import local
 from plate import Hull, Sweep, Limb, under, gore, plate, curve, line, soft, clamp, mix, seat
@@ -95,12 +96,12 @@ def legs(b):
     BT = lambda v: (lambda w: {'Spine': w, 'Hips': 1 - w} if 0 < w < 1 else {'Spine': 1} if w else HP)(1 - soft((v.y + .03) / .12)); fw = lambda v: soft((-v.y - .01) / .07); mid = lambda k_: lambda v: (lambda w, x: {'LeftUpLeg': w * x, 'RightUpLeg': w * (1 - x), 'Hips': 1 - w} if w > 0 else HP)(mix(k_, 1., fw(v)) * soft((bb - mix(.02, -.01, fw(v)) - v.z) / mix(.22, .14, fw(v))), clamp(.5 + v.x / mix(.16, .12, fw(v)))); B = mid(.86)
     plate(it, H, 0, 180, belt, bb, cols=SP(10), rows=(.5,), off=lambda s, t: .017 + .003 * math.sin(math.pi * t), bevel='tb', edges='tb', bind=BT, center=True, role='wrap', ramp=IVORY, name='waist_band', **{**E, 'th': .007, 'bw': .008})
     sink = lambda t, d=.024, e=.40: -d * (1 - soft(t / e))
+    BO = lambda v: (lambda w, x: {'LeftUpLeg': w * x, 'RightUpLeg': w * (1 - x), 'Hips': 1 - w} if w > 0 else HP)(.97 * soft((bb + .01 - v.z) / .13), clamp(.5 + v.x / .23))      # the oval turns as one piece: the two thighs share it broadly
     # a strip of mail closes the top of the gap; it ends hidden under the front plate, because the trousers below are dark already
-    plate(it, H, -30, 30, bb - .01, lambda s: z(.805), cols=SP(9), rows=SP(7), off=lambda s, t: -.022 + .004 * t, rim='', bevel='b', edges='b', bind=B, both=False, role='wrap', ramp=MAIL, name='mail', lip=.012, smooth=66)
+    plate(it, H, -30, 30, bb - .01, lambda s: z(.805), cols=SP(9), rows=SP(7), off=lambda s, t: -.028 + .004 * t, rim='', bevel='b', edges='b', bind=BO, both=False, role='wrap', ramp=MAIL, name='mail', lip=.012, smooth=66)
     # behind, one smooth tail plate beneath the hip plates
     plate(it, H, 126, 234, bb - .03, lambda s: z(.680) + .070 * abs(2 * s - 1) ** 2.2, cols=SP(12), rows=(.2, .4, .6, .8), off=lambda s, t: -.004 + sink(t) + .004 * t, bevel='blr', edges='blr', bind=B, both=False, name='tail', lip=.03, **E)
     # one long leaf on each hip. Its front edge falls in a single curve; behind, the two meet at the spine line
-    BO = lambda v: (lambda w, x: {'LeftUpLeg': w * x, 'RightUpLeg': w * (1 - x), 'Hips': 1 - w} if w > 0 else HP)(.97 * soft((bb + .01 - v.z) / .13), clamp(.5 + v.x / .23))      # the oval turns as one piece: the two thighs share it broadly
     def BL(v):      # under the oval the leaf moves with it, lower down and at the sides with its own thigh
         q = soft((.105 - abs(v.x)) / .05) * soft((v.z - z(.735)) / .10) * soft((-v.y - .03) / .04); m = {}
         for w, k_ in ((B(v), 1 - q), (BO(v), q)):
@@ -112,10 +113,11 @@ def legs(b):
     ov = lambda s: z(.772) + .170 * (1 - math.sqrt(max(0., 1 - abs(2 * s - 1) ** 2.2))); so = lambda s, t: .025 + sink(t, .018, .16) + .004 * t; plate(it, H, -31, 31, bb + .010, ov, cols=(.05, .13, .24, .37, .5, .63, .76, .87, .95), rows=(.2, .4, .6, .8), off=so, bevel='blr', edges='blr', bind=BO, both=False, name='front_oval', lip=.03, **E)
     zt = bb - .004; ray(it, lambda a, h, o=0.: H(a, h, o + so(.5, clamp((bb + .010 - h) / (bb + .010 - z(.772))))), [(0, zt), (0, z(.93)), (0, z(.85)), (0, z(.778))], BO, n=10, both=False, ends=(1., .7))
     ray(it, lambda a, h, o=0.: H(a, h, o + .009 + sink(clamp((bb + .010 - h) / (bb + .010 - z(.850))), .013, .22)), [(180, zt), (180, z(.95)), (180, z(.90)), (180, z(.854))], B, n=10, both=False)
+    BF = lambda v: BL(v) if v.y < 0 else B(v) if v.z < Z(b, .89, .93) else HP      # in front the trousers move with the plates over them
     knees(it, b, f)
     for p in it.parts:
         if p['name'] == 'trousers': p.setdefault('over', {}).update({i: HP for i, v in enumerate(p['v']) if v.y > .045 and v.z > Z(b, .86, .885)})
-    it.clear(A.covers(b, 'legs'), only=('trousers',)); under(it, 'trousers', H, Z(b, .80, .82), 1.2, lambda a, z: False, share=.80, wide=1.5); under(it, 'trousers', H, bb - .004, 1.2, lambda a, z: False, share=.74, wide=1.5, bind=HP); under(it, 'trousers', H, Z(b, .89, .93), bb - .004, lambda a, z: False, share=.72, wide=1.5, bind=HP); seat(it, H, Z(b, .770, .795), bb - .004, B, share=.66); it.shin.tuck(it, 'trousers', .030, .60, .012); it.kneecap.tuck(it, 'trousers', -.09, .10, .015); return it
+    it.clear(A.covers(b, 'legs'), only=('trousers',)); under(it, 'trousers', H, Z(b, .80, .82), 1.2, lambda a, z: False, share=.76, wide=1.5, bind=BF); under(it, 'trousers', H, bb - .004, 1.2, lambda a, z: False, share=.74, wide=1.5, bind=HP); under(it, 'trousers', H, Z(b, .89, .93), bb - .004, lambda a, z: False, share=.68, wide=1.5, bind=BF); seat(it, H, Z(b, .770, .795), bb - .004, B, share=.66); it.shin.tuck(it, 'trousers', .030, .60, .012); it.kneecap.tuck(it, 'trousers', -.09, .10, .015); return it
 
 def knees(it, b, f):
     J, hip, ank = b.J['LeftLeg'], b.J['LeftUpLeg'], b.J['LeftFoot']; up = (J - hip).normalized(); dn = (ank - J).normalized(); FR, O = (0, -1, 0), (1, 0, 0); hz = lambda z: J.z - z; L = (ank - J).length; an = lambda a: (a + 180) % 360 - 180
@@ -160,6 +162,7 @@ def head(b):
     ct = lambda s: br(.56 * s) - .0150 * f - .004 * f * math.sin(math.pi * clamp(s / .62)); cb = lambda s: chin - .012 * f + .046 * f * soft((s - .1) / .9) ** 1.2
     plate(it, H, lambda t: mix(4.4, 2.6, t), 108, ct, cb, cols=(.07, .16, .27, .40, .54, .70, .86), rows=(.2, .45, .72), off=lambda s, t: .0020 + .002 * t - .009 * soft((s - .74) / .20), bevel='tbl', edges='tblr', bind=HD, name='cheek', lip=.012, **{**E, 'th': .006})
     ln = lambda k_: lambda a, h, o=0.: H(a, h, o + so(k_, clamp((ap - h) / (ap - lo(k_))))); ray(it, ln(0.), [(0, br(0) + .004), (0, eye + .045), (0, mix(eye, ap, .62)), (0, mix(eye, ap, .86)), (0, ap - .004)], HD, n=16, both=False, ends=(.7, 1.)); ray(it, ln(1.), [(180, ap - .004), (180, mix(eye, ap, .86)), (180, mix(eye, ap, .55)), (180, eye), (180, mix(eye, nb, .6)), (180, nb - .004)], HD, n=20, both=False)
+    cord(it, [ln(0.)(0, ap - d, -.0012) for d in (.017, .011, .0065, .003, .001)] + [Vector((0, cy, ap + .0006))] + [ln(1.)(180, ap - d, -.0012) for d in (.001, .003, .0065, .011, .017)], .0042, RAY, HD, 'ray', n=7, up=lambda p: (1, 0, 0))      # closes the crown
     aventail(it, b, H, chin, f); return it
 
 def aventail(it, b, H, chin, f):

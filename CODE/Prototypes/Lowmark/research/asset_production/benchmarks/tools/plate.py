@@ -141,6 +141,15 @@ def crease(w=12, k=.008, at=0.):
     """Keel for a hull or limb: a sharp center ridge k high that fades over w degrees."""
     return lambda a, h: k * max(0., 1 - abs((a - at + 180) % 360 - 180) / w)
 
+def close_crown(it, name, c, r, dz=.012, k=.02, ridge=False):
+    """Draw the small open ring where a skull or hood plate ends at the top together over the point c, so nothing shows through. Only points move; faces, their order and any texture layout stay. ridge: the two sides meet along a line instead of in a point."""
+    n = 0
+    for p in it.parts:
+        if p['name'] != name: continue
+        for i, v in enumerate(p['v']):
+            if math.hypot(v.x - c.x, v.y - c.y) < r and abs(v.z - c.z) < dz: p['v'][i] = Vector((v.x * k, v.y, v.z)) if ridge else c + (v - c) * k; n += 1
+    print('crown', name, n); assert n
+
 def under(it, name, H, z0, z1, gone, share=.94, bind=None, wide=1.22, reach=None):
     """Take a cloth layer in behind a plate hull between two heights, and drop the faces that `gone(angle, height)` says are never seen."""
     for p in [p for p in it.parts if p['name'] == name]:
