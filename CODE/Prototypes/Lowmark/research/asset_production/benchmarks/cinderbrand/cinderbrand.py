@@ -51,7 +51,7 @@ def torso(b):
     # waist: one scooped band with a point in front, so chest and waist close like two jaws
     wt = Z(b, 1.108, 1.136); pt = Z(b, .982, 1.014); BT = lambda v: (lambda w: {'Spine': w, 'Hips': 1 - w} if 0 < w < 1 else {'Spine': 1} if w else HP)(1 - soft((v.y + .03) / .12)); WH = Hull([(z, w_, q, r, 2.3) for z, w_, q, r in (Z(b, ((.96, .170, .140, .154), (1.02, .149, .133, .124), (1.06, .140, .128, .113), (1.12, .146, .131, .122)), ((1.00, .150, .121, .130), (1.05, .129, .117, .097), (1.09, .117, .112, .082), (1.15, .122, .118, .090))))]); WH.keel = H.keel
     plate(it, WH, 0, 180, lambda s: wt - .006, lambda s: jaw(clamp(s / .5), pt, wt - .070 * f, .012 * f), cols=(.05, .11, .19, .28, .38, .5, .62, .75, .88), rows=(.3, .62), off=lambda s, t: -.004 + .012 * soft(t / .6), bevel='b', edges='b', bind=BT, center=True, name='waist', lip=.016, th=.007, **PL)
-    for z in (Z(b, 1.142, 1.164), Z(b, 1.196, 1.206)):      # two clamps a side hold front and back together
+    for z in (Z(b, 1.136, 1.160), Z(b, 1.176, 1.190)):      # two clamps a side hold front and back together
         P, N = along(H, 73, 107, z, z, 6, .0060); slat(it, P, N, .0115, .0065, WB if z < Z(b, 1.17, 1.18) else WB, 'clamp', bev=.003)
         for a in (77, 103): n = normal(H, a, z); it.stud(H(a, z) + n * .0125, n, .0060, .0040, 7, 'metal', WB, True, ramp=BRAND)
     brand(it, H, 0, Z(b, 1.325, 1.290), .031 * f, CH, .0100, both=False)
@@ -71,7 +71,7 @@ def collar(it, b, H, f, top):
         q, n = along(N, a, a + 17, mz(a), mz(a), 3, .0010); slat(it, q, n, .0185 * f, .0085, CH, 'hinge', bev=.003); m = normal(N, a + 11, mz(a)); it.stud(N(a + 11, mz(a)) + m * .0095, m, .0058, .0038, 7, 'metal', CH, True, ramp=BRAND)
     c = N(0, mz(0), .0085); cord(it, [c + U * z for z in (-.036 * f, -.034 * f, .034 * f, .036 * f)], lambda u: .0085 * f, None, CH, 'pin', n=8, role='metal')
     # behind: a staple, and a ring that lies on the yoke
-    c = N(180, mz(180), .004); cord(it, [c + X * (.0150 * f * math.cos(q)) + Y_ * (.024 * math.sin(q)) - U * .004 for q in [math.pi * i / 6 for i in range(7)]], .0068, None, CH, 'staple', n=6, role='metal')
+    c = N(180, mz(180), .004); cord(it, [c + X * (.0165 * f * math.cos(q)) + Y_ * (.027 * math.sin(q)) - U * .004 for q in [math.pi * i / 6 for i in range(7)]], .0080, None, CH, 'staple', n=6, role='metal')
     rz = Z(b, 1.352, 1.342) + .027 * f; hi = c - U * .004 + Y_ * .017; R = .0300 * f; rz = hi.z - R; ring = [Vector((R * math.sin(q), 0, rz + R * math.cos(q))) for q in [math.tau * i / 16 for i in range(16)]]
     for p in ring: s_ = soft((p.z - rz - .010) / .03); p.y = max(H(180, p.z, .0270).y, mix(hi.y, H(180, p.z, .0270).y, 1 - s_))
     cord(it, ring, .0088 * f, None, CH, 'ring', n=8, loop=True, role='metal', up=lambda p: Y_)
@@ -146,7 +146,8 @@ def knees(it, b, f):
     plate(it, G, line((0, -66), (.55, -58), (1, -72)), line((0, 66), (.55, 58), (1, 72)), hs(Z(b, .538, .550)), lambda s: jaw(u_(s), pt, sd, 0) - .020 * math.sin(math.pi * u_(s)), cols=SC, rows=(.35, .68), off=lambda s, t: .0085 + .012 * t ** 1.5, bevel='lrb', edges='lrb', bind=KN, name='shield', lip=.02, **PL)
     top = lambda s: hz(mix(kt, ks, u_(s) ** 1.25)); w_ = .76; hkp = lambda s: soft(1 - abs(u_(s) - w_) / .30)
     bot = lambda s: hz(line((0, kb), (.20, kb + .012), (.40, kb + .018), (.56, kb + .004), (w_, hk), (.90, kb - .002), (1, kb + .024))(u_(s))); KC = tuple(sorted([.5] + [.5 + g * q / 2 for q in (.12, .28, .44, .58, .67, w_, .84, .92) for g in (-1, 1)]))
-    plate(it, K, line((0, -72), (.5, -100), (1, -104)), line((0, 72), (.5, 100), (1, 104)), top, bot, cols=KC, rows=(.22, .48, .74, .90), off=lambda s, t: .012 + .019 * math.sin(math.pi * clamp(t * .8 + .1)) + .012 * hkp(s) * soft((t - .45) / .3) - .010 * hkp(s) * soft((t - .82) / .18), bevel='tblr', edges='tblr', bind=TH, name='knee', lip=.018, th=.0065, inside=True, **PL)
+    inn = lambda s: soft((.36 - s) / .26); bot0 = bot; bot = lambda s: mix(bot0(s), hz(line((0, kb + .024), (.14, kb + .002), (.26, kb - .004), (.44, kb + .017), (.5, kb))(clamp(s))), soft((.47 - s) / .05))      # the inner side is flat with a short hook, so the caps pass each other
+    plate(it, K, line((0, -62), (.5, -78), (1, -80)), line((0, 72), (.5, 100), (1, 104)), top, bot, cols=KC, rows=(.22, .48, .74, .90), off=lambda s, t: .012 + .019 * math.sin(math.pi * clamp(t * .8 + .1)) + .012 * hkp(s) * soft((t - .45) / .3) - .010 * hkp(s) * soft((t - .82) / .18) - .021 * inn(s), bevel='tblr', edges='tblr', bind=TH, name='knee', lip=.018, th=.0065, inside=True, **PL)
     plate(it, K, 84, 276, hz(ks - .002), hz(ks - .030), cols=SP(6), rows=(), off=.006, edges='tb', lip=.006, bind=TH, role='wrap', ramp=BOOT, name='strap', smooth=60, rim='')
     brand(it, G, 0, hs(Z(b, .232, .230)), .0215 * f, KN, .0085, dn=1)
 
