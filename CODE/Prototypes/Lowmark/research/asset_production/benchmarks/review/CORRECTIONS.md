@@ -1499,3 +1499,11 @@ Before painting, small:
 ![Echohewn and Serpent under the raised arm](raised_arm_painted.jpg)
 
 These two had not been checked for this yet. No hole and no skin on either body. The cloth does crumple there: on the man a few folded edges, on the woman loose dark points at the ribs, in both sets, faintly visible from further away as well. Worth the same treatment as Firstlight's sleeve, whose underside now goes with the arm. Not a reason to hold the two sets back.
+
+## Flaremoth and Firstlight after making room for the legs (b803464c)
+
+![The two robes after the change](robes_room.jpg)
+
+**Firstlight still passes.** The outline has hardly changed, and the ragged strip at the side fold in the walk is almost gone; a small rest is left near the woman's hem. In the run with a staff at 0.16 s, skin marked, I see only face and hands from four sides.
+
+**Flaremoth: movement is clean, one point on the outline.** No leg comes through any more in the walk, the run and the hit. But the skirt now swells over the thighs and draws in again toward the hem, on both bodies, clearest from the side and at 45 degrees. It reads as a filled sack, just where the sheet has thin cloth falling outward. Keep the new room, and carry it on downward: from the fullest point the front should fall straight or slightly outward to the hem, so 2 to 3 cm more at the lower front as well. If the hem then meets the shins less in the walk, that helps too.
