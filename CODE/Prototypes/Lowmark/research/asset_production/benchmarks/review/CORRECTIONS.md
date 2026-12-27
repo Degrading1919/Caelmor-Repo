@@ -1424,3 +1424,38 @@ Both bodies next to the sheet, untextured, standing and in 24 views in movement,
 5. **Left shoulder from behind in casting.** At 1.2 s dark pieces and holes break through the cape on both bodies, clearest on the woman.
 
 Small: a dark mark on the red strip on the man's chest, visible when standing; crowded points in chopping; the dark opening beside the ribbon in the kneel.
+
+## Memorywarden and Cinderweave, second look after changes (176e47ca)
+
+![Memorywarden and Cinderweave after the changes](memorywarden_4.jpg)
+
+**Both still pass.** The hands now hang free beside the skirt on both sides; before, most of the woman's right hand was inside it, which I had missed. Memorywarden's cape as one shell is an improvement: the two bands stay parallel at 0.8, 1.2 and 2.4 s of casting and in the run, and still read as two layers. The narrower sides make its skirt a little more bell-shaped, which suits it.
+
+## Flaremoth silk, round 2 (176e47ca)
+
+![Flaremoth silk, round 2](flaremoth_2.jpg)
+
+**Much lighter, and close to the sheet. One point left.** The cords are gone, the layers run in long slants to one point, the hood layer belongs to the hood, and the drop hangs on its strap and lies against the chest.
+
+1. **Sleeves.** Dark square holes open near the lower edge of the man's left sleeve, in the walk at 0.7 s, the run at 0.1 s and casting at 1.2 s, in plain view. From behind at 1.2 s, rows of dark spikes break through the left sleeve on both bodies, on the woman also along the edge of the cape. The layers cross each other there. One shell in steps, as for skirt and cape, should solve it.
+
+Small: a light hair-thin line on the side of the hood; the ragged strip in the kneel; chopping, as before. The edges are thicker than 2 mm but no longer look it.
+
+## Firstlight vestments, round 1 (176e47ca)
+
+Both bodies next to the sheet, untextured, standing and in 24 views in movement, with the head from above.
+
+![Firstlight vestments, round 1](firstlight_1.jpg)
+
+**The idea is there: one pale column, one line, nothing else, and no other set looks like it. But a set this plain lives from its few folds and a flawless surface, and both are still missing. Six points.**
+
+**What works:** the single yoke with its soft point, the smooth tall hood with the line over it, the pale shoes, the line's calm bend in walk and run, a closed crown, and no skin but face and hands in the marked views.
+
+1. **Folds.** Standing in the game, the front is a smooth tube with two hairlines. The sheet has a wide center panel standing clearly in front of one deep fold a side, and that is the whole design. Make the folds several centimeters deep, opening toward the hem, so that they cast a shadow at the game's distance.
+2. **Sleeves.** They are balls above the elbow over a lumpy forearm. The brief asks for slim at the top, widening slowly and fullest just before the gathering, at 0.96 / 0.99, then a smooth fitted lower sleeve with two faint folds.
+3. **Line across the back.** A light edge runs across at the waist on both bodies, standing and running. On the one set without a waist it draws exactly that. Body and skirt probably have separate normals or a tiny step there; join the vertices or copy the normals across.
+4. **Back panel in the run.** At 0.5 s a piece of the trousers comes through beside the line, on both bodies, and a dark slit opens at the right.
+5. **Under the raised arm.** In chopping a torn hole with loose pieces opens below the yoke, large on the man, smaller on the woman. The rough armhole at 1.2 s of casting has the same place and probably the same cause.
+6. **Raised thigh.** The fold in the run has a saw-toothed edge with loose bits. The other robes hide this in dark cloth; here everything is pale and it shows. Smooth the edge.
+
+Small: the two arms of the fork end beside the center line instead of joining it; the line breaks up into dots in places at the game's distance, so lift it slightly or leave its edges to the paint; a dark nick beside the front panel on the man's left thigh.
