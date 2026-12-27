@@ -7,7 +7,8 @@ from plate import close_crown, Hull, Limb, under, plate, curve, line, soft, clam
 from hide import Norm, Cape, beneath, tube, fold, cord, shoe, seam
 from drape import cape_bind, cape_sleeve, pressed
 from fur import buckle
-from robe import Robe, robe_bind, layer, behind
+from robe import Robe, robe_bind
+from shell import shell, outline, ring, tight
 from mathutils.bvhtree import BVHTree
 GREEN = ('#121a14', '#223024', '#344636', '#526852'); MOSS = ('#1a2519', '#304230', '#485e45', '#6b8064'); DEEP = ('#0c120e', '#18211a', '#243026', '#3a483a'); OCHRE = ('#2e2410', '#574620', '#7a6533', '#a08a52'); CLAY = ('#2c170d', '#573220', '#7f4d33', '#ab7655')
 BELT = ('#1c110b', '#38241a', '#543a2a', '#7a5a44'); IRON = ('#2a2c2e', '#54575a', '#85898c', '#c6cacc'); WRAP = ('#17140f', '#2b2621', '#423b34', '#625950'); SHOE = ('#1f130d', '#3a2619', '#573b2a', '#7b5a43'); SOLE = ('#130c08', '#241710', '#38261b', '#503a2c'); INK = ('#070a08', '#0d120e', '#151c17', '#212b23')
@@ -126,48 +127,40 @@ def on_bell(C, w, z0, z1):
     return f
 
 def legs(b):
-    """Stepped layers. All of them are cut from one bell (C) and move with the same weights, each about 1.2 cm further out than the one below, so that two neighbouring steps lie at least 2 cm apart at the hem."""
-    it = new(b, 'Skirts', 'legs'); trousers(it, low=-.002, ramp=DEEP); C = skirt(b); f = C.f; belt, bb = Z(b, 1.106, 1.150), Z(b, 1.020, 1.066); top = Z(b, 1.040, 1.088); y = Z(b, 0., .018)
-    bd = robe_bind(b, bb - .03, b.J['LeftUpLeg'].z - .20, front=Z(b, (-.015, .26), (-.035, .245)), back=Z(b, (-.01, .26), (-.02, .23)), low=(-.02, Z(b, .135, .125)), even=True, side=(.20, .16, .42)); out = lambda o, g=.002: (lambda z: g + (o - g) * soft((top - .02 - z) / .15))
-    PW = on_bell(C, bd, .05, top + .03); lay = lambda o: PW          # every layer takes the weights of the bell straight below it
-    lay0 = lambda o: (lambda p: bd(Vector((p.x, p.y, 0)) * (1 - o * soft((.01 - p.y) / .06) / max(.05, math.hypot(p.x, p.y))) + U * p.z))
-    def cloth(a0, a1, hem, o, g, ramp, name, n, both=True, rim='blr', rows=(.14, .30, .46, .62, .78, .90), hollow=.55):
-        """a0, a1: angle by share of the height; hem: height by share round."""
-        O0 = out(o, g); zl = min(hem(i / 20) for i in range(21)); O = lambda h: O0(h) + .017 * clamp((top - h) / (top - zl)) ** 3          # each step flares out toward its own hem
-        plate(it, lambda a, h, x=0.: C(a, h, O(h) + x), a0, a1, top, hem, cols=SP(n), rows=rows, off=0., bind=lay(o), name=name, lip=.024, inside=True, paired=True, in_tone=-.10, hollow=hollow, edges=rim, bevel=rim, smooth=66, th=.007, both=both, **hemmed(ramp, rim))
+    """Stepped layers, cut from one bell (C) and built as one shell (tools/shell.py): each place belongs to its topmost layer, so no layer can come through another over a raised knee. The front panels lie over the side layers all the way down."""
+    it = new(b, 'Skirts', 'legs'); C = skirt(b); f = C.f; belt, bb = Z(b, 1.106, 1.150), Z(b, 1.020, 1.066); top = Z(b, 1.040, 1.088); y = Z(b, 0., .018)
+    bd = robe_bind(b, bb - .03, b.J['LeftUpLeg'].z - .20, front=(0., Z(b, .14, .12)), back=(0., .20), low=(0., Z(b, .23, .19)), even=True, side=(.20, .16, .42)); out = lambda o, g=.002: (lambda z: g + (o - g) * soft((top - .02 - z) / .15))
+    PW = on_bell(C, bd, .05, top + .03); LAY = []
+    def cloth(a0, a1, hem, o, g, ramp, name, n, both=True):
+        """a0, a1: angle by share of the height; hem: height by share round. Each step flares out toward its own hem."""
+        O0 = out(o, g); zl = min(hem(i / 20) for i in range(21)); P = outline(a0, a1, top, hem, m=n)
+        for q in (P, [(-a, z) for a, z in P[::-1]])[:1 + both]: LAY.append(dict(name=name, path=q, off=lambda h: O0(h) + .017 * clamp((top - h) / (top - zl)) ** 3, ramp=ramp, rim=.032, rim_ramp=OCHRE, rise=.003, smooth=60))
     ex = lambda x0, x1, z1, back=False: (lambda t: C.at(mix(x0, x1, t) * f, mix(top, z1, t), back))
     # under-robe to just above the ground
-    U_ = out(-.034, -.010); L_ = out(.0, .001); U1, GP = behind(C, lambda u, h: 360 * u, U_, L_, top, push=.026, wide=(.24, .07))
-    plate(it, U1, 0, 1, .32, Z(b, .075, .078), cols=SP(48), rows=(.33, .66), bind=PW, role='wrap', rim='', bevel='b', edges='', ramp=DEEP, name='under_robe', smooth=68, th=.005, both=False)
+    LAY.append(dict(name='under_robe', path=ring(lambda a: Z(b, .075, .078), top), off=out(-.026, -.008), ramp=DEEP, smooth=68))
     zf_, zs_ = (.155, .335 + y, .530 + y), (.205, .420 + y, .665 + y)           # levels of the middle panels and of the side layers
     # sides: three layers, each cut away in a slant toward the front
     fr = lambda x1, z1: ex(.030, x1, z1); bk = lambda x1, z1: ex(.050, x1, z1, True)
     for i, (x0, x1, o, g, ramp, n) in enumerate(((.070, .085, .000, .000, GREEN, 11), (.075, .080, .021, .008, GREEN, 10), (.150, .135, .042, .016, MOSS, 8))):
-        z = zs_[i]; dz = (.030, .040, .060)[i]; cloth(fr(x0, z + dz), bk(x1, z + dz * .7), lambda s, z=z, dz=dz: z + dz * (abs(2 * s - 1) ** 2.2) - (.012 if i == 2 else 0) * math.sin(math.pi * s), o, g, ramp, 'side', n, rows=(.14, .30, .46, .62, .78, .90) if i < 2 else (.2, .42, .64, .84))
+        z = zs_[i]; dz = (.030, .040, .060)[i]; cloth(fr(x0, z + dz), bk(x1, z + dz * .7), lambda s, z=z, dz=dz: z + dz * (abs(2 * s - 1) ** 2.2) - (.012 if i == 2 else 0) * math.sin(math.pi * s), o, g, ramp, 'side', n)
     # middle panels in front, folded over each other: each one hangs a little to its own side and ends in a slant
-    for i, (xa, xb, sl, o, g, ramp) in enumerate(((-.115, .125, .010, .0165, .004, GREEN), (-.120, .090, .034, .0375, .012, MOSS), (-.070, .108, .040, .0585, .020, MOSS))):
-        z = zf_[i]; a0 = (lambda xa, z: lambda t: C.at(mix(-.040, xa, soft(t * 1.1)) * f, mix(top, z, t)) - 360)(xa, z); a1 = (lambda xb, z: lambda t: C.at(mix(.040, xb, soft(t * 1.1)) * f, mix(top, z, t)))(xb, z)
+    for i, (xa, xb, sl, o, g, ramp) in enumerate(((-.165, .175, .010, .0165, .004, GREEN), (-.165, .130, .034, .0375, .012, MOSS), (-.095, .135, .040, .0585, .020, MOSS))):
+        z = zf_[i]; a0 = (lambda xa, z: lambda t: C.at(mix(-.050, xa, soft(t * 1.1)) * f, mix(top, z, t)) - 360)(xa, z); a1 = (lambda xb, z: lambda t: C.at(mix(.050, xb, soft(t * 1.1)) * f, mix(top, z, t)))(xb, z)
         cloth(a0, a1, lambda s, z=z, sl=sl: z + sl * (s - .5), o, g, ramp, 'panel', 8, both=False)
     # and behind: three wide panels
     for i, (x1, o, g, ramp) in enumerate(((.135, .0165, .004, GREEN), (.118, .0375, .012, MOSS), (.100, .0585, .020, MOSS))):
         z = zf_[i] + (.0, .0, .010)[i]; e0 = ex(.045, x1, z, True); cloth(e0, (lambda e0: lambda t: 360 - e0(t))(e0), lambda s, z=z: z, o, g, ramp, 'panel_back', 8, both=False)
+    n_ = len(LAY); LAY[1:] = [l for l in LAY[1:] if l['name'] == 'side'] + [l for l in LAY[1:] if l['name'] != 'side']; shell(it, C, bd, top, LAY, inner=out(-.034, -.014), inner_ramp=GREEN)
     # the belt: two layers of leather, a plain square iron buckle
     def hp(p): u = .5 * soft((p.z - bb - .02) / .10); return {'Hips': 1 - u, 'Spine': u}
     zc = (belt + bb) / 2; hw = (belt - bb) / 2; sk = dict(role='wrap', ramp=BELT, rim='', center=True, bind=hp, bevel='tb', edges='tb', smooth=56); plate(it, C.H, 0, 180, belt, bb, cols=SP(10), rows=(.5,), off=.027, lip=.020, th=.008, name='belt', **sk)
     plate(it, C.H, 0, 180, zc + hw * .56, zc - hw * .56, cols=SP(10), rows=(), off=.035, lip=.006, th=.007, tone=.05, name='belt', **sk); buckle(it, C.H, 0, zc, hp(C.H(0, zc)), IRON, .040 * f, .040 * f, .0460, r=.0066, dn=-1, both=False)
     # two toggles hold the upper panel closed at the left
     for z in (.800 + y, .715 + y):
-        t = (top - z) / (top - zf_[2]); x = mix(.040, .108, soft(t * 1.1)) * f; O = out(.0585, .020)(z) + .017 * t ** 3; q = lambda dx, o, dz=0.: C(C.at(x + dx * f, z + dz), z + dz, O + .010 + o); w = lay(.06)(q(0, 0))
+        t = (top - z) / (top - zf_[2]); x = mix(.050, .135, soft(t * 1.1)) * f; O = out(.0585, .020)(z) + .017 * t ** 3; q = lambda dx, o, dz=0.: C(C.at(x + dx * f, z + dz), z + dz, O + .010 + o); w = PW(q(0, 0))
         cord(it, [q(dx, .012) for dx in (-.036, -.033, -.018, 0, .018, .033, .036)], lambda t: (.0042, .0080, .0092, .0098, .0092, .0080, .0042)[round(t * 6)] * f, CLAY, w, 'toggle', n=8, both=False); cord(it, [q(math.cos(c_) * .011, .012 + .010 * abs(math.sin(c_)) - .006, math.sin(c_) * .0115 * f) for c_ in [math.tau * i / 10 for i in range(10)]], .0030, BELT, w, 'toggle_loop', n=5, loop=True, both=False)
-    # trousers move with the cloth above the hem, so a raised knee cannot come through
-    it.clear(A.covers(b, 'legs'), only=('trousers',)); under(it, 'trousers', C.H, Z(b, .66, .66), 1.2, lambda a, z: False, share=(.68, .62)[b.k], wide=1.6)
-    def tb(v):
-        q = soft((v.z - .19) / .12); o = {}
-        for w, m_ in ((PW(v), q), (b.weights(v), 1 - q)):
-            for n_, x_ in w.items(): o[n_] = o.get(n_, 0) + x_ * m_
-        return o
-    for p in it.parts:
-        if p['name'] == 'trousers': p['bind'] = tb; keep = [i for i, q in enumerate(p['f']) if max(p['v'][i_].z for i_ in q) < bb]; p['tone'] = [p['tone'][i] for i in keep]; p['f'] = [p['f'][i] for i in keep]
+    # trousers: they follow the leg itself. Under the skirt they have its colors, so a raised thigh that presses against the cloth reads as cloth lying tight over the leg
+    tight(it, b, lambda n, r: trousers(it, low=-.002, ramp=r), ((DEEP, 0., .36), (GREEN, .36, .66), (MOSS, .66, bb)), A.covers(b, 'legs'))
     return it
 
 def feet(b):

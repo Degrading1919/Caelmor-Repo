@@ -1,6 +1,6 @@
 # Memorywarden wrap: geometry
 
-27 December 2026. Second version after review round 1, untextured, both bodies. Waiting for round 2. Not in the game.
+27 December 2026. Third version after review round 2, untextured, both bodies. Waiting for round 3. Not in the game.
 
 Brief: `../briefs/mage/05_MEMORYWARDEN_WRAP.md`. Build: `memorywarden.py`. Pictures: `memorywarden_geometry.jpg`.
 
@@ -13,9 +13,9 @@ A dark green mound of heavy cloth that goes down to the ground in steps, like te
 | head | 1,183 / 1,183 | 740 / 740 |
 | torso | 5,098 / 5,100 | 3,658 / 3,655 |
 | hands | 2,528 / 2,528 | 2,068 / 2,072 |
-| legs | 5,920 / 5,918 | 4,865 / 4,882 |
+| legs | 8,832 / 8,974 | 6,760 / 6,841 |
 | feet | 2,622 / 2,622 | 2,046 / 2,042 |
-| **Set** | 17,351 / 17,351 | 13,377 / 13,391 |
+| **Set** | 20,263 / 20,407 | 15,272 / 15,350 |
 
 ## How it is built
 - Skirt: three side layers a side, three panels in front folded over each other, three wide panels behind, and an under-robe to just above the ground. Every layer is cut from one bell. The front levels fall between the side levels.
@@ -27,7 +27,7 @@ A dark green mound of heavy cloth that goes down to the ground in steps, like te
 - Not modeled, because they are paint: the cut marks and the dim light under the cape edge.
 
 ## Movement test
-`lab_suite.mjs test`, 45 movements and poses on each body, 90 results. Skin in 63: nearly all are the bare fingers and hands against the wraps or the skirt; 3 at the thigh, 2 at the head.
+`lab_suite.mjs test`, 45 movements and poses on each body, 90 results. Skin in 59: all of it bare hands and fingers against the wraps or the skirt, and 2 at the head. No leg skin.
 
 Looked at on both bodies: standing, walk, run from the front and from behind, casting at 0.8, 1.2 and 2.4 s, chop at 0.8 s, hit at 0.3 s, crouch, kneel, high step, head bowed, arms overhead.
 
@@ -38,10 +38,16 @@ Looked at on both bodies: standing, walk, run from the front and from behind, ca
 - Shoulder wrap: a blunt point in the middle of the back, flatter shoulders, the lower layer stands off at its edge.
 - Hood: widest at its lower edge.
 
+## Changed after the second review
+The pictures I judged the run by were taken only from the front, where the fault is hidden. From the side the skirt was torn, as the review says.
+- The skirt is one stepped shell now (`../tools/shell.py`). Each place belongs to its topmost layer only, so no layer can come through another. Complete layers on top of each other cannot survive the raised knee: the cloth shears there more than any gap between them.
+- The front panels lie over the side layers all the way down and are wider; the change from leg to leg has no jump in the middle any more. All three steps stay visible when standing.
+- The inside of the cloth and the trousers under it have the skirt's own colors. Over a raised knee the skirt makes a real fold that shows its inside.
+
 ## Known faults
-- Run at 0.5 s: thin dark marks beside the front panels at the raised knee. Kneel: dark torn pieces beside the panels.
-- Crouch from behind: the upper side layers cross in a jagged edge beside the belt.
-- Chop at 0.8 s: small ragged dark ends under the raised arm, and a narrow open slit beside the belt.
+- Run at 0.2 and 0.5 s from the side: over the raised thigh the bands break off along an uneven line, where the thigh presses against the cloth; the fold beside it is darker.
+- Run at 0.5 s from behind: one small dark spot on the middle panel, and a dark fold beside it.
+- Chop at 0.8 s: small ragged dark ends under the raised arm.
 - Casting at 1.2 s from behind, woman: an uneven edge at the left shoulder.
 - Run from behind: the trailing boot comes out from under the robe.
 - Colors are placeholders.

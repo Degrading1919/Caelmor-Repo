@@ -5152,25 +5152,25 @@
   "name": "Memorywarden Skirts",
   "category": "legs",
   "family": "steel",
-  "tris": 5918,
+  "tris": 8974,
   "budget": 9000,
-  "gpu_verts": 4882,
+  "gpu_verts": 6841,
   "zones": 2,
   "draw_calls": 1,
   "open_edges": 0,
-  "sliver_tris": 0,
+  "sliver_tris": 7,
   "size": [
-   0.74,
-   0.631,
+   0.741,
+   0.633,
    1.075
   ],
   "min": [
-   -0.37,
-   -0.294,
+   -0.371,
+   -0.295,
    0.078
   ],
   "max": [
-   0.37,
+   0.371,
    0.338,
    1.153
   ],
@@ -5178,28 +5178,28 @@
   "set": "memorywarden_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 322148
+  "glb_bytes": 450528
  },
  "memorywarden_legs_male": {
   "id": "memorywarden_legs_male",
   "name": "Memorywarden Skirts",
   "category": "legs",
   "family": "steel",
-  "tris": 5920,
+  "tris": 8832,
   "budget": 9000,
-  "gpu_verts": 4865,
+  "gpu_verts": 6760,
   "zones": 2,
   "draw_calls": 1,
   "open_edges": 0,
-  "sliver_tris": 0,
+  "sliver_tris": 4,
   "size": [
-   0.761,
-   0.655,
+   0.763,
+   0.657,
    1.034
   ],
   "min": [
    -0.381,
-   -0.306,
+   -0.307,
    0.075
   ],
   "max": [
@@ -5211,7 +5211,7 @@
   "set": "memorywarden_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 321504
+  "glb_bytes": 445432
  },
  "memorywarden_torso_female": {
   "id": "memorywarden_torso_female",
