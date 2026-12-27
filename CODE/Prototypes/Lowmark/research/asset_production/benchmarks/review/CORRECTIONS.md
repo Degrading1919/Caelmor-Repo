@@ -358,3 +358,23 @@ Optional: the plate edges are thin. A wider bevel on shoulders, chest and forear
 **Accepted for now:** mail at the armhole in casting, as on Steel; the shoulder boxes over the yoke with raised arms.
 
 **For Collin:** the brief leaves out two things that are on the sheet, to keep Iron apart from Steel: the V-shaped lower edge of the front and rear center plates, and the angled chest fold. It adds a riveted plate on the upper back. I find the flat edges convincing for Iron, but they differ from the approved sheet.
+
+## Iron, round 2 (937fcb4)
+
+Both bodies, untextured, standing and in 16 views in movement. **Six of the seven points are solved. The chest needs one more pass, mainly on the man.**
+
+![Iron, round 2](iron_2.jpg)
+
+| Point | Result |
+|---|---|
+| 1. Face plate | Solved. The cheeks close it from the side and three-quarter view |
+| 2. Helmet | Solved. The guard is a riveted band on the wall. The crown is still a little taller than on the sheet, but the head leaves no room below it |
+| 3. Chest | **Open.** The planes are flatter, but the man's chest is still widest low down and then steps in to a narrow waist band, so it reads as a barrel. On the sheet the fold sits high, and from there straight planes taper to the belt without a step. The woman's chest is closer, with the same step |
+| 4. Forearms | Solved. Fitted, folded along the middle, cut corners |
+| 5. Collar | Solved. Upright and visible all round |
+| 6. Toes | Solved. A square block |
+| 7. Strap in casting | Solved. It keeps its shape |
+
+The wider bevels help: shoulders, forearms and skirt now read as heavy iron on both bodies.
+
+Small, no need to act: the belt hangers slide off the belt a little in walk and run. In casting, the woman's front hanger stands loose on the plate.
