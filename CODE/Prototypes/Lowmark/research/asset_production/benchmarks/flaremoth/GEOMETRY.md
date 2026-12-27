@@ -1,6 +1,6 @@
 # Flaremoth silk: geometry
 
-27 December 2026. Passed the independent review in round 3, untextured, both bodies. The slimmer legs and wider skirt passed the movement check at b803464c; the hem was widened after that, waiting for both checks. Not in the game.
+27 December 2026. Passed the independent review in round 3, untextured, both bodies. The slimmer legs and wider skirt passed the movement check at b803464c; the hem was widened after that and passed the independent review and the movement check at b6d5a9f0. Not in the game.
 
 Brief: `../briefs/mage/07_FLAREMOTH_SILK.md`. Build: `flaremoth.py`. Pictures: `flaremoth_geometry.jpg`.
 
