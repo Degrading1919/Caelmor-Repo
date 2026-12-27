@@ -13,6 +13,8 @@ First full movement test, both bodies, bare skin marked, no cast shadow. **Held 
 - **Run .5 s, from behind:** a small dark nick on the rear middle plate, both bodies, and the edge of the strip beside it steps.
 - **Kneel (stress pose):** the thigh stands bare between the strips, the same fault as in the run.
 
+**Update, 8dabced: passes.** The front strips now lie on the raised thigh in the run, both bodies. The thigh shows in the opening between them and the middle plate, which stays with the hips, so thigh and middle plate still cross along its edge at .2 and .5 s. It reads as a skirt that opens. In the crouch the front of the thighs stands bare. Full test repeated: crossings 30 man, 73 woman (19 and 66 before), skin as before. The nick at the back and the triangle in casting are unchanged.
+
 ## Mirewrought, untextured, a2f796e (December 27)
 
 First full movement test, both bodies, bare skin marked, no cast shadow. **Passes, with the faults below.** Crossings 218 man, 216 woman. Skin at most 4 points on the man (neck, casting at 2.7 s) and 1 on the woman; looked at from three sides at that moment, none is visible.
