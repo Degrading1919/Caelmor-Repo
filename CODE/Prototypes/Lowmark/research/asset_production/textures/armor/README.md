@@ -163,3 +163,17 @@ Collin's review replaces the material standard's color values for these three se
 - **Steel:** the guild stamp is the same chevron in a diamond, now 4.7 cm tall, blackened, and laid on the plate's own surface inside one texture island so no seam cuts it. The metal color is unchanged. The sample was painted on a torso that was still being modeled, so the files in `out/` still hold the approved version.
 
 The final paint waits for the corrected models: shapes that change need a new unwrap.
+
+### Steel on the corrected models (84c7c7d)
+
+Picture: `../review/correction2_steel.jpg`, man left, woman right; the bottom row is chop, cast, overhead and idle.
+
+- All ten pieces were unwrapped and painted again. The finger, thumb, ankle and shoe plates each have their own entry; the old painted imitation of finger plates is gone. Painted valleys between the fingers sit on the modeled scallops, at quarters of each plate.
+- Stamp after review: 4 cm, thin mid-gray lines, fine light lip below.
+- Baked shadow on the waist and side plates is limited to .80, because it showed as a smudge when the chest lifts.
+- Checks: `verify.py` BAD 0 of 10. The movement test ran on both bodies before the waist shadow and nothing but that paint changed after it. Flicker at the game's distance is .77 to .91 gray levels, against .74 to .88 before the corrections.
+- Seen in the test and not paint: a small navy fleck on the man's chest plate beside the wearer's left arm opening, where the band comes through.
+
+### Serpent and Echohewn, second samples
+
+Pictures: `../review/correction2_serpent.jpg`, `../review/correction2_echohewn.jpg`, on the models before their corrections. Serpent: half the painted highlight, smoother skin, warm buckle and brooch rim, thin warm trim on the upper scales, belly panel darker at its edges, darker boots. Flicker went down, not up (.64 to .91, was .70 to .99). Echohewn: two long folds in five reach the hem, shade under the sweep and tails, ivory a little toward yellow.

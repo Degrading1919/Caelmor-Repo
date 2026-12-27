@@ -6,7 +6,7 @@ from steel import soft
 from stillwaterserpent import near, curve, folds, JOINT, ARM
 SIZE = dict(head=512, torso=1024, hands=512, legs=1024, feet=512); TARGET = ('robe', '#877189'); STEEL_IDS = dict(head=[0], torso=[1, 15, 16], hands=[0], legs=[0], feet=[0])
 ROBE = ('#2b222f', '#5c4c60', '#877189', '#a893aa', '#cbbcca'); STIFF = ('#1b141e', '#3d2f41', '#5f4c63', '#806c84', '#b09fb2'); INSIDE = ('#130e15', '#281e2b', '#433548', '#5f4d65', '#806d86')
-CREAM = ('#6a5846', '#a7917c', '#d6c1ad', '#e8d8c7', '#f6ede2'); HORN = ('#3a2a1b', '#8a6f4b', '#d6c6a0', '#ede2c6', '#fbf6e6'); STRAP = ('#150d09', '#2c1b12', '#4a3021', '#7b5940', '#b08f70')
+CREAM = ('#6a5a44', '#a79378', '#d6c4a8', '#e8dac2', '#f6eedf'); HORN = ('#3a2a1b', '#8a6f4b', '#d6c6a0', '#ede2c6', '#fbf6e6'); STRAP = ('#150d09', '#2c1b12', '#4a3021', '#7b5940', '#b08f70')
 full = lambda p, x: np.full(len(p.i), x, F)
 def grain(p, k=1.): return k * (.012 * p.brush(.0022, .0022, 9) + .010 * p.brush(.0016, .012, 4))
 def streaks(p, x, along, seed, wide=.013, long=.30):
@@ -45,7 +45,7 @@ def drape(p, C, top, amt=1., seed=0):
     """The skirt's folds, each placed on its own: they leave the belt narrow and dark, open as they fall, bend a little, and end at different heights. Lit ridge on one side, soft valley beside it. Uneven spacing, so they never read as a fluted column."""
     g = np.random.default_rng(40 + seed); a = np.arctan2(p.P[:, 0] - C[0], -(p.P[:, 1] - C[1])); z = p.P[:, 2]; R = np.hypot(p.P[:, 0] - C[0], p.P[:, 1] - C[1]); v = np.zeros(len(a), F); at = -np.pi + g.uniform(0, .2); n = 0
     while at < np.pi:
-        L = (.85, .34, .60, .24, .72)[n % 5] * g.uniform(.85, 1.1); fall = (top - z) / L; w = (.006 + .022 * fall.clip(0, 1) ** .8) * g.uniform(.85, 1.15); x = np.angle(np.exp(1j * (a - at - .05 * g.uniform(-1, 1) * fall))) * R - .010 * np.sin(fall * 3.2 + n) * fall; k = 1.25 * amt * step(1., .62, fall) * step(-.02, .03, fall) * (1 - .35 * fall.clip(0, 1)) * (.9 + .25 * noise(p.P / .09, 200 + n))
+        L = (1.30, .34, 1.15, .24, .72)[n % 5] * g.uniform(.85, 1.1); fall = (top - z) / L; w = (.006 + .030 * fall.clip(0, 1) ** .8) * g.uniform(.85, 1.15); x = np.angle(np.exp(1j * (a - at - .05 * g.uniform(-1, 1) * fall))) * R - .010 * np.sin(fall * 3.2 + n) * fall; k = 1.25 * amt * step(1., .62, fall) * step(-.02, .03, fall) * (1 - .35 * fall.clip(0, 1)) * (.9 + .25 * noise(p.P / .09, 200 + n))
         v = v + k * (.15 * gauss(x + 1.5 * w, w) - .21 * gauss(x, .75 * w) - .05 * gauss(x - 1.6 * w, 1.3 * w)); at += g.choice([.20, .30, .42, .26]) * g.uniform(.85, 1.15); n += 1
     return v
 def body(p, z, lo, k):
@@ -122,11 +122,12 @@ def plates(s):
         yield p, [(None, (v, pal, r, m), []), (apron, (vv, c[1], c[2], c[3]), []), marks(p, ln * apron), (apron & on, cream(p, .03), [])]
         for i in (2, 3, 4):
             p = whole(i, lo=.78); a, h = hang(p, C, top, top - .5, .35, i); h = h + drape(p, C, top, .95, i); v, pal, r, m = light(p, a * .19, p.P[:, 2], i, -.05); x = p.P[:, 0]; lay = [(None, (v + h, pal, r, m), [])]
+            under = .13 * step(.075, .012, near(p.P, s.P[(s.C >= 5) & (s.C <= 8)], 30)); h = h - under; lay = [(None, (v + h, pal, r, m), [])]      # the layers above keep it in their shade
             if i == 4: l_ = step(.0036, .0024, np.abs(x)); lay = [(None, (v + h - .13 * gauss(np.abs(x) - .0050, .0022), pal, r, m), []), marks(p, l_)]
             yield p, lay
         for i in range(5, 11):
             p = whole(i, lo=.84); up = .84 + .14 * step(top - .26, top - .12, p.P[:, 2]); p.ao, p.al = np.maximum(p.ao, up), np.maximum(p.al, up); on = pale[p.i]; inn = rad(p) < -.25; D = near(p.P, s.P[(s.C == i) & pale & (((s.P[:, 0] - C[0]) * s.N[:, 0] + (s.P[:, 1] - C[1]) * s.N[:, 1]) > 0)], 10); a, h = hang(p, C, top, top - (.55 if i < 7 else .40 if i < 9 else .16), {5: .4, 6: .4, 7: .35, 8: .35, 9: .3, 10: .3}[i], i); h = h + drape(p, C, top, 1. if i < 9 else .6, 20 + (i + 1) // 2)
-            v, pal, r, m = light(p, a * .19, p.P[:, 2], i, {5: 0, 6: 0, 7: .02, 8: .02, 9: .0, 10: .0}[i]); v = v + h - .12 * gauss(D - .001, .0035) - .05 * gauss(D - .004, .010); lv = cream(p, -.05, .3); q = (lv[0] + h * .6 + .05 * streaks(p, a * .19, p.P[:, 2], i + 9), LINING, lv[2], lv[3])
+            v, pal, r, m = light(p, a * .19, p.P[:, 2], i, {5: 0, 6: 0, 7: .02, 8: .02, 9: .0, 10: .0}[i]); h = h - (.11 * step(.075, .012, near(p.P, s.P[(s.C == 7) | (s.C == 8)], 30)) if i < 7 else 0.); v = v + h - .12 * gauss(D - .001, .0035) - .05 * gauss(D - .004, .010); lv = cream(p, -.05, .3); q = (lv[0] + h * .6 + .05 * streaks(p, a * .19, p.P[:, 2], i + 9), LINING, lv[2], lv[3])
             yield p, [(None, (v, pal, r, m), []), (on & ~inn, cream(p), []), (on & inn, q, []), (~on & inn, (v - .12, INSIDE, r, m), [])]
         for i in (11, 12):
             p = whole(i, lo=.74); th = np.arctan2(p.P[:, 0], -p.P[:, 1]); z = p.P[:, 2]; t = (z - z.min()) / np.ptp(z); q = noise(P3(th * 1.1, (t + .22 * np.sin(th + i)) / .30, i), 95); c = stiff(p, th * .15, z, full(p, 1.), 6, -.04); yield p, [(None, (c[0] + .10 * q - .07 * step(.3, .8, -q), c[1], c[2], c[3]), [])]

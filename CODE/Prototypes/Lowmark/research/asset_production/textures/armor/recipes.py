@@ -41,8 +41,8 @@ def leather(p, stops=BELT, stitch=True, sheen=.50, edge=1.):
 
 
 # ---- Stillwater Serpent: hide, belly, reed. Colors follow Collin's review of 27 December 2026: darker and grayer than the standard's #2c5f60, close to the concept sheet, with an olive belly panel (BELLY) and warm horn-colored edges (TRIM).
-SERPENT = ('#0b1516', '#1a2c2e', '#2c484b', '#567375', '#a3b9b3'); BELLY = ('#23271d', '#545a43', '#858b6f', '#abb090', '#d2d5bb'); TRIM = ('#2b2318', '#66593f', '#9f9072', '#c6b896', '#e8dfc6'); REED = ('#1f170e', '#453521', '#6f5a3b', '#a08c64', '#cfc09a'); BOOT = ('#0d100e', '#1f2622', '#384039', '#5f685d', '#9a9f8f'); LINING = ('#06080a', '#0e1316', '#1a2327', '#34424a', '#5a6a70')
-CHARCOAL = ('#0a0b08', '#171912', '#282b23', '#484b3f', '#787b6d'); GLOVE = ('#120b08', '#251811', '#3e2b20', '#614736', '#94775f'); BROWN = ('#130d08', '#291b10', '#443021', '#73593f', '#a68c6d'); GLASS = ('#12302f', '#2f6a63', '#6fae9f', '#b4dccb', '#f0fbf4')
+SERPENT = ('#0b1516', '#1a2c2e', '#2c484b', '#567375', '#a3b9b3'); BELLY = ('#23271d', '#545a43', '#858b6f', '#abb090', '#d2d5bb'); TRIM = ('#2f271b', '#706248', '#ac9d80', '#d0c2a4', '#eee6d2'); REED = ('#1f170e', '#453521', '#6f5a3b', '#a08c64', '#cfc09a'); BOOT = ('#0b0f0d', '#19211d', '#2d3630', '#4c574d', '#7f887a'); PEWTER = ('#28221b', '#5c5244', '#978a76', '#c8bca6', '#f0e8d8'); LINING = ('#06080a', '#0e1316', '#1a2327', '#34424a', '#5a6a70')
+CHARCOAL = ('#0a0b08', '#171912', '#282b23', '#484b3f', '#787b6d'); GLOVE = ('#120b08', '#251811', '#3e2b20', '#614736', '#94775f'); BROWN = ('#130d08', '#291b10', '#443021', '#73593f', '#a68c6d'); GLASS = ('#12302f', '#2b5b55', '#588d81', '#93bbab', '#d3e6da')
 def rows(f, c, size, grade=0., reach=.2, wander=.10):
     """Turn metres along the flow (f) and across it (c) into scale units, so that scales get smaller along the flow. grade: how much smaller they are after `reach` metres."""
     k = grade / reach; g = (1 - k * np.clip(f, -reach, reach * 1.6)).clip(.35, 1.6); F_ = np.where(k > 0, -np.log(g) / max(k, 1e-6), f) / size; C_ = c / (size * g); q = P3(F_ * .35, C_ * .35, 3.3)
@@ -63,10 +63,10 @@ def scales(fc, seed=0, turns=None):
 
 def serpent(p, fc=None, show=0., base=0., grad=.17, streak=None, lift=1., seed=0, turns=None):
     """Serpent hide: a quiet teal form first. Scales only where show (0..1) asks for them, in rows given by fc = rows(...). streak: 0..1 mask of one long soft highlight, painted rather than shiny. Hide, so no metal and no center ridge."""
-    big = noise(p.P / .10, 3) + .4 * noise(p.P / .04, 4); v = .52 + base + grad * (.45 - p.t) + .13 * p.N[:, 2] + .030 * big; r = .46 + .04 * big + .16 * (1 - p.al)
+    big = noise(p.P / .10, 3) + .4 * noise(p.P / .04, 4); v = .52 + base + grad * (.45 - p.t) + .13 * p.N[:, 2] + .030 * big; r = .40 + .04 * big + .16 * (1 - p.al)
     if fc is not None: lip, cast, own, along = scales(fc, seed, turns); k = lift * show; v += k * (.085 * lip - .130 * cast + .040 * own + .060 * (along - .5)); r += k * (.08 * cast - .04 * lip)
     if streak is not None: v += .25 * streak; r -= .05 * streak
-    return v - shade(p, .42, .28), SERPENT, r.clip(.40, .9), np.zeros(len(v), F)
+    return v - shade(p, .42, .28), SERPENT, r.clip(.33, .9), np.zeros(len(v), F)
 
 
 def belly(p, along, base=0., seg=.017, pal=None):
