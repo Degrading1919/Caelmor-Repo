@@ -1150,3 +1150,25 @@ Both bodies next to the sheet and beside Stillwater serpent, untextured, standin
 5. **Loose ends in movement.** The red collar straps end in the air; when casting and chopping they stick out like tags. Fix both ends to a plate. While chopping, ragged dark cloth hangs under the arm, clearest on the woman; the fix used on Fell stag should work here.
 
 Small: from behind in the run a dark slit opens in the woman's green skirt cloth.
+
+## Crowns seen from above, all 21 head pieces (63f8d8c)
+
+The movement thread found small holes at the top of three helmets that I had passed. I had never looked from above. I then checked all 21 head pieces on both bodies with the head bowed and the skin marked pink, from the front, side and back, and the hoods once more from further away.
+
+![Crowns with holes](crowns.jpg)
+
+**Holes at the crown, seven sets, on both bodies:**
+
+- Steel and Dawnmetal: a pinhole. Copper: a thin gap around the top rivet. These three are the movement thread's finds; I see Steel's and Dawnmetal's in my pictures too, but did not look closely enough at Copper's rivet to confirm it.
+- **Stillwater serpent: the largest one**, at the front end of the pale seam. It is in the painted version as well, as is Steel's.
+- Ash hound: openings on both sides of the center seam. Tarnish serpent: the same beside the ridge. Fell stag: a pinhole at the tip.
+
+The game's camera looks down on the figure, so these need closing. The likely place is where the panels meet in one point: close it with a small cap or join the points. **Steel, Copper, Stillwater serpent, Ash hound, Fell stag and Dawnmetal keep their pass for everything else, with this open.**
+
+**Also:** Goat leather has a small gap above the middle of the brow trim, on both bodies.
+
+**No hole seen at the crown:** Iron, Cinderbrand, Stillsilver, Skirl, Mirewrought, Ashsteel, Hollowglass, Deepwrought, Boarhide, Goat leather, Homespun, Ridge wool, Riverwarden linen and Echohewn.
+
+**Only in the bowed pose:** skin at the back of the neck, on the woman in Copper and in most hoods. The pose is extreme. If a head piece or collar is opened anyway, Copper on the woman is the one worth closing.
+
+From now on every review includes this view.
