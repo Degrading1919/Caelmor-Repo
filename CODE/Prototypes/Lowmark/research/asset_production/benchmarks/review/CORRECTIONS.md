@@ -311,6 +311,8 @@ Both bodies, standing, paint only and 8 views in movement.
 
 **Final game pictures of the woman (1a2e9f6):** seen in all three places and four views. They match the trial pictures, so the result above stands: the woman's set passes, and Greyharrow's shade is Collin's choice. The man follows after the torso change.
 
+**Man's torso shape (38e6f0f):** the opening in the back wraps is closed. Seen untextured and brightened in the bow at 0.4, 0.64, 0.8 and 0.9 s, and in idle, run and casting. It passes; the paint has to be carried over.
+
 # New families, untextured
 
 ## Iron, round 1 (1528067)
