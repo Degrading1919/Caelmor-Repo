@@ -173,7 +173,11 @@ def legs(b):
     for i, (am, ph, o, w) in enumerate(((.013, 30, .023, .034), (.015, 205, .026, .030), (.010, 100, .029, .026))):
         q = lambda s, am=am, ph=ph: zc + am * math.sin(rad(360 * s + ph)); plate(it, C.H, -180, 180, lambda s, q=q, w=w: q(s) + w / 2, lambda s, q=q, w=w: q(s) - w / 2, cols=SP(20), rows=(.5,), off=o, relief=lambda s, t: .003 * math.sin(math.pi * t), keep=True, lip=.008, th=.005, rim='', both=False, bind=hp, bevel='tb', edges='tb', role='wrap', ramp=RED, tone=(-.04, .03, 0.)[i], name='sash', smooth=60)
     # trousers: they follow the leg itself. Under the skirt they have its colors, so a raised thigh that presses against the cloth reads as cloth lying tight over the leg
-    tight(it, b, lambda n, r: trousers(it, low=-.002, ramp=r), ((DEEP, 0., .24), (CLOTH, .24, .50), (WINE, .50, bb)), A.covers(b, 'legs'))
+    def half(s):          # one side of the trousers: the skirt is black on the left and dark red on the right
+        def make(n, r):
+            trousers(it, low=-.002, ramp=r); p = it.parts[-1]; keep = [i for i, q in enumerate(p['f']) if sum(p['v'][k].x for k in q) * s > 0]; p['tone'] = [p['tone'][i] for i in keep]; p['f'] = [p['f'][i] for i in keep]
+        return make
+    for s, r in ((1, CLOTH), (-1, WINE)): tight(it, b, half(s), ((DEEP, 0., .24), (CLOTH, .24, .50), (r, .50, bb)), A.covers(b, 'legs'))
     return it
 
 def feet(b):

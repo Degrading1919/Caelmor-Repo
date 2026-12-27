@@ -1,6 +1,6 @@
 # Firstlight vestments: geometry
 
-27 December 2026. Second version after review round 1, untextured, both bodies. Waiting for round 2. Not in the game.
+27 December 2026. Third version after review round 2, untextured, both bodies. Waiting for round 3. Not in the game.
 
 Brief: `../briefs/mage/08_FIRSTLIGHT_VESTMENTS.md`. Build: `firstlight.py`. Pictures: `firstlight_geometry.jpg`.
 
@@ -11,11 +11,11 @@ One pale column with one line of light. No waist, no belt, no trim.
 | Piece | Triangles | GPU vertices |
 |---|---|---|
 | head | 1,156 / 1,155 | 706 / 705 |
-| torso | 5,108 / 4,540 | 3,910 / 3,512 |
+| torso | 5,108 / 4,540 | 3,922 / 3,515 |
 | hands | 1,344 / 1,344 | 930 / 930 |
-| legs | 6,254 / 6,398 | 4,712 / 4,821 |
+| legs | 6,272 / 6,416 | 4,796 / 4,914 |
 | feet | 2,174 / 2,174 | 1,656 / 1,653 |
-| **Set** | 16,036 / 15,611 | 11,914 / 11,621 |
+| **Set** | 16,054 / 15,629 | 12,010 / 11,717 |
 
 ## How it is built
 - Body and skirt are two pieces, as the game needs, but cut from one surface with the same panels and the same weights. They meet flush at the hip; the skirt runs on 4 cm under the body.
@@ -28,9 +28,9 @@ One pale column with one line of light. No waist, no belt, no trim.
 - `level` in the build file evens out the painter's gradient, or the body would be darker than the skirt at the join.
 
 ## Movement test
-`lab_suite.mjs test`, 45 movements and poses on each body, 90 results, with the bare-finger rule. Skin in 67: 59 are the bare hands against the sleeve, 3 the head, and 5 the thigh (3 to 9 mm: run with a staff at 0.16 s, crouch, kneel, high step, lunge). The test names only the deepest spot of each movement. In the pictures of the run at 0.16 s and the crouch no thigh skin shows.
+`lab_suite.mjs test`, 45 movements and poses on each body, 90 results, with the bare-finger rule. Skin in 66: 60 are the bare hands against the sleeve, 3 the head, and 3 the thigh in stress poses (5 to 8 mm: crouch, high step, lunge). The test names only the deepest spot of each movement.
 
-Looked at on both bodies: standing from four sides, walk, run at 0.1, 0.16, 0.2, 0.5 and 0.6 s from the front, side and behind, casting at 1.2, 2.4 and 4.4 s, chop at 0.8 s, arms overhead, kneel, crouch, high step, head bowed.
+Looked at on both bodies: standing from four sides, walk, run at 0.1, 0.16, 0.2, 0.5 and 0.6 s from the front, side and behind, casting at 1.2, 2.4 and 4.4 s, chop at 0.8 s, arms overhead, kneel, crouch, high step, head bowed; the last round also being hit at 0.3 s and the walk at 0.3, 0.7 and 0.8 s from the front and side.
 
 ## Changed after the first review
 - One deep fold beside each panel instead of hairlines. New sleeve shape.
@@ -39,11 +39,17 @@ Looked at on both bodies: standing from four sides, walk, run at 0.1, 0.16, 0.2,
 - Chop: the panel under the arm lies deeper and no longer breaks through.
 - The two arms of the fork meet the center line, and the line is a little wider.
 
+## Changed after the second review
+- The lining follows the cloth 11 mm behind it. Before, it lay up to 6 cm inside, so the hem had a thick dark underside that showed as a box over a raised heel.
+- In front the cloth passes more slowly from one leg to the other, so the panel no longer turns over on itself when the legs close. More room in front of the thighs, thinner trousers, and all hidden parts in the robe's color.
+- The cloth under the arm goes with the arm, so no pocket hangs down in the chop.
+- Under the yoke the robe is pressed in less in front; the two slits on the woman's chest were her skin.
+
 ## Known faults
-- Chop at 0.8 s: a small dark pocket with cloth ends stays under the raised arm, larger on the man. Cutting away more of the shirt bares the upper arm.
-- Run at 0.1 and 0.6 s from behind: the raised foot lifts the hem, and calf and shoe come out beneath it along a hard edge.
-- Run at 0.5 s from the side: the fold over the raised thigh still has an uneven edge.
-- Kneel: a small patch of the trousers shows on the raised thigh. Crouch: pieces of them behind the thigh.
-- From close by, a faint dotted line where body and skirt meet.
+- Chop at 0.8 s: a few cloth ends and a small dark spot stay under the man's raised arm.
+- Hit at 0.3 s: a pale patch on the left thigh and faint ones on the front panel, in the robe's color.
+- Run at 0.2 and 0.5 s: over the raised thigh the fold closes along an uneven line and its dark bottom shows in pieces.
+- Run at 0.1 and 0.6 s from behind: the foot lifts the thin hem; the fold in it is angular.
+- From close by, a faint dotted line where body and skirt meet. The line of light has a gap between hood and yoke behind.
 - Casting at 1.2 and 2.4 s: an uneven armhole under the yoke, and the tip of the yoke crumples at the left.
 - Colors are placeholders.

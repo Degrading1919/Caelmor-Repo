@@ -8,33 +8,38 @@ from hide import Norm, Cape, beneath, tube, cord, shoe, seam
 from drape import cape_bind, cape_sleeve, pressed
 from robe import Robe, robe_bind
 from shell import shell, ring, tight
+from mathutils.kdtree import KDTree
 CLOTH = ('#8a7c66', '#b3a58c', '#d6cab1', '#eee5d0'); SHADE = ('#6f6250', '#948670', '#b8aa91', '#d6cab1'); GOLD = ('#a8782a', '#d9a846', '#f3cf74', '#fff0b8'); SLEEVE = ('#7d6f5a', '#a4957c', '#c8baa0', '#e2d7c0'); SHOE = ('#7a6c57', '#a09179', '#c4b69b', '#ddd1b9'); SOLE = ('#55493a', '#75674f', '#968770', '#b3a58c'); INK = ('#3a3228', '#51473a', '#6b5f4e', '#85775f')
 new = lambda b, n, slot: Worn(b, 'x', 'Firstlight ' + n, slot, 'steel', 9000, metal=GOLD, wrap=CLOTH); Z = lambda b, m, f: (m, f)[b.k]; rad = math.radians; SP = lambda n: tuple(i / n for i in range(1, n))
 ZS = lambda b: Z(b, 1.030, 1.080)          # here the body piece ends and the skirt piece goes on
 
 def column(b):
     """The one surface of the robe, from the chest to the hem: follows the chest, narrows a little, then widens steadily."""
-    if b.k == 0: r = [(.08, .345, .268, .350, 2.1), (.30, .300, .230, .312, 2.1), (.50, .260, .200, .276, 2.1), (.70, .229, .173, .236, 2.12), (.85, .205, .157, .203, 2.2), (.97, .177, .143, .180, 2.2), (1.07, .166, .138, .149, 2.15), (1.16, .165, .138, .149, 2.2), (1.22, .172, .137, .160, 2.3), (1.29, .178, .134, .178, 2.4), (1.35, .178, .112, .180, 2.4), (1.42, .160, .080, .166, 2.3)]
-    else: r = [(.08, .336, .258, .338, 2.1), (.30, .290, .222, .304, 2.1), (.50, .250, .192, .270, 2.1), (.70, .219, .165, .240, 2.25), (.83, .205, .150, .216, 2.4), (.93, .178, .138, .194, 2.4), (1.03, .160, .125, .138, 2.15), (1.10, .146, .122, .114, 2.15), (1.17, .143, .127, .109, 2.2), (1.22, .149, .133, .116, 2.3), (1.265, .151, .131, .125, 2.35), (1.31, .146, .108, .126, 2.35), (1.38, .120, .068, .112, 2.2)]
+    if b.k == 0: r = [(.08, .345, .268, .350, 2.1), (.30, .300, .238, .312, 2.1), (.50, .260, .218, .276, 2.2), (.70, .229, .198, .236, 2.35), (.85, .205, .172, .203, 2.35), (.97, .177, .143, .180, 2.2), (1.07, .166, .138, .149, 2.15), (1.16, .165, .138, .149, 2.2), (1.22, .172, .137, .160, 2.3), (1.29, .178, .134, .178, 2.4), (1.35, .178, .112, .180, 2.4), (1.42, .160, .080, .166, 2.3)]
+    else: r = [(.08, .336, .258, .338, 2.1), (.30, .290, .230, .304, 2.1), (.50, .250, .209, .270, 2.2), (.70, .219, .187, .240, 2.35), (.83, .205, .164, .216, 2.4), (.93, .178, .138, .194, 2.4), (1.03, .160, .125, .138, 2.15), (1.10, .146, .122, .114, 2.15), (1.17, .143, .127, .109, 2.2), (1.22, .149, .133, .116, 2.3), (1.265, .151, .131, .125, 2.35), (1.31, .146, .108, .126, 2.35), (1.38, .120, .068, .112, 2.2)]
     return Robe(r, ZS(b), .10, deep=0., pinch=0., hand=(.55, .75)[b.k])
 
+EDGE = curve((.08, .172), (.5, .124), (.80, .088), (1.05, .066), (1.18, .066), (1.38, .080))          # half the width of the front panel by height
 def fall(b):
     """One set of weights for body and skirt: the hips at the join, the legs below, the chest above."""
     zs = ZS(b); low = robe_bind(b, zs - .03, b.J['LeftUpLeg'].z - .20, front=(0., Z(b, .14, .12)), back=(0., .07), low=(0., Z(b, .23, .19)), even=True, side=(.17, .12, .62)); up = calm(b)
+    ease = curve((0, 0), (.9, .71), (1.5, 1.21), (2.8, 2.8), (9, 9))
+    def leg(p):          # in front the cloth passes slowly from one leg to the other: any faster and the panel turns over on itself when the legs close
+        e = EDGE(p.z) * (1., .93)[b.k]; k = soft((-p.y - .02) / .06) * soft((zs - p.z) / .20); x = abs(p.x); return low(Vector((math.copysign(mix(x, ease(x / e) * e, k), p.x), p.y, p.z)))
     def w(p):
         u = soft((p.z - zs) / .16); o = {}
-        for m, q in ((low(p), 1 - u), (up(p), u)):
+        for m, q in ((leg(p), 1 - u), (up(p), u)):
             for n, x in m.items(): o[n] = o.get(n, 0) + x * q
         return {n: x for n, x in o.items() if x > 1e-4}
     return w
 
 def panels(b, C, top, hem, skirt=False):
     """Layers for tools/shell.py between two heights: the robe with its long folds, a wide panel in front and behind, and the line of light in its groove. The body and the skirt call it with their own heights and get the same edges."""
-    f = C.f; zs = ZS(b); g = lambda z: soft((Z(b, 1.14, 1.18) - z) / .85); lap = (lambda z: -.0008 - .009 * soft((z - zs - .004) / .004)) if skirt else (lambda z: 0.); X = curve((.08, .172), (.5, .124), (.80, .088), (1.05, .066), (1.18, .066), (1.38, .080)); f_ = (1., .93)[b.k]
+    f = C.f; zs = ZS(b); g = lambda z: soft((Z(b, 1.14, 1.18) - z) / .85); lap = (lambda z: -.0008 - .009 * soft((z - zs - .004) / .004)) if skirt else (lambda z: 0.); X = EDGE; f_ = (1., .93)[b.k]
     fa = lambda z: C.at(X(z) * f_, z); ba = lambda z: C.at(X(z) * f_ * 1.05, z, back=True)
     deep = lambda z: soft((.70 - z) / .48); F = ((50, 14, .020), (84, 9, -.034), (106, 14, .018), (132, 10, -.024))          # long folds: angle, half width, depth at the hem
     wo = lambda z: 1.5 + 15. * soft((1.20 - z) / .75)          # width of the shaded bottom of the two deep folds, in degrees: opens toward the hem
-    def folds(a, z): q = abs(a); return deep(z) * sum(k * math.exp(-((q - c) / w) ** 2) for c, w, k in F) - (.012 * soft((1.14 - z) / .2) + .034 * soft((.90 - z) / .40)) * (1 - soft((q - fa(z) - wo(z)) / 15)) - (.006 * soft((1.12 - z) / .2) + .034 * soft((.72 - z) / .40)) * (1 - soft((ba(z) - q - wo(z)) / 15))          # beside each panel the cloth drops into one deep fold
+    def folds(a, z): q = abs(a); return deep(z) * sum(k * math.exp(-((q - c) / w) ** 2) for c, w, k in F) - (.012 * soft((1.14 - z) / .2) + .034 * soft((.84 - z) / .45)) * (1 - soft((q - fa(z) - wo(z)) / 15)) - (.006 * soft((1.12 - z) / .2) + .034 * soft((.72 - z) / .40)) * (1 - soft((ba(z) - q - wo(z)) / 15))          # beside each panel the cloth drops into one deep fold
     tz = top if callable(top) else (lambda a: top); hz = [hem + .0, *[h for h in (.16, .24, .32, .40, .46, .52, .58, .64, .70, .76, .82, .88, .94, 1.0, 1.08, 1.16, 1.24, 1.31) if hem + .03 < h]]
     def ends(): t = tz(nrm(e[-1])); return [(a, hem) for a in e] + [(e[-1], h) for h in hz if hem + .01 < h < t - .02] + [(a, tz(nrm(a))) for a in e[::-1]]          # the upright end needs points too, or the cloth cannot bend there and shows a slit
     def strip(a0, a1, zt): H = [h for h in hz if h < zt - .02] + [zt]; return [(a0(h), h) for h in H[::-1]] + [((a0(hem) + a1(hem)) / 2, hem)] + [(a1(h), h) for h in H]
@@ -49,11 +54,12 @@ def panels(b, C, top, hem, skirt=False):
             elif o[-1]: o.append([])
         return [r for r in o if len(r) > 1]
     down = [r for c in FC for s in (1, -1) for r in runs(c, s)]
-    o0 = lambda z: -.013 * soft((.68 - z) / .45) + lap(z); o1 = lambda z: .007 + .024 * g(z) + lap(z); L = [dict(name='robe', path=ends(), off=o0, relief=folds, lines=mark + down + [[(fn(h) * k_, h) for h in hz if h < zt - .02] for fn in (fa,) for k_ in (.2, .4, .6, .8, -.2, -.4, -.6, -.8)] + [[(s * (180 - (180 - ba(h)) * k_), h) for h in hz if h < zt - .02] for s in (1, -1) for k_ in (.25, .5, .75)], plain=skirt, ramp=CLOTH, smooth=50), dict(name='front', path=strip(lambda z: -fa(z), fa, zt), off=o1, ramp=CLOTH, wall_ramp=SHADE, smooth=45), dict(name='back', path=strip(ba, lambda z: 360 - ba(z), zt), off=o1, ramp=CLOTH, wall_ramp=SHADE, smooth=45)]
-    for a0, a1 in ((fa, lambda z: fa(z) + wo(z)), (lambda z: -fa(z) - wo(z), lambda z: -fa(z)), (lambda z: ba(z) - wo(z), ba), (lambda z: -ba(z), lambda z: -ba(z) + wo(z))): L.insert(1, dict(name='fold', path=strip(a0, a1, zt - .03), off=o0, relief=folds, ramp=INK, wall_ramp=SHADE, smooth=60))
+    edge_ = CLOTH; o0 = lambda z: -.013 * soft((.68 - z) / .45) + lap(z); o1 = lambda z: .007 + .024 * g(z) + lap(z); L = [dict(name='robe', path=ends(), off=o0, relief=folds, lines=mark + down + [[(fn(h) * k_, h) for h in hz if h < zt - .02] for fn in (fa,) for k_ in (.2, .4, .6, .8, -.2, -.4, -.6, -.8)] + [[(s * (180 - (180 - ba(h)) * k_), h) for h in hz if h < zt - .02] for s in (1, -1) for k_ in (.25, .5, .75)], plain=skirt, ramp=CLOTH, smooth=50), dict(name='front', path=strip(lambda z: -fa(z), fa, zt), off=o1, ramp=CLOTH, wall_ramp=edge_, smooth=45), dict(name='back', path=strip(ba, lambda z: 360 - ba(z), zt), off=o1, ramp=CLOTH, wall_ramp=edge_, smooth=45)]
+    for a0, a1 in ((fa, lambda z: fa(z) + wo(z)), (lambda z: -fa(z) - wo(z), lambda z: -fa(z)), (lambda z: ba(z) - wo(z), ba), (lambda z: -ba(z), lambda z: -ba(z) + wo(z))): L.insert(1, dict(name='fold', path=strip(a0, a1, zt - .03), off=o0, relief=folds, ramp=INK, wall_ramp=edge_, smooth=60))
     for c in (0, 180):
         for n, w_, o, r in (('groove', .0088, -.0025, SHADE), ('light', .0042, .0025, GOLD)): L.append(dict(name=n, path=strip(lambda z: c - w_ / wide(c, z), lambda z: c + w_ / wide(c, z), zt), off=lambda z, o=o: o1(z) + o, ramp=r, smooth=45))
-    return L
+    def lining(a, z): q = abs(nrm(a)); return (o1(z) if q < fa(z) - .4 or q > ba(z) + .4 else o0(z) + folds(a, z)) - .011          # the inside follows the cloth, so the hem is thin when a foot lifts it
+    return L, lining
 
 def cape(b):
     if b.k == 0: return Cape([(.092, 1.472), (.148, 1.464), (.212, 1.446), (.267, 1.408), (.305, 1.342), (.329, 1.255), (.340, 1.17)], [(.106, 1.430), (.142, 1.388), (.172, 1.344), (.193, 1.302), (.204, 1.262), (.211, 1.200), (.214, 1.12)], [(.068, 1.494), (.094, 1.454), (.121, 1.398), (.142, 1.325), (.152, 1.255), (.157, 1.175), (.160, 1.10)], .060, q=2.15)
@@ -69,17 +75,23 @@ def calm(b, k=1., far=.035):
         o = dict(b.weights(p)); q = k * (1 - soft((abs(p.x) - b.J['LeftArm'].x + .01) / far)); m = sum(o[n] for n in o if 'Arm' in n or 'Shoulder' in n) * q
         o = {n: x * (1 - q) if 'Arm' in n or 'Shoulder' in n else x for n, x in o.items()}; o['Spine2'] = o.get('Spine2', 0) + m; return o
     return w
-def press(p, high, gap, reach=5):
-    """Press a layer down below the cape, and let the dent run out over the neighbouring points, so no notch is left at the cape's edge."""
-    v0 = [v.copy() for v in p['v']]; beneath([p], high, gap=gap, edge=.012, deep=.015 + gap); D = [a - b for a, b in zip(p['v'], v0)]; nb = [set() for _ in v0]
-    for q in p['f']:
-        for i, x in enumerate(q): nb[x].add(q[i - 1]); nb[q[i - 1]].add(x)
-    at = {}
-    for i, v in enumerate(v0): at.setdefault(tuple(round(c, 4) for c in v), []).append(i)
-    for g in at.values():
-        for x in g: nb[x].update(g)
-    for _ in range(reach): D = [max([d] + [D[j] * (.72 if (v0[i] - v0[j]).length > .002 else 1.) for j in nb[i]], key=lambda q: q.length) for i, d in enumerate(D)]
-    p['v'] = [a + d for a, d in zip(v0, D)]
+def press(ps, high, gap, reach=5):
+    """Press layers down below the cape, and let the dent run out over the neighbouring points, so no notch is left at the cape's edge. All layers go down together, so none opens beside the next."""
+    v0 = [v.copy() for p in ps for v in p['v']]
+    for p in ps: beneath([p], high, gap=gap, edge=.012, deep=.015 + gap)
+    D = [a - b for a, b in zip([v for p in ps for v in p['v']], v0)]; nb = [set() for _ in v0]; n = 0
+    for p in ps:
+        for q in p['f']:
+            for i, x in enumerate(q): nb[n + x].add(n + q[i - 1]); nb[n + q[i - 1]].add(n + x)
+        n += len(p['v'])
+    T = KDTree(len(v0))
+    for i, v in enumerate(v0): T.insert(v, i)
+    T.balance(); near = [[j for _, j, _ in T.find_range(v, .009)] for v in v0]
+    for i, g in enumerate(near): nb[i].update(g)
+    for _ in range(reach): D = [max([d] + [D[j] * (.72 if (v0[i] - v0[j]).length > .009 else 1.) for j in nb[i]], key=lambda q: q.length) for i, d in enumerate(D)]
+    D = [d * (1 - .85 * (1 - soft((abs(v.x) - .05) / .05)) * soft((-v.y - .02) / .04)) for d, v in zip(D, v0)]          # in front there is room under the yoke; pressed deeper, the chest would come through
+    n = 0
+    for p in ps: p['v'] = [a + d for a, d in zip(v0[n:], D[n:n + len(p['v'])])]; n += len(p['v'])
 def torso(b):
     it = new(b, 'Robe', 'torso'); f = (1., .9)[b.k]; shirt(it, ramp=CLOTH, hem=.028, collar=.004); C = column(b); H = C.H; zs = ZS(b); K_ = cape(b); CN = Norm(K_); J, e = b.J['LeftArm'], b.E['LeftArm']; vb = calm(b); cb0 = cape_bind(b, K_, arm=.44, back=.56, start=.125)
     def cb(p):          # in front the yoke stays more with the chest, or it folds over itself when an arm crosses
@@ -87,7 +99,7 @@ def torso(b):
     cb = pressed(CN, cb, u1=1.25)
     # the body: the upper end of the one robe
     top = lambda a: Z(b, 1.285, 1.240) + .100 * f * abs(math.cos(rad(a))) ** .9
-    shell(it, C, fall(b), Z(b, 1.40, 1.35), panels(b, C, top, zs), step=(7.5, .045), inner_to=-1., seg_=.06)
+    n0 = len(it.parts); shell(it, C, fall(b), Z(b, 1.40, 1.35), panels(b, C, top, zs)[0], step=(7.5, .045), inner_to=-1., seg_=.06); body = it.parts[n0:]
     # yoke: one smooth piece that dips to a soft point in front and behind and flows down over the shoulders
     def low(zf):
         def g(a):
@@ -114,6 +126,13 @@ def torso(b):
     t0 = Z(b, 1.488, 1.430); NH = Hull(r); plate(it, NH, 0, 180, curve((0, t0 - .075 * f), (.14, t0 - .046 * f), (.34, t0 - .010), (.6, t0), (1, t0 + .004)), t0 - .10 * f, cols=SP(8), rows=(.4,), off=.003, rim='', bevel='t', edges='t', th=.006, lip=.05, bind='skin', center=True, role='wrap', ramp=SHADE, name='under_collar', smooth=66)
     # sleeves: slim at the top, full and round below the elbow, gathered in on the forearm
     d = (e - J).normalized(); L = (e - J).length; cut = .32 * L; n_ = 16; wb, sb = cape_sleeve(b, vb, cb, J, d, cut)
+    def raised(w):          # the cloth under the arm goes with the arm, so it does not hang down as a pocket when the arm is raised
+        def g(p):
+            q = Vector((abs(p.x), p.y, p.z)) - J; h = q.dot(d); r = q - d * h; k = .85 * soft((-r.z - .005) / .03) * soft((h - .01) / .05) * soft((abs(p.x) - J.x + .02) / .04); o = {n: x * (1 - k) for n, x in w(p).items()}; n = 'LeftArm' if p.x > 0 else 'RightArm'
+            if h > .5 * L: return w(p)
+            o[n] = o.get(n, 0) + k; return o
+        return g
+    wb, sb = raised(wb), raised(sb)
     st = [('LeftArm', t) for t in (.32, .42, .54, .66, .78, .90)] + [('LeftForeArm', t) for t in (.0, .10, .20, .29, .36, .41, .45)]; gr = (.008, .010, .012, .015, .017, .023, .029, .036, .043, .048, .043, .022, .005)
     tube(it, b, st, n_, lambda i, a, u: (gr[i] + .12 * gr[i] * math.cos(rad(a)) - .0030 * (i in (10, 11)) * (round(a / 22.5) % 2)) * f, 'sleeve', CLOTH, cap=Z(b, .064, .062), start=.5, smooth=70, bind=sb)
     for p in it.parts:
@@ -124,7 +143,8 @@ def torso(b):
         if p['name'] in ('shirt', 'sleeve'):
             for v in p['v']: q = Vector((abs(v.x), v.y, v.z)) - J; h = q.dot(d); r = q - d * h; v -= Vector((math.copysign(r.x, v.x * r.x), r.y, r.z)).normalized() * .012 * soft((abs(v.x) - J.x + .07) / .035) * (1 - soft((h - cut) / .055)) * soft((r.z + .02) / .025)
     N = lambda *n: [p for p in it.parts if p['name'] in n]; cp = N('yoke'); gore(it, b, H, vb, CLOTH, Z(b, 1.225, 1.190), off=lambda s, t: -.014 - .022 * soft((t - .35) / .4), wide=Z(b, 1.07, 1.12), much=.7, covered=lambda a, z: zs + .01 < z < Z(b, 1.265, 1.222) + .100 * f * abs(math.cos(rad(a))) ** .9); beneath(N('gore'), cp, gap=.052, edge=.012, deep=.060); beneath(N('shirt'), cp, gap=.050, edge=.012, deep=.064)
-    for p in N('robe', 'fold', 'front', 'back', 'groove', 'light'): press(p, cp, .046, 2)
+    press(body, cp, .046, 2)
+    for p in N('shirt', 'gore'): p['ao'] = .15          # it shows under a raised arm
     join(); return level(it, b)
 
 def hands(b):
@@ -138,9 +158,11 @@ def hands(b):
 def legs(b):
     """The lower part of the same robe: the panels go on from the body without a break."""
     it = new(b, 'Robe Skirt', 'legs'); C = column(b); zs = ZS(b); top = zs + .045
-    shell(it, C, fall(b), top, panels(b, C, top, Z(b, .100, .100), skirt=True), step=(6., .050), inner=lambda z: -.050 * soft((zs - z) / .5) - .012, inner_ramp=CLOTH, seg_=.06)
+    L, lining = panels(b, C, top, Z(b, .100, .100), skirt=True); shell(it, C, fall(b), top, L, step=(6., .050), under=lining, inner_ramp=CLOTH, seg_=.06)
     # trousers: they follow the leg itself, in the color of the cloth, so a raised thigh that presses against the robe reads as cloth lying tight over the leg
-    tight(it, b, lambda n, r: trousers(it, low=-.002, ramp=r), ((SHADE, 0., .26), (CLOTH, .26, zs - .01)), A.covers(b, 'legs'))
+    tight(it, b, lambda n, r: trousers(it, off=.004, low=-.002, ramp=r), ((SHADE, 0., .26), (CLOTH, .26, zs - .01)), A.covers(b, 'legs'))
+    for p in it.parts:
+        if p['name'] == 'trousers': p['ao'] = .06          # where they show, they read as the robe
     return level(it, b)
 
 def feet(b):
