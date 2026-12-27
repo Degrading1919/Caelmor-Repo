@@ -302,3 +302,35 @@ The movement thread's pictures, both bodies, same places and distances as Steel.
 - **Greyharrow's shade is weak at default distance, on both bodies.** The hood, face, belly panel and rims show where the figure is, but the legs and boots nearly merge with the cobbles. At inspection distance it reads well. This is weaker than Steel at Brookhollow.
 
 I would not hold the set back for this, and I would not lighten the teal, because Collin asked for the darker one. **It is Collin's choice.** If Collin wants more separation there, I suggest lighter boots and slightly lighter shin scales first: they are the parts that disappear, and the teal of the upper body could stay as approved.
+
+## Stillwater Serpent, full paint, round 2 (1a2e9f6)
+
+Both bodies, standing, paint only and 8 views in movement.
+- **The hard edge above the belt is gone** on both bodies, front and back. **The Serpent paint passes.**
+- **The pale slivers on the man's back are still there** in the bow, from 0.4 to 0.9 s, seen from behind at close zoom. The texture thread showed that they are a small opening between the wraps, that no skin shows, and that darker paint did not hide it. The camera sits behind the archer in exactly this movement, so the opening should be closed in the shape. At default distance it can hardly be seen.
+
+# New families, untextured
+
+## Iron, round 1 (1528067)
+
+Both bodies next to the sheet and Steel, standing and in 16 views in movement. **Iron has its own silhouette and construction and is not a reworked Steel. It is not ready for painting yet.**
+
+![Iron, round 1](iron_1.jpg)
+
+**What works:** the flat-topped helmet, the box shoulders in two layers, the square hip slabs at two lengths, the square knees and the straps. In black outline it can't be confused with Steel, from the front or the side. The hanging slabs read as heavy.
+
+**Heavy or unfinished?** Shoulders, skirt and shins read as heavy iron. Helmet, forearms, chest and feet still read as unfinished:
+
+1. **Face plate.** It stands in front of the helmet and is open at both sides, so one looks into a dark hollow in three-quarter view. On the sheet it closes against the crown. Carry it round to the sides and let it meet the helmet.
+2. **Helmet proportions.** The crown is taller and narrower than on the sheet and looks like a pipe. The neck guard sticks out as a separate skirt; on the sheet it is nearly straight. Make the crown a little wider and lower and pull the guard in.
+3. **Chest.** It bulges like a barrel and hardly narrows at the waist. The sheet has a flat front plane that tapers clearly to the belt, with angled side planes.
+4. **Forearms.** They are flat boards, wider than the arm, with a sharp outer corner at the elbow. On the sheet they are fitted, folded along the middle, with cut corners.
+5. **Collar.** Only small pieces show under the face plate. On the sheet it is an upright band, clearly visible all round, with the riveted slabs on it.
+6. **Feet.** The toe slopes to a thin front edge. The sheet has a tall, square toe block.
+7. **Loose strap, woman, casting at 2.4 s.** A belt strap stretches into thin strands at the hip.
+
+Optional: the plate edges are thin. A wider bevel on shoulders, chest and forearms would add weight without many triangles; the set has room at 11,680. The front face of the shoulder box has a soft dent in the light, where a flat plane should be flat.
+
+**Accepted for now:** mail at the armhole in casting, as on Steel; the shoulder boxes over the yoke with raised arms.
+
+**For Collin:** the brief leaves out two things that are on the sheet, to keep Iron apart from Steel: the V-shaped lower edge of the front and rear center plates, and the angled chest fold. It adds a riveted plate on the upper back. I find the flat edges convincing for Iron, but they differ from the approved sheet.
