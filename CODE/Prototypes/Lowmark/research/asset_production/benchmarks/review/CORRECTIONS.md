@@ -792,3 +792,14 @@ Both bodies next to the sheet, untextured, standing and in 18 views in movement.
 **Small:** in casting at 4.4 s the plates of the far shoulder show as sharp points behind the back; a broken line runs above the waist band on the man in front; the tiny mark behind and the patch at the right hip in casting, as the notes say.
 
 The set is at 20,400 triangles. Simpler inner panels could pay for the curves.
+
+## Painted Steel with the closed armhole (284b99a)
+
+Chopping, standing, run, casting and the two-handed slash, 12 views on each body, next to the previous painted version. **Passes on both bodies. The painted Steel is again complete for Collin's look in the game.**
+
+![Painted Steel, armhole](steel_painted_arm.jpg)
+
+- **Armhole:** before, one looked through it on to pale inner surfaces and the ground. Now there is dark mail behind it, in the same paint as the shirt.
+- **Plate sides under the shoulder:** the flat patch with the dark edge on the backplate at 0.7 s is gone. The faint soft shadow that remains reads as a shadow.
+- **Standing:** unchanged to the eye from the front, back and both sides. Between 0.01 and 0.2 percent of each picture differs clearly, along the edges of the armhole.
+- **Flicker, man:** the same as before in all eight tests that finished (for example 2.19 against 2.19 when walking at the default camera). The slightly coarser texture on the torso makes no difference there. The program crashed before the near run and before the woman's tests, so for the woman flicker is not measured.
