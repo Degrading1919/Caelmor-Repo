@@ -446,3 +446,27 @@ Both bodies next to the sheet, untextured, standing and in 16 views in movement.
 5. **Forearm cuffs.** The upper ring is a thick tube standing off the arm. The sheet has a flat, flared band.
 
 Small: the dark strip on the hood ends in a loose step above the forehead; the sheet has a cross there. The trousers are tighter than on the sheet, where they fold over the boots.
+
+## Copper, round 2 (95dc919)
+
+Both bodies, untextured, standing and in 16 views in movement. **Much closer to the sheet. The shoulder caps and one spot at the collar remain.**
+
+![Copper, round 2](copper_2.jpg)
+
+Solved: the helmet with its sloping brim and narrower face guard, the full rolled edges, the two separate rings, the disc without loose straps, the lacing in front, and the smooth edge of the caps.
+
+1. **Shoulder caps look like balls,** as the modeling thread suspected. They bulge and then curl in under themselves, most clearly from the side and at rest. On the sheet the cap is a broader, flatter dome that lies over shoulder and upper arm, and its rolled rim is the widest point. Flatten the dome, make it reach further down, and let the rim flare out.
+2. **Collar, from the side and behind.** Between collar and shoulder cap small, ragged, dark pieces show, on the man more than the woman. Close or smooth them.
+
+## Boarhide, round 2 (95dc919)
+
+Both bodies, untextured, standing and in 16 views in movement. **Boarhide's shapes pass on both bodies.**
+
+![Boarhide, round 2](boarhide_2.jpg)
+
+- The two rows of narrow strands read as stiff bristles, on the ridge and the boot tops.
+- The flat, uneven raw edge shows the thickness of the hide and is still clear further away.
+- Clasp, cuffs, the cross on the hood and the wider trousers follow the sheet. The cape now lies over the man's sleeves.
+- It holds in walk, run, bow and casting.
+
+Small, no need to act: close up, single strands are broad and pointed; paint can split them with thin lines.
