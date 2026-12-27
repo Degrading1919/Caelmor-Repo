@@ -14,6 +14,8 @@ After Dawnmetal, the crowns of ten more closed helmets were looked at from above
 
 It is about one or two pixels at these close views, so it hardly shows at play distance. It is a fault of the shape, not of movement.
 
+**Update:** the review thread checked all 21 head pieces at 63f8d8c and found crown holes on four more: Stillwater serpent (the largest, painted version included), Ash hound pelt, Fell Stag and Tarnish serpent, both bodies. The other 14 show none. Close game pictures of painted Steel and Stillwater serpent have to be taken again once the corrected heads are in.
+
 ## Dawnmetal, untextured, 90648ca (December 27)
 
 First full movement test, both bodies, bare skin marked, no cast shadow. **Held for two faults.** Crossings 135 man, 115 woman. Skin 1 point at the head on the man, none counted on the woman.
