@@ -47,7 +47,7 @@ The brief estimated 9,100 to 13,200 triangles for the set. Torso and legs are ju
 - Slots and flutes are left for the paint.
 
 ## Motion test
-`lab_suite.mjs test`, 44 movements and poses on each body, run on this version: nothing stretches.
+`lab_suite.mjs test`, 44 movements and poses on each body, run again after the last weight change: nothing stretches on the man; on the woman only the horns change length, in 4 movements (see Known faults).
 Skin is found in 60 runs, all at the hands, where the palm or thumb base comes through the wraps, by 5 to 31 mm. None was noticed in the close views.
 The first version ran at 11.3 ms a frame on the RTX 5070 and 14.2 ms on the Radeon with 50 characters (`../../integration/BENCHMARK_TESTS.md`). This version has slightly fewer triangles and has not been measured again.
 
