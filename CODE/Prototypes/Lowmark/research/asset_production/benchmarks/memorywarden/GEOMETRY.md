@@ -1,6 +1,6 @@
 # Memorywarden wrap: geometry
 
-27 December 2026. Passed the independent review in round 3, untextured, both bodies. Waiting for the movement check. Not in the game.
+27 December 2026. Passed the independent review in round 3, untextured, both bodies. Changed after the movement check, waiting for its second look. Not in the game.
 
 Brief: `../briefs/mage/05_MEMORYWARDEN_WRAP.md`. Build: `memorywarden.py`. Pictures: `memorywarden_geometry.jpg`.
 
@@ -11,15 +11,15 @@ A dark green mound of heavy cloth that goes down to the ground in steps, like te
 | Piece | Triangles | GPU vertices |
 |---|---|---|
 | head | 1,183 / 1,183 | 740 / 740 |
-| torso | 5,098 / 5,100 | 3,658 / 3,655 |
+| torso | 5,634 / 5,628 | 4,049 / 4,080 |
 | hands | 2,528 / 2,528 | 2,068 / 2,072 |
-| legs | 8,774 / 8,844 | 6,694 / 6,720 |
+| legs | 8,828 / 8,745 | 6,804 / 6,733 |
 | feet | 2,622 / 2,622 | 2,046 / 2,042 |
-| **Set** | 20,205 / 20,277 | 15,206 / 15,229 |
+| **Set** | 20,795 / 20,706 | 15,707 / 15,667 |
 
 ## How it is built
 - Skirt: three side layers a side, three panels in front folded over each other, three wide panels behind, and an under-robe to just above the ground. Every layer is cut from one bell. The front levels fall between the side levels.
-- All skirt layers take the weights of the bare bell straight below them (`on_bell`), so layers lying over each other move side by side. The two cape layers do the same (`pressed` in `../tools/drape.py`).
+- All skirt layers take the weights of the bare bell straight below them (`on_bell`), so layers lying over each other move side by side. The cape is one shell as well.
 - The under-robe starts at .32 m, where it can first be seen. Higher up it would only come through the layers.
 - The trousers have the dark color of the under-robe, so a piece that shows between two layers does not stand out.
 - Hood with a flat band over the crown, two square-cut shoulder layers, wide sleeves with a double turned cuff, wrapped forearms. The fingers are bare on purpose.
@@ -43,6 +43,11 @@ The pictures I judged the run by were taken only from the front, where the fault
 - The skirt is one stepped shell now (`../tools/shell.py`). Each place belongs to its topmost layer only, so no layer can come through another. Complete layers on top of each other cannot survive the raised knee: the cloth shears there more than any gap between them.
 - The front panels lie over the side layers all the way down and are wider; the change from leg to leg has no jump in the middle any more. All three steps stay visible when standing.
 - The inside of the cloth and the trousers under it have the skirt's own colors. Over a raised knee the skirt makes a real fold that shows its inside.
+
+## Changed after the movement check
+- Beside the hanging hands the skirt is narrower and its layers lie closer together, so bare hands no longer sink into it.
+- The inside of the cloth is lighter, so a fold over the raised thigh stands out less.
+- The two cape layers are one stepped shell too, so they no longer cross at the shoulder in casting.
 
 ## Known faults
 - Run at 0.2 and 0.5 s from the side: over the raised thigh the bands break off along an uneven line, where the thigh presses against the cloth; the fold beside it is darker.

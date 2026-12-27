@@ -1,6 +1,6 @@
 # Ashsteel: geometry
 
-27 December 2026. Second version, untextured, both bodies. Reworked after review round 1. Passed the independent review. Front middle plate shortened after the movement check, which it then passed; inner plates widened after the reviewer's second look, then changed again after the movement check, waiting for both. Not in the game.
+27 December 2026. Second version, untextured, both bodies. Reworked after review round 1. Passed the independent review. Front middle plate shortened after the movement check, which it then passed; inner plates widened after the reviewer's second look, then changed again after the movement check. Passed both checks. Not in the game.
 
 Brief: `../briefs/plate/08_ASHSTEEL.md`. Build: `ashsteel.py`. Pictures: `ashsteel_geometry.jpg`.
 

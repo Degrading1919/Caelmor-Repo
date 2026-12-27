@@ -122,7 +122,7 @@ def shell(it, C, w, top, layers, step=(7.5, .052), inner=None, inner_ramp=None, 
     T = [t for t, g in zip(F, G) if g and sum(v[i].y for i in t) / 3 < inner_to]
     if T:
         ids = {i: k for k, i in enumerate(dict.fromkeys(i for t in T for i in t))}
-        it.put([at(v[i], low(v[i].y)) for i in ids], [[ids[i] for i in (t[::-1] if (v[t[1]] - v[t[0]]).cross(v[t[2]] - v[t[0]]) > 0 else t)] for t in T], 'wrap', bind, None, False, ramp=inner_ramp or L[0]['ramp'], name='inside', smooth=60, closed=False, tone=-.06)
+        it.put([at(v[i], low(v[i].y)) for i in ids], [[ids[i] for i in (t[::-1] if (v[t[1]] - v[t[0]]).cross(v[t[2]] - v[t[0]]) > 0 else t)] for t in T], 'wrap', bind, None, False, ramp=inner_ramp or L[0]['ramp'], name='inside', smooth=60, closed=False, tone=.10)['ao'] = .15          # it shows when the cloth folds over a raised knee, so it must not carry the baked shade of a hidden side
     return bind
 
 def tight(it, b, make, zones, covers):
@@ -130,5 +130,5 @@ def tight(it, b, make, zones, covers):
     for ramp, z0, z1 in zones:
         n = len(it.parts); make('trousers', ramp)
         for p in it.parts[n:]:
-            keep = [i for i, q in enumerate(p['f']) if z0 <= sum(p['v'][k].z for k in q) / len(q) < z1 and max(p['v'][k].z for k in q) < zones[-1][2]]; p['tone'] = [p['tone'][i] for i in keep]; p['f'] = [p['f'][i] for i in keep]
+            keep = [i for i, q in enumerate(p['f']) if z0 <= sum(p['v'][k].z for k in q) / len(q) < z1 and max(p['v'][k].z for k in q) < zones[-1][2]]; p['tone'] = [p['tone'][i] for i in keep]; p['f'] = [p['f'][i] for i in keep]; p['ao'] = .2; p['tone'] = [x + .08 for x in p['tone']]
     it.clear(covers, only=('trousers',))

@@ -6,12 +6,15 @@ from plate import Hull, plate, curve, line, soft, clamp, mix
 from hide import cord
 
 class Robe:
-    """A skirt surface: a hull with folds that grow toward the hem (F) and gathers that die out below the belt (G). F and G hold (angle, half width, strength), the same on both sides. a may run past 360."""
-    def __init__(s, rows, top, hem, F=(), G=(), f=1., deep=.040, pinch=.010): s.H = Hull(rows); s.top, s.hem, s.F, s.G, s.f, s.deep, s.pinch = top, hem, F, G, f, deep, pinch
+    """A skirt surface: a hull with folds that grow toward the hem (F) and gathers that die out below the belt (G). F and G hold (angle, half width, strength), the same on both sides. a may run past 360. hand: by how much (0 to 1) the layers are pressed together at the sides, at the height of the hands."""
+    def __init__(s, rows, top, hem, F=(), G=(), f=1., deep=.040, pinch=.010, hand=0.): s.hand = hand; s.H = Hull(rows); s.top, s.hem, s.F, s.G, s.f, s.deep, s.pinch = top, hem, F, G, f, deep, pinch
     def wave(s, a, z):
         q = abs((a + 180) % 360 - 180); t = clamp((s.top - z) / (s.top - s.hem), 0, 1.1); g = soft(t / .06) * (1 - soft((t - .12) / .40)); b = lambda L: sum(k * math.exp(-((q - c) / w) ** 2) for c, w, k in L)
         return s.f * (s.deep * t ** 1.7 * b(s.F) + s.pinch * g * b(s.G))
-    def __call__(s, a, z, o=0.): return s.H(a, z, o + s.wave(a, z))
+    def __call__(s, a, z, o=0.):
+        if s.hand and o > 0:          # beside the hanging hands the layers lie close to each other, so bare hands do not sink into the skirt
+            o *= 1 - s.hand * soft((62 - abs(abs((a + 180) % 360 - 180) - 90)) / 34) * soft((z - .50) / .12) * soft((1.02 - z) / .10)
+        return s.H(a, z, o + s.wave(a, z))
     def at(s, x, z, back=False):
         """Angle where the front (or back) of the surface is x metres to the left of the middle; x may be negative."""
         lo, hi = 0., 85.; q = abs(x); g = lambda m: abs(s(180 - m if back else m, z).x)

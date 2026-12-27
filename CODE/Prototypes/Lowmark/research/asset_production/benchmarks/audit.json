@@ -1522,9 +1522,9 @@
   "name": "Cinderweave Pleated Skirts",
   "category": "legs",
   "family": "steel",
-  "tris": 6981,
+  "tris": 6909,
   "budget": 9000,
-  "gpu_verts": 6256,
+  "gpu_verts": 6184,
   "zones": 2,
   "draw_calls": 1,
   "open_edges": 0,
@@ -1548,7 +1548,7 @@
   "set": "cinderweave_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 405592
+  "glb_bytes": 401124
  },
  "cinderweave_legs_male": {
   "id": "cinderweave_legs_male",
@@ -3629,6 +3629,336 @@
   "concept": "",
   "glb_bytes": 312476
  },
+ "firstlight_feet_female": {
+  "id": "firstlight_feet_female",
+  "name": "Firstlight Pale Shoes",
+  "category": "feet",
+  "family": "steel",
+  "tris": 2174,
+  "budget": 9000,
+  "gpu_verts": 1653,
+  "zones": 1,
+  "draw_calls": 1,
+  "open_edges": 0,
+  "sliver_tris": 0,
+  "size": [
+   0.55,
+   0.298,
+   0.246
+  ],
+  "min": [
+   -0.275,
+   -0.156,
+   -0.002
+  ],
+  "max": [
+   0.275,
+   0.142,
+   0.244
+  ],
+  "anchors": {},
+  "set": "firstlight_armour",
+  "painted_later": [],
+  "concept": "",
+  "glb_bytes": 118688
+ },
+ "firstlight_feet_male": {
+  "id": "firstlight_feet_male",
+  "name": "Firstlight Pale Shoes",
+  "category": "feet",
+  "family": "steel",
+  "tris": 2174,
+  "budget": 9000,
+  "gpu_verts": 1656,
+  "zones": 1,
+  "draw_calls": 1,
+  "open_edges": 0,
+  "sliver_tris": 2,
+  "size": [
+   0.558,
+   0.303,
+   0.25
+  ],
+  "min": [
+   -0.279,
+   -0.173,
+   -0.002
+  ],
+  "max": [
+   0.279,
+   0.13,
+   0.248
+  ],
+  "anchors": {},
+  "set": "firstlight_armour",
+  "painted_later": [],
+  "concept": "",
+  "glb_bytes": 119092
+ },
+ "firstlight_hands_female": {
+  "id": "firstlight_hands_female",
+  "name": "Firstlight Lower Sleeves",
+  "category": "hands",
+  "family": "steel",
+  "tris": 1344,
+  "budget": 9000,
+  "gpu_verts": 930,
+  "zones": 1,
+  "draw_calls": 1,
+  "open_edges": 0,
+  "sliver_tris": 0,
+  "size": [
+   0.768,
+   0.156,
+   0.223
+  ],
+  "min": [
+   -0.384,
+   -0.057,
+   0.863
+  ],
+  "max": [
+   0.384,
+   0.099,
+   1.086
+  ],
+  "anchors": {},
+  "set": "firstlight_armour",
+  "painted_later": [],
+  "concept": "",
+  "glb_bytes": 73324
+ },
+ "firstlight_hands_male": {
+  "id": "firstlight_hands_male",
+  "name": "Firstlight Lower Sleeves",
+  "category": "hands",
+  "family": "steel",
+  "tris": 1344,
+  "budget": 9000,
+  "gpu_verts": 930,
+  "zones": 1,
+  "draw_calls": 1,
+  "open_edges": 0,
+  "sliver_tris": 0,
+  "size": [
+   0.881,
+   0.182,
+   0.248
+  ],
+  "min": [
+   -0.44,
+   -0.077,
+   0.847
+  ],
+  "max": [
+   0.44,
+   0.105,
+   1.095
+  ],
+  "anchors": {},
+  "set": "firstlight_armour",
+  "painted_later": [],
+  "concept": "",
+  "glb_bytes": 73504
+ },
+ "firstlight_head_female": {
+  "id": "firstlight_head_female",
+  "name": "Firstlight Hood",
+  "category": "head",
+  "family": "steel",
+  "tris": 1155,
+  "budget": 9000,
+  "gpu_verts": 705,
+  "zones": 1,
+  "draw_calls": 1,
+  "open_edges": 0,
+  "sliver_tris": 0,
+  "size": [
+   0.292,
+   0.282,
+   0.284
+  ],
+  "min": [
+   -0.146,
+   -0.142,
+   1.414
+  ],
+  "max": [
+   0.146,
+   0.14,
+   1.697
+  ],
+  "anchors": {},
+  "set": "firstlight_armour",
+  "painted_later": [],
+  "concept": "",
+  "glb_bytes": 33912
+ },
+ "firstlight_head_male": {
+  "id": "firstlight_head_male",
+  "name": "Firstlight Hood",
+  "category": "head",
+  "family": "steel",
+  "tris": 1156,
+  "budget": 9000,
+  "gpu_verts": 706,
+  "zones": 1,
+  "draw_calls": 1,
+  "open_edges": 0,
+  "sliver_tris": 0,
+  "size": [
+   0.305,
+   0.305,
+   0.291
+  ],
+  "min": [
+   -0.153,
+   -0.125,
+   1.458
+  ],
+  "max": [
+   0.153,
+   0.179,
+   1.749
+  ],
+  "anchors": {},
+  "set": "firstlight_armour",
+  "painted_later": [],
+  "concept": "",
+  "glb_bytes": 33948
+ },
+ "firstlight_legs_female": {
+  "id": "firstlight_legs_female",
+  "name": "Firstlight Robe Skirt",
+  "category": "legs",
+  "family": "steel",
+  "tris": 4792,
+  "budget": 9000,
+  "gpu_verts": 3600,
+  "zones": 1,
+  "draw_calls": 1,
+  "open_edges": 0,
+  "sliver_tris": 0,
+  "size": [
+   0.658,
+   0.629,
+   1.025
+  ],
+  "min": [
+   -0.329,
+   -0.274,
+   0.1
+  ],
+  "max": [
+   0.329,
+   0.354,
+   1.125
+  ],
+  "anchors": {},
+  "set": "firstlight_armour",
+  "painted_later": [],
+  "concept": "",
+  "glb_bytes": 243420
+ },
+ "firstlight_legs_male": {
+  "id": "firstlight_legs_male",
+  "name": "Firstlight Robe Skirt",
+  "category": "legs",
+  "family": "steel",
+  "tris": 4742,
+  "budget": 9000,
+  "gpu_verts": 3560,
+  "zones": 1,
+  "draw_calls": 1,
+  "open_edges": 0,
+  "sliver_tris": 0,
+  "size": [
+   0.676,
+   0.65,
+   0.975
+  ],
+  "min": [
+   -0.338,
+   -0.284,
+   0.1
+  ],
+  "max": [
+   0.338,
+   0.366,
+   1.075
+  ],
+  "anchors": {},
+  "set": "firstlight_armour",
+  "painted_later": [],
+  "concept": "",
+  "glb_bytes": 241128
+ },
+ "firstlight_torso_female": {
+  "id": "firstlight_torso_female",
+  "name": "Firstlight Robe",
+  "category": "torso",
+  "family": "steel",
+  "tris": 4414,
+  "budget": 9000,
+  "gpu_verts": 3370,
+  "zones": 1,
+  "draw_calls": 1,
+  "open_edges": 0,
+  "sliver_tris": 0,
+  "size": [
+   0.71,
+   0.319,
+   0.509
+  ],
+  "min": [
+   -0.355,
+   -0.155,
+   0.947
+  ],
+  "max": [
+   0.355,
+   0.164,
+   1.456
+  ],
+  "anchors": {},
+  "set": "firstlight_armour",
+  "painted_later": [],
+  "concept": "",
+  "glb_bytes": 228504
+ },
+ "firstlight_torso_male": {
+  "id": "firstlight_torso_male",
+  "name": "Firstlight Robe",
+  "category": "torso",
+  "family": "steel",
+  "tris": 4914,
+  "budget": 9000,
+  "gpu_verts": 3690,
+  "zones": 1,
+  "draw_calls": 1,
+  "open_edges": 0,
+  "sliver_tris": 0,
+  "size": [
+   0.851,
+   0.39,
+   0.612
+  ],
+  "min": [
+   -0.426,
+   -0.162,
+   0.913
+  ],
+  "max": [
+   0.426,
+   0.228,
+   1.525
+  ],
+  "anchors": {},
+  "set": "firstlight_armour",
+  "painted_later": [],
+  "concept": "",
+  "glb_bytes": 249656
+ },
  "flaremoth_feet_female": {
   "id": "flaremoth_feet_female",
   "name": "Flaremoth Wrapped Boots",
@@ -3766,198 +4096,198 @@
   "name": "Flaremoth Hood",
   "category": "head",
   "family": "steel",
-  "tris": 1253,
+  "tris": 1296,
   "budget": 9000,
-  "gpu_verts": 962,
+  "gpu_verts": 856,
   "zones": 1,
   "draw_calls": 1,
   "open_edges": 0,
   "sliver_tris": 0,
   "size": [
    0.282,
-   0.298,
-   0.293
+   0.291,
+   0.28
   ],
   "min": [
    -0.141,
-   -0.149,
-   1.409
+   -0.148,
+   1.42
   ],
   "max": [
    0.141,
-   0.149,
-   1.701
+   0.143,
+   1.7
   ],
   "anchors": {},
   "set": "flaremoth_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 43748
+  "glb_bytes": 40192
  },
  "flaremoth_head_male": {
   "id": "flaremoth_head_male",
   "name": "Flaremoth Hood",
   "category": "head",
   "family": "steel",
-  "tris": 1254,
+  "tris": 1299,
   "budget": 9000,
-  "gpu_verts": 955,
+  "gpu_verts": 850,
   "zones": 1,
   "draw_calls": 1,
   "open_edges": 0,
   "sliver_tris": 0,
   "size": [
    0.296,
-   0.321,
-   0.299
+   0.314,
+   0.287
   ],
   "min": [
    -0.148,
    -0.133,
-   1.46
+   1.471
   ],
   "max": [
    0.148,
-   0.187,
-   1.759
+   0.182,
+   1.758
   ],
   "anchors": {},
   "set": "flaremoth_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 43500
+  "glb_bytes": 39988
  },
  "flaremoth_legs_female": {
   "id": "flaremoth_legs_female",
   "name": "Flaremoth Broken Skirts",
   "category": "legs",
   "family": "steel",
-  "tris": 6231,
+  "tris": 4752,
   "budget": 9000,
-  "gpu_verts": 5238,
+  "gpu_verts": 3634,
   "zones": 1,
   "draw_calls": 1,
   "open_edges": 0,
-  "sliver_tris": 1,
+  "sliver_tris": 0,
   "size": [
-   0.554,
-   0.508,
+   0.546,
+   0.477,
    1.014
   ],
   "min": [
-   -0.287,
-   -0.238,
+   -0.271,
+   -0.218,
    0.13
   ],
   "max": [
-   0.267,
-   0.269,
+   0.275,
+   0.259,
    1.143
   ],
   "anchors": {},
   "set": "flaremoth_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 344020
+  "glb_bytes": 245204
  },
  "flaremoth_legs_male": {
   "id": "flaremoth_legs_male",
   "name": "Flaremoth Broken Skirts",
   "category": "legs",
   "family": "steel",
-  "tris": 6105,
+  "tris": 4720,
   "budget": 9000,
-  "gpu_verts": 5093,
+  "gpu_verts": 3571,
   "zones": 1,
   "draw_calls": 1,
   "open_edges": 0,
   "sliver_tris": 0,
   "size": [
-   0.568,
-   0.529,
+   0.56,
+   0.497,
    0.972
   ],
   "min": [
-   -0.294,
-   -0.249,
+   -0.278,
+   -0.227,
    0.125
   ],
   "max": [
-   0.274,
-   0.28,
+   0.282,
+   0.27,
    1.097
   ],
   "anchors": {},
   "set": "flaremoth_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 335308
+  "glb_bytes": 241708
  },
  "flaremoth_torso_female": {
   "id": "flaremoth_torso_female",
   "name": "Flaremoth Broken Cape",
   "category": "torso",
   "family": "steel",
-  "tris": 6349,
+  "tris": 5206,
   "budget": 9000,
-  "gpu_verts": 4752,
+  "gpu_verts": 3647,
   "zones": 2,
   "draw_calls": 1,
   "open_edges": 0,
   "sliver_tris": 0,
   "size": [
-   0.71,
-   0.348,
-   0.525
+   0.739,
+   0.326,
+   0.537
   ],
   "min": [
-   -0.355,
-   -0.17,
+   -0.37,
+   -0.152,
    0.947
   ],
   "max": [
-   0.355,
-   0.178,
-   1.472
+   0.37,
+   0.174,
+   1.484
   ],
   "anchors": {},
   "set": "flaremoth_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 317400
+  "glb_bytes": 248660
  },
  "flaremoth_torso_male": {
   "id": "flaremoth_torso_male",
   "name": "Flaremoth Broken Cape",
   "category": "torso",
   "family": "steel",
-  "tris": 6382,
+  "tris": 5260,
   "budget": 9000,
-  "gpu_verts": 4740,
+  "gpu_verts": 3691,
   "zones": 2,
   "draw_calls": 1,
   "open_edges": 0,
   "sliver_tris": 0,
   "size": [
-   0.851,
-   0.416,
+   0.905,
+   0.401,
    0.616
   ],
   "min": [
-   -0.426,
-   -0.173,
+   -0.452,
+   -0.163,
    0.913
   ],
   "max": [
-   0.426,
-   0.243,
-   1.53
+   0.452,
+   0.238,
+   1.529
   ],
   "anchors": {},
   "set": "flaremoth_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 317216
+  "glb_bytes": 251624
  },
  "goatleather_feet_female": {
   "id": "goatleather_feet_female",
@@ -5482,13 +5812,13 @@
   "name": "Memorywarden Skirts",
   "category": "legs",
   "family": "steel",
-  "tris": 8844,
+  "tris": 8745,
   "budget": 9000,
-  "gpu_verts": 6720,
+  "gpu_verts": 6733,
   "zones": 2,
   "draw_calls": 1,
   "open_edges": 0,
-  "sliver_tris": 1,
+  "sliver_tris": 3,
   "size": [
    0.741,
    0.633,
@@ -5508,20 +5838,20 @@
   "set": "memorywarden_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 443028
+  "glb_bytes": 443108
  },
  "memorywarden_legs_male": {
   "id": "memorywarden_legs_male",
   "name": "Memorywarden Skirts",
   "category": "legs",
   "family": "steel",
-  "tris": 8774,
+  "tris": 8828,
   "budget": 9000,
-  "gpu_verts": 6694,
+  "gpu_verts": 6804,
   "zones": 2,
   "draw_calls": 1,
   "open_edges": 0,
-  "sliver_tris": 6,
+  "sliver_tris": 4,
   "size": [
    0.763,
    0.657,
@@ -5541,23 +5871,23 @@
   "set": "memorywarden_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 441388
+  "glb_bytes": 447704
  },
  "memorywarden_torso_female": {
   "id": "memorywarden_torso_female",
   "name": "Memorywarden Robe",
   "category": "torso",
   "family": "steel",
-  "tris": 5100,
+  "tris": 5628,
   "budget": 9000,
-  "gpu_verts": 3655,
+  "gpu_verts": 4080,
   "zones": 1,
   "draw_calls": 1,
   "open_edges": 0,
   "sliver_tris": 0,
   "size": [
    0.765,
-   0.351,
+   0.342,
    0.526
   ],
   "min": [
@@ -5567,47 +5897,47 @@
   ],
   "max": [
    0.383,
-   0.187,
+   0.178,
    1.474
   ],
   "anchors": {},
   "set": "memorywarden_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 248364
+  "glb_bytes": 275332
  },
  "memorywarden_torso_male": {
   "id": "memorywarden_torso_male",
   "name": "Memorywarden Robe",
   "category": "torso",
   "family": "steel",
-  "tris": 5098,
+  "tris": 5634,
   "budget": 9000,
-  "gpu_verts": 3658,
+  "gpu_verts": 4049,
   "zones": 1,
   "draw_calls": 1,
   "open_edges": 0,
   "sliver_tris": 0,
   "size": [
    0.909,
-   0.412,
+   0.399,
    0.619
   ],
   "min": [
    -0.454,
-   -0.163,
+   -0.158,
    0.913
   ],
   "max": [
    0.454,
-   0.249,
+   0.24,
    1.532
   ],
   "anchors": {},
   "set": "memorywarden_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 248756
+  "glb_bytes": 273868
  },
  "mirewrought_feet_female": {
   "id": "mirewrought_feet_female",

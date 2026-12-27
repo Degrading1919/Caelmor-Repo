@@ -59,9 +59,11 @@ def torso(b):
         return line(*[(a, g(a)) for a in range(0, 361, 5)])
     hz = Z(b, 1.196, 1.212); fz = Z(b, 1.150, 1.158); bz = Z(b, 1.098, 1.116)
     def zf(d, u=0.): return lambda a: (lambda q: line((0, fz + d), (30, fz + d), (62, hz + d - .004), (92, hz + d), (125, hz + d - .010), (166, bz + d + .008), (180, bz + d))(q))(min(a % 360, 360 - a % 360))
-    for d, o0, a_, name, ramp in ((0., .006, 27, 'cape', GREEN), (.052 * f, .021, 31, 'yoke', MOSS)):
-        g = low(zf(d)); A0 = lambda t, a_=a_: mix(7, a_, soft(t * 1.1)); an = lambda s, a_=a_: mix(a_, 360 - a_, s); cs = tuple((q - a_) / (360 - 2 * a_) for q in (42, 54, 66, 78, 90, 102, 116, 132, 148, 164, 180, 196, 212, 228, 244, 258, 270, 282, 294, 306, 318))
-        plate(it, CN, A0, lambda t, A0=A0: 360 - A0(t), .06 if name == 'cape' else .04, lambda s, g=g, an=an: g(an(s)), cols=cs, rows=(.2, .4, .58, .74, .88), off=lambda s, t, o0=o0: o0 + .005 * t + (.014 if o0 < .01 else .004) * t ** 3, both=False, bind=cb, name=name, smooth=66, th=.008, lip=.022, edges='blr', bevel='blr', **hemmed(ramp, 'blr', .020))
+    HU = .30; CP = lambda a, h, o=0.: CN(a % 360, -h / HU, o); LAY = []
+    for d, o0, a_, name, ramp in ((0., .010, 27, 'cape', GREEN), (.052 * f, .022, 31, 'yoke', MOSS)):          # one shell: under the yoke there is no second layer that could cross it
+        g = low(zf(d)); F_ = [(mix(7, a_, soft(t * 1.1)), -HU * mix(.05, g(a_), t)) for t in (0, .15, .3, .45, .6, .75, .9, 1.)]
+        LAY.append(dict(name=name, path=F_ + [(q, -HU * g(q)) for q in range(36, 325, 9)] + [(360 - q, h) for q, h in F_[::-1]], off=lambda h, o0=o0: o0 + .010 * soft((-h - .10) / .20) * (o0 < .02), ramp=ramp, rim=.020, rim_ramp=OCHRE, rise=.0015, smooth=66))
+    shell(it, CP, cb, -.012, LAY, step=(9, .04), inner=lambda h: .0, inner_ramp=GREEN, inner_to=9., seg_=.06)
     # two clay toggles hold it in front
     for h in Z(b, (1.392, 1.350), (1.336, 1.298)):
         u, w = 0., 1.2
@@ -95,7 +97,7 @@ def torso(b):
     for p in it.parts:          # the shoulder sits lower under the wrap
         if p['name'] in ('shirt', 'sleeve'):
             for v in p['v']: q = Vector((abs(v.x), v.y, v.z)) - J; h = q.dot(d); r = q - d * h; v -= Vector((math.copysign(r.x, v.x * r.x), r.y, r.z)).normalized() * .012 * soft((abs(v.x) - J.x + .07) / .035) * (1 - soft((h - cut) / .055)) * soft((r.z + .02) / .025)
-    N = lambda *n: [p for p in it.parts if p['name'] in n]; cp = N('cape'); gore(it, b, H, vb, GREEN, Z(b, 1.225, 1.190), off=-.014, wide=Z(b, 1.07, 1.12), much=.7, covered=lambda a, z: hem + .01 < z < Z(b, 1.265, 1.222) + .115 * f * abs(math.cos(rad(a))) ** .9); beneath(N('gore'), cp, gap=.041, edge=.012, deep=.049); beneath(N('shirt'), cp, gap=.031, edge=.012, deep=.045)
+    N = lambda *n: [p for p in it.parts if p['name'] in n]; cp = N('cape', 'yoke'); gore(it, b, H, vb, GREEN, Z(b, 1.225, 1.190), off=-.014, wide=Z(b, 1.07, 1.12), much=.7, covered=lambda a, z: hem + .01 < z < Z(b, 1.265, 1.222) + .115 * f * abs(math.cos(rad(a))) ** .9); beneath(N('gore'), cp, gap=.041, edge=.012, deep=.049); beneath(N('shirt'), cp, gap=.031, edge=.012, deep=.045)
     for p, g_, n__ in zip(N('coat') + N('front'), [.030] * len(N('coat')) + [.026] * 9, [2] * len(N('coat')) + [5] * 9): press(p, cp, g_, n__)
     join(); return it
 
@@ -110,9 +112,9 @@ def hands(b):
     plate(it, M, -180, 180, lambda s: hl * (.36 - .17 * math.sin(rad(s * 360))), lambda s: hl * (.62 - .17 * math.sin(rad(s * 360))), cols=SP(14), rows=(.5,), off=.003, relief=lambda s, t: .0012, bevel='tb', edges='tb', th=.004, lip=.01, name='wrap', **W); return it
 
 def skirt(b):
-    if b.k == 0: r = [(.08, .372, .282, .326, 2.05), (.24, .342, .256, .300, 2.05), (.36, .314, .226, .280, 2.05), (.50, .276, .194, .250, 2.1), (.64, .246, .176, .222, 2.1), (.76, .221, .159, .197, 2.15), (.86, .197, .141, .178, 2.2), (.94, .169, .131, .156, 2.2), (1.00, .151, .126, .130, 2.2), (1.05, .149, .127, .119, 2.2), (1.13, .154, .132, .132, 2.2)]
-    else: r = [(.08, .360, .270, .314, 2.05), (.24, .332, .244, .288, 2.05), (.36, .306, .214, .268, 2.05), (.50, .270, .190, .240, 2.1), (.64, .243, .170, .213, 2.1), (.77, .220, .153, .188, 2.15), (.87, .200, .136, .172, 2.15), (.96, .173, .114, .145, 2.15), (1.03, .140, .110, .114, 2.15), (1.10, .129, .113, .094, 2.15), (1.18, .139, .124, .103, 2.15)]
-    return Robe(r, Z(b, 1.03, 1.08), .10, F=((62, 13, .7), (96, 13, .8), (130, 13, .7)), G=((66, 7, .8), (92, 7, .8), (120, 7, .8)), f=(1., .97)[b.k], deep=.022, pinch=.008)
+    if b.k == 0: r = [(.08, .372, .282, .326, 2.05), (.24, .342, .256, .300, 2.05), (.36, .314, .226, .280, 2.05), (.50, .276, .194, .250, 2.1), (.64, .230, .176, .222, 2.1), (.76, .211, .159, .197, 2.15), (.86, .197, .141, .178, 2.2), (.94, .169, .131, .156, 2.2), (1.00, .151, .126, .130, 2.2), (1.05, .149, .127, .119, 2.2), (1.13, .154, .132, .132, 2.2)]
+    else: r = [(.08, .360, .270, .314, 2.05), (.24, .332, .244, .288, 2.05), (.36, .306, .214, .268, 2.05), (.50, .270, .190, .240, 2.1), (.64, .222, .170, .213, 2.1), (.77, .203, .153, .188, 2.15), (.87, .184, .136, .172, 2.15), (.96, .162, .114, .145, 2.15), (1.03, .140, .110, .114, 2.15), (1.10, .129, .113, .094, 2.15), (1.18, .139, .124, .103, 2.15)]
+    return Robe(r, Z(b, 1.03, 1.08), .10, F=((62, 13, .7), (96, 13, .8), (130, 13, .7)), G=((66, 7, .8), (92, 7, .8), (120, 7, .8)), f=(1., .97)[b.k], deep=.022, pinch=.008, hand=(.55, .75)[b.k])
 
 def on_bell(C, w, z0, z1):
     """Weights for stacked skirt layers: each point takes those of the nearest places on the bare bell C, so layers that lie over each other move side by side."""
@@ -160,7 +162,7 @@ def legs(b):
         t = (top - z) / (top - zf_[2]); x = mix(.050, .135, soft(t * 1.1)) * f; O = out(.0585, .020)(z) + .017 * t ** 3; q = lambda dx, o, dz=0.: C(C.at(x + dx * f, z + dz), z + dz, O + .010 + o); w = PW(q(0, 0))
         cord(it, [q(dx, .012) for dx in (-.036, -.033, -.018, 0, .018, .033, .036)], lambda t: (.0042, .0080, .0092, .0098, .0092, .0080, .0042)[round(t * 6)] * f, CLAY, w, 'toggle', n=8, both=False); cord(it, [q(math.cos(c_) * .011, .012 + .010 * abs(math.sin(c_)) - .006, math.sin(c_) * .0115 * f) for c_ in [math.tau * i / 10 for i in range(10)]], .0030, BELT, w, 'toggle_loop', n=5, loop=True, both=False)
     # trousers: they follow the leg itself. Under the skirt they have its colors, so a raised thigh that presses against the cloth reads as cloth lying tight over the leg
-    tight(it, b, lambda n, r: trousers(it, low=-.002, ramp=r), ((DEEP, 0., .26), (GREEN, .36, .66), (MOSS, .66, bb)), A.covers(b, 'legs'))
+    tight(it, b, lambda n, r: trousers(it, low=-.002, ramp=r), ((DEEP, 0., .26), (GREEN, .26, .66), (MOSS, .66, bb)), A.covers(b, 'legs'))
     return it
 
 def feet(b):
