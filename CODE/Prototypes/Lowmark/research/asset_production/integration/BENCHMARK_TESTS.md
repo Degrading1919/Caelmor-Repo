@@ -57,6 +57,11 @@ female). The male's mail no longer breaks through the backplate at the armhole i
 dented. Mail on top of the shoulder reads as mail. The comparison sheets were remade from this commit. Speed was not measured again: same triangles, about 2 percent
 more GPU vertices.
 
+## Echohewn Mantle, the woman's torso with solid horns (c8546de), untextured
+
+Passes. Full movement run on the female: nothing stretches, skin only at the hands, crossings 714 points (749 before). The horns keep their length and no longer sink into the mantle at the start
+of the cast. The mantle is smooth in front at six moments of the walk. This replaces the two horn faults listed for a77bf30.
+
 ## Echohewn Mantle, new weights (a77bf30), untextured
 
 Passes. Full movement run on both bodies: skin only at the hands; crossings 817 points on the male and 749 on the female (846 and 785 before).
