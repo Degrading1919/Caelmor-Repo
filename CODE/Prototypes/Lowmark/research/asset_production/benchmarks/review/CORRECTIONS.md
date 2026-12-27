@@ -1009,3 +1009,24 @@ Small, no new round needed: standing with the legs together, the bent knee still
 I did not repeat kneel, crouch, overhead and bow on this version.
 
 **Mirewrought torso (same commit):** still passes on both bodies. The back is clean in casting at 4.4 s, and the stone now reads as a hanging block.
+
+## Hollowglass, round 1 (8dabced)
+
+Both bodies next to the sheet, untextured, standing and in 21 views in movement. **The idea carries: one broken side, one plain side, readable at once at game distance and like no other set. The glass and the plain steel both need one more pass. Three points.**
+
+![Hollowglass, round 1](hollowglass_1.jpg)
+
+**What works:** the uneven outline, the narrow Y of the helmet, the lopsided skirt with its torn tails, the metal lips around the shards, the plain boots.
+
+1. **Glass.** To the question: it reads as neither broken glass nor polished stone, but as a cut gem or folded paper, because every piece is a fan of similar triangles around a peak. In the run the shoulder looks like a many-sided ball. On the sheet each piece is a thick slab: one or two broad, almost flat faces, a clear beveled rim, and long pointed ends. Build it that way, with a few uneven bites and one or two sharp breaks in the edge, no center peak. The chest shard should be longer and more blade-like. The tip on the back is a small lump now; make it a real sharp point.
+2. **Knees.** The left glass is a flat shield with a notched top that stands in front of the leg; from the side and in the run it floats. Wrap it around the knee and set it into a strap or metal lip. The plain right cap sinks into the shin cuff when standing.
+3. **Plain steel.** To the question: it is empty rather than quiet, and chest and back look inflated, like a padded shirt. The brief asks for smooth and *severe*. Without adding ornament: a soft center ridge, a clear break under the chest, firm sides toward the waist, a center line down the back, and the slim ridge on the helmet, which I cannot see in the views from behind and from the side.
+
+**The modeling thread's other questions:**
+- *Left shoulder higher:* yes, keep it. It is the main feature of the outline.
+- *Casting at 1.2 s:* acceptable. The glass lies over the end of the chest shard for a moment and does not look like a fault.
+- *Mail gap in front:* fine; paint will fill it.
+
+## Ashsteel, longer front strips (same commit)
+
+Still passes on both bodies. In the run the strips follow the thigh and the middle plate stays flat; standing looks as before.
