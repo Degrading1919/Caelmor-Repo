@@ -1094,3 +1094,31 @@ Both bodies next to the sheet, untextured, standing and in 24 views in movement.
 Small: the back of the collar has a dark notched opening beside the shoulder, seen from the side.
 
 The kneeling fold over the raised thigh is acceptable; that pose is rare.
+
+## Dawnmetal, round 2 (86607a8)
+
+![Dawnmetal, round 2](dawnmetal_2.jpg)
+
+Both bodies, untextured, standing and in movement. **Three of the four points are solved, and one small part of the third is left.** The chest has a form now, full above and hollow toward the waist, and the line stays almost straight in the walk. The back plate has a clean edge, the shoe is one smooth form, and the longer front plate gives the hips a finished look.
+
+1. **Mail under the front plate, on the man.** With the legs together, as he stands in the game, it still hangs as stiff, overlapping blocks. It looks smooth only with the legs apart, as in the modeling pose. On the woman it is flatter but ends in a square corner. Make it one surface that lies against the thighs, or leave it out, since the trousers beneath are dark already.
+
+The nick at the woman's armhole at 4.4 s and the bend in the run are small and short; I accept them as open remarks. I did not repeat the overhead pose, where the notes say the woman's shoulder caps pass through the back plate.
+
+**Hollowglass** still passes with the changed trousers on the woman, seen standing and in the run.
+
+## Fell stag, round 1 (86607a8)
+
+Both bodies next to the sheet, untextured, standing and in 22 views in movement, with the hood beside Ash hound's. **A good coat with a clear idea: laced front and spine, one horn, long tails that lift in the run. What the sheet lives from, the sharp swept points, is still too round. Five points.**
+
+![Fell stag, round 1](fell_stag_1.jpg)
+
+**What works:** the bodice with its narrow panels, the lacing, the horn on the scarf, the coat from the side and in the run, the plates on forearms and shins, and drawing the bow.
+
+1. **Cape.** To the question about the corners: not sharp enough. It is a smooth bell with an almost level hem, and when standing the corners disappear beside the arms. On the sheet two long points stand out over the arms, and the hem rises steeply between them, in front and behind. The crossing at the back is only a line on a flat surface; make it a real overlap with a few broad folds that run from the throat to the points.
+2. **Coat from the front.** When standing it reads as a plain round skirt. The outer corners are rounded and the tails hide behind the legs. Give each outer corner a real point and let the front edge sweep back in one long curve, so that the points show beside the shins from the front as well. The brief lets the back view decide the length, and that still holds.
+3. **Hood.** To the question whether it is distinct from Ash hound's: no. From the front and side it is nearly the same round hood in another color. Make it taller and narrower, with the brow drawn forward to a point and flatter, more angular sides. The crown also ends in a small blunt notch, and there is a dent at the back of the head.
+4. **Neck.** Between scarf and throat a brown collar stands off with dark gaps around it, and in casting at 0.8 s it shows as loose dark strips. Let the scarf close around the neck, as on the sheet, and drop the collar.
+5. **Chopping.** Large ragged pieces of dark cloth hang under the arm on both bodies. It is a common action and seen from close by, so this needs fixing. The shirt showing in the overhead pose is acceptable.
+
+Small: on the woman two dark slits show in the bodice seams on the chest. Leaving out the instep plate is fine.
