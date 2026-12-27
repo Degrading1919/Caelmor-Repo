@@ -204,3 +204,20 @@ I was wrong to call for a clip change. The movement thread swung the arm 15 to 4
 - Try once to keep the armhole covered, for example with the top lame following the shoulder bone instead of the upper arm, or a small fixed plate under it. It must not spoil idle, walk, run and the weapon swings.
 - Clean up the thin pale slivers at the lower edge of the opening in either case.
 - If the cover does not work in one try, leave it. Mail showing at the armhole is believable armor. Collin should then see that moment and decide.
+
+## Serpent torso, round 2 (1651bfb), and Steel's armhole
+
+Both bodies, untextured, standing and in 16 views in movement. **The Serpent torso passes for painting. One moment in casting goes to Collin.**
+
+![Serpent torso, round 2](serpent_corrections_2.jpg)
+
+| Point from round 1 | Result |
+|---|---|
+| 1. Open loops under the shoulders | Solved. Only a small closed tip shows below the front scales, and it reads as one more scale |
+| 2. Front rims that stop short | Solved. The rims start under the neck folds, and the opening beside the brooch is closed |
+| 3. Casting from behind, 4.4 s | The hole on the man and the dark nicks on the woman are gone. The modeling thread reports one cut edge left on a lower left scale. That is minor |
+| 4. Casting from the front, 1.2 and 2.4 s | **Open, for Collin.** The scales of the forward shoulder still cut into each other. At normal distance the shoulder looks a little untidy, but nothing looks torn off |
+
+The set now has 21,298 triangles on the man and 21,126 on the woman (the modeling thread's count), above the provisional 20,000. The speed test with the final sets should show whether that matters. Collin should see the number.
+
+**Steel's armhole in casting.** The modeling thread tried a smaller opening twice, and the mail came through the added steel. A top lame on the shoulder bone had already failed in an earlier version. It stops there, and I agree. The mail at the armhole stays, and Collin decides whether that is acceptable.
