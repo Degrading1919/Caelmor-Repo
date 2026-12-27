@@ -145,3 +145,18 @@ The development build is the real game with the new bodies, sets and clip on its
 - The sheen on metal and scales shows in daylight and almost disappears in shade. That is natural, but it means that sheen alone can't separate the materials.
 
 **For the final pictures:** both bodies, corrected models and paint; no townsperson in front; short grass at the Landing so the feet show; Steel's sword turned so its flat side is visible, because it now shows only its edge; and performance and geometry numbers.
+
+## Serpent torso, round 1 (7ee5b0d)
+
+Both bodies, untextured, standing and in 24 views in movement. **From behind it now holds in idle, walk and run, on both bodies. The front of the shoulders is not finished: four points are open, and 1 to 3 should be fixed before the torso is painted.**
+
+![Serpent torso, round 1](serpent_corrections_1.jpg)
+
+What is right: the scales on the back lie in clear layers with whole rims, the rims are rounder, and the chest strips end cleanly. The bow pose holds.
+
+1. **Open loops under the shoulders, both bodies, standing and idle.** From the front, the rear side scales show edge-on as thin loops, with the background visible between scale and arm. They look like loose straps. On the sheet the shoulder is one closed shape. Give those scales a filled inside and lay them closer to the arm. I did not list this in earlier reviews and should have.
+2. **Front rims that stop short, both bodies, standing.** The pale rims of the front scales end in cut-off stubs, and a small dark opening shows beside the brooch. On the sheet each rim runs under the next scale or the collar. Continue them until they are covered.
+3. **Casting from behind, 4.4 s.** On the man the mantle splits at the right shoulder and shows a hole. On the woman there are dark nicks in the lower left scales. Holes count as faults in any movement.
+4. **Casting from the front, 1.2 and 2.4 s, both bodies.** The scales of the forward shoulder cut into each other and their inner ends look torn. This matters less: it is brief, and I expect archers to cast rarely. Still, Collin asked for this set to be tested in casting, so if it can't be solved within reason, show it to Collin instead of leaving it out.
+
+The nick in the man's pale panel in the walk is too small to hold anything up. I could not tell it apart from the shadow there.
