@@ -496,3 +496,39 @@ Both bodies next to the sheet, untextured, standing and in 24 views in movement.
 5. **Frayed hems.** The nicks on the skirt are large enough at game distance, but few and even, so they read as scallops. Mix large and small nicks at uneven distances.
 
 Small: the two sleeve rolls are fat enough, but look like two separate rings. On the sheet they are soft, slanted folds that run into each other. The gloved fingers can wait for the answer about bare hands.
+
+## Copper, round 4 (07e34af)
+
+**Copper's shapes pass on both bodies.** I looked at the neck from four sides on both: the yoke closes it all the way round, no shirt comes through at the nape, and the jagged edge under the chin is gone.
+
+![Copper, round 4](copper_4.jpg)
+
+## Homespun, round 2 (07e34af)
+
+Both bodies, untextured, standing and in 24 views in movement. **Homespun's shapes pass on both bodies.**
+
+![Homespun, round 2](homespun_2.jpg)
+
+- The rope is plump with shallow grooves, and the knot is full and reads as a knot from a distance.
+- The patch keeps its shape at rest and in the walk.
+- The cape has a clear point and stays closed in casting at 4.4 s. The hood has no dot any more.
+- The torn edges are uneven, and the sleeve folds run into each other. Bare fingers follow the sheet.
+- The dark areas on the raised thigh in the run are shadows of arm and rope, not cloth coming through.
+
+Small, no new round needed: on the man, a brown strip shows between tunic and rope in the run at 0.5 s, and a pale speck on the front of the cape in casting at 1.2 s.
+
+## Goat leather, round 1 (07e34af)
+
+Both bodies next to the sheet, untextured, standing and in 16 views in movement. **Goat leather has its own silhouette and is not a reworked Boarhide or Serpent. Its softness, the point of this set, is not there yet.**
+
+![Goat leather, round 1](goat_1.jpg)
+
+**What works:** the round, bundled outline, fleece at every opening, the skirt with its rounded center panel, the forearm toggles and the boots.
+
+1. **Quilting is too hard.** The diamonds have flat faces and sharp edges and read as cut studs, on the hood as a pine cone. The sheet has large, flat, gently puffed cushions with thin seams between them. Shade each cushion smoothly, keep the middle broad and put the depth only at the seam. Make the diamonds larger, first on chest and hood.
+2. **Fleece collar.** In front it ends in four separate, hanging lobes, and behind it has flat faces and corners. On the sheet it is one full double roll that wraps the neck and meets at the toggle. Round it and bring its ends together.
+3. **Breast toggle.** Ours is a dark hook that stands upright and away from the chest. The sheet has a toggle lying flat and level, held by a loop on each side.
+4. **Casting, 2.4 s:** the collar covers the face up to the nose on both bodies. The notes speak of the chin only. Let the front of the collar follow the chest, not the head or the raised arm.
+5. **Casting, 4.4 s, from behind:** two dark openings in the cape on both bodies, as on the first Homespun cape.
+
+Small: the fleece along the cape hem is thinner than on the sheet.
