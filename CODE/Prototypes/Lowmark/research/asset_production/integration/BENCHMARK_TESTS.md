@@ -3,6 +3,22 @@
 Experimental, 26 December 2026. Covers section 8 of `benchmarks/BRIEF.md`, the speed half of section 5 and the
 matched views of section 9. Nothing here touches the live game. Fitting limits are in `BENCHMARK_LIMITS.md`.
 
+## Fixes in the run and on the sleeves, 0a8cb9f and 7491bdf (December 27)
+
+Full movement test repeated on the four changed sets, both bodies. **All pass.**
+
+| Set | Commit | Crossings man / woman, before | Now | Skin, most points |
+|---|---|---|---|---|
+| Skirl | 0a8cb9f | 224 / 197 | 193 / 173 | 1 / 0 |
+| Stillsilver | 0a8cb9f | 288 / 307 | 229 / 246 | 1 / 0 |
+| Homespun | 7491bdf | 268 / 354 | 265 / 357 | 9 / 8 |
+| Goat leather | 7491bdf | 331 / 339 | 310 / 343 | 1 / 2 |
+
+- **Skirl:** the dark patch on the rear plate is gone in the run at .1, .5 and .6 s, and so is the one in the crouch.
+- **Stillsilver:** the pieces on the thigh and the patch in the crouch are gone. A few dark specks remain on the lower rear plate in the run at .5 s, both bodies. In the crouch a part from the front still shows at the seat, more on the woman.
+- **Homespun:** the loose flaps are gone in casting at 2.4 s and in the run at .4 s. In the bow and the chop the sleeve hangs from the arm as one piece. Small pointed pieces remain in the armpit there (bow 1 s from behind, chop .8 s).
+- **Goat leather:** still a dark ragged edge on the man and loose quilt pieces on the woman in the chop at .8 s.
+
 ## Stillsilver and Skirl, untextured, 3aeefc8 (December 27)
 
 First full movement test, both bodies, bare skin marked, no cast shadow. **Both pass, with the faults below.**
