@@ -74,7 +74,8 @@ def sash(s, i, face, pale=False, streak=.6, scales_=False, base=0.):
         return p, [(None, (v, BELLY, np.full(len(v), .70, F), np.zeros(len(v), F)), [])]
     st = gauss(k - .58 - bend, .10) * step(.12, .4, g) * step(.92, .6, g); fc, show = (rows(al - a0, (w - lo) / 1.19, .030, .15, .2), step(.42, .22, k + .06 * noise(p.P / .05, 57)) * step(.04, .12, k) * step(.05, .2, g) * step(.98, .8, g)) if scales_ else (None, 0.)
     v, pal, r, m = serpent(p, fc, show, base=base, grad=.14, streak=.7 * streak * st, seed=i); h = level(p, z); v = v + .13 * (step(.25, .75, h) - .5) - .12 * step(.14, .0, h)      # each wrap runs from dark to light, so the wraps part in shade, where no sheen helps
-    return p, [(None, (v, pal, r - .05 - .04 * st, m), [])]
+    under = np.maximum(step(-.25, -.60, p.N[:, 2]) * step(.30, .10, h), step(.10, .02, s.al[p.i]) * step(.10, .02, s.ao[p.i]))      # the rolled underside and buried cloth: dark and matte, or they flash where the wraps part in the bow
+    return p, [(None, (v - .20 * under, pal, np.maximum(r - .05 - .04 * st, .98 * under), m), [])]
 def strap(s, ids_line, i, side=False):
     """A reed strap. Round a limb it is measured from its own middle height; a hanging strap from its own middle line."""
     p = Plate(s, [i], ids_line, (0, -1, 0), 'round')
