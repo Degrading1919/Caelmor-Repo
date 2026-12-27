@@ -309,6 +309,8 @@ Both bodies, standing, paint only and 8 views in movement.
 - **The hard edge above the belt is gone** on both bodies, front and back. **The Serpent paint passes.**
 - **The pale slivers on the man's back are still there** in the bow, from 0.4 to 0.9 s, seen from behind at close zoom. The texture thread showed that they are a small opening between the wraps, that no skin shows, and that darker paint did not hide it. The camera sits behind the archer in exactly this movement, so the opening should be closed in the shape. At default distance it can hardly be seen.
 
+**Final game pictures of the woman (1a2e9f6):** seen in all three places and four views. They match the trial pictures, so the result above stands: the woman's set passes, and Greyharrow's shade is Collin's choice. The man follows after the torso change.
+
 # New families, untextured
 
 ## Iron, round 1 (1528067)
