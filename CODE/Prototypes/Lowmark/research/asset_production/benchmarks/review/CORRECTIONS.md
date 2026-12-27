@@ -413,3 +413,36 @@ The fold now sits at the widest line, and straight planes run from there to the 
 Small, no need to act: the waist band's upper edge rises a little in front, over the chest plate.
 
 Painting waits, because Collin holds bulk textures until the benchmarks are judged in the game. The two differences from the sheet noted in round 1 (flat center plates, added back plate) stay open for Collin; the chest fold is now close to the sheet's.
+
+## Copper, round 1 (7bfe0aa)
+
+Both bodies next to the sheet, Iron and Steel, untextured, standing and in 16 views in movement. **Copper has its own silhouette and construction. The shoulder caps and the helmet need another pass.**
+
+![Copper, round 1](copper_1.jpg)
+
+**What works:** the brimmed helmet, the single disc on a leather jerkin, the round hip petals and knee domes, and the lacing. Next to Iron's boxes and Steel's tapered plates it can't be mistaken.
+
+1. **Shoulder caps.** The inner edge runs in steps and has a notch where the cap turns down, visible from the front and from behind on both bodies. On the sheet it is one smooth, round cap with a rolled edge. The two rings below it should also stay clearly separate.
+2. **Helmet.** From the side and behind, a tall, dark, straight tube stands between brim and collar. On the sheet the dome comes down further at the back, the brim slopes down, and the face guard narrows to the chin. Lower and deepen the dome, tilt the brim, and draw the dark part in toward the neck.
+3. **Rolled edges.** They are the sheet's signature: thick, round rims on shoulders, petals, forearms and shins. Ours are mostly thin lips. Make them fuller.
+4. **Straps of the disc.** The two upper straps end on the jerkin just before the disc. Let them reach it, or leave them out as on the sheet.
+
+Small: the shin lacing sits at the side; on the sheet it is in front.
+
+**Skin under the collar in casting:** I looked from behind at 1.2 and 2.4 s on both bodies and saw shirt and strap, no skin.
+
+## Boarhide, round 1 (7bfe0aa)
+
+Both bodies next to the sheet, untextured, standing and in 16 views in movement. **Boarhide has its own silhouette and is not a reworked Serpent. The bristles and edges, which make the material, need another pass.**
+
+![Boarhide, round 1](boarhide_1.jpg)
+
+**What works:** the short cape over a stitched vest, the hip slabs, the green undershirt, the boots, and the large crosses. The number of stitches is right: the sheet shows about as many. It moves well, including the bow.
+
+1. **Bristles.** They read as leaves or feathers: broad, flat triangles in one row. The sheet has many narrow strands of uneven length in overlapping rows. Use narrower tufts in two staggered rows. The same goes for the tops of the boots, which are a thick, combed roll on the sheet.
+2. **Slab thickness.** The slabs look like cloth with a cord sewn on. On the sheet a broad, pale, raw edge with nicks shows how thick the hide is. Replace the round cord with a flat, wide edge, first on cape and hip slabs.
+3. **Cape and sleeve, man.** At rest the sleeves cover the lower corners of the cape from behind. The cape should lie over them, as on the woman.
+4. **Clasp.** The sheet has a round leather disc with a cross; ours is a shield-shaped tab.
+5. **Forearm cuffs.** The upper ring is a thick tube standing off the arm. The sheet has a flat, flared band.
+
+Small: the dark strip on the hood ends in a loose step above the forehead; the sheet has a cross there. The trousers are tighter than on the sheet, where they fold over the boots.
