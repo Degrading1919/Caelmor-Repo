@@ -7,7 +7,7 @@ from plate import Hull, Limb, under, plate, curve, line, soft, clamp, mix
 from hide import Norm, Cape, beneath, tube, fold, cord, strip, shoe, seam
 from slab import slat, slim
 from drape import cape_bind
-from robe import Robe, robe_bind, fray, rope
+from robe import Robe, robe_bind, fray, rope, layer
 OAT = ('#5a4d38', '#8c7b5c', '#b7a582', '#d8c9a8'); MOSS = ('#2f2a1b', '#4d4730', '#6d6547', '#918864'); DEEP = ('#282417', '#403b28', '#5b543b', '#7b7354'); LINEN = ('#5e5644', '#8f866e', '#bbb196', '#ddd5bd'); WRAP = ('#1e1814', '#352b25', '#4e4138', '#6f5f53')
 ROPE = ('#5a4424', '#8f6f3f', '#bd9a60', '#e2c48c'); WOOD = ('#4a2814', '#7d4823', '#a86a37', '#cf9458'); SHOE = ('#24150d', '#432a1b', '#61402a', '#875d3f'); SOLE = ('#1a100a', '#2f1e13', '#4a3020', '#694730'); DYE = ('#262c18', '#3f4a28', '#59663a', '#7a8855'); INK = ('#15120b', '#201c12', '#2e291b', '#3f3927')
 new = lambda b, n, slot: Worn(b, 'x', 'Homespun ' + n, slot, 'steel', 9000, metal=WOOD, wrap=OAT); Z = lambda b, m, f: (m, f)[b.k]; rad = math.radians; SP = lambda n: tuple(i / n for i in range(1, n)); fa = lambda a: abs((a + 180) % 360 - 180)
@@ -54,7 +54,7 @@ def torso(b):
     for p in it.parts:          # the shoulder sits lower under the cape
         if p['name'] in ('shirt', 'sleeve'):
             for v in p['v']: q = Vector((abs(v.x), v.y, v.z)) - J; h = q.dot(d); r = q - d * h; v -= Vector((math.copysign(r.x, v.x * r.x), r.y, r.z)).normalized() * .012 * soft((abs(v.x) - J.x + .07) / .035) * (1 - soft((h - cut) / .055)) * soft((r.z + .02) / .025)
-    pn = [p for p in it.parts if p['name'] == 'panel']; cp = [p for p in it.parts if p['name'] == 'cape']; beneath([p for p in it.parts if p['name'] in ('shirt', 'side')] + pn[1:], cp, gap=.036, edge=.012, deep=.04); beneath(pn[:1], cp, gap=.016, edge=.010, deep=.03); join(); return it
+    pn = [p for p in it.parts if p['name'] == 'panel']; cp = [p for p in it.parts if p['name'] == 'cape']; beneath([p for p in it.parts if p['name'] in ('shirt', 'side')] + pn[1:], cp, gap=.036, edge=.012, deep=.04); beneath(pn[:1], cp, gap=.024, edge=.010, deep=.035); join(); return it
 
 def hands(b):
     """Dark cloth strips wound from below the elbow to the palm; the fingers are bare, as on Echohewn: the skin that is not under a wrap has to stay visible."""
@@ -73,7 +73,7 @@ def skirt(b):
     return Robe(r, Z(b, 1.0, 1.05), .16, F=((40, 9, .5), (68, 10, .9), (98, 11, 1.1), (126, 10, .8), (152, 10, 1.), (173, 7, .8)), G=((62, 6, 1.), (84, 6, 1.2), (112, 6, 1.), (136, 6, 1.2), (160, 5, 1.)), f=(1., .97)[b.k], deep=.042, pinch=.013)
 
 def legs(b):
-    it = new(b, 'Robe Skirt', 'legs'); trousers(it, low=-.002, ramp=SHOE); C = skirt(b); f = C.f; HP = {'Hips': 1}; belt, bb = Z(b, 1.050, 1.098), Z(b, .992, 1.042); top = Z(b, 1.010, 1.060); bd = robe_bind(b, bb - .03, b.J['LeftUpLeg'].z - .20, front=(.020, .075)); out = lambda o, g=.003: (lambda z: g + (o - g) * soft((top - .02 - z) / .16))
+    it = new(b, 'Robe Skirt', 'legs'); trousers(it, low=-.002, ramp=SHOE); C = skirt(b); f = C.f; HP = {'Hips': 1}; belt, bb = Z(b, 1.050, 1.098), Z(b, .992, 1.042); top = Z(b, 1.010, 1.060); bd = robe_bind(b, bb - .03, b.J['LeftUpLeg'].z - .20, front=(.020, .075), back=(.010, .15)); out = lambda o, g=.003: (lambda z: g + (o - g) * soft((top - .02 - z) / .16))
     # the change from leg to leg lies near the slit, so the front panels stay flat
     U_, O_, Y_ = out(-.036, -.002), out(.004), out(.024, .008); RW = lambda h: tuple((top - z) / (top - h) for z in (.93, .84, .75, .66, .585, .51, .435, .36)); k = dict(role='wrap', bind=bd, smooth=64, th=.0045, rim='', bevel='b')
     def sheet(a0, a1, zb, o, zt=top, rows=(.2, .4, .6, .8), **q): return plate(it, lambda a, h, x=0.: C(a, h, o(h) + x), a0, a1, zt, zb, rows=rows, **{**k, **q})
@@ -84,7 +84,7 @@ def legs(b):
     # darker robe underneath, all round, longest in front of the shins; its columns are those of the outer cloth, so the two bend alike
     lay = lambda o: (lambda p: bd(Vector((p.x, p.y, 0)) * (1 + o * soft((.01 - p.y) / .06) / max(.05, math.hypot(p.x, p.y))) + U * p.z))      # each layer takes the weights of the outer cloth right in front of it (behind, both keep their own)
     K = (q1(.5) - q0(.5)) / 360; cu, eu = fray(lambda s: .185 + .012 * math.sin(math.tau * 4 * s + 1), 0, 3, .009, .026, 4, cols=[c * K for c in cs] + [mix(K, 1, q) for q in (0, .33, .67)])
-    sheet(q0, lambda t: q0(t) + 360, eu, U_, cols=cu, rows=RW(.185) + (.93,), edges='b', lip=.03, both=False, ramp=DEEP, name='under_robe', bind=lay(.040))
+    sheet(q0, lambda t: q0(t) + 360, eu, U_, cols=cu, rows=RW(.185) + (.93,), edges='b', lip=.03, both=False, ramp=DEEP, name='under_robe', bind=layer(C, U_, O_, bd, .15, top))
     # short side flaps, cut on a slant
     cs, ed = fray(lambda s: curve((0, bb - .02), (.10, Z(b, .86, .90)), (.30, Z(b, .785, .815)), (.55, Z(b, .760, .790)), (.80, Z(b, .775, .805)), (.94, Z(b, .83, .87)), (1, Z(b, .90, .94)))(s), 18, 2, .008, .024, 4); sheet(38, 146, ed, Y_, cols=cs, edges='blr', bevel='blr', lip=.02, ramp=MOSS, name='side_flap', bind=lay(-.020))
     # the patch: square, plain and slightly crooked, with eight stitches
@@ -107,12 +107,12 @@ def legs(b):
     # trousers move with the cloth above the hem, so a raised knee cannot come through
     it.clear(A.covers(b, 'legs'), only=('trousers',)); under(it, 'trousers', C.H, Z(b, .66, .66), 1.2, lambda a, z: False, share=(.70, .64)[b.k], wide=1.6)
     def tb(v):
-        q = soft((v.z - .29) / .16); o = {}
-        for w, m in ((bd(Vector((v.x * 1.4, v.y * 1.4, v.z))), q), (b.weights(v), 1 - q)):
+        q = soft((v.z - .25) / .13); o = {}
+        for w, m in ((bd(Vector((v.x * 1.1, v.y * 1.4, v.z))), q), (b.weights(v), 1 - q)):
             for n, x in w.items(): o[n] = o.get(n, 0) + x * m
         return o
     for p in it.parts:
-        if p['name'] == 'trousers': p['bind'] = tb
+        if p['name'] == 'trousers': p['bind'] = tb; keep = [i for i, q in enumerate(p['f']) if max(p['v'][x].z for x in q) < bb]; p['tone'] = [p['tone'][i] for i in keep]; p['f'] = [p['f'][i] for i in keep]
     return it
 
 def feet(b):

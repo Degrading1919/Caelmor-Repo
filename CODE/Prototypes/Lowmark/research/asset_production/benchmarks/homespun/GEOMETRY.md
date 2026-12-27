@@ -1,6 +1,6 @@
 # Homespun: geometry
 
-27 December 2026. Second version, after review round 1, untextured, both bodies. Not in the game.
+27 December 2026. Third version, after review round 2 (passed) and the movement test, untextured, both bodies. Not in the game.
 
 Brief: `../briefs/mage/01_HOMESPUN.md`. Build: `homespun.py`, with the skirt surface, frayed hems and twisted rope in `../tools/robe.py`. Pictures: `homespun_geometry.jpg`.
 
@@ -11,11 +11,11 @@ A plump twisted rope with a full knot and two hanging ends, sleeves pushed up in
 | Piece | Triangles | GPU vertices |
 |---|---|---|
 | head | 1,044 / 1,044 | 652 / 652 |
-| torso | 4,386 / 4,404 | 2,974 / 2,981 |
+| torso | 4,386 / 4,404 | 2,975 / 2,981 |
 | hands | 3,120 / 3,120 | 2,689 / 2,687 |
-| legs | 8,085 / 7,852 | 6,195 / 6,019 |
+| legs | 8,049 / 7,816 | 6,181 / 6,003 |
 | feet | 2,342 / 2,342 | 1,768 / 1,762 |
-| **Set** | 18,977 / 18,762 | 14,278 / 14,101 |
+| **Set** | 18,941 / 18,726 | 14,265 / 14,085 |
 
 ## Changed after round 1
 - Patch: moved outward. The change from one leg to the other now lies near the slit, so both front panels stay flat and the patch keeps its size when standing and walking.
@@ -26,6 +26,11 @@ A plump twisted rope with a full knot and two hanging ends, sleeves pushed up in
 - Sleeve folds lie at a slant and run into each other on one side.
 - Hood: a seam over the crown, as on the sheet, closes the tip.
 - Bare fingers: the glove is gone. The test page treats this set like Echohewn since 6123626. The game needs the same rule when the set is integrated.
+
+## Changed after round 2 and the movement test
+- Walk: the under-robe no longer breaks through beside the patch. In front, each place on it now bends exactly like the outer cloth before it.
+- Run: the trouser leg no longer comes through the back of the skirt. The trousers follow the cloth lower down.
+- The tunic lies deeper under the cape, and the trousers end below the rope.
 
 ## Changes from the sheet
 - Three hems instead of five, and no leather tabs on the cape, as the brief rules.
@@ -39,6 +44,6 @@ A plump twisted rope with a full knot and two hanging ends, sleeves pushed up in
 Looked at on both bodies: standing, walk, run from four sides, casting, crouch, kneel, high step.
 
 ## Known faults
-- Crouch: one small speck of the under-robe comes through the outer cloth over the right thigh.
+- Crouch: one or two small specks of the under-robe come through the outer cloth over the right thigh.
 - Kneel and high step: the patch turns out of sight as the cloth folds between the legs. The start of the hanging rope ends lifts off the hip.
 - Colors are placeholders.

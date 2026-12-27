@@ -12,11 +12,15 @@ def on_surface(w, pts):
     def f(p): q = [(g, 1 / (d + 1e-4) ** 2) for g, _, d in T.find_n(p, 4)]; return w(sum((g * k for g, k in q), Vector()) / sum(k for _, k in q))
     return f
 
-def cape_bind(b, C, arm=.60, back=.45):
-    """A short cape: chest near the neck, shoulder over the shoulder, and part upper arm at the hem. arm and back: the arm's share at the hem in front and behind."""
+def ride(w, P, loop=False):
+    """For a roll lying on a cape: every ring takes the weights of the cape under its middle, so the roll keeps its round section."""
+    return on_surface(w, [p.lerp(q, k / 6) for p, q in zip(P, P[1:] + (P[:1] if loop else [])) for k in range(6)])
+
+def cape_bind(b, C, arm=.60, back=.45, start=.065):
+    """A short cape: chest near the neck, shoulder over the shoulder, and part upper arm at the hem. arm and back: the arm's share at the hem in front and behind. start: how far from the middle the front begins to follow the shoulder."""
     x0 = b.J['LeftArm'].x
     def w(p):
-        x = abs(p.x); r = soft((p.y - C.cy + .03) / .14); q = mix(soft((x - .065) / .140), clamp((x - .02) / (x0 + .09)) ** 1.2, r); u = mix(arm, back, r) * soft((x - x0 + .01 + .03 * r) / (.13 + .05 * r)); S = 'Left' if p.x > 0 else 'Right'
+        x = abs(p.x); r = soft((p.y - C.cy + .03) / .14); q = mix(soft((x - start) / .140), clamp((x - .02) / (x0 + .09)) ** 1.2, r); u = mix(arm, back, r) * soft((x - x0 + .01 + .03 * r) / (.13 + .05 * r)); S = 'Left' if p.x > 0 else 'Right'
         return {k: v for k, v in {'Spine2': 1 - q, S + 'Shoulder': q * (1 - u), S + 'Arm': q * u}.items() if v > 1e-4}
     return on_surface(w, [C(a * 4, h / 24) for a in range(90) for h in range(27)])
 

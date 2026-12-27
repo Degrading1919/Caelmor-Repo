@@ -3,9 +3,9 @@ import math
 from mathutils import Vector
 from plate import soft, clamp, mix, curve
 
-def quilt(it, S, a0, a1, top, bot, nx, nz, puff, bind, ramp, off=0., name='quilt', both=True, warp=None, wa=None, tone=0., inner=.56, smooth=44, **k):
-    """A quilted panel. The seams are edges of the mesh: nx diamonds across and nz up and down, each with a rounded middle puff high. a runs a0(t)..a1(t), height runs top(s)..bot(s). warp and wa bend the spacing up and down, and across."""
-    c = lambda q: q if callable(q) else (lambda _: q); A0, A1, T0, T1, O = c(a0), c(a1), c(top), c(bot), off if callable(off) else (lambda s, t: off); W = warp or (lambda t: t); V = wa or (lambda s: s); n, m = 2 * nx, 2 * nz; v = []; f = []; tn = []; idx = {}; ref = []
+def quilt(it, S, a0, a1, top, bot, nx, nz, puff, bind, ramp, off=0., name='quilt', both=True, warp=None, wa=None, tone=0., inner=.80, smooth=88, **k):
+    """A quilted panel. The seams are edges of the mesh: nx diamonds across and nz up and down (halves allowed), each a broad cushion puff high that only falls away close to its seam. a runs a0(t)..a1(t), height runs top(s)..bot(s). warp and wa bend the spacing up and down, and across."""
+    c = lambda q: q if callable(q) else (lambda _: q); A0, A1, T0, T1, O = c(a0), c(a1), c(top), c(bot), off if callable(off) else (lambda s, t: off); W = warp or (lambda t: t); V = wa or (lambda s: s); n, m = round(2 * nx), round(2 * nz); v = []; f = []; tn = []; idx = {}; ref = []
     def P(x, y, o): s, t = V(x / n), W(y / m); return S(mix(A0(t), A1(t), s), mix(T0(s), T1(s), t), O(s, t) + o)
     def node(x, y, o):
         q = (round(x, 3), round(y, 3))
@@ -14,11 +14,15 @@ def quilt(it, S, a0, a1, top, bot, nx, nz, puff, bind, ramp, off=0., name='quilt
     for i in range(n + 1):
         for j in range(m + 1):
             if (i + j) % 2 == 0: continue
-            mid = node(i, j, puff); C = [(i, j - 1), (i + 1, j), (i, j + 1), (i - 1, j)]; ok = [0 <= x <= n and 0 <= y <= m for x, y in C]
+            mid = node(i, j, puff * 1.05); C = [(i, j - 1), (i + 1, j), (i, j + 1), (i - 1, j)]; ok = [0 <= x <= n and 0 <= y <= m for x, y in C]
             for q in range(4):
                 a, b = C[q], C[(q + 1) % 4]
                 if not (ok[q] and ok[(q + 1) % 4]): continue
-                ia, ib = (node(mix(i, x, inner), mix(j, y, inner), puff * .84) for x, y in (a, b)); f += [[node(*a, 0.), node(*b, 0.), ib, ia], [ia, ib, mid]]; tn += [tone - .10, tone + .03]
+                h = ((a[0] + b[0]) / 2, (a[1] + b[1]) / 2)
+                for a_, b_ in ((a, h), (h, b)):         # the seam also bends halfway, so the outline stays round
+                    r = [[node(mix(i, x, k), mix(j, y, k), puff * u) for x, y in (a_, b_)] for k, u in ((1., 0.), (inner, .74), (.42, 1.))]
+                    for w, (p, q_) in enumerate(zip(r, r[1:])): f.append([p[0], p[1], q_[1], q_[0]]); tn.append(tone + (-.12, .02)[w])
+                    f.append([r[2][0], r[2][1], mid]); tn.append(tone + .03)
     F = []
     for q in f:
         nrm = sum(((v[q[i]] - v[q[0]]).cross(v[q[i + 1]] - v[q[0]]) for i in range(1, len(q) - 1)), Vector()); o = sum((ref[x] - v[x] for x in q), Vector()); F.append(q if nrm.dot(o) > 0 else q[::-1])

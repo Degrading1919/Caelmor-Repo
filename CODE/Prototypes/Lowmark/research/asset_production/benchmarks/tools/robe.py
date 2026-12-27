@@ -1,5 +1,6 @@
 # Long robe skirts: one shared cloth surface for all layers, weights that let the layers move alike, frayed hems, and twisted rope. Works together with plate.py and hide.py.
 import math
+from mathutils.kdtree import KDTree
 from mathutils import Vector
 from plate import Hull, plate, curve, line, soft, clamp, mix
 from hide import cord
@@ -27,6 +28,15 @@ def robe_bind(b, zt, zb, knee=.85, front=(.045, .115), back=(.010, .15)):
         a = .92 * soft((zt - p.z) / (zt - zb)); r = soft((p.y + .03) / .06); lo = soft((zt - .35 - p.z) / .35); s = soft((abs(p.x) - mix(front[0] + .040 * lo, back[0], r)) / mix(front[1], back[1], r)); s = .5 + .5 * math.copysign(s, p.x); g = knee * soft((kz + .16 - p.z) / .42)
         return {k: v for k, v in {'Hips': 1 - a, 'LeftUpLeg': a * s * (1 - g), 'LeftLeg': a * s * g, 'RightUpLeg': a * (1 - s) * (1 - g), 'RightLeg': a * (1 - s) * g}.items() if v > 1e-4}
     return w
+
+def layer(C, inner, outer, w, z0, z1):
+    """Weights for a cloth layer: in front, each place takes those of the outer cloth exactly in front of it (same angle and height on C), so the two bend alike. Behind, it keeps its own."""
+    G = [(C(a * 3, mix(z0, z1, h / 60), inner(mix(z0, z1, h / 60))), C(a * 3, mix(z0, z1, h / 60), outer(mix(z0, z1, h / 60)))) for a in range(120) for h in range(61)]; T = KDTree(len(G))
+    for i, (g, _) in enumerate(G): T.insert(g, i)
+    T.balance()
+    def f(p):
+        q = [(G[i], 1 / (d + 1e-4) ** 2) for _, i, d in T.find_n(p, 4)]; s = sum(k for _, k in q); d = sum(((o - g) * k for (g, o), k in q), Vector()) / s; return w(p + d * soft((.01 - p.y) / .06))
+    return f
 
 def fray(hem, n, seed=1, wavy=.006, nick=.018, every=3, cols=None):
     """A worn cloth edge over n columns: hem(s) with small uneven waves and torn nicks, large and small, at uneven distances, about 1.7 in `every` columns. cols: use these columns instead. Returns (columns, edge)."""
