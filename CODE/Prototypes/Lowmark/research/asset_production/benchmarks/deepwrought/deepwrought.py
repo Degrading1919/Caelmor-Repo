@@ -49,10 +49,11 @@ def chest_hull(b):
 def torso(b):
     it = new(b, 'Keyed Plate', 'torso'); shirt(it, ramp=MAIL, hem=.028, collar=.006); nape(it, b); H = chest_hull(b); f = (1., .88)[b.k]; HF = Flat(H, (-180, -146, -112, -70, -34, 34, 70, 112, 146, 180), Z(b, (1.03, 1.10, 1.17, 1.25, 1.36, 1.42, 1.475), (1.075, 1.12, 1.18, 1.245, 1.31, 1.36, 1.425)), True); top, hem, m0 = Z(b, 1.460, 1.394), Z(b, 1.044, 1.088), Z(b, 1.172, 1.186)
     SB = lambda v: (lambda w: {'Spine1': 1 - w, 'Spine2': w} if 0 < w < 1 else CH if w else WB)(soft((v.z - m0) / .08)); cut = Z(b, 1.375, 1.330)
+    sideb = line((hem, 90), (Z(b, 1.13, 1.155), 86), (Z(b, 1.20, 1.21), 72), (Z(b, 1.30, 1.285), 65), (Z(b, 1.40, 1.35), 62), (top, 68))      # behind, the edge keeps well back at the top, or it shows on the shirt while casting
     side = line((hem, 90), (Z(b, 1.13, 1.155), 86), (Z(b, 1.20, 1.21), 72), (Z(b, 1.30, 1.285), 69), (Z(b, 1.40, 1.35), 76), (top, 84)); nk = [lambda q: top - .050 * f * (1 - soft(q / .7)) - .018 * soft((q - .7) / .3), lambda q: top - .006 - .022 * soft((q - .3) / .4)]
     for back in (0, 1):
         def U(x, z, o=0., back=back):      # x runs over the plate from side to side, -100 to 100; its upper edge follows the neck
-            q = abs(x) / 100; z_ = z if z < cut else mix(cut, nk[back](q), (z - cut) / (top - cut)); a = x / 100 * side(z_); return HF(180 - a if back else a, z_, o)
+            q = abs(x) / 100; z_ = z if z < cut else mix(cut, nk[back](q), (z - cut) / (top - cut)); a = x / 100 * (sideb if back else side)(z_); return HF(180 - a if back else a, z_, o)
         zj, d_ = (Z(b, 1.262, 1.262), .058 * f) if not back else (Z(b, 1.312, 1.294), .058 * f); X = [-100, -82, -54, -27, 27, 54, 82, 100]
         # lower block, then the upper one, which bites into it with square teeth
         low = Z(b, 1.15, 1.165); block(it, U, X, [zj + .034, zj + .004, zj - d_ * .5, zj - d_ - .012, mix(zj, low, .7), low - .03, hem], lambda i, j: True, lambda x, z: .004 - .012 * soft((z - zj - .004) / .03), lambda v: (lambda w: {'Spine1': 1 - w, 'Spine2': w} if 0 < w < 1 else CH if w else WB)(soft((v.z - m0) / .05)), 'lower_block', both=False)

@@ -1,6 +1,6 @@
 # Deepwrought: geometry
 
-27 December 2026. Second version, after review round 1; untextured, both bodies. Waiting for its second review. Not in the game.
+27 December 2026. Third version, after review round 2: the back plate's front edge keeps further back at the top, so it no longer shows on the shirt while casting. Untextured, both bodies. Waiting for its recheck. Not in the game.
 
 Brief: `../briefs/plate/10_DEEPWROUGHT.md`. Build: `deepwrought.py`. Pictures: `deepwrought_geometry.jpg`.
 
@@ -11,11 +11,11 @@ Armor put together like masonry. Thick blocks with wide, even chamfers, level an
 | Piece | Triangles | GPU vertices |
 |---|---|---|
 | head | 1,576 / 1,576 | 1,672 / 1,671 |
-| torso | 2,930 / 2,956 | 3,551 / 3,591 |
+| torso | 2,930 / 2,956 | 3,557 / 3,595 |
 | hands | 1,508 / 1,506 | 1,890 / 1,927 |
 | legs | 3,746 / 3,746 | 4,325 / 4,345 |
 | feet | 1,068 / 1,068 | 1,040 / 1,034 |
-| **Set** | 10,828 / 10,852 | 12,478 / 12,568 |
+| **Set** | 10,828 / 10,852 | 12,484 / 12,572 |
 
 ## How it is built
 - `block`: a thick slab on any surface, cut on a grid. A mask says which cells are there, so every stepped or toothed outline is real geometry with the same chamfer all round and an inner face. All plates use it.
