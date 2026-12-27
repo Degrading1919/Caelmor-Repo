@@ -6,7 +6,7 @@
   "family": "steel",
   "tris": 5018,
   "budget": 9000,
-  "gpu_verts": 4133,
+  "gpu_verts": 4099,
   "zones": 2,
   "draw_calls": 1,
   "open_edges": 0,
@@ -14,7 +14,7 @@
   "size": [
    0.555,
    0.3,
-   0.504
+   0.506
   ],
   "min": [
    -0.278,
@@ -24,13 +24,13 @@
   "max": [
    0.278,
    0.145,
-   0.502
+   0.504
   ],
   "anchors": {},
   "set": "ashhound_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 274912
+  "glb_bytes": 273064
  },
  "ashhound_feet_male": {
   "id": "ashhound_feet_male",
@@ -39,7 +39,7 @@
   "family": "steel",
   "tris": 5018,
   "budget": 9000,
-  "gpu_verts": 4128,
+  "gpu_verts": 4109,
   "zones": 2,
   "draw_calls": 1,
   "open_edges": 0,
@@ -47,7 +47,7 @@
   "size": [
    0.558,
    0.313,
-   0.484
+   0.49
   ],
   "min": [
    -0.279,
@@ -57,13 +57,13 @@
   "max": [
    0.279,
    0.14,
-   0.482
+   0.488
   ],
   "anchors": {},
   "set": "ashhound_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 274928
+  "glb_bytes": 273752
  },
  "ashhound_hands_female": {
   "id": "ashhound_hands_female",
@@ -72,15 +72,15 @@
   "family": "steel",
   "tris": 3706,
   "budget": 9000,
-  "gpu_verts": 3206,
+  "gpu_verts": 3205,
   "zones": 2,
   "draw_calls": 1,
   "open_edges": 0,
   "sliver_tris": 0,
   "size": [
    0.793,
-   0.234,
-   0.394
+   0.226,
+   0.39
   ],
   "min": [
    -0.398,
@@ -89,14 +89,14 @@
   ],
   "max": [
    0.395,
-   0.134,
-   1.138
+   0.127,
+   1.134
   ],
   "anchors": {},
   "set": "ashhound_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 214900
+  "glb_bytes": 214844
  },
  "ashhound_hands_male": {
   "id": "ashhound_hands_male",
@@ -105,15 +105,15 @@
   "family": "steel",
   "tris": 3708,
   "budget": 9000,
-  "gpu_verts": 3172,
+  "gpu_verts": 3171,
   "zones": 2,
   "draw_calls": 1,
   "open_edges": 0,
   "sliver_tris": 0,
   "size": [
    0.89,
-   0.233,
-   0.419
+   0.225,
+   0.415
   ],
   "min": [
    -0.445,
@@ -122,8 +122,8 @@
   ],
   "max": [
    0.445,
-   0.137,
-   1.149
+   0.129,
+   1.146
   ],
   "anchors": {},
   "set": "ashhound_armour",
@@ -202,25 +202,25 @@
   "name": "Ash Hound Hip Panels",
   "category": "legs",
   "family": "steel",
-  "tris": 3864,
+  "tris": 6560,
   "budget": 9000,
-  "gpu_verts": 2978,
+  "gpu_verts": 5089,
   "zones": 2,
   "draw_calls": 1,
   "open_edges": 0,
   "sliver_tris": 0,
   "size": [
-   0.479,
+   0.508,
    0.327,
    0.952
   ],
   "min": [
-   -0.24,
+   -0.258,
    -0.146,
    0.154
   ],
   "max": [
-   0.239,
+   0.25,
    0.181,
    1.107
   ],
@@ -228,32 +228,32 @@
   "set": "ashhound_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 203304
+  "glb_bytes": 337528
  },
  "ashhound_legs_male": {
   "id": "ashhound_legs_male",
   "name": "Ash Hound Hip Panels",
   "category": "legs",
   "family": "steel",
-  "tris": 3864,
+  "tris": 6560,
   "budget": 9000,
-  "gpu_verts": 2977,
+  "gpu_verts": 5081,
   "zones": 2,
   "draw_calls": 1,
   "open_edges": 0,
   "sliver_tris": 0,
   "size": [
-   0.481,
+   0.51,
    0.354,
    0.902
   ],
   "min": [
-   -0.241,
+   -0.259,
    -0.164,
    0.156
   ],
   "max": [
-   0.24,
+   0.251,
    0.19,
    1.057
   ],
@@ -261,23 +261,23 @@
   "set": "ashhound_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 203652
+  "glb_bytes": 337372
  },
  "ashhound_torso_female": {
   "id": "ashhound_torso_female",
   "name": "Ash Hound Vest and Pelt",
   "category": "torso",
   "family": "steel",
-  "tris": 5718,
+  "tris": 7516,
   "budget": 9000,
-  "gpu_verts": 4401,
+  "gpu_verts": 5558,
   "zones": 1,
   "draw_calls": 1,
   "open_edges": 0,
   "sliver_tris": 0,
   "size": [
    0.71,
-   0.366,
+   0.365,
    0.525
   ],
   "min": [
@@ -294,23 +294,23 @@
   "set": "ashhound_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 294628
+  "glb_bytes": 369648
  },
  "ashhound_torso_male": {
   "id": "ashhound_torso_male",
   "name": "Ash Hound Vest and Pelt",
   "category": "torso",
   "family": "steel",
-  "tris": 5700,
+  "tris": 7498,
   "budget": 9000,
-  "gpu_verts": 4392,
+  "gpu_verts": 5513,
   "zones": 1,
   "draw_calls": 1,
   "open_edges": 0,
   "sliver_tris": 0,
   "size": [
    0.851,
-   0.431,
+   0.429,
    0.612
   ],
   "min": [
@@ -320,14 +320,14 @@
   ],
   "max": [
    0.426,
-   0.24,
+   0.237,
    1.525
   ],
   "anchors": {},
   "set": "ashhound_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 293744
+  "glb_bytes": 367308
  },
  "boarhide_feet_female": {
   "id": "boarhide_feet_female",
