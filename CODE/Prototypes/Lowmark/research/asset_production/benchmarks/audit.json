@@ -2646,31 +2646,31 @@
   "family": "steel",
   "tris": 1886,
   "budget": 9000,
-  "gpu_verts": 1647,
+  "gpu_verts": 1675,
   "zones": 2,
   "draw_calls": 1,
   "open_edges": 0,
   "sliver_tris": 0,
   "size": [
-   0.574,
-   0.313,
+   0.618,
+   0.309,
    0.178
   ],
   "min": [
-   -0.287,
-   -0.158,
+   -0.309,
+   -0.162,
    -0.002
   ],
   "max": [
-   0.287,
-   0.155,
+   0.309,
+   0.147,
    0.176
   ],
   "anchors": {},
   "set": "mirewrought_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 116680
+  "glb_bytes": 118252
  },
  "mirewrought_feet_male": {
   "id": "mirewrought_feet_male",
@@ -2679,31 +2679,31 @@
   "family": "steel",
   "tris": 1886,
   "budget": 9000,
-  "gpu_verts": 1629,
+  "gpu_verts": 1679,
   "zones": 2,
   "draw_calls": 1,
   "open_edges": 0,
   "sliver_tris": 0,
   "size": [
-   0.564,
-   0.32,
+   0.604,
+   0.316,
    0.18
   ],
   "min": [
-   -0.282,
-   -0.177,
+   -0.302,
+   -0.181,
    -0.002
   ],
   "max": [
-   0.282,
-   0.143,
+   0.302,
+   0.136,
    0.178
   ],
   "anchors": {},
   "set": "mirewrought_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 115856
+  "glb_bytes": 118764
  },
  "mirewrought_hands_female": {
   "id": "mirewrought_hands_female",
@@ -2776,153 +2776,153 @@
   "name": "Mirewrought Terraced Helm",
   "category": "head",
   "family": "steel",
-  "tris": 3234,
+  "tris": 2914,
   "budget": 9000,
-  "gpu_verts": 2940,
+  "gpu_verts": 2560,
   "zones": 3,
   "draw_calls": 1,
   "open_edges": 0,
   "sliver_tris": 0,
   "size": [
-   0.259,
-   0.272,
-   0.286
+   0.24,
+   0.273,
+   0.279
   ],
   "min": [
-   -0.13,
-   -0.159,
+   -0.12,
+   -0.16,
    1.396
   ],
   "max": [
-   0.13,
+   0.12,
    0.113,
-   1.682
+   1.675
   ],
   "anchors": {},
   "set": "mirewrought_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 127052
+  "glb_bytes": 111448
  },
  "mirewrought_head_male": {
   "id": "mirewrought_head_male",
   "name": "Mirewrought Terraced Helm",
   "category": "head",
   "family": "steel",
-  "tris": 3234,
+  "tris": 2914,
   "budget": 9000,
-  "gpu_verts": 2948,
+  "gpu_verts": 2574,
   "zones": 3,
   "draw_calls": 1,
   "open_edges": 0,
   "sliver_tris": 0,
   "size": [
-   0.225,
-   0.27,
-   0.276
+   0.216,
+   0.271,
+   0.268
   ],
   "min": [
-   -0.112,
-   -0.139,
+   -0.108,
+   -0.141,
    1.446
   ],
   "max": [
-   0.112,
+   0.108,
    0.13,
-   1.722
+   1.714
   ],
   "anchors": {},
   "set": "mirewrought_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 127296
+  "glb_bytes": 111948
  },
  "mirewrought_legs_female": {
   "id": "mirewrought_legs_female",
   "name": "Mirewrought Terraced Leg Armor",
   "category": "legs",
   "family": "steel",
-  "tris": 6178,
+  "tris": 5986,
   "budget": 9000,
-  "gpu_verts": 5906,
+  "gpu_verts": 5729,
   "zones": 2,
   "draw_calls": 1,
   "open_edges": 0,
   "sliver_tris": 0,
   "size": [
-   0.527,
-   0.389,
-   0.995
+   0.559,
+   0.419,
+   1.0
   ],
   "min": [
-   -0.263,
-   -0.169,
-   0.132
+   -0.28,
+   -0.185,
+   0.127
   ],
   "max": [
-   0.263,
-   0.22,
+   0.28,
+   0.234,
    1.127
   ],
   "anchors": {},
   "set": "mirewrought_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 381060
+  "glb_bytes": 370108
  },
  "mirewrought_legs_male": {
   "id": "mirewrought_legs_male",
   "name": "Mirewrought Terraced Leg Armor",
   "category": "legs",
   "family": "steel",
-  "tris": 6178,
+  "tris": 5986,
   "budget": 9000,
-  "gpu_verts": 5894,
+  "gpu_verts": 5731,
   "zones": 2,
   "draw_calls": 1,
   "open_edges": 0,
   "sliver_tris": 0,
   "size": [
-   0.529,
-   0.41,
-   0.954
+   0.563,
+   0.436,
+   0.959
   ],
   "min": [
-   -0.264,
-   -0.18,
-   0.134
+   -0.282,
+   -0.194,
+   0.129
   ],
   "max": [
-   0.264,
-   0.23,
+   0.282,
+   0.242,
    1.088
   ],
   "anchors": {},
   "set": "mirewrought_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 380740
+  "glb_bytes": 370460
  },
  "mirewrought_torso_female": {
   "id": "mirewrought_torso_female",
   "name": "Mirewrought Stacked Plate",
   "category": "torso",
   "family": "steel",
-  "tris": 6552,
+  "tris": 5302,
   "budget": 9000,
-  "gpu_verts": 6158,
+  "gpu_verts": 4860,
   "zones": 2,
   "draw_calls": 1,
   "open_edges": 0,
   "sliver_tris": 0,
   "size": [
    0.707,
-   0.377,
+   0.394,
    0.521
   ],
   "min": [
    -0.354,
-   -0.18,
+   -0.197,
    0.948
   ],
   "max": [
@@ -2934,40 +2934,40 @@
   "set": "mirewrought_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 397416
+  "glb_bytes": 317396
  },
  "mirewrought_torso_male": {
   "id": "mirewrought_torso_male",
   "name": "Mirewrought Stacked Plate",
   "category": "torso",
   "family": "steel",
-  "tris": 6530,
+  "tris": 5280,
   "budget": 9000,
-  "gpu_verts": 6034,
+  "gpu_verts": 4831,
   "zones": 2,
   "draw_calls": 1,
   "open_edges": 0,
   "sliver_tris": 0,
   "size": [
    0.849,
-   0.411,
+   0.42,
    0.641
   ],
   "min": [
    -0.424,
-   -0.195,
+   -0.205,
    0.913
   ],
   "max": [
    0.424,
-   0.217,
+   0.214,
    1.555
   ],
   "anchors": {},
   "set": "mirewrought_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 390688
+  "glb_bytes": 315992
  },
  "ridgewool_feet_female": {
   "id": "ridgewool_feet_female",
