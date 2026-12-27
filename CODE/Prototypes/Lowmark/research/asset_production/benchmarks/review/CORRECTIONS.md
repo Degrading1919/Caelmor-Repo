@@ -1030,3 +1030,22 @@ Both bodies next to the sheet, untextured, standing and in 21 views in movement.
 ## Ashsteel, longer front strips (same commit)
 
 Still passes on both bodies. In the run the strips follow the thigh and the middle plate stays flat; standing looks as before.
+
+## Deepwrought, round 1 (23355f8)
+
+Both bodies next to the sheet and the man beside Mirewrought, untextured, standing and in 25 views in movement. **A good base with its own outline: square helmet with its bar, level shoulders, square keys. It is clearly apart from Mirewrought. The masonry idea is not strong enough yet on the torso. Four points.**
+
+![Deepwrought, round 1](deepwrought_1.jpg)
+
+**What works:** the helmet, the square forearms and wrist keys, the knees with their raised square, the shoulders seen from the side, the rear wall with its gap.
+
+1. **Chest and back.** To the question about the joints: not large enough. In front there are only small tabs at both sides, the middle is a plain line, and at game distance the joint disappears. Make two or three large teeth across the whole width, the middle one the largest, with a step deep enough to throw a shadow. The upper chest is also round and inflated; square it off with a flat front and chamfered sides, so that it looks like a block. The same for the back joint. The joints on elbow and shin band are fine as small echoes.
+2. **Shoulders from the front and back.** From the side the block is right. From the front and above all from behind it is a large blank face with a rounded top, like a cushion. Give it a level top edge with a hard chamfer there too, and carry the raised step around to the front and back faces. Leaving out the step in the lower edge is right. The purple sleeve beneath shows as an uneven torn triangle; let it follow the block's lower edge as an even band.
+3. **Boots.** To the question: not blocky enough. The top slopes down to a thin front edge, like a wedge, which is Ashsteel's shape. Make a tall, blunt toe with a vertical front face and a thick sole, as on the sheet.
+4. **Skirt, outer edges.** The sides end in many small steps on top of each other, which look frayed from the front. One large step per corner is enough.
+
+**Casting at 1.2 s:** the shoulder swallows half of the brass key, on both bodies. It is short, but the key is the brightest spot of the set. Set the key flatter into the plate, or a little higher, if that helps. Not a condition for passing.
+
+Small: the notch at the top of the forearm shows as a dark window when standing; close it behind.
+
+At 10,500 triangles there is ample room.
