@@ -4170,18 +4170,18 @@
   "open_edges": 0,
   "sliver_tris": 0,
   "size": [
-   0.553,
-   0.486,
+   0.589,
+   0.531,
    1.014
   ],
   "min": [
-   -0.279,
-   -0.227,
+   -0.292,
+   -0.259,
    0.13
   ],
   "max": [
-   0.274,
-   0.259,
+   0.297,
+   0.272,
    1.143
   ],
   "anchors": {},
@@ -4197,31 +4197,31 @@
   "family": "steel",
   "tris": 4720,
   "budget": 9000,
-  "gpu_verts": 3605,
+  "gpu_verts": 3598,
   "zones": 1,
   "draw_calls": 1,
   "open_edges": 0,
   "sliver_tris": 0,
   "size": [
-   0.563,
-   0.499,
+   0.601,
+   0.546,
    0.972
   ],
   "min": [
-   -0.282,
-   -0.229,
+   -0.298,
+   -0.265,
    0.125
   ],
   "max": [
-   0.282,
-   0.27,
+   0.303,
+   0.281,
    1.097
   ],
   "anchors": {},
   "set": "flaremoth_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 243556
+  "glb_bytes": 243160
  },
  "flaremoth_torso_female": {
   "id": "flaremoth_torso_female",

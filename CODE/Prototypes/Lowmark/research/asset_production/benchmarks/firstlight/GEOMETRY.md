@@ -1,6 +1,6 @@
 # Firstlight vestments: geometry
 
-27 December 2026. Passed the independent review in round 3, untextured, both bodies. Changed after the movement check, waiting for its second look. Not in the game.
+27 December 2026. Passed the independent review in round 3, untextured, both bodies. Passed the movement check at b803464c. Not in the game.
 
 Brief: `../briefs/mage/08_FIRSTLIGHT_VESTMENTS.md`. Build: `firstlight.py`. Pictures: `firstlight_geometry.jpg`.
 

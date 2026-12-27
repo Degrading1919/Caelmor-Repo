@@ -24,15 +24,16 @@ class Robe:
             else: hi = m
         r = 180 - lo if back else lo; return r if x >= 0 else 360 - r
 
-def robe_bind(b, zt, zb, knee=.85, front=(.045, .115), back=(.010, .15), side=(.1, .1, 0.), low=None, even=False, knee_z=.16):
+def robe_bind(b, zt, zb, knee=.85, front=(.045, .115), back=(.010, .15), side=(.1, .1, 0.), low=None, even=False, knee_z=.16, knee_f=None):
     """Skirt cloth hangs from the hips. The middle is carried by both legs together, the sides go with their own leg. The bend at the knee is long and soft, so the layers fold without crossing. side: (from, over, share), by how much less the cloth at the sides follows the legs, so a wide hem stays wide when the legs close.
     The game keeps four bones per point. The hips are out before the knee begins, and `side` should begin where only one leg is left, or neighbouring points lose different bones and the layers tear through each other.
     low: `front` at the hem, if it should differ from higher up, so the hem in front of each shin goes with its own leg.
     knee_z: how far above the knee the cloth begins to follow the shin. Lower keeps it over a thigh that comes forward with a bent knee.
+    knee_f: `knee` for the front. Knees are a little bent when standing; a front that follows the shins less hangs straight instead of drawing in toward the hem.
     even: at the hem in front, pass from leg to leg at an even rate. The cloth then goes with its leg sooner, without folding over itself when the legs close."""
     kz = b.J['LeftLeg'].z
     def w(p):
-        a = soft((zt - p.z) / (zt - zb)) * (1 - side[2] * soft((abs(p.x) - side[0]) / side[1])); r = soft((p.y + .03) / .06); lo = soft((zt - .35 - p.z) / .35); f0, f1 = (mix(front[0], low[0], lo), mix(front[1], low[1], lo)) if low else (front[0] + .040 * lo, front[1]); s = (abs(p.x) - mix(f0, back[0], r)) / mix(f1, back[1], r); s = mix(soft(s), clamp(s), lo * (1 - r)) if even else soft(s); s = .5 + .5 * math.copysign(s, p.x); g = knee * soft((kz + knee_z - p.z) / .42)
+        a = soft((zt - p.z) / (zt - zb)) * (1 - side[2] * soft((abs(p.x) - side[0]) / side[1])); r = soft((p.y + .03) / .06); lo = soft((zt - .35 - p.z) / .35); f0, f1 = (mix(front[0], low[0], lo), mix(front[1], low[1], lo)) if low else (front[0] + .040 * lo, front[1]); s = (abs(p.x) - mix(f0, back[0], r)) / mix(f1, back[1], r); s = mix(soft(s), clamp(s), lo * (1 - r)) if even else soft(s); s = .5 + .5 * math.copysign(s, p.x); g = (knee if knee_f is None else mix(knee_f, knee, soft((p.y + .12) / .24))) * soft((kz + knee_z - p.z) / .42)
         o = {'Hips': 1 - a, 'LeftUpLeg': a * s * (1 - g), 'LeftLeg': a * s * g, 'RightUpLeg': a * (1 - s) * (1 - g), 'RightLeg': a * (1 - s) * g}
         return {k: v for k, v in o.items() if v > 1e-4}
     return w

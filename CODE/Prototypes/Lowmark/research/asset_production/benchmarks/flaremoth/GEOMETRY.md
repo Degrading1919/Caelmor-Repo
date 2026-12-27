@@ -1,6 +1,6 @@
 # Flaremoth silk: geometry
 
-27 December 2026. Passed the independent review in round 3, untextured, both bodies. Changed after the movement check, waiting for its second look. Not in the game.
+27 December 2026. Passed the independent review in round 3, untextured, both bodies. The slimmer legs and wider skirt passed the movement check at b803464c; the hem was widened after that, waiting for both checks. Not in the game.
 
 Brief: `../briefs/mage/07_FLAREMOTH_SILK.md`. Build: `flaremoth.py`. Pictures: `flaremoth_geometry.jpg`.
 
@@ -13,9 +13,9 @@ Thin red-gold layers that hang like broken glass over black. Nothing is the same
 | head | 1,299 / 1,296 | 850 / 856 |
 | torso | 5,376 / 5,322 | 4,052 / 4,064 |
 | hands | 2,528 / 2,528 | 2,068 / 2,071 |
-| legs | 4,720 / 4,752 | 3,605 / 3,670 |
+| legs | 4,720 / 4,752 | 3,598 / 3,670 |
 | feet | 3,182 / 3,182 | 2,578 / 2,579 |
-| **Set** | 17,105 / 17,080 | 13,153 / 13,240 |
+| **Set** | 17,105 / 17,080 | 13,146 / 13,240 |
 
 ## How it is built
 - Skirt: one stepped shell (`../tools/shell.py`), each place belongs to its topmost layer only. Four outer layers and a narrow ribbon over a black under-robe with a broken hem. Short at the left front, long at the right and behind, with one great point behind the right leg.
@@ -45,7 +45,7 @@ Looked at on both bodies: standing from four sides, run at 0.2 and 0.5 s from th
 
 ## Changed after the movement check
 - The red patches on the black panel were the trousers, which were dark red on both legs. The left leg is black now, like the skirt over it.
-- Color alone did not hide them. The trouser legs are 13 to 19 mm slimmer under the skirt, and the skirt has 2 to 3 cm more room in front of the thighs and a rounder corner. The side view is a little fuller for it.
+- Color alone did not hide them. The trouser legs are 13 to 19 mm slimmer under the skirt, and the skirt has 2 to 3 cm more room in front of the thighs and a rounder corner. The side view is a little fuller for it. The new room goes on down to the hem (3 to 4 cm more at the front), and the front follows the shins less, so it falls outward when standing and does not draw in.
 - The trousers cannot go much further in: the game takes the skin away only where cloth lies close over it.
 
 ## Known faults
