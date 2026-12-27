@@ -567,3 +567,24 @@ Both bodies next to the sheet, untextured, standing and in 24 views in movement.
 5. **Pieces coming through.** Casting at 4.4 s from behind: the sleeve comes through the cape, a sliver on one side and a peak on the other, on the man most clearly. Run at 0.1 and 0.2 s from the right: dark, torn pieces at the front fold, on both bodies.
 
 Small: the hand comes through the hem of the cape in casting, as the notes say. The hanging belt end is narrower than on the sheet.
+
+## Ridge wool, round 2 (39e889f)
+
+Both bodies, untextured, standing and in 16 views in movement. **Ridge wool's shapes pass on both bodies.**
+
+![Ridge wool, round 2](ridgewool_2.jpg)
+
+- The bell stays at rest: the hem is now as wide as the sleeves and clearly wider than the hips.
+- The collar is two soft, thick folds that run under the hood, and the blunt tube ends are gone.
+- The edges read as heavy, turned felt in nearly the cloth's own color.
+- The front has a clear diagonal, and the edge on the chest is back. The turned-back corner of the sheet is missing; the modeling thread tried it and it tore in the walk. A fair simplification, and a difference from the sheet that Collin should know about.
+
+Still open, small:
+
+1. Casting at 4.4 s from behind, both bodies: a pointed tip of the sleeve comes through the cape above its hem, larger on the man.
+2. Run at 0.2 s from the right: small torn pieces beside the front edge, more on the man. At 0.5 s the edge has a nick at its upper corner.
+3. Casting: the hand comes through the hem of the cape.
+
+## Goat leather and Homespun, small changes (39e889f)
+
+**Both still pass on both bodies.** Goat leather: the man's mouth is free in casting at 2.4 s, and the tip of the hood is closed. Homespun: standing, walk and run, eight views each; the skirt is clean and the patch keeps its shape.
