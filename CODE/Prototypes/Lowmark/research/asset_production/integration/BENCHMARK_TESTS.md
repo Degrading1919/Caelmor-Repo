@@ -17,6 +17,8 @@ First full movement test, both bodies, bare skin marked, no cast shadow. **Passe
 
 Not done: speed, mixed outfits, painted version.
 
+**Update, cc8d215:** the piece through the back plate was the soft pad under the shoulder plates. In casting at 4.4 s only a small dark point is left, both bodies. Full test repeated: passes, crossings 218 and 216, skin as before.
+
 ## Fixes in the run and on the sleeves, 0a8cb9f and 7491bdf (December 27)
 
 Full movement test repeated on the four changed sets, both bodies. **All pass.**
