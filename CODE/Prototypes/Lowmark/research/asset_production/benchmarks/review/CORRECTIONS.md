@@ -1400,3 +1400,27 @@ Before painting, small:
 2. **Edge of the front panel.** The brief keeps the orange line on this panel, and it is the center of the sheet. Now only the tip has it; along the sides there is a hair-thin line that breaks into dots at the game's distance. Make it as wide as the lines on the pleats, or leave it entirely to the paint.
 
 Small: faint dotted shading on the man's collar piece at 2.4 s of casting, and two dark nicks on the inside of the man's standing collar. The dark ends in chopping stay an open remark.
+
+## Cinderweave silk, round 3 (c3004c37)
+
+![Cinderweave silk, round 3](cinderweave_3.jpg)
+
+**Passes on both bodies.** The pin stays whole in casting, the hole behind is closed, and the orange line now draws the front and back panel clearly, also at the game's distance. Before painting, small: the dotted shading on the man's collar piece at 2.4 s of casting and the nicks inside his standing collar are still there.
+
+**Leg skin under the three robes:** the modeling notes rightly say that the test cannot prove there is none. I looked with the skin marked at eight poses on both bodies for Memorywarden, Cinderweave and Flaremoth (run at 0.1, 0.2, 0.3 and 0.5 s, kneel, high step, crouch). Only faces and hands show. Memorywarden still looks as I passed it.
+
+## Flaremoth silk, round 1 (c3004c37)
+
+Both bodies next to the sheet, untextured, standing and in 24 views in movement, with the head from above. **Unmistakable already: lopsided, broken, red over black. The skirt holds in the run from the start. What is missing is the lightness: it should be the thinnest cloth of all, and it looks like cut plates. Five points.**
+
+![Flaremoth silk, round 1](flaremoth_1.jpg)
+
+**What works:** the uneven skirt with its ribbon, the crossing strip, the wrapped waist, the dark wrappings, the run and the walk. From behind it does not read as wings.
+
+1. **Edges.** Every edge carries a thick gold cord of the same width, and the lower edges of cape and sleeves run in zigzags of nearly equal teeth. The brief asks for 2 mm edges, one main point per layer and two or three minor ones, and gold only in the last few centimeters, in paint. Take the cords off, thin the edges, and let each layer run in a long slant to one point. The woman's cape is closer to this than the man's, whose front edge is almost level.
+2. **Hood layer behind.** It looks like a patch with a cord around it. From above its two edges stand off like sticks and meet in a small dark gap at the crown, and in the run the left one can be seen from the front. On the sheet a fold splits off and falls to a point on the right. Let it grow out of the hood and stand free only toward the tip.
+3. **Glass drop.** Its wire hangs on nothing, and from the side the drop floats clear of the chest, most on the woman. Fasten it to a short dark strap from the shoulder, as on the sheet, and let it lie on the cloth.
+4. **Sleeves.** Three tight zigzag rings around the upper arm, with thin dark spikes under the lowest. The sheet has loose layers that open at the elbow and fall to a long point at the back. Open them more and lengthen the point.
+5. **Left shoulder from behind in casting.** At 1.2 s dark pieces and holes break through the cape on both bodies, clearest on the woman.
+
+Small: a dark mark on the red strip on the man's chest, visible when standing; crowded points in chopping; the dark opening beside the ribbon in the kneel.
