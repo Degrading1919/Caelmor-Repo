@@ -7,11 +7,11 @@ Picture: [both bodies and black outlines](serpent_geometry.jpg). Brief: [02_STIL
 | Piece | Triangles, male / female | GPU vertices | Where they went |
 |---|---|---|---|
 | head | 944 / 944 | 656 / 656 | Pointed hood with a rolled pale edge, a dark lining and a wrapped seam at the back |
-| torso | 7,784 / 7,614 | 7,244 / 7,238 | Two rows of separate scales over a soft under-mantle, neck folds, wrapped vest, shirt and sleeves |
+| torso | 7,784 / 7,614 | 7,243 / 7,238 | Two rows of separate scales over a soft under-mantle, neck folds, wrapped vest, shirt and sleeves |
 | hands | 4,456 / 4,454 | 3,731 / 3,785 | Wrapped bracer with crossed flat straps, scale layers, glove and hand guard |
 | legs | 4,580 / 4,580 | 3,936 / 3,927 | Belt and buckle, wrapped skirt, side scale tiers, hanging straps, trousers with a finished cuff |
 | feet | 3,534 / 3,534 | 2,803 / 2,803 | Leather shoe with toe and vamp, sole, wrapped shaft with a flat strap and pale edges |
-| Whole set | 21,298 / 21,126 | 18,370 / 18,409 | |
+| Whole set | 21,298 / 21,126 | 18,369 / 18,409 | |
 
 One mesh and one material per piece. The colors are placeholders for the painted textures.
 

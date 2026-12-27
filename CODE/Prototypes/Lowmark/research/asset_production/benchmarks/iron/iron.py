@@ -8,43 +8,48 @@ from plate import Hull, Limb, under, plate, curve, line, soft, clamp, mix
 from slab import Flat, normal, rivet, slat, along, slim, nape
 IRON = ('#26282b', '#4b4e52', '#6c7074', '#9a9ea1'); HIDE = ('#2a1a10', '#4d311e', '#6f4a2f', '#94694a'); MAIL = ('#17181b', '#26282c', '#383b40', '#565a61')
 new = lambda b, n, slot: Worn(b, 'x', 'Iron ' + n, slot, 'steel', 9000, metal=IRON); Z = lambda b, m, f: (m, f)[b.k]; CH, WB, HP, TH, KN = {'Spine2': 1}, {'Spine1': 1}, {'Hips': 1}, {'LeftUpLeg': 1}, {'LeftLeg': 1}
-PL = dict(rim='', bevel='tblr', edges='tblr', smooth=22); LE = dict(role='wrap', ramp=HIDE)
+PL = dict(rim='', bevel='tblr', edges='tblr', smooth=22); HV = dict(bw=.0085, bd=.0050, th=.0085); LE = dict(role='wrap', ramp=HIDE)
 cutc = lambda c, k: line((0, k), (c, 0), (1 - c, 0), (1, k))      # an edge with its two corners cut off
 
 def chest_hull(b):
-    if b.k == 0: r = [(1.02, .146, .126, .120, 2.5), (1.09, .143, .124, .114, 2.5), (1.16, .160, .137, .140, 2.6), (1.23, .182, .156, .172, 2.8), (1.30, .188, .150, .190, 2.8), (1.36, .186, .126, .190, 2.7), (1.41, .172, .094, .178, 2.5), (1.445, .142, .070, .158, 2.3), (1.475, .110, .060, .138, 2.1)]
-    else: r = [(1.05, .128, .109, .096, 2.4), (1.11, .119, .109, .083, 2.4), (1.17, .134, .126, .102, 2.5), (1.225, .154, .148, .130, 2.7), (1.28, .160, .138, .142, 2.7), (1.33, .156, .098, .136, 2.6), (1.37, .132, .070, .124, 2.4), (1.40, .104, .064, .110, 2.2), (1.425, .088, .064, .098, 2.1)]
+    if b.k == 0: r = [(1.02, .142, .118, .116, 2.6), (1.09, .134, .114, .106, 2.6), (1.16, .150, .123, .130, 2.7), (1.236, .180, .151, .174, 2.9), (1.30, .187, .139, .191, 2.9), (1.36, .186, .118, .191, 2.8), (1.41, .172, .090, .179, 2.5), (1.445, .142, .068, .157, 2.3), (1.475, .110, .060, .138, 2.1)]
+    else: r = [(1.05, .122, .103, .092, 2.5), (1.11, .111, .101, .076, 2.5), (1.17, .126, .113, .096, 2.6), (1.232, .152, .143, .131, 2.8), (1.28, .159, .131, .143, 2.8), (1.33, .156, .092, .134, 2.7), (1.37, .132, .069, .123, 2.4), (1.40, .104, .064, .110, 2.2), (1.425, .088, .064, .098, 2.1)]
     return Hull(r)
 
 def torso(b):
     it = new(b, 'Slab Armor', 'torso'); shirt(it, ramp=MAIL, hem=.028, collar=.006); nape(it, b); H = chest_hull(b); f = (1., .88)[b.k]
     hem, wt, fold, top = Z(b, 1.034, 1.080), Z(b, 1.118, 1.142), Z(b, 1.236, 1.232), Z(b, 1.462, 1.398); mid = Z(b, 1.36, 1.325)
-    AF, AB = (0, 34, 78, 102, 146, 180), (0, 34, 78, 104, 140, 180); HS = (hem - .01, wt, fold, mid, top); F = Flat(H, AF, HS); S = lambda a, h, o=0.: F(a, h - .009 * max(0, 1 - abs(a) / 34) * soft((h - wt) / .05) * (1 - soft((h - fold - .02) / .06)), o)
+    AF = (0, 43, 80, 103, 146, 180); HS = (hem - .01, wt, fold, mid, top); F = Flat(H, AF, HS); S = lambda a, h, o=0.: (lambda p: Vector((p.x, mix(F(43, h, o).y - .002 * (1 - abs(a) / 43), p.y, soft((abs(h - fold) - .11) / .06)), p.z)) if abs(a) < 43 else p)(F(a, h, o))      # one flat plane in front
     # waist: a level band in two halves, under the chest slab
     for back in (0, 1):
         w = lambda q: 180 - q if back else q
         plate(it, F, w(0), w(86 if back else 90), wt + .020, hem, cols=(.38,), rows=(.30, .65), off=lambda s, t, o=.0035 * (1 - back): o + .002 - .014 * (1 - soft(t / .26)) - .010 * soft((t - .82) / .18), bind=WB, center=True, name='waist', **{**PL, 'bevel': 'b', 'edges': 'br' if not back else 'b'})
         side = line((0, 80), (.22, 68), (.52, 62), (.80, 70), (1, 74)) if not back else line((0, 80), (.22, 70), (.52, 64), (.80, 72), (1, 76)); d = (.050, .010)[back] * f
-        plate(it, S if not back else F, w(0), lambda t, side=side: w(side(t)), curve((0, top - d), (.5, top - d * .4), (1, top)), wt, cols=(.25, .5, .75), rows=(.2, .4, .6, .8), off=.0085, bind=CH, center=True, name='breast', **{**PL, 'bevel': 'rb', 'edges': 'rb'}, lip=.03)
+        plate(it, S if not back else F, w(0), lambda t, side=side: w(side(t)), curve((0, top - d), (.5, top - d * .4), (1, top)), wt, cols=(.25, .5, .75), rows=(.2, .4, .6, .8), off=.0085, bind=CH, center=True, name='breast', **{**PL, 'smooth': 14, **HV, 'bevel': 'rb', 'edges': 'rb'}, lip=.03)
         if back: plate(it, F, 180, line((0, 147), (.6, 147), (1, 160)), top - .004, top - .125 * f, cols=(.4, .75), rows=(.5,), off=.0145, bind=CH, center=True, name='yoke', **{**PL, 'bevel': 'rb', 'edges': 'rb'}); [rivet(it, F, a, z, .0145, CH) for a, z in ((151, top - .040 * f), (163, top - .112 * f))]
     # patch plate, only on the wearer's left
-    zp = Z(b, 1.352, 1.318); a0, a1 = 13.5, 31; pz = .058 * f; plate(it, F, a0, a1, zp + pz / 2, zp - pz / 2, cols=(.5,), rows=(.5,), off=.0125, bind=CH, both=False, name='patch', **PL)
-    for a, z in ((18.5, zp + .013), (26.5, zp + .013), (22.5, zp - .013)): rivet(it, F, a, z, .0125, CH, r=.0068, both=False)
+    zp = Z(b, 1.352, 1.318); a0, a1 = 15, 35; pz = .058 * f; plate(it, S, a0, a1, zp + pz / 2, zp - pz / 2, cols=(.5,), rows=(.5,), off=.0125, bind=CH, both=False, name='patch', **PL)
+    for a, z in ((20, zp + .013), (30, zp + .013), (25, zp - .013)): rivet(it, S, a, z, .0125, CH, r=.0068, both=False)
     # leather straps close the sides, with an iron block at each end
     for z in (Z(b, 1.165, 1.178), Z(b, 1.215, 1.218)):
         P, N = along(F, 66, 114, z, z, 7, .0115); slat(it, P, N, .0095, .0045, CH, 'strap', **LE, smooth=50)
         for a in (69, 111): n = normal(F, a, z); p = F(a, z) + n * .0125; it.block(p, (.0095, .0085, .0125), (U.cross(n), n, U), 'metal', .3, CH, True, name='block')
     collar(it, b, f); shoulders(it, b, f)
     it.clear(A.covers(b, 'torso'), only=('shirt',)); under(it, 'shirt', H, hem - .09, hem - .012, lambda a, z: False, share=.70, wide=2., bind=HP); under(it, 'shirt', H, hem - .012, hem + .035, lambda a, z: False, share=.79, wide=2.)
-    under(it, 'shirt', H, hem + .035, Z(b, 1.45, 1.385), lambda a, z: hem + .06 < z < Z(b, 1.43, 1.37) and (a < 45 or a > 140), bind=lambda v: (lambda w: {'Spine1': 1 - w, 'Spine2': w} if 0 < w < 1 else CH if w else WB)(soft((v.z - wt + .02) / .08)), share=.88); slim(it, b, 'shirt'); return it
+    under(it, 'shirt', H, hem + .035, Z(b, 1.45, 1.385), lambda a, z: hem + .06 < z < Z(b, 1.43, 1.37) and (a < 45 or a > 140), bind=lambda v: (lambda w: {'Spine1': 1 - w, 'Spine2': w} if 0 < w < 1 else CH if w else WB)(soft((v.z - wt + .02) / .08)), share=.88); slim(it, b, 'shirt')
+    for p in it.parts:      # the shirt stays behind the flat front plane
+        if p['name'] == 'shirt':
+            for v in p['v']:
+                if hem < v.z < top - .03 and v.y < 0 and abs(v.x) < H.w(v.z) * .90: v.y = max(v.y, F(43, v.z).y + .012)
+    return it
 
 def collar(it, b, f):
-    if b.k == 0: r = [(1.42, .108, .084, .132, 2.2), (1.475, .102, .082, .126, 2.2), (1.525, .104, .086, .126, 2.2)]
-    else: r = [(1.36, .096, .080, .104, 2.2), (1.412, .090, .078, .097, 2.2), (1.46, .090, .080, .096, 2.2)]
+    if b.k == 0: r = [(1.41, .112, .096, .136, 2.3), (1.475, .106, .094, .128, 2.3), (1.525, .108, .100, .128, 2.3)]
+    else: r = [(1.35, .100, .090, .108, 2.3), (1.412, .094, .088, .100, 2.3), (1.46, .095, .092, .099, 2.3)]
     N = Flat(Hull(r), (0, 26, 68, 112, 154, 180), [r[0][0], r[-1][0]], True); t = Z(b, 1.508, 1.446)
-    plate(it, N, 0, 180, lambda s: t - (.040 if s < .001 else 0) * 0 - .034 * f * (1 - soft(s / .16)), lambda s: t - .085 * f + .030 * f * soft(s / .5), cols=(.144, .378, .622, .856), rows=(), off=0., bind=CH, center=True, name='collar', **{**PL, 'bevel': 't', 'edges': 't'}, lip=.05)
-    plate(it, N, 15, 84, lambda s: t - .006 + .006 * s - .010 * (s < .05), lambda s: t - .064 * f + .012 * s, cols=(.159, .46, .768), rows=(.5,), off=.0065, bind=CH, name='collar_slab', **PL)
-    for a in (28, 66): rivet(it, N, a, t - .032 * f, .0065, CH, r=.0072)
+    plate(it, N, 0, 180, lambda s: t - .020 * f * (1 - soft(s / .16)), lambda s: t - .096 * f + .022 * f * soft((s - .3) / .4), cols=(.144, .378, .622, .856), rows=(), off=0., bind=CH, center=True, name='collar', **{**PL, 'bw': .006, 'bd': .004, 'th': .008, 'bevel': 't', 'edges': 't'}, lip=.05)
+    plate(it, N, 14, 84, lambda s: t - .010, lambda s: t - .072 * f + .012 * s, cols=(.159, .46, .768), rows=(.5,), off=.0065, bind=CH, name='collar_slab', **PL)
+    for a, o in ((28, .0065), (66, .0065), (160, 0.)): rivet(it, N, a, t - .036 * f, o, CH, r=.0072)
 
 class Box:
     """A square shoulder: a flat top that runs out from the neck and turns down over the arm, with a flat face in front and behind.
@@ -62,19 +67,19 @@ def shoulders(it, b, f):
     h, e = b.J['LeftArm'], b.E['LeftArm']; d = (e - h).normalized(); o = Vector((-d.z, 0, d.x)).normalized(); o = o if o.x > 0 else -o; q = lambda t, r: (lambda p: (p.x, p.z))(h + (e - h) * t + o * r); r0 = (.090, .084)[b.k]; B = {'LeftArm': 1}; g = Z(b, 1., .93)
     y = ((0, h.y - .006), (1, h.y - .008)); T = (0, .46, 1)
     S2 = Box([q(.26, r0 * .96), q(.50, r0 * .93), q(.70, r0 * .90)], [q(.26, -.020), q(.50, -.020), q(.70, -.022)], T, ((0, .080 * g), (1, .074 * g)), y)
-    S1 = Box([Z(b, (.112, 1.474), (.088, 1.408)), (h.x + .080 * f, h.z + .086 * f), q(.45, r0 * 1.19)], [Z(b, (.140, 1.388), (.110, 1.336)), (h.x + .010, h.z - .022 * f), q(.46, -.030)], T, ((0, .076 * g), (.46, .098 * g), (1, .094 * g)), y)
+    S1 = Box([Z(b, (.112, 1.474), (.088, 1.408)), (h.x + .080 * f, h.z + .086 * f), q(.45, r0 * 1.19)], [Z(b, (.140, 1.388), (.110, 1.336)), (h.x + .010, h.z - .022 * f), q(.46, -.030)], T, ((0, .083 * g), (1, .097 * g)), y)
     C = (.095, .145, .5, .855, .905)      # the two cut corners on each side fall on these columns
     SA = lambda s: 2 * s - 1; W = lambda S: (lambda a, t, o=0.: S(a, t, o)); cc = (.14, .19, .5, .81, .86)
-    plate(it, W(S2), -1, 1, 0, 1, cols=cc, rows=(.5,), off=0., bind=B, name='pauldron', inside=True, **PL)
-    plate(it, W(S1), -1, 1, 0, 1, cols=cc, rows=(.25, .46, .73), off=0., bind=B, name='pauldron', inside=True, **PL)
+    plate(it, W(S2), -1, 1, 0, 1, cols=cc, rows=(.5,), off=0., bind=B, name='pauldron', inside=True, **PL, **HV)
+    plate(it, W(S1), -1, 1, 0, 1, cols=cc, rows=(.25, .46, .73), off=0., bind=B, name='pauldron', inside=True, **PL, **HV)
     for a, t in ((-.86, .88), (-.86, .30), (.86, .88)): rivet(it, S1, a, t, 0., B)
     rivet(it, S2, -.86, .82, 0., B, r=.0070)
 
 def hands(b):
     it = new(b, 'Gauntlets', 'hands'); glove(it, b, MAIL); J, e = b.J['LeftForeArm'], b.E['LeftForeArm']; d = (e - J).normalized(); L = (e - J).length; B = {'LeftForeArm': 1}; f = (1., .9)[b.k]
-    V0 = Limb(b, ('LeftForeArm',), J, d, (1, 0, .3), ((.012, .018), (.05, .017), (.10, .016), (.15, .013), (L - .02, .012))); K = (-160, -105, -35, 35, 105, 160); V = Flat(V0, K, (-.040, .055, L - .035), True)
-    # five flat faces folded round the forearm, square at the elbow
-    plate(it, V, -160, 160, lambda s: -.034 + .040 * soft((abs(2 * s - 1) - .5) / .3), L - .046, cols=(.172, .39, .5, .61, .828), rows=(.35, .7), off=lambda s, t: .013 * (1 - soft(t / .45)) + .002, bind=B, name='cuff', inside=True, **PL)
+    V0 = Limb(b, ('LeftForeArm',), J, d, (1, 0, .3), ((.012, .012), (.05, .012), (.10, .012), (.15, .011), (L - .02, .010))); V0.keel = lambda a, h: .0045 * max(0, 1 - abs((a + 180) % 360 - 180) / 40); K = (-160, -112, -56, 0, 56, 112, 160); V = Flat(V0, K, (-.040, .055, L - .035), True)
+    # flat faces round the forearm, folded along the middle, with cut corners at the elbow
+    plate(it, V, -160, 160, line((0, .030), (.15, .018), (.325, -.022), (.675, -.022), (.85, .018), (1, .030)), L - .046, cols=(.15, .325, .5, .675, .85), rows=(.35, .7), off=lambda s, t: .006 * (1 - soft(t / .4)) + .001, bind=B, name='cuff', inside=True, **PL, **HV)
     P, N = along(V0, -178, 178, L - .030, L - .030, 13, .004); slat(it, P, N, .0135, .006, B, 'strap', **LE, smooth=50)
     n = normal(V0, 0, L - .03); p = V0(0, L - .030) + n * .008; it.block(p, (.021 * f, .010, .0185), (d.cross(n), n, -d), 'metal', .22, B, True, name='block'); it.stud(p + n * .010, n, .0078, .005, 7, 'metal', B, True)
     p, x, n, u = hand_frame(b); hh, ht = b.J['LeftHand'], b.E['LeftHand']; hl = (ht - hh).length; hb = tuple(q for q in set(b.dom) if q.startswith('LeftHand') and 'Thumb' not in q); HB = {'LeftHand': 1}
@@ -87,8 +92,8 @@ def hands(b):
     V0.tuck(it, 'glove', .0, L - .004, .006); return it
 
 def hip_hull(b):
-    if b.k == 0: r = [(.56, .230, .156, .196, 2.7), (.68, .225, .152, .193, 2.7), (.80, .210, .146, .185, 2.6), (.90, .189, .136, .172, 2.5), (.97, .162, .128, .146, 2.4), (1.02, .149, .126, .124, 2.4), (1.06, .145, .124, .118, 2.4)]
-    else: r = [(.58, .226, .146, .186, 2.6), (.70, .221, .142, .183, 2.6), (.82, .206, .132, .175, 2.5), (.93, .182, .120, .164, 2.4), (1.01, .150, .111, .126, 2.4), (1.06, .131, .112, .100, 2.4), (1.10, .122, .110, .088, 2.3)]
+    if b.k == 0: r = [(.56, .230, .156, .196, 2.7), (.68, .225, .152, .193, 2.7), (.80, .210, .146, .185, 2.6), (.90, .189, .136, .172, 2.5), (.97, .162, .128, .146, 2.4), (1.02, .145, .121, .120, 2.4), (1.06, .137, .116, .111, 2.4)]
+    else: r = [(.58, .226, .146, .186, 2.6), (.70, .221, .142, .183, 2.6), (.82, .206, .132, .175, 2.5), (.93, .182, .120, .164, 2.4), (1.01, .150, .111, .126, 2.4), (1.06, .125, .107, .096, 2.4), (1.10, .114, .103, .082, 2.3)]
     return Hull(r)
 
 def legs(b):
@@ -113,7 +118,7 @@ def legs(b):
     for a0, a1, z0 in ((0, 31, ce), (180, 146, hp)): plate(it, H, a0, a1, bb + .022, line((0, z0), (.62, z0), (1, z0 + .036)), cols=(.40, .70), rows=(.22, .5), off=lambda s, t: .002 + .031 * soft((t - .08) / .22), bind=HP, center=True, name='center_slab', **{**SL, 'bevel': 'rb', 'edges': 'rb'})
     # straps from the belt carry the slabs
     for a in (38, 140):
-        P = [H(a, bb + .020, .016), H(a, bb - .006, .023), H(a, bb - .040, .034), H(a, bb - .078, .034)]; n = normal(H, a, bb - .05); N = [n] * 4; B = {'LeftUpLeg': .78, 'Hips': .22}; slat(it, P, N, .0150, .0050, lambda v: (lambda w: {'LeftUpLeg': .78 * w, 'Hips': 1 - .78 * w})(soft((bb - .004 - v.z) / .060)), 'hanger', **LE, smooth=50); p = P[3] + (P[2] - P[3]).normalized() * .016 + n * .005; it.stud(p, n, .0085, .0055, 7, 'metal', B, True)
+        P = [H(a, bb + .024, .003), H(a, bb + .012, .008), H(a, bb - .006, .023), H(a, bb - .040, .034), H(a, bb - .078, .034)]; n = normal(H, a, bb - .05); N = [n] * 5; B = {'LeftUpLeg': .78, 'Hips': .22}; slat(it, P, N, .0150, .0050, B, 'hanger', **LE, smooth=50); p = P[4] + (P[3] - P[4]).normalized() * .016 + n * .005; it.stud(p, n, .0085, .0055, 7, 'metal', B, True)
     knees(it, b, f)
     for p in it.parts:
         if p['name'] == 'trousers': p.setdefault('over', {}).update({i: HP for i, v in enumerate(p['v']) if v.y > .045 and v.z > Z(b, .86, .885)})
@@ -139,9 +144,9 @@ def feet(b):
     F, Q, hq, arch0 = shoe(it, b, MAIL, ('#100d0b', '#241b14', '#3a2b1f', '#5a4532'), top, finish=True, snug=.004, grow=.0105, nose=True); D, W, d0, d1 = F.D, F.W, F.d0, F.d1; ball = d1 - .072 * f; end = d1 + .009
     # a square foot: the cross-section at the ball of the foot runs straight on to a flat toe
     def sq(a, d, o=0.):
-        q = min(d, ball); p = arch0(a, q, o + .006); c = arch0(0, q); u = clamp((d - ball) / (end - ball)); m = (arch0(90, q) + arch0(-90, q)) / 2; r = p + D * (d - q); w = (r - m).dot(W); r = r - W * w * .10 * u; r.z = mix(r.z, .0165 + (r.z - .0165) * .88, u); r.z = max(r.z, .0165); return r
-    A5 = (-118, -66, -30, 30, 66, 118); S = Flat(sq, A5, (d0 + .07, d0 + .115, ball, end)); C = (.22, .373, .5, .627, .78)
-    toe = ball - .010; plate(it, S, -118, 118, toe, end, cols=C, rows=(.35, .7), off=.002, bind=TO, name='toe', lip=.012, **{**PL, 'edges': 'tlr', 'bevel': 't'}); v = [S(a, end, .002) for a in A5]; it.put(v, [list(range(6))], 'metal', TO, lambda p: D, True, tone=[.03], closed=False, name='toe', smooth=22)
+        q = min(d, ball); p = arch0(a, q, o + .006); c = arch0(0, q); u = clamp((d - ball) / (end - ball)); m = (arch0(90, q) + arch0(-90, q)) / 2; r = p + D * (d - q); w = (r - m).dot(W); hw, hh = abs((arch0(90, q) - m).dot(W)), max(.02, c.z - .0165); x, y = w / hw, (r.z - .0165) / hh; k = 1 + (min(1.36, math.hypot(x, y) / max(abs(x), abs(y), .01)) - 1) * soft((d - d0 - .09) / .06) if y > -.2 else 1; r = r + W * w * (k - 1) * .75; up = max(0, .070 * f - hh) * soft((d - ball + .03) / .03); r.z = .0165 + max(0, r.z - .0165) * k * (hh + up) / hh; r.z -= .010 * clamp((r.z - .035) / .02) * clamp((d - end + .014) / .014); return r
+    A5 = (-118, -80, -42, 42, 80, 118); S = Flat(sq, A5, (d0 + .07, d0 + .115, ball, end - .014, end)); C = (.161, .322, .5, .678, .839)
+    toe = ball - .010; plate(it, S, -118, 118, toe, end, cols=C, rows=(.4, .82), off=.002, bind=TO, name='toe', lip=.012, **{**PL, 'edges': 'tlr', 'bevel': 't'}); v = [S(a, end, .002) for a in A5]; it.put(v, [list(range(6))], 'metal', TO, lambda p: D, True, tone=[.03], closed=False, name='toe', smooth=22)
     for i, (x0, x1) in enumerate(((toe - .040 * f, toe + .012), (toe - .082 * f, toe - .030 * f))): plate(it, S, -112, 112, x0, x1, cols=C, rows=(.5,), off=.0060 + .0035 * i, bind=FT, name='foot_bar', inside=True, **PL)
     # heel slab and a plain ankle strap
     HQ = Flat(Q, (30, 75, 125, 180, 235, 285, 330), (hq(.010), hq(.055), hq(.100)), True); plate(it, HQ, 34, 326, hq(.096), hq(.014), cols=(.14, .31, .5, .69, .86), rows=(.5,), off=.006, bind=FT, name='heel', lip=.014, **PL)
@@ -160,11 +165,11 @@ def feet(b):
     it.parts = [p for p in it.parts if p['f']]; return it
 
 def head(b):
-    it = new(b, 'Helmet', 'head'); M = Head(b, .013); HD = {'Head': 1}; f = (1., .96)[b.k]; rx, ry, cy = M.rx, M.ry, M.cy; eye, chin, top = Z(b, 1.592, 1.552), Z(b, 1.486, 1.436), Z(b, 1.727, 1.687); fr = lambda x, y, h: Vector((x, cy - y, h))
-    fr_ = Z(b, 1.03, 1.07); H = Hull([(chin - .02, rx * 1.00, ry * fr_, ry * 1.00, 2.3), (eye - .03, rx * 1.02, ry * (fr_ + .02), ry * 1.02, 2.3), (top + .02, rx * .985, ry * 1.0, ry * 1.0, 2.3)], fr); R = SPLIT(9); z1 = eye + .012; ch = .009
+    it = new(b, 'Helmet', 'head'); M = Head(b, .013); HD = {'Head': 1}; f = (1., .96)[b.k]; rx, ry, cy = M.rx, M.ry, M.cy; eye, chin, top = Z(b, 1.592, 1.552), Z(b, 1.486, 1.436), Z(b, 1.718, 1.677); fr = lambda x, y, h: Vector((x, cy - y, h))
+    fr_ = Z(b, 1.03, 1.07); gw = Z(b, 1.09, 1.04); H = Hull([(chin - .02, rx * gw * 1.10, ry * fr_, ry * 1.12, 2.4), (chin + .045, rx * gw * 1.01, ry * fr_, ry * 1.04, 2.4), (eye - .01, rx * gw, ry * (fr_ + .02), ry * 1.03, 2.4), (top + .02, rx * gw * 1.03, ry * 1.02, ry * 1.01, 2.4)], fr); R = SPLIT(9); z1 = eye + .012; ch = .009
     # straight wall, a small chamfer, and a flat lid
     plate(it, H, 0, 180, top - ch, z1, cols=R, rows=(.5,), off=0., rim='', bevel='', edges='', bind=HD, center=True, name='skull', smooth=30)
-    plate(it, H, 180, 60, z1, chin + .012, cols=R[:5], rows=(.5,), off=0., rim='', bevel='b', edges='b', bind=HD, center=True, name='skull', smooth=30, lip=.02)
+    lb = chin + Z(b, .028, -.002); plate(it, H, 180, 62, z1, lb + .006, cols=SPLIT(9), rows=(.35, .7), off=0., rim='', bevel='b', edges='b', bind=HD, center=True, name='skull', smooth=30, lip=.02)
     n = 18; ring = [[H(360 * i / n, z, o) for i in range(n)] for z, o in ((top - ch, 0.), (top, -ch))]; it.put(ring[0] + ring[1], [[i, (i + 1) % n, n + (i + 1) % n, n + i] for i in range(n)] + [list(range(n, 2 * n))], 'metal', HD, lambda p: p - Vector((0, cy, top - .06)), False, tone=[.14] * n + [.02], closed=False, name='skull', smooth=24)
     # brow band and the bar over the top
     zb, zt = z1 - .001, z1 + .040 * f; plate(it, H, 0, 180, zt, zb, cols=R, rows=(), off=.0055, bind=HD, center=True, name='brow', **{**PL, 'bevel': 'tb', 'edges': 'tb'}, lip=.01)
@@ -173,30 +178,40 @@ def head(b):
     for p, m in ((P[1] - U * .018, -Y_), (P[2] - U * .012, -Y_), (P[6] - U * .018, Y_), (P[7] + U * .020, Y_), (P[5] - U * .012, Y_), (P[3] * .72 + P[4] * .28, U)): it.stud(p + m * .0120, m, .0080, .0055, 7, 'metal', HD, False)
     c = H(90, (zb + zt) / 2, .0065); it.block(c, (.013, .0045, .015), ((0, 1, 0), (1, 0, 0), (0, 0, 1)), 'metal', .28, HD, True, name='block'); it.stud(c + X * .0045, X, .0072, .005, 7, 'metal', HD, True)
     # dark behind the eye gap and the slots
-    zf = eye - .043; Ca, Ea = H(0, zf, .024), H(66, zf, .015); dk = lambda a, h, o=0.: (lambda p: Vector((p.x, p.y + .0105 - o, h)))(Ca.lerp(Ea, a / 66)); plate(it, dk, 0, 57, z1 + .006, chin + .034, cols=(.5,), rows=(.5,), off=0., rim='', edges='', bind=HD, center=True, name='slit', role='dark', ramp=('#060607', '#0b0c0e', '#121317', '#1b1d22'), smooth=50)
+    FS = visor(H, eye - .043); dk = lambda a, h, o=0.: FS(a / 100, h, o - .0105); plate(it, dk, 0, 74, z1 + .006, chin + .034, cols=(.45, .89), rows=(.5,), off=0., rim='', edges='', bind=HD, center=True, name='slit', role='dark', ramp=('#060607', '#0b0c0e', '#121317', '#1b1d22'), smooth=50)
     face(it, H, eye - .013, chin, f, HD)
-    # square neck guard
-    G = Flat(H, (74, 132, 180), (chin - .005, chin + .068), True); plate(it, G, 180, 78, chin + .062, chin + .002, cols=(.47, .75), rows=(.5,), off=lambda s, t: .006 + .017 * t, bind=HD, center=True, name='neck_guard', **{**PL, 'bevel': 'rb', 'edges': 'rb'}, lip=.03, inside=True)
+    # a flat band closes the lower edge behind
+    plate(it, H, 180, 87, lb + .034, lb, cols=SPLIT(8), rows=(), off=.0075, bind=HD, center=True, name='neck_guard', **{**PL, 'bevel': 'trb', 'edges': 'trb'}, lip=.02)
+    for a in (98, 150): rivet(it, H, a, lb + .017, .0075, HD, r=.0068)
     aventail(it, b, H, chin, f); return it
 Y_ = Vector((0, 1, 0))
 
+KN_ = .66      # where the face plate turns back toward the ears
+def visor(H, z0):
+    """The face plate's surface: two flat faces that meet in the middle, then a flat cheek on each side that runs back and lies on the wall of the helmet."""
+    C, K = H(0, z0, .024), H(47, z0, .017); cy = H(180, z0).y * .3
+    def S(s, z, o=0.):
+        E = H(84, z or z0, .0060); u = abs(s); a, b, t = (C, K, u / KN_) if u <= KN_ else (K, E, (u - KN_) / (1 - KN_)); p = a.lerp(b, t); d = b - a; n = Vector((-d.y, d.x, 0)).normalized(); n = n if n.dot(Vector((p.x, p.y - cy, 0))) > 0 else -n; m = Vector((K.x - C.x, K.y - C.y, 0)); p = p + n * o; return Vector((math.copysign(p.x, s) if abs(s) > 1e-6 else 0., p.y, z))
+    return S
+
 def face(it, H, zt, zb, f, B):
-    """One flat plate bent once down the middle, with five square slots cut right through it."""
-    ae, C, E = 66, H(0, zt - .03, .024), H(66, zt - .03, .015); top = zt; low = lambda s: zb + .030 * abs(s) ** 1.0; S = lambda s, z, o=0.: (lambda p: Vector((math.copysign(p.x, s) if s else 0., p.y, z)))(C.lerp(E, abs(s)) + (C - E).cross(U).normalized() * (0 if s == 0 else 0) + Vector((0, -o, 0)))
-    sl = (-.60, -.30, 0, .30, .60); hw = .058; xs = [-1.] + [q for c in sl for q in ((c - hw, c, c + hw) if c == 0 else (c - hw, c + hw))] + [1.]; ts = [0, .24, .68, 1.]; slot = lambda i, j: i == 1 and 0 <= j < len(xs) - 1 and any(abs((xs[j] + xs[j + 1]) / 2 - c) < hw for c in sl)
-    P = lambda i, j, o: S(xs[j], mix(top, low(xs[j]), ts[i]) if i != 1 and i != 2 else top - (.024, .066)[i - 1] * f, o); m = len(xs); v = [P(i, j, o) for o in (0., -.0065) for i in range(4) for j in range(m)]; I = lambda o, i, j: o * 4 * m + i * m + j; F = []; T = []; ref = []
+    """Bent once down the middle, with five square slots cut right through it. Its cheeks rise to the brow band, so the helmet is closed all round."""
+    S = visor(H, zt - .03); g = .74; low = lambda s: zb + .030 * min(1, abs(s) / KN_); top = lambda s: zt if abs(s) < g - .01 else zt + .030
+    sl = (-.42, -.21, 0, .21, .42); hw = .044; xs = sorted([q for c in sl for q in ((c - hw, c, c + hw) if c == 0 else (c - hw, c + hw))] + [k * s for s in (-1, 1) for k in (KN_, g, g + .012, 1.)]); slot = lambda i, j: i == 1 and 0 <= j < len(xs) - 1 and any(abs((xs[j] + xs[j + 1]) / 2 - c) < hw for c in sl)
+    P = lambda i, j, o: S(xs[j], (top(xs[j]), zt - .024 * f, zt - .066 * f, low(xs[j]))[i], o); m = len(xs); v = [P(i, j, o) for o in (0., -.0065) for i in range(4) for j in range(m)]; I = lambda o, i, j: o * 4 * m + i * m + j; F = []; T = []; ref = []; ax = lambda i, j: (S((xs[j] + xs[j + 1]) / 2, 0, .01) - S((xs[j] + xs[j + 1]) / 2, 0))
     solid = {(i, j) for i in range(3) for j in range(m - 1) if not slot(i, j)}
     for i, j in solid:
-        F.append([I(0, i, j), I(0, i + 1, j), I(0, i + 1, j + 1), I(0, i, j + 1)]); T.append(0.); ref.append(-Y_)
+        F.append([I(0, i, j), I(0, i + 1, j), I(0, i + 1, j + 1), I(0, i, j + 1)]); T.append(0.); ref.append(ax(i, j))
         for (di, dj), (a, c), r in (((-1, 0), ((i, j), (i, j + 1)), U), ((1, 0), ((i + 1, j), (i + 1, j + 1)), -U), ((0, -1), ((i, j), (i + 1, j)), -X), ((0, 1), ((i, j + 1), (i + 1, j + 1)), X)):
-            if (i + di, j + dj) not in solid: F.append([I(0, *a), I(0, *c), I(1, *c), I(1, *a)]); T.append(.16 if not slot(i + di, j + dj) else -.25); ref.append(r)
+            if (i + di, j + dj) not in solid: F.append([I(0, *a), I(0, *c), I(1, *c), I(1, *a)]); T.append(.16 if not slot(i + di, j + dj) else -.25); ref.append(r if 0 <= j + dj < m - 1 else S(xs[c[1]], zt) - S(xs[c[1]] * .9, zt))
     G = [q if (v[q[1]] - v[q[0]]).cross(v[q[2]] - v[q[0]]).dot(r) > 0 else q[::-1] for q, r in zip(F, ref)]; it.put(v, G, 'metal', B, None, False, tone=T, closed=False, name='face', smooth=20)
-    for s in (-.88, .88): p = S(s, top - .012 * f); n = (C - E).cross(U).normalized(); n = n if n.y < 0 else -n; n = Vector((math.copysign(abs(n.x), s), n.y, 0)); it.stud(p, n, .0062, .0045, 7, 'metal', B, False)
+    for s, z in ((.60, zt - .012 * f), (.90, zt + .010), (.90, zb + .042)):
+        for k in (-1, 1): p = S(s * k, z); it.stud(p, S(s * k, z, .01) - p, .0062, .0045, 7, 'metal', B, False)
 X = Vector((1, 0, 0))
 
 def aventail(it, b, H, chin, f):
     """Mail from the helmet's rim down to the collar."""
     z1, z0 = chin + .060, Z(b, 1.452, 1.398); wn = (.088, .076)[b.k]; N = Hull([(z0, wn * 1.06, .068 * f, (.114, .104)[b.k], 2.1), (chin, wn, .074 * f, (.108, .098)[b.k], 2.1)]); zi = chin + .030; chn = lambda a, z: .016 * b.k * soft(1 - abs(a) / 45) * soft((z - chin + .025) / .02); drape = lambda a, z, o=0.: N(a, z, o + chn(a, z)).lerp(H(a, z, o - .0125), soft((z - chin + .004) / (zi - chin + .004)))
-    plate(it, drape, 0, 180, z1, curve((0, z0), (.32, z0 + .006), (.52, mix(z0, chin, .8)), (.70, chin + (.020, .005)[b.k]), (1, chin + (.022, .007)[b.k])), cols=(.08, .18, .30, .42, .55, .68, .84), rows=(.27, .44, .58, .76), off=0., rim='', bevel='b', edges='b', th=.005, lip=.01, bind=lambda v: (lambda w: {'Head': w, 'Neck': 1 - w} if w > 0 else {'Neck': 1})(clamp((v.z - chin + .01) / .04)), center=True, role='wrap', ramp=MAIL, name='aventail', smooth=60)
+    plate(it, drape, 0, 180, z1, curve((0, z0), (.32, z0 + .006), (.52, mix(z0, chin, .8)), (.70, chin - (.006, .014)[b.k]), (1, chin - (.008, .016)[b.k])), cols=(.08, .18, .30, .42, .55, .68, .84), rows=(.27, .44, .58, .76), off=0., rim='', bevel='b', edges='b', th=.005, lip=.01, bind=lambda v: (lambda w: {'Head': w, 'Neck': 1 - w} if w > 0 else {'Neck': 1})(clamp((v.z - chin + .01) / .04)), center=True, role='wrap', ramp=MAIL, name='aventail', smooth=60)
 
 A.SETS['iron'] = dict(torso=torso, hands=hands, legs=legs, feet=feet, head=head)

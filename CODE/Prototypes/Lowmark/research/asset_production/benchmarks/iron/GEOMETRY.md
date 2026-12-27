@@ -1,6 +1,6 @@
 # Iron: geometry
 
-27 December 2026. First version, untextured, both bodies. It waits for the independent review. Not in the game.
+27 December 2026. Second version, untextured, both bodies, with the seven points of the first independent review. It waits for a second look. Not in the game.
 
 Brief: `../briefs/plate/02_IRON.md`. Build: `iron.py`, with the flat panel helpers in `../tools/slab.py`. Pictures: `iron_geometry.jpg`.
 
@@ -10,14 +10,26 @@ Flat slabs with cut corners. The panels are flat between a few key points instea
 ## Counts, male / female
 | Piece | Triangles | GPU vertices |
 |---|---|---|
-| head | 1,216 / 1,216 | 1,330 / 1,321 |
-| torso | 2,893 / 2,897 | 3,387 / 3,395 |
-| hands | 1,610 / 1,608 | 1,836 / 1,877 |
-| legs | 4,320 / 4,322 | 4,805 / 4,808 |
-| feet | 1,640 / 1,640 | 2,014 / 1,988 |
-| **Set** | 11,679 / 11,683 | 13,372 / 13,389 |
+| head | 1,612 / 1,612 | 1,705 / 1,678 |
+| torso | 2,907 / 2,911 | 3,478 / 3,468 |
+| hands | 1,610 / 1,608 | 1,872 / 1,917 |
+| legs | 4,360 / 4,362 | 4,845 / 4,852 |
+| feet | 1,640 / 1,640 | 2,032 / 2,020 |
+| **Set** | 12,129 / 12,133 | 13,932 / 13,935 |
 
 GPU vertices are higher than triangles because flat faces cannot share corners.
+
+## After the first review
+| Point | Change |
+|---|---|
+| Face plate open at the sides | It now has a cheek on each side that turns back, lies on the helmet wall and rises to the brow band |
+| Helmet tall and narrow, guard like a skirt | Wall 9 % wider on the man and 4 % on the woman, top 1 cm lower. The guard is a flat riveted band that lies on the wall |
+| Chest like a barrel | One flat plane in front, angled sides, 1 to 2 cm less depth, 1 cm narrower waist. The fold is nearly level |
+| Forearm boards | Closer to the arm, six faces with a fold along the middle, cut corners at the elbow |
+| Collar | Upright and visible all round, with the riveted slabs on it |
+| Toes | A square block about 7 cm tall with a small bevel |
+| Woman, casting: belt strap in strands | The hanger straps move as one piece with their slab |
+| Optional | Wider bevels on shoulders, chest and forearms; flat shoulder fronts |
 
 ## Changes from the sheet
 - Second skirt layer and mail are kept, so the thigh is never bare between the slabs.
@@ -34,6 +46,6 @@ Looked at on both bodies: standing, walk, run, bow, overhead, casting, chop, two
 ## Known faults
 - Casting, arm pulled across the chest: the mail at the armhole shows as a dark patch, as on Steel.
 - Overhead: the shoulder boxes turn up beside the helmet and lie over the yoke.
-- Run: the front straps sink partly under the slabs, and the rear center plate lifts away from the seat.
+- Walk and run: when a leg swings, the hanger straps slide a little over the belt or away from it. In the run the rear center plate lifts away from the seat.
 - Head bent down: the face plate meets the collar.
 - Shoulder boxes cross the chest plate by up to 35 mm in about 20 movements by the test's measure. In the views looked at they overlap without a torn edge.

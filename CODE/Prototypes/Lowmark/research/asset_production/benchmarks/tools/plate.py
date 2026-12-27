@@ -34,24 +34,24 @@ class Hull:
         return s.frame((s.w(h) + o) * math.copysign(abs(x) ** q, x), d * math.copysign(abs(y) ** q, y), h)
 
 def plate(it, S, a0, a1, top, bot, cols=(.25, .5, .75), rows=(.33, .67), off=0., rim='tblr', rw=.009, rise=.0028, bev=.0024, th=.0055, lip=.018, relief=None,
-          bind=None, role='metal', fill=None, center=False, both=True, bevel='', taper=None, fade=None, inside=False, keep=False, name='plate', smooth=38, tone=0., rim_tone=.10, edges='tblr', back=None, dip=0., hollow=0., **k):
+          bind=None, role='metal', fill=None, center=False, both=True, bevel='', taper=None, fade=None, inside=False, keep=False, name='plate', smooth=38, tone=0., rim_tone=.10, edges='tblr', back=None, dip=0., hollow=0., bw=.0042, bd=.0026, **k):
     """Outline: a runs a0(t)..a1(t), height runs top(s)..bot(s). center: draw the left half from a = a0 and mirror it into one piece.
     rim: sides with a raised border. edges: sides that get thickness (leave out sides hidden under another plate). fill: (role, options) for the field inside the rim.
-    bevel: sides with a small plain chamfer. taper(u): rim width along an edge as a share of rw. fade(s, t): rim height as a share of rise. inside: also close the hidden side (2: with the rim's inner line, for plates that bend). back: (role, options) for the strip behind the edges. hollow: leave the hidden side open above this share of the height. dip: how much deeper that strip goes behind the lower edge, to close a gap to the piece below."""
+    bevel: sides with a small plain chamfer, bw wide and bd deep. taper(u): rim width along an edge as a share of rw. fade(s, t): rim height as a share of rise. inside: also close the hidden side (2: with the rim's inner line, for plates that bend). back: (role, options) for the strip behind the edges. hollow: leave the hidden side open above this share of the height. dip: how much deeper that strip goes behind the lower edge, to close a gap to the piece below."""
     c = lambda q: q if callable(q) else (lambda _: q); a0, a1, top, bot, off = c(a0), c(a1), c(top), c(bot), off if callable(off) else (lambda s, t, o=off: o)
     if center: rim, edges, bevel = rim.replace('l', ''), edges.replace('l', ''), bevel.replace('l', '')
     P = lambda s, t: S(mix(a0(t), a1(t), s), mix(top(s), bot(s), t), off(s, t))
     def length(f): q = [f(i / 8) for i in range(9)]; return sum((x - y).length for x, y in zip(q, q[1:]))
     LS = [length(lambda s: P(s, i / 6)) for i in range(7)]; LT = [length(lambda t: P(i / 6, t)) for i in range(7)]; ls, lt = line(*[(i / 6, q) for i, q in enumerate(LS)]), line(*[(i / 6, q) for i, q in enumerate(LT)])
     def loops(inner, a, b):      # each loop: (distance from start or None, share, distance from end, on the rim)
-        one = lambda e: [(e, 0., 1), (e, rw, 1), (e, rw + bev, 0)] if (a if e == 'a' else b) in rim else [(e, 0., -1), (e, .0042, 0)] if (a if e == 'a' else b) in bevel else [(e, 0., 0)]
+        one = lambda e: [(e, 0., 1), (e, rw, 1), (e, rw + bev, 0)] if (a if e == 'a' else b) in rim else [(e, 0., -1), (e, bw, 0)] if (a if e == 'a' else b) in bevel else [(e, 0., 0)]
         return one('a') + [('m', q, 0) for q in inner] + one('b')[::-1]
     C, R = loops(cols, 'l', 'r'), loops(rows, 't', 'b'); tp = taper or (lambda u: 1.); at = lambda l, L, u=.5: l[1] * tp(u) / L if l[0] == 'a' else 1 - l[1] * tp(u) / L if l[0] == 'b' else l[1]; fd = fade or (lambda s, t: 1.)
     V = []; H = []
     for r in R:
         row, hh = [], []
         for q in C:
-            u = at(q, ls(.5)); t = at(r, lt(u), u); s = at(q, ls(t), t); row.append(P(s, t)); hh.append((relief(s, t) if relief else 0.) * (not (r[2] > 0 or q[2] > 0) or bool(relief and keep)) + (rise * fd(s, t) if r[2] > 0 or q[2] > 0 else -.0026 if r[2] < 0 or q[2] < 0 else 0))
+            u = at(q, ls(.5)); t = at(r, lt(u), u); s = at(q, ls(t), t); row.append(P(s, t)); hh.append((relief(s, t) if relief else 0.) * (not (r[2] > 0 or q[2] > 0) or bool(relief and keep)) + (rise * fd(s, t) if r[2] > 0 or q[2] > 0 else -bd if r[2] < 0 or q[2] < 0 else 0))
         V.append(row); H.append(hh)
     n, m = len(R), len(C); N = [[None] * m for _ in R]; mid = sum((p for r in V for p in r), Vector()) / (n * m)
     for i in range(n):
