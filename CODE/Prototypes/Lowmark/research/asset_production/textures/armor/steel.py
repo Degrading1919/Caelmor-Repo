@@ -1,7 +1,7 @@
 """Art file for the Steel benchmark. Every plate is named and given its own treatment; every mark in the lists below was placed for that plate. Left means the wearer's left (+x).
 Marks: (kind, strength, width in mm, (across, down), ...). across -1..1: + is to the viewer's left when facing the plate (so the wearer's right on the front, left on the back). down runs 0..1. Same art on both bodies."""
 from paint_armor import *
-STEEL_IDS = dict(legs=[2, 3, 8, 9, 10, 11, *range(12, 22), 24, 25, 26, 27], hands=list(range(2, 20)), torso=[1, 3, 4, 6, 7, 8, 11, 12, 15, 16, 17, *range(21, 27)], head=[0, 1, 3, 4, 5, 6, 7, 8], feet=list(range(6, 20)))
+STEEL_IDS = dict(legs=[2, 3, 8, 9, 10, 11, *range(12, 22), 24, 25, 26, 27], hands=list(range(2, 20)), torso=[1, 3, 4, 6, 7, 8, 11, 12, 15, 16, 17, *range(21, 27), 90], head=[0, 1, 3, 4, 5, 6, 7, 8], feet=list(range(6, 20)))
 SIZE = dict(legs=1024, torso=1024, hands=512, feet=512, head=512)      # about 3.4 to 4.2 px per cm on the body, 6 on the helmet
 BODY = Line(np.array([[0, .02, 0], [0, .02, 1.]]), np.array([0, 0, -1.]))
 
@@ -62,6 +62,7 @@ TORSO = {
  'back': [('glow', .8, 65, (0, .32)), ('light', .8, 14, (-.42, .30), (-.30, .52)), ('light', .8, 14, (.42, .30), (.32, .50)), ('cut', .7, 1.2, (.30, .22), (.36, .44)), ('dent', .8, 13, (-.22, .60)), ('light', .9, 5, (-.10, .90), (0, .965), (.10, .90)), ('light', .7, 6, (0, .28), (0, .60)), ('dusk', .5, 50, (0, .05))],
  'loin': [('light', .7, 6, (0, .56), (0, .78)), ('light', .7, 12, (-.32, .70), (-.22, .84)), ('dent', .6, 11, (.34, .68)), ('dusk', .7, 45, (-.5, .96)), ('dusk', .7, 45, (.5, .96)), ('light', .5, 5, (-.3, .95), (.3, .95))],
  'band_b': [('glow', .8, 50, (-.1, .70)), ('light', .5, 6, (.20, .58), (.38, .48)), ('cut', .5, 1.2, (-.36, .46), (-.22, .56)), ('dusk', .7, 40, (-.8, .3)), ('dusk', .7, 40, (.8, .3))],
+ 'under_back': [('light', .5, 12, (-.35, .75), (-.20, .80)), ('dent', .5, 9, (.25, .70))],
  'side_l': [('light', .6, 6, (-.1, .30), (.1, .42))], 'side_r': [('light', .6, 6, (.1, .32), (-.1, .44)), ('dent', .6, 9, (.1, .48))],
  'strap': [('light', .5, 4, (-.7, .5), (-.3, .5))], 'clasp': [],
  'gorget': [('light', .7, 5, (-.25, .70), (0, .82), (.25, .70)), ('glow', .5, 30, (0, .5)), ('cut', .5, 1.1, (.30, .45), (.44, .56))], 'collar': [('light', .4, 5, (-.3, .5), (.3, .5))], 'hanger': [],
@@ -161,7 +162,8 @@ def plates(s):
             for i, n in ((10, 'fing1_'), (12, 'fing2_'), (14, 'fing3_')): p = Plate(s, [i + k], arm, out, n + e); yield p, [(None, between(p, steel(p, rim=.8, grad=.12, base=.02)), A[n + e])]
             for i, n in ((16, 'thumb1_'), (18, 'thumb2_')): p = Plate(s, [i + k], arm, (-.3 * sx, -1, 0), n + e); yield p, [(None, steel(p, rim=.8, ridge=.4, grad=.12, base=.02), A[n + e])]
     elif s.slot == 'torso':
-        A = TORSO; x0 = .205 if s.body == 'male' else .172; up = 1.20 if s.body == 'male' else 1.17; F_, B_ = (0, -1, 0), (0, 1, 0); arm = {}
+        A = TORSO; under = s.C == 6; s.C[s.C > 6] -= 1; s.C[under] = 90      # the steel strip under the backplate came later: it gets its own number, so the others keep theirs
+        x0 = .205 if s.body == 'male' else .172; up = 1.20 if s.body == 'male' else 1.17; F_, B_ = (0, -1, 0), (0, 1, 0); arm = {}
         def St(i, line, n, face=None, mid=False, **o): p = Plate(s, [i], line, face, n, mid); return p, steel(p, **o)
         for k, sx in ((0, 1), (1, -1)): sel = (s.C == 0) & (s.P[:, 0] * sx > x0); arm[k] = limb(s.P[sel]); s.C[sel] = 100 + k
         for i, l in ((0, BODY), (100, arm[0]), (101, arm[1])):
@@ -179,8 +181,9 @@ def plates(s):
             yield p, [(None, c, A[n])]
         for i, n, f in ((2, 'band_f', F_), (5, 'band_b', B_)): 
             p = Plate(s, [i], BODY, f, n)
-            if i == 5: p.ao = p.ao.clip(.85); p.al = p.al.clip(.80)      # tucked inside the waist plate at rest, open when the chest leans forward
-            c = cloth(p, folds=.55); yield p, [(None, (c[0] + (.05 if i == 5 else 0.), *c[1:]), A[n])]
+            if i == 5: p.ao = p.ao.clip(.96); p.al = p.al.clip(.94)      # tucked inside the waist plate at rest, open when the chest leans forward
+            c = cloth(p, folds=.55); yield p, [(None, (c[0] + (.11 if i == 5 else 0.), *c[1:]), A[n])]
+        p = Plate(s, [90], BODY, B_, 'under_back'); soft(p, .95); yield p, [(None, steel(p, rim=.7, ridge=.8, grad=.10, base=.05), A['under_back'])]
         for k, e, sx in ((0, 'l', 1), (1, 'r', -1)):
             p = Plate(s, [7 + k], BODY, (sx, 0, 0), 'side_' + e); soft(p, .90); c = steel(p, rim=.7, grad=.12); yield p, [(None, c, A['side_' + e])]
             for i in (9, 13): p = Plate(s, [i + k], BODY, (sx, 0, 0), 'strap'); yield p, [(None, leather(p, BELT, False), A['strap'])]
