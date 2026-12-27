@@ -3,6 +3,15 @@
 Experimental, 26 December 2026. Covers section 8 of `benchmarks/BRIEF.md`, the speed half of section 5 and the
 matched views of section 9. Nothing here touches the live game. Fitting limits are in `BENCHMARK_LIMITS.md`.
 
+## Flaremoth silk, untextured, 3e2200d2 (December 27)
+
+Full movement test, both bodies, bare skin marked, no cast shadow; hands and the left side of the skirt also viewed without the marking. **Held for one fault.** Crossings 161 man, 153 woman. The fingers are bare, so the skin count includes the hands.
+
+- **Holds the set (geometry or weighting, layers too close):** the dark red layer comes through the black panel on the left side of the skirt. Woman: ragged points in the walk at .64 to .95 s and a patch in the run at .6 s; man: small specks at those moments. In the hit at .3 s a patch about the size of a hand, both bodies. Clean when standing.
+- **From behind, man:** a dark red nick in the run at .1 s and red specks in the black half in the run at .5 s and the walk at .3 s.
+- **Smaller:** an uneven line over the raised thigh in the run at .2 s; cape points stand off the left shoulder in casting at 1.2 and 1.3 s, more on the woman; crowded layers in the chop.
+- **Fine:** hands free standing, walking and running; no thigh through the skirt, front or back; hood from above, bow, slash, mining.
+
 ## Cinderweave silk, untextured, 176e47ca (December 27)
 
 Full movement test, both bodies, bare skin marked, no cast shadow; hands also viewed without the marking. **Passes, with the faults below.** Crossings 174 man, 162 woman. The fingers are bare, so the skin count includes the hands.
