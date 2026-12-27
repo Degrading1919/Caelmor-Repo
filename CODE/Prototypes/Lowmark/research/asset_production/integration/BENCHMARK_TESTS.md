@@ -3,6 +3,17 @@
 Experimental, 26 December 2026. Covers section 8 of `benchmarks/BRIEF.md`, the speed half of section 5 and the
 matched views of section 9. Nothing here touches the live game. Fitting limits are in `BENCHMARK_LIMITS.md`.
 
+## Volkhari flameward, untextured, 1388e704 (December 27)
+
+Full movement test, both bodies, bare skin marked, no cast shadow. **Passes, with the faults below.** Crossings 268 man, 172 woman. Skin: up to 7 points at the man's head, none on the woman; the views show skin only in the hood opening.
+
+- **Casting 1.3 s, both bodies:** the cape comes through the light band on the left shoulder with a ragged edge, larger on the woman. At 1.2 s a scarf corner comes through the band on the woman.
+- **Chop .8 s:** a narrow strip of open air between band and cape.
+- **Run .5 s:** the skirt's front edge is slightly ragged beside the knot. No thigh through the skirt, front or back, in the run and walk.
+- **Fine:** hood from above, bow, slash, mining, crouch and kneel.
+
+Not done: speed, mixed outfits, painted version.
+
 ## Slag beetle plate, untextured, eca4fa3 (December 27)
 
 Full movement test, both bodies, bare skin marked, no cast shadow. **Passes, with the faults below.** Crossings 330 man, 242 woman. Skin: up to 7 points at the man's head and 5 at the woman's; the views show skin only in the hood opening.
@@ -24,6 +35,8 @@ Full movement test, both bodies, bare skin marked, no cast shadow. **Held for on
 **Update, 15588c4: passes.** Only the legs changed: the front cloth is longer, lies further out and moves with both thighs. Full test repeated, crossings 258 man, 186 woman, skin as before. No thigh through the front or rear cloth in the run or walk, both bodies. In the run at .5 s and in the kneel the cloth's upper corner folds up over the belt as a stiff flap; the front cloths of Steel and Deepwrought rise the same way. Standing, the hem has a step. The cape hole in casting and the cloth ends in the chop are unchanged.
 
 **Update, eca4fa3: passes.** The front cloth was changed once more after the independent review. Full test repeated, crossings 258 man, 185 woman. Run looked at closely at .05 to .55 s: no thigh through the cloth except one narrow notch at the lower edge on the woman at .5 s. The folded corner stands higher on the man than before, up to the edge of the chest plate.
+
+**Update, 1388e704: passes.** Only the man's front cloth changed: wider and more even. Full test repeated, crossings 258 man, 185 woman. The folded corner at .45 to .5 s in the run still reaches the edge of the chest plate, and the man now shows the narrow notch at the lower edge too.
 
 ## Tarnish serpent, untextured, d0e0ca4 (December 27)
 
@@ -112,6 +125,8 @@ First full movement test, both bodies, bare skin marked, no cast shadow. **Held 
 **Reopened, 8dabced (seen again at 15588c4): held.** The crossing between thigh and middle plate described above was judged too gently. In the run at .1 to .6 s, clearest at .2 and .5 s, the raised thigh cuts away the lower part of the middle plate up to the orange line, both bodies. Ember-hardened hide was held for the same fault, so the same standard applies here. The walk is clean.
 
 **Update, eca4fa3: passes.** The front middle plate is shorter and ends above the raised thigh. In the run at .1, .2, .4, .5 and .6 s the thigh no longer cuts it, both bodies, apart from a small bite at its lower left edge at .5 s. Full test repeated, crossings 30 man, 73 woman.
+
+**Update, 1388e704: held again.** Two wide inner plates, each following its thigh, replace the inner strips and close the wedge below the short plate. Standing and walking they look right. In the run from the front the raised inner plate goes through the short middle plate at .2 and .45 to .55 s, both bodies, and on the man at .5 s across the belt and through the buckle's opening. In the kneel it stands over the belt. Crossings 25 man, 70 woman; the count does not show this. The version at eca4fa3 passed.
 
 ## Mirewrought, untextured, a2f796e (December 27)
 
