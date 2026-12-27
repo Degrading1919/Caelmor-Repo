@@ -336,31 +336,31 @@
   "family": "steel",
   "tris": 1640,
   "budget": 9000,
-  "gpu_verts": 1996,
+  "gpu_verts": 1988,
   "zones": 2,
   "draw_calls": 1,
   "open_edges": 0,
   "sliver_tris": 0,
   "size": [
    0.558,
-   0.318,
+   0.332,
    0.176
   ],
   "min": [
    -0.279,
-   -0.171,
+   -0.166,
    -0.002
   ],
   "max": [
    0.279,
-   0.148,
+   0.167,
    0.174
   ],
   "anchors": {},
   "set": "iron_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 134664
+  "glb_bytes": 134216
  },
  "iron_feet_male": {
   "id": "iron_feet_male",
@@ -369,31 +369,31 @@
   "family": "steel",
   "tris": 1640,
   "budget": 9000,
-  "gpu_verts": 1994,
+  "gpu_verts": 2014,
   "zones": 2,
   "draw_calls": 1,
   "open_edges": 0,
   "sliver_tris": 0,
   "size": [
-   0.571,
-   0.326,
+   0.57,
+   0.338,
    0.178
   ],
   "min": [
-   -0.286,
-   -0.19,
+   -0.285,
+   -0.185,
    -0.002
   ],
   "max": [
-   0.286,
-   0.136,
+   0.285,
+   0.153,
    0.176
   ],
   "anchors": {},
   "set": "iron_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 134784
+  "glb_bytes": 135908
  },
  "iron_hands_female": {
   "id": "iron_hands_female",
@@ -408,25 +408,25 @@
   "open_edges": 0,
   "sliver_tris": 0,
   "size": [
-   0.802,
-   0.232,
-   0.429
+   0.815,
+   0.245,
+   0.438
   ],
   "min": [
-   -0.401,
+   -0.408,
    -0.1,
    0.745
   ],
   "max": [
-   0.401,
-   0.132,
-   1.173
+   0.408,
+   0.146,
+   1.182
   ],
   "anchors": {},
   "set": "iron_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 127812
+  "glb_bytes": 127808
  },
  "iron_hands_male": {
   "id": "iron_hands_male",
@@ -435,31 +435,97 @@
   "family": "steel",
   "tris": 1610,
   "budget": 9000,
-  "gpu_verts": 1832,
+  "gpu_verts": 1836,
   "zones": 2,
   "draw_calls": 1,
   "open_edges": 0,
   "sliver_tris": 0,
   "size": [
-   0.905,
-   0.236,
-   0.457
+   0.914,
+   0.254,
+   0.469
   ],
   "min": [
-   -0.452,
+   -0.457,
    -0.096,
    0.731
   ],
   "max": [
-   0.452,
-   0.14,
-   1.188
+   0.457,
+   0.158,
+   1.2
   ],
   "anchors": {},
   "set": "iron_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 125540
+  "glb_bytes": 125760
+ },
+ "iron_head_female": {
+  "id": "iron_head_female",
+  "name": "Iron Helmet",
+  "category": "head",
+  "family": "steel",
+  "tris": 1216,
+  "budget": 9000,
+  "gpu_verts": 1321,
+  "zones": 3,
+  "draw_calls": 1,
+  "open_edges": 0,
+  "sliver_tris": 0,
+  "size": [
+   0.266,
+   0.285,
+   0.303
+  ],
+  "min": [
+   -0.133,
+   -0.16,
+   1.398
+  ],
+  "max": [
+   0.133,
+   0.125,
+   1.701
+  ],
+  "anchors": {},
+  "set": "iron_armour",
+  "painted_later": [],
+  "concept": "",
+  "glb_bytes": 56512
+ },
+ "iron_head_male": {
+  "id": "iron_head_male",
+  "name": "Iron Helmet",
+  "category": "head",
+  "family": "steel",
+  "tris": 1216,
+  "budget": 9000,
+  "gpu_verts": 1330,
+  "zones": 3,
+  "draw_calls": 1,
+  "open_edges": 0,
+  "sliver_tris": 0,
+  "size": [
+   0.24,
+   0.275,
+   0.289
+  ],
+  "min": [
+   -0.12,
+   -0.135,
+   1.452
+  ],
+  "max": [
+   0.12,
+   0.14,
+   1.742
+  ],
+  "anchors": {},
+  "set": "iron_armour",
+  "painted_later": [],
+  "concept": "",
+  "glb_bytes": 56936
  },
  "iron_legs_female": {
   "id": "iron_legs_female",
@@ -468,20 +534,20 @@
   "family": "steel",
   "tris": 4322,
   "budget": 9000,
-  "gpu_verts": 4814,
+  "gpu_verts": 4808,
   "zones": 2,
   "draw_calls": 1,
   "open_edges": 0,
   "sliver_tris": 0,
   "size": [
    0.456,
-   0.369,
-   0.95
+   0.372,
+   0.962
   ],
   "min": [
    -0.228,
-   -0.159,
-   0.146
+   -0.161,
+   0.134
   ],
   "max": [
    0.228,
@@ -492,40 +558,40 @@
   "set": "iron_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 308572
+  "glb_bytes": 308292
  },
  "iron_legs_male": {
   "id": "iron_legs_male",
   "name": "Iron Slab Skirt",
   "category": "legs",
   "family": "steel",
-  "tris": 4322,
+  "tris": 4320,
   "budget": 9000,
-  "gpu_verts": 4829,
+  "gpu_verts": 4805,
   "zones": 2,
   "draw_calls": 1,
   "open_edges": 0,
   "sliver_tris": 0,
   "size": [
-   0.461,
-   0.395,
-   0.899
+   0.47,
+   0.398,
+   0.911
   ],
   "min": [
-   -0.231,
-   -0.175,
-   0.148
+   -0.235,
+   -0.177,
+   0.136
   ],
   "max": [
-   0.231,
-   0.22,
+   0.235,
+   0.221,
    1.047
   ],
   "anchors": {},
   "set": "iron_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 309704
+  "glb_bytes": 308348
  },
  "iron_torso_female": {
   "id": "iron_torso_female",
@@ -534,19 +600,19 @@
   "family": "steel",
   "tris": 2897,
   "budget": 9000,
-  "gpu_verts": 3440,
+  "gpu_verts": 3395,
   "zones": 2,
   "draw_calls": 1,
   "open_edges": 0,
   "sliver_tris": 0,
   "size": [
    0.707,
-   0.311,
+   0.314,
    0.531
   ],
   "min": [
    -0.354,
-   -0.148,
+   -0.151,
    0.948
   ],
   "max": [
@@ -558,7 +624,7 @@
   "set": "iron_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 223136
+  "glb_bytes": 220616
  },
  "iron_torso_male": {
   "id": "iron_torso_male",
@@ -567,19 +633,19 @@
   "family": "steel",
   "tris": 2893,
   "budget": 9000,
-  "gpu_verts": 3416,
+  "gpu_verts": 3387,
   "zones": 2,
   "draw_calls": 1,
   "open_edges": 0,
   "sliver_tris": 0,
   "size": [
    0.849,
-   0.362,
+   0.364,
    0.614
   ],
   "min": [
    -0.424,
-   -0.16,
+   -0.162,
    0.913
   ],
   "max": [
@@ -591,7 +657,7 @@
   "set": "iron_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 221948
+  "glb_bytes": 220324
  },
  "steel_feet_female": {
   "id": "steel_feet_female",
