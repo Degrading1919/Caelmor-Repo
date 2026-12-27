@@ -1,6 +1,6 @@
 # Iron: geometry
 
-27 December 2026. Second version, untextured, both bodies, with the seven points of the first independent review. It waits for a second look. Not in the game.
+27 December 2026. Third version, untextured, both bodies. Its shapes passed the independent review on both bodies (037f75f). Not in the game.
 
 Brief: `../briefs/plate/02_IRON.md`. Build: `iron.py`, with the flat panel helpers in `../tools/slab.py`. Pictures: `iron_geometry.jpg`.
 
