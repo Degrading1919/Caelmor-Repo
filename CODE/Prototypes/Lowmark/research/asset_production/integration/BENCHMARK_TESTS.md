@@ -3,6 +3,22 @@
 Experimental, 26 December 2026. Covers section 8 of `benchmarks/BRIEF.md`, the speed half of section 5 and the
 matched views of section 9. Nothing here touches the live game. Fitting limits are in `BENCHMARK_LIMITS.md`.
 
+## Fell Stag, and Dawnmetal again, untextured, f3b275c; closed crowns, 9a6fac0 (December 27)
+
+Full movement test, both bodies, bare skin marked, no cast shadow. **Both pass.**
+
+| Set | Crossings man / woman | Skin, most points man / woman |
+|---|---|---|
+| Dawnmetal | 139 / 122 | 1 / 0 |
+| Fell Stag | 239 / 112 | 2 / 1 |
+
+- **Dawnmetal:** no trousers through the front plate in the run at .1 to .6 s or in the hit reaction; a few specks remain at the plate edges. The ragged shirt edge in casting and the nick at 4.4 s are unchanged.
+- **Fell Stag:** the skin points lie at the face opening and neck; none seen outside the opening. In casting at 1.3 s layers cross on the left front of the cape beside the knot, both bodies, more on the man (sent back, no hold).
+- **Crowns:** the holes on Steel, Stillwater serpent (both also painted), Copper, Dawnmetal, Ash hound pelt, Fell Stag and Tarnish serpent are closed on both bodies. Left over: a crease beside the center line on Dawnmetal, dark notches beside the center strip on the Tarnish serpent man, single dark dots on Fell Stag and Cinderbrand.
+- **Development build:** painted Steel and Stillwater serpent rendered again at 9a6fac0, both bodies, three lights, three distances and with weapons. No faults seen; at these distances they look like the earlier pictures.
+
+Not done: speed, mixed outfits, painted versions of these two families.
+
 ## Pinhole in helmet crowns (December 27)
 
 After Dawnmetal, the crowns of ten more closed helmets were looked at from above, both bodies, bare skin marked. **My earlier passes missed this fault.**
