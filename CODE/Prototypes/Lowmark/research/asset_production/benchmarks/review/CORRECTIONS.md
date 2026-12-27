@@ -657,3 +657,21 @@ Both bodies next to the sheet, untextured, standing and in 16 views in movement.
 4. **Sleeve ends.** The long drops end in a blunt, cut-off edge and stand out like stiff cones in the run. Let them taper to a soft, rounded point, and let the last part lag behind the forearm a little if the weights allow it.
 
 Small: the seam around the upper arm reads as a short sleeve over a long one; on the sheet it is a slanting, lapped layer. The boot through the under-robe on the woman in the run at 0.2 s, as the notes say; a wider under-robe may solve it.
+
+## Cinderbrand, round 1 (bc13951)
+
+Both bodies next to the sheet, untextured, standing and in 16 views in movement, walk included. **Cinderbrand has its own silhouette and is not a reworked Steel or Iron. It moves well. Its two main marks, hooks and shackles, are still too weak, and the plates look thin.**
+
+![Cinderbrand, round 1](cinderbrand_1.jpg)
+
+**What works:** the hooked shoulder hems, the scooped edges, the layered hip rows with their points, the tail plate, the slotted face plate, and the few brands in the right places.
+
+1. **Temple hooks read as horns.** They are thin, round, stand out to the sides from a small ball, and look like a bull's from the front. Give them a broad, flattened base that grows out of the brow band, and lay them closer to the dome, so they sweep back and lift only at the tip.
+2. **Chest and waist.** The chest plate stops high, like a bib over a long, smooth belly, and the waist is a plain band. On the sheet the plate runs down in a deep point almost to the belt, with scooped flanks. Bring the point down far enough that it and the waist plate read as two closing jaws.
+3. **Shackles.** Collar and cuffs should be the heaviest parts of the set. The collar nearly disappears under the helmet, the wrist cuffs hardly stand proud, and the ring behind is a flat, thin loop lying on the plate. Make the collar and cuffs thicker, with a clear rim, and the ring round and heavy, hanging from a visible loop.
+4. **Knees.** The brief calls them the strongest knees in the game. Ours are small, the side hooks are little spikes, and with the legs together a dark gap opens between cap and shin plate. The sheet has a large, ridged cap with broad hooks that curl down over a long, scooped shield.
+5. **Plate thickness.** Edges are thin and mostly without a bevel, so the shoulders and long hip panels look like stiff leather or cloth. The sheet shows a raised, beveled rim on almost every plate. There is room: the set has 16,600 triangles.
+
+Small: the armhole beside the chest plate is wide and shows the shirt from the front. The boots are round and soft for this set.
+
+**Asked by the modeling thread.** The hooks: horns for now, see point 1. The number of brands: right, as in the brief. The upper hip rows: their change of shape in the run is not visible in my pictures; I did not look at the high step.
