@@ -128,6 +128,8 @@ First full movement test, both bodies, bare skin marked, no cast shadow. **Held 
 
 **Update, 1388e704: held again.** Two wide inner plates, each following its thigh, replace the inner strips and close the wedge below the short plate. Standing and walking they look right. In the run from the front the raised inner plate goes through the short middle plate at .2 and .45 to .55 s, both bodies, and on the man at .5 s across the belt and through the buckle's opening. In the kneel it stands over the belt. Crossings 25 man, 70 woman; the count does not show this. The version at eca4fa3 passed.
 
+**Update, c085bf51: passes.** The inner plates begin just above the short plate's lower edge and follow the thigh gradually; a small plate fixed to the hips closes the space above. Full test repeated, crossings 26 man, 69 woman, skin as before. Belt and buckle stay clear in the run at .05 to .6 s, the hit and the kneel, both bodies. The inner plate still crosses the lower part of the short plate at .1 to .2 and .45 to .55 s; on the man a few small dark nicks show there at .15 s.
+
 ## Mirewrought, untextured, a2f796e (December 27)
 
 First full movement test, both bodies, bare skin marked, no cast shadow. **Passes, with the faults below.** Crossings 218 man, 216 woman. Skin at most 4 points on the man (neck, casting at 2.7 s) and 1 on the woman; looked at from three sides at that moment, none is visible.
