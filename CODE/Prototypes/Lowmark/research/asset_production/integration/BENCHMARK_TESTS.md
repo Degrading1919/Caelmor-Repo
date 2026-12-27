@@ -10,13 +10,17 @@ matched views of section 9. Nothing here touches the live game. Fitting limits a
 | Steel, untextured | d07bde8 | 273 / 224 | man's head, 1 to 3 points, 7 moves | second hip row only |
 | Steel, painted | fe01439 | 275 / 230 | the same | the same |
 | Stillwater Serpent, untextured | 1651bfb | 229 / 232 | man's head, 1 point, 11 moves | none |
+| Stillwater Serpent, painted | e38054f | 231 / 227 | the same as untextured | none |
 | Echohewn, untextured | 5de1a57 | 178 / 184 | hands only | none |
+| Echohewn, untextured, fixed | 1e5d245 | 182 / 184 | hands only, at most 13 / 7 points | none |
 
 - Steel's second hip row shares its turn between hips and thigh on purpose and shrinks at most 22 percent in the run. It looks whole in the views checked, so this is accepted.
 - Steel, casting at 2.4 to 3 s: a dark patch shows at the right shoulder. It is mail seen through the breastplate's armhole, because the shoulder guard turns away with the upper arm. It is not the arm
   cutting the plate. Turning the arm or shoulder by up to 45 degrees (`lab_suite.mjs swing`) does not remove it, and the modeling thread's smaller armhole did not either. Collin has been asked to judge it.
 - Serpent, chopping at .6 to .9 s: undersleeve breaks through the wrap at the side of the chest, as in 5de92d1. Known, not fixed.
-- Echohewn, man, run at .5 s from behind: a ragged patch where back skirt and sweep meet; reported. Two small shape fixes are coming, then this set is tested again.
+- Echohewn, man, run at .5 s from behind: a ragged patch showed in 5de1a57 where back skirt and sweep meet. It is gone in 1e5d245. Left over: in the bow pose at 1 s a horn's tip pokes through the mantle's edge.
+- Flicker in motion, man, default distance, walk / run: Serpent e38054f 1.64 / 1.85, Steel fe01439 2.19 / 2.33.
+- Serpent's final game pictures wait for one more small paint fix. In the trial render the teal is close to the cobbles at Greyharrow at default distance.
 - Painted Steel in the development build (`devshots.mjs scenes`): readable at all three distances in all three lights on both bodies. Brookhollow is the weakest. Also passed in the independent review.
 
 ## Casting at full speed in the development build (Collin's review of December 26)
