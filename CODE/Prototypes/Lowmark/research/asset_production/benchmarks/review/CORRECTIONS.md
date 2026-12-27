@@ -626,3 +626,34 @@ Solved: the fur crosses the chest to the knot, the scarf is one thin fold, the s
 Small: the hip fur is still thin, sharp slivers; the same surface as in point 2 would solve it. On the woman, a few tiny specks show on the front of the trousers.
 
 The set has about 23,800 triangles, well over the provisional 20,000. The overlapping plates cost much of that. One thick sheet with furrows and fewer tips should look better and cost less.
+
+## Ash hound pelt, round 3 (c4287a2)
+
+Both bodies, untextured, standing and in 16 views in movement. **Ash hound pelt's shapes pass on both bodies.**
+
+![Ash hound pelt, round 3](ashhound_3.jpg)
+
+The fur is one thick, dark pelt with furrows and tapering tips, from the front, from behind and at game distance. The tips on the chest are pointed, the locks on the left shoulder run down from the knot, and the set is back at about 19,100 triangles.
+
+It is still simpler than the sheet, whose tips curl and sweep further to the right. Paint can add much of the softness.
+
+Still open, small:
+
+1. Bow at 1.2 s from behind, both bodies: the fur under the raised arm folds with a few sharp points.
+2. Casting, man: a dark tip of the sleeve comes through the pelt from behind at 4.4 s, and small dark gaps show at the chest at 2.4 s.
+3. Woman, standing: one or two tiny specks on the front of the right thigh are still there.
+
+## Riverwarden linen, round 1 (c4287a2)
+
+Both bodies next to the sheet, untextured, standing and in 16 views in movement. **A strong first version with its own silhouette: slanting layers, the green sash with its long tail, the glass drop and the pale hem lines. It can't be mistaken for Echohewn. Four points before it passes.**
+
+![Riverwarden linen, round 1](riverwarden_1.jpg)
+
+**What works:** the crossing cape, the wave seam on the hood, the sash and knot, the slanting outer layer in front and behind, the wraps. The sleeve no longer comes through the cape in casting at 4.4 s on either body; that solution is worth carrying over.
+
+1. **Under-robe at rest.** With the legs together it closes to a dark tube that narrows toward the feet, with an almost level hem. On the sheet it is the widest part of the robe and ends in a flowing wave. Same cause and same cure as the bell of Ridge wool.
+2. **Chest.** The sheet has linen folds crossing in a V from the shoulders into the sash. Ours is smooth, with a few short, torn-looking flaps below the cape. Replace them with two or three long, crossing folds.
+3. **Waves and folds.** The outer hems run in one long slant with a single turn. On the sheet each layer swings in two or three S-curves that show the inside, and long folds fan out from the sash. This is the set's first mark, so it should be clearer, above all in front on the right and behind.
+4. **Sleeve ends.** The long drops end in a blunt, cut-off edge and stand out like stiff cones in the run. Let them taper to a soft, rounded point, and let the last part lag behind the forearm a little if the weights allow it.
+
+Small: the seam around the upper arm reads as a short sleeve over a long one; on the sheet it is a slanting, lapped layer. The boot through the under-robe on the woman in the run at 0.2 s, as the notes say; a wider under-robe may solve it.
