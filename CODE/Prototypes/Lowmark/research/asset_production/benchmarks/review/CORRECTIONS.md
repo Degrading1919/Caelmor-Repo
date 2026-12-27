@@ -695,3 +695,24 @@ Both bodies, untextured, standing and in 24 views in movement. **The design now 
 4. **Sash tail in the run at 0.2 s, both bodies.** The tail cuts into the front layer at the thigh and shows as green streaks.
 
 Small: a narrow dark gap at the slanting chest edge just above the sash, both bodies. The trailing boot and shin behind the robe in the run, as the notes say; I would accept that in a long robe at full stride.
+
+## Cinderbrand, round 2 (fb83b18)
+
+Both bodies, untextured, standing and in 24 views in movement. **Four of the five points are solved and the set now looks heavy, closed and hooked. One point is left before it passes: the knees run into each other when standing.**
+
+![Cinderbrand, round 2](cinderbrand_2.jpg)
+
+**The five points of round 1:**
+- Temple hooks: solved. They grow out of the brow, lie along the dome and lift at the tip.
+- Chest and waist: solved. Three points one above the other read as closing jaws. The chest plate still stops higher than on the sheet, but the belly plate below it carries the shape on.
+- Shackles: solved. Collar and cuffs have weight and a clear rim, and the ring is round.
+- Rims: solved. They hold the plates together at game distance too.
+- Knees: the larger cap, the hooks and the long shield are right, and no gap opens between cap and shield. But see point 1.
+
+**To fix:**
+1. **Knees, standing, both bodies.** With the legs together the two caps merge at the inside, and their inner hooks and rims cut into each other. This is the pose players see most. Make the inner side of each cap flatter with a short hook, and keep the broad hook on the outside.
+
+**Small, does not hold it up:**
+2. Casting at 2.4 s: under the raised arm the rims and upper clamp at the side of the chest cross each other like loose strips, more on the man.
+3. Run at 0.1 s: under the bent knee one sees into the hollow cap, with slivers of the shield inside. Closing the cap from below would solve it.
+4. The loop that holds the ring behind is hard to see on the man; on the woman it is clear.
