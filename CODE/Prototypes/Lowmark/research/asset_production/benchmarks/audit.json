@@ -534,19 +534,19 @@
   "family": "steel",
   "tris": 3762,
   "budget": 9000,
-  "gpu_verts": 5549,
+  "gpu_verts": 5573,
   "zones": 2,
   "draw_calls": 1,
   "open_edges": 0,
   "sliver_tris": 0,
   "size": [
    0.473,
-   0.407,
+   0.384,
    0.994
   ],
   "min": [
    -0.236,
-   -0.182,
+   -0.159,
    0.134
   ],
   "max": [
@@ -558,28 +558,28 @@
   "set": "ashsteel_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 346392
+  "glb_bytes": 347736
  },
  "ashsteel_legs_male": {
   "id": "ashsteel_legs_male",
   "name": "Ashsteel Column Leg Armor",
   "category": "legs",
   "family": "steel",
-  "tris": 3762,
+  "tris": 3760,
   "budget": 9000,
-  "gpu_verts": 5523,
+  "gpu_verts": 5541,
   "zones": 2,
   "draw_calls": 1,
   "open_edges": 0,
   "sliver_tris": 0,
   "size": [
    0.491,
-   0.426,
+   0.408,
    0.952
   ],
   "min": [
    -0.246,
-   -0.192,
+   -0.174,
    0.135
   ],
   "max": [
@@ -591,7 +591,7 @@
   "set": "ashsteel_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 345176
+  "glb_bytes": 346172
  },
  "ashsteel_torso_female": {
   "id": "ashsteel_torso_female",
@@ -2844,19 +2844,19 @@
   "family": "steel",
   "tris": 3596,
   "budget": 9000,
-  "gpu_verts": 3488,
+  "gpu_verts": 3489,
   "zones": 2,
   "draw_calls": 1,
   "open_edges": 0,
   "sliver_tris": 0,
   "size": [
    0.466,
-   0.379,
+   0.396,
    0.967
   ],
   "min": [
    -0.233,
-   -0.178,
+   -0.195,
    0.154
   ],
   "max": [
@@ -2877,19 +2877,19 @@
   "family": "steel",
   "tris": 3596,
   "budget": 9000,
-  "gpu_verts": 3495,
+  "gpu_verts": 3496,
   "zones": 2,
   "draw_calls": 1,
   "open_edges": 0,
   "sliver_tris": 0,
   "size": [
    0.469,
-   0.398,
+   0.415,
    0.922
   ],
   "min": [
    -0.234,
-   -0.189,
+   -0.206,
    0.156
   ],
   "max": [
@@ -7858,65 +7858,65 @@
   "name": "Volkhari Crossed Wraps",
   "category": "torso",
   "family": "steel",
-  "tris": 6534,
+  "tris": 6568,
   "budget": 9000,
-  "gpu_verts": 4437,
+  "gpu_verts": 4513,
   "zones": 1,
   "draw_calls": 1,
   "open_edges": 0,
   "sliver_tris": 0,
   "size": [
    0.71,
-   0.34,
+   0.348,
    0.525
   ],
   "min": [
    -0.355,
-   -0.154,
+   -0.164,
    0.947
   ],
   "max": [
    0.355,
-   0.186,
+   0.184,
    1.472
   ],
   "anchors": {},
   "set": "volkhari_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 300752
+  "glb_bytes": 305212
  },
  "volkhari_torso_male": {
   "id": "volkhari_torso_male",
   "name": "Volkhari Crossed Wraps",
   "category": "torso",
   "family": "steel",
-  "tris": 6542,
+  "tris": 6586,
   "budget": 9000,
-  "gpu_verts": 4413,
+  "gpu_verts": 4478,
   "zones": 1,
   "draw_calls": 1,
   "open_edges": 0,
   "sliver_tris": 0,
   "size": [
    0.851,
-   0.398,
+   0.406,
    0.615
   ],
   "min": [
    -0.426,
-   -0.156,
+   -0.166,
    0.913
   ],
   "max": [
    0.426,
-   0.242,
+   0.24,
    1.529
   ],
   "anchors": {},
   "set": "volkhari_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 299752
+  "glb_bytes": 303600
  }
 }

@@ -89,16 +89,18 @@ def torso(b):
         for _ in range(24): m = (u + w) / 2; u, w = (m, w) if CN(a, m).z > z else (u, m)
         return CN(a, u, o)
     hp = lambda a, h, o=.0155: H(a, y(h), o); cp_ = lambda a, h, o=.034: at(a, y(h), o)
-    E1 = spline([hp(-95, 1.198), hp(-62, 1.222), hp(-30, 1.280), hp(3, 1.352, .020), cp_(30, 1.408, .028), cp_(58, 1.432, .026), cp_(90, 1.452, .028), cp_(122, 1.446, .030), cp_(150, 1.420, .034), cp_(178, 1.360, .044), hp(208, 1.288, .036), hp(242, 1.222)], True)
-    E2 = spline([hp(-95, 1.105), hp(-60, 1.128), hp(-22, 1.185), hp(14, 1.258, .020), cp_(41, 1.332), cp_(64, 1.346, .026), cp_(90, 1.350, .026), cp_(116, 1.346, .026), cp_(140, 1.328, .034), hp(168, 1.258, .042), hp(202, 1.185, .024), hp(240, 1.128)], True)
+    E1 = spline([hp(-95, 1.198), hp(-62, 1.222), hp(-30, 1.280), hp(3, 1.352, .020), cp_(30, 1.408, .028), cp_(58, 1.432, .026), cp_(90, 1.452, .028), cp_(122, 1.446, .030), cp_(150, 1.420, .028), cp_(178, 1.360, .032), hp(208, 1.288, .026), hp(242, 1.222)], True)
+    E2 = spline([hp(-95, 1.105), hp(-60, 1.128), hp(-22, 1.185), hp(14, 1.258, .020), cp_(41, 1.332), cp_(64, 1.346, .026), cp_(90, 1.350, .026), cp_(116, 1.346, .026), cp_(140, 1.328, .028), hp(168, 1.258, .030), hp(202, 1.185, .018), hp(240, 1.128)], True)
     def BB(p): t = soft((p.x + .02) / .07) * soft((p.z - y(1.17)) / .10); o = {n: x * (1 - t) for n, x in SB(p).items()}; [o.__setitem__(n, o.get(n, 0) + x * t) for n, x in cb(p).items()]; return o
     # under the band each cape layer ends, the upper one below its top edge and the lower one above its bottom edge, so nothing can cut through it
     ang = lambda p: math.degrees(math.atan2(p.x, C.cy - p.y)); tab = lambda E: sorted((ang(q), q.z) for q in (E(i / 400) for i in range(400)) if q.x > 0); T1, T2 = tab(E1), tab(E2); zat = lambda T, a: min(T, key=lambda q: abs(q[0] - a))[1]
     for p in it.parts:
+        if p['name'] == 'wrap_cross':
+            gone = lambda v: v.x > .03 and ang(v) < 160 and v.z > zat(T2, ang(v)) + .012 * f; keep = [i for i, q in enumerate(p['f']) if not all(gone(p['v'][x]) for x in q)]; p['tone'] = [p['tone'][i] for i in keep]; p['f'] = [p['f'][i] for i in keep]
         if p['name'] in ('layer', 'cloak'):
-            up = p['name'] == 'cloak'; gone = lambda v: v.x > .03 and 20 < ang(v) < 160 and (v.z < zat(T1, ang(v)) - (.002 if ang(v) < 75 else .014) * f if up else v.z > zat(T2, ang(v)) + (.002 if ang(v) < 125 else .014) * f)
+            up = p['name'] == 'cloak'; gone = lambda v: v.x > .03 and 20 < ang(v) < 112 and (v.z < zat(T1, ang(v)) - (.002 if ang(v) < 75 else .014) * f if up else v.z > zat(T2, ang(v)) + (.002 if ang(v) < 125 else .014) * f)
             keep = [i for i, q in enumerate(p['f']) if not all(gone(p['v'][x]) for x in q)]; p['tone'] = [p['tone'][i] for i in keep]; p['f'] = [p['f'][i] for i in keep]
-    ribbon(it, E1, E2, lambda p: Vector((p.x, p.y, max(0, p.z - y(1.33)) * 2)), BB, 'band', BAND, n=52, th=.009, loop=True, bulge=lambda t: .007 * f * soft((t - .27) / .10) * (1 - soft((t - .68) / .10)))
+    ribbon(it, E1, E2, lambda p: Vector((p.x, p.y, max(0, p.z - y(1.33)) * 2)), BB, 'band', BAND, n=52, th=.019, loop=True, bulge=lambda t: .007 * f * soft((t - .27) / .10) * (1 - soft((t - .68) / .10)))
     d = (e - J).normalized(); L = (e - J).length; cut = .32 * L; wb, sb = cape_sleeve(b, vb, cb, J, d, cut); F = [fold(.42, .008 * f, 200, .06, .05), fold(.58, .011 * f, 30, .06, .05), fold(.72, .009 * f, 220, .05, .04)]
     tube(it, b, [('LeftArm', t) for t in (.32, .42, .52, .62, .70, .76)], 12, lambda i, a, u: (.012, .015, .017, .020, .022, .013)[i] * f + sum(q(a, u) for q in F[:1]) * soft(u * 6), 'sleeve', CLOTH, cap=Z(b, .064, .062), start=.5, bind=sb)
     tube(it, b, [('LeftArm', t) for t in (.62, .72, .82, .92)] + [('LeftForeArm', t) for t in (.0, .08, .18, .32, .50)], 12, lambda i, a, u: (.008, .010, .011, .011, .011, .009, .007, .005, .004)[i] * f + sum(q(a, u) for q in (fold(.30, .007 * f, 220, .07, .04), fold(.48, .008 * f, 30, .07, -.04))), 'undersleeve', DARK, cap=Z(b, .062, .060), bind=sb)
@@ -109,7 +111,7 @@ def torso(b):
         if p['name'] in ('shirt', 'sleeve'):
             for v in p['v']: q = Vector((abs(v.x), v.y, v.z)) - J; h = q.dot(d); r = q - d * h; v -= Vector((math.copysign(r.x, v.x * r.x), r.y, r.z)).normalized() * .012 * soft((abs(v.x) - J.x + .07) / .035) * (1 - soft((h - cut) / .055)) * soft((r.z + .02) / .025)
     gore(it, b, H, vb, CLOTH, Z(b, 1.225, 1.190), off=-.014, wide=Z(b, 1.07, 1.12), much=.7, covered=lambda a, z: hem + .01 < z < Z(b, 1.268, 1.224) + .100 * f * abs(math.cos(rad(a))) ** .9)
-    N = lambda *n: [p for p in it.parts if p['name'] in n]; cp = N('layer', 'cloak'); sv = [(v, v.copy()) for p in cp for v in p["v"] if v.x < .02]; beneath(cp, N("band"), gap=.021, edge=.006, deep=.045); [setattr(v, "xyz", o) for v, o in sv]; beneath(N('gore'), cp, gap=.050, edge=.012, deep=.060); beneath(N('shirt'), cp, gap=.042, edge=.012, deep=.050); beneath(N('vest'), cp, gap=.026, edge=.010, deep=.035); join(); return it
+    N = lambda *n: [p for p in it.parts if p['name'] in n]; cp = N('layer', 'cloak'); sv = [(v, v.copy()) for p in cp for v in p["v"] if v.x < .02 and v.y < C.cy]; beneath(cp, N("band"), gap=.021, edge=.006, deep=.045); [setattr(v, "xyz", o) for v, o in sv]; beneath(N('gore'), cp, gap=.050, edge=.012, deep=.060); beneath(N('shirt'), cp, gap=.042, edge=.012, deep=.050); beneath(N('vest'), cp, gap=.026, edge=.010, deep=.035); join(); return it
 
 def cloak(it, b, f, C, CN, cb):
     if b.k == 0: r = [(1.42, .110, .088, .130, 2.1), (1.47, .099, .084, .128, 2.1), (1.525, .092, .083, .118, 2.1)]
@@ -123,8 +125,8 @@ def cloak(it, b, f, C, CN, cb):
         return line(*[(a, g(a)) for a in range(-180, 541, 6)])
     W = dict(role='wrap', both=False, bind=cb, rim='', bevel='b', keep=True); dw = lambda a, c, w: math.exp(-(((a - c + 180) % 360 - 180) / w) ** 2)
     # thin second layer over both arms
-    K = [(40, 1.330), (62, 1.240), (90, 1.188), (118, 1.236), (150, 1.290), (180, 1.300), (210, 1.290), (242, 1.232), (270, 1.170), (298, 1.236), (320, 1.330)]; g2 = low(line(*[(a, HH(b, h)) for a, h in [(a - 360, h) for a, h in K] + K + [(a + 360, h) for a, h in K]])); a2 = lambda s: 94 + 228 * s
-    plate(it, CN, 94, 322, .30, lambda s: g2(a2(s)), cols=tuple((a - 94) / 228 for a in (106, 117, 131, 148, 164, 180, 196, 212, 229, 243, 254, 263, 270, 277, 285, 294, 303, 312)), rows=(.3, .55, .80), off=lambda s, t: -.004 + .010 * soft((t - .3) / .6), relief=lambda s, t: .007 * f * soft((t - .3) / .4) * (dw(a2(s), 72, 8) + dw(a2(s), 108, 9) + dw(a2(s), 252, 9) + dw(a2(s), 288, 8)), edges='blr', th=.006, lip=.02, name='layer', ramp=WINE, smooth=66, **W)
+    K = [(40, 1.330), (62, 1.240), (90, 1.188), (118, 1.236), (150, 1.290), (180, 1.300), (210, 1.290), (242, 1.232), (270, 1.170), (298, 1.236), (320, 1.330)]; g2 = low(line(*[(a, HH(b, h)) for a, h in [(a - 360, h) for a, h in K] + K + [(a + 360, h) for a, h in K]])); a2 = lambda s: 128 + 194 * s
+    plate(it, CN, 128, 322, .30, lambda s: g2(a2(s)), cols=tuple((a - 128) / 194 for a in (138, 148, 164, 180, 196, 212, 229, 243, 254, 263, 270, 277, 285, 294, 303, 312)), rows=(.3, .55, .80), off=lambda s, t: -.004 + .010 * soft((t - .3) / .6), relief=lambda s, t: .007 * f * soft((t - .3) / .4) * (dw(a2(s), 72, 8) + dw(a2(s), 108, 9) + dw(a2(s), 252, 9) + dw(a2(s), 288, 8)), edges='blr', th=.006, lip=.02, name='layer', ramp=WINE, smooth=66, **W)
     # the upper layer covers the right shoulder and runs in under the band on both sides
     K = [(0, 1.378), (30, 1.350), (60, 1.322), (90, 1.306), (120, 1.322), (150, 1.320), (180, 1.316), (205, 1.322), (240, 1.270), (270, 1.232), (300, 1.262), (330, 1.330), (360, 1.378)]; g1 = low(line(*[(a, HH(b, h)) for a, h in [(a - 360, h) for a, h in K[:-1]] + K + [(a + 360, h) for a, h in K[1:]]])); a1 = lambda s: 360 * s
     plate(it, CN, 0, 360, .04, lambda s: g1(a1(s)), cols=SP(28), rows=(.2, .38, .55, .70, .85), off=.016, relief=lambda s, t: f * soft((t - .1) / .3) * (.011 * math.exp(-((t - .50 - .22 * math.cos(rad(a1(s) - 250))) / .10) ** 2) + .009 * math.exp(-((t - .74 - .16 * math.cos(rad(a1(s) - 250))) / .08) ** 2)), edges='b', th=.008, lip=.018, ramp=SATIN, name='cloak', smooth=70, **W)

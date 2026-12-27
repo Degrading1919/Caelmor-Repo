@@ -120,10 +120,10 @@ def legs(b):
     for a0, a1, z in ((24, 52, z1), (56, 96, z1 - .035), (100, 138, z1 - .010)): strip(a0, a1, bb + .014, z, .024, .86, name='hip_tab', rows=(.45,))
     # the long middle plates, in front and behind, each split by the seam
     for back in (0, 1):
-        tip = Z(b, .735, .755) - (0. if not back else .01); gz = lambda z: math.degrees(math.asin(min(.9, (G / H.w(z)) ** (H.q(z) / 2)))) if not back else 0.; hf = (.052, .076) if not back else (.060, .096); T_ = bb + .012
+        tip = Z(b, .876, .904) if not back else Z(b, .725, .745); gz = lambda z: math.degrees(math.asin(min(.9, (G / H.w(z)) ** (H.q(z) / 2)))) if not back else 0.; hf = (.050, .060) if not back else (.060, .096); T_ = bb + .012
         def C(x, z, o=0., back=back):      # drawn across by width in metres, flat from the seam to each side
             q = H(8 if not back else 172, z, o); sg = 1 if not back else -1; return Vector((x, q.y + sg * .30 * max(0., abs(x) - .012) + sg * .0, z))
-        wd = lambda t, hf=hf: mix(hf[0], hf[1], soft(t / .75)); lo = lambda s, tip=tip, back=back: tip + (.060 * s if back else .042 * max(0., s - .40) / .60); MB = mid(.86) if back else stiff
+        wd = lambda t, hf=hf: mix(hf[0], hf[1], soft(t / .75)); lo = lambda s, tip=tip, back=back: tip + (.060 * s if back else .030 * max(0., s - .40) / .60); MB = mid(.86) if back else stiff
         for under_ in ((0,) if not back else (1, 0)):
             dz = -.045 * under_; o = .020 if not back else .030 - .010 * under_; plate(it, C, G, lambda t, u=under_: wd(t) * (1 + .22 * u) * f, T_, lambda s, dz=dz, lo=lo: lo(s) + dz, cols=(.45, .8), rows=(.2, .45, .75), off=lambda s, t, o=o: o + .010 * soft(t / .6) - .012 * (1 - soft(t / .25)), bind=MB, name='middle_plate', **{**PL, **HV, 'bevel': 'lrb', 'edges': 'lrb'}, lip=.03)
         plate(it, lambda x, z, o=0.: C(x, z, o), -.007, .007, T_, tip + .012, cols=(.5,), rows=SP(5), off=lambda s, t, o=(.020 if not back else .030): o + .010 * soft(t / .6) - .012 * (1 - soft(t / .25)) - .005, rim='', edges='', bind=MB, both=False, role='wrap', ramp=EMBER, name='seam', smooth=60)

@@ -1,6 +1,6 @@
 # Volkhari flameward: geometry
 
-27 December 2026. Second version after review round 1, untextured, both bodies. Waiting for round 2. Not in the game.
+27 December 2026. Third version after review round 2, untextured, both bodies. Waiting for round 3. Not in the game.
 
 Brief: `../briefs/ranged/09_VOLKHARI_FLAMEWARD.md`. Build: `volkhari.py`. Pictures: `volkhari_geometry.jpg`.
 
@@ -11,11 +11,11 @@ One long supple band the eye can follow from the left shoulder across the chest 
 | Piece | Triangles | GPU vertices |
 |---|---|---|
 | head | 1,034 / 1,034 | 655 / 655 |
-| torso | 6,542 / 6,534 | 4,413 / 4,437 |
+| torso | 6,586 / 6,568 | 4,478 / 4,513 |
 | hands | 2,560 / 2,558 | 1,903 / 1,939 |
 | legs | 5,616 / 5,616 | 3,933 / 3,942 |
 | feet | 4,726 / 4,726 | 3,353 / 3,419 |
-| **Set** | 20,478 / 20,468 | 14,257 / 14,392 |
+| **Set** | 20,522 / 20,502 | 14,322 / 14,468 |
 
 ## How it is built
 - Bands (`ribbon`) are closed strips between two edge curves, both long edges folded over. The wide band runs round the left shoulder and lies on the cape behind.
@@ -31,8 +31,9 @@ One long supple band the eye can follow from the left shoulder across the chest 
 `lab_suite.mjs test`, 45 movements and poses on each body, 90 results. Skin in 6 results, all at the head.
 
 ## Known faults
-- Casting at 1.2 s: one small dark spot on the band (man), a small pointed end of the thin lower layer in front of the band (woman), and from behind a small light corner at the left shoulder (woman).
-- Chop: open air between band and back is smaller but not gone.
-- Round 2 changes: the band lies on the shoulder instead of the upper arm, and the cape layers end under it; flat folded knot; flat folded bands at forearm and knee; slanted flat panels behind; the lower cape layer is red like the sheet.
+- Chop at 0.8 s: a narrow strip of open air is left between band and cape near the neck, mostly on the woman.
+- Casting at 1.2 s from behind: a small uneven light corner at the left shoulder.
+- In the build pose only, man: a small gap beside the beads under the left arm. Not visible standing in the game pose.
+- Round 3 changes: band 19 mm thick, so its inner side no longer shows through; it lies closer to the back; the thin lower layer ends behind the shoulder.
 - The marks on the cloth are paint and wait for approval. Colors are placeholders.
 
