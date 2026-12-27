@@ -848,3 +848,20 @@ Both bodies next to the sheet, standing and in 23 views in movement. **The chest
 3. **Knees, man.** Better on the woman, where two long drops can be told apart. On the man they are still wide and pressed together into one round shape. Narrow them as on the woman and leave a gap.
 
 Small: in casting at 4.4 s thin points of the far shoulder still show behind the back on both bodies, although the notes call them gone; small white flecks on the band near the left shoulder; the mark at the back of the waist.
+
+## Skirl, round 1 (c6ea87c)
+
+Both bodies next to the sheet, untextured, standing and in 16 views in movement. **A very good first version. The pale blades and the open, cut-away hips give it an outline no other plate set has, at game distance too. Four points before it passes.**
+
+![Skirl, round 1](skirl_1.jpg)
+
+**What works:** blades on arms and shins, hip plates with their pale edge and slots, the split tail, the face with its keel, the narrow knees. The blades stay clear of the helmet, and the armhole is closed in chopping and clean in casting.
+
+1. **Crest.** From the side it is a low, rounded comb that is cut off almost straight behind, like a rooster's comb. On the sheet it is a tall, pointed spearhead. Let the back edge sweep up to a sharp tip that leans back, and make it taller above the crown. It should also be a little thicker at the base, because from the front it is only a thin line.
+2. **Shoulder blades.** They lie on the cap like loose leaves with a round, separate base. On the sheet the horn runs along the inner edge of the cap and rises out of it. Give them a long base that follows that edge and let them grow from the metal, as those on the arms do.
+3. **Chest ribs.** Raised ribs are fine in principle, but these are thin, uneven and slightly kinked, so they look like scratches. In the run at 0.1 s they break up into a jagged line across the belly, on both bodies. Make three clear, wider ribs of even curve that taper at both ends, and end them above the bend of the waist.
+4. **Waist, man.** The brief asks for the slimmest waist of the plate sets. On the man the chest plate goes down almost straight, like a barrel. Draw in the sides toward the belt; the woman is right.
+
+**The modeling thread's questions:** the crest is not tall or pointed enough yet (point 1). Standing ribs are fine (point 3). The steeper cut at the hips is good and helps the outline. Leaving out the horn at the temples follows the brief, and I don't miss it.
+
+There is room for this at 17,100 triangles.
