@@ -3,6 +3,13 @@
 Experimental, 26 December 2026. Covers section 8 of `benchmarks/BRIEF.md`, the speed half of section 5 and the
 matched views of section 9. Nothing here touches the live game. Fitting limits are in `BENCHMARK_LIMITS.md`.
 
+## Ember-hardened hide, untextured, d0e0ca4 (December 27)
+
+Full movement test, both bodies, bare skin marked, no cast shadow. **Held for one fault.** Crossings 264 man, 197 woman. Skin: up to 7 points at the man's head, none on the woman; the views show skin only in the hood opening.
+
+- **Holds the set:** the raised thigh comes through the green front cloth in the run at .1, .2 and .5 s, both bodies. Clean at .4 and .6 s and in the walk.
+- **Smaller:** a dark hole and a slit in the cape's lower layer from behind in casting at 4.4 s (woman); a nick in the front cloth in the hit at .3 s (woman); a notch in the rear hem in the run at .5 s (woman); ragged cloth ends under the arm in the chop at .8 s; the hip plates cut into each other in the crouch.
+
 ## Tarnish serpent, untextured, d0e0ca4 (December 27)
 
 Full movement test, both bodies, bare skin marked, no cast shadow. **Held for one fault.** Crossings 277 man, 250 woman. Skin: up to 7 points at the man's head, none on the woman; the views show skin only in the hood opening.
@@ -10,6 +17,8 @@ Full movement test, both bodies, bare skin marked, no cast shadow. **Held for on
 - **Holds the set:** the back of the left thigh comes through the dark rear cloth, both bodies, in the run at .5 s and smaller in the walk at .3 s. Clean in the run at .1, .4 and .6 s. Seen from behind, the usual play view.
 - **Smaller:** ragged cloth ends under the raised arm in the chop at .7 to .9 s, more on the man (known to the modeling thread); a pale sliver at the man's right armhole in casting at 2.4 s; a dark nick beside the hood ridge on the man with the head bowed.
 - Front of the skirt in the run, bow, slash, mining, crouch and kneel: no fault seen.
+
+**Update, f4ec3e7: passes.** The rear cloth now follows the thighs. Full test repeated, crossings 243 man, 207 woman, skin as before. From behind, no thigh through the cloth in the run at .05, .1, .3, .45, .5 and .6 s or the walk at .3 and .8 s, both bodies; a small notch in the hem remains in the run at .5 s. The nick beside the hood ridge is closed. The sliver in casting and the cloth ends in the chop are unchanged.
 
 ## Fell Stag, and Dawnmetal again, untextured, f3b275c; closed crowns, 9a6fac0 (December 27)
 
