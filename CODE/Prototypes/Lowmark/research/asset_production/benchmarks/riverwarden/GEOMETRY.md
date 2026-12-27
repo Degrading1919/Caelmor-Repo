@@ -1,6 +1,6 @@
 # Riverwarden linen: geometry
 
-27 December 2026. Third version, after the second review, untextured, both bodies. Not in the game.
+27 December 2026. Fourth version, after the third review, untextured, both bodies. Not in the game.
 
 Brief: `../briefs/mage/03_RIVERWARDEN_LINEN.md`. Build: `riverwarden.py`. Pictures: `riverwarden_geometry.jpg`.
 
@@ -13,9 +13,9 @@ Thin linen in crossing layers: every hem runs in a slanting wave and turns over 
 | head | 1,108 / 1,108 | 694 / 694 |
 | torso | 6,278 / 6,296 | 4,267 / 4,283 |
 | hands | 2,768 / 2,768 | 2,261 / 2,268 |
-| legs | 8,458 / 8,488 | 5,909 / 5,938 |
+| legs | 7,944 / 7,976 | 5,656 / 5,683 |
 | feet | 2,622 / 2,622 | 2,042 / 2,038 |
-| **Set** | 21,234 / 21,282 | 15,173 / 15,221 |
+| **Set** | 20,720 / 20,770 | 14,920 / 14,966 |
 
 ## How it is built
 - Skirt: a dark under-robe to the ankle, a left layer, a right layer that crosses in front and behind, and a short swag on the right hip. The folds at the hems really turn over, so the inside shows.
@@ -39,6 +39,11 @@ In every caped set so far the sleeve came through the back of the cape in castin
 - Casting: the inner side of the turned layers bends exactly like the outer side (`paired` in `tools/plate.py`), so thin cloth no longer comes through itself.
 - The under-robe is pressed back on the right side and left open there, where the right layer hides it.
 
+## Changed after the third review
+- The folds of the right layer overhang only close to the hem, so they no longer open into slits higher up.
+- The inner side of the swag and the right layer is kept only in the lowest fifth, where it can be seen.
+- The under-robe lies deeper behind the right layer, and its opening reaches a little lower.
+
 ## Movement test
 `lab_suite.mjs test`, 45 movements and poses on each body, 90 results.
 - Skin: at the head in 3 results, 5 to 6 mm. At the hands, in 56 results: the lab shows the bare fingers. In 50 the hand crosses the edge of the wraps, 3 to 20 mm; in 6 a finger or the thumb goes through cloth, 9 to 35 mm.
@@ -50,7 +55,8 @@ Looked at on both bodies, without cast shadow: standing, walk, run, casting at 2
 - Run: the trailing boot and shin come out from under the robe behind.
 - High step, woman: the front of the sash opens at its lower edge.
 - Casting at 2.4 s: the wraps of the left hand touch the sash.
-- Casting at 2.6 to 3.4 s: a few thin dark slits remain between the folds of the right layer, more on the woman.
+- Casting at 2.6 to 3.4 s, woman: two short, thin dark marks between the folds of the right layer.
+- Run at 0.5 s from behind, and crouch: a few thin dark marks remain at the lowest part of the right hem.
 - Run at 0.2 s: a small stepped edge where the right layer folds over beside the sash tail.
 - Standing, man: a narrow dark gap at the slanting chest edge just above the sash.
 - Colors are placeholders.

@@ -38,10 +38,10 @@ def press(p, high, gap, reach=5):
     p['v'] = [a + d for a, d in zip(v0, D)]
 class Ripple:
     """A surface whose lower edge turns over in folds. folds: (angle, half width in degrees, how far out, lean). With a lean above 1.2 the crest hangs over its own foot, so the inside shows."""
-    def __init__(s, S, hem, folds, reach=.24): s.S, s.hem, s.F, s.r = S, hem, folds, reach
+    def __init__(s, S, hem, folds, reach=.24, near=1.8): s.S, s.hem, s.F, s.r, s.p = S, hem, folds, reach, near          # near: the higher, the closer to the hem the folds turn over
     def __call__(s, a, h, o=0.):
         e = clamp(1 - (h - s.hem(a)) / s.r); d = 0.
-        for c, w, k, l in s.F: g = math.exp(-((a - c) / w) ** 2); o += k * g * e ** 1.4; d += l * w * g * e ** 1.8
+        for c, w, k, l in s.F: g = math.exp(-((a - c) / w) ** 2); o += k * g * e ** 1.4; d += l * w * g * e ** s.p
         return s.S(a + d, h, o)
 def cols_for(a0, a1, folds, step=9.):
     """Columns that lie close together where the edge folds."""
@@ -143,17 +143,17 @@ def legs(b):
     it = new(b, 'Skirts', 'legs'); trousers(it, low=-.002, ramp=SHOE); C = skirt(b); f = C.f; belt, bb = Z(b, 1.108, 1.154), Z(b, 1.018, 1.066); top = Z(b, 1.040, 1.088); y = Z(b, 0., .012); bd = robe_bind(b, bb - .03, b.J['LeftUpLeg'].z - .20, front=(-.04, .24), back=(-.02, .23), low=(0., Z(b, .168, .155)), even=True, side=(.20, .16, .42)); out = lambda o, g=.002: (lambda z: g + (o - g) * soft((top - .02 - z) / .18))
     U0 = out(-.034, -.003); U_ = lambda z: U0(z) + .046 * soft((.25 - z) / .13); L_, R_, Q_ = out(-.002, .001), out(.017, .006), out(.032, .010); swing = lambda c_, F: (lambda a: c_(a) - sum(.034 * math.exp(-((a - c - 4 * (1 if l > 0 else -1)) / (w * 1.15)) ** 2) for c, w, k_, l in F)); lay = lambda o: (lambda p: bd(Vector((p.x, p.y, 0)) * (1 + o * soft((.01 - p.y) / .06) / max(.05, math.hypot(p.x, p.y))) + U * p.z)); k = dict(smooth=68, th=.0045, both=False)
     def cloth(a0, a1, hem, folds, o, ramp, name, sh, rows=(.12, .25, .38, .5, .62, .73, .83, .92), step=9., rim='blr', A0=None, A1=None, tuck=lambda a: 0.):
-        s_ = Ripple(lambda a, h, x=0.: C(a, h, o(h) + x - tuck(a) * soft((top - .05 - h) / .15)), hem, folds, .24 if name == 'swag' else .46); return plate(it, s_, A0 or a0, A1 or a1, top, lambda s: hem(mix(a0, a1, s)), cols=cols_for(a0, a1, folds, step), rows=rows, bind=lay(sh) if name != 'left_layer' else (lambda p: lay(.034 * soft((38 - math.degrees(math.atan2(p.x, -p.y))) / 28))(p)), name=name, lip=.02, inside=True, paired=True, hollow=.45, edges=rim, **k, **hemmed(ramp, rim))
+        s_ = Ripple(lambda a, h, x=0.: C(a, h, o(h) + x - tuck(a) * soft((top - .05 - h) / .15)), hem, folds, .24 if name == 'swag' else .46, 4.5 if name == 'right_layer' else 1.8); return plate(it, s_, A0 or a0, A1 or a1, top, lambda s: hem(mix(a0, a1, s)), cols=cols_for(a0, a1, folds, step), rows=rows, bind=lay(sh) if name != 'left_layer' else (lambda p: lay(.034 * soft((38 - math.degrees(math.atan2(p.x, -p.y))) / 28))(p)), name=name, lip=.02, inside=True, paired=True, in_tone=-.12, hollow={"left_layer": .45}.get(name, .8), edges=rim, **k, **hemmed(ramp, rim))
     # under-robe, all round, with a wave-cut hem
     uh = lambda a: Z(b, .128, .132) + .024 * math.sin(rad(a * 5 + 30)) + .008 * math.sin(rad(a * 8)); U1, G = behind(C, lambda u, h: 360 * u, U_, L_, top, push=Z(b, .032, .028), wide=(.24, .07))
-    US = lambda u, h, x=0.: U1(u, h, x - .040 * soft((360 * u - 225) / 30) * soft((325 - 360 * u) / 30) * soft((h - .20) / .14) * soft((.80 - h) / .20) + .016 * math.sin(rad(360 * u * 9 + 40)) * soft((.26 - h) / .14))
+    US = lambda u, h, x=0.: U1(u, h, x - .045 * math.exp(-((360 * u - 296) / 13) ** 2) * soft((h - .20) / .08) * soft((.60 - h) / .15) - .040 * soft((360 * u - 225) / 30) * soft((325 - 360 * u) / 30) * soft((h - .20) / .14) * soft((.80 - h) / .20) + .016 * math.sin(rad(360 * u * 9 + 40)) * soft((.26 - h) / .14))
     plate(it, US, 0, 1, top, lambda s: uh(360 * s), cols=tuple(a_ / 360 for a_ in (*range(4, 45, 4), *[44 + 272 * i / 28 for i in range(1, 28)], *range(316, 360, 4))), rows=(.12, .25, .38, .5, .6, .7, .8, .88, .95), bind=layer(C, 0, 0, bd, 0, 0, G), role='wrap', rim='', bevel='b', edges='', ramp=DEEP, name='under_robe', **k)
     # left layer: a shorter sweep of its own; its back end lies hidden under the right layer
     hl = curve((-10, .60 + y), (14, .58 + y), (30, .50 + y), (44, .41 + y), (58, .365), (74, .285), (92, .250), (112, .262), (130, .325), (150, .43), (185, .52)); FL = [(36, 8, .044, 1.45), (68, 9, .054, 1.5), (102, 9, .052, 1.45), (134, 9, .034, -1.3)]; cloth(Z(b, 15, 7), 182, swing(hl, FL), FL, L_, RIVER, 'left_layer', 0., tuck=lambda a: .030 * soft((38 - a) / 28))
     # right layer: from left of the middle in front, round the right side to a high corner at the back left
     hr = curve((140, .625 + y), (158, .625 + y), (170, .575 + y), (180, .49 + y), (198, .435), (212, .405), (224, .325), (244, .265), (268, .250), (290, .268), (306, .345), (322, .400), (338, .435), (347, .495 + y), (360, .545 + y), (377, .575 + y))
     # the under-robe stays open where the right layer always hides it: between the legs the cloth turns so far that what lies behind would come out in front
-    hid = lambda v: (lambda a: 240 < a < 311 and hr(a) + .035 < v.z < .68)(math.degrees(math.atan2(v.x, -v.y)) % 360)
+    hid = lambda v: (lambda a: 240 < a < 311 and hr(a) + .012 + .040 * soft((a - 291) / 5) < v.z < .68)(math.degrees(math.atan2(v.x, -v.y)) % 360)
     for p in it.parts:
         if p['name'] == 'under_robe': keep = [i for i, q in enumerate(p['f']) if not all(hid(p['v'][x]) for x in q)]; p['tone'] = [p['tone'][i] for i in keep]; p['f'] = [p['f'][i] for i in keep]
     ea = lambda x0, x1, z1, back: (lambda t: C.at(mix(x0, x1, soft(t)) * f, mix(top, z1, t), back)); FR = [(176, 8, .048, 1.45), (208, 9, .056, 1.5), (240, 9, .050, 1.4), (284, 9, .054, -1.45), (314, 9, .058, -1.5), (345, 7, .044, -1.4)]; cloth(146, 374, swing(hr, FR), FR, step=6.5, o=R_, ramp=PALE, name='right_layer', sh=0., A0=ea(.050, .150, .625, True), A1=lambda t: 360 + ea(.050, .058, .575, False)(t))
