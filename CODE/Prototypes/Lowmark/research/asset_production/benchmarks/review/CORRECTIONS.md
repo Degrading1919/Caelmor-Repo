@@ -180,3 +180,18 @@ Both bodies, untextured, standing and in 16 views in movement. **The shapes pass
 **The second hip row** gets up to 21 percent shorter when the leg lifts, by the modeling thread's measure. I can't see it as stretching in the run or in casting, and it is better than a plate coming through. Accepted for my part.
 
 Small and open: narrow dark slits beside the heel, seen from behind close up; the belt's lower edge meets the hip plates a little unevenly in casting.
+
+## Steel, final paint (fe01439), and Serpent legs and hands (2381790)
+
+Rendered from the commit on both bodies: Steel standing and in 12 views in movement, Serpent's lower half standing.
+
+![Steel final paint and Serpent legs](steel_final_paint.jpg)
+
+**Steel passes in my review, shapes and paint, on both bodies.** All five of Collin's points are met: the lighter metal is kept, the gauntlets read as jointed plates, the feet follow the sheet, the woman's plates hold in idle, walk and run, and the small painted stamp is back. The back in the run now shows blue cloth and steel, not a dark hole. Still to come before the set is finished:
+- the arm through the chest plate in casting at 2.4 s, which waits for the clip;
+- the look in the real game's light, especially Brookhollow;
+- Collin's own approval.
+
+Small and open: a few thin pale flecks on the man's navy band in the run, seen from behind close up; and the two small points from round 2.
+
+**Serpent legs and hands pass.** The skirt scales part clearly, the trim is cream, and hide, cloth and leather differ also in paint only. Shade at Greyharrow is still to be checked in the game. The torso waits for its shape.
