@@ -59,3 +59,13 @@
 - **Woman's horns: not yet.** To keep the tips off the slots, the horns now follow the shoulder less. As a result, the lower third of her left horn sinks into the mantle from about 0.15 to 0.6 s of the cast, and the horns shrink by up to 15% in some movements. Horn is hard and should not change size, and this is the start of the mage's main action.
 
 **Recommendation:** keep the smoothed mantle, put the horns back fully on the shoulder, and solve the overlap in paint by moving the woman's slots slightly toward the center.
+
+## Last look (8054980)
+
+**The finished Echohewn set passes on both bodies and is ready for Collin.** I looked at 16 painted views per body in idle, walk, run and casting.
+
+- The woman's horns are whole at the start of the cast and lie on the mantle. Her slots stay straight and clear of the horn tips in the walk. They sit a little higher than the man's, which is not noticeable.
+- The back tail keeps its edge while casting.
+- Accepted: a small notch in the tail edge and a brown trouser tip at the woman's hem at 0.96 s of the cast, slightly bent slots on the man in the walk, and slots that stretch at 2.4 s of the cast.
+
+For Collin to judge: the differences from the sheet listed under round 2. Still not tested: live game lighting.
