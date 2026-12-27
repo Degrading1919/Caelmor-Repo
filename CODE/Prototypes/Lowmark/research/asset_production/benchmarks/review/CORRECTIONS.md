@@ -992,3 +992,20 @@ Both bodies next to the sheet and the man beside Steel, untextured, standing and
 - *Knees:* blunter is right, but see point 1.
 
 The higher towers are fine. In the kneel the thigh stands bare, and the dark nick on the rear plate at 0.5 s in the run is small; both can stay. At 11,200 triangles there is ample room.
+
+## Ashsteel, round 2 (cc8d215)
+
+Both bodies, untextured, standing from all sides and in 8 views in movement. **Passes untextured, on both bodies.** The lower body now matches the towers, and the set looks cut from stone from head to foot.
+
+![Ashsteel, round 2](ashsteel_2.jpg)
+
+- **Planes:** hard edges on chest, belly, back and skull, on the woman too. This is the biggest gain.
+- **Skirt front:** straight strips with six-sided ends; the middle plate is flat and its seam stays straight when standing and walking.
+- **Boots:** a clear wedge toe on a square sole.
+- **Knees:** large, ridged and joined to the shin when standing apart and walking. The shin top lies closer.
+
+Small, no new round needed: standing with the legs together, the bent knee still turns and sinks into the shin collar, so close up it looks a little like a loose stone. The dark nicks on the rear plate at 0.5 s in the run remain.
+
+I did not repeat kneel, crouch, overhead and bow on this version.
+
+**Mirewrought torso (same commit):** still passes on both bodies. The back is clean in casting at 4.4 s, and the stone now reads as a hanging block.
