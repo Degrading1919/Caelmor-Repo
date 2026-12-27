@@ -1376,3 +1376,27 @@ Both bodies next to the sheet, untextured, standing and in 24 views in movement,
 5. **Cape in casting.** At 0.8 and 1.2 s the lower layer comes up through the upper one with a wavy edge, clearest on the man, and the left shoulder crumples on both bodies.
 
 Small: on the woman one chest seam is broken by a red piece; short dark nicks on the collar piece from the side; the bands on the forearm are round like rope, where the sheet has flat leather; dark cloth ends in chopping.
+
+## Memorywarden wrap, round 3 (5c84e30c)
+
+![Memorywarden wrap, round 3](memorywarden_3.jpg)
+
+**Passes on both bodies.** Standing, all three front panels lie over the side tiers and keep their width, and the steps are the first thing one sees. In the run the skirt no longer tears: one shell in steps, instead of whole layers over each other, is the right idea, and it also cleans up the kneel and the crouch.
+
+What remains, and why it can: over the raised thigh the skirt makes a deep fold with an uneven edge that shows a dark inside. From further away it reads as a fold in shadow.
+
+Before painting, small:
+- Paint the inside and the trousers in the same middle green as the outside. The fold is noticeable mainly because its inside is so much darker.
+- The dark spots on the middle back panel at 0.5 s of the run.
+- As before, the slit in chopping and the uneven left shoulder from behind at 1.2 s of casting.
+
+## Cinderweave silk, round 2 (fa3d9a36)
+
+![Cinderweave silk, round 2](cinderweave_2.jpg)
+
+**The five points of round 1 are solved except for one moment in casting.** The skirt holds together in the run, the collar piece is flat with crisp corners and a clear point behind, the pleats run open from belt to hem and carry the set from every side, and the hood has its edge. It now looks as tailored as the brief asks. Two points:
+
+1. **Casting at 1.2 s.** The collar piece cuts through the pin, so that only half of it can be seen, on both bodies and in plain view from the front. Behind, a star-shaped black hole opens in the collar piece on the man. Give the pin and the cloth around it the same weights, and check the point behind where the hole opens.
+2. **Edge of the front panel.** The brief keeps the orange line on this panel, and it is the center of the sheet. Now only the tip has it; along the sides there is a hair-thin line that breaks into dots at the game's distance. Make it as wide as the lines on the pleats, or leave it entirely to the paint.
+
+Small: faint dotted shading on the man's collar piece at 2.4 s of casting, and two dark nicks on the inside of the man's standing collar. The dark ends in chopping stay an open remark.
