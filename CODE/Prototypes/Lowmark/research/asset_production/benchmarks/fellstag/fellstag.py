@@ -14,8 +14,8 @@ new = lambda b, n, slot: Worn(b, 'x', 'Fell Stag ' + n, slot, 'steel', 9000, met
 CUT = dict(rw=.0062, rise=.0012, bev=.0016, fill=('wrap', dict(ramp=HIDE)), role='wrap', ramp=EDGE, rim_tone=.04)      # hide with a thin pale cut edge
 
 def cape(b):
-    if b.k == 0: return Cape([(.086, 1.478), (.142, 1.468), (.203, 1.454), (.254, 1.415), (.296, 1.342), (.344, 1.225)], [(.102, 1.432), (.140, 1.388), (.172, 1.344), (.194, 1.302), (.206, 1.262), (.214, 1.215)], [(.064, 1.494), (.090, 1.454), (.118, 1.396), (.140, 1.325), (.152, 1.255), (.160, 1.175)], .060)
-    return Cape([(.074, 1.424), (.118, 1.411), (.169, 1.397), (.212, 1.362), (.250, 1.304), (.294, 1.222)], [(.086, 1.380), (.122, 1.340), (.161, 1.299), (.184, 1.264), (.191, 1.236), (.192, 1.200)], [(.038, 1.440), (.060, 1.404), (.079, 1.349), (.095, 1.293), (.105, 1.242), (.111, 1.185)], .045)
+    if b.k == 0: return Cape([(.086, 1.478), (.142, 1.468), (.203, 1.454), (.254, 1.415), (.302, 1.338), (.388, 1.140)], [(.102, 1.432), (.140, 1.388), (.172, 1.344), (.194, 1.302), (.206, 1.262), (.214, 1.215)], [(.064, 1.494), (.090, 1.454), (.118, 1.396), (.140, 1.325), (.152, 1.255), (.160, 1.175)], .060)
+    return Cape([(.074, 1.424), (.118, 1.411), (.169, 1.397), (.212, 1.362), (.256, 1.300), (.338, 1.140)], [(.086, 1.380), (.122, 1.340), (.161, 1.299), (.184, 1.264), (.191, 1.236), (.192, 1.200)], [(.038, 1.440), (.060, 1.404), (.079, 1.349), (.095, 1.293), (.105, 1.242), (.111, 1.185)], .045)
 def trunk_hull(b):
     if b.k == 0: r = [(1.00, .147, .124, .122, 2.2), (1.05, .140, .121, .110, 2.2), (1.10, .139, .122, .112, 2.2), (1.16, .151, .127, .133, 2.3), (1.22, .167, .132, .156, 2.4), (1.29, .177, .132, .180, 2.5), (1.35, .178, .113, .182, 2.5), (1.42, .160, .080, .168, 2.4)]
     else: r = [(1.03, .137, .107, .100, 2.2), (1.08, .121, .106, .084, 2.2), (1.12, .118, .108, .081, 2.2), (1.17, .130, .119, .093, 2.3), (1.22, .144, .131, .110, 2.4), (1.265, .149, .129, .124, 2.4), (1.31, .146, .107, .127, 2.4), (1.38, .120, .066, .112, 2.2)]
@@ -35,7 +35,8 @@ def lace(it, S, q, zs, a, h, o, bind, r=.0026):
         for s in (1, -1): cord(it, [S(q + s * a * u, z + h * u, o + .0035 * (1 - abs(u)) + (.0022 if s > 0 else 0)) for u in (-1, -.45, .45, 1)], r, WOOL, bind, 'lace', n=5, up=lambda p, q=q: (0, 1 if q else -1, 0))
 
 def torso(b):
-    it = new(b, 'Laced Coat', 'torso'); f = (1., .9)[b.k]; shirt(it, ramp=HIDE, hem=.028, collar=.004); H = trunk_hull(b); hem = Z(b, 1.032, 1.076); C = cape(b); CN = Norm(C); J, e = b.J['LeftArm'], b.E['LeftArm']; cb0 = cape_bind(b, C, arm=.62, back=.62, start=.115); vb = calm(b); W = dict(role='wrap', smooth=62)
+    it = new(b, 'Laced Coat', 'torso'); f = (1., .9)[b.k]; shirt(it, ramp=DARK, hem=.028, collar=.004); H = trunk_hull(b); hem = Z(b, 1.032, 1.076); C = cape(b); CN = Norm(C); J, e = b.J['LeftArm'], b.E['LeftArm']; cb0 = cape_bind(b, C, arm=.62, back=.62, start=.115); vb = calm(b); W = dict(role='wrap', smooth=62)
+    SB = lambda v: (lambda w: {n: x for n, x in {'Spine1': 1 - w, 'Spine2': w}.items() if x > 1e-4})(soft((v.z - hem) / .27))      # the bodice bends with the back only, so its armhole keeps a clean edge; the dark cloth behind takes the pull of the arm
     def cb(p):      # along the spine the cape stays with the chest, so nothing under it can come through when one arm goes forward
         t = (1 - soft((abs(p.x) - .055) / .075)) * soft((p.y - C.cy) / .05); o = {n: x * (1 - t) for n, x in cb0(p).items()}; o['Spine2'] = o.get('Spine2', 0) + t; return {n: x for n, x in o.items() if x > 1e-4}
     tp, ny = b.cut['neck'] + .006, b.J['Neck'].y      # the inner collar stands higher behind, so no skin shows under the hood when the head bows
@@ -44,26 +45,26 @@ def torso(b):
             if abs(v.z - tp) < .002 and v.y > ny - .06: v.z += .050 * soft((v.y - ny + .06) / .10); v.y += .003
     # bodice: narrow upright panels, open by a finger's width in front and behind over a dark strip, laced
     top = lambda a: Z(b, 1.285, 1.240) + .120 * f * abs(math.cos(rad(a))) ** .9
-    front_top = top
+    front_top = top; top = lambda a: front_top(a) - .062 * f * (1 - soft(abs(a) / 24))      # in the middle it ends under the knot
     for q, sg in ((0, 1), (180, -1)):
-        top = front_top if not q else (lambda a: front_top(a) - .060 * f * abs(math.cos(rad(a))))      # behind, it ends well under the cape
+        top = (lambda a: front_top(a) - .062 * f * (1 - soft(abs(a) / 24))) if not q else (lambda a: front_top(a) - .060 * f * abs(math.cos(rad(a))))      # behind, it ends well under the cape
         g0 = 6.; g1 = 92; ang = lambda s, q=q, sg=sg: q + sg * mix(g0, g1, s)
-        plate(it, H, q - 13, q + 13, top(0) - .004, hem, cols=(.25, .5, .75), rows=SP(6), off=.001, rim='', edges='', bind=vb, both=False, ramp=LINE, name='strip', **W)
-        plate(it, H, lambda t, q=q, sg=sg: q + sg * (g0 + 1.5 * soft((t - .55) / .45)), lambda t, q=q, sg=sg: q + sg * g1, lambda s: top(ang(s)), hem, cols=(.08, .17, .28, .40, .54, .70, .85), rows=SP(7), off=lambda s, t: .006 + .001 * (1 - s), rim='l', edges='bl', th=.006, lip=.012, bind=vb, name='bodice', smooth=62, **CUT)
+        plate(it, H, q - 13, q + 13, top(0) - .004, hem, cols=(.25, .5, .75), rows=SP(6), off=.001, rim='', edges='', bind=SB, both=False, ramp=LINE, name='strip', **W)
+        plate(it, H, lambda t, q=q, sg=sg: q + sg * (g0 + 1.5 * soft((t - .55) / .45)), lambda t, q=q, sg=sg: q + sg * g1, lambda s: top(ang(s)), hem, cols=(.08, .17, .28, .40, .54, .70, .85), rows=SP(7), off=lambda s, t: .006 + .001 * (1 - s), rim='l', edges='bl', th=.006, lip=.012, bind=SB, name='bodice', smooth=62, **CUT)
         for a0, bow in ((29, 9), (56, 6)):      # raised seams that draw in to the waist
-            sa = lambda t, a0=a0, bow=bow: a0 - bow * math.sin(math.pi * clamp(t * .92)); cord(it, [H(q + sg * sa(i / 10), mix(top(a0) - .015, hem + .010, i / 10), .0075) for i in range(11)], .0030, HIDE, vb, 'seam', n=5, both=True, tone=.12)
-        z0, z1 = top(0) - (Z(b, .070, .062) if not q else Z(b, .085, .070)), Z(b, 1.075, 1.120); lace(it, H, q, [mix(z0, z1, i / 4) for i in range(5)], 9.5, .0125 * f, .0125, vb)
+            sa = lambda t, a0=a0, bow=bow: a0 - bow * math.sin(math.pi * clamp(t * .92)); cord(it, [H(q + sg * sa(i / 10), mix(top(a0) - .015, hem + .010, i / 10), .0075) for i in range(11)], .0030, HIDE, SB, 'seam', n=5, both=True, tone=.12)
+        z0, z1 = top(0) - (Z(b, .070, .062) if not q else Z(b, .085, .070)), Z(b, 1.075, 1.120); lace(it, H, q, [mix(z0, z1, i / 4) for i in range(5)], 9.5, .0125 * f, .0125, SB)
     # cape in two halves; the left one crosses over the right behind. Its hem falls from the knot to one sharp corner over each arm
-    hz = line(*Z(b, ((0, 1.372), (14, 1.350), (50, 1.300), (84, 1.236), (112, 1.262), (150, 1.288), (180, 1.292), (220, 1.300)), ((0, 1.322), (14, 1.304), (50, 1.268), (84, 1.232), (112, 1.248), (150, 1.262), (180, 1.264), (220, 1.270))))
+    hz = line(*Z(b, ((0, 1.372), (14, 1.360), (46, 1.335), (68, 1.268), (84, 1.168), (100, 1.250), (124, 1.292), (150, 1.303), (180, 1.306), (220, 1.312)), ((0, 1.322), (14, 1.314), (46, 1.294), (68, 1.246), (84, 1.166), (100, 1.232), (124, 1.262), (150, 1.271), (180, 1.274), (220, 1.280))))
     def low(a):
         u, w = 0., 1.12
         for _ in range(24): m = (u + w) / 2; u, w = (m, w) if CN(a, m).z > hz(a) else (u, m)
         return u
     def half(a1, o, name, S, s_):
         an = lambda s: 4 + (a1(1) - 4) * s; c0 = 80 / (a1(1) - 4); T = line(*[(i / 48, low(an(i / 48))) for i in range(49)] + [(c0, low(84))])
-        rel = lambda s, t: .010 * f * soft(t / .3) * (math.exp(-((an(s) - 52 - 24 * t) / 9) ** 2) + .8 * math.exp(-((an(s) - 112 + 14 * t) / 11) ** 2) + .6 * math.exp(-((an(s) - 146 + 6 * t) / 9) ** 2))
-        plate(it, S, 4, a1, .03, T, cols=tuple(sorted([c0 * k for k in (.12, .28, .45, .62, .78, .90, 1.)] + [mix(c0, 1, k) for k in (.08, .2, .33, .47, .61, .75, .89)])), rows=(.2, .4, .6, .8), off=lambda s, t: o + .003 * t, relief=rel, keep=True, rim='br', edges='br', th=.007, lip=.02, bind=cb, both=False, name=name, smooth=58, back=('wrap', dict(ramp=LINE)), **CUT)
-    M = lambda a, h, o=0.: (lambda p: Vector((-p.x, p.y, p.z)))(CN(a, h, o)); half(lambda t: 186, .005, 'cape_r', M, -1); half(lambda t: mix(168, 214, soft(t)), .014, 'cape_l', CN, 1)
+        rel = lambda s, t: .014 * f * soft((t - .22) / .3) * (math.exp(-((an(s) - mix(26, 80, t)) / 10) ** 2) + .7 * math.exp(-((an(s) - mix(8, 52, t)) / 8) ** 2) + math.exp(-((an(s) - mix(156, 94, t)) / 12) ** 2) + .8 * math.exp(-((an(s) - mix(176, 126, t)) / 10) ** 2))
+        plate(it, S, lambda t: 4 - 6 * (1 - soft((t - .38) / .25)), a1, .03, T, cols=tuple(sorted([c0 * k for k in (.12, .28, .45, .62, .78, .90, .96, 1.)] + [mix(c0, 1, k) for k in (.04, .10, .2, .33, .47, .61, .75, .89)])), rows=(.2, .4, .6, .8), off=lambda s, t: o + .003 * t, relief=rel, keep=True, rim='br', edges='br', th=.007, lip=.02, bind=cb, both=False, name=name, smooth=58, back=('wrap', dict(ramp=LINE)), **CUT)
+    M = lambda a, h, o=0.: (lambda p: Vector((-p.x, p.y, p.z)))(CN(a, h, o)); half(lambda t: 186, .005, 'cape_r', M, -1); half(lambda t: mix(158, 216, soft(t)), .022, 'cape_l', CN, 1)
     scarf(it, b, f, CN, cb, vb)
     # slim dark sleeve; over its top a smaller second layer of hide that ends in a point
     d = (e - J).normalized(); L = (e - J).length; cut = .32 * L; wb, sb = cape_sleeve(b, vb, cb, J, d, cut); F = [fold(.42, .006 * f, 200, .05, .05), fold(.58, .008 * f, 30, .05, .05), fold(.72, .007 * f, 220, .05, .04)]
@@ -76,13 +77,13 @@ def torso(b):
     for p in it.parts:          # the shoulder sits lower under the cape
         if p['name'] in ('shirt', 'sleeve'):
             for v in p['v']: q = Vector((abs(v.x), v.y, v.z)) - J; h = q.dot(d); r = q - d * h; v -= Vector((math.copysign(r.x, v.x * r.x), r.y, r.z)).normalized() * .012 * soft((abs(v.x) - J.x + .07) / .035) * (1 - soft((h - cut) / .055)) * soft((r.z + .02) / .025)
-    gore(it, b, H, vb, HIDE, Z(b, 1.225, 1.190), off=-.020, wide=1.12, much=.7, covered=lambda a, z: hem + .01 < z < Z(b, 1.268, 1.224) + .100 * f * abs(math.cos(rad(a))) ** .9)
+    gore(it, b, H, vb, DARK, Z(b, 1.225, 1.190), off=-.020, wide=1.12, much=.7, covered=lambda a, z: hem + .01 < z < Z(b, 1.268, 1.224) + .100 * f * abs(math.cos(rad(a))) ** .9)
     N = lambda *n: [p for p in it.parts if p['name'] in n]; cp = N('cape_l', 'cape_r'); beneath(N('gore'), cp, gap=.050, edge=.012, deep=.060); beneath(N('shirt'), cp, gap=.042, edge=.012, deep=.050); beneath(N('bodice', 'strip', 'seam'), cp, gap=.034, edge=.010, deep=.045); join(); return it
 
 def scarf(it, b, f, CN, cb, vb):
-    if b.k == 0: r = [(1.42, .108, .086, .128, 2.1), (1.47, .097, .082, .126, 2.1), (1.525, .088, .080, .112, 2.1)]
-    else: r = [(1.36, .092, .076, .096, 2.1), (1.41, .083, .076, .092, 2.1), (1.462, .076, .080, .084, 2.1)]
-    t = Z(b, 1.506, 1.442); plate(it, Hull(r), 0, 180, curve((0, t - .078 * f), (.14, t - .050 * f), (.34, t - .010), (.6, t), (1, t + (.004, .030)[b.k])), t - .10 * f, cols=SP(8), rows=(.4,), off=lambda s, u: .004 + .004 * (1 - u), rim='', bevel='t', edges='t', th=.007, lip=.05, bind='skin', center=True, ramp=DARK, name='collar_inner', role='wrap', smooth=62)
+    if b.k == 0: r = [(1.42, .108, .086, .128, 2.1), (1.47, .090, .078, .118, 2.1), (1.525, .078, .072, .102, 2.1)]
+    else: r = [(1.36, .092, .076, .096, 2.1), (1.41, .077, .072, .086, 2.1), (1.462, .067, .070, .075, 2.1)]
+    t = Z(b, 1.506, 1.442); plate(it, Hull(r), 0, 180, curve((0, t - .040 * f), (.14, t - .030 * f), (.34, t - .010), (.6, t), (1, t + (.004, .030)[b.k])), t - .10 * f, cols=SP(10), rows=(.12, .3, .5, .75), off=.002, relief=lambda s, u: .010 * f * math.sin(math.pi * clamp(u * 1.1)) ** .7, keep=True, rim='', bevel='t', edges='t', th=.007, lip=.03, bind='skin', center=True, ramp=WOOL, name='collar_inner', role='wrap', smooth=62)
     # cream wool scarf: two soft folds that run down into the knot
     g_ = lambda a: min(a, 360 - a); CH = {'Spine2': 1}
     for m0, w, o, bump in ((.05, .20, .016, .017), (-.10, .20, .022, .016)):
@@ -123,8 +124,8 @@ def legs(b):
     lace(it, H, 0, [mix(bb - .030, split - .01, i / 2) for i in range(3)], 7., .013, .0070, SW)
     # the coat: its front edge opens and sweeps back, the lower edge falls to a corner at the side and on to a long tip beside the split
     a0, a1 = lambda t: 13 + 12 * t ** 1.2, lambda t: 180 - Z(b, .3, .3) - 9 * soft((t - Z(b, .22, .22)) / .5); an = lambda s: mix(a0(1), a1(1), s)
-    lo = line(*Z(b, ((25, .712), (62, .640), (103, .545), (150, .400), (168, .333), (180, .333)), ((25, .732), (62, .660), (103, .565), (150, .412), (168, .343), (180, .343)))); sc = (103 - a0(1)) / (a1(1) - a0(1)); drape = lambda s, t: .010 * f * t * (math.exp(-((an(s) - 66) / 12) ** 2) + math.exp(-((an(s) - 128) / 12) ** 2)) - .004 * t
-    plate(it, H, a0, a1, bb + .008, lambda s: lo(an(s)), cols=tuple(sorted([sc * k for k in (.14, .32, .5, .68, .85, 1.)] + [mix(sc, 1, k) for k in (.18, .36, .54, .72, .88)])), rows=(.08, .17, .27, .38, .49, .60, .71, .81, .91), off=lambda s, t: .008 + .004 * t, relief=drape, keep=True, rim='blr', edges='blr', name='coat', **C_)
+    lo = line(*Z(b, ((25, .712), (56, .650), (82, .555), (103, .425), (118, .505), (146, .425), (168, .333), (180, .333)), ((25, .732), (56, .670), (82, .575), (103, .440), (118, .520), (146, .437), (168, .343), (180, .343)))); sc = (103 - a0(1)) / (a1(1) - a0(1)); drape = lambda s, t: .010 * f * t * (math.exp(-((an(s) - 66) / 12) ** 2) + math.exp(-((an(s) - 128) / 12) ** 2)) - .004 * t
+    plate(it, H, a0, a1, bb + .008, lambda s: lo(an(s)), cols=tuple(sorted([sc * k for k in (.14, .32, .5, .68, .85, .94, 1.)] + [mix(sc, 1, k) for k in (.07, .18, .36, .54, .72, .88)])), rows=(.08, .17, .27, .38, .49, .60, .71, .81, .91), off=lambda s, t: .008 + .004 * t, relief=drape, keep=True, rim='blr', edges='blr', name='coat', **C_)
     lace(it, H, 180, [mix(bb - .030, split + .010, i / 3) for i in range(4)], 6., .012, .0160, SW)
     # a small flap over each hip, its corner drawn down and back
     fl = line((0, Z(b, .955, 1.000)), (.30, Z(b, .915, .957)), (.62, Z(b, .868, .908)), (1, Z(b, .945, .988))); plate(it, H, 38, 146, bb + .006, fl, cols=(.12, .3, .46, .62, .74, .87), rows=(.35, .7), off=lambda s, t: .017 + .007 * t, rim='blr', edges='blr', name='flap', **C_)
@@ -156,13 +157,13 @@ def feet(b):
     return it
 
 def head(b):
-    it = new(b, 'Hood', 'head'); HD = {'Head': 1}; f = (1., .98)[b.k]; pt = Z(b, 1.738, 1.684); cy = Z(b, .006, -.016); z = lambda m: pt - (1.738 - m) * (1., .985)[b.k]
+    it = new(b, 'Hood', 'head'); HD = {'Head': 1}; f = (1., .98)[b.k]; pt = Z(b, 1.752, 1.696); cy = Z(b, .006, -.016); z = lambda m: pt - (1.752 - m) * (1., .985)[b.k]
     # straight sides from the crown to a wide lower edge, the brow drawn forward to a point
-    r = [(z(1.455), Z(b, .118, .110), Z(b, .094, .080), Z(b, .118, .106), 2.1), (z(1.480), Z(b, .142, .134), Z(b, .108, .097), Z(b, .134, .120), 2.15), (z(1.510), Z(b, .150, .144), .118, Z(b, .147, .134), 2.2), (z(1.55), .145, .126, .151, 2.2), (z(1.60), .127, .134, .146, 2.2), (z(1.64), .104, .138, .131, 2.1), (z(1.675), .078, .134, .107, 2.05), (z(1.702), .053, .100, .080, 2.), (z(1.722), .029, .056, .048, 2.), (pt, .004, .010, .012, 2.)]
+    r = [(z(1.455), Z(b, .118, .110), Z(b, .094, .080), Z(b, .118, .106), 2.1), (z(1.480), Z(b, .131, .125), Z(b, .108, .097), Z(b, .134, .120), 1.95), (z(1.510), Z(b, .136, .131), .120, Z(b, .146, .133), 1.85), (z(1.55), .132, .134, .150, 1.8), (z(1.60), .119, .148, .145, 1.8), (z(1.64), Z(b, .101, .106), .160, .130, 1.75), (z(1.675), Z(b, .079, .087), .164, .110, 1.7), (z(1.704), Z(b, .056, .063), .124, .084, 1.7), (z(1.728), .031, .068, .052, 1.75), (pt, .003, .006, .008, 1.9)]
     r = [(h, w * f, a * f, c * f, q) for h, w, a, c, q in r]; S = Norm(Hull(r, lambda x, y, h: Vector((x, cy - y, h))), lambda p: Vector((0, cy, min(p.z - .001, z(1.60)))), dh=.004); ap = z(1.680); bo = z(1.455)
     op = curve((bo, 60), (z(1.480), 66), (z(1.510), 68), (z(1.55), 62), (z(1.60), 48), (z(1.64), 31), (z(1.662), 17), (ap, 0)); A0 = lambda h: op(h) if h < ap else 0.; hh = lambda t: mix(pt, bo, t); T = tuple((pt - z(q)) / (pt - bo) for q in (1.720, 1.702, 1.6801, 1.664, 1.64, 1.61, 1.58, 1.545, 1.510, 1.480))
-    plate(it, S, 180, lambda t: A0(hh(t)), pt, lambda s: mix(z(1.450), bo, soft((s - .30) / .5)), cols=(.12, .25, .38, .52, .66, .80, .91), rows=T, off=.004, relief=lambda s, t: .006 * soft((t - .45) / .4) * (math.exp(-((s - .34) / .10) ** 2) + math.exp(-((s - .68) / .09) ** 2)), keep=True, rim='', edges='b', th=.008, lip=.012, bind=HD, center=True, role='wrap', ramp=HIDE, smooth=60, name='hood')
-    cord(it, [Vector((0, cy, pt + q)) for q in (-.014, -.006, .002, .006)], lambda t: .0185 * curve((0, 1), (.4, .95), (.75, .7), (1, .2))(t), HIDE, HD, 'hood_seam', n=7, up=lambda p: (0, 1, 0))
+    plate(it, S, 180, lambda t: A0(hh(t)), pt, lambda s: mix(z(1.450), bo, soft((s - .30) / .5)), cols=(.12, .25, .38, .52, .66, .80, .91), rows=T, off=.004, relief=lambda s, t: .005 * math.exp(-(s / .07) ** 1.3) * soft(t / .15), keep=True, rim='', edges='b', th=.008, lip=.012, bind=HD, center=True, role='wrap', ramp=HIDE, smooth=60, name='hood')
+    cord(it, [Vector((0, cy, pt + q)) for q in (-.014, -.006, .002, .006)], lambda t: .0125 * curve((0, 1), (.4, .85), (.75, .55), (1, .15))(t), HIDE, HD, 'hood_seam', n=7, up=lambda p: (0, 1, 0))
     cord(it, [S(180, h, .004) for h in (z(1.722), z(1.702), z(1.675), z(1.64), z(1.60), z(1.55), z(1.51), z(1.474))], .0034, HIDE, HD, 'hood_seam', n=5, up=lambda p: p - Vector((0, cy, z(1.60))), tone=.12)
     cord(it, [S(a, mix(z(1.450), bo, soft(((180 - a) / 120 - .30) / .5)) + .003, .005) for a in [60 + 240 * i / 24 for i in range(25)]], .0042, EDGE, HD, 'hood_edge', n=5, up=lambda p: p - Vector((0, cy, p.z)))
     hs = [bo, z(1.466), z(1.482), z(1.510), z(1.535), z(1.565), z(1.60), z(1.63), z(1.652), z(1.668), z(1.6799)]; P = [S(A0(h), h, .003) for h in hs]; P[-1].x = 0; Q = P + [Vector((-p.x, p.y, p.z)) for p in P[-2::-1]]; cord(it, Q, .0060 * f, EDGE, HD, 'hood_rim', n=7, up=lambda p: p - Vector((0, cy, p.z)))

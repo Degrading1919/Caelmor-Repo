@@ -1,6 +1,6 @@
 # Hollowglass: geometry
 
-27 December 2026. Untextured, both bodies. Passed its third review (torso and helmet were new). Since then the trousers under the woman's hip plates move with the plates, so no cloth comes through in the run; waiting for the movement recheck. Not in the game.
+27 December 2026. Untextured, both bodies. Passed its third review (torso and helmet were new). Since then the trousers under the woman's hip plates move with the plates, so no cloth comes through in the run; passed the movement recheck. Not in the game.
 
 Brief: `../briefs/plate/09_HOLLOWGLASS.md`. Build: `hollowglass.py`. Pictures: `hollowglass_geometry.jpg`.
 

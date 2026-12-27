@@ -1,6 +1,6 @@
 # Dawnmetal: geometry
 
-27 December 2026. Second version, after review round 1; untextured, both bodies. Waiting for its second review. Not in the game.
+27 December 2026. Third version, after review round 2: the mail now ends hidden under the front plate. Untextured, both bodies. Waiting for its recheck. Not in the game.
 
 Brief: `../briefs/plate/11_DAWNMETAL.md`. Build: `dawnmetal.py`. Pictures: `dawnmetal_geometry.jpg`.
 

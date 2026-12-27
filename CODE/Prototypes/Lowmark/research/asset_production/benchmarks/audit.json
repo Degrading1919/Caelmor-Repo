@@ -1878,7 +1878,7 @@
   "set": "dawnmetal_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 229300
+  "glb_bytes": 229244
  },
  "dawnmetal_legs_male": {
   "id": "dawnmetal_legs_male",
@@ -2778,31 +2778,31 @@
   "family": "steel",
   "tris": 1238,
   "budget": 9000,
-  "gpu_verts": 768,
+  "gpu_verts": 769,
   "zones": 1,
   "draw_calls": 1,
   "open_edges": 0,
   "sliver_tris": 0,
   "size": [
-   0.293,
-   0.294,
-   0.292
+   0.266,
+   0.322,
+   0.306
   ],
   "min": [
-   -0.146,
-   -0.155,
-   1.398
+   -0.133,
+   -0.183,
+   1.396
   ],
   "max": [
-   0.146,
-   0.139,
-   1.69
+   0.133,
+   0.138,
+   1.702
   ],
   "anchors": {},
   "set": "fellstag_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 36672
+  "glb_bytes": 36708
  },
  "fellstag_head_male": {
   "id": "fellstag_head_male",
@@ -2811,56 +2811,56 @@
   "family": "steel",
   "tris": 1238,
   "budget": 9000,
-  "gpu_verts": 768,
+  "gpu_verts": 769,
   "zones": 1,
   "draw_calls": 1,
   "open_edges": 0,
   "sliver_tris": 0,
   "size": [
-   0.31,
-   0.3,
-   0.297
+   0.28,
+   0.329,
+   0.31
   ],
   "min": [
-   -0.155,
-   -0.135,
-   1.447
+   -0.14,
+   -0.165,
+   1.448
   ],
   "max": [
-   0.155,
-   0.164,
-   1.744
+   0.14,
+   0.165,
+   1.758
   ],
   "anchors": {},
   "set": "fellstag_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 36660
+  "glb_bytes": 36700
  },
  "fellstag_legs_female": {
   "id": "fellstag_legs_female",
   "name": "Fell Stag Split Coat",
   "category": "legs",
   "family": "steel",
-  "tris": 4376,
+  "tris": 4568,
   "budget": 9000,
-  "gpu_verts": 3233,
+  "gpu_verts": 3359,
   "zones": 2,
   "draw_calls": 1,
   "open_edges": 0,
   "sliver_tris": 0,
   "size": [
-   0.519,
+   0.543,
    0.423,
    0.949
   ],
   "min": [
-   -0.259,
+   -0.271,
    -0.152,
    0.154
   ],
   "max": [
-   0.259,
+   0.271,
    0.271,
    1.104
   ],
@@ -2868,32 +2868,32 @@
   "set": "fellstag_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 220372
+  "glb_bytes": 228580
  },
  "fellstag_legs_male": {
   "id": "fellstag_legs_male",
   "name": "Fell Stag Split Coat",
   "category": "legs",
   "family": "steel",
-  "tris": 4376,
+  "tris": 4568,
   "budget": 9000,
-  "gpu_verts": 3234,
+  "gpu_verts": 3356,
   "zones": 2,
   "draw_calls": 1,
   "open_edges": 0,
   "sliver_tris": 0,
   "size": [
-   0.525,
+   0.552,
    0.451,
    0.899
   ],
   "min": [
-   -0.262,
+   -0.276,
    -0.165,
    0.156
   ],
   "max": [
-   0.262,
+   0.276,
    0.286,
    1.055
   ],
@@ -2901,23 +2901,23 @@
   "set": "fellstag_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 220668
+  "glb_bytes": 228652
  },
  "fellstag_torso_female": {
   "id": "fellstag_torso_female",
   "name": "Fell Stag Laced Coat",
   "category": "torso",
   "family": "steel",
-  "tris": 6006,
+  "tris": 6238,
   "budget": 9000,
-  "gpu_verts": 4534,
+  "gpu_verts": 4668,
   "zones": 2,
   "draw_calls": 1,
   "open_edges": 0,
   "sliver_tris": 0,
   "size": [
-   0.71,
-   0.328,
+   0.717,
+   0.334,
    0.527
   ],
   "min": [
@@ -2926,31 +2926,31 @@
    0.947
   ],
   "max": [
-   0.355,
-   0.164,
+   0.362,
+   0.17,
    1.474
   ],
   "anchors": {},
   "set": "fellstag_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 303016
+  "glb_bytes": 311912
  },
  "fellstag_torso_male": {
   "id": "fellstag_torso_male",
   "name": "Fell Stag Laced Coat",
   "category": "torso",
   "family": "steel",
-  "tris": 5996,
+  "tris": 6228,
   "budget": 9000,
-  "gpu_verts": 4520,
+  "gpu_verts": 4674,
   "zones": 2,
   "draw_calls": 1,
   "open_edges": 0,
   "sliver_tris": 0,
   "size": [
    0.851,
-   0.393,
+   0.398,
    0.618
   ],
   "min": [
@@ -2960,14 +2960,14 @@
   ],
   "max": [
    0.426,
-   0.224,
+   0.229,
    1.531
   ],
   "anchors": {},
   "set": "fellstag_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 302408
+  "glb_bytes": 312420
  },
  "goatleather_feet_female": {
   "id": "goatleather_feet_female",
@@ -6598,5 +6598,335 @@
   "painted_later": [],
   "concept": "",
   "glb_bytes": 465828
+ },
+ "tarnishserpent_feet_female": {
+  "id": "tarnishserpent_feet_female",
+  "name": "Tarnish Serpent Plated Boots",
+  "category": "feet",
+  "family": "steel",
+  "tris": 4366,
+  "budget": 9000,
+  "gpu_verts": 3515,
+  "zones": 1,
+  "draw_calls": 1,
+  "open_edges": 0,
+  "sliver_tris": 0,
+  "size": [
+   0.557,
+   0.31,
+   0.474
+  ],
+  "min": [
+   -0.278,
+   -0.156,
+   -0.002
+  ],
+  "max": [
+   0.278,
+   0.154,
+   0.472
+  ],
+  "anchors": {},
+  "set": "tarnishserpent_armour",
+  "painted_later": [],
+  "concept": "",
+  "glb_bytes": 236360
+ },
+ "tarnishserpent_feet_male": {
+  "id": "tarnishserpent_feet_male",
+  "name": "Tarnish Serpent Plated Boots",
+  "category": "feet",
+  "family": "steel",
+  "tris": 4366,
+  "budget": 9000,
+  "gpu_verts": 3522,
+  "zones": 1,
+  "draw_calls": 1,
+  "open_edges": 0,
+  "sliver_tris": 2,
+  "size": [
+   0.558,
+   0.322,
+   0.464
+  ],
+  "min": [
+   -0.279,
+   -0.173,
+   -0.002
+  ],
+  "max": [
+   0.279,
+   0.149,
+   0.462
+  ],
+  "anchors": {},
+  "set": "tarnishserpent_armour",
+  "painted_later": [],
+  "concept": "",
+  "glb_bytes": 236932
+ },
+ "tarnishserpent_hands_female": {
+  "id": "tarnishserpent_hands_female",
+  "name": "Tarnish Serpent Wrapped Bracers",
+  "category": "hands",
+  "family": "steel",
+  "tris": 2986,
+  "budget": 9000,
+  "gpu_verts": 2465,
+  "zones": 1,
+  "draw_calls": 1,
+  "open_edges": 0,
+  "sliver_tris": 0,
+  "size": [
+   0.793,
+   0.217,
+   0.417
+  ],
+  "min": [
+   -0.398,
+   -0.1,
+   0.745
+  ],
+  "max": [
+   0.395,
+   0.117,
+   1.162
+  ],
+  "anchors": {},
+  "set": "tarnishserpent_armour",
+  "painted_later": [],
+  "concept": "",
+  "glb_bytes": 169448
+ },
+ "tarnishserpent_hands_male": {
+  "id": "tarnishserpent_hands_male",
+  "name": "Tarnish Serpent Wrapped Bracers",
+  "category": "hands",
+  "family": "steel",
+  "tris": 2988,
+  "budget": 9000,
+  "gpu_verts": 2429,
+  "zones": 1,
+  "draw_calls": 1,
+  "open_edges": 0,
+  "sliver_tris": 0,
+  "size": [
+   0.89,
+   0.22,
+   0.448
+  ],
+  "min": [
+   -0.445,
+   -0.096,
+   0.731
+  ],
+  "max": [
+   0.445,
+   0.123,
+   1.179
+  ],
+  "anchors": {},
+  "set": "tarnishserpent_armour",
+  "painted_later": [],
+  "concept": "",
+  "glb_bytes": 167784
+ },
+ "tarnishserpent_head_female": {
+  "id": "tarnishserpent_head_female",
+  "name": "Tarnish Serpent Hood",
+  "category": "head",
+  "family": "steel",
+  "tris": 1592,
+  "budget": 9000,
+  "gpu_verts": 1006,
+  "zones": 1,
+  "draw_calls": 1,
+  "open_edges": 0,
+  "sliver_tris": 0,
+  "size": [
+   0.286,
+   0.308,
+   0.292
+  ],
+  "min": [
+   -0.143,
+   -0.157,
+   1.401
+  ],
+  "max": [
+   0.143,
+   0.152,
+   1.693
+  ],
+  "anchors": {},
+  "set": "tarnishserpent_armour",
+  "painted_later": [],
+  "concept": "",
+  "glb_bytes": 47392
+ },
+ "tarnishserpent_head_male": {
+  "id": "tarnishserpent_head_male",
+  "name": "Tarnish Serpent Hood",
+  "category": "head",
+  "family": "steel",
+  "tris": 1592,
+  "budget": 9000,
+  "gpu_verts": 1007,
+  "zones": 1,
+  "draw_calls": 1,
+  "open_edges": 0,
+  "sliver_tris": 0,
+  "size": [
+   0.304,
+   0.314,
+   0.302
+  ],
+  "min": [
+   -0.152,
+   -0.137,
+   1.443
+  ],
+  "max": [
+   0.152,
+   0.177,
+   1.745
+  ],
+  "anchors": {},
+  "set": "tarnishserpent_armour",
+  "painted_later": [],
+  "concept": "",
+  "glb_bytes": 47420
+ },
+ "tarnishserpent_legs_female": {
+  "id": "tarnishserpent_legs_female",
+  "name": "Tarnish Serpent Banded Skirt",
+  "category": "legs",
+  "family": "steel",
+  "tris": 4904,
+  "budget": 9000,
+  "gpu_verts": 3294,
+  "zones": 2,
+  "draw_calls": 1,
+  "open_edges": 0,
+  "sliver_tris": 0,
+  "size": [
+   0.482,
+   0.339,
+   0.964
+  ],
+  "min": [
+   -0.241,
+   -0.153,
+   0.154
+  ],
+  "max": [
+   0.241,
+   0.186,
+   1.118
+  ],
+  "anchors": {},
+  "set": "tarnishserpent_armour",
+  "painted_later": [],
+  "concept": "",
+  "glb_bytes": 227040
+ },
+ "tarnishserpent_legs_male": {
+  "id": "tarnishserpent_legs_male",
+  "name": "Tarnish Serpent Banded Skirt",
+  "category": "legs",
+  "family": "steel",
+  "tris": 4904,
+  "budget": 9000,
+  "gpu_verts": 3299,
+  "zones": 2,
+  "draw_calls": 1,
+  "open_edges": 0,
+  "sliver_tris": 0,
+  "size": [
+   0.486,
+   0.367,
+   0.919
+  ],
+  "min": [
+   -0.243,
+   -0.17,
+   0.156
+  ],
+  "max": [
+   0.243,
+   0.197,
+   1.074
+  ],
+  "anchors": {},
+  "set": "tarnishserpent_armour",
+  "painted_later": [],
+  "concept": "",
+  "glb_bytes": 227556
+ },
+ "tarnishserpent_torso_female": {
+  "id": "tarnishserpent_torso_female",
+  "name": "Tarnish Serpent Belly Plates",
+  "category": "torso",
+  "family": "steel",
+  "tris": 6436,
+  "budget": 9000,
+  "gpu_verts": 5184,
+  "zones": 1,
+  "draw_calls": 1,
+  "open_edges": 0,
+  "sliver_tris": 0,
+  "size": [
+   0.71,
+   0.308,
+   0.529
+  ],
+  "min": [
+   -0.355,
+   -0.156,
+   0.947
+  ],
+  "max": [
+   0.355,
+   0.153,
+   1.476
+  ],
+  "anchors": {},
+  "set": "tarnishserpent_armour",
+  "painted_later": [],
+  "concept": "",
+  "glb_bytes": 342020
+ },
+ "tarnishserpent_torso_male": {
+  "id": "tarnishserpent_torso_male",
+  "name": "Tarnish Serpent Belly Plates",
+  "category": "torso",
+  "family": "steel",
+  "tris": 6418,
+  "budget": 9000,
+  "gpu_verts": 4935,
+  "zones": 1,
+  "draw_calls": 1,
+  "open_edges": 0,
+  "sliver_tris": 0,
+  "size": [
+   0.851,
+   0.368,
+   0.612
+  ],
+  "min": [
+   -0.426,
+   -0.158,
+   0.913
+  ],
+  "max": [
+   0.426,
+   0.21,
+   1.525
+  ],
+  "anchors": {},
+  "set": "tarnishserpent_armour",
+  "painted_later": [],
+  "concept": "",
+  "glb_bytes": 328204
  }
 }

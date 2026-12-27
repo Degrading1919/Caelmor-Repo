@@ -95,8 +95,8 @@ def legs(b):
     BT = lambda v: (lambda w: {'Spine': w, 'Hips': 1 - w} if 0 < w < 1 else {'Spine': 1} if w else HP)(1 - soft((v.y + .03) / .12)); fw = lambda v: soft((-v.y - .01) / .07); mid = lambda k_: lambda v: (lambda w, x: {'LeftUpLeg': w * x, 'RightUpLeg': w * (1 - x), 'Hips': 1 - w} if w > 0 else HP)(mix(k_, 1., fw(v)) * soft((bb - mix(.02, -.01, fw(v)) - v.z) / mix(.22, .14, fw(v))), clamp(.5 + v.x / mix(.16, .12, fw(v)))); B = mid(.86)
     plate(it, H, 0, 180, belt, bb, cols=SP(10), rows=(.5,), off=lambda s, t: .017 + .003 * math.sin(math.pi * t), bevel='tb', edges='tb', bind=BT, center=True, role='wrap', ramp=IVORY, name='waist_band', **{**E, 'th': .007, 'bw': .008})
     sink = lambda t, d=.024, e=.40: -d * (1 - soft(t / e))
-    # a strip of mail hangs where the hip plates part in front
-    plate(it, H, -30, 30, bb - .01, lambda s: z(.722) - .006 * math.sin(math.pi * s), cols=SP(9), rows=SP(7), off=lambda s, t: -.013 + .005 * t, rim='', bevel='b', edges='b', bind=B, both=False, role='wrap', ramp=MAIL, name='mail', lip=.012, smooth=66)
+    # a strip of mail closes the top of the gap; it ends hidden under the front plate, because the trousers below are dark already
+    plate(it, H, -30, 30, bb - .01, lambda s: z(.805), cols=SP(9), rows=SP(7), off=lambda s, t: -.022 + .004 * t, rim='', bevel='b', edges='b', bind=B, both=False, role='wrap', ramp=MAIL, name='mail', lip=.012, smooth=66)
     # behind, one smooth tail plate beneath the hip plates
     plate(it, H, 126, 234, bb - .03, lambda s: z(.680) + .070 * abs(2 * s - 1) ** 2.2, cols=SP(12), rows=(.2, .4, .6, .8), off=lambda s, t: -.004 + sink(t) + .004 * t, bevel='blr', edges='blr', bind=B, both=False, name='tail', lip=.03, **E)
     # one long leaf on each hip. Its front edge falls in a single curve; behind, the two meet at the spine line
