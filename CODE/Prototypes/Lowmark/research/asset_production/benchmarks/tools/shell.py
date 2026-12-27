@@ -28,9 +28,9 @@ def gap(p, a, b):
     dx, dy = b[0] - a[0], b[1] - a[1]; q = dx * dx + dy * dy; t = clamp(((p[0] - a[0]) * dx + (p[1] - a[1]) * dy) / q) if q > 1e-12 else 0.
     return math.hypot(a[0] + dx * t - p[0], a[1] + dy * t - p[1])
 
-def shell(it, C, w, top, layers, step=(7.5, .052), inner=None, inner_ramp=None, inner_to=.62, near=.0035, smooth=40):
+def shell(it, C, w, top, layers, step=(7.5, .052), inner=None, inner_ramp=None, inner_to=.62, seg_=.05, smooth=40):
     """C(angle, height, offset): the bare surface. w(point): weights of a place on it. layers, from the inside out, are dicts:
-    name, path (from `outline` or `ring`), off(height), ramp; optional rim (width), rim_ramp, rise (of the rim), relief(angle, height), lines (creases, lists of (angle, height)), smooth.
+    name, path (from `outline` or `ring`), off(height), ramp; optional rim (width), rim_ramp, rise (of the rim), wall_ramp (color of the step at its edge), relief(angle, height), plain (flat planes: no points besides those of path and lines), lines (creases, lists of (angle, height)), smooth.
     inner(height): offset of the inside, which reaches up to inner_to. Over a raised knee the skirt folds and shows it, so it has the color of the cloth."""
     lo = -180 * K; hi = 180 * K; L = []
     for l in layers:
@@ -38,9 +38,9 @@ def shell(it, C, w, top, layers, step=(7.5, .052), inner=None, inner_ramp=None, 
         L.append(dict(l, P=P, D=cop, S=[[(a * K, z) for a, z in s] for s in l.get('lines', ())]))
     wide = lambda x, z: max(.05, (C(x / K + .5, z, 0.) - C(x / K - .5, z, 0.)).length) / K          # metres round per metre in the plan
     seg = []
-    def add(a, b):
+    def add(a, b, plain=False):
         if max(a[0], b[0]) < lo - .02 or min(a[0], b[0]) > hi + .02: return
-        n = max(1, math.ceil(math.hypot(b[0] - a[0], b[1] - a[1]) / .05)); q = [(mix(a[0], b[0], i / n), mix(a[1], b[1], i / n)) for i in range(n + 1)]; seg.extend(zip(q, q[1:]))
+        n = 1 if plain else max(1, math.ceil(math.hypot(b[0] - a[0], b[1] - a[1]) / seg_)); q = [(mix(a[0], b[0], i / n), mix(a[1], b[1], i / n)) for i in range(n + 1)]; seg.extend(zip(q, q[1:]))
     for l in L:
         P = l['P']; e = list(zip(P, P[1:])); rw = l.get('rim', 0.); l['edge'] = e
         if rw:          # the inner line of the rim: every edge moved inward by its width
@@ -52,11 +52,11 @@ def shell(it, C, w, top, layers, step=(7.5, .052), inner=None, inner_ramp=None, 
                 n0, n1 = N[max(0, i - 1)], N[min(i, len(N) - 1)]; m = n0 + n1; m = m / max(.18, m.length_squared) * 2 if m.length > 1e-6 else n0; I.append((p[0] + m.x * rw / wide(*p), p[1] + m.y * rw))
             l['I'] = [(I[0][0], top)] + [q for q in I if q[1] < top - .004] + [(I[-1][0], top)]
         for d in l['D']:
-            for a, b in e: add((a[0] + d, a[1]), (b[0] + d, b[1]))
+            for a, b in e: add((a[0] + d, a[1]), (b[0] + d, b[1]), l.get('plain'))
             if rw:
                 for a, b in zip(l['I'], l['I'][1:]): add((a[0] + d, a[1]), (b[0] + d, b[1]))
             for s in l['S']:
-                for a, b in zip(s, s[1:]): add((a[0] + d, a[1]), (b[0] + d, b[1]))
+                for a, b in zip(s, s[1:]): add((a[0] + d, a[1]), (b[0] + d, b[1]), l.get('plain'))
     zm = min(z for l in L for _, z in l['P']) - .02; da, dz = step[0] * K, step[1]; nx, nz = round(360 * K / da), math.ceil((top - zm) / dz)
     fr = [((lo, zm), (lo, top)), ((hi, zm), (hi, top)), ((lo, top), (hi, top))]
     for a, b in fr: add(a, b)
@@ -71,6 +71,7 @@ def shell(it, C, w, top, layers, step=(7.5, .052), inner=None, inner_ramp=None, 
     for j in range(1, nz):
         for i in range(nx + 1):
             p = (lo + (i + .5 * (j % 2)) * da, top - j * dz)
+            if any(l.get('plain') and any(inside((p[0] - d, p[1]), l['P']) for d in l['D']) for l in L): continue
             if lo + .01 < p[0] < hi - .01 and p[1] > zm and all(gap(p, a, b) > .30 * dz for a, b in seg if abs(a[0] - p[0]) < .06 and abs(a[1] - p[1]) < .06): vid(p)
     v, _, F, *_ = geometry.delaunay_2d_cdt(V, E, [], 0, 1e-5); G = []
     for t in F:
@@ -90,7 +91,7 @@ def shell(it, C, w, top, layers, step=(7.5, .052), inner=None, inner_ramp=None, 
         return memo[k]
     def at(p, o): q = C(p.x / K, p.y, o); W[tuple(round(x, 5) for x in q)] = bone(p); return q
     def bind(p): return W.get(tuple(round(x, 5) for x in p)) or min(W.items(), key=lambda e: (Vector(e[0]) - p).length_squared)[1]
-    axis = lambda p: Vector((p.x, p.y - .01, 0)); col = lambda g: L[g[0]].get('rim_ramp', L[g[0]]['ramp']) if g[1] else L[g[0]]['ramp']; by = defaultdict(list)
+    axis = lambda p: Vector((p.x, p.y - .01, 0)); col = lambda g: L[g[0]].get('rim_ramp', L[g[0]]['ramp']) if g[1] else L[g[0]]['ramp']; edge = lambda g: L[g[0]].get('wall_ramp', col(g)); by = defaultdict(list)
     for t, g in zip(F, G):
         if g: by[g].append(t)
     for g, T in sorted(by.items()):
@@ -111,9 +112,9 @@ def shell(it, C, w, top, layers, step=(7.5, .052), inner=None, inner_ramp=None, 
             A, B = [off(g, x) for x in (p, q)], [off(h, x) for x in (p, q)]; s = sum(A) - sum(B)
             if max(abs(x - y) for x, y in zip(A, B)) < .0004: continue
             if s < 0: g, h, a, b, A, B = h, g, b, a, B, A
-            d = C(b.x / K, b.y, 0.) - C(a.x / K, a.y, 0.); wall(col(g), [at(p, A[0]), at(q, A[1]), at(q, B[1]), at(p, B[0])], d)
+            d = C(b.x / K, b.y, 0.) - C(a.x / K, a.y, 0.); wall(edge(g), [at(p, A[0]), at(q, A[1]), at(q, B[1]), at(p, B[0])], d)
         elif len(T) == 1 and (p + q).y / 2 < top - .003 and not (abs(p.x - q.x) < 1e-4 and min(abs(p.x - lo), abs(p.x - hi)) < 2e-3):
-            g = T[0][0]; wall(col(g), [at(p, off(g, p)), at(q, off(g, q)), at(q, low(q.y)), at(p, low(p.y))], Vector((0, 0, -1)))
+            g = T[0][0]; wall(edge(g), [at(p, off(g, p)), at(q, off(g, q)), at(q, low(q.y)), at(p, low(p.y))], Vector((0, 0, -1)))
     for r, (vv, ff) in walls.items(): it.put(vv, ff, 'wrap', bind, None, False, ramp=r, name='step', smooth=10, closed=False, tone=.05)
     T = [t for t, g in zip(F, G) if g and sum(v[i].y for i in t) / 3 < inner_to]
     if T:
