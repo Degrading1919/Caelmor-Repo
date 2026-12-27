@@ -3,6 +3,26 @@
 Experimental, 26 December 2026. Covers section 8 of `benchmarks/BRIEF.md`, the speed half of section 5 and the
 matched views of section 9. Nothing here touches the live game. Fitting limits are in `BENCHMARK_LIMITS.md`.
 
+## Chest panel on the plate sets, untextured, 4c33b13 (December 27)
+
+Steel, Iron, Copper and Cinderbrand have a new panel behind each armhole that stays with the chest. Full movement test repeated on both bodies, and the chop viewed from .6 to 1.0 s on both sides.
+
+**The hole is closed on all four sets.** Dark cloth or mail now shows there instead of the inside of the armor.
+
+| Set | Crossings man / woman | Skin, most points man / woman |
+|---|---|---|
+| Cinderbrand | 279 / 344 | 1 / 0 |
+| Copper | 277 / 287 | 4 / 0 |
+| Steel | 280 / 229 | 3 / 0 |
+| Iron | 213 / 244 | 1 / 0 |
+
+Left over:
+- Steel man, chop .8 to .9 s: a thin strip of bare body at the front edge of the opening. Cinderbrand man: a speck in the same place.
+- All four: small ragged pieces at the front edge of the panel in the chop, most on Copper.
+- Casting at 1.2 s: an edge of the panel or the shirt shows as a darker patch in the open shoulder, most on the Copper, Iron and Steel man.
+
+These are the untextured torsos. The painted Steel shown to Collin still has the older torso, so its paint must be fitted to the new one, and its triangle count and speed measured again.
+
 ## Cinderbrand, Riverwarden and the sleeve fix, untextured (December 27)
 
 Cinderbrand at 30e0aed; Riverwarden linen, Ridge wool, Homespun and Goat leather at a1dd410. Seen without cast shadow. All five pass on both bodies, with one shared fault to fix before painting.
