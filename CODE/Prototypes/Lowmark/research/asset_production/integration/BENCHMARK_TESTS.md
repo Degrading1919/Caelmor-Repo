@@ -3,6 +3,14 @@
 Experimental, 26 December 2026. Covers section 8 of `benchmarks/BRIEF.md`, the speed half of section 5 and the
 matched views of section 9. Nothing here touches the live game. Fitting limits are in `BENCHMARK_LIMITS.md`.
 
+## Iron, untextured, 037f75f (night of December 26)
+
+Passes the movement test on both bodies. Crossings: 211 man, 237 woman. Skin: 1 point at the man's head in 6 moves, none on the woman. Only the hip slabs change size, on both thighs in some moves.
+
+- Casting at 1.2 and 2.45 s: a large dark area of undersuit shows between breastplate and right shoulder. Same cause as Steel's armhole, larger here. Waits for Collin's answer on Steel.
+- Deep crouch (stress pose): the slabs leave the front of the thighs bare.
+- Not done: speed, mixed outfits, painted version.
+
 ## Final painted sets: movement, geometry and speed (night of December 26)
 
 All three sets as in da3c322 (Steel unchanged since fe01439, Echohewn since 579662b, the woman's Serpent since 1a2e9f6).
