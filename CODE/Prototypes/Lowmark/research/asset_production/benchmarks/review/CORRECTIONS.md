@@ -313,6 +313,26 @@ Both bodies, standing, paint only and 8 views in movement.
 
 **Man's torso shape (38e6f0f):** the opening in the back wraps is closed. Seen untextured and brightened in the bow at 0.4, 0.64, 0.8 and 0.9 s, and in idle, run and casting. It passes; the paint has to be carried over.
 
+**Man's torso paint (da3c322):** the pale slivers are gone in the bow at 0.4, 0.64 and 0.9 s, and the colors match 1a2e9f6. The texture thread found that they were the glossy underside of the upper wrap, so they were paint after all, not only the opening. **The Serpent set passes on both bodies.** The man's final game pictures are still to come.
+
+## Echohewn, final paint (579662b)
+
+Both bodies, standing in neutral and Landing light, paint only, and 12 views in movement. The game pictures are the texture thread's, man only. **The Echohewn set passes on both bodies.**
+
+![Echohewn, final paint](echohewn_final_paint.jpg)
+
+| Collin | Result |
+|---|---|
+| "Shift toward muted dusty violet and warm ivory" | Met. The hood and mantle are darker than the skirt; the ivory is warmer and yellower than the sheet's pinkish trim |
+| "Increase the lower robe's outward flare" | Met |
+| "Restore greater separation between outer and inner garment layers" | Met. The lower robe is a step darker than the sweep, with shade under its hem. The layers part in Greyharrow's shade too |
+| "Improve painted fabric folds and depth" | Met. Long folds follow the skirt to the hem and hold in walk, run and casting |
+| "Refine how the horn ornaments sit against the shoulders" | Met |
+
+In the game the man stands out well in all three lights, best of the three sets at Greyharrow.
+
+Small, no need to act: in casting at 1.2 s the two marks on the man's chest widen, because the mantle stretches there; the slivers on the ivory front at 1.6 s and the ragged hem in the run at 0.5 s are as noted for the shapes.
+
 # New families, untextured
 
 ## Iron, round 1 (1528067)
