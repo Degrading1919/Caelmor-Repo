@@ -378,3 +378,15 @@ Both bodies, untextured, standing and in 16 views in movement. **Six of the seve
 The wider bevels help: shoulders, forearms and skirt now read as heavy iron on both bodies.
 
 Small, no need to act: the belt hangers slide off the belt a little in walk and run. In casting, the woman's front hanger stands loose on the plate.
+
+## Iron, round 3 (037f75f)
+
+Both bodies, untextured, standing and in 8 views in movement. Only the chest changed. **Iron's shapes pass on both bodies.**
+
+![Iron, round 3](iron_3.jpg)
+
+The fold now sits at the widest line, and straight planes run from there to the belt. The barrel and the step at the waist are gone, and the three-quarter view is close to the sheet. It holds in walk, run, the two-handed swing, block and casting.
+
+Small, no need to act: the waist band's upper edge rises a little in front, over the chest plate.
+
+Painting waits, because Collin holds bulk textures until the benchmarks are judged in the game. The two differences from the sheet noted in round 1 (flat center plates, added back plate) stay open for Collin; the chest fold is now close to the sheet's.
