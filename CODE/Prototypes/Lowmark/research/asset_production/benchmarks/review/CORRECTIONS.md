@@ -1206,3 +1206,35 @@ To the question about the **hood**: distinct enough. From the side and behind th
 4. **Armhole while chopping.** Better than Tarnish serpent, but at 0.8 s an angular dark piece of cloth still stands out under the man's arm, and the woman's green cloth folds sharply.
 
 Small: the bright slivers in the crouch and the dark spot at 0.8 s of casting are acceptable as open remarks.
+
+## Tarnish serpent, round 3, and Ember-hardened hide, round 2 (973cd52)
+
+![Tarnish serpent and Ember-hardened hide](tarnish_3_ember_2.jpg)
+
+**Tarnish serpent passes on both bodies.** The brow trim runs evenly and the ridge covers the openings on the woman. To the question about the armhole: it is enough. The ragged pieces are gone; what is left is a few angular folds, dark on dark. One small dark nick remains beside the ridge on the man with the head bowed; please close it before painting.
+
+**Dawnmetal:** the crease at the crown is gone, on both bodies.
+
+**Ember-hardened hide: all four points are solved, and one fault is left.** The trousers sit close, the cape ends in a point and shows the back plates, the chest edges stand off the body, and chopping is clean.
+
+1. **Right hip from behind, standing.** Bright slivers of one hip plate cut through the next one, on both bodies, clearest on the woman. I had accepted this for the crouch only. Here it shows in the pose seen most, and on one side, so please move those plates apart.
+
+Small: the cape's outline has a sharp notch at the right shoulder from behind.
+
+## Slag beetle plate, round 1 (973cd52)
+
+Both bodies next to the sheet, untextured, standing and in 20 views in movement. **The right idea: swollen shells over black hide, and nothing else in the ranged class looks like it. The shells need to be larger, calmer and rounder. Five points.**
+
+![Slag beetle plate, round 1](slag_beetle_1.jpg)
+
+**What works:** the hood, the hip shells from the front, the forearm shells, the knees, the shins with their sweeping ridges, the wire, drawing the bow.
+
+To the question about the **hood's outline**: distinct. The three ridges and the wide straight lower edge set it apart from Tarnish, Ember and Fell stag, and it does not look like an insect's head.
+
+1. **Domes.** To the question: with the arms down and from the side, yes. From the front and in the open pose, no; there they are sloping leaves with a pointed lower corner. On the sheet they are the largest shapes of the set. Make them clearly bigger and evenly round, rising from under the neck cloth, with a round lower edge. The small shell beneath ends in several dark points that look torn; one plain rounded edge is enough.
+2. **Ridges on the chest.** To the question: yes, they turn into a chevron. Two V shapes of even thickness with blunt ends lie on the plate like a badge. Let them grow out of one center ridge, thin out along the way and run up to the edge of the shell, so that they look like part of it.
+3. **Wing cases.** This is the second strong view the brief promises, and it is not there yet. They are short, dented and uneven at the edge, and the ridges form a cross. Two long smooth shells from the neck cloth almost to the belt, a clean dark line between them, each with one or two long ridges running down.
+4. **Hips from behind.** The three round shells look like bare buttocks, above all in the run. Make the center shell longer and flatter with a ridge down the middle, and let the side shells overlap it further out.
+5. **Armhole in casting.** At 2.4 s the dark cloth on the man's chest breaks into sharp pieces, with a pale sliver between them. At 1.2 s the left dome pushes into the neck cloth on both bodies; test this again once the domes are larger.
+
+With about 20,630 triangles it lies just above the provisional 20,000. The wire and the ridges are the places to save.
