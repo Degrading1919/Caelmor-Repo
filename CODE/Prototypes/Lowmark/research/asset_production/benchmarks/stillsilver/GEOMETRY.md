@@ -1,6 +1,6 @@
 # Stillsilver: geometry
 
-27 December 2026. Fourth version, untextured, both bodies. New crest after review round 3; fourth review pending. Not in the game.
+27 December 2026. Fourth version, untextured, both bodies. New crest after review round 3. Passed the independent review. Not in the game.
 
 Brief: `../briefs/plate/05_STILLSILVER.md`. Build: `stillsilver.py`. Pictures: `stillsilver_geometry.jpg`.
 
@@ -36,6 +36,9 @@ New crest, hip leaves joined to the back sweeps, narrower knees with a gap on th
 
 ## Change after review round 3
 The crest is stretched along the head; before, it was a round ball from the side. Only the helmet changed.
+
+## Change after the movement check
+The hidden seat of the trousers (`seat` in `../tools/plate.py`) now moves with the plates over it, so it no longer shows through them from behind in the run and the crouch. Looked at on both bodies.
 
 ## Movement test
 `lab_suite.mjs test`, 45 movements and poses on each body, 90 results, repeated on the fourth version.

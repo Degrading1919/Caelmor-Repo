@@ -3834,7 +3834,7 @@
   "family": "steel",
   "tris": 5260,
   "budget": 9000,
-  "gpu_verts": 5131,
+  "gpu_verts": 5132,
   "zones": 3,
   "draw_calls": 1,
   "open_edges": 0,
@@ -3858,7 +3858,7 @@
   "set": "skirl_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 331964
+  "glb_bytes": 332020
  },
  "skirl_legs_male": {
   "id": "skirl_legs_male",
@@ -4494,7 +4494,7 @@
   "family": "steel",
   "tris": 5772,
   "budget": 9000,
-  "gpu_verts": 5258,
+  "gpu_verts": 5260,
   "zones": 2,
   "draw_calls": 1,
   "open_edges": 0,
@@ -4518,7 +4518,7 @@
   "set": "stillsilver_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 342172
+  "glb_bytes": 342284
  },
  "stillsilver_legs_male": {
   "id": "stillsilver_legs_male",
@@ -4527,7 +4527,7 @@
   "family": "steel",
   "tris": 5772,
   "budget": 9000,
-  "gpu_verts": 5256,
+  "gpu_verts": 5258,
   "zones": 2,
   "draw_calls": 1,
   "open_edges": 0,
@@ -4551,7 +4551,7 @@
   "set": "stillsilver_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 342352
+  "glb_bytes": 342464
  },
  "stillsilver_torso_female": {
   "id": "stillsilver_torso_female",

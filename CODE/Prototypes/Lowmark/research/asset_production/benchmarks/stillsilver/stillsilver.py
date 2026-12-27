@@ -5,7 +5,7 @@ from wear import Worn, shirt, trousers
 from plates import *
 from hide import shoe, cord
 from fur import local
-from plate import Hull, Sweep, Limb, crease, under, gore, plate, curve, line, soft, clamp, mix
+from plate import Hull, Sweep, Limb, crease, under, gore, plate, curve, line, soft, clamp, mix, seat
 from slab import normal, slim, nape
 SILVER = ('#4b545b', '#79838a', '#98a1a6', '#ced4d5'); INLAY = ('#364853', '#526974', '#6c838e', '#97abb3'); MAIL = ('#1d2126', '#2c3238', '#3d444b', '#5a626a'); BEAD = ('#0f4a48', '#1f7a72', '#3fa898', '#a9e4d6'); SOLE = ('#39424a', '#566069', '#6f7a83', '#8f9aa2')
 new = lambda b, n, slot: Worn(b, 'x', 'Stillsilver ' + n, slot, 'steel', 9000, metal=SILVER); Z = lambda b, m, f: (m, f)[b.k]; CH, WB, HP, TH, KN, HD = {'Spine2': 1}, {'Spine1': 1}, {'Hips': 1}, {'LeftUpLeg': 1}, {'LeftLeg': 1}, {'Head': 1}
@@ -126,7 +126,7 @@ def hip_hull(b):
 def legs(b):
     it = new(b, 'Sweeping Leg Armor', 'legs'); trousers(it, low=-.004, ramp=MAIL); H = hip_hull(b); f = (1., .97)[b.k]; bb = Z(b, 1.030, 1.074); up = Z(b, 0., .025); RT = {'RightUpLeg': 1}
     k = dict(role='wrap', ramp=MAIL, rim='', name='mail', edges='br', lip=.012, off=-.016); k['bind'] = lambda v: (lambda w: {'LeftUpLeg': w, 'RightUpLeg': 1 - w})(clamp(.5 + v.x / .16)); plate(it, H, -1.5, 27, bb - .02, Z(b, .690, .716), cols=(.06, .5), rows=(.2, .45, .72), **k)
-    k['bind'] = lambda v: (lambda w: {'LeftUpLeg' if v.x > 0 else 'RightUpLeg': w, 'Hips': 1 - w})(max(.02, .4 * clamp((bb - .07 - v.z) / .20))); plate(it, H, 181, 152, bb - .07, Z(b, .700, .726), cols=(.5,), rows=(.25, .5, .75), **{**k, 'off': lambda s, t: -.022 - .010 * t})
+    k['bind'] = lambda v: (lambda w: {'LeftUpLeg' if v.x > 0 else 'RightUpLeg': w, 'Hips': 1 - w})(max(.02, .85 * soft((bb - .03 - v.z) / .13))); plate(it, H, 181, 152, bb - .07, Z(b, .700, .726), cols=(.5,), rows=(.25, .5, .75), **{**k, 'off': lambda s, t: -.022 - .010 * t})
     # tapered inner panels, their points turned a little outward
     lp = Z(b, .630, .652); pn = lambda s: lp + .056 * (abs(s - .36) / .64) ** 1.9 + .008 * math.sin(math.tau * s)
     plate(it, H, curve((0, 9), (.45, 12), (1, 21)), curve((0, 44), (.45, 46), (1, 56)), bb - .03, pn, cols=(.14, .28, .42, .6, .8), rows=(.3, .55, .8), off=lambda s, t: -.003 - .026 * (1 - soft(t / .45)), bind=TH, name='panel', rim='lrb', edges='lrb', lip=.03, fill=('metal', dict(ramp=INLAY)), **R2)
@@ -157,7 +157,7 @@ def legs(b):
     knees(it, b, f)
     for p in it.parts:
         if p['name'] == 'trousers': p.setdefault('over', {}).update({i: HP for i, v in enumerate(p['v']) if v.y > .045 and v.z > Z(b, .86, .885)})
-    it.clear(A.covers(b, 'legs'), only=('trousers',)); under(it, 'trousers', H, Z(b, .80, .82), 1.2, lambda a, z: False, share=.82, wide=1.5); under(it, 'trousers', H, bb - .004, 1.2, lambda a, z: False, share=.76, wide=1.5, bind=HP); under(it, 'trousers', H, Z(b, .89, .93), bb - .004, lambda a, z: False, share=.72, wide=1.5, bind=HP); it.shin.tuck(it, 'trousers', .030, .60, .019); it.kneecap.tuck(it, 'trousers', -.09, .10, .020); return it
+    it.clear(A.covers(b, 'legs'), only=('trousers',)); under(it, 'trousers', H, Z(b, .80, .82), 1.2, lambda a, z: False, share=.82, wide=1.5); under(it, 'trousers', H, bb - .004, 1.2, lambda a, z: False, share=.76, wide=1.5, bind=HP); under(it, 'trousers', H, Z(b, .89, .93), bb - .004, lambda a, z: False, share=.72, wide=1.5, bind=HP); seat(it, H, Z(b, .770, .795), bb - .004, lambda v: low(v.x > 0)(v)); it.shin.tuck(it, 'trousers', .030, .60, .019); it.kneecap.tuck(it, 'trousers', -.09, .10, .020); return it
 
 def knees(it, b, f):
     J, hip, ank = b.J['LeftLeg'], b.J['LeftUpLeg'], b.J['LeftFoot']; up = (J - hip).normalized(); dn = (ank - J).normalized(); FR, O = (0, -1, 0), (1, 0, 0); hz = lambda z: J.z - z; hs = hz; L = (ank - J).length

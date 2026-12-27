@@ -154,6 +154,14 @@ def under(it, name, H, z0, z1, gone, share=.94, bind=None, wide=1.22, reach=None
             if gone(math.degrees(math.atan2(abs(v.x), -v.y)), v.z): dead.add(i)
         keep = [i for i, q in enumerate(p['f']) if not all(x in dead for x in q)]; p['tone'] = [p['tone'][i] for i in keep]; p['f'] = [p['f'][i] for i in keep]
 
+def seat(it, H, lo, hi, bind, share=.70, name='trousers', y0=.030):
+    """The hidden seat of the trousers moves as the plates over it do, and lies deeper at the sides, so it cannot break through them when a thigh is raised. bind(v): the plates' weights."""
+    for p in [p for p in it.parts if p['name'] == name]:
+        for i, v in enumerate(p['v']):
+            if not (lo < v.z < hi and v.y > y0): continue
+            q = H.q(v.z); e = (abs(v.x / H.w(v.z)) ** q + abs(v.y / H.b(v.z)) ** q) ** (1 / q); m = mix(1., share, soft((v.z - lo) / .05) * soft((abs(v.x) - .035) / .04)); s = min(1., m / e) if e > m else 1.
+            p['v'][i] = Vector((v.x * s, v.y * s, v.z)); p.setdefault('over', {})[i] = bind(v)
+
 def gore(it, b, H, bind, ramp, low, top=None, off=-.022, a=(18, 156), name='gore', role='wrap', cut='shirt', covered=None, wide=1.03, much=1., keep_front=0, sink=0, **k):
     """The closed side of the chest behind an armhole. The shirt there goes with the arm; this layer stays with the chest, so a raised arm never opens the armor. At rest it lies hidden just inside the shirt.
     covered(angle, height): where another layer hides the shirt as well, so it can go there too. wide: how far out from the hull the cut reaches. much: the share of a face's corners that must lie in the cut; below 1 also the faces between chest and sleeve go, which can bare skin. keep_front: the shirt in front of this angle stays, to cover the skin that swings forward with the arm. sink: how much deeper the upper front lies, so the shirt does not fall behind it when the arm swings forward."""

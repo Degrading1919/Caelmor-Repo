@@ -1,6 +1,6 @@
 # Skirl: geometry
 
-27 December 2026. Third version, untextured, both bodies. New torso after review round 2; third review pending. Not in the game.
+27 December 2026. Third version, untextured, both bodies. New torso after review round 2. Passed the independent review. Not in the game.
 
 Brief: `../briefs/plate/06_SKIRL.md`. Build: `skirl.py`. Pictures: `skirl_geometry.jpg`.
 
@@ -39,6 +39,9 @@ Taller, thicker crest with a tip; shoulder blades with a long base in the cap; t
 ## Changes after review round 2
 The free tips of the shoulder blades rise and lean back again. The three ribs start closer together and read as one fan.
 
+## Change after the movement check
+The hidden seat of the trousers (`seat` in `../tools/plate.py`) now moves with the plates over it, so it no longer shows through them from behind in the run and the crouch. Looked at on both bodies.
+
 ## Movement test
 `lab_suite.mjs test`, 45 movements and poses on each body, 90 results, repeated on the third version.
 - Skin in 6 results, 1 point each at the head, 2 to 3 mm.
@@ -48,6 +51,6 @@ Looked at on both bodies, with bare skin marked: standing, neck front and back, 
 
 ## Known faults
 - High step and kneel: the front cloth and the hip plate fold up over the raised thigh.
-- Casting at 1.2 to 1.4 s, on the man: the tip of the left shoulder blade passes close to the jaw and shows as a small point between helmet and collar.
+- Casting at 1.2 to 1.4 s, on both bodies: the tip of the left shoulder blade passes close to the jaw and shows as a small point between helmet and collar.
 - With the arms down, the elbow blade lies close to the hip plate.
 - Colors are placeholders.

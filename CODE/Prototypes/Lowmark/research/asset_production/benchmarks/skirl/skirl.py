@@ -5,7 +5,7 @@ from wear import Worn, shirt, trousers
 from plates import *
 from hide import shoe
 from fur import local
-from plate import Hull, Sweep, Limb, crease, under, gore, plate, curve, line, soft, clamp, mix
+from plate import Hull, Sweep, Limb, crease, under, gore, plate, curve, line, soft, clamp, mix, seat
 from slab import slim, nape
 STORM = ('#27323f', '#43546a', '#5f738c', '#9fb0c2'); HORN = ('#6d614e', '#a3967c', '#cdc1a5', '#ebe3cf'); CLOTH = ('#1b2533', '#2b3a50', '#3a4d69', '#5a708d'); MAIL = ('#16191e', '#23282f', '#333a43', '#4e5762'); DARK = ('#0a0d11', '#10151b', '#171e26', '#222b35'); SOLE = ('#26303d', '#3a4859', '#4d5e73', '#6d8097')
 new = lambda b, n, slot: Worn(b, 'x', 'Skirl ' + n, slot, 'steel', 9000, metal=STORM); Z = lambda b, m, f: (m, f)[b.k]; CH, WB, HP, TH, KN, HD = {'Spine2': 1}, {'Spine1': 1}, {'Hips': 1}, {'LeftUpLeg': 1}, {'LeftLeg': 1}, {'Head': 1}
@@ -143,7 +143,7 @@ def legs(b):
     knees(it, b, f)
     for p in it.parts:
         if p['name'] == 'trousers': p.setdefault('over', {}).update({i: HP for i, v in enumerate(p['v']) if v.y > .045 and v.z > Z(b, .86, .885)})
-    it.clear(A.covers(b, 'legs'), only=('trousers',)); under(it, 'trousers', H, Z(b, .80, .82), 1.2, lambda a, z: False, share=.82, wide=1.5); under(it, 'trousers', H, bb - .004, 1.2, lambda a, z: False, share=.76, wide=1.5, bind=HP); under(it, 'trousers', H, Z(b, .89, .93), bb - .004, lambda a, z: False, share=.72, wide=1.5, bind=HP); it.shin.tuck(it, 'trousers', .030, .60, .010); it.kneecap.tuck(it, 'trousers', -.09, .10, .014); return it
+    it.clear(A.covers(b, 'legs'), only=('trousers',)); under(it, 'trousers', H, Z(b, .80, .82), 1.2, lambda a, z: False, share=.82, wide=1.5); under(it, 'trousers', H, bb - .004, 1.2, lambda a, z: False, share=.76, wide=1.5, bind=HP); under(it, 'trousers', H, Z(b, .89, .93), bb - .004, lambda a, z: False, share=.72, wide=1.5, bind=HP); seat(it, H, Z(b, .770, .795), bb - .004, sk(.80, bb - .02)); it.shin.tuck(it, 'trousers', .030, .60, .010); it.kneecap.tuck(it, 'trousers', -.09, .10, .014); return it
 
 def knees(it, b, f):
     J, hip, ank = b.J['LeftLeg'], b.J['LeftUpLeg'], b.J['LeftFoot']; up = (J - hip).normalized(); dn = (ank - J).normalized(); FR, O = (0, -1, 0), (1, 0, 0); hz = lambda z: J.z - z; L = (ank - J).length
