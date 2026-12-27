@@ -153,3 +153,13 @@ Recipe: [echohewn.py](echohewn.py). Shapes: a7c9a7f, woman's legs 9adab45. Not a
 - Round 3: paint moved to the final weights (legs a77bf30, woman's torso c8546de), `verify.py` BAD 0 of 10. The woman's mantle slots sit about 2.5 cm higher, nearer the center and a little shorter than the man's, so her horn tips stay clear of them in the walk. The tail no longer breaks in the cast; a small notch in its cream edge remains, and on the woman a brown trouser spike shows at the hem at 0.96 s. Pictures: `../review/echohewn_r3_motion.jpg`.
 
 Pictures: `../review/echohewn_r2_{male,female,motion}.jpg`.
+
+## Collin's corrections of 27 December (color samples, not final)
+
+Collin's review replaces the material standard's color values for these three sets. Pictures: `../review/correction1_*.jpg`. In the Serpent and Echohewn pictures each body shows front, back, the Landing's light and paint only, with two close views below.
+
+- **Serpent:** darker, grayer hide with a painted soft highlight per panel and lower roughness (.62 to .46). Olive abdominal panel, warm trim, green-black cloth and brown gloves, so scales, leather and cloth differ in the paint alone.
+- **Echohewn:** dusty violet and warm ivory. Skirt folds are placed one by one from the belt, with gathers above it.
+- **Steel:** the guild stamp is the same chevron in a diamond, now 4.7 cm tall, blackened, and laid on the plate's own surface inside one texture island so no seam cuts it. The metal color is unchanged. The sample was painted on a torso that was still being modeled, so the files in `out/` still hold the approved version.
+
+The final paint waits for the corrected models: shapes that change need a new unwrap.

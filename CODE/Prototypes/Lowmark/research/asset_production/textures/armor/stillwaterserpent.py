@@ -2,7 +2,7 @@
 Pale belly skin belongs only on the edges the modeler colored pale; the vertex colors say where."""
 from paint_armor import *
 from steel import glove, soft
-SIZE = dict(legs=1024, torso=1024, hands=512, feet=512, head=512); TARGET = ('main hide', '#2c5f60')
+SIZE = dict(legs=1024, torso=1024, hands=512, feet=512, head=512); TARGET = ('main hide', '#2c484b')
 HIDE_IDS = dict(head=[0], feet=[8, 9, 10, 11, 12, 13], hands=[2, 3, 4, 5, 6, 7, 8, 9, 18, 19], legs=[*range(9, 21)], torso=[3, *range(9, 27)])
 HEAD = {'hood': [('dusk', .6, 50, (.45, .90)), ('dusk', .5, 60, (-.55, .85))]}
 FEET = {
@@ -53,7 +53,7 @@ def panel(s, i, line, streak=.5, base=0., tip=None, lean=.25, grow=1., scale=Non
     if tip is None and not on.any(): a = np.array([0, 0, -1.], F)
     n = n / max(np.linalg.norm(n), 1e-6); a = a - n * (a @ n) * (np.linalg.norm(p.N.mean(0)) > .5); a /= np.linalg.norm(a); c = np.cross(n, a); c /= max(np.linalg.norm(c), 1e-6); q = p.P - c0; t = q @ a; lo, hi = np.percentile(t, (1, 99)); L = hi - lo; t = (t - lo) / L; x = q @ c; x = x - np.median(x); b = x / np.percentile(np.abs(x), 98); p.t = t.clip(0, 1)
     D = near(p.P, p.P[on], 20) if on.any() else np.full(len(p.i), 1., F); st = gauss(b + .22 - lean * (t - .5), .20) * step(.12, .40, t) * step(.95, .62, t) * step(.004, .014, D); fc, show = scale(p, t * L, x, D) if scale else (None, 0.)
-    v, pal, r, m = serpent(p, fc, show, base=base, grad=-.27, streak=1.6 * streak * st, lift=1.4, seed=i); v = v - .055 * b.clip(-1.2, 1.2) ** 2 - .09 * gauss(D - .003, .004); f = grow * step(.1, .4, t)
+    v, pal, r, m = serpent(p, fc, show, base=base, grad=-.27, streak=1.5 * streak * st, lift=1.4, seed=i); core = gauss(b + .24 - lean * (t - .5), .055) * step(.22, .45, t) * step(.86, .66, t) * step(.006, .016, D); v = v + .24 * min(streak + .15, .8) * core; r = r - .06 * core; v = v - .055 * b.clip(-1.2, 1.2) ** 2 - .09 * gauss(D - .003, .004); f = grow * step(.1, .4, t)
     for d in (.014, .028): v = v - .035 * f * gauss(D - d, .0032) + .025 * f * gauss(D - d - .005, .003)
     e = belly(p, x, -.03); return p, [(None, (v, pal, r, m), []), (soft_, (np.full(len(v), .83, F) + .06 * p.N[:, 2] - shade(p, .30, .18), SERPENT, np.full(len(v), .60, F), np.zeros(len(v), F)), []), (pale, e, [])]
 def sash(s, i, face, pale=False, streak=.6, scales_=False, base=0.):
@@ -61,9 +61,9 @@ def sash(s, i, face, pale=False, streak=.6, scales_=False, base=0.):
     Q = Line(s.P, np.array([0, 0, -1.])); Q.m = np.array([0, 0, 0]); p = Plate(s, [i], Q, face, 'round'); soft(p, .62); back = .62 + .32 * step(-.07, -.01, p.P[:, 1]); p.ao, p.al = np.maximum(p.ao, back), np.maximum(p.al, back)      # the mantle's baked shadow on side and back would show as a swirl once the mantle lifts
     z = p.P[:, 2]; w = z + .65 * p.u; lo, hi = np.percentile(w, (2, 98)); k = (w - lo) / (hi - lo); al = (p.u - .65 * z) / 1.19; a0, a1 = np.percentile(al, (2, 98)); g = (al - a0) / (a1 - a0); bend = .05 * np.sin(g * 5 + i) + .03 * noise(P3(al / .08, al * 0, i), 5)
     if pale:
-        v = .425 + .10 * p.N[:, 2] + .05 * noise(p.P / .09, 62) + .02 * noise(p.P / .02, 63) - shade(p, .36, .24)
+        v = .47 + .10 * p.N[:, 2] + .05 * noise(p.P / .09, 62) + .02 * noise(p.P / .02, 63) - shade(p, .36, .24)
         for at, amt in ((.24, .8), (.50, 1.), (.76, .8)): x = (k - at - bend) * (hi - lo) / 1.19; fade = step(.0, .25, g) * step(1., .7, g + .15 * np.sin(at * 40)); v = v + amt * fade * (.055 * gauss(x - .006, .006) - .105 * gauss(x + .003, .0055))
-        return p, [(None, (v, BELLY, np.full(len(v), .64, F), np.zeros(len(v), F)), [])]
+        return p, [(None, (v, BELLY, np.full(len(v), .70, F), np.zeros(len(v), F)), [])]
     st = gauss(k - .58 - bend, .10) * step(.12, .4, g) * step(.92, .6, g); fc, show = (rows(al - a0, (w - lo) / 1.19, .030, .15, .2), step(.42, .22, k + .06 * noise(p.P / .05, 57)) * step(.04, .12, k) * step(.05, .2, g) * step(.98, .8, g)) if scales_ else (None, 0.)
     return p, [(None, serpent(p, fc, show, base=base, grad=.14, streak=streak * st, seed=i), [])]
 def strap(s, ids_line, i, side=False):

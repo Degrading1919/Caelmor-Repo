@@ -105,8 +105,11 @@ def collar(s, p):
     az = lambda P: np.arctan2(P[:, 0], -P[:, 1] + .02); B = np.linspace(-np.pi, np.pi, 73); mid = (B[1:] + B[:-1]) / 2; q = s.P[s.C == 17]; n = np.digitize(az(q), B) - 1; ok = np.array([(n == j).sum() > 20 for j in range(72)]); low = np.array([np.percentile(q[n == j, 2], 1) if ok[j] else np.nan for j in range(72)])
     e = np.interp(az(p.P), mid[ok], low[ok], period=2 * np.pi) - p.P[:, 2]; near = step(.045, .025, e); p.ao = p.ao + near * (p.ao.clip(.92) - p.ao); p.al = p.al + near * (p.al.clip(.92) - p.al); p.dc = np.where(e < .03, 1., p.dc); return .15 * step(.013, .0, e)
 def chevron(p, c, x, z):
-    """The house mark: a slim chevron in an upright diamond, 3 cm tall, dark and quiet, worn at one corner."""
-    v, pal, r, m = c; a, b = (p.P[:, 0] - x) / .0105, (p.P[:, 2] - z) / .015; d = (np.abs(a) + np.abs(b) - 1) * .0086; f = np.abs(b - .12 + .75 * np.abs(a)) * .011; k = np.maximum(step(.0018, .0006, np.abs(d)), step(.0019, .0007, f) * (d < -.0015)) * (p.P[:, 1] < 0) * step(-1.1, .1, noise(p.P / .006, 61)); return v - .17 * k, pal, r + .14 * k, m
+    """The guild stamp: a chevron in an upright diamond, 4.6 cm tall, stamped into the plate and blackened, so it is seen at a glance. A thin lit lip below each line; a little worn. It is no letter."""
+    v, pal, r, m = c; fr = p.P[:, 1] < 0; e = np.hypot(p.P[:, 0] - x, p.P[:, 2] - z) + 9. * ~fr; near_ = e < .02; o = p.P[np.argmin(e)]; n = p.N[near_].mean(0); n /= np.linalg.norm(n); up = np.array([0, 0, 1.]) - n * n[2]; up /= np.linalg.norm(up); si = np.cross(up, n); X, Y = (p.P - o) @ si, (p.P - o) @ up      # laid on the plate itself, so it stands upright when you face the plate
+    def mark(z0):
+        a, b = X / .0185, (Y - z0) / .0235; d = (np.abs(a) + np.abs(b) - 1) * .0139; f = np.abs(b - .22 + .95 * np.abs(a)) * .0155; return np.maximum(step(.0024, .0012, np.abs(d)), step(.0027, .0014, f) * (d < -.0030))
+    on = fr * (.86 + .14 * step(-.6, .4, noise(p.P / .007, 61))); k = mark(0.) * on; lip = mark(-.0016) * on * (1 - k); return v - .44 * k + .10 * lip, pal, r + .22 * k, m - .35 * k
 def soft(p, lo=.55):
     """Where two plates graze each other the baked shadow breaks into ticks: keep it soft."""
     p.ao, p.al = p.ao.clip(lo), p.al.clip(lo)
@@ -166,7 +169,7 @@ def plates(s):
         for i, n, f, o in ((1, 'belly', F_, dict(rim=.5, ridge=.9, grad=.10)), (4, 'loin', B_, dict(rim=.5, ridge=.9, grad=.10)), (3, 'chest', F_, dict(rim=1.15, ridge=1., grad=.18, base=.01)), (6, 'back', B_, dict(rim=1.15, ridge=1., grad=.18, base=.01))):
             p = Plate(s, [i], BODY, f, n, True); dark = collar(s, p) if i in (3, 6) else 0.; c = steel(p, **o); c = (c[0] - dark, *c[1:])
             if i in (3, 6): c = (c[0] + .10 * gauss(p.d, .0030) * step(.55, .8, np.abs(p.b)) * step(.75, .55, p.t), *c[1:])      # worn light edge round the arm openings
-            if i == 3: c = chevron(p, c, .080 if s.body == 'male' else .070, 1.375 if s.body == 'male' else 1.325)
+            if i == 3: c = chevron(p, c, .098 if s.body == 'male' else .100, 1.343 if s.body == 'male' else 1.335)      # inside one texture island, so no seam cuts it
             yield p, [(None, c, A[n])]
         for i, n, f in ((2, 'band_f', F_), (5, 'band_b', B_)): 
             p = Plate(s, [i], BODY, f, n)

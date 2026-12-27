@@ -40,9 +40,9 @@ def leather(p, stops=BELT, stitch=True, sheen=.50, edge=1.):
     return v - shade(p), stops, r, np.zeros(len(v), F)
 
 
-# ---- Stillwater Serpent: hide, belly, reed. Colors are the approved standard's: #2c5f60 main, #1e4346 second, #b9c9a8 belly, #0d2225 shadow, #7db0aa highlight.
-SERPENT = ('#0d2225', '#1e4346', '#2c5f60', '#52898a', '#8fc0b9'); BELLY = ('#2f3b30', '#74866a', '#b2c2a1', '#d3dfc6', '#eef4e4'); REED = ('#231a10', '#544127', '#877044', '#bba677', '#e6d8b0'); BOOT = ('#0a0e0f', '#192021', '#2b3535', '#56625f', '#939f9a'); LINING = ('#06080a', '#0e1316', '#1a2327', '#34424a', '#5a6a70')
-CHARCOAL = ('#0a0c0c', '#171a1a', '#282c2b', '#4a504e', '#7d8481'); GLOVE = ('#0c0c0c', '#1a1918', '#302d2a', '#575149', '#8d857a'); BROWN = ('#150d09', '#2c1b12', '#4a3021', '#7b5940', '#b08f70'); GLASS = ('#12302f', '#2f6a63', '#6fae9f', '#b4dccb', '#f0fbf4')
+# ---- Stillwater Serpent: hide, belly, reed. Colors follow Collin's review of 27 December 2026: darker and grayer than the standard's #2c5f60, close to the concept sheet, with an olive belly panel (BELLY) and warm horn-colored edges (TRIM).
+SERPENT = ('#0b1516', '#1a2c2e', '#2c484b', '#567375', '#a3b9b3'); BELLY = ('#23271d', '#545a43', '#858b6f', '#abb090', '#d2d5bb'); TRIM = ('#2b2318', '#66593f', '#9f9072', '#c6b896', '#e8dfc6'); REED = ('#1f170e', '#453521', '#6f5a3b', '#a08c64', '#cfc09a'); BOOT = ('#0d100e', '#1f2622', '#384039', '#5f685d', '#9a9f8f'); LINING = ('#06080a', '#0e1316', '#1a2327', '#34424a', '#5a6a70')
+CHARCOAL = ('#0a0b08', '#171912', '#282b23', '#484b3f', '#787b6d'); GLOVE = ('#120b08', '#251811', '#3e2b20', '#614736', '#94775f'); BROWN = ('#130d08', '#291b10', '#443021', '#73593f', '#a68c6d'); GLASS = ('#12302f', '#2f6a63', '#6fae9f', '#b4dccb', '#f0fbf4')
 def rows(f, c, size, grade=0., reach=.2, wander=.10):
     """Turn metres along the flow (f) and across it (c) into scale units, so that scales get smaller along the flow. grade: how much smaller they are after `reach` metres."""
     k = grade / reach; g = (1 - k * np.clip(f, -reach, reach * 1.6)).clip(.35, 1.6); F_ = np.where(k > 0, -np.log(g) / max(k, 1e-6), f) / size; C_ = c / (size * g); q = P3(F_ * .35, C_ * .35, 3.3)
@@ -63,16 +63,16 @@ def scales(fc, seed=0, turns=None):
 
 def serpent(p, fc=None, show=0., base=0., grad=.17, streak=None, lift=1., seed=0, turns=None):
     """Serpent hide: a quiet teal form first. Scales only where show (0..1) asks for them, in rows given by fc = rows(...). streak: 0..1 mask of one long soft highlight, painted rather than shiny. Hide, so no metal and no center ridge."""
-    big = noise(p.P / .10, 3) + .4 * noise(p.P / .04, 4); v = .52 + base + grad * (.45 - p.t) + .13 * p.N[:, 2] + .030 * big; r = .62 + .04 * big + .12 * (1 - p.al)
+    big = noise(p.P / .10, 3) + .4 * noise(p.P / .04, 4); v = .52 + base + grad * (.45 - p.t) + .13 * p.N[:, 2] + .030 * big; r = .46 + .04 * big + .16 * (1 - p.al)
     if fc is not None: lip, cast, own, along = scales(fc, seed, turns); k = lift * show; v += k * (.085 * lip - .130 * cast + .040 * own + .060 * (along - .5)); r += k * (.08 * cast - .04 * lip)
-    if streak is not None: v += .25 * streak; r -= .03 * streak
-    return v - shade(p, .42, .28), SERPENT, r.clip(.55, .9), np.zeros(len(v), F)
+    if streak is not None: v += .25 * streak; r -= .05 * streak
+    return v - shade(p, .42, .28), SERPENT, r.clip(.40, .9), np.zeros(len(v), F)
 
 
-def belly(p, along, base=0., seg=.017):
+def belly(p, along, base=0., seg=.017, pal=None):
     """Belly skin on a rolled edge: pale and matte, crossed by soft uneven folds like the plates under a snake. along: metres along the edge."""
     a = along / seg + .8 * noise(P3(along / .05, along * 0, p.k), 61); f = np.abs(a - np.floor(a) - .5) * 2; v = .56 + base + .15 * p.N[:, 2] - .10 * step(.80, 1., f) + .05 * noise(P3(along / .045, along * 0, p.k), 62) + .02 * p.brush(.006, .006, 9)
-    return v - shade(p, .34, .22), BELLY, .58 + .12 * step(.8, 1., f), np.zeros(len(v), F)
+    return v - shade(p, .34, .22), pal or TRIM, .58 + .12 * step(.8, 1., f), np.zeros(len(v), F)
 
 
 def reed(p, along, across, half, strand=.0105):

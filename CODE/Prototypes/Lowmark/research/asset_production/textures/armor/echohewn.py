@@ -1,12 +1,12 @@
-"""Echohewn Mantle, painted by plan. Colors are the approved standard's: #9788b0 robe, #6b5e85 mantle and apron, #e6dcc2 cream and horn, #302a42 shadow, #cfc5df highlight.
+"""Echohewn Mantle, painted by plan. Colors follow Collin's review of 27 December 2026: dusty violet and warm ivory, between the standard's #9788b0 / #e6dcc2 and the concept sheet's plum.
 Two cloths carry the design. The stiff one (mantle, collar, apron, hood, sleeve flap) has flat tone, a stitched line inside its border and the slots and flutes. The light one (robe, sleeves, tails) has soft folds and long pale streaks.
 Slots and flutes are plain woven marks: a pair of short slots, three thin lines. Never notes, letters or relic plates."""
 from paint_armor import *
 from steel import soft
 from stillwaterserpent import near, curve, folds, JOINT, ARM
-SIZE = dict(head=512, torso=1024, hands=512, legs=1024, feet=512); TARGET = ('robe', '#9788b0'); STEEL_IDS = dict(head=[0], torso=[1, 15, 16], hands=[0], legs=[0], feet=[0])
-ROBE = ('#302a42', '#665a80', '#9788b0', '#b6aaca', '#cfc5df'); STIFF = ('#1e1929', '#463c5c', '#6b5e85', '#8d80a6', '#bcb1cf'); INSIDE = ('#15111d', '#2b2439', '#4a4060', '#6b5e85', '#8d80a6')
-CREAM = ('#7a6a50', '#b8a988', '#e6dcc2', '#f1e9d6', '#fbf7ec'); HORN = ('#3a2a1b', '#8a6f4b', '#d6c6a0', '#ede2c6', '#fbf6e6'); STRAP = ('#150d09', '#2c1b12', '#4a3021', '#7b5940', '#b08f70')
+SIZE = dict(head=512, torso=1024, hands=512, legs=1024, feet=512); TARGET = ('robe', '#877189'); STEEL_IDS = dict(head=[0], torso=[1, 15, 16], hands=[0], legs=[0], feet=[0])
+ROBE = ('#2b222f', '#5c4c60', '#877189', '#a893aa', '#cbbcca'); STIFF = ('#1b141e', '#3d2f41', '#5f4c63', '#806c84', '#b09fb2'); INSIDE = ('#130e15', '#281e2b', '#433548', '#5f4d65', '#806d86')
+CREAM = ('#6a5846', '#a7917c', '#d6c1ad', '#e8d8c7', '#f6ede2'); HORN = ('#3a2a1b', '#8a6f4b', '#d6c6a0', '#ede2c6', '#fbf6e6'); STRAP = ('#150d09', '#2c1b12', '#4a3021', '#7b5940', '#b08f70')
 full = lambda p, x: np.full(len(p.i), x, F)
 def grain(p, k=1.): return k * (.012 * p.brush(.0022, .0022, 9) + .010 * p.brush(.0016, .012, 4))
 def streaks(p, x, along, seed, wide=.013, long=.30):
@@ -36,11 +36,24 @@ def woven(c, on, d=None):
     v, pal, r, m = c; return v if d is None else v - .16 * gauss(d - .0014, .0014)
 def marks(p, on): v = .56 + .08 * p.N[:, 2] + .03 * noise(p.P / .004, 81) - shade(p, .2, .12); return on, (v, CREAM, full(p, .80), full(p, 0)), []
 
-BOOT = ('#1c110b', '#46301f', '#765339', '#9a7453', '#c39f79'); TROUSER = ('#1a110c', '#3a281c', '#5e4431', '#7d5f47', '#a08366'); LINING = ('#5a4d38', '#a19273', '#d2c6a9', '#e6dcc2', '#f3ecdb')
+BOOT = ('#1c110b', '#46301f', '#765339', '#9a7453', '#c39f79'); TROUSER = ('#1a110c', '#3a281c', '#5e4431', '#7d5f47', '#a08366'); LINING = ('#50402f', '#93795f', '#c3aa8e', '#d8c4aa', '#eee1cd')
 def hang(p, C, top, fade, amt=1., seed=0):
     """Folds of a hanging skirt: born at the belt, uneven, wider as they fall, gone where the cloth hangs free. Follows the flare, so nothing runs straight down like a column."""
     a = np.arctan2(p.P[:, 0] - C[0], -(p.P[:, 1] - C[1])); z = p.P[:, 2]; x = a * .19 + .006 * noise(P3(a / .5, z / .22, seed), 86); f = noise(P3(x / .026, z / .60, seed), 87); g = step(fade, top, z) ** 1.3; long = noise(P3(x / .060, z / .9, seed + 7), 88)
-    return a, amt * (.23 * f * g + .12 * long + .08 * step(.35, .8, f) * g)
+    return a, amt * (.30 * f * g + .20 * long + .10 * step(.35, .8, f) * g - .12 * step(.45, .9, -f) * step(.0, .35, g))
+def drape(p, C, top, amt=1., seed=0):
+    """The skirt's folds, each placed on its own: they leave the belt narrow and dark, open as they fall, bend a little, and end at different heights. Lit ridge on one side, soft valley beside it. Uneven spacing, so they never read as a fluted column."""
+    g = np.random.default_rng(40 + seed); a = np.arctan2(p.P[:, 0] - C[0], -(p.P[:, 1] - C[1])); z = p.P[:, 2]; R = np.hypot(p.P[:, 0] - C[0], p.P[:, 1] - C[1]); v = np.zeros(len(a), F); at = -np.pi + g.uniform(0, .2); n = 0
+    while at < np.pi:
+        L = (.85, .34, .60, .24, .72)[n % 5] * g.uniform(.85, 1.1); fall = (top - z) / L; w = (.006 + .022 * fall.clip(0, 1) ** .8) * g.uniform(.85, 1.15); x = np.angle(np.exp(1j * (a - at - .05 * g.uniform(-1, 1) * fall))) * R - .010 * np.sin(fall * 3.2 + n) * fall; k = 1.25 * amt * step(1., .62, fall) * step(-.02, .03, fall) * (1 - .35 * fall.clip(0, 1)) * (.9 + .25 * noise(p.P / .09, 200 + n))
+        v = v + k * (.15 * gauss(x + 1.5 * w, w) - .21 * gauss(x, .75 * w) - .05 * gauss(x - 1.6 * w, 1.3 * w)); at += g.choice([.20, .30, .42, .26]) * g.uniform(.85, 1.15); n += 1
+    return v
+def body(p, z, lo, k):
+    """Robe body: gathers the belt pulls up into the cloth, short and long, gone by mid chest."""
+    v = np.zeros(len(z), F); R = np.hypot(p.P[:, 0], p.P[:, 1] - .02); a = np.arctan2(p.P[:, 0], -(p.P[:, 1] - .02))
+    for n, (at, L, amt) in enumerate(((.62, .15, 1.), (.95, .09, .8), (1.32, .19, 1.1), (1.75, .11, .8), (2.15, .17, 1.), (2.52, .08, .7), (2.86, .20, .9))):
+        for sx in (1, -1): t = (z - lo) / (L * k * (1 + .12 * sx * np.sin(n * 2.1))); x = np.angle(np.exp(1j * (a - sx * at + .07 * sx * t * np.cos(n)))) * R; w = .0055 + .010 * t.clip(0, 1); g = amt * step(1., .35, t); v = v + g * (.13 * gauss(x + 1.5 * w, w) - .19 * gauss(x, .75 * w))
+    return v
 def boot(p, base=0., stitch=True):
     """Soft, oiled hide: matte, rubbed pale where it creases and scuffed near the ground."""
     v, pal, r, m = leather(p, BOOT, stitch, .66, .8); z = p.P[:, 2]; return v + base + .05 * noise(p.P / .035, 89) - .10 * step(.035, .0, z) + .07 * step(.3, .9, noise(p.P / .018, 90)) * step(.07, .02, z), pal, r, m
@@ -66,7 +79,7 @@ def plates(s):
     elif s.slot == 'torso':
         J = JOINT[s.body]; k = 1. if man else .86; x, y, z = s.P.T
         p = whole(0); v, pal, r, m = light(p, p.u, p.v, 0, -.03); yield p, [(None, (v, pal, r, m), []), (pale[p.i], cream(p), [])]
-        p = whole(1); x, y, z = p.P.T; v, pal, r, m = light(p, p.u, p.v, 1); lo, hi = z.min(), z.max(); t = (z - lo) / (hi - lo); v = v + .10 * noise(P3(p.u / .020, z / .22, 5), 83) * step(.42, .02, t)      # gathers that start at the belt
+        p = whole(1); x, y, z = p.P.T; v, pal, r, m = light(p, p.u, p.v, 1); lo, hi = z.min(), z.max(); t = (z - lo) / (hi - lo); v = v + body(p, z, lo, k) + .07 * noise(P3((p.u + .35 * z) / .07, z / .25, 6), 97)      # gathers that start at the belt
         for a, b in ((.100, .068),): sx = np.abs(x) - k * (b + (a - b) * t); v = v + (-.13 * gauss(sx, .0016) + .06 * gauss(sx - .004, .002)) * step(-.05, .0, -np.abs(p.N[:, 0]) + .95)
         yield p, [(None, (v, pal, r, m), []), (pale[p.i], cream(p), [])]
         p = whole(2, lo=.86); x, y, z = p.P.T; lo, hi = z.min(), z.max(); t = (z - lo) / (hi - lo); v = .52 + .08 * p.N[:, 2] + .03 * noise(p.P / .05, 75) + grain(p, .7) - shade(p, .30, .18); pal, r, m = CREAM, full(p, .82), full(p, 0); v = v - .20 * gauss(x, .0016) + .05 * gauss(np.abs(x) - .0048, .0024)      # the closing line
@@ -91,7 +104,7 @@ def plates(s):
             p = whole(i, lo=.7); yield p, [(None, horn(p, full(p, .75)), [])]
         for sx, sl, cu, fl in ((1, 15, 17, 19), (-1, 16, 18, 20)):
             flip = np.array([sx, 1, 1.]); A, B, C = (np.array(J[n]) * flip for n in ('shoulder', 'elbow', 'wrist')); a2 = (C - B) / np.linalg.norm(C - B); a1 = (B - A) / np.linalg.norm(B - A)
-            p = whole(sl, limb(s.P[s.C == sl])); v, pal, r, m = light(p, p.u, p.v, 8 + sl); h = near(p.P, s.P[s.C == cu], 12); th = p.u / p.R; v = v + folds(p, s.body, 'shoulder', 'elbow', 'wrist', (0, -1, 0), ARM, sx) * .8
+            p = whole(sl, limb(s.P[s.C == sl])); v, pal, r, m = light(p, p.u, p.v, 8 + sl); h = near(p.P, s.P[s.C == cu], 12); th = p.u / p.R; v = v + folds(p, s.body, 'shoulder', 'elbow', 'wrist', (0, -1, 0), ARM, sx) * 1.15
             v = v + .15 * noise(P3(np.cos(th) * 3.2, np.sin(th) * 3.2, sl), 85) * step(.075, .010, h) - .10 * gauss(h, .006); yield p, [(None, (v, pal, r, m), []), (pale[p.i], cream(p), [])]      # gathered into the cuff
             p = whole(cu, limb(s.P[s.C == cu]), .62); v, pal, r, m = cream(p); v = v - .09 * gauss(np.abs(p.t - .5) - .36, .05); yield p, [(None, (v, pal, r, m), [])]
             p = whole(fl, lo=.78); D = band(p); q = p.P - A; along = q @ a1; no = p.N[~pale[p.i]]; o = np.array([sx * .75, .15, .3]); o -= a1 * (o @ a1); o /= np.linalg.norm(o); c = np.cross(o, a1); side = q @ c; out = (p.N @ o) > -.1; lo_, hi_ = np.percentile(along, (1, 99)); mid = np.median(side[out])
@@ -108,11 +121,11 @@ def plates(s):
         for xc, hh in ((-.0215, .150), (0, .215), (.0215, .150)): q = flute(x - xc * k, z - zc, hh * k, .0068); ln = np.maximum(ln, q * fr_ * ~on); vv = vv - .11 * gauss(np.abs(x - xc * k) - .0050, .0020) * (np.abs(z - zc) < hh * k / 2.1)
         yield p, [(None, (v, pal, r, m), []), (apron, (vv, c[1], c[2], c[3]), []), marks(p, ln * apron), (apron & on, cream(p, .03), [])]
         for i in (2, 3, 4):
-            p = whole(i, lo=.78); a, h = hang(p, C, top, top - .5, .8, i); v, pal, r, m = light(p, a * .19, p.P[:, 2], i, -.05); x = p.P[:, 0]; lay = [(None, (v + h, pal, r, m), [])]
+            p = whole(i, lo=.78); a, h = hang(p, C, top, top - .5, .35, i); h = h + drape(p, C, top, .95, i); v, pal, r, m = light(p, a * .19, p.P[:, 2], i, -.05); x = p.P[:, 0]; lay = [(None, (v + h, pal, r, m), [])]
             if i == 4: l_ = step(.0036, .0024, np.abs(x)); lay = [(None, (v + h - .13 * gauss(np.abs(x) - .0050, .0022), pal, r, m), []), marks(p, l_)]
             yield p, lay
         for i in range(5, 11):
-            p = whole(i, lo=.84); up = .84 + .14 * step(top - .26, top - .12, p.P[:, 2]); p.ao, p.al = np.maximum(p.ao, up), np.maximum(p.al, up); on = pale[p.i]; inn = rad(p) < -.25; D = near(p.P, s.P[(s.C == i) & pale & (((s.P[:, 0] - C[0]) * s.N[:, 0] + (s.P[:, 1] - C[1]) * s.N[:, 1]) > 0)], 10); a, h = hang(p, C, top, top - (.55 if i < 7 else .40 if i < 9 else .16), {5: 1., 6: 1., 7: .8, 8: .8, 9: .5, 10: .5}[i], i)
+            p = whole(i, lo=.84); up = .84 + .14 * step(top - .26, top - .12, p.P[:, 2]); p.ao, p.al = np.maximum(p.ao, up), np.maximum(p.al, up); on = pale[p.i]; inn = rad(p) < -.25; D = near(p.P, s.P[(s.C == i) & pale & (((s.P[:, 0] - C[0]) * s.N[:, 0] + (s.P[:, 1] - C[1]) * s.N[:, 1]) > 0)], 10); a, h = hang(p, C, top, top - (.55 if i < 7 else .40 if i < 9 else .16), {5: .4, 6: .4, 7: .35, 8: .35, 9: .3, 10: .3}[i], i); h = h + drape(p, C, top, 1. if i < 9 else .6, 20 + (i + 1) // 2)
             v, pal, r, m = light(p, a * .19, p.P[:, 2], i, {5: 0, 6: 0, 7: .02, 8: .02, 9: .0, 10: .0}[i]); v = v + h - .12 * gauss(D - .001, .0035) - .05 * gauss(D - .004, .010); lv = cream(p, -.05, .3); q = (lv[0] + h * .6 + .05 * streaks(p, a * .19, p.P[:, 2], i + 9), LINING, lv[2], lv[3])
             yield p, [(None, (v, pal, r, m), []), (on & ~inn, cream(p), []), (on & inn, q, []), (~on & inn, (v - .12, INSIDE, r, m), [])]
         for i in (11, 12):
