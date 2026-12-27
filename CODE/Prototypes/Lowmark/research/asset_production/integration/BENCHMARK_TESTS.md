@@ -3,6 +3,16 @@
 Experimental, 26 December 2026. Covers section 8 of `benchmarks/BRIEF.md`, the speed half of section 5 and the
 matched views of section 9. Nothing here touches the live game. Fitting limits are in `BENCHMARK_LIMITS.md`.
 
+## Goat leather and Homespun, untextured, 39e889f (December 27)
+
+**Goat leather passes** on both bodies. Crossings: 343 man, 376 woman, most where the hood meets the fleece collar; they look like two soft rolls pressed together. Skin: 1 to 2 points in 6 and 5 moves. Nothing stretches.
+Known: tiny pale slivers beside the cheeks inside the hood; ragged bits at the side of the chest while chopping at .9 s.
+
+**Homespun, third test: held.** The under-robe wedge in the walk is gone (eight moments viewed without shadow). New, on both bodies: the boot shafts stand in front of the hem in the walk (.2 to .3 s and .8 s), and boot and
+trouser come through the lower front of the skirt in the run (.2 s, smaller at .5 s). Crossings: 255 man, 277 woman. Skin at most 8 points at the hands. Two small parts, by the modeler's account the rope ends, change size, .44 to 1.78.
+
+Not done for either: speed, mixed outfits, painted version.
+
 ## Copper and Homespun, untextured, 07e34af (December 27)
 
 **Copper passes** on both bodies. Crossings: 295 man, 303 woman. Skin: 1 to 4 points at the man's head, none on the woman. The four thigh plates shrink to .76 at most.
