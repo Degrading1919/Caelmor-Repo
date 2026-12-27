@@ -136,6 +136,11 @@ def between(p, c):
     v, pal, r, m = c; y0, y1 = p.P[:, 1].min(), p.P[:, 1].max(); f = (p.P[:, 1] - y0) / (y1 - y0) * 4; n = np.round(f); d = np.abs(f - n) * (y1 - y0) / 4; on = (n > 0) & (n < 4); return v - .20 * gauss(d, .0022) * on + .07 * gauss(d - (y1 - y0) / 8, .005), pal, r + .06 * gauss(d, .003) * on, m
 
 
+def armpit(s, p, x0):
+    """The back of the armpit: small at rest, stretched wide when the arm goes up, and seen through the armhole. Shaded mail with little contrast, so the stretch does not show."""
+    m = s.body == 'male'; x, y, z = np.abs(p.P[:, 0]) * .205 / x0, p.P[:, 1], p.P[:, 2] + (0. if m else .035); return step(.100, .112, x) * step(.205, .180, x) * (step(.055, .085, y) if m else step(.040, .065, y)) * step(1.20, 1.24, z) * step(1.40, 1.36, z)
+
+
 def plates(s):
     if s.slot == 'legs':
         A = LEGS; leg = {k: limb(s.P[np.isin(s.C, [26 + k, 24 + k])]) for k in (0, 1)}
@@ -171,7 +176,9 @@ def plates(s):
             p = Plate(s, [i], l, F_, 'round')
             if i in (0, 27, 28): q = step(.085, .095, np.abs(p.P[:, 0])) > .5; fy = np.abs(p.N[:, 1]) >= np.abs(p.N[:, 0]); p.u = np.where(q, np.where(fy, p.P[:, 0], p.P[:, 1]), p.u)      # flat mapping where the shirt runs out into the sleeve
             if i in (0, 27, 28): topmap(p)
-            o = step(up - .03, up + .03, p.P[:, 2]) * (1 if i in (0, 27, 28) else step(.10, .04, np.abs(p.P[:, 0]) - x0)); p.ao = p.ao + o * (p.ao.clip(.72) - p.ao); p.al = p.al + o * (p.al.clip(.62) - p.al); v, pal, r, m = mail(p); yield p, [(None, (v + .09 * o, pal, r, m), [])]
+            o = step(up - .03, up + .03, p.P[:, 2]) * (1 if i in (0, 27, 28) else step(.10, .04, np.abs(p.P[:, 0]) - x0)); p.ao = p.ao + o * (p.ao.clip(.72) - p.ao); p.al = p.al + o * (p.al.clip(.62) - p.al); v, pal, r, m = mail(p); v = v + .09 * o
+            if i in (0, 100, 101): k = armpit(s, p, x0); v = v + k * (.06 + .18 * (v - .24) - v); r = r + k * (.92 - r); m = m * (1 - .85 * k)
+            yield p, [(None, (v, pal, r, m), [])]
         for i, n, f, o in ((1, 'belly', F_, dict(rim=.5, ridge=.9, grad=.10)), (4, 'loin', B_, dict(rim=.5, ridge=.9, grad=.10)), (3, 'chest', F_, dict(rim=1.15, ridge=1., grad=.18, base=.01)), (6, 'back', B_, dict(rim=1.15, ridge=1., grad=.18, base=.01))):
             p = Plate(s, [i], BODY, f, n, True); dark = collar(s, p) if i in (3, 6) else 0.
             if i in (3, 6): soft(p, .74)      # the sides lie under the shoulders at rest and show when an arm is raised
