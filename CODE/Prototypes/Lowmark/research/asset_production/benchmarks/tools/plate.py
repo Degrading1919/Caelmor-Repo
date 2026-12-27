@@ -34,10 +34,10 @@ class Hull:
         return s.frame((s.w(h) + o) * math.copysign(abs(x) ** q, x), d * math.copysign(abs(y) ** q, y), h)
 
 def plate(it, S, a0, a1, top, bot, cols=(.25, .5, .75), rows=(.33, .67), off=0., rim='tblr', rw=.009, rise=.0028, bev=.0024, th=.0055, lip=.018, relief=None,
-          bind=None, role='metal', fill=None, center=False, both=True, bevel='', taper=None, fade=None, inside=False, keep=False, name='plate', smooth=38, tone=0., rim_tone=.10, edges='tblr', back=None, dip=0., hollow=0., bw=.0042, bd=.0026, **k):
+          bind=None, role='metal', fill=None, center=False, both=True, bevel='', taper=None, fade=None, inside=False, keep=False, name='plate', smooth=38, tone=0., rim_tone=.10, edges='tblr', back=None, dip=0., hollow=0., bw=.0042, bd=.0026, paired=False, **k):
     """Outline: a runs a0(t)..a1(t), height runs top(s)..bot(s). center: draw the left half from a = a0 and mirror it into one piece.
     rim: sides with a raised border. edges: sides that get thickness (leave out sides hidden under another plate). fill: (role, options) for the field inside the rim.
-    bevel: sides with a small plain chamfer, bw wide and bd deep. taper(u): rim width along an edge as a share of rw. fade(s, t): rim height as a share of rise. inside: also close the hidden side (2: with the rim's inner line, for plates that bend). back: (role, options) for the strip behind the edges. hollow: leave the hidden side open above this share of the height. dip: how much deeper that strip goes behind the lower edge, to close a gap to the piece below."""
+    bevel: sides with a small plain chamfer, bw wide and bd deep. taper(u): rim width along an edge as a share of rw. fade(s, t): rim height as a share of rise. inside: also close the hidden side (2: with the rim's inner line, for plates that bend). back: (role, options) for the strip behind the edges. hollow: leave the hidden side open above this share of the height. dip: how much deeper that strip goes behind the lower edge, to close a gap to the piece below. paired: each point of the hidden side bends exactly like the point in front of it, so thin cloth cannot come through itself (not with center or both)."""
     c = lambda q: q if callable(q) else (lambda _: q); a0, a1, top, bot, off = c(a0), c(a1), c(top), c(bot), off if callable(off) else (lambda s, t, o=off: o)
     if center: rim, edges, bevel = rim.replace('l', ''), edges.replace('l', ''), bevel.replace('l', '')
     P = lambda s, t: S(mix(a0(t), a1(t), s), mix(top(s), bot(s), t), off(s, t))
@@ -95,6 +95,7 @@ def plate(it, S, a0, a1, top, bot, cols=(.25, .5, .75), rows=(.33, .67), off=0.,
         else: v2, f2, t2, bo = v, f, t, both
         ix = {}; f2 = [[ix.setdefault(x, len(ix)) for x in q] for q in f2]; v3 = [v2[x] for x in ix]
         r.append(it.put(v3, f2, ro, bind, None, bo, tone=t2, closed=False, name=name, smooth=smooth, **kk))
+        if paired and bind: r[-1].setdefault('over', {}).update({ix[y]: (lambda _, w=v[I(*q)]: bind(w)) for q, y in (*inn.items(), *dep.items()) if y in ix})
     return r
 def ridge(at=0., w=.12, h=.008):
     """A crease along the plate at share `at`: highest on the line, gone after a share w to each side."""

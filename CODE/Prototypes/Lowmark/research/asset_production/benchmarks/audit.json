@@ -664,9 +664,9 @@
   "name": "Cinderbrand Heavy Boots",
   "category": "feet",
   "family": "steel",
-  "tris": 2226,
+  "tris": 2482,
   "budget": 9000,
-  "gpu_verts": 2090,
+  "gpu_verts": 2410,
   "zones": 2,
   "draw_calls": 1,
   "open_edges": 0,
@@ -690,16 +690,16 @@
   "set": "cinderbrand_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 143476
+  "glb_bytes": 162932
  },
  "cinderbrand_feet_male": {
   "id": "cinderbrand_feet_male",
   "name": "Cinderbrand Heavy Boots",
   "category": "feet",
   "family": "steel",
-  "tris": 2226,
+  "tris": 2482,
   "budget": 9000,
-  "gpu_verts": 2066,
+  "gpu_verts": 2366,
   "zones": 2,
   "draw_calls": 1,
   "open_edges": 0,
@@ -723,24 +723,24 @@
   "set": "cinderbrand_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 142368
+  "glb_bytes": 160704
  },
  "cinderbrand_hands_female": {
   "id": "cinderbrand_hands_female",
   "name": "Cinderbrand Shackle Gauntlets",
   "category": "hands",
   "family": "steel",
-  "tris": 2626,
+  "tris": 2810,
   "budget": 9000,
-  "gpu_verts": 2431,
+  "gpu_verts": 2687,
   "zones": 2,
   "draw_calls": 1,
   "open_edges": 0,
   "sliver_tris": 0,
   "size": [
    0.796,
-   0.215,
-   0.412
+   0.221,
+   0.415
   ],
   "min": [
    -0.398,
@@ -749,31 +749,31 @@
   ],
   "max": [
    0.398,
-   0.116,
-   1.156
+   0.122,
+   1.159
   ],
   "anchors": {},
   "set": "cinderbrand_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 164980
+  "glb_bytes": 180424
  },
  "cinderbrand_hands_male": {
   "id": "cinderbrand_hands_male",
   "name": "Cinderbrand Shackle Gauntlets",
   "category": "hands",
   "family": "steel",
-  "tris": 2628,
+  "tris": 2812,
   "budget": 9000,
-  "gpu_verts": 2396,
+  "gpu_verts": 2660,
   "zones": 2,
   "draw_calls": 1,
   "open_edges": 0,
   "sliver_tris": 0,
   "size": [
    0.904,
-   0.217,
-   0.438
+   0.223,
+   0.441
   ],
   "min": [
    -0.452,
@@ -782,162 +782,162 @@
   ],
   "max": [
    0.452,
-   0.121,
-   1.169
+   0.127,
+   1.171
   ],
   "anchors": {},
   "set": "cinderbrand_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 163264
+  "glb_bytes": 179160
  },
  "cinderbrand_head_female": {
   "id": "cinderbrand_head_female",
   "name": "Cinderbrand Hooked Helm",
   "category": "head",
   "family": "steel",
-  "tris": 2247,
+  "tris": 2483,
   "budget": 9000,
-  "gpu_verts": 1867,
+  "gpu_verts": 2127,
   "zones": 3,
   "draw_calls": 1,
   "open_edges": 0,
   "sliver_tris": 0,
   "size": [
-   0.297,
-   0.304,
+   0.266,
+   0.308,
    0.302
   ],
   "min": [
-   -0.148,
+   -0.133,
    -0.17,
    1.396
   ],
   "max": [
-   0.148,
-   0.134,
+   0.133,
+   0.138,
    1.698
   ],
   "anchors": {},
   "set": "cinderbrand_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 82748
+  "glb_bytes": 93524
  },
  "cinderbrand_head_male": {
   "id": "cinderbrand_head_male",
   "name": "Cinderbrand Hooked Helm",
   "category": "head",
   "family": "steel",
-  "tris": 2247,
+  "tris": 2483,
   "budget": 9000,
-  "gpu_verts": 1868,
+  "gpu_verts": 2136,
   "zones": 3,
   "draw_calls": 1,
   "open_edges": 0,
   "sliver_tris": 0,
   "size": [
-   0.275,
-   0.302,
+   0.25,
+   0.305,
    0.292
   ],
   "min": [
-   -0.138,
+   -0.125,
    -0.15,
    1.446
   ],
   "max": [
-   0.138,
-   0.152,
+   0.125,
+   0.156,
    1.738
   ],
   "anchors": {},
   "set": "cinderbrand_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 82776
+  "glb_bytes": 93840
  },
  "cinderbrand_legs_female": {
   "id": "cinderbrand_legs_female",
   "name": "Cinderbrand Hooked Leg Armor",
   "category": "legs",
   "family": "steel",
-  "tris": 4748,
+  "tris": 6024,
   "budget": 9000,
-  "gpu_verts": 4861,
+  "gpu_verts": 6231,
   "zones": 2,
   "draw_calls": 1,
   "open_edges": 0,
   "sliver_tris": 0,
   "size": [
-   0.458,
-   0.381,
+   0.489,
+   0.391,
    0.948
   ],
   "min": [
-   -0.229,
-   -0.163,
+   -0.245,
+   -0.168,
    0.149
   ],
   "max": [
-   0.229,
-   0.218,
+   0.245,
+   0.223,
    1.098
   ],
   "anchors": {},
   "set": "cinderbrand_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 313796
+  "glb_bytes": 398172
  },
  "cinderbrand_legs_male": {
   "id": "cinderbrand_legs_male",
   "name": "Cinderbrand Hooked Leg Armor",
   "category": "legs",
   "family": "steel",
-  "tris": 4748,
+  "tris": 6028,
   "budget": 9000,
-  "gpu_verts": 4820,
+  "gpu_verts": 6202,
   "zones": 2,
   "draw_calls": 1,
   "open_edges": 0,
   "sliver_tris": 0,
   "size": [
-   0.459,
-   0.404,
+   0.491,
+   0.415,
    0.901
   ],
   "min": [
-   -0.23,
-   -0.178,
+   -0.245,
+   -0.183,
    0.151
   ],
   "max": [
-   0.23,
-   0.226,
+   0.245,
+   0.231,
    1.052
   ],
   "anchors": {},
   "set": "cinderbrand_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 311732
+  "glb_bytes": 396804
  },
  "cinderbrand_torso_female": {
   "id": "cinderbrand_torso_female",
   "name": "Cinderbrand Shackled Plate",
   "category": "torso",
   "family": "steel",
-  "tris": 4750,
+  "tris": 5694,
   "budget": 9000,
-  "gpu_verts": 4161,
+  "gpu_verts": 5332,
   "zones": 2,
   "draw_calls": 1,
   "open_edges": 0,
   "sliver_tris": 0,
   "size": [
    0.707,
-   0.337,
+   0.341,
    0.531
   ],
   "min": [
@@ -947,30 +947,30 @@
   ],
   "max": [
    0.354,
-   0.173,
+   0.178,
    1.479
   ],
   "anchors": {},
   "set": "cinderbrand_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 274608
+  "glb_bytes": 345904
  },
  "cinderbrand_torso_male": {
   "id": "cinderbrand_torso_male",
   "name": "Cinderbrand Shackled Plate",
   "category": "torso",
   "family": "steel",
-  "tris": 4746,
+  "tris": 5682,
   "budget": 9000,
-  "gpu_verts": 4115,
+  "gpu_verts": 5239,
   "zones": 2,
   "draw_calls": 1,
   "open_edges": 0,
   "sliver_tris": 0,
   "size": [
    0.849,
-   0.402,
+   0.4,
    0.614
   ],
   "min": [
@@ -980,14 +980,14 @@
   ],
   "max": [
    0.424,
-   0.226,
+   0.223,
    1.527
   ],
   "anchors": {},
   "set": "cinderbrand_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 272244
+  "glb_bytes": 340804
  },
  "copper_feet_female": {
   "id": "copper_feet_female",
@@ -2976,7 +2976,7 @@
   "family": "steel",
   "tris": 2622,
   "budget": 9000,
-  "gpu_verts": 2044,
+  "gpu_verts": 2038,
   "zones": 1,
   "draw_calls": 1,
   "open_edges": 0,
@@ -2984,7 +2984,7 @@
   "size": [
    0.555,
    0.298,
-   0.285
+   0.241
   ],
   "min": [
    -0.278,
@@ -2994,13 +2994,13 @@
   "max": [
    0.278,
    0.142,
-   0.283
+   0.239
   ],
   "anchors": {},
   "set": "riverwarden_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 143276
+  "glb_bytes": 143052
  },
  "riverwarden_feet_male": {
   "id": "riverwarden_feet_male",
@@ -3009,7 +3009,7 @@
   "family": "steel",
   "tris": 2622,
   "budget": 9000,
-  "gpu_verts": 2050,
+  "gpu_verts": 2042,
   "zones": 1,
   "draw_calls": 1,
   "open_edges": 0,
@@ -3017,7 +3017,7 @@
   "size": [
    0.558,
    0.303,
-   0.286
+   0.246
   ],
   "min": [
    -0.279,
@@ -3027,13 +3027,13 @@
   "max": [
    0.279,
    0.13,
-   0.284
+   0.244
   ],
   "anchors": {},
   "set": "riverwarden_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 143848
+  "glb_bytes": 143624
  },
  "riverwarden_hands_female": {
   "id": "riverwarden_hands_female",
@@ -3172,66 +3172,66 @@
   "name": "Riverwarden Skirts",
   "category": "legs",
   "family": "steel",
-  "tris": 8318,
+  "tris": 8488,
   "budget": 9000,
-  "gpu_verts": 5824,
+  "gpu_verts": 5938,
   "zones": 2,
   "draw_calls": 1,
   "open_edges": 0,
   "sliver_tris": 0,
   "size": [
-   0.789,
-   0.564,
+   0.778,
+   0.537,
    1.056
   ],
   "min": [
-   -0.41,
-   -0.249,
+   -0.408,
+   -0.227,
    0.1
   ],
   "max": [
-   0.379,
-   0.315,
+   0.37,
+   0.31,
    1.156
   ],
   "anchors": {},
   "set": "riverwarden_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 389244
+  "glb_bytes": 396648
  },
  "riverwarden_legs_male": {
   "id": "riverwarden_legs_male",
   "name": "Riverwarden Skirts",
   "category": "legs",
   "family": "steel",
-  "tris": 8284,
+  "tris": 8458,
   "budget": 9000,
-  "gpu_verts": 5797,
+  "gpu_verts": 5909,
   "zones": 2,
   "draw_calls": 1,
   "open_edges": 0,
   "sliver_tris": 0,
   "size": [
-   0.809,
-   0.583,
+   0.796,
+   0.559,
    1.014
   ],
   "min": [
-   -0.419,
-   -0.255,
-   0.097
+   -0.418,
+   -0.237,
+   0.096
   ],
   "max": [
-   0.39,
-   0.328,
+   0.378,
+   0.323,
    1.11
   ],
   "anchors": {},
   "set": "riverwarden_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 387652
+  "glb_bytes": 395024
  },
  "riverwarden_torso_female": {
   "id": "riverwarden_torso_female",
@@ -3240,7 +3240,7 @@
   "family": "steel",
   "tris": 6296,
   "budget": 9000,
-  "gpu_verts": 4279,
+  "gpu_verts": 4283,
   "zones": 2,
   "draw_calls": 1,
   "open_edges": 0,
@@ -3264,7 +3264,7 @@
   "set": "riverwarden_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 290536
+  "glb_bytes": 290704
  },
  "riverwarden_torso_male": {
   "id": "riverwarden_torso_male",

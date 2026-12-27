@@ -1,6 +1,6 @@
 # Riverwarden linen: geometry
 
-27 December 2026. Second version, after the first review, untextured, both bodies. Not in the game.
+27 December 2026. Third version, after the second review, untextured, both bodies. Not in the game.
 
 Brief: `../briefs/mage/03_RIVERWARDEN_LINEN.md`. Build: `riverwarden.py`. Pictures: `riverwarden_geometry.jpg`.
 
@@ -11,11 +11,11 @@ Thin linen in crossing layers: every hem runs in a slanting wave and turns over 
 | Piece | Triangles | GPU vertices |
 |---|---|---|
 | head | 1,108 / 1,108 | 694 / 694 |
-| torso | 6,278 / 6,296 | 4,267 / 4,279 |
+| torso | 6,278 / 6,296 | 4,267 / 4,283 |
 | hands | 2,768 / 2,768 | 2,261 / 2,268 |
-| legs | 8,284 / 8,318 | 5,797 / 5,824 |
-| feet | 2,622 / 2,622 | 2,050 / 2,044 |
-| **Set** | 21,060 / 21,112 | 15,069 / 15,109 |
+| legs | 8,458 / 8,488 | 5,909 / 5,938 |
+| feet | 2,622 / 2,622 | 2,042 / 2,038 |
+| **Set** | 21,234 / 21,282 | 15,173 / 15,221 |
 
 ## How it is built
 - Skirt: a dark under-robe to the ankle, a left layer, a right layer that crosses in front and behind, and a short swag on the right hip. The folds at the hems really turn over, so the inside shows.
@@ -33,15 +33,24 @@ In every caped set so far the sleeve came through the back of the cape in castin
 - Sleeves: the drops taper to a point, and their ends follow the forearm less, so they lag a little.
 - The seam round the upper arm slants.
 
+## Changed after the second review
+- Sash: the chest cloth ends higher, so it no longer comes through the band. The sash tail folds outward only.
+- Run: the cloth in front passes from leg to leg at an even rate, so the front boot stays under the robe.
+- Casting: the inner side of the turned layers bends exactly like the outer side (`paired` in `tools/plate.py`), so thin cloth no longer comes through itself.
+- The under-robe is pressed back on the right side and left open there, where the right layer hides it.
+
 ## Movement test
 `lab_suite.mjs test`, 45 movements and poses on each body, 90 results.
-- Skin: at the head in 3 results, 5 to 6 mm. At the hands, in 50 results: the lab now shows the bare fingers, and they or the palm cross the edge of the hand wraps, 3 to 20 mm.
+- Skin: at the head in 3 results, 5 to 6 mm. At the hands, in 56 results: the lab shows the bare fingers. In 50 the hand crosses the edge of the wraps, 3 to 20 mm; in 6 a finger or the thumb goes through cloth, 9 to 35 mm.
 - Stretched in 2 results: 3 edges of the sash in the crouch and in the high step.
 
-Looked at on both bodies, without cast shadow: standing, walk, run, casting at 2.4 and 4.4 s, bow at 1.2 s, chopping at 0.9 s, two-handed slash at 0.6 s, crouch, high step, arms overhead.
+Looked at on both bodies, without cast shadow: standing, walk, run, casting at 2.4, 2.6, 2.8 and 3.4 s, two-handed slash at 0.6 s, falling, crouch, kneel, lunge, high step. Bow, chopping, casting at 4.4 s and arms overhead were looked at on earlier builds of this set.
 
 ## Known faults
 - Run: the trailing boot and shin come out from under the robe behind.
 - High step, woman: the front of the sash opens at its lower edge.
 - Casting at 2.4 s: the wraps of the left hand touch the sash.
+- Casting at 2.6 to 3.4 s: a few thin dark slits remain between the folds of the right layer, more on the woman.
+- Run at 0.2 s: a small stepped edge where the right layer folds over beside the sash tail.
+- Standing, man: a narrow dark gap at the slanting chest edge just above the sash.
 - Colors are placeholders.
