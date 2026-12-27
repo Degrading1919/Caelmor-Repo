@@ -588,3 +588,25 @@ Still open, small:
 ## Goat leather and Homespun, small changes (39e889f)
 
 **Both still pass on both bodies.** Goat leather: the man's mouth is free in casting at 2.4 s, and the tip of the hood is closed. Homespun: standing, walk and run, eight views each; the skirt is clean and the patch keeps its shape.
+
+## Ash hound pelt, round 1 (058a8e8)
+
+Both bodies next to the sheet, untextured, standing and in 16 views in movement. **The lopsided outline, the lean dark body and the straps are its own and follow the sheet. The fur does not read as a pelt yet, and it is the whole point of this set.**
+
+![Ash hound pelt, round 1](ashhound_1.jpg)
+
+**What works:** the short left and long right side with the slanting back, the knot and chest strap, the crossed belts, the seamed vest, the plain hood, and the slim legs next to Boarhide and Goat leather.
+
+1. **The fur reads as leaves or feathers,** most of all on the left shoulder and from behind. Each clump is a broad, separate blade with a ridge down its middle, a narrow root and its own outline, and all of it is equally pale. On the sheet the pelt is one continuous, darker mass that sweeps down and outward in one direction. Only its lower edge and a few places on the shoulder break into tips, and those are narrow, curved and gathered in groups. Make the sheet of the pelt itself carry the shape, with long, shallow furrows; let the clumps grow out of it without visible roots; narrow them, drop the middle ridge, and keep the pale color for the last third.
+2. **The front of the pelt is missing.** On the sheet the fur itself crosses the chest and is gathered at the knot. Ours has a thick, smooth scarf there, which covers the pelt on both shoulders. Bring the fur over the chest to the knot and make the scarf a thin collar. The pale scraps of fur at the throat, behind the knot, look like torn paper and should go.
+3. **Hip fur.** Single pale petals lie on the leather with gaps between them. On the sheet the whole lower part of each panel turns into fur that sweeps to a long outer point.
+4. **Bow and casting from behind.** With the bow drawn, the pelt behind the right shoulder is pulled into a smooth, torn patch. In casting at 4.4 s the clumps on the left part and the black sleeve shows as jagged holes. A continuous sheet under the clumps should help with both.
+5. **Knee plates** are about half as large as on the sheet and get lost. They can stay plain and blunt, as the brief rules, but should cover the width of the shin.
+
+Small: the iron cuffs at the elbow flare like cups; on the sheet they lie close to the arm.
+
+The longer clumps are no problem: length is not what makes them look like leaves.
+
+## Homespun and Ridge wool, new weights at the front hem (058a8e8)
+
+Eight views each on both bodies, standing, walk and run. **Both still pass.** The front hem stays before the boots in the walk. On Ridge wool the small torn pieces at 0.2 s and the nick at 0.5 s in the run remain, as noted in round 2.
