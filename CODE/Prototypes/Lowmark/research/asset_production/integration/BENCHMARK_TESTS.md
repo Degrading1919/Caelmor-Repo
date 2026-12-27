@@ -3,6 +3,17 @@
 Experimental, 26 December 2026. Covers section 8 of `benchmarks/BRIEF.md`, the speed half of section 5 and the
 matched views of section 9. Nothing here touches the live game. Fitting limits are in `BENCHMARK_LIMITS.md`.
 
+## Cinderweave silk, untextured, 176e47ca (December 27)
+
+Full movement test, both bodies, bare skin marked, no cast shadow; hands also viewed without the marking. **Passes, with the faults below.** Crossings 174 man, 162 woman. The fingers are bare, so the skin count includes the hands.
+
+- **Casting 1.2 and 1.3 s, both bodies:** the left side of the stiff cape crumples into sharp pieces that stand off the shoulder; a small hole on the man at 1.2 s. To improve before painting.
+- **Standing:** a thin pale sliver along the edge of the skirt's side panel below the belt, clearest on the woman.
+- **Run .2 and .5 s:** the orange threads break off along an uneven line over the raised thigh. **Chop:** dark cloth ends under the arm.
+- **Fine:** hands free standing, walking and running; no thigh through the skirt, front or back; hood from above, bow, slash, mining, hit.
+
+Not done: speed, mixed outfits, painted version.
+
 ## Memorywarden wrap, untextured, c3004c37 (December 27)
 
 Full movement test, both bodies, bare skin marked, no cast shadow; hands also viewed without the marking. **Held for one fault.** Crossings 218 man, 140 woman. The set leaves the fingers bare, so the skin count now includes the hands.
@@ -12,6 +23,8 @@ Full movement test, both bodies, bare skin marked, no cast shadow; hands also vi
 - **Casting 1.3 s, woman:** two cape layers cross in a long ragged strip at the left shoulder; a few flecks on the man.
 - **Smaller:** ragged cloth ends in the chop; in the crouch the front panel folds up over the belt.
 - **Fine:** no thigh through the skirt, front or back, in the run and walk; hood from above, bow, slash, mining, hit.
+
+**Update, 176e47ca: passes.** The skirt is narrower at hand height and the cape is one shell. Full test repeated, crossings 248 man, 161 woman. The hands are free standing at 0 and 2.72 s, in the walk at .24 and .64 s and in the run at .64 s, both bodies; the deepest finger point in the one-handed ready pose is 4 mm on the woman (35 before; not viewed). The lining is lighter and reads as a fold. In casting at 1.3 s the woman's cape still crosses itself through the gold bands, smaller than before. The cape is with the independent reviewer again.
 
 ## Volkhari flameward, untextured, 1388e704 (December 27)
 
