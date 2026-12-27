@@ -1,6 +1,6 @@
 # Echohewn Mantle benchmark: untextured geometry
 
-26 December 2026. Second version, passed by the independent review (`../review/ECHOHEWN_GEOMETRY.md`, round 2). One small fix followed on the woman's legs piece: the trousers sit further in, so no brown corner shows beside the apron in the walk. Not approved, and not in the game.
+27 December 2026. Third version, with Collin's corrections; it waits for the independent review. The second version passed (`../review/ECHOHEWN_GEOMETRY.md`, round 2) and Collin approved its upper body. One small fix followed on the woman's legs piece: the trousers sit further in, so no brown corner shows beside the apron in the walk. Not approved, and not in the game.
 Built by [echohewn.py](echohewn.py) with [hide.py](../tools/hide.py) and [plate.py](../tools/plate.py). Models: `../glb/echohewn_<head|torso|hands|legs|feet>_<male|female>.glb`.
 Picture: [both bodies and black outlines](echohewn_geometry.jpg). Brief: [03_ECHOHEWN.md](../briefs/03_ECHOHEWN.md).
 
@@ -9,11 +9,20 @@ Picture: [both bodies and black outlines](echohewn_geometry.jpg). Brief: [03_ECH
 | head | 882 / 882 | 568 / 568 | Pointed hood that leans back and widens toward the collar, cream edge, dark lining |
 | torso | 5,042 / 5,050 | 3,798 / 3,836 | Stiff mantle with an inside, open collar, two horns with loops, robe body, cream column, full sleeves with outer flaps |
 | hands | 1,712 / 1,712 | 1,402 / 1,402 | Wraps from wrist to knuckles in overlapping bands, bare fingers |
-| legs | 5,188 / 5,188 | 3,831 / 3,835 | Belt and buckle, apron, outer sweep, split back tails, pleated underskirt, trousers |
+| legs | 5,188 / 5,188 | 3,839 / 3,840 | Belt and buckle, apron, outer sweep, split back tails, pleated underskirt, trousers |
 | feet | 2,572 / 2,572 | 2,014 / 2,008 | Ankle boot with folded cuff, strap, toe piece and sole |
-| Whole set | 15,396 / 15,404 | 11,613 / 11,649 | |
+| Whole set | 15,396 / 15,404 | 11,621 / 11,654 | |
 
 One mesh and one material per piece. The colors are placeholders for the painted textures.
+
+## Collin's corrections, 27 December
+| Collin | Change |
+|---|---|
+| "Increase the lower robe's outward flare" | The skirt widens more below the knee (28 mm a side at the hem). The outer sweep curves away from it from knee height, so its corner now stands out past the hem in front and back view |
+| "Restore greater separation between outer and inner garment layers" | The sweep stands up to 9 cm off the shared skirt surface at its lower corner, the underskirt lies up to 5 cm inside it. The sweep's lowest point moved behind the hip, so its pale lining shows from the front |
+| "Refine how the horn ornaments sit against the shoulders" | The horns lie along the shoulder, sunk slightly into the mantle. Only the last quarter of the thick end lifts off, by about 3 cm instead of 5 |
+
+Files changed: torso and legs, both bodies. Parts, their order and the triangle counts are the same.
 
 ## Changes after the first review
 | Point | Change |
@@ -47,13 +56,17 @@ The brief estimated 9,100 to 13,200 triangles for the set. Torso and legs are ju
 - Slots and flutes are left for the paint.
 
 ## Motion test
-`lab_suite.mjs test`, 44 movements and poses on each body, run again after the last weight change: nothing stretches.
+`lab_suite.mjs test`, 44 movements and poses on each body, run again on the corrected shapes: nothing stretches.
 Skin is found in 60 runs, all at the hands, where the palm or thumb base comes through the wraps, by 5 to 31 mm. None was noticed in the close views.
 The first version ran at 11.3 ms a frame on the RTX 5070 and 14.2 ms on the Radeon with 50 characters (`../../integration/BENCHMARK_TESTS.md`). This version has slightly fewer triangles and has not been measured again.
 
 Looked at closely on both bodies, some on this build and the rest on the few builds before it: standing, idle, walk and run from front, side and behind, casting with and without a staff, bow draw, crossbow, block, one-handed and two-handed swings, thrust, chop, mining, hit, fall, kneel, crouch, overhead, arms back, and head turned, down and back. Each piece was also looked at worn alone, except the hood.
 
+Corrected shapes looked at on both bodies: standing, walk, run and casting from several sides, kneel and crouch.
+
 ## Known faults
+- Deep crouch, from the front: patches of the layer below show through the tails on both thighs. The kneel tears the sweep's edge. Both are test poses, not game movements.
+- Casting at 2.4 s: a small light nick at the front hem of the man's mantle.
 - Woman, casting at 0.88 to 0.96 s from behind: a nick of a few millimetres in the tail's cream edge.
 - Layers cross in many movements, by up to 35 mm: hood and collar, robe and belt in the chop, sleeve and robe.
 - Casting, from behind: a nick of a few millimetres in the woman's mantle below the collar. At 1.8 s, with the arm across the back, a corner of the sleeve comes through beside the mantle.

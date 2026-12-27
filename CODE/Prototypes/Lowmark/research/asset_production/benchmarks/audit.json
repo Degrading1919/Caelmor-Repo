@@ -204,31 +204,31 @@
   "family": "steel",
   "tris": 5188,
   "budget": 12000,
-  "gpu_verts": 3834,
+  "gpu_verts": 3840,
   "zones": 2,
   "draw_calls": 1,
   "open_edges": 0,
   "sliver_tris": 0,
   "size": [
-   0.703,
-   0.498,
+   0.833,
+   0.499,
    0.946
   ],
   "min": [
-   -0.351,
-   -0.16,
+   -0.416,
+   -0.171,
    0.154
   ],
   "max": [
-   0.351,
-   0.338,
+   0.416,
+   0.328,
    1.1
   ],
   "anchors": {},
   "set": "echohewn_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 258960
+  "glb_bytes": 259296
  },
  "echohewn_legs_male": {
   "id": "echohewn_legs_male",
@@ -237,31 +237,31 @@
   "family": "steel",
   "tris": 5188,
   "budget": 12000,
-  "gpu_verts": 3829,
+  "gpu_verts": 3839,
   "zones": 2,
   "draw_calls": 1,
   "open_edges": 0,
   "sliver_tris": 0,
   "size": [
-   0.712,
-   0.524,
+   0.832,
+   0.521,
    0.897
   ],
   "min": [
-   -0.356,
-   -0.17,
+   -0.416,
+   -0.18,
    0.155
   ],
   "max": [
-   0.356,
-   0.354,
+   0.416,
+   0.342,
    1.052
   ],
   "anchors": {},
   "set": "echohewn_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 258972
+  "glb_bytes": 259532
  },
  "echohewn_torso_female": {
   "id": "echohewn_torso_female",

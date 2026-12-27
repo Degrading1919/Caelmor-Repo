@@ -71,9 +71,10 @@ Crossings counted by the test, first version of these changes against this build
 Each body piece was also looked at worn alone on the bare body, both bodies: no torn edges, no open slots and no skin inside a boot. The helmet worn alone was checked for this version, standing, walking, running, drawing a bow and turning the head: no skin breaks through the mail.
 
 ## Known faults
-- Arm pulled right across the chest (casting, about 2.4 to 3 s): a dark patch of mail shows on the chest. The upper arm passes through the breastplate.
-  An earlier note here said the mail lay inside the arm opening. That was wrong: with a much smaller opening the patch kept its size and outline.
-  The bare body hides it because the chest skin stretches forward with the arm, which a rigid plate cannot do. It needs a change to the clip.
+- Arm pulled right across the chest (casting, about 2.4 to 3 s): a dark patch of mail shows on the chest. The shoulder plates ride on the upper arm and turn away with it,
+  which uncovers the armhole; the mail in it is the front of the shoulder. The movement thread tried other arm positions in the clip and the patch stayed.
+  Tried twice here with a much smaller armhole (its edge moved from 60 to 71 and then 80 degrees round the chest): the patch kept nearly the same size, because the mail then came through the added steel.
+  The top shoulder plate on the shoulder bone was tried in an earlier version and let the second plate cut through it. Left as it is, for Collin to judge. Small pale slivers of plate edge show at its lower corner.
 - Deep crouch: small dark slits remain at the back of the belt, clearest on the female and seen from the side. On the male, the buckle tilts.
 - Casting, leg swung back: the thigh still touches the rear plates, up to 35 mm by the test's measure.
 - The waist plate can cross the chest plate by about 25 mm in 10 movements when the body leans.

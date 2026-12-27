@@ -33,8 +33,8 @@ def on_surface(w, pts, soft_r=0.):
 class Cloth:
     """The skirt surface: a hull with folds that start at the belt or grow toward the hem. All layers share it, so they keep their distance and move alike."""
     def __init__(s, b):
-        if b.k == 0: r = [(.14, .322, .196, .372, 2.1), (.25, .312, .186, .340, 2.1), (.36, .298, .176, .300, 2.1), (.50, .270, .164, .252, 2.1), (.64, .240, .154, .214, 2.15), (.76, .216, .146, .190, 2.2), (.86, .194, .138, .177, 2.2), (.94, .168, .130, .157, 2.2), (1.00, .150, .126, .130, 2.2), (1.06, .146, .126, .116, 2.2)]
-        else: r = [(.14, .316, .186, .356, 2.1), (.25, .306, .176, .326, 2.1), (.36, .292, .166, .288, 2.1), (.50, .266, .154, .242, 2.1), (.64, .240, .145, .206, 2.1), (.77, .217, .136, .182, 2.15), (.87, .200, .126, .168, 2.15), (.96, .172, .112, .146, 2.15), (1.03, .140, .108, .114, 2.15), (1.10, .124, .110, .090, 2.15)]
+        if b.k == 0: r = [(.14, .350, .206, .376, 2.1), (.25, .334, .194, .344, 2.1), (.36, .312, .181, .304, 2.1), (.50, .276, .164, .252, 2.1), (.64, .240, .154, .214, 2.15), (.76, .216, .146, .190, 2.2), (.86, .194, .138, .177, 2.2), (.94, .168, .130, .157, 2.2), (1.00, .150, .126, .130, 2.2), (1.06, .146, .126, .116, 2.2)]
+        else: r = [(.14, .344, .196, .360, 2.1), (.25, .328, .184, .330, 2.1), (.36, .306, .171, .292, 2.1), (.50, .272, .154, .242, 2.1), (.64, .240, .145, .206, 2.1), (.77, .217, .136, .182, 2.15), (.87, .200, .126, .168, 2.15), (.96, .172, .112, .146, 2.15), (1.03, .140, .108, .114, 2.15), (1.10, .124, .110, .090, 2.15)]
         s.H = Hull(r); s.top = Z(b, 1.0, 1.05); s.f = (1., .97)[b.k]
         s.F = [(47, 9, .75), (72, 11, 1.), (101, 12, 1.15), (126, 10, .9), (150, 11, 1.2), (171, 7, .8)]      # hem folds: angle, half width, strength
         s.G = [(118, 5, 1.), (136, 6, 1.3), (157, 5, 1.1), (172, 4, .8), (84, 6, .6)]                          # gathers below the belt that die out by mid thigh
@@ -63,7 +63,7 @@ KNEE = .85
 
 def legs(b):
     it = new(b, 'Robe Skirt', 'legs'); trousers(it, low=-.002, ramp=BROWN); C = Cloth(b); f = C.f; HP = {'Hips': 1}; belt, bb = Z(b, 1.046, 1.094), Z(b, .985, 1.035); top = Z(b, 1.012, 1.062)
-    raw = skirt_bind(b, bb - .03, b.J['LeftUpLeg'].z - .20); bd = raw; out = lambda o: (lambda z: .0045 + (o - .0045) * soft((top - .03 - z) / .16)); U_, T_, W0, Y_ = (out(o) for o in (-.030, -.008, .010, .020)); W_ = lambda z: W0(z) + .030 * soft((Z(b, .60, .62) - z) / .25); LO = .16
+    raw = skirt_bind(b, bb - .03, b.J['LeftUpLeg'].z - .20); bd = raw; out = lambda o: (lambda z: .0045 + (o - .0045) * soft((top - .03 - z) / .16)); U_, T_, W0, Y_ = (out(o) for o in (-.030, -.008, .010, .020)); W_ = lambda z: W0(z) + .014 * soft((Z(b, .82, .84) - z) / .25) + .078 * clamp((Z(b, .64, .66) - z) / .27) ** 1.5; u0 = U_; U_ = lambda z: u0(z) - .020 * soft((Z(b, .70, .72) - z) / .30); LO = .16
     def sheet(a0, a1, zt, zb, o, z=None, **k):
         """A cloth panel: o(z) is the distance from the shared surface, taken at the real height of each point."""
         t0 = zt if callable(zt) else (lambda s: zt); t1 = zb if callable(zb) else (lambda s: zb); S = lambda a, h, q=0.: C(a, h, o(h) + q); k.setdefault('smooth', 62); k.setdefault('th', .004); k.setdefault('bind', bd); return plate(it, S, a0, a1, t0, t1, role='wrap', keep=True, **k)
@@ -88,7 +88,7 @@ def legs(b):
     hem = curve((0, LO), (.10, .185), (.30, .235), (.55, .225), (.80, .185), (.90, .20), (1, .27)); n = 13
     sheet(front, rear, top, hem, T_, cols=(.05, .12, .20, .29, .38, .47, .56, .65, .74, .83, .91, .96), rows=RW, rim='rb', rw=.0165, rise=.0016, bev=.002, taper=lambda u: .45 + .75 * soft(u * 1.2), edges='lbr', bevel='l', lip=.03, inside=2, back=('wrap', dict(ramp=LINING)), name='tail', th=.007, bind=over_back, **edged())
     # outer sweep: the front edge falls from the belt to a corner, then curves out and back; its rear end runs up into the back
-    zc, zl = Z(b, .62, .64), .37; sw = lambda t: C.at(mix(.066, .118, t) * f, mix(top, zc, t)); so = curve((0, zc), (.10, zc - .055), (.25, zc - .135), (.45, zl + .035), (.62, zl), (.76, zl + .045), (.88, zl + .17), (1, zl + .36))
+    zc, zl = Z(b, .62, .64), .37; sw = lambda t: C.at(mix(.066, .118, t) * f, mix(top, zc, t)); so = curve((0, zc), (.10, zc - .045), (.25, zc - .110), (.45, zl + .080), (.62, zl + .015), (.75, zl + .005), (.87, zl + .135), (1, zl + .36))
     sheet(sw, lambda t: 150, top, so, W_, cols=(.105, .19, .28, .38, .47, .55, .63, .71, .79, .87, .94), rows=(.12, .25, .40, .55, .70, .84), rim='lb', rw=.021, rise=.0018, bev=.002, taper=lambda u: .40 + .75 * math.sin(math.pi * clamp(u * .55 + .22)), edges='lbr', bevel='r', lip=.03, inside=2, back=('wrap', dict(ramp=LINING)), name='sweep', th=.007, **edged())
     # hip yoke: a short layer whose edge runs from the belt down to the hip and up again behind
     yk = lambda s: top - .030 - Z(b, .175, .170) * math.sin(math.pi * clamp(s)) ** 1.15; sheet(26, 148, top, yk, Y_, cols=(.07, .16, .27, .38, .5, .62, .73, .84, .93), rows=(.4, .75), rim='b', rw=.0085, rise=.0016, taper=lambda u: .5 + .6 * math.sin(math.pi * clamp(u)), edges='b', lip=.03, name='yoke', **edged())
@@ -190,7 +190,7 @@ def mantle(it, b, f, CP, CN):
     plate(it, Hull(r), 0, 180, curve((0, t - .070 * f), (.10, t - .046 * f), (.26, t - .006), (.6, t), (1, t + (.004, .030)[b.k])), t - .10 * f, cols=(.08, .18, .3, .42, .56, .7, .85), rows=(.45,), off=.003, rim='', bevel='t', edges='t', th=.006, lip=.04, bind='skin', center=True, role='wrap', ramp=CREAM, name='under_collar', smooth=66)
     # horn stays: thick end behind the shoulder's crown, tip on the front of the mantle, held by two leather loops
     SB = {'LeftShoulder': 1}; A_, H_ = curve((0, 100), (.35, 80), (.7, 53), (1, 36)), curve((0, .60), (.3, .53), (.7, .56), (1, .70)); rr = lambda t: f * curve((0, .0020), (.07, .0095), (.18, .0185), (.36, .0255), (.58, .0210), (.8, .0125), (1, .0030))(t); n = 14; P = []
-    for i in range(n): t = i / (n - 1); P.append(CN(A_(t), H_(t), .008 + rr(t) * .80 + .046 * f * max(0, 1 - t / .50) ** 2) + Vector((0, 0, .020 * f * max(0, 1 - t / .45) ** 2)))
+    for i in range(n): t = i / (n - 1); P.append(CN(A_(t), H_(t), .007 + rr(t) * .55 + .030 * f * max(0, 1 - t / .26) ** 2) + Vector((0, 0, .010 * f * max(0, 1 - t / .26) ** 2)))
     d0 = (P[0] - P[1]).normalized(); P = [P[0] + d0 * .002 * f] + P; cord(it, P, lambda t: rr(max(0, t * n - 1) / (n - 1)) * (.5 if t == 0 else 1), HORN, SB, 'horn', n=8, both=True, role='metal', tone=.04, up=lambda p: p - Vector((p.x * .5, CP.cy, p.z - .1)))
     for i in (5, 9):
         c = P[i]; d = (P[i + 1] - P[i - 1]).normalized(); x = d.orthogonal().normalized(); y = d.cross(x); R = rr((i - 1) / (n - 1)) + .0022; m = 8; v = [c + d * s * .0065 * f + (x * math.cos(math.tau * j / m) + y * math.sin(math.tau * j / m)) * (R + k) for s, k in ((-1, -.002), (-1, .0018), (1, .0018), (1, -.002)) for j in range(m)]; it.put(v, [[r_ * m + j, r_ * m + (j + 1) % m, (r_ + 1) * m + (j + 1) % m, (r_ + 1) * m + j] for r_ in range(3) for j in range(m)], 'wrap', SB, lambda p, c=c: p - c, True, ramp=BROWN, closed=False, name='stay', smooth=40)
