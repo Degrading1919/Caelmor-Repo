@@ -764,3 +764,31 @@ Eight views each on both bodies: casting at 1.2, 2.4 and 4.4 s, standing, run, a
 ![Sleeves in casting at 4.4 s](sleeve_fix.jpg)
 
 This closes the open sleeve point of Ridge wool, Homespun and Goat leather. Ridge wool's short dark crease at the elbow is visible on the woman in the run and in casting; it is small and reads as a fold.
+
+## Raised arm: Steel, Iron, Copper, Cinderbrand (4c33b13)
+
+Chopping at 0.7, 0.8 and 0.9 s from the side and behind, and standing, on both bodies. **Passes on all four sets. Behind the open armhole there is now a closed dark panel; I saw no ground or empty space through any of them.** Stillsilver has the same panel and is closed too.
+
+![Chopping with a raised arm](raised_arm.jpg)
+
+**Steel, standing:** unchanged. I rendered the old and the new version of both bodies from four sides around the chest and compared them pixel by pixel: at most 0.01 percent of a picture differs visibly, in the shadow under the arms. Its passed review stands.
+
+**The painted Steel is a separate file and does not have this fix yet.** It needs the new torso pieces before Collin judges the set in the game, and the new panel needs paint.
+
+## Stillsilver, round 1 (4c33b13)
+
+Both bodies next to the sheet, untextured, standing and in 18 views in movement. **The idea is right: pale, lopsided, with a wave from chest to back and no straps. But the wave reads as separate ornaments rather than one movement, and many edges are straight where the sheet flows. Five points before it passes.**
+
+![Stillsilver, round 1](stillsilver_1.jpg)
+
+**What works:** the wave across the back, the wave over the left shoulder from behind, the wrapped forearms, the shin bands, the calm face plate, the two beads. It moves well.
+
+1. **Helmet crest.** It is a thin roll that lies on the skull and sticks up at the end, like a finger or a feather, and from the side it looks detached. On the sheet the skull itself rises into a broad wave that sweeps back and curls over at the tip. Let it grow out of the helmet with a wide base, and taper only at the curl.
+2. **Chest wave.** The blue band is closed at both ends and looks like a leaf laid on the plate. On the sheet it widens from the right ribs, passes the bead and runs on over the left shoulder. Carry the band and its two rims on to the shoulder, so chest, shoulder and back are one wave.
+3. **Skirt.** In front the sweeps are two nearly straight bands crossing in an X at the waist, like a folded cloth. The sheet has broad, curved leaves that part from the center and end in rolling S-edges, one over the other. The back is closer. Bend the edges, let their width swell and thin, and drop the small crossing ends at the waist. The straight, pointed tips of the inner panels also want a curve. So to the question whether it reads as one wave: not yet.
+4. **Knees.** Two large, round drops side by side. With the legs together they form one heart-like shape that is hard to overlook. Make them narrower and longer, flatter in the middle, and lead the lower tip into the shin.
+5. **Shoulders beside Steel.** From behind and from the left the outline is its own. From the front the right shoulder, with three plates and straight lower edges, is still close to Steel's. Two plates with a clear S-edge would separate them.
+
+**Small:** in casting at 4.4 s the plates of the far shoulder show as sharp points behind the back; a broken line runs above the waist band on the man in front; the tiny mark behind and the patch at the right hip in casting, as the notes say.
+
+The set is at 20,400 triangles. Simpler inner panels could pay for the curves.
