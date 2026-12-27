@@ -1,6 +1,6 @@
 # Memorywarden wrap: geometry
 
-27 December 2026. Third version after review round 2, untextured, both bodies. Waiting for round 3. Not in the game.
+27 December 2026. Passed the independent review in round 3, untextured, both bodies. Waiting for the movement check. Not in the game.
 
 Brief: `../briefs/mage/05_MEMORYWARDEN_WRAP.md`. Build: `memorywarden.py`. Pictures: `memorywarden_geometry.jpg`.
 
@@ -13,9 +13,9 @@ A dark green mound of heavy cloth that goes down to the ground in steps, like te
 | head | 1,183 / 1,183 | 740 / 740 |
 | torso | 5,098 / 5,100 | 3,658 / 3,655 |
 | hands | 2,528 / 2,528 | 2,068 / 2,072 |
-| legs | 8,832 / 8,974 | 6,760 / 6,841 |
+| legs | 8,774 / 8,844 | 6,694 / 6,720 |
 | feet | 2,622 / 2,622 | 2,046 / 2,042 |
-| **Set** | 20,263 / 20,407 | 15,272 / 15,350 |
+| **Set** | 20,205 / 20,277 | 15,206 / 15,229 |
 
 ## How it is built
 - Skirt: three side layers a side, three panels in front folded over each other, three wide panels behind, and an under-robe to just above the ground. Every layer is cut from one bell. The front levels fall between the side levels.
@@ -27,7 +27,7 @@ A dark green mound of heavy cloth that goes down to the ground in steps, like te
 - Not modeled, because they are paint: the cut marks and the dim light under the cape edge.
 
 ## Movement test
-`lab_suite.mjs test`, 45 movements and poses on each body, 90 results. Skin in 59: all of it bare hands and fingers against the wraps or the skirt, and 2 at the head. No leg skin.
+`lab_suite.mjs test`, 45 movements and poses on each body, 90 results. Skin in 59: all of it bare hands and fingers against the wraps or the skirt, and 2 at the head. The test names only the deepest spot of each movement; in the pictures no leg skin shows either.
 
 Looked at on both bodies: standing, walk, run from the front and from behind, casting at 0.8, 1.2 and 2.4 s, chop at 0.8 s, hit at 0.3 s, crouch, kneel, high step, head bowed, arms overhead.
 

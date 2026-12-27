@@ -30,13 +30,13 @@ def gap(p, a, b):
 
 def shell(it, C, w, top, layers, step=(7.5, .052), inner=None, inner_ramp=None, inner_to=.62, seg_=.05, smooth=40):
     """C(angle, height, offset): the bare surface. w(point): weights of a place on it. layers, from the inside out, are dicts:
-    name, path (from `outline` or `ring`), off(height), ramp; optional rim (width), rim_ramp, rise (of the rim), wall_ramp (color of the step at its edge), relief(angle, height), plain (flat planes: no points besides those of path and lines), lines (creases, lists of (angle, height)), smooth.
+    name, path (from `outline` or `ring`), off(height), ramp; optional rim (width), rim_side (its width along steep edges), rim_ramp, rise (of the rim), wall_ramp (color of the step at its edge), relief(angle, height), plain (flat planes: no points besides those of path and lines), lines (creases, lists of (angle, height)), smooth.
     inner(height): offset of the inside, which reaches up to inner_to. Over a raised knee the skirt folds and shows it, so it has the color of the cloth."""
     lo = -180 * K; hi = 180 * K; L = []
     for l in layers:
         P = [(a * K, z) for a, z in l['path']]; cop = [d * 360 * K for d in (-1, 0, 1) if max(x for x, _ in P) + d * 360 * K > lo and min(x for x, _ in P) + d * 360 * K < hi]
         L.append(dict(l, P=P, D=cop, S=[[(a * K, z) for a, z in s] for s in l.get('lines', ())]))
-    wide = lambda x, z: max(.05, (C(x / K + .5, z, 0.) - C(x / K - .5, z, 0.)).length) / K          # metres round per metre in the plan
+    wide = lambda x, z: max(.0004, (C(x / K + .5, z, 0.) - C(x / K - .5, z, 0.)).length) / K          # metres round per metre in the plan
     seg = []
     def add(a, b, plain=False):
         if max(a[0], b[0]) < lo - .02 or min(a[0], b[0]) > hi + .02: return
@@ -47,9 +47,12 @@ def shell(it, C, w, top, layers, step=(7.5, .052), inner=None, inner_ramp=None, 
             area = sum(a[0] * b[1] - b[0] * a[1] for a, b in zip(P, P[1:] + P[:1])); sg = 1 if area > 0 else -1; N = []
             for a, b in e:
                 k = wide(*a); d = Vector(((b[0] - a[0]) * k, b[1] - a[1])); N.append(Vector((-d.y, d.x)).normalized() * sg if d.length > 1e-9 else (N[-1] if N else Vector((0, 1))))
-            I = []
+            I = []; l['ws'] = ws = [l.get('rim_side', rw) if abs(b[1] - a[1]) > 2 * abs(b[0] - a[0]) * wide(*a) else rw for a, b in e]
             for i, p in enumerate(P):
-                n0, n1 = N[max(0, i - 1)], N[min(i, len(N) - 1)]; m = n0 + n1; m = m / max(.18, m.length_squared) * 2 if m.length > 1e-6 else n0; I.append((p[0] + m.x * rw / wide(*p), p[1] + m.y * rw))
+                i0, i1 = max(0, i - 1), min(i, len(N) - 1); n0, n1 = N[i0], N[i1]; x = n0.x * n1.y - n0.y * n1.x
+                if abs(x) < .15: m = n0 + n1; m = m / max(.18, m.length_squared) * (ws[i0] + ws[i1])
+                else: m = Vector((ws[i0] * n1.y - ws[i1] * n0.y, ws[i1] * n0.x - ws[i0] * n1.x)) / x; m = m * min(1., 3 * max(ws[i0], ws[i1]) / m.length)
+                I.append((p[0] + m.x / wide(*p), p[1] + m.y))
             l['I'] = [(I[0][0], top)] + [q for q in I if q[1] < top - .004] + [(I[-1][0], top)]
         for d in l['D']:
             for a, b in e: add((a[0] + d, a[1]), (b[0] + d, b[1]), l.get('plain'))
@@ -80,7 +83,7 @@ def shell(it, C, w, top, layers, step=(7.5, .052), inner=None, inner_ramp=None, 
             for n in range(len(L) - 1, -1, -1):
                 l = L[n]; q = next(((c.x - d, c.y) for d in l['D'] if inside((c.x - d, c.y), l['P'])), None)
                 if q:
-                    k = wide(*q); g = (n, bool(l.get('rim')) and min(gap((q[0] * k, q[1]), (a[0] * k, a[1]), (b[0] * k, b[1])) for a, b in l['edge'] if min(a[1], b[1]) - .06 < q[1] < max(a[1], b[1]) + .06) < l['rim']); break
+                    k = wide(*q); g = (n, bool(l.get('rim')) and any(gap((q[0] * k, q[1]), (a[0] * k, a[1]), (b[0] * k, b[1])) < w_ for (a, b), w_ in zip(l['edge'], l['ws']))); break
         G.append(g)
     def off(g, p):
         l = L[g[0]]; a = (p.x / K + 180) % 360 - 180; return l['off'](p.y) + (l['relief'](a, p.y) if l.get('relief') else 0.) + (l.get('rise', .002) if g[1] else 0.)

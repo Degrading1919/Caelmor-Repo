@@ -1,6 +1,6 @@
 # Cinderweave silk: geometry
 
-27 December 2026. Second version after review round 1, untextured, both bodies. Waiting for round 2. Not in the game.
+27 December 2026. Third version after review round 2, untextured, both bodies. Waiting for round 3. Not in the game.
 
 Brief: `../briefs/mage/06_CINDERWEAVE_SILK.md`. Build: `cinderweave.py`. Pictures: `cinderweave_geometry.jpg`.
 
@@ -11,11 +11,11 @@ Black tailoring, pressed into knife pleats, each drawn with one orange thread. O
 | Piece | Triangles | GPU vertices |
 |---|---|---|
 | head | 1,131 / 1,131 | 771 / 779 |
-| torso | 2,806 / 2,792 | 2,190 / 2,195 |
+| torso | 2,806 / 2,792 | 2,167 / 2,165 |
 | hands | 2,512 / 2,512 | 2,422 / 2,355 |
-| legs | 6,870 / 6,955 | 6,052 / 6,235 |
+| legs | 6,888 / 6,981 | 6,077 / 6,256 |
 | feet | 2,510 / 2,510 | 1,970 / 1,959 |
-| **Set** | 15,829 / 15,900 | 13,405 / 13,523 |
+| **Set** | 15,847 / 15,926 | 13,407 / 13,514 |
 
 ## How it is built
 - Skirt: one stepped shell (`../tools/shell.py`), each place belongs to its topmost layer only. Eight pleats a side, each a flat face that rises to a sharp edge, 6 mm at the waist and 17 mm at the hem, and drops straight back. They fan out from the waist, with one thread down each edge.
@@ -27,7 +27,7 @@ Black tailoring, pressed into knife pleats, each drawn with one orange thread. O
 - Left out, as the brief says: the leather hip flaps and the thread on the cape hems.
 
 ## Movement test
-`lab_suite.mjs test`, 45 movements and poses on each body, 90 results. Skin in 63: 60 are the bare hands and fingers against the half gloves or the skirt, 3 are at the head. No leg skin.
+`lab_suite.mjs test`, 45 movements and poses on each body, 90 results. Skin in 63: 60 are the bare hands and fingers against the half gloves or the skirt, 3 are at the head. The test names only the deepest spot of each movement; in the pictures no leg skin shows either.
 
 Looked at on both bodies: standing, walk, run from the front and from behind, casting at 0.8, 1.2, 2.4 and 4.4 s, chop at 0.8 s, kneel, crouch, head bowed.
 
@@ -39,10 +39,14 @@ Looked at on both bodies: standing, walk, run from the front and from behind, ca
 - Cape in casting: collar piece and cape are one shell, so the lower one cannot come up through the upper one.
 - Forearm: flat, wider leather bands.
 
+## Changed after the second review
+- The pin moves exactly like the two edges it holds and stands a little further out, so it stays whole in casting.
+- The middle of the collar piece behind moves with the back, so the coat no longer comes through it.
+- The orange line runs round the whole front and back panel at the width of the pleat lines. A mistake in `shell.py` had made all side edges too thin.
+
 ## Known faults
 - Run at 0.2 and 0.5 s from the side: over the raised thigh the threads break off along an uneven line, where the thigh presses against the cloth.
 - Run at 0.1 s: a small dark gap in the front panel. Kneel: an uneven edge beside the panel.
 - Casting at 1.2 s: the left shoulder still folds up tightly.
-- Casting at 1.2 and 2.4 s from behind, man: a small dark notch in the middle of the collar piece.
 - Chop at 0.8 s: dark cloth ends under the raised arm; on the woman a small spot of neck skin.
 - Colors are placeholders.

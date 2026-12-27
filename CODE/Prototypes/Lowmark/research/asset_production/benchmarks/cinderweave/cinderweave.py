@@ -47,7 +47,7 @@ def press(p, high, gap, reach=5):
 def torso(b):
     it = new(b, 'Robe', 'torso'); f = (1., .9)[b.k]; shirt(it, ramp=CLOTH, hem=.028, collar=.004); H = trunk_hull(b); hem = Z(b, 1.044, 1.090); C = cape(b); CN = Norm(C); J, e = b.J['LeftArm'], b.E['LeftArm']; vb = calm(b); cb0 = cape_bind(b, C, arm=.44, back=.56, start=.125); SPN = {'Spine2': 1}
     def cb(p):          # in front the wrap stays more with the chest, or its corner folds over itself when an arm crosses
-        x = abs(p.x); t = .66 * soft((x - .01) / .07) * (1 - soft((p.y - C.cy + .02) / .08)) * (1 - soft((x - J.x - .03) / .09)); o = {n: q * (1 - t) for n, q in cb0(p).items()}; o['Spine2'] = o.get('Spine2', 0) + t; return {n: q for n, q in o.items() if q > 1e-4}
+        x = abs(p.x); t = .66 * soft((x - .01) / .07) * (1 - soft((p.y - C.cy + .02) / .08)) * (1 - soft((x - J.x - .03) / .09)); t += .75 * soft((p.y - C.cy - .02) / .08) * (1 - soft((x - .13) / .10)); o = {n: q * (1 - t) for n, q in cb0(p).items()}; o['Spine2'] = o.get('Spine2', 0) + t; return {n: q for n, q in o.items() if q > 1e-4}
     cb = pressed(CN, cb, u1=1.25)
     # the coat: fitted, closed in the middle, with long seams that run together toward the waist
     top = lambda a: Z(b, 1.285, 1.240) + .115 * f * abs(math.cos(rad(a))) ** .9; k = dict(role='wrap', bind=vb, smooth=62, th=.005); R = (.12, .26, .40, .54, .68, .80, .90); O = lambda t: .0030 - .014 * soft((t - .84) / .16)
@@ -80,7 +80,10 @@ def torso(b):
     t0 = Z(b, 1.506, 1.442); NH = Hull(r); plate(it, NH, 0, 180, curve((0, t0 - .078 * f), (.14, t0 - .050 * f), (.34, t0 - .010), (.6, t0), (1, t0 + (.004, .030)[b.k])), t0 - .10 * f, cols=SP(8), rows=(.4,), off=lambda s, t: .004 + .004 * (1 - t), rim='', bevel='t', edges='t', th=.007, lip=.05, bind='skin', center=True, role='wrap', ramp=DEEP, name='collar_inner', smooth=66)
     plate(it, NH, lambda t: mix(27, 9, t), 180, lambda s: t0 + mix(-.012, .016, soft(s * 2)) * f, t0 - .088 * f, cols=SP(7), rows=(.35, .7), off=lambda s, t: .011 + .004 * (1 - t), bevel='tl', edges='tl', rim='', th=.007, lip=.05, bind='skin', center=True, role='wrap', ramp=FACE, name='collar', smooth=40)
     # one pale six-sided pin
-    u = low(sy(lambda a: Z(b, 1.392, 1.340)))(4); p = CN(4, u, .030); pin(it, Vector((0, p.y, p.z)), .023 * f, .021 * f, SPN, 'pin', hole=False)
+    u = low(sy(lambda a: Z(b, 1.392, 1.340)))(4); p = CN(4, u, .030); w_ = {}
+    for a_ in (5, 355):          # the pin moves exactly like the two edges it holds
+        for n_, x_ in cb(CN(a_, u, 0.)).items(): w_[n_] = w_.get(n_, 0) + x_ / 2
+    pin(it, Vector((0, p.y - .013, p.z)), .023 * f, .021 * f, w_, 'pin', hole=False)
     # fitted sleeves with one sharp fold above the elbow; the lower sleeve is slim
     d = (e - J).normalized(); L = (e - J).length; cut = .32 * L; n_ = 14; wb, sb = cape_sleeve(b, vb, cb, J, d, cut)
     st = [('LeftArm', t) for t in (.32, .42, .52, .62, .72, .80, .86, .905)]; gr = (.002, .003, .006, .011, .017, .022, .019, .006)
@@ -92,9 +95,9 @@ def torso(b):
     for p in it.parts:          # the shoulder sits lower under the wrap
         if p['name'] in ('shirt', 'sleeve'):
             for v in p['v']: q = Vector((abs(v.x), v.y, v.z)) - J; h = q.dot(d); r = q - d * h; v -= Vector((math.copysign(r.x, v.x * r.x), r.y, r.z)).normalized() * .012 * soft((abs(v.x) - J.x + .07) / .035) * (1 - soft((h - cut) / .055)) * soft((r.z + .02) / .025)
-    N = lambda *n: [p for p in it.parts if p['name'] in n]; cp = N('cape', 'yoke'); gore(it, b, H, vb, CLOTH, Z(b, 1.225, 1.190), off=-.014, wide=Z(b, 1.07, 1.12), much=.7, covered=lambda a, z: hem + .01 < z < Z(b, 1.265, 1.222) + .115 * f * abs(math.cos(rad(a))) ** .9); beneath(N('gore'), cp, gap=.041, edge=.012, deep=.049); beneath(N('shirt'), cp, gap=.031, edge=.012, deep=.045)
-    for p in N('coat'): press(p, cp, .030, 2)
-    for p in N('thread'): press(p, cp, .024, 2)
+    N = lambda *n: [p for p in it.parts if p['name'] in n]; cp = N('cape', 'yoke'); gore(it, b, H, vb, CLOTH, Z(b, 1.225, 1.190), off=-.014, wide=Z(b, 1.07, 1.12), much=.7, covered=lambda a, z: hem + .01 < z < Z(b, 1.265, 1.222) + .115 * f * abs(math.cos(rad(a))) ** .9); beneath(N('gore'), cp, gap=.052, edge=.012, deep=.060); beneath(N('shirt'), cp, gap=.050, edge=.012, deep=.064)
+    for p in N('coat'): press(p, cp, .046, 2)
+    for p in N('thread'): press(p, cp, .041, 2)
     join(); return it
 
 def hands(b):

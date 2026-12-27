@@ -134,7 +134,7 @@ def legs(b):
     def cloth(a0, a1, hem, o, g, ramp, name, n, both=True):
         """a0, a1: angle by share of the height; hem: height by share round. Each step flares out toward its own hem."""
         O0 = out(o, g); zl = min(hem(i / 20) for i in range(21)); P = outline(a0, a1, top, hem, m=n)
-        for q in (P, [(-a, z) for a, z in P[::-1]])[:1 + both]: LAY.append(dict(name=name, path=q, off=lambda h: O0(h) + .017 * clamp((top - h) / (top - zl)) ** 3, ramp=ramp, rim=.032, rim_ramp=OCHRE, rise=.003, smooth=60))
+        for q in (P, [(-a, z) for a, z in P[::-1]])[:1 + both]: LAY.append(dict(name=name, path=q, off=lambda h: O0(h) + .017 * clamp((top - h) / (top - zl)) ** 3, ramp=ramp, rim=.032, rim_side=.010, rim_ramp=OCHRE, rise=.003, smooth=60))
     ex = lambda x0, x1, z1, back=False: (lambda t: C.at(mix(x0, x1, t) * f, mix(top, z1, t), back))
     # under-robe to just above the ground
     LAY.append(dict(name='under_robe', path=ring(lambda a: Z(b, .075, .078), top), off=out(-.026, -.008), ramp=DEEP, smooth=68))
@@ -160,7 +160,7 @@ def legs(b):
         t = (top - z) / (top - zf_[2]); x = mix(.050, .135, soft(t * 1.1)) * f; O = out(.0585, .020)(z) + .017 * t ** 3; q = lambda dx, o, dz=0.: C(C.at(x + dx * f, z + dz), z + dz, O + .010 + o); w = PW(q(0, 0))
         cord(it, [q(dx, .012) for dx in (-.036, -.033, -.018, 0, .018, .033, .036)], lambda t: (.0042, .0080, .0092, .0098, .0092, .0080, .0042)[round(t * 6)] * f, CLAY, w, 'toggle', n=8, both=False); cord(it, [q(math.cos(c_) * .011, .012 + .010 * abs(math.sin(c_)) - .006, math.sin(c_) * .0115 * f) for c_ in [math.tau * i / 10 for i in range(10)]], .0030, BELT, w, 'toggle_loop', n=5, loop=True, both=False)
     # trousers: they follow the leg itself. Under the skirt they have its colors, so a raised thigh that presses against the cloth reads as cloth lying tight over the leg
-    tight(it, b, lambda n, r: trousers(it, low=-.002, ramp=r), ((DEEP, 0., .36), (GREEN, .36, .66), (MOSS, .66, bb)), A.covers(b, 'legs'))
+    tight(it, b, lambda n, r: trousers(it, low=-.002, ramp=r), ((DEEP, 0., .26), (GREEN, .36, .66), (MOSS, .66, bb)), A.covers(b, 'legs'))
     return it
 
 def feet(b):

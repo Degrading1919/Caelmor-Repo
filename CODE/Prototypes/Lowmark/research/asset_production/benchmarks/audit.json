@@ -1522,9 +1522,9 @@
   "name": "Cinderweave Pleated Skirts",
   "category": "legs",
   "family": "steel",
-  "tris": 6955,
+  "tris": 6981,
   "budget": 9000,
-  "gpu_verts": 6235,
+  "gpu_verts": 6256,
   "zones": 2,
   "draw_calls": 1,
   "open_edges": 0,
@@ -1548,16 +1548,16 @@
   "set": "cinderweave_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 404368
+  "glb_bytes": 405592
  },
  "cinderweave_legs_male": {
   "id": "cinderweave_legs_male",
   "name": "Cinderweave Pleated Skirts",
   "category": "legs",
   "family": "steel",
-  "tris": 6870,
+  "tris": 6888,
   "budget": 9000,
-  "gpu_verts": 6052,
+  "gpu_verts": 6077,
   "zones": 2,
   "draw_calls": 1,
   "open_edges": 0,
@@ -1581,7 +1581,7 @@
   "set": "cinderweave_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 393792
+  "glb_bytes": 395300
  },
  "cinderweave_torso_female": {
   "id": "cinderweave_torso_female",
@@ -1590,7 +1590,7 @@
   "family": "steel",
   "tris": 2792,
   "budget": 9000,
-  "gpu_verts": 2195,
+  "gpu_verts": 2165,
   "zones": 2,
   "draw_calls": 1,
   "open_edges": 0,
@@ -1614,7 +1614,7 @@
   "set": "cinderweave_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 152972
+  "glb_bytes": 151292
  },
  "cinderweave_torso_male": {
   "id": "cinderweave_torso_male",
@@ -1623,7 +1623,7 @@
   "family": "steel",
   "tris": 2806,
   "budget": 9000,
-  "gpu_verts": 2190,
+  "gpu_verts": 2167,
   "zones": 2,
   "draw_calls": 1,
   "open_edges": 0,
@@ -1647,7 +1647,7 @@
   "set": "cinderweave_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 153232
+  "glb_bytes": 151944
  },
  "copper_feet_female": {
   "id": "copper_feet_female",
@@ -3629,6 +3629,336 @@
   "concept": "",
   "glb_bytes": 312476
  },
+ "flaremoth_feet_female": {
+  "id": "flaremoth_feet_female",
+  "name": "Flaremoth Wrapped Boots",
+  "category": "feet",
+  "family": "steel",
+  "tris": 3182,
+  "budget": 9000,
+  "gpu_verts": 2579,
+  "zones": 1,
+  "draw_calls": 1,
+  "open_edges": 0,
+  "sliver_tris": 0,
+  "size": [
+   0.555,
+   0.298,
+   0.241
+  ],
+  "min": [
+   -0.278,
+   -0.156,
+   -0.002
+  ],
+  "max": [
+   0.278,
+   0.142,
+   0.239
+  ],
+  "anchors": {},
+  "set": "flaremoth_armour",
+  "painted_later": [],
+  "concept": "",
+  "glb_bytes": 176708
+ },
+ "flaremoth_feet_male": {
+  "id": "flaremoth_feet_male",
+  "name": "Flaremoth Wrapped Boots",
+  "category": "feet",
+  "family": "steel",
+  "tris": 3182,
+  "budget": 9000,
+  "gpu_verts": 2578,
+  "zones": 1,
+  "draw_calls": 1,
+  "open_edges": 0,
+  "sliver_tris": 2,
+  "size": [
+   0.558,
+   0.303,
+   0.246
+  ],
+  "min": [
+   -0.279,
+   -0.173,
+   -0.002
+  ],
+  "max": [
+   0.279,
+   0.13,
+   0.244
+  ],
+  "anchors": {},
+  "set": "flaremoth_armour",
+  "painted_later": [],
+  "concept": "",
+  "glb_bytes": 176888
+ },
+ "flaremoth_hands_female": {
+  "id": "flaremoth_hands_female",
+  "name": "Flaremoth Dark Wraps",
+  "category": "hands",
+  "family": "steel",
+  "tris": 2528,
+  "budget": 9000,
+  "gpu_verts": 2071,
+  "zones": 1,
+  "draw_calls": 1,
+  "open_edges": 0,
+  "sliver_tris": 0,
+  "size": [
+   0.782,
+   0.16,
+   0.242
+  ],
+  "min": [
+   -0.391,
+   -0.063,
+   0.849
+  ],
+  "max": [
+   0.391,
+   0.098,
+   1.091
+  ],
+  "anchors": {},
+  "set": "flaremoth_armour",
+  "painted_later": [],
+  "concept": "",
+  "glb_bytes": 144272
+ },
+ "flaremoth_hands_male": {
+  "id": "flaremoth_hands_male",
+  "name": "Flaremoth Dark Wraps",
+  "category": "hands",
+  "family": "steel",
+  "tris": 2528,
+  "budget": 9000,
+  "gpu_verts": 2068,
+  "zones": 1,
+  "draw_calls": 1,
+  "open_edges": 0,
+  "sliver_tris": 0,
+  "size": [
+   0.889,
+   0.19,
+   0.269
+  ],
+  "min": [
+   -0.445,
+   -0.084,
+   0.834
+  ],
+  "max": [
+   0.445,
+   0.107,
+   1.103
+  ],
+  "anchors": {},
+  "set": "flaremoth_armour",
+  "painted_later": [],
+  "concept": "",
+  "glb_bytes": 144284
+ },
+ "flaremoth_head_female": {
+  "id": "flaremoth_head_female",
+  "name": "Flaremoth Hood",
+  "category": "head",
+  "family": "steel",
+  "tris": 1253,
+  "budget": 9000,
+  "gpu_verts": 962,
+  "zones": 1,
+  "draw_calls": 1,
+  "open_edges": 0,
+  "sliver_tris": 0,
+  "size": [
+   0.282,
+   0.298,
+   0.293
+  ],
+  "min": [
+   -0.141,
+   -0.149,
+   1.409
+  ],
+  "max": [
+   0.141,
+   0.149,
+   1.701
+  ],
+  "anchors": {},
+  "set": "flaremoth_armour",
+  "painted_later": [],
+  "concept": "",
+  "glb_bytes": 43748
+ },
+ "flaremoth_head_male": {
+  "id": "flaremoth_head_male",
+  "name": "Flaremoth Hood",
+  "category": "head",
+  "family": "steel",
+  "tris": 1254,
+  "budget": 9000,
+  "gpu_verts": 955,
+  "zones": 1,
+  "draw_calls": 1,
+  "open_edges": 0,
+  "sliver_tris": 0,
+  "size": [
+   0.296,
+   0.321,
+   0.299
+  ],
+  "min": [
+   -0.148,
+   -0.133,
+   1.46
+  ],
+  "max": [
+   0.148,
+   0.187,
+   1.759
+  ],
+  "anchors": {},
+  "set": "flaremoth_armour",
+  "painted_later": [],
+  "concept": "",
+  "glb_bytes": 43500
+ },
+ "flaremoth_legs_female": {
+  "id": "flaremoth_legs_female",
+  "name": "Flaremoth Broken Skirts",
+  "category": "legs",
+  "family": "steel",
+  "tris": 6231,
+  "budget": 9000,
+  "gpu_verts": 5238,
+  "zones": 1,
+  "draw_calls": 1,
+  "open_edges": 0,
+  "sliver_tris": 1,
+  "size": [
+   0.554,
+   0.508,
+   1.014
+  ],
+  "min": [
+   -0.287,
+   -0.238,
+   0.13
+  ],
+  "max": [
+   0.267,
+   0.269,
+   1.143
+  ],
+  "anchors": {},
+  "set": "flaremoth_armour",
+  "painted_later": [],
+  "concept": "",
+  "glb_bytes": 344020
+ },
+ "flaremoth_legs_male": {
+  "id": "flaremoth_legs_male",
+  "name": "Flaremoth Broken Skirts",
+  "category": "legs",
+  "family": "steel",
+  "tris": 6105,
+  "budget": 9000,
+  "gpu_verts": 5093,
+  "zones": 1,
+  "draw_calls": 1,
+  "open_edges": 0,
+  "sliver_tris": 0,
+  "size": [
+   0.568,
+   0.529,
+   0.972
+  ],
+  "min": [
+   -0.294,
+   -0.249,
+   0.125
+  ],
+  "max": [
+   0.274,
+   0.28,
+   1.097
+  ],
+  "anchors": {},
+  "set": "flaremoth_armour",
+  "painted_later": [],
+  "concept": "",
+  "glb_bytes": 335308
+ },
+ "flaremoth_torso_female": {
+  "id": "flaremoth_torso_female",
+  "name": "Flaremoth Broken Cape",
+  "category": "torso",
+  "family": "steel",
+  "tris": 6349,
+  "budget": 9000,
+  "gpu_verts": 4752,
+  "zones": 2,
+  "draw_calls": 1,
+  "open_edges": 0,
+  "sliver_tris": 0,
+  "size": [
+   0.71,
+   0.348,
+   0.525
+  ],
+  "min": [
+   -0.355,
+   -0.17,
+   0.947
+  ],
+  "max": [
+   0.355,
+   0.178,
+   1.472
+  ],
+  "anchors": {},
+  "set": "flaremoth_armour",
+  "painted_later": [],
+  "concept": "",
+  "glb_bytes": 317400
+ },
+ "flaremoth_torso_male": {
+  "id": "flaremoth_torso_male",
+  "name": "Flaremoth Broken Cape",
+  "category": "torso",
+  "family": "steel",
+  "tris": 6382,
+  "budget": 9000,
+  "gpu_verts": 4740,
+  "zones": 2,
+  "draw_calls": 1,
+  "open_edges": 0,
+  "sliver_tris": 0,
+  "size": [
+   0.851,
+   0.416,
+   0.616
+  ],
+  "min": [
+   -0.426,
+   -0.173,
+   0.913
+  ],
+  "max": [
+   0.426,
+   0.243,
+   1.53
+  ],
+  "anchors": {},
+  "set": "flaremoth_armour",
+  "painted_later": [],
+  "concept": "",
+  "glb_bytes": 317216
+ },
  "goatleather_feet_female": {
   "id": "goatleather_feet_female",
   "name": "Goat Leather Boots",
@@ -5152,13 +5482,13 @@
   "name": "Memorywarden Skirts",
   "category": "legs",
   "family": "steel",
-  "tris": 8974,
+  "tris": 8844,
   "budget": 9000,
-  "gpu_verts": 6841,
+  "gpu_verts": 6720,
   "zones": 2,
   "draw_calls": 1,
   "open_edges": 0,
-  "sliver_tris": 7,
+  "sliver_tris": 1,
   "size": [
    0.741,
    0.633,
@@ -5178,20 +5508,20 @@
   "set": "memorywarden_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 450528
+  "glb_bytes": 443028
  },
  "memorywarden_legs_male": {
   "id": "memorywarden_legs_male",
   "name": "Memorywarden Skirts",
   "category": "legs",
   "family": "steel",
-  "tris": 8832,
+  "tris": 8774,
   "budget": 9000,
-  "gpu_verts": 6760,
+  "gpu_verts": 6694,
   "zones": 2,
   "draw_calls": 1,
   "open_edges": 0,
-  "sliver_tris": 4,
+  "sliver_tris": 6,
   "size": [
    0.763,
    0.657,
@@ -5211,7 +5541,7 @@
   "set": "memorywarden_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 445432
+  "glb_bytes": 441388
  },
  "memorywarden_torso_female": {
   "id": "memorywarden_torso_female",
