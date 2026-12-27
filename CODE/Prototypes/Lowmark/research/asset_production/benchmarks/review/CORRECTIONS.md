@@ -195,3 +195,12 @@ Rendered from the commit on both bodies: Steel standing and in 12 views in movem
 Small and open: a few thin pale flecks on the man's navy band in the run, seen from behind close up; and the two small points from round 2.
 
 **Serpent legs and hands pass.** The skirt scales part clearly, the trim is cream, and hide, cloth and leather differ also in paint only. Shade at Greyharrow is still to be checked in the game. The torso waits for its shape.
+
+### Steel, chest while casting: the cause, settled
+
+I was wrong to call for a clip change. The movement thread swung the arm 15 to 45 degrees outward and moved the shoulder back, up and down, and the patch stayed. I checked the model (d07bde8, man): breastplate and backplate each follow one chest bone completely, so neither bends nor gets cut in casting. All three shoulder lames follow the upper arm completely. When the arm swings forward they leave with it, and the armhole between the two plates lies open. The dark patch is the mail in that opening, not an arm through the plate.
+
+**So the clip stays as it is, and its clearance result stands.** What remains is a question of cover on the model:
+- Try once to keep the armhole covered, for example with the top lame following the shoulder bone instead of the upper arm, or a small fixed plate under it. It must not spoil idle, walk, run and the weapon swings.
+- Clean up the thin pale slivers at the lower edge of the opening in either case.
+- If the cover does not work in one try, leave it. Mail showing at the armhole is believable armor. Collin should then see that moment and decide.
