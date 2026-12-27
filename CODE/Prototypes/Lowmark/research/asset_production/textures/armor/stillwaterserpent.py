@@ -59,6 +59,10 @@ def panel(s, i, line, streak=.5, base=0., tip=None, lean=.25, grow=1., scale=Non
     v = v + 0.; v = v - .055 * b.clip(-1.2, 1.2) ** 2 - .14 * gauss(D - .003, .0045); f = grow * step(.1, .4, t)
     for d in (.014, .028): v = v - .035 * f * gauss(D - d, .0032) + .025 * f * gauss(D - d - .005, .003)
     e = belly(p, x, -.03); return p, [(None, (v, pal, r, m), []), (soft_, (np.full(len(v), .40, F) + .08 * p.N[:, 2] - shade(p, .30, .18), TRIM, np.full(len(v), .62, F), np.zeros(len(v), F)), []), (pale, e, [])]
+def level(p, z, n=48):
+    """Height within a wrap, 0 at its lower and 1 at its upper edge, measured all the way round the body without a start line."""
+    a = (np.arctan2(p.P[:, 1] - .02, p.P[:, 0]) / (2 * np.pi) + .5) * n; b = a.astype(int) % n; ok = [j for j in range(n) if (b == j).sum() > 20]; E = np.array([np.percentile(z[b == j], (3, 97)) for j in ok]); c = np.array(ok) + .5; kern = np.array([1, 2, 3, 2, 1]) / 9
+    lo, hi = (np.convolve(np.pad(np.interp(np.arange(n) + .5, c, E[:, q], period=n), 2, mode='wrap'), kern, 'valid') for q in (0, 1)); lo, hi = (np.interp(a, np.arange(n) + .5, q, period=n) for q in (lo, hi)); return ((z - lo) / np.maximum(hi - lo, .03)).clip(0, 1)
 def sash(s, i, face, pale=False, streak=.6, scales_=False, base=0.):
     """A diagonal chest wrap: smooth, with one streak along it. The pale one carries two or three long soft belly folds instead."""
     Q = Line(s.P, np.array([0, 0, -1.])); Q.m = np.array([0, 0, 0]); p = Plate(s, [i], Q, face, 'round'); soft(p, .62); back = .62 + .32 * step(-.07, -.01, p.P[:, 1]); p.ao, p.al = np.maximum(p.ao, back), np.maximum(p.al, back)      # the mantle's baked shadow on side and back would show as a swirl once the mantle lifts
@@ -69,7 +73,7 @@ def sash(s, i, face, pale=False, streak=.6, scales_=False, base=0.):
         v = v - .22 * step(.15, .0, k) - .22 * step(.85, 1., k) - .08 * step(.12, .0, g) - .08 * step(.88, 1., g) + .05 * gauss(k - .5, .22)      # rounded: darker toward its edges
         return p, [(None, (v, BELLY, np.full(len(v), .70, F), np.zeros(len(v), F)), [])]
     st = gauss(k - .58 - bend, .10) * step(.12, .4, g) * step(.92, .6, g); fc, show = (rows(al - a0, (w - lo) / 1.19, .030, .15, .2), step(.42, .22, k + .06 * noise(p.P / .05, 57)) * step(.04, .12, k) * step(.05, .2, g) * step(.98, .8, g)) if scales_ else (None, 0.)
-    v, pal, r, m = serpent(p, fc, show, base=base, grad=.14, streak=.7 * streak * st, seed=i); v = v + .13 * (step(.25, .75, k) - .5) - .12 * step(.14, .0, k)      # each wrap runs from dark to light, so the wraps part in shade, where no sheen helps
+    v, pal, r, m = serpent(p, fc, show, base=base, grad=.14, streak=.7 * streak * st, seed=i); h = level(p, z); v = v + .13 * (step(.25, .75, h) - .5) - .12 * step(.14, .0, h)      # each wrap runs from dark to light, so the wraps part in shade, where no sheen helps
     return p, [(None, (v, pal, r - .05 - .04 * st, m), [])]
 def strap(s, ids_line, i, side=False):
     """A reed strap. Round a limb it is measured from its own middle height; a hanging strap from its own middle line."""
