@@ -1289,3 +1289,34 @@ At 0.5 s of the run its corner also lies over the buckle, on the man as the note
 2. **Casting at 1.2 s.** On the woman a dark pointed end stands up in front of the band, and at the neck a small piece of the scarf pokes through it. On the man there is one dark hole in the band. All are in plain view from the front. End the thin lower layer further back under the band.
 
 Small: from behind, a bright frayed edge shows on the left shoulder at 1.2 s, on both bodies. With about 20,470 triangles it lies just above the provisional 20,000; the bands on the boots are a place to save.
+
+## Volkhari flameward, round 3 (eca4fa3)
+
+![Volkhari flameward, round 3](volkhari_3.jpg)
+
+**Passes on both bodies.** In chopping the band now follows the back; on the woman a narrow slit is left near the neck at 0.8 s, which is acceptable. In casting at 1.2 s the hole in the man's band and the dark pointed end on the woman are gone.
+
+To fix before painting, small:
+- Casting at 1.2 s, woman: I still see a corner of the scarf coming through the band at the neck, from 0 and from 40 degrees. The notes say it is gone.
+- Casting at 0.8 s: the band's edge at the left shoulder is uneven, with a short dark slit on the woman.
+- The light corner on the left shoulder from behind at 1.2 s, both bodies.
+
+The marks on the cloth still wait for Collin.
+
+## Ember-hardened hide, front cloth, second version (eca4fa3)
+
+![Ember-hardened hide and Ashsteel](ember_5_ashsteel_front.jpg)
+
+**Enough on the woman, not yet on the man.** The walk and the lunge now lift in a slant on both. On the woman the run shows only a small step in the hem.
+
+1. **Man, front cloth.** At 0.1 s of the run a narrow square flap still hangs beside the raised thigh, apart from the rest of the cloth. Standing, the cloth is pinched to a narrow strip with a step in the hem, while the woman's hangs wide and even. Build the man's the way the woman's is built, with the same width at the hem. That should solve both.
+
+The corner over the buckle at 0.5 s can stay as an open remark; it lasts a moment and the arm covers it from most sides.
+
+## Ashsteel, shorter front plate (eca4fa3)
+
+To the question whether it hurts the outline: **yes, and I take back the pass for the front of the skirt.** On the sheet the long pointed center plate closes the skirt and carries the ember seam down to the thighs. Now a black wedge stands open below the belt, standing and walking, on both bodies, and the plates left and right of it end in unrelated steps. The run, the crouch and the lunge are clean, so the reason for the change is solved.
+
+1. **Close the center again without the long plate.** Keep the short plate, and widen the inner plate on each side until the two meet below it in the middle, each following its own thigh. Cut their lower edges on a slant, so that together they form the sheet's point. The gap between them then opens only when a leg is raised.
+
+The rest of Ashsteel still passes.
