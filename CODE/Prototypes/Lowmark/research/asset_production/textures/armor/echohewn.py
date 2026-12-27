@@ -76,8 +76,8 @@ def plates(s):
         # the mantle: outside stiff and flat, inside dark, marks front and back
         p = whole(3, lo=.82); x, y, z = p.P.T; D = band(p); rad = p.P - np.array([0, .03, 1.30 if man else 1.26]); out = (p.N * rad).sum(1) > 0; v, pal, r, m = stiff(p, p.u, p.v, D, 2)
         top = (z - z.min()) / np.ptp(z); v = v + .035 * gauss(top - .62, .16) - .05 * step(.45, .05, top) - .04 * step(.85, 1., top); front, back = out & (y < .03) & (p.N[:, 1] < .15), out & (y > .03) & (p.N[:, 1] > .0); on = np.zeros(len(x), F); zc = s.P[s.C == 7][:, 2].min() + .004
-        for sx in (1, -1):
-            for n, xc in enumerate((.092, .118)): q, d = bar(sx * x - xc * k, z - zc + .006 * n, .0085, .058 * k, .12); on = np.maximum(on, q * front); v = v - .15 * gauss(d - .0018, .0017) * front
+        for sx in (1, -1):      # hers sit higher and nearer the middle: her horn tips swing over the lower chest in the walk
+            for n, xc in enumerate((.092, .118) if man else (.068, .090)): q, d = bar(sx * x - xc * k, z - zc - (0 if man else .025) + .006 * n, .0085, .058 * k if man else .045, .12); on = np.maximum(on, q * front); v = v - .15 * gauss(d - .0018, .0017) * front
         zb = z.min() + .175 * k
         for xc, h in ((-.030, .105), (0, .160), (.030, .105)): q = flute(x - xc * k, z - zb, h * k, .0062); on = np.maximum(on, q * back); v = v - .11 * gauss(np.abs(x - xc * k) - .0045, .0018) * back * (np.abs(z - zb) < h * k / 2.1)
         inn = light(p, p.u, p.v, 6, -.06, INSIDE); yield p, [(None, (v, pal, r, m), []), marks(p, on), (~out, inn, []), (pale[p.i], cream(p), [])]

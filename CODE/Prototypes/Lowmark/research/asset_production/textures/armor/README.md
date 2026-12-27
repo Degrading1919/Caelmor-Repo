@@ -150,6 +150,6 @@ Recipe: [echohewn.py](echohewn.py). Shapes: a7c9a7f, woman's legs 9adab45. Not a
 - Trousers are dark violet to mid thigh and fade to brown, so nothing brown shows beside the apron in the run.
 - Baked shadow is lifted under the belt and hip layer, where it showed as smudges in the run.
 - Checks: `verify.py` BAD 0 of 10. Shimmer .99 to 1.18 gray levels against .92 to 1.26 for the unpainted model, so it comes from the shapes and cream edges, not from the paint (Steel: .74 to .88).
-- Still open, in the shapes: at 0.96 s of the cast, seen from behind, the underskirt pokes through the back tail on both bodies.
+- Round 3: paint moved to the final weights (legs a77bf30, woman's torso c8546de), `verify.py` BAD 0 of 10. The woman's mantle slots sit about 2.5 cm higher, nearer the center and a little shorter than the man's, so her horn tips stay clear of them in the walk. The tail no longer breaks in the cast; a small notch in its cream edge remains, and on the woman a brown trouser spike shows at the hem at 0.96 s. Pictures: `../review/echohewn_r3_motion.jpg`.
 
 Pictures: `../review/echohewn_r2_{male,female,motion}.jpg`.
