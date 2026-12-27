@@ -9,7 +9,13 @@ from plate import Hull, Sweep, Limb, crease, under, plate, curve, line, soft, cl
 from slab import normal, rivet, slat, along, slim, nape
 BLACK = ('#1d1c20', '#35333a', '#47444c', '#77737c'); BRAND = ('#2e1511', '#5b2b21', '#7d3f31', '#9a5a49'); MAIL = ('#121215', '#1e1e22', '#2c2c31', '#45454b'); BOOT = ('#131215', '#222126', '#323036', '#4a474e'); SOLE = ('#0e0d0f', '#1a191c', '#28262a', '#3c393f')
 new = lambda b, n, slot: Worn(b, 'x', 'Cinderbrand ' + n, slot, 'steel', 9000, metal=BLACK); Z = lambda b, m, f: (m, f)[b.k]; CH, WB, HP, TH, KN = {'Spine2': 1}, {'Spine1': 1}, {'Hips': 1}, {'LeftUpLeg': 1}, {'LeftLeg': 1}
-PL = dict(rim='', smooth=30, bw=.0085, bd=.0048); X, Y_ = Vector((1, 0, 0)), Vector((0, 1, 0)); SP = lambda n: tuple(i / n for i in range(1, n))
+PL = dict(rim='', smooth=30, bw=.0085, bd=.0048); X, Y_ = Vector((1, 0, 0)), Vector((0, 1, 0)); RIMS = dict(breast=(.0115, .0048), back_plate=(.0100, .0042), belly=(.0100, .0042), yoke=(.0095, .0040), waist=(.0105, .0046), pauldron=(.0115, .0050), panel=(.0095, .0040), tasset=(.0100, .0042), middle=(.0105, .0044), tail=(.0105, .0044), rear=(.0105, .0044), cuff=(.0085, .0036), knee=(.0105, .0050), shield=(.0085, .0038), foot_plate=(.0075, .0032), toe_plate=(.0075, .0032), brow=(.0070, .0030), neck_guard=(.0075, .0034), shackle=(.0125, .0060))
+flat_plate = plate
+def plate(it, S, *a, **k):
+    """Every main plate carries a raised, beveled rim along its free edges."""
+    if k.get('name') in RIMS and k.get('bevel'): k['rim'] = k.pop('bevel'); k['rw'], k['rise'] = RIMS[k['name']]; k.pop('bw', None); k.pop('bd', None)
+    return flat_plate(it, S, *a, **k)
+SP = lambda n: tuple(i / n for i in range(1, n))
 jaw = lambda s, c, e, k: mix(c, e, abs(s)) + k * math.sin(math.pi * min(1, abs(s))) ** .9      # an edge scooped out between a point at s = 0 (height c) and one at s = 1 (height e)
 
 def brand(it, S, a, h, w, bind, off, dn=-1, both=True):
@@ -27,14 +33,14 @@ def chest_hull(b):
     H = Hull(r); H.keel = lambda a, h: .012 * max(0, 1 - abs(a) / 15) + .008 * max(0, 1 - abs(180 - a) / 13); return H
 
 def torso(b):
-    it = new(b, 'Shackled Plate', 'torso'); shirt(it, ramp=MAIL, hem=.028, collar=.006); nape(it, b); H = chest_hull(b); f = (1., .88)[b.k]; top, tip, hem = Z(b, 1.462, 1.396), Z(b, 1.178, 1.186), Z(b, 1.050, 1.094); C = (.08, .20, .34, .48, .62, .76, .88)
+    it = new(b, 'Shackled Plate', 'torso'); shirt(it, ramp=MAIL, hem=.028, collar=.006); nape(it, b); H = chest_hull(b); f = (1., .88)[b.k]; top, tip, hem = Z(b, 1.462, 1.396), Z(b, 1.150, 1.166), Z(b, 1.050, 1.094); C = (.08, .20, .34, .48, .62, .76, .88)
     for back in (0, 1):
         w = (lambda q: 180 - q) if back else (lambda q: q)
         # the belly: side plates that tuck under the chest, with a sunken line where they meet it
-        plate(it, H, w(0), w(92 if not back else 90), lambda s: tip + (.055 + .075 * s) * f, hem - .012, cols=C, rows=(.22, .45, .72), off=lambda s, t, o=.0025 * (1 - back): o - .014 * (1 - soft(t / .34)) - .012 * soft((t - .80) / .2), bevel='', edges='r' if not back else '', bind=WB, center=True, name='belly', **PL)
+        plate(it, H, w(0), w(92 if not back else 90), lambda s: tip + (.055 + .075 * s) * f, lambda s, back=back: jaw(s, *((Z(b, 1.068, 1.102), Z(b, 1.112, 1.140)) if not back else (Z(b, 1.084, 1.114), Z(b, 1.110, 1.138))), .010), cols=C, rows=(.22, .45, .72), off=lambda s, t, o=.0025 * (1 - back): o - .014 * (1 - soft(t / .34)) + .0085 * soft((t - .55) / .4), bevel='b', edges='br' if not back else 'b', lip=.03, bind=WB, center=True, name='belly', **PL)
         # chest: scooped armholes, and a lower edge scooped from the armpit to a deep point
         if not back:
-            side = curve((0, 80), (.18, 64), (.42, 55), (.66, 60), (.88, 78), (1, 90)); lo = lambda s: jaw(s, tip, tip + .100 * f, .024 * f)
+            side = curve((0, 80), (.18, 64), (.42, 63), (.66, 68), (.88, 78), (1, 90)); lo = lambda s: jaw(s, tip, tip + .100 * f, .024 * f)
             plate(it, H, 0, side, curve((0, top - .066 * f), (.35, top - .046 * f), (.75, top - .010), (1, top)), lo, cols=C, rows=(.14, .30, .46, .62, .78, .90), off=lambda s, t: .0095 + .004 * soft((t - .8) / .2), bevel='rbt', edges='rbt', bind=CH, center=True, name='breast', lip=.03, th=.007, **PL)
         else:
             side = curve((0, 82), (.18, 68), (.42, 58), (.66, 62), (.88, 78), (1, 89)); m = tip + .045 * f
@@ -44,7 +50,7 @@ def torso(b):
             plate(it, H, 180, curve((0, 99), (1, 112)), curve((0, top + .004), (1, top + .006)), yo, cols=(.06, .14, .26, .40, .55, .70, .85), rows=(.35, .7), off=.0150, bevel='rb', edges='rb', bind=CH, center=True, name='yoke', lip=.02, **PL)
     # waist: one scooped band with a point in front, so chest and waist close like two jaws
     wt = Z(b, 1.108, 1.136); pt = Z(b, .982, 1.014); BT = lambda v: (lambda w: {'Spine': w, 'Hips': 1 - w} if 0 < w < 1 else {'Spine': 1} if w else HP)(1 - soft((v.y + .03) / .12)); WH = Hull([(z, w_, q, r, 2.3) for z, w_, q, r in (Z(b, ((.96, .170, .140, .154), (1.02, .149, .133, .124), (1.06, .140, .128, .113), (1.12, .146, .131, .122)), ((1.00, .150, .121, .130), (1.05, .129, .117, .097), (1.09, .117, .112, .082), (1.15, .122, .118, .090))))]); WH.keel = H.keel
-    plate(it, WH, 0, 180, lambda s: wt - .020 * f * soft(1 - s / .22) + .006 * s, lambda s: jaw(clamp(s / .5), pt, wt - .070 * f, .012 * f), cols=(.05, .11, .19, .28, .38, .5, .62, .75, .88), rows=(.3, .62), off=lambda s, t: .004 + .006 * t, bevel='tb', edges='tb', bind=BT, center=True, name='waist', lip=.016, th=.007, **PL)
+    plate(it, WH, 0, 180, lambda s: wt - .006, lambda s: jaw(clamp(s / .5), pt, wt - .070 * f, .012 * f), cols=(.05, .11, .19, .28, .38, .5, .62, .75, .88), rows=(.3, .62), off=lambda s, t: -.004 + .012 * soft(t / .6), bevel='b', edges='b', bind=BT, center=True, name='waist', lip=.016, th=.007, **PL)
     for z in (Z(b, 1.142, 1.164), Z(b, 1.196, 1.206)):      # two clamps a side hold front and back together
         P, N = along(H, 73, 107, z, z, 6, .0060); slat(it, P, N, .0115, .0065, WB if z < Z(b, 1.17, 1.18) else WB, 'clamp', bev=.003)
         for a in (77, 103): n = normal(H, a, z); it.stud(H(a, z) + n * .0125, n, .0060, .0040, 7, 'metal', WB, True, ramp=BRAND)
@@ -56,21 +62,19 @@ def torso(b):
 def collar(it, b, H, f, top):
     # a plain gorget closes the neck, the shackle lies round it
     plate(it, H, 0, 180, curve((0, top + .004), (.3, top + .016), (1, top + .022)), curve((0, top - .100 * f), (.2, top - .078 * f), (.45, top - .052 * f), (1, top - .040 * f)), cols=(.1, .22, .36, .5, .64, .8), rows=(.5,), off=.0035, bevel='', edges='', bind=CH, center=True, name='gorget', **PL)
-    if b.k == 0: r = [(1.41, .126, .108, .148, 2.1), (1.475, .118, .102, .142, 2.1), (1.525, .115, .102, .139, 2.1)]
-    else: r = [(1.35, .113, .099, .120, 2.1), (1.412, .105, .096, .112, 2.1), (1.46, .102, .096, .109, 2.1)]
-    N = Hull(r); t = Z(b, 1.504, 1.442); d = .062 * f; tp = lambda s: t - .014 * f * (1 - soft(s / .3)); C = (.09, .2, .32, .44, .56, .68, .80, .91)
-    plate(it, N, 0, 180, tp, lambda s: tp(s) - d, cols=C, rows=(.5,), off=.002, bevel='tb', edges='tb', bind=CH, center=True, name='shackle', th=.012, lip=.02, smooth=34, rim='', bw=.0075, bd=.0050)
+    if b.k == 0: r = [(1.41, .132, .114, .152, 2.1), (1.475, .125, .109, .148, 2.1), (1.525, .122, .109, .146, 2.1)]
+    else: r = [(1.35, .119, .105, .125, 2.1), (1.412, .112, .102, .118, 2.1), (1.46, .109, .102, .115, 2.1)]
+    N = Hull(r); t = Z(b, 1.504, 1.442); d = .068 * f; tp = lambda s: t - .014 * f * (1 - soft(s / .3)); C = (.09, .2, .32, .44, .56, .68, .80, .91)
+    plate(it, N, 0, 180, tp, lambda s: tp(s) - d, cols=C, rows=(.5,), off=.002, bevel='tb', edges='tb', bind=CH, center=True, name='shackle', th=.012, lip=.02, smooth=34)
     P = lambda a, z, o: N(a, z, o); mz = lambda a: tp(a / 180) - d / 2
     for a in (8,):      # two hinge leaves meet at one pin in front
-        q, n = along(N, a, a + 17, mz(a), mz(a), 3, .0015); slat(it, q, n, .0165 * f, .0060, CH, 'hinge', bev=.003); m = normal(N, a + 11, mz(a)); it.stud(N(a + 11, mz(a)) + m * .0075, m, .0058, .0038, 7, 'metal', CH, True, ramp=BRAND)
+        q, n = along(N, a, a + 17, mz(a), mz(a), 3, .0010); slat(it, q, n, .0185 * f, .0085, CH, 'hinge', bev=.003); m = normal(N, a + 11, mz(a)); it.stud(N(a + 11, mz(a)) + m * .0095, m, .0058, .0038, 7, 'metal', CH, True, ramp=BRAND)
     c = N(0, mz(0), .0085); cord(it, [c + U * z for z in (-.036 * f, -.034 * f, .034 * f, .036 * f)], lambda u: .0085 * f, None, CH, 'pin', n=8, role='metal')
     # behind: a staple, and a ring that lies on the yoke
-    c = N(180, mz(180), .004); cord(it, [c + X * (.0125 * f * math.cos(q)) + Y_ * (.016 * math.sin(q)) - U * .004 for q in [math.pi * i / 6 for i in range(7)]], .0048, None, CH, 'staple', n=6, role='metal')
-    rz = Z(b, 1.352, 1.342) + .027 * f; hi = c - U * .006 + Y_ * .012; R = .0265 * f; ring = [Vector((R * math.sin(q), 0, rz + .004 + (R * 1.18) * math.cos(q))) for q in [math.tau * i / 16 for i in range(16)]]
-    for p in ring: s_ = soft((p.z - rz - .010) / .03); p.y = max(H(180, p.z, .0200).y, mix(-9., hi.y, s_) if s_ > .95 else -9.)
-    zt = max(p.z for p in ring); k = (hi.z - rz - .004) / (zt - rz - .004); 
-    for p in ring: p.z = rz + .004 + (p.z - rz - .004) * (k if p.z > rz + .004 else 1.)
-    cord(it, ring, .0056 * f, None, CH, 'ring', n=6, loop=True, role='metal', up=lambda p: Y_)
+    c = N(180, mz(180), .004); cord(it, [c + X * (.0150 * f * math.cos(q)) + Y_ * (.024 * math.sin(q)) - U * .004 for q in [math.pi * i / 6 for i in range(7)]], .0068, None, CH, 'staple', n=6, role='metal')
+    rz = Z(b, 1.352, 1.342) + .027 * f; hi = c - U * .004 + Y_ * .017; R = .0300 * f; rz = hi.z - R; ring = [Vector((R * math.sin(q), 0, rz + R * math.cos(q))) for q in [math.tau * i / 16 for i in range(16)]]
+    for p in ring: s_ = soft((p.z - rz - .010) / .03); p.y = max(H(180, p.z, .0270).y, mix(hi.y, H(180, p.z, .0270).y, 1 - s_))
+    cord(it, ring, .0088 * f, None, CH, 'ring', n=8, loop=True, role='metal', up=lambda p: Y_)
 
 def shoulders(it, b, f):
     """One large plate. Its lower edge is scooped between two hooks that turn down over the arm."""
@@ -88,10 +92,10 @@ def hands(b):
     # the elbow edge is scooped from a point outside to the inner side
     tp = lambda s: (lambda u: -.022 + .066 * soft(u / .62) ** .75 - .010 * soft((u - .62) / .38))(abs(2 * s - 1)); C = (.06, .14, .22, .30, .38, .445, .5, .555, .62, .70, .78, .86, .94)
     plate(it, V, -180, 180, tp, L - .030, cols=C, rows=(.14, .28, .55), off=lambda s, t: .013 * (1 - soft(t / .32)) * (.4 + .6 * math.cos(math.pi * (s - .5))) + .001, bevel='t', edges='t', bind=B, name='cuff', lip=.03, **PL)
-    sz0, sz1 = L - .056 * f, L - .004; SC = SP(16); plate(it, V, 0, 360, sz0, sz1, cols=SC, rows=(.5,), off=lambda s, t: .0095 + .004 * t, bevel='tb', edges='tb', bind=B, name='shackle', th=.010, inside=False, lip=.016, smooth=34, rim='', bw=.0065, bd=.0045)
-    zm = (sz0 + sz1) / 2; brand(it, V, 66, zm, .0165 * f, B, .0115, dn=1)
+    sz0, sz1 = L - .056 * f, L - .004; SC = SP(16); plate(it, V, 0, 360, sz0, sz1, cols=SC, rows=(.5,), off=lambda s, t: .0110 + .004 * t, bevel='tb', edges='tb', bind=B, name='shackle', th=.010, inside=False, lip=.016, smooth=34)
+    zm = (sz0 + sz1) / 2; brand(it, V, 66, zm, .0165 * f, B, .0150, dn=1)
     # the ring lies flat on the back of the cuff, its pin beside it
-    at = local(V, 0, zm, 1); cord(it, [at(.0195 * f * math.cos(q), .0165 * f * math.sin(q), .0165) for q in [math.tau * i / 14 for i in range(14)]], .0040, None, B, 'ring', n=6, loop=True, role='metal', both=True, up=lambda p: p - at(0, 0, -.03)); cord(it, [at(-.0195 * f, z, .0170) for z in (-.019 * f, -.017 * f, .017 * f, .019 * f)], .0060, None, B, 'pin', n=7, role='metal', both=True)
+    at = local(V, 0, zm, 1); cord(it, [at(.0195 * f * math.cos(q), .0165 * f * math.sin(q), .0195) for q in [math.tau * i / 14 for i in range(14)]], .0058, None, B, 'ring', n=6, loop=True, role='metal', both=True, up=lambda p: p - at(0, 0, -.03)); cord(it, [at(-.0195 * f, z, .0195) for z in (-.019 * f, -.017 * f, .017 * f, .019 * f)], .0060, None, B, 'pin', n=7, role='metal', both=True)
     p, x, n, u = hand_frame(b); hh, ht = b.J['LeftHand'], b.E['LeftHand']; hl = (ht - hh).length; hb = tuple(q for q in set(b.dom) if q.startswith('LeftHand') and 'Thumb' not in q); HB_ = {'LeftHand': 1}
     M = Limb(b, hb, hh, ht - hh, n, [(k * hl, .0085) for k in (.05, .3, .6, .85, 1.)], second=(0, 1, 0), half=.012); M.keel = crease(16, .0035); cc = (.13, .27, .42, .5, .58, .73, .87)
     for i, (h0, h1, o) in enumerate(((.60, .93, .0010), (.40, .70, .0045), (-.10, .50, .0080))):      # two knuckle plates under a split hand plate, each edge scooped between points
@@ -132,28 +136,29 @@ def legs(b):
 
 def knees(it, b, f):
     J, hip, ank = b.J['LeftLeg'], b.J['LeftUpLeg'], b.J['LeftFoot']; up = (J - hip).normalized(); dn = (ank - J).normalized(); FR, O = (0, -1, 0), (1, 0, 0); hz = lambda z: J.z - z
-    K = Limb(b, ('LeftUpLeg', 'LeftLeg'), J, up, FR, ((-.12, .013), (-.08, .014), (-.03, .017), (.0, .019), (.04, .020)), O); K.keel = crease(20, .010); kt, kb, ks, hk = Z(b, .616, .628), Z(b, .500, .512), Z(b, .540, .552), Z(b, .482, .494)
+    K = Limb(b, ('LeftUpLeg', 'LeftLeg'), J, up, FR, ((-.12, .013), (-.08, .014), (-.03, .017), (.0, .019), (.04, .020)), O); K.keel = crease(20, .010); kt, kb, ks, hk = Z(b, .626, .638), Z(b, .492, .504), Z(b, .546, .558), Z(b, .458, .470)
     L = (ank - J).length; G = Limb(b, ('LeftLeg',), J, dn, FR, ((.02, .013), (.09, .012), (.15, .011), (.22, .010), (.29, .010), (L - .085, .012)), O, half=.024); G.keel = crease(18, .009); hs = hz; it.shin, it.kneecap = G, K
     # smooth ridged shin, open edge behind, scooped over the instep
     bt = hs(Z(b, .150, .148)); C = (.08, .17, .26, .36, .44, .5, .56, .64, .74, .83, .92)
     plate(it, G, -180, 180, hs(Z(b, .452, .464)), lambda s: bt - .020 * soft(1 - abs(s - .5) / .14) - .004, cols=C, rows=(.12, .35, .62, .85), off=lambda s, t: -.004 + .006 * soft(t / .2) + .007 * soft((t - .82) / .18), bevel='b', edges='b', bind=KN, name='greave', lip=.03, **PL)
     # the pointed shield belongs to the shin; the hooked cap lies over it and stays with the thigh
-    pt, sd = hs(Z(b, .372, .384)), hs(Z(b, .428, .440)); u_ = lambda s: abs(2 * s - 1); SC = (.10, .22, .34, .43, .5, .57, .66, .78, .90)
-    plate(it, G, line((0, -66), (.55, -58), (1, -72)), line((0, 66), (.55, 58), (1, 72)), hs(Z(b, .512, .524)), lambda s: jaw(u_(s), pt, sd, 0) - .020 * math.sin(math.pi * u_(s)), cols=SC, rows=(.35, .68), off=lambda s, t: .0085 + .012 * t ** 1.5, bevel='lrb', edges='lrb', bind=KN, name='shield', lip=.02, **PL)
-    top = lambda s: hz(mix(kt, ks, u_(s) ** 1.25)); w_ = .74; hkp = lambda s: max(0, 1 - abs(u_(s) - w_) / .20)
-    bot = lambda s: hz(line((0, kb), (.22, kb + .016), (.44, kb + .025), (.60, kb + .014), (w_, hk), (.86, kb + .012), (1, kb + .028))(u_(s))); KC = tuple(sorted([.5] + [.5 + g * q / 2 for q in (.12, .28, .46, .62, w_, .86) for g in (-1, 1)]))
-    plate(it, K, line((0, -70), (.5, -88), (1, -88)), line((0, 70), (.5, 88), (1, 88)), top, bot, cols=KC, rows=(.22, .48, .74, .90), off=lambda s, t: .010 + .015 * math.sin(math.pi * clamp(t * .8 + .1)) + .014 * hkp(s) * soft((t - .55) / .45), bevel='tblr', edges='tblr', bind=TH, name='knee', lip=.018, th=.0065, inside=True, **PL)
+    pt, sd = hs(Z(b, .352, .364)), hs(Z(b, .420, .432)); u_ = lambda s: abs(2 * s - 1); SC = (.10, .22, .34, .43, .5, .57, .66, .78, .90)
+    plate(it, G, line((0, -66), (.55, -58), (1, -72)), line((0, 66), (.55, 58), (1, 72)), hs(Z(b, .538, .550)), lambda s: jaw(u_(s), pt, sd, 0) - .020 * math.sin(math.pi * u_(s)), cols=SC, rows=(.35, .68), off=lambda s, t: .0085 + .012 * t ** 1.5, bevel='lrb', edges='lrb', bind=KN, name='shield', lip=.02, **PL)
+    top = lambda s: hz(mix(kt, ks, u_(s) ** 1.25)); w_ = .76; hkp = lambda s: soft(1 - abs(u_(s) - w_) / .30)
+    bot = lambda s: hz(line((0, kb), (.20, kb + .012), (.40, kb + .018), (.56, kb + .004), (w_, hk), (.90, kb - .002), (1, kb + .024))(u_(s))); KC = tuple(sorted([.5] + [.5 + g * q / 2 for q in (.12, .28, .44, .58, .67, w_, .84, .92) for g in (-1, 1)]))
+    plate(it, K, line((0, -72), (.5, -100), (1, -104)), line((0, 72), (.5, 100), (1, 104)), top, bot, cols=KC, rows=(.22, .48, .74, .90), off=lambda s, t: .012 + .019 * math.sin(math.pi * clamp(t * .8 + .1)) + .012 * hkp(s) * soft((t - .45) / .3) - .010 * hkp(s) * soft((t - .82) / .18), bevel='tblr', edges='tblr', bind=TH, name='knee', lip=.018, th=.0065, inside=True, **PL)
     plate(it, K, 84, 276, hz(ks - .002), hz(ks - .030), cols=SP(6), rows=(), off=.006, edges='tb', lip=.006, bind=TH, role='wrap', ramp=BOOT, name='strap', smooth=60, rim='')
     brand(it, G, 0, hs(Z(b, .232, .230)), .0215 * f, KN, .0085, dn=1)
 
 def feet(b):
     it = new(b, 'Heavy Boots', 'feet'); f = (1., .94)[b.k]; ank, J = b.J['LeftFoot'], b.J['LeftLeg']; FT, TO = {'LeftFoot': 1}, {'LeftToeBase': 1}; top = Z(b, .178, .176)
     F, Q, hq, arch0 = shoe(it, b, BOOT, SOLE, top, finish=True, snug=.004, grow=.0115, nose=True); D, d0, d1 = F.D, F.d0, F.d1; toe = d1 - .078 * f; kd = line((d0 + .09, .004), (d0 + .15, .008), (d1 - .03, .008), (d1 + .012, .004))
-    def arch(a, d, o=0.): p = arch0(a, d, o + .0085); p.z = max(p.z, .0172) + kd(d) * max(0, 1 - abs(a) / 26); return p
+    def arch(a, d, o=0.): p = arch0(a, d, o + .0085); p.z = max(p.z, .0172) + 2.0 * kd(d) * max(0, 1 - abs(a) / 40); return p
     C = (.08, .18, .29, .40, .5, .60, .71, .82, .92); u_ = lambda s: abs(2 * s - 1)
     # two foot plates, each scooped between a point on the instep and one at each side
     for i, (x0, x1) in enumerate(((toe - .055 * f, toe + .022 * f), (d0 + .088 * f, toe - .036 * f))):
-        plate(it, arch, -112, 112, x0, lambda s, x1=x1: x1 - .024 * f * math.sin(math.pi * u_(s)) ** .8 - .004 * u_(s), cols=C, rows=(.35, .7), off=lambda s, t, i=i: .0015 + .0045 * i + .004 * t, bevel='blr', edges='blr', bind=FT, name='foot_plate', lip=.018, inside=True, **PL)
+        plate(it, arch, -112, 112, x0, lambda s, x1=x1: x1 - .024 * f * math.sin(math.pi * u_(s)) ** .8 - .004 * u_(s), cols=C, rows=(.35, .7), off=lambda s, t, i=i: (.0015 + .0045 * i + .004 * t) * (1 - soft((u_(s) - .66) / .3)) - .003 * soft((u_(s) - .8) / .2), bevel='b', edges='b', bind=FT, name='foot_plate', lip=.018, inside=True, **PL)
+    plate(it, arch, -100, 100, lambda s: toe + .004 + .020 * f * math.sin(math.pi * u_(s)) ** .8, d1 + .004, cols=C, rows=(.4, .7, .9), off=lambda s, t: .0012, bevel='t', edges='t', bind=TO, name='toe_plate', lip=.012, inside=False, **PL)
     zh = Z(b, .112, .108); plate(it, Q, line((0, 40), (1, 22)), line((0, 320), (1, 338)), lambda s: hq(zh - .022 * math.sin(math.pi * u_(s)) ** .8), hq(.014), cols=C, rows=(.35, .7), off=.0075, bevel='tlr', edges='tlr', bind=FT, name='heel', lip=.014, **PL)
     for p in it.parts:
         if p['name'] == 'sole': p.setdefault('over', {}).update({i: {('Left' if v.x > 0 else 'Right') + 'Foot': 1} for i, v in enumerate(p['v']) if Vector((abs(v.x), v.y, v.z)).dot(D) < d0 + .10})
@@ -174,7 +179,7 @@ def head(b):
     # flared neck guard
     plate(it, H, 180, 84, nb + .070, lambda s: nb - (.012, .002)[b.k] + .012 * s - .010 * math.sin(math.pi * s), cols=(.10, .25, .42, .58, .74, .88), rows=(.3, .55, .8), off=lambda s, t: .0085 + .028 * f * soft((t - .25) / .75) ** 1.2, bevel='tbr', edges='tbr', bind=HD, center=True, name='neck_guard', lip=.03, **PL)
     # two hooks: from the temples back along the skull, lifting only at the tip
-    tz = Z(b, 1.728, 1.684); P = [H(68, eye + .034, .002), H(80, eye + .050, .024), H(96, eye + .062, .037), H(113, eye + .076, .040), H(126, eye + .098, .038)]; q = P[-1]; P.append(Vector((q.x - .004, q.y + .008, tz))); P = catmull(P, 3); cord(it, P, lambda u: .0185 * f * (1 - u ** 1.7) + .0012, None, HD, 'hook', n=8, role='metal', both=True); c = H(68, eye + .034, .0045); n = normal(H, 68, eye + .034); disc_(it, c, n, .024 * f, HD)
+    tz = Z(b, 1.728, 1.684); P = [H(34, eye + .036, -.003), H(52, eye + .041, .003), H(74, eye + .053, .008), H(96, eye + .068, .013), H(114, eye + .086, .020), H(128, eye + .108, .029)]; q = P[-1]; P.append(Vector((q.x - .004, q.y + .008, tz))); P = catmull(P, 3); cord(it, P, lambda u: .0255 * f * (1 - u ** 1.6) * (.30 + .70 * soft(u / .34)) + .0014, None, HD, 'hook', n=8, role='metal', both=True, flat=.44, up=lambda p: Vector((p.x, p.y - cy, .3 * (p.z - eye))))
     aventail(it, b, H, chin, f); return it
 
 def catmull(P, m):

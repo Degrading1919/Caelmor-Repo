@@ -1,6 +1,6 @@
 # Cinderbrand: geometry
 
-27 December 2026. First version for review, untextured, both bodies. Not in the game.
+27 December 2026. Second version, after the first review, untextured, both bodies. Not in the game.
 
 Brief: `../briefs/plate/04_CINDERBRAND.md`. Build: `cinderbrand.py`. Pictures: `cinderbrand_geometry.jpg`.
 
@@ -10,21 +10,22 @@ Black armor clamped shut like shackles. Every edge is scooped out between points
 ## Counts, male / female
 | Piece | Triangles | GPU vertices |
 |---|---|---|
-| head | 2,247 / 2,247 | 1,868 / 1,867 |
-| torso | 4,746 / 4,750 | 4,115 / 4,161 |
-| hands | 2,628 / 2,626 | 2,396 / 2,431 |
-| legs | 4,748 / 4,748 | 4,820 / 4,861 |
-| feet | 2,226 / 2,226 | 2,066 / 2,090 |
-| **Set** | 16,595 / 16,597 | 15,265 / 15,410 |
+| head | 2,483 / 2,483 | 2,136 / 2,127 |
+| torso | 5,682 / 5,694 | 5,239 / 5,332 |
+| hands | 2,812 / 2,810 | 2,660 / 2,687 |
+| legs | 6,028 / 6,028 | 6,188 / 6,205 |
+| feet | 2,482 / 2,482 | 2,366 / 2,410 |
+| **Set** | 19,487 / 19,497 | 18,589 / 18,761 |
 
 ## How it is built
-- Collar: a heavy closed ring with two hinge leaves and a pin in front, and a hanging ring behind.
-- Chest and waist: a chest plate with a deep central point, and a separate scooped waist plate that closes against it. Two clamps a side.
+- Collar: a heavy closed ring with a raised rim above and below, two hinge leaves and a pin in front, and behind a thick round ring that hangs from a visible loop.
+- Chest and waist: a chest plate with a deep central point, a belly plate under it that ends in a second point over the waist plate, and a scooped waist plate, so they read as closing jaws. Two clamps a side.
 - Shoulders: one large plate each, its lower edge scooped between two hooks.
-- Forearms: a tapered plate with a point at the elbow, and a wrist shackle that stands proud, with brand, pin and ring.
+- Forearms: a tapered plate with a point at the elbow, and a rimmed wrist shackle that stands proud, with brand, pin and ring.
 - Skirt: a pointed middle, two scooped rows a side, long panels, and a pointed tail plate.
-- Knees: a ridged cap with a hook on each side stays with the thigh; the pointed shield under it belongs to the shin.
-- Helmet: ridged dome, level eye slit, long pointed face plate with open slots, flared neck guard, and two hooks that run back along the skull and lift at the tip.
+- Knees: a large ridged cap with a broad hook curling down on each side stays with the thigh; the long, scooped shield under it belongs to the shin, so no gap opens when standing.
+- Helmet: ridged dome, level eye slit, long pointed face plate with open slots, flared neck guard, and two broad, flattened hooks that grow out of the brow, lie along the dome and lift only at the tip.
+- Edges: a raised, beveled rim on every main plate.
 - Brands on brow, chest, tail plate, wrists and shins only, as in the brief. The sheet also shows them on the collar, knees, panels and boots.
 
 ## Movement test
@@ -33,10 +34,10 @@ Black armor clamped shut like shackles. Every edge is scooped out between points
 - Shape change in 61 results, 1 to 6 edges each: the upper hip rows, which follow the thigh and the hips together (down to 0.59 in the high step, 0.77 in the run), and the belt and waist plate, which follow the spine and the hips together (0.69 to 1.38 at the extremes). No other piece is listed as the worst one in any result.
 - The shoulder plate crosses the mail shirt by up to 35 mm by the test's measure.
 
-Looked at on both bodies, without cast shadow: standing, run at 0.2 s, casting at 2.4 and 4.4 s, bow at 1.2 s, chopping at 0.9 s, two-handed slash at 0.6 s, crouch, kneel, bend, head down, head back, head turned. Walking was measured, not looked at up close.
+Looked at on both bodies, without cast shadow: standing, run at 0.2 s, casting at 2.4 and 4.4 s, bow at 1.2 s, chopping at 0.9 s, two-handed slash at 0.6 s, crouch, kneel, bend, head down, head back, head turned. Also walk at 0.3 and 0.6 s, high step and arms back.
 
 ## Known faults
 - Bend: the back plate lifts away from the plate below it and shows the mail between.
 - Two-handed slash at 0.6 s: the hands lie against the chest plate.
-- The hooks stand further out from the skull than the brief's "along the skull", closer to the sheet.
+- High step: the upper hip row folds up over the raised thigh.
 - Colors are placeholders.
