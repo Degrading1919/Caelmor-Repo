@@ -32,7 +32,7 @@ def torso(b):
     E = [c * f + z0 for c in (.085, .190, .290, .365, .475)]; E.append(E[0] + turn); W = (-.014, .020, .010, .050, -.050, -.014); over = .016
     VS = []
     for i in range(5):
-        nv = len(it.parts); lo, hi = helix(E[i], W[i]), helix(E[i + 1], W[i + 1]); L = lambda a: max(lo(a), hem + .013); T = lambda a: min(hi(a) + over, cap(a)); ok = [a for a in range(-540, 541, 5) if T(a) - L(a) > .022]; a0, a1 = min(ok), max(ok); n = max(4, round((a1 - a0) / 20)); ramp = BELLY if i == 0 else DEEP if i == 2 else HIDE
+        nv = len(it.parts); lo, hi = helix(E[i], W[i]), helix(E[i + 1], W[i + 1]); L = lambda a: max(lo(a), hem + .013); T = lambda a: min(hi(a) + (.034 if b.k == 0 and i == 1 else over), cap(a)); ok = [a for a in range(-540, 541, 5) if min(hi(a) + over, cap(a)) - L(a) > .022]; a0, a1 = min(ok), max(ok); n = max(4, round((a1 - a0) / 20)); ramp = BELLY if i == 0 else DEEP if i == 2 else HIDE
         seg = [(a0, a1, ramp)] if i != 3 else [(a0, -96, BELLY), (-96, a1, HIDE)]      # the pale band comes round the back and narrows under the arm
         for s0, s1, rp in seg:
             if s1 - s0 < 25: continue

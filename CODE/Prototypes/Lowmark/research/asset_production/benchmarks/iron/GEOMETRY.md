@@ -27,7 +27,7 @@ GPU vertices are higher than triangles because flat faces cannot share corners.
 ## Movement test
 `lab_suite.mjs test`, 45 movements and poses on each body, 90 results.
 - Skin: 6 results, 1 point each at the neck, 2 to 3 mm. Not looked at up close.
-- Shape change in plates: the hip slabs and their straps squeeze in 26 results, because they follow the thigh and the hips together. The hip slabs shorten to 0.85 at most in the run and 0.74 in the high step pose; the straps to 0.75 in the crouch. No other piece changes shape.
+- Shape change in plates: the hip slabs and their straps squeeze in 27 results, because they follow the thigh and the hips together. The hip slabs shorten to 0.85 at most in the run and 0.74 in the high step pose; the straps to 0.75 in the crouch. No other piece changes shape.
 
 Looked at on both bodies: standing, walk, run, bow, overhead, casting, chop, two-handed swing, kneel, crouch, bend, head down, arms back.
 

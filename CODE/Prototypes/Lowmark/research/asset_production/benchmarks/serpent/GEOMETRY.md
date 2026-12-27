@@ -1,6 +1,6 @@
 # Stillwater Serpent benchmark: untextured geometry
 
-27 December 2026. Sixth version: Collin approved the geometry on 27 December and asked for clean shoulders and refined panel edges. Those corrections are here, with the reviewer's second round, and wait for a last look. Not in the game.
+27 December 2026. Sixth version: Collin approved the geometry on 27 December and asked for clean shoulders and refined panel edges. Those corrections are here, with the reviewer's second round, and passed the review. One small opening on the man's back was closed afterwards. Not in the game.
 Built by [serpent.py](serpent.py) with [hide.py](../tools/hide.py). Models: `../glb/stillwaterserpent_<head|torso|hands|legs|feet>_<male|female>.glb`.
 Picture: [both bodies and black outlines](serpent_geometry.jpg). Brief: [02_STILLWATER_SERPENT.md](../briefs/02_STILLWATER_SERPENT.md).
 
@@ -38,6 +38,12 @@ Second round, after the review of 7ee5b0d:
 | Thin loops beside the arms, from the front | The scales behind the arm are shorter and have a closed inside. A small tip still shows below the front scales |
 | Rims that ended in stubs, opening beside the brooch | The front scales now start under the neck folds, so their rims run on until something covers them |
 | Mantle splitting in casting at 4.4 s | The turn from chest to shoulder is spread over more of the back, and the soft layer and vest lie lower under the rear scales |
+
+After the paint, man's torso only:
+
+| Point | Change |
+|---|---|
+| Two slits on the back in the bow, 0.4 to 0.9 s, from behind | The second chest strip runs 34 mm instead of 16 mm up under the strip above it, so the lap no longer opens. Same parts, order and counts |
 
 ## Changes after the third review
 | Point | Change |
