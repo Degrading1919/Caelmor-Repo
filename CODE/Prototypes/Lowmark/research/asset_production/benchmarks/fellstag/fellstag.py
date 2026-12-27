@@ -35,7 +35,7 @@ def lace(it, S, q, zs, a, h, o, bind, r=.0026):
         for s in (1, -1): cord(it, [S(q + s * a * u, z + h * u, o + .0035 * (1 - abs(u)) + (.0022 if s > 0 else 0)) for u in (-1, -.45, .45, 1)], r, WOOL, bind, 'lace', n=5, up=lambda p, q=q: (0, 1 if q else -1, 0))
 
 def torso(b):
-    it = new(b, 'Laced Coat', 'torso'); f = (1., .9)[b.k]; shirt(it, ramp=DARK, hem=.028, collar=.004); H = trunk_hull(b); hem = Z(b, 1.032, 1.076); C = cape(b); CN = Norm(C); J, e = b.J['LeftArm'], b.E['LeftArm']; cb0 = cape_bind(b, C, arm=.62, back=.62, start=.115); vb = calm(b); W = dict(role='wrap', smooth=62)
+    it = new(b, 'Laced Coat', 'torso'); f = (1., .9)[b.k]; shirt(it, ramp=DARK, hem=.028, collar=.004); H = trunk_hull(b); hem = Z(b, 1.032, 1.076); C = cape(b); CN = Norm(C); J, e = b.J['LeftArm'], b.E['LeftArm']; cb0 = cape_bind(b, C, arm=.62, back=.62, start=.080); vb = calm(b); W = dict(role='wrap', smooth=62)
     SB = lambda v: (lambda w: {n: x for n, x in {'Spine1': 1 - w, 'Spine2': w}.items() if x > 1e-4})(soft((v.z - hem) / .27))      # the bodice bends with the back only, so its armhole keeps a clean edge; the dark cloth behind takes the pull of the arm
     def cb(p):      # along the spine the cape stays with the chest, so nothing under it can come through when one arm goes forward
         t = (1 - soft((abs(p.x) - .055) / .075)) * soft((p.y - C.cy) / .05); o = {n: x * (1 - t) for n, x in cb0(p).items()}; o['Spine2'] = o.get('Spine2', 0) + t; return {n: x for n, x in o.items() if x > 1e-4}

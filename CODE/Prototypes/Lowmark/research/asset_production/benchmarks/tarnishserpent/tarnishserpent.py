@@ -74,7 +74,7 @@ def torso(b):
     for p in it.parts:          # the shoulder sits lower under the cape
         if p['name'] in ('shirt', 'sleeve'):
             for v in p['v']: q = Vector((abs(v.x), v.y, v.z)) - J; h = q.dot(d); r = q - d * h; v -= Vector((math.copysign(r.x, v.x * r.x), r.y, r.z)).normalized() * .012 * soft((abs(v.x) - J.x + .07) / .035) * (1 - soft((h - cut) / .055)) * soft((r.z + .02) / .025)
-    gore(it, b, H, SB, CLOTH, Z(b, 1.160, 1.150), off=lambda s, t: -.022 + .017 * (1 - soft((s - .12) / .25)), keep_front=62, sink=.008)
+    gore(it, b, H, vb, CLOTH, Z(b, 1.225, 1.190), off=-.014, wide=Z(b, 1.07, 1.12), much=.7, covered=lambda a, z: hem + .01 < z < Z(b, 1.268, 1.224) + .100 * f * abs(math.cos(rad(a))) ** .9)
     N = lambda *n: [p for p in it.parts if p['name'] in n]; cp = N('cowl', 'pauldron1'); beneath(N('gore'), cp, gap=.050, edge=.012, deep=.060); beneath(N('shirt'), cp, gap=.042, edge=.012, deep=.050); beneath(N('vest'), cp, gap=.026, edge=.010, deep=.035); join(); return it
 
 def cowl(it, b, f, C, CN, cb):
@@ -162,8 +162,8 @@ def head(b):
     plate(it, S, 180, lambda t: A0(hh(t)), pt, lambda s: bk(s, 1.500), off=.001, relief=lambda s, t: 0., rim='', bevel='b', edges='b', th=.010, lip=.012, ramp=HIDE, name='hood_under', **H_)
     plate(it, S, 180, lambda t: A0(hh(t)), pt, lambda s: bk(s, 1.528) + .004, off=.0135, relief=rg, rim='', bevel='b', edges='b', th=.011, lip=.010, bw=.008, bd=.004, ramp=HORN, name='hood', **H_)
     for n_, o_ in (('hood_under', .001), ('hood', .0135)): close_crown(it, n_, Vector((0, cy, pt + o_)), .060, .009, ridge=True)
-    hs = [bo, z(1.466), z(1.482), z(1.510), z(1.535), z(1.565), z(1.60), z(1.625), z(1.645), z(1.658), z(1.6679)]; P = [S(A0(h), h, .006) for h in hs]; P[-1].x = 0; Q = P + [Vector((-p.x, p.y, p.z)) for p in P[-2::-1]]; cord(it, Q, .0085 * f, HORN, HD, 'hood_rim', n=8, up=lambda p: p - Vector((0, cy, p.z)))
-    fr = [S(0, h, .0150) for h in (z(1.672), z(1.690), z(1.706))] + [Vector((0, cy, pt + .0135))] + [S(180, h, .0150) for h in (z(1.708), z(1.690), z(1.665), z(1.63), z(1.59), z(1.56), z(1.536))]; cord(it, fr, lambda t: .0092 * curve((0, .8), (.3, 1), (.8, 1), (1, .8))(t), HORN, HD, 'crown', n=7, up=lambda p: (1, 0, 0))
+    hs = [bo] + [z(q) for q in (1.480, 1.510, 1.545, 1.575, 1.605, 1.632, 1.654, 1.6680)]; P = [S(A0(h), h, .0105) for h in hs]; P[-1].x = 0; Q = P + [Vector((-p.x, p.y, p.z)) for p in P[-2::-1]]; cord(it, Q, .0120 * f, HORN, HD, 'hood_rim', n=8, up=lambda p: p - Vector((0, cy, p.z)))
+    fr = [S(0, h, .0175) for h in (z(1.672), z(1.690), z(1.706))] + [Vector((0, cy, pt + .0165))] + [S(180, h, .0175) for h in (z(1.708), z(1.690), z(1.665), z(1.63), z(1.59), z(1.56), z(1.536))]; cord(it, fr, lambda t: .0118 * curve((0, .8), (.3, 1), (.8, 1), (1, .8))(t), HORN, HD, 'crown', n=7, up=lambda p: (1, 0, 0))
     m = len(Q); hl = curve((bo, 98), (z(1.505), 98), (z(1.55), 92), (z(1.60), 78), (z(1.64), 56), (z(1.652), 34), (ap, 0))      # dark lining back to the hairline, and behind the jaw
     def skin(a, h): o = Vector((0, Z(b, -.004, -.028), h)); d = Vector((math.sin(rad(a)), -math.cos(rad(a)), .0)); x = b.ray(o, d) or .08; return o + d * (min(x, .1) + .005)
     I = [skin(hl(h), min(h, z(1.645))) for h in hs]; I[-1].x = 0; I = I + [Vector((-p.x, p.y, p.z)) for p in I[-2::-1]]; rows = [Q, [p.lerp(i, .5) + (p - Vector((0, cy, p.z))).normalized() * .006 for p, i in zip(Q, I)], I]; ln = dict(ramp=INK, closed=False, name='lining', smooth=80)

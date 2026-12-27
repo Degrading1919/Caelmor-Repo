@@ -1,6 +1,6 @@
 # Ember-hardened hide: geometry
 
-27 December 2026. First version, untextured, both bodies. Not reviewed yet. Not in the game.
+27 December 2026. Second version after review round 1, untextured, both bodies. Waiting for round 2. Not in the game.
 
 Brief: `../briefs/ranged/07_EMBER_HARDENED_HIDE.md`. Build: `emberhide.py`. Pictures: `emberhide_geometry.jpg`.
 
@@ -11,11 +11,11 @@ Hide hardened over embers: flat faces, straight edges and lower rims that curl o
 | Piece | Triangles | GPU vertices |
 |---|---|---|
 | head | 836 / 836 | 657 / 671 |
-| torso | 5,076 / 5,094 | 4,278 / 4,351 |
+| torso | 5,028 / 5,030 | 4,263 / 4,348 |
 | hands | 2,596 / 2,594 | 2,947 / 3,011 |
-| legs | 3,424 / 3,424 | 3,394 / 3,393 |
+| legs | 3,496 / 3,496 | 3,430 / 3,427 |
 | feet | 3,598 / 3,598 | 3,380 / 3,365 |
-| **Set** | 15,530 / 15,546 | 14,656 / 14,791 |
+| **Set** | 15,554 / 15,554 | 14,677 / 14,822 |
 
 ## How it is built
 - Plates are cut from flat faces (`flat`) and curl at the lower edge (`curl`); few columns and a low smoothing angle keep the facets.
@@ -31,6 +31,12 @@ Hide hardened over embers: flat faces, straight edges and lower rims that curl o
 - Skin in 11 results, all at the head, 2 to 7 mm, inside the hood.
 
 Looked at on both bodies, with bare skin marked: standing from all sides, walk, run at 0.2 and 0.5 s, casting at 0.8, 1.2, 2.4 and 4.4 s, chopping at 0.7 and 0.8 s, kneel, crouch from behind, overhead, head bowed.
+
+## Changed after round 1
+- Trousers close to the leg, without a step around the thigh.
+- Cape shorter behind with a point in the middle; folds run to the pin.
+- The lower edges and corners of the chest plates stand off the body, by different amounts.
+- Armhole rebuilt the way Fell Stag has it.
 
 ## Known faults
 - Crouch from behind: the upper hip plates cut into each other and show small bright slivers.

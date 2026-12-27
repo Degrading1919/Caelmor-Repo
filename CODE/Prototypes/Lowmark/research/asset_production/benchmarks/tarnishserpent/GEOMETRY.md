@@ -10,12 +10,12 @@ Few, wide, nearly straight belly bands with blunt square ends, stacked down the 
 ## Counts, male / female
 | Piece | Triangles | GPU vertices |
 |---|---|---|
-| head | 1,648 / 1,648 | 1,044 / 1,036 |
-| torso | 6,176 / 6,194 | 4,776 / 4,892 |
+| head | 1,568 / 1,568 | 1,000 / 991 |
+| torso | 6,128 / 6,130 | 4,745 / 4,860 |
 | hands | 2,988 / 2,986 | 2,427 / 2,460 |
 | legs | 4,904 / 4,904 | 3,307 / 3,310 |
 | feet | 4,142 / 4,142 | 3,474 / 3,458 |
-| **Set** | 19,858 / 19,874 | 15,028 / 15,156 |
+| **Set** | 19,730 / 19,730 | 14,953 / 15,079 |
 
 ## How it is built
 - Every plate is one firm layer, slightly curved, with a crisp edge about 8 mm thick (`SCUTE`, `belly`); lower edges are nearly straight with rounded corners (`blunt`, at most a 1 cm dip).
@@ -39,5 +39,6 @@ Few, wide, nearly straight belly bands with blunt square ends, stacked down the 
 Looked at on both bodies, with bare skin marked: standing from all sides, walk, run at 0.2 and 0.5 s, casting at 0.8, 1.2, 2.4 and 4.4 s, chopping at 0.7 and 0.8 s, kneel, crouch from behind, overhead.
 
 ## Known faults
-- Head bowed: two small dark nicks beside the ridge on the man.
+- Chopping at 0.7 and 0.8 s: under the raised arm the cloth edge still shows a few angular ends.
+- Round 3 changes: the ridge cord is wider and higher and covers the nicks beside it; the brow trim follows the hood's own points and no longer sinks in; armhole rebuilt the way Fell Stag has it.
 - Colors are placeholders.

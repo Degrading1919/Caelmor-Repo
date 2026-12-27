@@ -6,7 +6,7 @@ from plates import *
 from hide import cord
 from hide import shoe
 from fur import local
-from plate import Hull, Sweep, Limb, under, gore, plate, curve, line, soft, clamp, mix, seat
+from plate import close_crown, Hull, Sweep, Limb, under, gore, plate, curve, line, soft, clamp, mix, seat
 from slab import slim, nape
 DAWN = ('#6d5530', '#a5874f', '#c9ad70', '#efdcaa'); RAY = ('#cbb98f', '#e6d9b4', '#f6eed5', '#fffbee'); IVORY = ('#8d8064', '#b9ab89', '#d6caab', '#efe6cd'); MAIL = ('#171412', '#27221e', '#39322c', '#574d44'); DARK = ('#0a0807', '#130f0d', '#1c1714', '#28211d'); SOLE = ('#4d3b22', '#775e36', '#96794a', '#b99c69')
 new = lambda b, n, slot: Worn(b, 'x', 'Dawnmetal ' + n, slot, 'steel', 9000, metal=DAWN); Z = lambda b, m, f: (m, f)[b.k]; CH, WB, HP, TH, KN, HD = {'Spine2': 1}, {'Spine1': 1}, {'Hips': 1}, {'LeftUpLeg': 1}, {'LeftLeg': 1}, {'Head': 1}
@@ -158,11 +158,11 @@ def head(b):
     H.keel = lambda a, h: .0055 * math.exp(-(cg(a) / 13) ** 2) * soft((h - eye + .02) / .05) * soft((ap - h) / .02) + (.013 * math.exp(-(a / 26) ** 2) * soft((eye + .03 - h) / .05) if abs(a) < 90 else 0.)
     br = lambda s: eye + .014 - .024 * f * (1 - soft(s / .30)); lo = lambda s: mix(br(s), nb - .010 * soft((s - .6) / .4), soft((s - .46) / .16)); so = lambda s, t: .003 + .004 * soft((t - .55) / .4) + .024 * f * soft((s - .45) / .4) * soft((t - .55) / .45) ** 1.5
     plate(it, H, 0, 180, ap, lo, cols=(.03, .08, .15, .24, .34, .44, .54, .64, .75, .86, .95), rows=(.07, .15, .25, .37, .50, .63, .76, .88), off=so, bevel='b', edges='b', bind=HD, center=True, name='skull', lip=.014, **{**E, 'th': .006})
-    dk = lambda a, h, o=0.: H(a, h, o - .006); plate(it, dk, 0, 112, eye + .032, chin + .002, cols=(.1, .25, .45, .72, .89), rows=(.2, .45, .75), off=0., rim='', edges='', bind=HD, center=True, name='slit', role='dark', ramp=DARK, smooth=60)
+    close_crown(it, 'skull', Vector((0, cy, ap + .003)), .012); dk = lambda a, h, o=0.: H(a, h, o - .006); plate(it, dk, 0, 112, eye + .032, chin + .002, cols=(.1, .25, .45, .72, .89), rows=(.2, .45, .75), off=0., rim='', edges='', bind=HD, center=True, name='slit', role='dark', ramp=DARK, smooth=60)
     ct = lambda s: br(.56 * s) - .0150 * f - .004 * f * math.sin(math.pi * clamp(s / .62)); cb = lambda s: chin - .012 * f + .046 * f * soft((s - .1) / .9) ** 1.2
     plate(it, H, lambda t: mix(4.4, 2.6, t), 108, ct, cb, cols=(.07, .16, .27, .40, .54, .70, .86), rows=(.2, .45, .72), off=lambda s, t: .0020 + .002 * t - .009 * soft((s - .74) / .20), bevel='tbl', edges='tblr', bind=HD, name='cheek', lip=.012, **{**E, 'th': .006})
     ln = lambda k_: lambda a, h, o=0.: H(a, h, o + so(k_, clamp((ap - h) / (ap - lo(k_))))); ray(it, ln(0.), [(0, br(0) + .004), (0, eye + .045), (0, mix(eye, ap, .62)), (0, mix(eye, ap, .86)), (0, ap - .004)], HD, n=16, both=False, ends=(.7, 1.)); ray(it, ln(1.), [(180, ap - .004), (180, mix(eye, ap, .86)), (180, mix(eye, ap, .55)), (180, eye), (180, mix(eye, nb, .6)), (180, nb - .004)], HD, n=20, both=False)
-    cord(it, [ln(0.)(0, ap - d, -.0012) for d in (.017, .011, .0065, .003, .001)] + [Vector((0, cy, ap + .0006))] + [ln(1.)(180, ap - d, -.0012) for d in (.001, .003, .0065, .011, .017)], .0042, RAY, HD, 'ray', n=7, up=lambda p: (1, 0, 0))      # closes the crown
+    cord(it, [ln(0.)(0, ap - d, -.0012) for d in (.034, .025, .017, .011, .0065, .003, .001)] + [Vector((0, cy, ap + .0006))] + [ln(1.)(180, ap - d, -.0012) for d in (.001, .003, .0065, .011, .017, .025, .034)], .0042, RAY, HD, 'ray', n=7, up=lambda p: (1, 0, 0))      # closes the crown
     aventail(it, b, H, chin, f); return it
 
 def aventail(it, b, H, chin, f):

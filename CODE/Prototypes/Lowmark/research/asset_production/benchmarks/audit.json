@@ -1786,9 +1786,9 @@
   "name": "Dawnmetal Dawn Helm",
   "category": "head",
   "family": "steel",
-  "tris": 1750,
+  "tris": 1793,
   "budget": 9000,
-  "gpu_verts": 1291,
+  "gpu_verts": 1306,
   "zones": 3,
   "draw_calls": 1,
   "open_edges": 0,
@@ -1812,16 +1812,16 @@
   "set": "dawnmetal_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 58840
+  "glb_bytes": 59640
  },
  "dawnmetal_head_male": {
   "id": "dawnmetal_head_male",
   "name": "Dawnmetal Dawn Helm",
   "category": "head",
   "family": "steel",
-  "tris": 1750,
+  "tris": 1795,
   "budget": 9000,
-  "gpu_verts": 1295,
+  "gpu_verts": 1312,
   "zones": 3,
   "draw_calls": 1,
   "open_edges": 0,
@@ -1845,7 +1845,7 @@
   "set": "dawnmetal_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 58976
+  "glb_bytes": 59860
  },
  "dawnmetal_legs_female": {
   "id": "dawnmetal_legs_female",
@@ -2842,9 +2842,9 @@
   "name": "Ember-Hardened Curled Hip Plates",
   "category": "legs",
   "family": "steel",
-  "tris": 3424,
+  "tris": 3496,
   "budget": 9000,
-  "gpu_verts": 3393,
+  "gpu_verts": 3427,
   "zones": 2,
   "draw_calls": 1,
   "open_edges": 0,
@@ -2868,16 +2868,16 @@
   "set": "emberhide_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 223636
+  "glb_bytes": 225972
  },
  "emberhide_legs_male": {
   "id": "emberhide_legs_male",
   "name": "Ember-Hardened Curled Hip Plates",
   "category": "legs",
   "family": "steel",
-  "tris": 3424,
+  "tris": 3496,
   "budget": 9000,
-  "gpu_verts": 3394,
+  "gpu_verts": 3430,
   "zones": 2,
   "draw_calls": 1,
   "open_edges": 0,
@@ -2901,73 +2901,73 @@
   "set": "emberhide_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 223932
+  "glb_bytes": 226380
  },
  "emberhide_torso_female": {
   "id": "emberhide_torso_female",
   "name": "Ember-Hardened Pinned Plates",
   "category": "torso",
   "family": "steel",
-  "tris": 5094,
+  "tris": 5030,
   "budget": 9000,
-  "gpu_verts": 4351,
+  "gpu_verts": 4348,
   "zones": 2,
   "draw_calls": 1,
   "open_edges": 0,
   "sliver_tris": 0,
   "size": [
    0.71,
-   0.353,
+   0.373,
    0.525
   ],
   "min": [
    -0.355,
-   -0.174,
+   -0.178,
    0.947
   ],
   "max": [
    0.355,
-   0.179,
+   0.195,
    1.472
   ],
   "anchors": {},
   "set": "emberhide_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 287420
+  "glb_bytes": 286980
  },
  "emberhide_torso_male": {
   "id": "emberhide_torso_male",
   "name": "Ember-Hardened Pinned Plates",
   "category": "torso",
   "family": "steel",
-  "tris": 5076,
+  "tris": 5028,
   "budget": 9000,
-  "gpu_verts": 4278,
+  "gpu_verts": 4263,
   "zones": 2,
   "draw_calls": 1,
   "open_edges": 0,
   "sliver_tris": 0,
   "size": [
    0.851,
-   0.418,
+   0.44,
    0.612
   ],
   "min": [
    -0.426,
-   -0.177,
+   -0.181,
    0.913
   ],
   "max": [
    0.426,
-   0.241,
+   0.258,
    1.525
   ],
   "anchors": {},
   "set": "emberhide_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 283404
+  "glb_bytes": 282440
  },
  "fellstag_feet_female": {
   "id": "fellstag_feet_female",
@@ -5939,6 +5939,336 @@
   "concept": "",
   "glb_bytes": 294124
  },
+ "slagbeetle_feet_female": {
+  "id": "slagbeetle_feet_female",
+  "name": "Slag Beetle Shell Boots",
+  "category": "feet",
+  "family": "steel",
+  "tris": 4550,
+  "budget": 9000,
+  "gpu_verts": 3299,
+  "zones": 2,
+  "draw_calls": 1,
+  "open_edges": 0,
+  "sliver_tris": 0,
+  "size": [
+   0.557,
+   0.298,
+   0.442
+  ],
+  "min": [
+   -0.278,
+   -0.156,
+   -0.002
+  ],
+  "max": [
+   0.278,
+   0.142,
+   0.44
+  ],
+  "anchors": {},
+  "set": "slagbeetle_armour",
+  "painted_later": [],
+  "concept": "",
+  "glb_bytes": 225128
+ },
+ "slagbeetle_feet_male": {
+  "id": "slagbeetle_feet_male",
+  "name": "Slag Beetle Shell Boots",
+  "category": "feet",
+  "family": "steel",
+  "tris": 4550,
+  "budget": 9000,
+  "gpu_verts": 3305,
+  "zones": 2,
+  "draw_calls": 1,
+  "open_edges": 0,
+  "sliver_tris": 2,
+  "size": [
+   0.558,
+   0.307,
+   0.427
+  ],
+  "min": [
+   -0.279,
+   -0.173,
+   -0.002
+  ],
+  "max": [
+   0.279,
+   0.133,
+   0.425
+  ],
+  "anchors": {},
+  "set": "slagbeetle_armour",
+  "painted_later": [],
+  "concept": "",
+  "glb_bytes": 225700
+ },
+ "slagbeetle_hands_female": {
+  "id": "slagbeetle_hands_female",
+  "name": "Slag Beetle Shell Bracers",
+  "category": "hands",
+  "family": "steel",
+  "tris": 3202,
+  "budget": 9000,
+  "gpu_verts": 2428,
+  "zones": 2,
+  "draw_calls": 1,
+  "open_edges": 0,
+  "sliver_tris": 0,
+  "size": [
+   0.793,
+   0.211,
+   0.449
+  ],
+  "min": [
+   -0.398,
+   -0.1,
+   0.745
+  ],
+  "max": [
+   0.395,
+   0.112,
+   1.194
+  ],
+  "anchors": {},
+  "set": "slagbeetle_armour",
+  "painted_later": [],
+  "concept": "",
+  "glb_bytes": 168484
+ },
+ "slagbeetle_hands_male": {
+  "id": "slagbeetle_hands_male",
+  "name": "Slag Beetle Shell Bracers",
+  "category": "hands",
+  "family": "steel",
+  "tris": 3204,
+  "budget": 9000,
+  "gpu_verts": 2374,
+  "zones": 2,
+  "draw_calls": 1,
+  "open_edges": 0,
+  "sliver_tris": 0,
+  "size": [
+   0.894,
+   0.213,
+   0.479
+  ],
+  "min": [
+   -0.447,
+   -0.096,
+   0.731
+  ],
+  "max": [
+   0.447,
+   0.117,
+   1.21
+  ],
+  "anchors": {},
+  "set": "slagbeetle_armour",
+  "painted_later": [],
+  "concept": "",
+  "glb_bytes": 165764
+ },
+ "slagbeetle_head_female": {
+  "id": "slagbeetle_head_female",
+  "name": "Slag Beetle Hood",
+  "category": "head",
+  "family": "steel",
+  "tris": 1369,
+  "budget": 9000,
+  "gpu_verts": 863,
+  "zones": 2,
+  "draw_calls": 1,
+  "open_edges": 0,
+  "sliver_tris": 0,
+  "size": [
+   0.3,
+   0.3,
+   0.289
+  ],
+  "min": [
+   -0.15,
+   -0.159,
+   1.409
+  ],
+  "max": [
+   0.15,
+   0.141,
+   1.698
+  ],
+  "anchors": {},
+  "set": "slagbeetle_armour",
+  "painted_later": [],
+  "concept": "",
+  "glb_bytes": 40888
+ },
+ "slagbeetle_head_male": {
+  "id": "slagbeetle_head_male",
+  "name": "Slag Beetle Hood",
+  "category": "head",
+  "family": "steel",
+  "tris": 1370,
+  "budget": 9000,
+  "gpu_verts": 864,
+  "zones": 2,
+  "draw_calls": 1,
+  "open_edges": 0,
+  "sliver_tris": 0,
+  "size": [
+   0.323,
+   0.314,
+   0.295
+  ],
+  "min": [
+   -0.161,
+   -0.14,
+   1.451
+  ],
+  "max": [
+   0.161,
+   0.175,
+   1.746
+  ],
+  "anchors": {},
+  "set": "slagbeetle_armour",
+  "painted_later": [],
+  "concept": "",
+  "glb_bytes": 40924
+ },
+ "slagbeetle_legs_female": {
+  "id": "slagbeetle_legs_female",
+  "name": "Slag Beetle Hip Shells",
+  "category": "legs",
+  "family": "steel",
+  "tris": 4362,
+  "budget": 9000,
+  "gpu_verts": 3148,
+  "zones": 2,
+  "draw_calls": 1,
+  "open_edges": 0,
+  "sliver_tris": 0,
+  "size": [
+   0.458,
+   0.333,
+   0.967
+  ],
+  "min": [
+   -0.229,
+   -0.147,
+   0.154
+  ],
+  "max": [
+   0.229,
+   0.187,
+   1.121
+  ],
+  "anchors": {},
+  "set": "slagbeetle_armour",
+  "painted_later": [],
+  "concept": "",
+  "glb_bytes": 215540
+ },
+ "slagbeetle_legs_male": {
+  "id": "slagbeetle_legs_male",
+  "name": "Slag Beetle Hip Shells",
+  "category": "legs",
+  "family": "steel",
+  "tris": 4362,
+  "budget": 9000,
+  "gpu_verts": 3148,
+  "zones": 2,
+  "draw_calls": 1,
+  "open_edges": 0,
+  "sliver_tris": 0,
+  "size": [
+   0.461,
+   0.359,
+   0.922
+  ],
+  "min": [
+   -0.231,
+   -0.164,
+   0.156
+  ],
+  "max": [
+   0.231,
+   0.195,
+   1.077
+  ],
+  "anchors": {},
+  "set": "slagbeetle_armour",
+  "painted_later": [],
+  "concept": "",
+  "glb_bytes": 215832
+ },
+ "slagbeetle_torso_female": {
+  "id": "slagbeetle_torso_female",
+  "name": "Slag Beetle Wing Cases",
+  "category": "torso",
+  "family": "steel",
+  "tris": 7150,
+  "budget": 9000,
+  "gpu_verts": 5196,
+  "zones": 2,
+  "draw_calls": 1,
+  "open_edges": 0,
+  "sliver_tris": 0,
+  "size": [
+   0.71,
+   0.364,
+   0.529
+  ],
+  "min": [
+   -0.355,
+   -0.168,
+   0.947
+  ],
+  "max": [
+   0.355,
+   0.196,
+   1.476
+  ],
+  "anchors": {},
+  "set": "slagbeetle_armour",
+  "painted_later": [],
+  "concept": "",
+  "glb_bytes": 347968
+ },
+ "slagbeetle_torso_male": {
+  "id": "slagbeetle_torso_male",
+  "name": "Slag Beetle Wing Cases",
+  "category": "torso",
+  "family": "steel",
+  "tris": 7148,
+  "budget": 9000,
+  "gpu_verts": 5182,
+  "zones": 2,
+  "draw_calls": 1,
+  "open_edges": 0,
+  "sliver_tris": 0,
+  "size": [
+   0.851,
+   0.374,
+   0.612
+  ],
+  "min": [
+   -0.426,
+   -0.17,
+   0.913
+  ],
+  "max": [
+   0.426,
+   0.204,
+   1.525
+  ],
+  "anchors": {},
+  "set": "slagbeetle_armour",
+  "painted_later": [],
+  "concept": "",
+  "glb_bytes": 347296
+ },
  "steel_feet_female": {
   "id": "steel_feet_female",
   "name": "Steel Boots",
@@ -7066,66 +7396,66 @@
   "name": "Tarnish Serpent Hood",
   "category": "head",
   "family": "steel",
-  "tris": 1648,
+  "tris": 1568,
   "budget": 9000,
-  "gpu_verts": 1036,
+  "gpu_verts": 991,
   "zones": 1,
   "draw_calls": 1,
   "open_edges": 0,
   "sliver_tris": 0,
   "size": [
    0.295,
-   0.343,
-   0.297
+   0.351,
+   0.306
   ],
   "min": [
    -0.148,
-   -0.185,
-   1.401
+   -0.189,
+   1.398
   ],
   "max": [
    0.148,
-   0.158,
-   1.698
+   0.163,
+   1.704
   ],
   "anchors": {},
   "set": "tarnishserpent_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 48844
+  "glb_bytes": 46776
  },
  "tarnishserpent_head_male": {
   "id": "tarnishserpent_head_male",
   "name": "Tarnish Serpent Hood",
   "category": "head",
   "family": "steel",
-  "tris": 1648,
+  "tris": 1568,
   "budget": 9000,
-  "gpu_verts": 1044,
+  "gpu_verts": 1000,
   "zones": 1,
   "draw_calls": 1,
   "open_edges": 0,
   "sliver_tris": 0,
   "size": [
    0.313,
-   0.349,
-   0.307
+   0.358,
+   0.317
   ],
   "min": [
    -0.156,
-   -0.166,
-   1.443
+   -0.17,
+   1.439
   ],
   "max": [
    0.156,
-   0.183,
-   1.75
+   0.188,
+   1.756
   ],
   "anchors": {},
   "set": "tarnishserpent_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 49088
+  "glb_bytes": 47024
  },
  "tarnishserpent_legs_female": {
   "id": "tarnishserpent_legs_female",
@@ -7198,9 +7528,9 @@
   "name": "Tarnish Serpent Belly Plates",
   "category": "torso",
   "family": "steel",
-  "tris": 6194,
+  "tris": 6130,
   "budget": 9000,
-  "gpu_verts": 4892,
+  "gpu_verts": 4860,
   "zones": 2,
   "draw_calls": 1,
   "open_edges": 0,
@@ -7224,16 +7554,16 @@
   "set": "tarnishserpent_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 324216
+  "glb_bytes": 322040
  },
  "tarnishserpent_torso_male": {
   "id": "tarnishserpent_torso_male",
   "name": "Tarnish Serpent Belly Plates",
   "category": "torso",
   "family": "steel",
-  "tris": 6176,
+  "tris": 6128,
   "budget": 9000,
-  "gpu_verts": 4776,
+  "gpu_verts": 4745,
   "zones": 2,
   "draw_calls": 1,
   "open_edges": 0,
@@ -7257,6 +7587,6 @@
   "set": "tarnishserpent_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 317848
+  "glb_bytes": 315824
  }
 }

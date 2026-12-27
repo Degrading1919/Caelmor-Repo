@@ -55,8 +55,8 @@ def torso(b):
         plate(it, H, q, q + sg * 93, lambda s: top(93 * s) - (.050 * f * (1 - soft(s / .6)) if q else 0), hem, cols=SP(8), rows=SP(7), off=.003, rim='', bevel='', edges='b', th=.005, lip=.012, bind=SB, center=True, name='vest', ramp=DEEP, **W)
         F = flat(H, 46, .62 if not q else .40); rg = .024 if not q else .010; up = top(0) - (.020 * f if q else .012); wedge = lambda s, t, rg=rg: rg * (1 - s) * soft(t / .25)
         lo = Z(b, ((0, 40), (.35, 45), (.62, 41), (1, 25)), ((0, 36), (.35, 40), (.62, 35), (1, 23)))
-        plate(it, F, q, (lambda t, q=q, sg=sg: q + sg * line(*lo)(t)), z1 + .050, lambda s: z2 + .026 * max(0., (s - .52) / .48), cols=(.52,), rows=(.35, .62, .84), off=lambda s, t: .0085, relief=lambda s, t, wedge=wedge: wedge(s, .5) + curl(.007, .16, .6)(.5 + .5 * s, t), center=True, edges='br', bevel='r', bind=SB, name='chest_low', lip=.014, **LAC)
-        plate(it, F, q, (lambda t, q=q, sg=sg: q + sg * line(*Z(b, ((0, 37), (.55, 51), (1, 47)), ((0, 34), (.55, 45), (1, 41))))(t)), lambda s, up=up: up - .022 * f * s ** 1.6, lambda s: z1 + .046 * f * max(0., (s - .30) / .70), cols=(.30, .66), rows=(.3, .6, .84), off=lambda s, t, q=q: .0135 - (.004 if q else .016) * (1 - soft(t / .45)), relief=lambda s, t, wedge=wedge: wedge(s, t) + curl(.008, .18, .7)(.5 + .5 * s, t), center=True, edges='br', bevel='r', bind=SB, name='chest_up', lip=.014, **LAC)
+        plate(it, F, q, (lambda t, q=q, sg=sg: q + sg * line(*lo)(t)), z1 + .050, lambda s: z2 + .026 * max(0., (s - .52) / .48), cols=(.52,), rows=(.35, .62, .84), off=lambda s, t: .0085, relief=lambda s, t, wedge=wedge: wedge(s, .5) + curl(.016, .22, 1.3)(.5 + .5 * s, t), center=True, edges='br', bevel='r', bind=SB, name='chest_low', lip=.014, **LAC)
+        plate(it, F, q, (lambda t, q=q, sg=sg: q + sg * line(*Z(b, ((0, 37), (.55, 51), (1, 47)), ((0, 34), (.55, 45), (1, 41))))(t)), lambda s, up=up: up - .022 * f * s ** 1.6, lambda s: z1 + .046 * f * max(0., (s - .30) / .70), cols=(.30, .66), rows=(.3, .6, .84), off=lambda s, t, q=q: .0135 - (.004 if q else .016) * (1 - soft(t / .45)), relief=lambda s, t, wedge=wedge: wedge(s, t) + curl(.012, .24, 1.8)(.5 + .5 * s, t), center=True, edges='br', bevel='r', bind=SB, name='chest_up', lip=.014, **LAC)
         pin(it, F, q + sg * Z(b, 40, 34), z1 + .062 * f, .0150, SB); pin(it, F, q + sg * Z(b, 19, 17), z2 + .038, .0150 + .012 * (not q), SB)
     for zc in Z(b, (1.178, 1.118), (1.192, 1.146)):      # two pinned straps close each side
         plate(it, H, 36, 146, lambda s, zc=zc: zc + .0125 * f - .012 * math.sin(math.pi * s), lambda s, zc=zc: zc - .0125 * f - .012 * math.sin(math.pi * s), cols=SP(7), rows=(.5,), off=.0065, rim='', bevel='tb', edges='tblr', th=.005, lip=.008, bind=SB, name='side_strap', ramp=BELT, **W)
@@ -71,7 +71,7 @@ def torso(b):
     for p in it.parts:          # the shoulder sits lower under the cape
         if p['name'] in ('shirt', 'sleeve'):
             for v in p['v']: q = Vector((abs(v.x), v.y, v.z)) - J; h = q.dot(d); r = q - d * h; v -= Vector((math.copysign(r.x, v.x * r.x), r.y, r.z)).normalized() * .012 * soft((abs(v.x) - J.x + .07) / .035) * (1 - soft((h - cut) / .055)) * soft((r.z + .02) / .025)
-    gore(it, b, H, SB, CLOTH, Z(b, 1.160, 1.150), off=lambda s, t: -.022 + .017 * (1 - soft((s - .12) / .25)), keep_front=62, sink=.008)
+    gore(it, b, H, vb, CLOTH, Z(b, 1.225, 1.190), off=-.014, wide=Z(b, 1.07, 1.12), much=.7, covered=lambda a, z: hem + .01 < z < Z(b, 1.268, 1.224) + .100 * f * abs(math.cos(rad(a))) ** .9)
     N = lambda *n: [p for p in it.parts if p['name'] in n]; cp = N('cloak'); beneath(N('gore'), cp, gap=.050, edge=.012, deep=.060); beneath(N('shirt'), cp, gap=.042, edge=.012, deep=.050); beneath(N('vest'), cp, gap=.026, edge=.010, deep=.035); beneath(N('vest', 'side_strap'), N('chest_low', 'chest_up'), gap=.011, edge=.008, deep=.030); join(); return it
 
 def cloak(it, b, f, C, CN, cb):
@@ -86,13 +86,13 @@ def cloak(it, b, f, C, CN, cb):
         return line(*[(a, g(a)) for a in range(0, 361, 6)])
     A0 = 25.; d_ = lambda a: (a - A0 + 180) % 360 - 180; HP = .33; W = dict(role='wrap', both=False, bind=cb); EM = dict(ramp=EMBER, fill=('wrap', dict(ramp=CLOAK)), rim='b', rw=.0055, rise=.0004, rim_tone=0., bev=.003, th=.008)
     # everything runs together at the pin on the left collarbone: folds fan out from there over both shoulders
-    fan = lambda a, h: sum(k * math.exp(-((h - HP - m * abs(d_(a)) / 100) / .050) ** 2) for m, k in ((.02, 1.), (.26, .9), (-.20, .7))) * soft((abs(d_(a)) - 8) / 26) * (.55 + .45 * math.cos(rad(d_(a) * .8)))
+    fan = lambda a, h: sum(k * math.exp(-((h - HP - m * abs(d_(a)) / 100) / .050) ** 2) for m, k in ((.02, 1.), (.26, 1.), (-.20, .8))) * soft((abs(d_(a)) - 8) / 26) * (.86 + .14 * math.cos(rad(d_(a) * .8)))
     # second layer, pointed over the arms and behind
-    zs = line(*Z(b, ((0, 1.330), (40, 1.320), (62, 1.262), (90, 1.212), (120, 1.232), (150, 1.262), (180, 1.205), (210, 1.262), (240, 1.232), (270, 1.212), (298, 1.262), (320, 1.320), (360, 1.330)), ((0, 1.290), (40, 1.285), (62, 1.252), (90, 1.224), (120, 1.236), (150, 1.250), (180, 1.206), (210, 1.250), (240, 1.236), (270, 1.224), (298, 1.252), (320, 1.285), (360, 1.290)))); g2 = low(zs); a2 = lambda s: 40 + 280 * s
+    zs = line(*Z(b, ((0, 1.330), (40, 1.320), (62, 1.262), (90, 1.212), (118, 1.252), (150, 1.298), (180, 1.222), (210, 1.298), (242, 1.252), (270, 1.212), (298, 1.262), (320, 1.320), (360, 1.330)), ((0, 1.290), (40, 1.285), (62, 1.252), (90, 1.224), (118, 1.246), (150, 1.272), (180, 1.212), (210, 1.272), (242, 1.246), (270, 1.224), (298, 1.252), (320, 1.285), (360, 1.290)))); g2 = low(zs); a2 = lambda s: 40 + 280 * s
     plate(it, CN, 40, 320, .30, lambda s: g2(a2(s)), cols=tuple((a - 40) / 280 for a in (48, 56, 64, 74, 82, 90, 98, 108, 120, 134, 148, 160, 170, 180, 190, 200, 212, 226, 240, 252, 262, 270, 278, 286, 296, 304, 312)), rows=(.3, .55, .80), off=lambda s, t: -.004 + .010 * soft((t - .3) / .6), relief=lambda s, t: curl(.008, .20, 0)(s, t), keep=True, edges='blr', lip=.02, name='cloak', smooth=58, **EM, **W)
     # the upper layer, gathered
-    zu = line(*Z(b, ((0, 1.372), (25, 1.392), (50, 1.352), (90, 1.284), (130, 1.312), (180, 1.268), (230, 1.312), (270, 1.284), (310, 1.322), (340, 1.346), (360, 1.372)), ((0, 1.326), (25, 1.342), (50, 1.312), (90, 1.272), (130, 1.292), (180, 1.254), (230, 1.292), (270, 1.272), (310, 1.294), (340, 1.306), (360, 1.326)))); g1 = low(zu)
-    plate(it, CN, 0, 360, .02, lambda s: g1(360 * s), cols=SP(30), rows=(.18, .34, .5, .66, .82), off=.019, relief=lambda s, t: .019 * f * fan(360 * s, mix(.02, g1(360 * s), t)) + curl(.007, .18, 0)(s, t), keep=True, edges='b', lip=.02, name='cloak', smooth=66, **EM, **W)
+    zu = line(*Z(b, ((0, 1.372), (25, 1.392), (50, 1.352), (90, 1.284), (120, 1.322), (152, 1.350), (180, 1.286), (208, 1.350), (240, 1.322), (270, 1.284), (310, 1.322), (340, 1.346), (360, 1.372)), ((0, 1.326), (25, 1.342), (50, 1.312), (90, 1.272), (120, 1.298), (152, 1.318), (180, 1.264), (208, 1.318), (240, 1.298), (270, 1.272), (310, 1.294), (340, 1.306), (360, 1.326)))); g1 = low(zu)
+    plate(it, CN, 0, 360, .02, lambda s: g1(360 * s), cols=SP(30), rows=(.18, .34, .5, .66, .82), off=.019, relief=lambda s, t: (.020 + .016 * soft((abs(d_(360 * s)) - 60) / 60)) * f * fan(360 * s, mix(.02, g1(360 * s), t)) + curl(.007, .18, 0)(s, t), keep=True, edges='b', lip=.02, name='cloak', smooth=66, **EM, **W)
     m = lambda a: mix(HP - .13, -.05 - .03 * soft((abs(d_(a)) - 90) / 60), soft(abs(d_(a)) / 95)); w = lambda a: mix(.12, .22, soft(abs(d_(a)) / 60))
     plate(it, CN, A0 - 180, A0 + 180, lambda s: m(A0 - 180 + 360 * s), lambda s: m(A0 - 180 + 360 * s) + w(A0 - 180 + 360 * s), cols=SP(30), rows=(.12, .28, .46, .64, .80, .92), off=.020, relief=lambda s, u: f * .017 * math.sin(math.pi * clamp(u)) ** .75, keep=True, rim='', bevel='b', edges='tb', th=.008, lip=.014, ramp=CLOAK, name='cloak_fold', smooth=74, **W)
     # the six-sided pin stays with the chest
@@ -141,11 +141,11 @@ def legs(b):
         pin(it, H, a_ + 13, zl + ct * .60 + .014, o + .0145, B)
     zc = (belt + bb) / 2; plate(it, H, 0, 180, belt, bb, cols=SP(10), rows=(.5,), off=.022, rim='', bevel='tb', edges='tb', lip=.014, th=.009, bw=.006, bd=.0025, bind=BT, center=True, ramp=BELT, name='belt', **W); buckle(it, H, 0, zc, {'Spine': 1}, IRON, .029, .031, .0305, r=.0056, dn=-1, both=False)
     # full trousers with soft folds above the boot
-    F = [fold(.52, .008, 60, .08, .05), fold(.68, .012, 100, .060, .05), fold(.83, .016, 60, .055, -.05)]; st = [('LeftUpLeg', t) for t in (.42, .52, .62, .71, .79, .87, .94)] + [('LeftLeg', t) for t in (.0, .055, .11, .165, .23)]
-    tube(it, b, st, 16, lambda i, a, u: .013 + .014 * math.sin(math.pi * clamp(u * .95)) ** 1.3 + sum(q(a, u) for q in F) - .012 * soft((u - .84) / .16), 'leg', PANTS, ref=(-1, 0, 0), cap=.13, minx=.004)
+    F = [fold(.52, .008, 60, .08, .05), fold(.68, .012, 100, .060, .05), fold(.83, .016, 60, .055, -.05)]; st = [('LeftUpLeg', t) for t in (.24, .33, .42, .52, .62, .71, .79, .87, .94)] + [('LeftLeg', t) for t in (.0, .055, .11, .165, .23)]
+    tube(it, b, st, 16, lambda i, a, u: .0035 + .0055 * soft(u / .34) + .006 * soft((u - .3) / .4) + .7 * sum(q(a, u) for q in F) - .010 * soft((u - .84) / .16), 'leg', PANTS, ref=(-1, 0, 0), cap=.13, minx=.004)
     kz = b.J['LeftLeg'].z; Limb(b, ('LeftLeg',), b.J['LeftLeg'], (b.J['LeftFoot'] - b.J['LeftLeg']).normalized(), (0, -1, 0), ((.03, .010), (.12, .009), (.30, .008)), (1, 0, 0), half=.022).tuck(it, 'trousers', .13, .60, .012)
     for p in it.parts:
-        if p['name'] == 'trousers': keep = [i for i, q in enumerate(p['f']) if not all(kz - .06 < p['v'][x].z < kz + .20 for x in q)]; p['tone'] = [p['tone'][i] for i in keep]; p['f'] = [p['f'][i] for i in keep]
+        if p['name'] == 'trousers': keep = [i for i, q in enumerate(p['f']) if not kz - .06 < sum(p['v'][x].z for x in q) / len(q) < kz + .232]; p['tone'] = [p['tone'][i] for i in keep]; p['f'] = [p['f'][i] for i in keep]
     knees(it, b, f)
     it.clear(A.covers(b, 'legs'), only=('trousers', 'leg')); under(it, 'trousers', H, Z(b, .76, .79), 1.2, lambda a, z: False, share=.86, wide=1.5)
     def tb(v):          # near the belt the trousers move with the coat

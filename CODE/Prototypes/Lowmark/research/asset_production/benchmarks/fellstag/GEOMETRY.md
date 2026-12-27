@@ -36,10 +36,11 @@ A long split coat whose lower edge falls from the front strips to a corner at th
 
 ## Movement test
 `lab_suite.mjs test`, 45 movements and poses on each body, 90 results.
-- Skin in 23 results, all inside the face opening or at the neck in the shadow of the hood: 2 to 7 mm, 12 mm with the head turned, 15 to 20 mm on the woman at the end of casting and when hit. Looked at there: no skin outside the opening.
+- Skin in 21 results, all inside the face opening or at the neck in the shadow of the hood: 2 to 7 mm, 12 mm with the head turned, 15 to 20 mm on the woman at the end of casting and when hit. Looked at there: no skin outside the opening.
 
 Looked at on both bodies, with bare skin marked: standing, walk, run at 0.1, 0.2, 0.5 and 0.6 s, casting at 0.8, 1.2, 2.4 and 4.4 s, staff casting, chopping at 0.7 and 0.8 s, bow, two-handed slash at 0.6 s, kneel, crouch from behind, overhead, head turned, bowed and laid back.
 
 ## Known faults
+- Casting at 1.2 and 1.3 s, from the front left: the cape folds into itself beside the knot. Softer since the front follows the shoulder from further in, but on the man a dark notch remains.
 - Overhead: a gap between cape and bodice shows the shirt.
 - Colors are placeholders; the sheet's russet is a little redder than the standard.

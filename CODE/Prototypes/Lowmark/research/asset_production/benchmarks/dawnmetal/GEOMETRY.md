@@ -10,12 +10,12 @@ The least detail of all sets. Few, long, slender plates without rim, rivet, stra
 ## Counts, male / female
 | Piece | Triangles | GPU vertices |
 |---|---|---|
-| head | 1,750 / 1,750 | 1,295 / 1,291 |
+| head | 1,795 / 1,793 | 1,312 / 1,306 |
 | torso | 4,224 / 4,210 | 3,097 / 3,083 |
 | hands | 2,028 / 2,026 | 1,581 / 1,622 |
 | legs | 4,444 / 4,444 | 3,372 / 3,385 |
 | feet | 1,366 / 1,398 | 1,028 / 1,040 |
-| **Set** | 13,812 / 13,828 | 10,373 / 10,421 |
+| **Set** | 13,857 / 13,871 | 10,390 / 10,436 |
 
 ## How it is built
 - `ray`: the line of light, a slim band 6 mm wide laid along any path on a surface. It is its own part, so paint can treat it alone.
