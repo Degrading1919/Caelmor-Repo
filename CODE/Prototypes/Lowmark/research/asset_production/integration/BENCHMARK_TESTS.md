@@ -23,7 +23,7 @@ All three sets as in da3c322 (Steel unchanged since fe01439, Echohewn since 5796
 Serpent is over the provisional 20,000 triangles; its torso alone has 7,784 and 7,614. Textures are the same for every set: color 1024 for torso and legs, 512 for head, feet and hands; a second map at half that size.
 
 **Speed:** milliseconds a frame at 25 / 50 / 100 characters, man, sword, shadows, 1600 by 900, painted with reflection, median of four shuffled rounds, laptop with RTX 5070 and Radeon 780M, Windows plan Silent.
-The other threads had paused. 0 of 240 rounds were flagged. Each set ran on its own, with the bare body in every run as the control.
+The modeling and texture threads had paused; StableProjectorz stayed open (about 3 percent of the RTX). 0 of 240 rounds were flagged. Each set ran on its own, with the bare body in every run as the control.
 
 | | RTX 5070 | RTX 5070, pieces merged | Radeon 780M | Radeon 780M, merged |
 |---|---|---|---|---|
