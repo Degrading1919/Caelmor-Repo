@@ -675,3 +675,23 @@ Both bodies next to the sheet, untextured, standing and in 16 views in movement,
 Small: the armhole beside the chest plate is wide and shows the shirt from the front. The boots are round and soft for this set.
 
 **Asked by the modeling thread.** The hooks: horns for now, see point 1. The number of brands: right, as in the brief. The upper hip rows: their change of shape in the run is not visible in my pictures; I did not look at the high step.
+
+## Riverwarden linen, round 2 (0ab8044)
+
+Both bodies, untextured, standing and in 24 views in movement. **The design now passes: the outline, the hems and the sleeves are right. The set does not pass yet, because the new shapes brought four places where layers come through each other.**
+
+![Riverwarden linen, round 2](riverwarden_2.jpg)
+
+**The four points of round 1:**
+- Under-robe: solved. It stays the widest part with the legs together, and its hem waves.
+- Hems: solved. They turn over several times, and long folds run up toward the sash.
+- Sleeve ends: solved. They taper to a point and no longer look cut off.
+- Chest: better. The torn flaps are gone and one slanting edge remains. The folds are still short and faint next to the sheet; paint can carry the rest.
+
+**To fix:**
+1. **Sash, woman, standing.** The chest cloth comes through the upper band of the sash, which looks bitten off along the top. This shows in the ordinary standing pose, so it matters most. The man's sash is whole.
+2. **Boot through the under-robe in the run, both bodies.** At 0.2 s the front boot comes through the side of the robe; on the woman it also shows at 0.5 s from the side. This is a different fault from the trailing boot in the notes.
+3. **Casting at 2.4 s.** The dark under-robe breaks through the front layer near its hem: a long, torn-looking patch on the woman, a small mark on the man. At 2.2 s it is clean on both.
+4. **Sash tail in the run at 0.2 s, both bodies.** The tail cuts into the front layer at the thigh and shows as green streaks.
+
+Small: a narrow dark gap at the slanting chest edge just above the sash, both bodies. The trailing boot and shin behind the robe in the run, as the notes say; I would accept that in a long robe at full stride.
