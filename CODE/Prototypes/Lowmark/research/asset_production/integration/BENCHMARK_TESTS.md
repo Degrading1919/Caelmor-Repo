@@ -22,6 +22,8 @@ The chest stays closed under the raised arm in the bow, the chop and casting. Th
 
 Not done: speed, mixed outfits, painted versions.
 
+**Update, 86607a8:** on Hollowglass no cloth comes through the hip plates in the run any more, at .1, .2, .5 and .6 s from the front and at .5 s from the side and behind, both bodies. Full test repeated: passes, crossings 176 man, 196 woman, skin as before. The smaller points stay open.
+
 ## Ashsteel, untextured, cc8d215 (December 27)
 
 First full movement test, both bodies, bare skin marked, no cast shadow. **Held for one fault in the run.** Crossings 19 man, 66 woman, the lowest of the untextured sets so far. Skin 1 point at the head on the man, none on the woman.
