@@ -160,3 +160,23 @@ What is right: the scales on the back lie in clear layers with whole rims, the r
 4. **Casting from the front, 1.2 and 2.4 s, both bodies.** The scales of the forward shoulder cut into each other and their inner ends look torn. This matters less: it is brief, and I expect archers to cast rarely. Still, Collin asked for this set to be tested in casting, so if it can't be solved within reason, show it to Collin instead of leaving it out.
 
 The nick in the man's pale panel in the walk is too small to hold anything up. I could not tell it apart from the shadow there.
+
+## Steel shapes, round 2 (d07bde8)
+
+Both bodies, untextured, standing and in 16 views in movement. **The shapes pass and can be painted. One fault remains, the arm through the chest plate while casting, and it now needs a change to the clip.**
+
+![Steel corrections, round 2](steel_corrections_2.jpg)
+
+| Point | Result |
+|---|---|
+| 1. Ankle | Solved. The heel is closed, and the lower band drops to a point |
+| 2. Fingers | Solved. In a fist the plates now follow the finger lengths |
+| 3. Back in the run | Good enough to paint. The opening is much smaller, and at normal distance it reads as a dark chevron and not as a hole. On the man it is still wider than standing. I will check it again painted, because the navy must not turn black there |
+| 4. Chest while casting, 2.4 s | **Open.** The upper arm passes through the breastplate on both bodies, and it shows at normal distance too |
+| Speck at the man's armhole, gray hip patch | Gone |
+
+**Point 4, correction.** Earlier I called this the model's fault and not the clip's. The modeling thread has since tried a much smaller arm opening, and the patch stayed the same. The clip was cleared against the bare body, and a breastplate stands further out. So the raised upper arm needs more distance from the chest at that moment, without losing the clearance already reached. If that spoils the gesture, Collin should decide between the two.
+
+**The second hip row** gets up to 21 percent shorter when the leg lifts, by the modeling thread's measure. I can't see it as stretching in the run or in casting, and it is better than a plate coming through. Accepted for my part.
+
+Small and open: narrow dark slits beside the heel, seen from behind close up; the belt's lower edge meets the hip plates a little unevenly in casting.
