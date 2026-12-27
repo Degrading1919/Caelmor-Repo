@@ -46,25 +46,24 @@ def slot(it, S, a, h, l, w, tilt, bind, both=True, dn=1, off=0., m=12):
         if p['name'] in ('slot', 'slot_lip'): p['ghost'] = True
 
 def chest_hull(b):
-    if b.k == 0: r = [(1.02, .140, .118, .114, 2.1), (1.08, .136, .119, .109, 2.1), (1.14, .147, .130, .124, 2.1), (1.22, .173, .150, .161, 2.2), (1.30, .188, .158, .188, 2.3), (1.36, .188, .138, .190, 2.4), (1.40, .179, .104, .181, 2.4), (1.435, .152, .078, .165, 2.3), (1.465, .118, .065, .143, 2.2), (1.49, .100, .062, .128, 2.1)]
+    if b.k == 0: r = [(1.02, .134, .118, .114, 2.1), (1.08, .128, .118, .109, 2.1), (1.14, .136, .129, .124, 2.1), (1.22, .164, .150, .161, 2.2), (1.30, .188, .158, .188, 2.3), (1.36, .188, .138, .190, 2.4), (1.40, .179, .104, .181, 2.4), (1.435, .152, .078, .165, 2.3), (1.465, .118, .065, .143, 2.2), (1.49, .100, .062, .128, 2.1)]
     else: r = [(1.06, .121, .102, .090, 2.1), (1.10, .113, .104, .080, 2.1), (1.15, .121, .117, .090, 2.1), (1.20, .142, .138, .116, 2.2), (1.250, .156, .147, .137, 2.3), (1.29, .160, .132, .141, 2.4), (1.335, .153, .093, .133, 2.4), (1.37, .131, .067, .121, 2.3), (1.40, .103, .064, .107, 2.2), (1.425, .088, .066, .098, 2.1)]
     H = Hull(r); hi = Z(b, 1.40, 1.335); H.keel = lambda a, h: .007 * max(0., 1 - abs((a + 180) % 360 - 180) / 15) * soft((hi - h) / .07); return H
 
 def torso(b):
     it = new(b, 'Finned Plate', 'torso'); shirt(it, ramp=MAIL, hem=.028, collar=.006); nape(it, b); H = chest_hull(b); f = (1., .88)[b.k]; top, hem = Z(b, 1.462, 1.396), Z(b, 1.050, 1.094); low, m0 = Z(b, 1.094, 1.128), Z(b, 1.172, 1.186)
     SB = lambda v: (lambda w: {'Spine1': 1 - w, 'Spine2': w} if 0 < w < 1 else CH if w else WB)(soft((v.z - m0) / (.10 * f)))      # one long plate that gives a little in the waist, like the shirt beneath it
-    side = curve((0, 80), (.16, 65), (.36, 61), (.54, 68), (.72, 82), (.86, 90), (1, 90)); sideb = curve((0, 82), (.16, 68), (.36, 59), (.54, 65), (.72, 81), (.86, 90.5), (1, 90.5)); nk = lambda s: top - .058 * f * (1 - soft(s / .80)); C = (.10, .20, .32, .45, .58, .72, .86); Rw = (.10, .20, .31, .42, .53, .64, .75, .87)
+    side = curve((0, 81), (.16, 69), (.36, 67), (.54, 74), (.72, 85), (.86, 90), (1, 90)); sideb = curve((0, 84), (.16, 74), (.36, 69), (.54, 75), (.72, 86), (.86, 90.5), (1, 90.5)); nk = lambda s: top - .058 * f * (1 - soft(s / .80)); C = (.10, .20, .32, .45, .58, .72, .86); Rw = (.10, .20, .31, .42, .53, .64, .75, .87)
     hm = lambda s: low - .040 * f * (1 - s) ** 2.2 + .006 * s
-    plate(it, H, 0, side, nk, hm, cols=C, rows=Rw, off=lambda s, t: .0085 + .006 * soft((t - .88) / .12), rim='br', edges='br', bind=SB, center=True, name='breast', lip=.03, th=.007, **R1)
-    plate(it, H, 180, lambda t: 180 - sideb(t), top - .006, lambda s: low - .012 * f * (1 - s) ** 2, cols=C, rows=Rw, off=lambda s, t: .0085 + .006 * soft((t - .88) / .12), rim='br', edges='br', bind=SB, center=True, name='back_plate', lip=.03, th=.007, **R1)
-    # three flutes fan up from the waist, in front and, longer, behind
-    S9 = lambda a, h, o=0.: H(a, h, o + .0090); w_ = lambda k: (lambda t: k * math.sin(math.pi * clamp(t, .03, .97)) ** .7); z0 = low + .030 * f
-    rib(it, S9, [(0, z0 - .02 * f), (0, mix(z0, top, .40)), (0, top - .115 * f)], w_(.0075), .0068, SB, both=False, n=9)
-    for a1, a2, zt, k in ((9, 20, .74, .0070), (17, 38, .66, .0062)): rib(it, S9, [(a1 * .55, z0 + .012 * f), (a1, mix(z0, top, .32)), (a2, mix(z0, top, zt))], w_(k), .0060, SB, n=9)
-    rib(it, S9, [(180, z0 - .004), (180, mix(z0, top, .5)), (180, top - .040 * f)], w_(.0060), .0065, SB, both=False, n=10, name='spine')
-    for a1, a2, zt, k in ((10, 22, .85, .0070), (19, 40, .78, .0062)): rib(it, S9, [(180 - a1 * .55, z0 + .010 * f), (180 - a1, mix(z0, top, .36)), (180 - a2, mix(z0, top, zt))], w_(k), .0060, SB, n=10)
+    plate(it, H, 0, side, nk, hm, cols=C, rows=Rw, off=lambda s, t: .0085 + .003 * soft((t - .88) / .12), rim='br', edges='br', bind=SB, center=True, name='breast', lip=.03, th=.007, **R1)
+    plate(it, H, 180, lambda t: 180 - sideb(t), top - .006, lambda s: low - .012 * f * (1 - s) ** 2, cols=C, rows=Rw, off=lambda s, t: .0085 + .003 * soft((t - .88) / .12), rim='br', edges='br', bind=SB, center=True, name='back_plate', lip=.03, th=.007, **R1)
+    # three even ribs fan up from above the bend of the waist, in front and, longer, behind
+    S9 = lambda a, h, o=0.: H(a, h, o + .0090); w_ = lambda k: (lambda t: k * math.sin(math.pi * clamp(t, .02, .98)) ** .55); z0 = m0 + .040 * f
+    for c, zt, a1, a2 in ((0, top - .108 * f, 9, 27), (180, top - .055 * f, 9, 29)):
+        rib(it, S9, [(c, z0 - .012 * f), (c, mix(z0, zt, .5)), (c, zt)], w_(.0100), .0072, SB, both=False, n=8, name='flute' if not c else 'spine')
+        sg = 1 if not c else -1; rib(it, S9, [(c + sg * mix(a1, a2, q), mix(z0, zt - .006, q)) for q in (0, .25, .5, .75, 1.)], w_(.0100), .0068, SB, n=8)
     # a dark band follows the point of the plate
-    wt = low + .012; BT = lambda v: (lambda w: {'Spine': w, 'Hips': 1 - w} if 0 < w < 1 else {'Spine': 1} if w else HP)(1 - soft((v.y + .03) / .12)); WH = Hull([(z, w_, q, r, 2.1) for z, w_, q, r in (Z(b, ((.96, .168, .139, .152), (1.02, .148, .132, .124), (1.06, .141, .127, .114), (1.12, .146, .129, .121)), ((1.00, .148, .120, .128), (1.05, .128, .115, .096), (1.09, .118, .110, .083), (1.15, .122, .116, .089))))])
+    wt = low + .012; BT = lambda v: (lambda w: {'Spine': w, 'Hips': 1 - w} if 0 < w < 1 else {'Spine': 1} if w else HP)(1 - soft((v.y + .03) / .12)); WH = Hull([(z, w_, q, r, 2.1) for z, w_, q, r in (Z(b, ((.96, .168, .139, .152), (1.02, .143, .132, .124), (1.06, .134, .127, .114), (1.12, .137, .129, .121)), ((1.00, .148, .120, .128), (1.05, .128, .115, .096), (1.09, .118, .110, .083), (1.15, .122, .116, .089))))])
     plate(it, WH, 0, 180, wt, lambda s: low - (.062 + .034 * (1 - soft(s / .30))) * f, cols=(.05, .11, .18, .27, .38, .5, .62, .74, .87), rows=(.35, .7), off=lambda s, t: -.006 + .010 * soft(t / .5) + .006 * t, rim='b', edges='b', bind=BT, center=True, name='belt', ramp=CLOTH, lip=.016, th=.006, **R2)
     collar(it, b, H, f, top); shoulders(it, b, f)
     it.clear(A.covers(b, 'torso'), only=('shirt',)); under(it, 'shirt', H, hem - .11, hem - .012, lambda a, z: False, share=.70, wide=2., bind=HP); under(it, 'shirt', H, hem - .012, hem + .035, lambda a, z: False, share=.79, wide=2.)
@@ -89,10 +88,13 @@ def shoulders(it, b, f):
     plate(it, G, -76, 76, .36, lambda s: .575 + .135 * pt(s, .22), cols=C, rows=(.35, .7), off=lambda s, t: Z(b, -.004, .002) + .008 * t, rim='blr', edges='blr', bind=LA, name='arm_plate', th=.005, lip=.02, **R2)
     K = lambda a, h_, o_=0.: G(a, h_, o_ + .006 * max(0., 1 - abs(a - 8) / 22) * soft((h_ - .12) / .1))
     plate(it, K, line((0, -40), (.2, -60), (.6, -82), (1, -74)), line((0, 40), (.2, 60), (.6, 84), (1, 76)), .02, lambda s: .385 + .115 * pt(s, .22), cols=C, rows=(.10, .28, .48, .68, .85), off=lambda s, t: .007 + .003 * (1 - soft(t / .15)) + .007 * soft((t - .55) / .45), rim='tblr', edges='tblr', bind=LA, name='cap', th=.006, lip=.025, **R1)
-    A_, B_, C_, T_ = G(-54, .27, .006), G(-20, .165, .016), G(12, .20, .040 * f), Vector((h.x + .100 * f, h.y + .105 * f, h.z + .172 * f)); n = 12; R, E = [], []; wd = curve((0, .003), (.25, .017), (.50, .024), (.75, .016), (1, .0006))
-    pth = lambda t: A_ * (1 - t) ** 3 + B_ * 3 * t * (1 - t) ** 2 + C_ * 3 * t * t * (1 - t) + T_ * t ** 3
-    for i in range(n): t = i / (n - 1); g = (pth(min(1, t + .02)) - pth(max(0, t - .02))).normalized(); w = Vector((-.25, 0, 1)); w = (w - g * w.dot(g)).normalized(); R.append(pth(t) - w * wd(t) * f * 1.1); E.append(pth(t) + w * wd(t) * f)
-    fin(it, R, E, .013, LA, name='shoulder_fin')
+    # the blade: a long base that climbs along the cap's inner edge from the front, then the free tip, outward and back
+    al, hl = curve((0, -66), (.5, -30), (1, 0)), curve((0, .23), (.4, .20), (1, .31)); m = 10; T_ = Vector((h.x + .150 * f, h.y + .098 * f, h.z + .116 * f)); hi = curve((0, .002), (.35, .014), (.75, .030), (1, .037)); R, E = [], []
+    base = lambda t: K(al(t), hl(t), .006)
+    for i in range(m): t = i / (m - 1); g = (base(min(1, t + .03)) - base(max(0, t - .03))).normalized(); w = (K(al(t), hl(t), .05) - base(t)).normalized() + Vector((.10, .15, .45)); w = (w - g * w.dot(g)).normalized(); R.append(base(t)); E.append(base(t) + w * hi(t) * f)
+    r, e_ = R[-1], E[-1]; gr, ge = (R[-1] - R[-2]).normalized() * .040 * f + Vector((.006, 0, .022)), (E[-1] - E[-2]).normalized() * .050 * f + Vector((.004, 0, .014))      # both edges run on in their own direction and meet in the tip
+    for q in (.17, .34, .51, .68, .84, 1.): R.append(r * (1 - q) ** 2 + (r + gr) * 2 * q * (1 - q) + T_ * q * q); E.append(e_ * (1 - q) ** 2 + (e_ + ge) * 2 * q * (1 - q) + T_ * q * q)
+    fin(it, R, E, .017, LA, name='shoulder_fin')
 
 def hands(b):
     it = new(b, 'Swift Gauntlets', 'hands'); glove(it, b, MAIL); J, e = b.J['LeftForeArm'], b.E['LeftForeArm']; d = (e - J).normalized(); L = (e - J).length; B = {'LeftForeArm': 1}; f = (1., .9)[b.k]
@@ -186,13 +188,13 @@ def head(b):
     for a, z in ((30, .050), (43, .043)): slot(it, SF, a, eye - z * f, .0190 * f, .0034 * f, 74, HD)
     plate(it, H, 180, 80, nb + .080, lambda s: nb - (.012, .002)[b.k] + .014 * s - .008 * (1 - soft(s / .2)), cols=SP(7), rows=(.3, .55, .8), off=lambda s, t: .0020 + .0045 * (1 - soft((s - .7) / .3)) * soft(t / .3) + .020 * f * soft((t - .25) / .75) ** 1.4 * (1 - .75 * soft((s - .55) / .45)), rim='b', edges='tbr', bind=HD, center=True, name='neck_guard', lip=.03, **R2)
     # the crest: one tall blade on the center line, highest just behind the crown, running down to the nape
-    c = Vector((0, cy, z0)); n = 17; R, E = [], []; pk = Z(b, 1.792, 1.750) - ap; hi = line((0, .003), (.1875, .014 * f), (.375, .036 * f), (.5625, pk + .014), (.625, .040 * f), (.75, .023 * f), (.875, .012 * f), (1, .002))
+    c = Vector((0, cy, z0)); n = 17; R, E = [], []; pk = Z(b, 1.792, 1.750) - ap; hi = line((0, .004), (.1875, .020 * f), (.375, .048 * f), (.5, .070 * f), (.5625, .080 * f), (.625, .040 * f), (.6875, .026 * f), (.8125, .014 * f), (1, .002)); bk_ = line((0, 0), (.1875, .004), (.375, .020), (.5, .044), (.5625, .066), (.625, .020), (.6875, .006), (1, 0))
     for i in range(n):
         t = i / (n - 1); q = mix(math.radians(-68), math.radians(112), t); u = Vector((0, math.sin(q), math.cos(q))); lo_, hi_ = 0., .4
         for _ in range(24):      # where this ray leaves the skull
             m_ = (lo_ + hi_) / 2; p = c + u * m_; g = H.keel(0 if p.y < cy else 180, p.z); inside = p.z < ap and abs(p.y - cy) < (H.f(p.z) if p.y < cy else H.b(p.z)) + g; lo_, hi_ = (m_, hi_) if inside else (lo_, m_)
-        R.append(c + u * (lo_ - .004)); E.append(c + u * (lo_ + hi(t)) + Vector((0, 1, -.15)) * hi(t) * .62 * soft(t / .4) * (1 - soft((t - .8) / .2)))
-    fin(it, R, E, .0220, HD, both=False, name='crest'); aventail(it, b, H, chin, f); return it
+        R.append(c + u * (lo_ - .004)); E.append(c + u * (lo_ + hi(t)) + Vector((0, 1, .10)) * bk_(t) * f)
+    fin(it, R, E, .0300, HD, both=False, name='crest'); aventail(it, b, H, chin, f); return it
 
 def aventail(it, b, H, chin, f):
     """Mail from the helmet's rim down into the collar."""

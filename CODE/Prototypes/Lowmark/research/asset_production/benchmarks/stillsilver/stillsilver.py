@@ -33,15 +33,12 @@ def curl(it, S, a, h, R, r, bind, dn=1, turn=1, start=0., turns=1.25, both=False
     at = local(S, a, h, dn); m = 18; P = []
     for i in range(m + 1): t = i / m; q = start + turn * math.tau * turns * t; k = R * (1 - .72 * t); P.append(at(k * math.cos(q), k * math.sin(q), off + .004 * t))
     cord(it, P, lambda t: r * (1 - .45 * t), None, bind, name, n=7, both=both, role='metal', up=lambda p, c=at(0, 0, -.06): p - c)
-def swell(it, P, w, h, free, snap, f, up):
-    """The crest: a broad swell of the skull itself. Its flanks run out on the skull (snap(point, height)); only toward the tip does it leave the skull and close underneath. w: half width, h: height, free: 0 on the skull, 1 in the air."""
-    m = len(P); v = []; U_ = (-1., -.72, -.46, -.22, 0., .22, .46, .72, 1.); n = len(U_) + 3
-    for i, p in enumerate(P):
-        u = i / (m - 1); e = (P[min(m - 1, i + 1)] - P[max(0, i - 1)]).normalized(); x = up(p, u); x = (x - e * x.dot(e)).normalized(); y = e.cross(x); W_, H_, g = w(u) * f, h(u) * f, free(u); bell = lambda q: (math.cos(math.pi * q) * .5 + .5) ** .75
-        for q in U_: v.append(snap(p + y * W_ * q, H_ * bell(q) - .003 * abs(q) ** 3).lerp(p + y * W_ * .62 * math.sin(q * math.pi / 2) + x * H_ * math.cos(q * math.pi / 2), g))
-        for q in (.55, 0., -.55): v.append(snap(p + y * W_ * q, -.012).lerp(p + y * W_ * .62 * q - x * H_ * .7 * (1 - q * q), g))
-    F = [[i * n + j, i * n + (j + 1) % n, (i + 1) * n + (j + 1) % n, (i + 1) * n + j] for i in range(m - 1) for j in range(n)] + [list(range(n))[::-1], list(range((m - 1) * n, m * n))]
-    it.put(v, F, 'metal', HD, lambda p: p - min(P, key=lambda q: (q - p).length), False, tone=.05, closed=False, name='crest', smooth=75)
+def swell(it, snap, cy, ap, f):
+    """The crest: a low wave on the crown. It climbs from the wearer's left, breaks over toward the right, and runs out on the skull in front and behind. snap(point, height) lays a point on the skull."""
+    pf = ((.084, -.004), (.070, .003), (.053, .010), (.036, .019), (.020, .027), (.005, .033), (-.009, .035), (-.019, .030), (-.013, .023), (-.004, .016), (-.004, .007), (-.016, -.004)); m = len(pf); n = 13; v = []; am = curve((0, 0), (.22, .62), (.45, 1), (.62, .92), (.82, .45), (1, 0)); xc = curve((0, -.010), (.35, .000), (.7, .010), (1, .030))
+    for i in range(n): t = i / (n - 1); a = am(t); y = mix(-.066, .112, t) * f; v += [snap(Vector(((xc(t) + x * mix(.45, 1, a)) * f, cy + y, ap)), (h * a if h > 0 else h) * f) for x, h in pf]
+    F = [[i * m + j, i * m + j + 1, (i + 1) * m + j + 1, (i + 1) * m + j] for i in range(n - 1) for j in range(m - 1)]; g = (n // 2) * m + 2; way = (v[g + 1] - v[g]).cross(v[g + m] - v[g]).z > 0
+    it.put(v, F if way else [q[::-1] for q in F], 'metal', HD, None, False, tone=.04, closed=False, name='crest', smooth=70)
 def bead(it, S, a, h, r, bind, dn=1, both=False, off=.002):
     """Riverglass, seated in a ring of metal."""
     at = local(S, a, h, dn); m = 14; R = [(1.38, -.004), (1.34, .0045), (1.16, .0062), (1.02, .0040)]; G = [(1.02, .0035), (.86, .0095), (.52, .0135)]; c = at(0, 0, -.05); I = lambda k, i: k * m + i % m
@@ -58,7 +55,7 @@ def torso(b):
     it = new(b, 'Wave Plate', 'torso'); shirt(it, ramp=MAIL, hem=.028, collar=.006); nape(it, b); H = chest_hull(b); f = (1., .88)[b.k]; top, seam_, hem = Z(b, 1.462, 1.396), Z(b, 1.172, 1.186), Z(b, 1.050, 1.094); C = (.06, .14, .23, .32, .41, .5, .59, .68, .77, .86, .94)
     # breast and belly part along one long ripple that is higher on the left
     rip = lambda a: seam_ + (.028 * math.sin(math.radians(a * 1.15)) + .010 * math.sin(math.radians(a * 2.6 + 20))) * f
-    side = curve((0, 80), (.18, 65), (.42, 62), (.66, 68), (.88, 80), (1, 91)); sideb = curve((0, 82), (.18, 68), (.42, 59), (.66, 64), (.88, 78), (1, 89.5)); nk = lambda u: top - .052 * f * (1 - soft(u / .85))
+    side = curve((0, 81), (.18, 69), (.42, 68), (.66, 74), (.88, 84), (1, 91)); sideb = curve((0, 84), (.18, 74), (.42, 69), (.66, 74), (.88, 84), (1, 89.5)); nk = lambda u: top - .052 * f * (1 - soft(u / .85))
     for back in (0, 1):
         c0 = 180 * back; sd = sideb if back else side; w = 91 if not back else 89.5; low = lambda a: Z(b, 1.066, 1.104)
         plate(it, H, c0 - w, c0 + w, lambda s: rip((2 * s - 1) * w * (1 - 2 * back)) + .050 * f, lambda s: low((2 * s - 1) * w), cols=C, rows=(.3, .62), off=lambda s, t: -.0115 * (1 - soft(t / .45)) + Z(b, .001, .0065) * soft((t - .5) / .4), rim='b', edges='b', lip=.03, bind=WB, both=False, name='belly', **R2)
@@ -94,7 +91,7 @@ def shoulders(it, b, f):
     for left in (1, 0):      # the left ones step out like ripples, the right ones lie close, so that side is one rounded form
         S = G if left else flip(G)
         for i, (t0, t1, o_) in enumerate(((.66, .955, -.004), (.46, .790, .003)) if left else ((.50, .870, -.008),)):
-            plate(it, S, -80 + 4 * i, 80 - 4 * i, t0, lambda s, t1=t1: t1 - .060 + .060 * rnd_(clamp(s * 1.12 - .06)) + (.020 if left else .060) * math.sin(math.tau * s), cols=C, rows=(.35, .7), off=lambda s, t, o_=o_, k_=(.003, .013)[left]: o_ + k_ * t, rim='blr', edges='blr', bind=LA if left else {'RightArm': 1}, both=False, name='arm_plate', th=.006, lip=.02, **(R2 if left else R3))
+            plate(it, S, -80 + 4 * i, 62 - 4 * i, t0, lambda s, t1=t1: t1 - .060 + .060 * rnd_(clamp(s * 1.12 - .06)) + (.020 if left else .060) * math.sin(math.tau * s), cols=C, rows=(.35, .7), off=lambda s, t, o_=o_, k_=(.003, .013)[left]: o_ + k_ * t, rim='blr', edges='blr', bind=LA if left else {'RightArm': 1}, both=False, name='arm_plate', th=.006, lip=.02, **(R2 if left else R3))
     for left in (1, 0):
         S = G if left else flip(G); B = LA if left else {'RightArm': 1}
         bot = (lambda s: .50 + .125 * rnd_(s) - .030 * math.sin(math.tau * s)) if left else (lambda s: .50 + .120 * rnd_(s) + .060 * math.sin(math.tau * s))
@@ -141,22 +138,22 @@ def legs(b):
     def sweep(a0, a1, z0, z1, top, bind, o, name, belly):
         sg = 1 if a1 > a0 else -1; ed = lambda s: mix(z0, z1, s ** .82) - belly * math.sin(math.pi * s) + .012 * math.sin(math.tau * s)
         lo, hi = (a0, a1) if sg > 0 else (a1, a0); g = ed if sg > 0 else (lambda s: ed(1 - s)); cs = C if sg > 0 else tuple(sorted(1 - c for c in C))
-        plate(it, H, lo, hi, top, g, cols=cs, rows=(.22, .45, .72), off=lambda s, t: o - .030 * (1 - soft(t / .45)) + .010 * t ** 2 - (0 if o > .023 else .024 * (1 - soft((s if sg > 0 else 1 - s) / .24))), bind=bind, both=False, name=name, rim='b' + ('r' if sg > 0 else 'l'), edges='b' + ('r' if sg > 0 else 'l'), lip=.03, **R1)
+        plate(it, H, lo, hi, top, g, cols=cs, rows=(.22, .45, .72), off=lambda s, t: mix(o, .012 if name == 'sweep' else .026, soft(((s if sg > 0 else 1 - s) - .55) / .40)) - .024 * (1 - soft(t / .45)) + .010 * t ** 2 - (0 if o > .023 else .024 * (1 - soft((s if sg > 0 else 1 - s) / .24))), bind=bind, both=False, name=name, rim='b' + ('r' if sg > 0 else 'l'), edges='b' + ('r' if sg > 0 else 'l'), lip=.03, **R1)
     def leaf(a0, a1, z0, z1, bind, o, short=False):
-        sg = 1 if a1 > a0 else -1; ed = lambda s: mix(z0, z1, clamp(s + (.10 if short else .13) * math.sin(math.tau * s))) - (.010 if short else .016) * math.sin(3 * math.pi * s) * soft(s / .3)
+        sg = 1 if a1 > a0 else -1; ed = lambda s: mix(z0, z1, clamp(s + (.10 if short else .13) * math.sin(math.tau * s))) - (.010 if short else .016) * math.sin(3 * math.pi * s) * soft(s / .3) * (1 - soft((s - .75) / .25))
         g = ed if sg > 0 else (lambda s: ed(1 - s)); cs = C if sg > 0 else tuple(sorted(1 - c for c in C)); e = lambda s: s if sg > 0 else 1 - s
-        plate(it, H, min(a0, a1), max(a0, a1), bb + .012, g, cols=cs, rows=(.22, .45, .72), off=lambda s, t: o - .024 * (1 - soft(t / .45)) + .010 * t ** 2 * soft(e(s) / .3), bind=bind, both=False, name='leaf', rim='b', edges='b', lip=.03, **R1)
+        plate(it, H, min(a0, a1), max(a0, a1), bb + .012, g, cols=cs, rows=(.22, .45, .72), off=lambda s, t: mix(o, .026 if short else .012, soft((e(s) - .55) / .40)) - .024 * (1 - soft(t / .45)) + .010 * t ** 2 * soft(e(s) / .3), bind=bind, both=False, name='leaf', rim='b', edges='b', lip=.03, **R1)
     sk = lambda k_, z0: lambda L: lambda v: (lambda w: {('Left' if L else 'Right') + 'UpLeg': w, 'Hips': 1 - w} if w > 0 else HP)(k_ * soft((z0 - v.z) / .13)); low = sk(.85, bb - .03); hig = sk(.62, bb - .005)      # the top stays with the hips, so the skirt never opens under the waist
     for bk in (0, 1):
         c = 180 * bk; q = .009 * (1 - bk); a_ = lambda a: c + a
         if not bk:      # in front broad leaves part from the center: each edge falls steeply, swings outward and ends in a roll
             for L, z1 in ((0, sR), (1, sL)):
-                g_ = 1 if L else -1; leaf(-2 * g_, 97 * g_, bb - .010, z1, low(L), .012 + .003 * L); leaf(-3 * g_, 97 * g_, bb + .004, z1 + .115, hig(L), .025 + .004 * L, True)
+                g_ = 1 if L else -1; leaf(-2 * g_, 91.5 * g_, bb - .010, z1, low(L), .012 + .003 * L); leaf(-3 * g_, 91.5 * g_, bb + .004, z1 + .115, hig(L), .025 + .004 * L, True)
             continue
-        sweep(a_(14), a_(-97 + 7 * bk), bb - .062, sR if not bk else sL, bb - .045, low(bk), .004 + q, 'sweep', .030)
-        sweep(a_(-10), a_(97 - 7 * bk), bb - .062, sL if not bk else sR, bb - .045, low(1 - bk), .006 + q, 'sweep', .030)
-        sweep(a_(-12), a_(97 - 7 * bk), bb - .004, (sL if not bk else sR) + .115, bb + .012, hig(1 - bk), .016 + q, 'upper_sweep', .022)
-        sweep(a_(36), a_(-97 + 7 * bk), bb - .004, (sR if not bk else sL) + .115, bb + .012, hig(bk), .024 + q, 'upper_sweep', .022)
+        sweep(a_(14), a_(-89), bb - .062, sR if not bk else sL, bb - .045, low(bk), .004 + q, 'sweep', .030)
+        sweep(a_(-10), a_(89), bb - .062, sL if not bk else sR, bb - .045, low(1 - bk), .006 + q, 'sweep', .030)
+        sweep(a_(-12), a_(89), bb - .004, (sL if not bk else sR) + .115, bb + .012, hig(1 - bk), .016 + q, 'upper_sweep', .022)
+        sweep(a_(36), a_(-89), bb - .004, (sR if not bk else sL) + .115, bb + .012, hig(bk), .024 + q, 'upper_sweep', .022)
     knees(it, b, f)
     for p in it.parts:
         if p['name'] == 'trousers': p.setdefault('over', {}).update({i: HP for i, v in enumerate(p['v']) if v.y > .045 and v.z > Z(b, .86, .885)})
@@ -169,8 +166,8 @@ def knees(it, b, f):
     plate(it, G, -180, 180, lambda s: hs(Z(b, .478, .490)) + .030 * (1 - math.cos(math.tau * (s - .5))) * .5, lambda s: bt - .006 + .014 * math.cos(math.tau * (s - .46)), cols=C, rows=(.12, .32, .55, .76, .9), off=lambda s, t: -.003 + .006 * soft(t / .2) + .008 * soft((t - .84) / .16), rim='b', edges='b', bind=KN, name='greave', lip=.03, **R2)
     S3 = lambda a, h, o=0.: G(a, h, o + .0040); wave(it, S3, [(112, hs(Z(b, .452, .464))), (78, hs(Z(b, .405, .414))), (44, hs(Z(b, .345, .352))), (18, hs(Z(b, .290, .294))), (2, hs(Z(b, .245, .248))), (-4, hs(Z(b, .212, .212)))], curve((0, .010), (.3, .031 * f), (.6, .026 * f), (1, .0035)), .0072, KN, n=18, both=True, name='shin_wave')
     # the knee is one long drop of metal, tip downward; the inner side is a little flatter so the two pass each other
-    kt, kb = Z(b, .634, .646), Z(b, .418, .431); w = curve((0, 22), (.14, 46), (.34, 60), (.54, 50), (.75, 28), (.9, 12), (1, 4)); inn = lambda s: soft((.34 - s) / .30)
-    plate(it, K, lambda t: -.74 * w(t), w, hz(kt), hz(kb), cols=(.10, .22, .34, .5, .66, .78, .90), rows=(.10, .22, .36, .50, .64, .78, .90), off=lambda s, t: .012 + .011 * math.sin(math.pi * clamp(t * .95 + .05)) ** .8 + .003 * soft((t - .6) / .3) - .009 * inn(s), rim='tblr', edges='tblr', bind=TH, name='knee', lip=.018, th=.0065, inside=True, **R1)
+    kt, kb = Z(b, .634, .646), Z(b, .418, .431); kn = Z(b, .68, .90); w = curve(*[(t, a * kn) for t, a in ((0, 22), (.14, 46), (.34, 60), (.54, 50), (.75, 28), (.9, 12), (1, 4))]); inn = lambda s: soft((.34 - s) / .30)
+    plate(it, K, lambda t: -Z(b, .60, .72) * w(t), w, hz(kt), hz(kb), cols=(.10, .22, .34, .5, .66, .78, .90), rows=(.10, .22, .36, .50, .64, .78, .90), off=lambda s, t: .012 + .011 * math.sin(math.pi * clamp(t * .95 + .05)) ** .8 + .003 * soft((t - .6) / .3) - .009 * inn(s), rim='tblr', edges='tblr', bind=TH, name='knee', lip=.018, th=.0065, inside=True, **R1)
 
 def feet(b):
     it = new(b, 'Rippled Shoes', 'feet'); f = (1., .94)[b.k]; FT, TO = {'LeftFoot': 1}, {'LeftToeBase': 1}; top = Z(b, .178, .176)
@@ -200,17 +197,8 @@ def head(b):
     c0 = Vector((0, cy, z0))
     def snap(p, o):
         d = p - c0; k_ = math.sqrt((d.x / rx) ** 2 + (d.y / (rf * (1.03 if d.y < 0 else 1.05))) ** 2 + (max(0., d.z) / (ap - z0)) ** 2); q = c0 + d / k_; return q + (q - c0).normalized() * o
-    P = [H(-78, eye + .040 * f), H(-56, eye + .080 * f), Vector((-.030 * f, cy - .066 * f, ap - .020)), Vector((-.010 * f, cy - .020 * f, ap - .001)), Vector((.006 * f, cy + .030 * f, ap - .004)), Vector((.014 * f, cy + .070 * f, ap - .004)), Vector((.018 * f, cy + .104 * f, ap - .002)), Vector((.019 * f, cy + .124 * f, ap - .018)), Vector((.016 * f, cy + .114 * f, ap - .036)), Vector((.013 * f, cy + .101 * f, ap - .033))]
-    fr_ = curve((0, 0), (.50, 0), (.66, .55), (.76, 1), (1, 1)); Q_ = catmull(P, 3); Q_ = [snap(q, 0.).lerp(q, soft((i / (len(Q_) - 1) - .45) / .15)) for i, q in enumerate(Q_)]
-    swell(it, Q_, curve((0, .010), (.16, .022), (.27, .046), (.40, .066), (.58, .062), (.72, .040), (.86, .020), (1, .003)), curve((0, -.006), (.16, -.005), (.27, .006), (.40, .027), (.55, .037), (.70, .025), (.86, .011), (1, .002)), fr_, snap, f, lambda p, u: p - c0 if u < .7 else p - Vector((.014 * f, cy + .100 * f, ap - .024)))
+    swell(it, snap, cy, ap, f); wave(it, S5, [(186, eye + .120 * f), (166, eye + .098 * f), (144, eye + .062 * f), (124, eye + .016), (110, eye - .034)], curve((0, .010), (.3, .025 * f), (.65, .018 * f), (1, .004)), .0080, HD, n=14)      # behind, the band runs on from the crest down to the left
     bead(it, S5, 84, eye + .020, .0135 * f, HD, off=.005); aventail(it, b, H, chin, f); return it
-
-def catmull(P, m):
-    Q = [P[0]]
-    for i in range(len(P) - 1):
-        a, b_, c, d = P[max(0, i - 1)], P[i], P[i + 1], P[min(len(P) - 1, i + 2)]
-        for j in range(1, m + 1): t = j / m; Q.append(((b_ * 2) + (c - a) * t + (a * 2 - b_ * 5 + c * 4 - d) * t * t + (b_ * 3 - a - c * 3 + d) * t ** 3) * .5)
-    return Q
 
 def face(it, H, sl, eye, zb, f):
     """A calm, rounded face plate with one soft upright slot a side, cut right through."""
