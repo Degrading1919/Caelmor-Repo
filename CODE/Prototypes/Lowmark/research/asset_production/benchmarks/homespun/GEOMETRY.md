@@ -1,36 +1,44 @@
 # Homespun: geometry
 
-27 December 2026. First version for review, untextured, both bodies. Not in the game.
+27 December 2026. Second version, after review round 1, untextured, both bodies. Not in the game.
 
 Brief: `../briefs/mage/01_HOMESPUN.md`. Build: `homespun.py`, with the skirt surface, frayed hems and twisted rope in `../tools/robe.py`. Pictures: `homespun_geometry.jpg`.
 
 ## What makes it its own
-A real twisted rope with a big knot and two hanging ends, sleeves pushed up in two fat rolls, frayed hems at three heights, and one square, crooked patch.
+A plump twisted rope with a full knot and two hanging ends, sleeves pushed up in two fat folds, torn hems at three heights, and one square, crooked patch.
 
 ## Counts, male / female
 | Piece | Triangles | GPU vertices |
 |---|---|---|
-| head | 928 / 928 | 582 / 582 |
-| torso | 4,130 / 4,148 | 2,760 / 2,766 |
-| hands | 3,548 / 3,546 | 2,936 / 2,973 |
-| legs | 7,671 / 7,444 | 6,480 / 6,251 |
+| head | 1,044 / 1,044 | 652 / 652 |
+| torso | 4,386 / 4,404 | 2,974 / 2,981 |
+| hands | 3,120 / 3,120 | 2,689 / 2,687 |
+| legs | 8,085 / 7,852 | 6,195 / 6,019 |
 | feet | 2,342 / 2,342 | 1,768 / 1,762 |
-| **Set** | 18,619 / 18,408 | 14,526 / 14,334 |
+| **Set** | 18,977 / 18,762 | 14,278 / 14,101 |
+
+## Changed after round 1
+- Patch: moved outward. The change from one leg to the other now lies near the slit, so both front panels stay flat and the patch keeps its size when standing and walking.
+- Dark pieces in the skirt: they were the inner lip of the outer cloth coming through its own front. The lip is now narrow.
+- Cape: a clear point in front and behind. The tunic lies deeper under it, so nothing opens in casting.
+- Rope: thicker, with round strands and shallow grooves. The knot is three tight turns with one strand drawn over them.
+- Hems: torn nicks of mixed size at uneven distances.
+- Sleeve folds lie at a slant and run into each other on one side.
+- Hood: a seam over the crown, as on the sheet, closes the tip.
+- Bare fingers: the glove is gone. The test page treats this set like Echohewn since 6123626. The game needs the same rule when the set is integrated.
 
 ## Changes from the sheet
 - Three hems instead of five, and no leather tabs on the cape, as the brief rules.
 - A thin linen sleeve covers the elbow, because the chest piece hides the skin of the whole arm.
-- The fingers wear a thin glove, because a hand piece hides the whole hand. On the sheet they are bare, as on Echohewn. They can be bare here too once the test page and the game treat this set like Echohewn.
 
 ## Movement test
 `lab_suite.mjs test`, 45 movements and poses on each body, 90 results.
-- Skin: 13 results at the head and neck, 1 to 2 points each, up to 8 mm in game movements and 12 mm in the head turn pose. None at the legs.
-- The skirt cloth stretches with the legs, as on Echohewn. It is reported in most movements.
+- Skin in 61 results. Nearly all are 2 to 8 points at the edge of the wraps on the bare hands, up to 21 mm at the thumb. The rest are at the head and neck, up to 7 mm in game movements and 12 mm in the head turn pose. None at the legs.
+- 71 results report small parts that change size, at the hanging rope and the patch with its stitches, which bend with the skirt.
 
-Looked at on both bodies: standing, walk, run from three sides, casting with and without a staff, overhead, crouch, kneel, high step.
+Looked at on both bodies: standing, walk, run from four sides, casting, crouch, kneel, high step.
 
 ## Known faults
-- Crouch: a few small specks of the under-robe come through the outer cloth over the thighs.
-- Run, kneel and high step: the patch narrows as the cloth folds between the legs. In the kneel the start of the hanging rope ends lifts off the hip.
-- Casting: the cape bunches over the raised arm.
+- Crouch: one small speck of the under-robe comes through the outer cloth over the right thigh.
+- Kneel and high step: the patch turns out of sight as the cloth folds between the legs. The start of the hanging rope ends lifts off the hip.
 - Colors are placeholders.

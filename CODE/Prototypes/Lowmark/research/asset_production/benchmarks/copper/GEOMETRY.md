@@ -1,6 +1,6 @@
 # Copper: geometry
 
-27 December 2026. Third version, after review round 2, untextured, both bodies. Not in the game.
+27 December 2026. Fourth version, after review round 3, untextured, both bodies. Not in the game.
 
 Brief: `../briefs/plate/01_COPPER.md`. Build: `copper.py`, with the round helpers in `../tools/dish.py`. Pictures: `copper_geometry.jpg`.
 
@@ -10,12 +10,12 @@ A few plump, hammered domes tied over a leather jerkin. Every outline bulges, no
 ## Counts, male / female
 | Piece | Triangles | GPU vertices |
 |---|---|---|
-| head | 1,514 / 1,514 | 1,188 / 1,196 |
-| torso | 5,862 / 5,856 | 4,018 / 4,031 |
+| head | 1,514 / 1,514 | 1,188 / 1,200 |
+| torso | 6,054 / 6,048 | 4,185 / 4,163 |
 | hands | 2,948 / 2,946 | 2,284 / 2,315 |
 | legs | 5,912 / 5,912 | 4,313 / 4,311 |
 | feet | 1,830 / 1,830 | 1,514 / 1,492 |
-| **Set** | 18,066 / 18,058 | 13,317 / 13,345 |
+| **Set** | 18,258 / 18,250 | 13,484 / 13,481 |
 
 ## Changed after round 1
 - Shoulder caps: one egg-shaped dome cut by a single smooth edge with a full roll, over two separate rolled rings.
@@ -27,9 +27,14 @@ A few plump, hammered domes tied over a leather jerkin. Every outline bulges, no
 - Shoulder caps: a flatter, broader dome that reaches further down the arm. The rim flares out and is its widest point.
 - The shirt stays inside the collar and the jerkin closes over the shoulder, so no dark pieces show between collar and cap.
 
+## Changed after round 3
+- A leather yoke runs from inside the collar down under the jerkin all the way round, so nothing is open beside the collar.
+- The shirt no longer stands up at the woman's nape, and the helmet's leather lies further out behind, so no shirt comes through.
+- The lower edge of the helmet's leather ends inside the collar, out of sight.
+
 ## Movement test
 `lab_suite.mjs test`, 45 movements and poses on each body, 90 results.
-- Skin: 10 results at the neck. Eight are 1 point of 2 to 4 mm. The other two are in casting at 3.84 s, 6 points up to 13 mm under the collar; from behind at close range no skin shows there.
+- Skin: 10 results at the neck. Eight are 1 point of 2 to 4 mm. The other two are in casting at 3.84 s, 4 points up to 13 mm under the collar; from behind at close range no skin shows there.
 - Shape change in plates: only the upper hip petals, in 26 results, because they follow the thigh and the hips together. They shorten to 0.86 in the run and to about 0.76 in the crouch and high step.
 
 Looked at on both bodies: standing, walk, run, bow, overhead, casting, block, chop, one- and two-handed swing, kneel, crouch, head down.

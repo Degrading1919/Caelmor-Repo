@@ -18,7 +18,7 @@ def chest_hull(b):
     return Hull(r)
 
 def torso(b):
-    it = new(b, 'Jerkin and Disc', 'torso'); shirt(it, ramp=CLOTH, hem=.028, collar=.006); nape(it, b); H = chest_hull(b); f = (1., .88)[b.k]
+    it = new(b, 'Jerkin and Disc', 'torso'); shirt(it, ramp=CLOTH, hem=.028, collar=.006); H = chest_hull(b); f = (1., .88)[b.k]
     hem, top = Z(b, 1.030, 1.076), Z(b, 1.462, 1.400); zw, zc = Z(b, 1.10, 1.135), Z(b, 1.265, 1.246); W = lambda v: (lambda w: {'Spine1': 1 - w, 'Spine2': w} if 0 < w < 1 else CH if w else WB)(soft((v.z - zw + .03) / .09))
     # leather jerkin, front over back at the sides
     k = dict(rim='', bevel='rb', edges='rb', lip=.02, th=.006, bind=W, center=True, name='jerkin', smooth=60, **LE); R = (.12, .24, .36, .47, .60, .74, .88)
@@ -32,18 +32,25 @@ def torso(b):
     # tall rounded back plate, wider at the shoulders
     lo = Z(b, 1.112, 1.150); rolled(it, H, 180, lambda t: 180 - curve((0, 30), (.10, 48), (.26, 58), (.5, 50), (.8, 47), (.93, 40), (1, 26))(t), lambda s: top - .012 - .010 * s * s + wob(s), lambda s: lo + .010 * s ** 3 + wob(s, 2), 'trb', .0085, (8, 10), cols=(.2, .4, .6, .8), rows=(.12, .26, .42, .58, .74, .88), off=lambda s, t: .0095 + .008 * math.sin(math.pi * clamp(t)) * (1 - s * s), bind=CH, center=True, name='back_plate', lip=.012, edges='rb', **RO)
     collar(it, b, f); shoulders(it, b, f)
+    # the jerkin's yoke: leather from inside the collar down under the edge of the jerkin, all the way round, so there is no opening at the neck
+    CN = collar_hull(b); tc = Z(b, 1.505, 1.443); ez = curve((0, top - .062 * f), (35, top - .045 * f), (70, top - .030 * f), (110, top - .030 * f), (180, top - .030 * f)); m = 32; qa = lambda i: 360 * i / m; fa = lambda a: abs((a + 180) % 360 - 180)
+    Y4 = [[CN(qa(i), tc - .040 * f, -.004) for i in range(m)], [CN(qa(i), tc - .062 * f, .004) for i in range(m)], [H(qa(i), ez(fa(qa(i))) + .020 * f, .001) for i in range(m)], [H(qa(i), ez(fa(qa(i))), -.005) for i in range(m)]]
+    it.put([p for w in Y4 for p in w], [[r * m + i, r * m + (i + 1) % m, (r + 1) * m + (i + 1) % m, (r + 1) * m + i] for r in range(3) for i in range(m)], 'wrap', W, lambda p: Vector((p.x, p.y - CN(180, tc).y * .3, .05)), False, ramp=HIDE, closed=False, name='yoke', smooth=75)
     it.clear(A.covers(b, 'torso'), only=('shirt',)); under(it, 'shirt', H, hem - .09, hem - .012, lambda a, z: False, share=.72, wide=2., bind=HP); under(it, 'shirt', H, hem - .012, hem + .035, lambda a, z: False, share=.80, wide=2.)
     under(it, 'shirt', H, hem + .035, Z(b, 1.45, 1.385), lambda a, z: hem + .06 < z < Z(b, 1.43, 1.37) and (a < 45 or a > 140), bind=W, share=.90); slim(it, b, 'shirt')
     N = Hull([(1.40, .116, .090, .136, 2.1), (1.525, .098, .084, .120, 2.1)] if b.k == 0 else [(1.34, .102, .085, .108, 2.1), (1.46, .087, .079, .092, 2.1)]); under(it, 'shirt', N, top - .045 * f, 2., lambda a, z: False, share=.80, wide=1.45, reach=.2)      # the shirt stays inside the collar
     for p in [q for q in it.parts if q['name'] == 'shirt']:       # what shows between collar, jerkin and cap belongs to the jerkin
         up = lambda q: sum(p['v'][x].z for x in q) / len(q) > top - .060 * f; a = [i for i, q in enumerate(p['f']) if up(q)]; c = [i for i in range(len(p['f'])) if i not in set(a)]
         it.parts.append({**p, 'v': [v.copy() for v in p['v']], 'f': [p['f'][i] for i in a], 'tone': [p['tone'][i] - .02 for i in a], 'ramp': HIDE, 'name': 'jerkin'}); p['tone'] = [p['tone'][i] for i in c]; p['f'] = [p['f'][i] for i in c]
-    return it
+    beneath([p for p in it.parts if p['name'] == 'shirt' or p['name'] == 'jerkin' and p is it.parts[-1]], [p for p in it.parts if p['name'] == 'yoke'], gap=.007, edge=.004, deep=.02); return it
 
-def collar(it, b, f):
+def collar_hull(b):
     if b.k == 0: r = [(1.42, .112, .088, .134, 2.1), (1.475, .101, .082, .124, 2.1), (1.525, .098, .084, .120, 2.1)]
     else: r = [(1.36, .100, .083, .106, 2.1), (1.412, .090, .078, .096, 2.1), (1.46, .087, .079, .092, 2.1)]
-    N = Hull(r); t = Z(b, 1.505, 1.443); T = lambda s: t - .020 * f * (1 - soft(s / .5)); n = 20
+    return Hull(r)
+
+def collar(it, b, f):
+    N = collar_hull(b); t = Z(b, 1.505, 1.443); T = lambda s: t - .020 * f * (1 - soft(s / .5)); n = 20
     plate(it, N, 0, 180, T, lambda s: t - .064 * f + (.016 - .030 * soft((s - .55) / .35)) * soft(s / .6), cols=SP(9), rows=(.35, .7), off=lambda s, u: .002 + .010 * soft((u - .45) / .55), bind=CH, center=True, name='collar', rim='', bevel='b', edges='b', lip=.012, th=.007, smooth=60)
     for z, o, q in ((0, .001, .0105), (-.046 * f, .010, .0085)): cord(it, [N(360 * i / n, T(1 - abs(1 - 2 * i / n)) + z + ((.012 - .026 * soft((1 - abs(1 - 2 * i / n) - .55) / .35)) * soft((1 - abs(1 - 2 * i / n)) / .6) if z else 0), o) for i in range(n)], q, None, CH, 'collar', n=7, loop=True, role='metal', tone=.10)
 
@@ -135,12 +142,12 @@ def face(it, H, br, chin, f, B):
 
 def drape(it, b, H, br, chin, f):
     """A leather neck drape from under the brim down to the collar, open only where the face plate stands."""
-    z0, wn = Z(b, 1.456, 1.400), (.089, .077)[b.k]; N = Hull([(z0, wn * 1.06, .072 * f, (.112, .102)[b.k], 2.1), (chin, wn, .076 * f, (.104, .094)[b.k], 2.1), (chin + .08, wn, .076 * f, (.104, .094)[b.k], 2.1)]); cy = b.J['Head'].y - .012
+    z0, wn = Z(b, 1.456, 1.400), (.089, .072)[b.k]; N = Hull([(z0, wn * 1.06, .072 * f, (.112, .092)[b.k], 2.1), (chin, wn, .076 * f, (.104, .094)[b.k], 2.1), (chin + .08, wn, .076 * f, (.104, .094)[b.k], 2.1)]); cy = b.J['Head'].y - .012
     def skin(a, z): o = Vector((0, cy, z)); d = Vector((math.sin(math.radians(a)), -math.cos(math.radians(a)), 0)); h = b.tree.ray_cast(o + d * .3, -d, .3); return .3 - h[3] if h[0] is not None else .08       # from outside, so the inside of the mouth and ears is never met
     def S(a, z, o=0.):          # follows the back of the head and the nape, so nothing stands off like a tube
-        z_ = max(z, z0 + .02); r = [skin(a + da, z_ + dz) for a in (a, -a) for da in (-16, -8, 0, 8, 16) for dz in (-.016, 0, .016)]; r = min(max(r) + .0065, .125); r = max(r, .06); d = Vector((math.sin(math.radians(a)), -math.cos(math.radians(a)), 0)); p = Vector((0, cy, z)) + d * (r + o); k = soft((z - z0 - .015) / .03); q = N(a, z, o + .012 * b.k * soft(1 - abs(a) / 45) * soft((z - chin + .025) / .02)).lerp(p, k)
+        z_ = max(z, z0 + .02); r = [skin(a + da, z_ + dz) for a in (a, -a) for da in (-16, -8, 0, 8, 16) for dz in (-.016, 0, .016)]; r = min(max(r) + .0065, .125); r = max(r, .06) + .007 * soft((abs(a) - 80) / 40) * (1 - soft((z - chin - .030) / .03)); d = Vector((math.sin(math.radians(a)), -math.cos(math.radians(a)), 0)); p = Vector((0, cy, z)) + d * (r + o); k = soft((z - z0 - .015 - .022 * b.k) / .03); q = N(a, z, o + .012 * b.k * soft(1 - abs(a) / 45) * soft((z - chin + .025) / .02)).lerp(p, k)
         return q.lerp(H(a, z, o - .006), (1 - soft((a - 62) / 34)) * soft((z - chin + .004) / .04))
     up = lambda s: mix(chin + .040, br - .034 * f * soft((s - .3) / .6), soft((s - .22) / .12))
-    plate(it, S, 0, 180, up, curve((0, z0), (.32, z0 + .006), (.55, mix(z0, chin, .5)), (.75, z0 + .020), (1, z0 + .022)), cols=(.10, .20, .28, .36, .46, .58, .72, .86), rows=(.16, .32, .48, .64, .82), off=0., rim='', bevel='b', edges='b', th=.005, lip=.012, bind=lambda v: (lambda w: {'Head': w, 'Neck': 1 - w} if w > 0 else {'Neck': 1})(clamp((v.z - chin + .01) / .04)), center=True, name='drape', smooth=66, **LE)
+    plate(it, S, 0, 180, up, curve((0, z0 - .030), (.32, z0 - .018), (.55, z0), (.75, z0 + .020), (1, z0 + .022)), cols=(.10, .20, .28, .36, .46, .58, .72, .86), rows=(.16, .32, .48, .64, .82), off=0., rim='', bevel='b', edges='b', th=.005, lip=.012, bind=lambda v: (lambda w: {'Head': w, 'Neck': 1 - w} if w > 0 else {'Neck': 1})(clamp((v.z - chin + .01) / .04)), center=True, name='drape', smooth=66, **LE)
 
 A.SETS['copper'] = dict(torso=torso, hands=hands, legs=legs, feet=feet, head=head)
