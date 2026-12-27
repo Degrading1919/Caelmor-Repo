@@ -1478,3 +1478,24 @@ Small: the two arms of the fork end beside the center line instead of joining it
 4. **Slits beside the line on the woman's chest.** Two narrow dark slits lie left and right of the gold line below the yoke when she stands.
 
 Small: the fold over the raised thigh is still uneven at 0.5 s, now acceptable; a row of fine dots across the back at the hip in the run; behind, the line has a gap between hood and yoke; the uneven armhole at 1.2 s of casting.
+
+## Firstlight vestments, round 3 (378699d5)
+
+![Firstlight vestments, round 3](firstlight_3.jpg)
+
+**Passes on both bodies.** Standing and walking it is a calm, pale column with clear folds, and nothing dark breaks through the front any more. The box over the heel is gone: the foot lifts a thin hem, as cloth would. The pocket under the man's arm has shrunk to a few cloth ends that do not show from further away, and the slits on the woman's chest are closed. The front folds are a little narrower than in round 2, and still clear.
+
+Before painting, small:
+- A ragged strip at the side fold near the hem in the walk at 0.3 s, clearest on the woman.
+- From the front in the run, the fold over the raised thigh shows its dark bottom in pieces. Paint that bottom only a little darker than the cloth.
+- As before, the gap in the line behind between hood and yoke, the dots at the hip and the armhole at 1.2 s of casting.
+
+**Flaremoth silk, second look (378699d5):** still passes. The black trouser leg removes the red patches.
+
+**With this, the untextured shapes of all 25 remaining families pass.** This is advice for Collin, not an approval.
+
+## Under the raised arm: painted Echohewn and Serpent (378699d5)
+
+![Echohewn and Serpent under the raised arm](raised_arm_painted.jpg)
+
+These two had not been checked for this yet. No hole and no skin on either body. The cloth does crumple there: on the man a few folded edges, on the woman loose dark points at the ribs, in both sets, faintly visible from further away as well. Worth the same treatment as Firstlight's sleeve, whose underside now goes with the arm. Not a reason to hold the two sets back.
