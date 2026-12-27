@@ -3,6 +3,16 @@
 Experimental, 26 December 2026. Covers section 8 of `benchmarks/BRIEF.md`, the speed half of section 5 and the
 matched views of section 9. Nothing here touches the live game. Fitting limits are in `BENCHMARK_LIMITS.md`.
 
+## Memorywarden wrap, untextured, c3004c37 (December 27)
+
+Full movement test, both bodies, bare skin marked, no cast shadow; hands also viewed without the marking. **Held for one fault.** Crossings 218 man, 140 woman. The set leaves the fingers bare, so the skin count now includes the hands.
+
+- **Holds the set (geometry, skirt too wide at hand height), woman:** the hanging hands sink into the sides of the skirt. Standing, only a sliver of the right hand shows at 0 s and about half at 2.72 s; in the walk at .24 and .64 s parts of the hands are hidden. Finger points up to 35 mm deep. On the man up to 16 mm, and the hands look right.
+- **Run .2 and .56 s, from the side of the raised thigh, both bodies:** the dark lining shows as jagged patches on the front of the skirt.
+- **Casting 1.3 s, woman:** two cape layers cross in a long ragged strip at the left shoulder; a few flecks on the man.
+- **Smaller:** ragged cloth ends in the chop; in the crouch the front panel folds up over the belt.
+- **Fine:** no thigh through the skirt, front or back, in the run and walk; hood from above, bow, slash, mining, hit.
+
 ## Volkhari flameward, untextured, 1388e704 (December 27)
 
 Full movement test, both bodies, bare skin marked, no cast shadow. **Passes, with the faults below.** Crossings 268 man, 172 woman. Skin: up to 7 points at the man's head, none on the woman; the views show skin only in the hood opening.
