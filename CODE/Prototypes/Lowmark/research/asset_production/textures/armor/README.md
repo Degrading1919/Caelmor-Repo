@@ -185,3 +185,7 @@ Seen with `devshots.mjs scenes` on the man. The corrected Echohewn is no longer 
 ### Steel, final paint on round 2 of the shapes (d07bde8)
 
 Picture: `../review/steel_final2.jpg`, man left, woman right; bottom row from behind: run, run, chop, cast. The torso has one more part, the steel strip under the backplate. The navy band and that strip keep their light, so they read blue and steel when the backplate lifts in the run. `verify.py` BAD 0 of 10; the movement test ran on both bodies with this paint; flicker .76 to .93 gray levels (.74 to .88 before the corrections). Open and not paint: the arm cuts through the chest plate in casting at 2.4 s.
+
+### Stillwater Serpent, final paint on the corrected torso (1651bfb)
+
+Picture: `../review/serpent_final.jpg`, man left, woman right. Four shoulder scales now have an inside sheet lying exactly on the outer one. `prep_armor.py` sets that sheet .2 mm back in its own baking copy, because welding would drop it; the delivered model keeps the reviewed shape. The insides are painted as scale, not black. `verify.py` BAD 0 of 10; the movement test ran on both bodies with this paint; flicker .64 to .88 gray levels (.70 to .99 before the corrections). The real game was checked on the man only, in three towns: in Greyharrow's shade the belly panel, rims and scale tips carry the shape, and the teal itself stays close to the cobbles. The torso now has about 14,400 vertices on the graphics card (the man had 11,600).

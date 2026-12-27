@@ -49,7 +49,9 @@ def dark(p, body, slot):
 def panel(s, i, line, streak=.5, base=0., tip=None, lean=.25, grow=1., scale=None):
     """One modeled scale or panel: darker at the root, lighter toward its tip, one long soft streak, faint growth lines that follow its edge. No small scales on it, unless scale asks for one patch.
     The tip is where the modeled edge is, so every scale on the mantle and skirt gets its own direction."""
-    p = Plate(s, [i], line, (0, -1, 0), 'round'); soft(p, .45 if s.slot != 'torso' else .82); base = base - .045; pale, soft_ = edges(s, p); on = pale | soft_; n = p.N.mean(0); c0 = p.P.mean(0); a = np.array(tip, F) if tip is not None or not on.any() else p.P[on].mean(0) - c0
+    p = Plate(s, [i], line, (0, -1, 0), 'round'); soft(p, .45 if s.slot != 'torso' else .82); base = base - .045; out = np.sign((p.N * (p.P - s.P.mean(0)) * [1, 1, 0]).sum(1)) if s.slot == 'torso' else np.ones(len(p.i))
+    if s.slot == 'torso': p.ao, p.al = np.where(out < 0, p.ao.clip(.92), p.ao), np.where(out < 0, p.al.clip(.92), p.al)      # the closed inside of a shoulder scale shows below the shoulder: it stays scale, not black
+    pale, soft_ = edges(s, p); on = pale | soft_; n = (p.N * out[:, None]).mean(0); c0 = p.P.mean(0); a = np.array(tip, F) if tip is not None or not on.any() else p.P[on].mean(0) - c0
     if tip is None and not on.any(): a = np.array([0, 0, -1.], F)
     n = n / max(np.linalg.norm(n), 1e-6); a = a - n * (a @ n) * (np.linalg.norm(p.N.mean(0)) > .5); a /= np.linalg.norm(a); c = np.cross(n, a); c /= max(np.linalg.norm(c), 1e-6); q = p.P - c0; t = q @ a; lo, hi = np.percentile(t, (1, 99)); L = hi - lo; t = (t - lo) / L; x = q @ c; x = x - np.median(x); b = x / np.percentile(np.abs(x), 98); p.t = t.clip(0, 1)
     D = near(p.P, p.P[on], 20) if on.any() else np.full(len(p.i), 1., F); st = gauss(b + .22 - lean * (t - .5), .20) * step(.12, .40, t) * step(.95, .62, t) * step(.004, .014, D); fc, show = scale(p, t * L, x, D) if scale else (None, 0.)

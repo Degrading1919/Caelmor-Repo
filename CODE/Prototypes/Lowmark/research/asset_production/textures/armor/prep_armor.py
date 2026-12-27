@@ -10,6 +10,20 @@ for path in A[2:]:
         if x is not o: bpy.data.objects.remove(x)
     o.parent = None; o.modifiers.clear(); o.vertex_groups.clear(); n0 = len(o.data.polygons); raw = np.array([[o.data.vertices[i].co[:] for i in p.vertices] for p in o.data.polygons])
     cn0 = np.array([c.vector[:] for c in o.data.corner_normals])
+    # an inside sheet can lie exactly on its outer face; welding would drop it, so this copy sets the sheet .2 mm back and still counts it as the same part
+    seen, twin = {}, {}
+    for i, t in enumerate(np.round(raw, 5)): k = tuple(sorted(map(tuple, t.tolist()))); twin.update({i: seen[k]}) if k in seen else seen.update({k: i})
+    if twin:
+        _, at0 = np.unique(np.round(raw.reshape(-1, 3), 5), axis=0, return_inverse=True); at0 = at0.reshape(-1, 3).tolist(); par = list(range(len(raw) * 3))
+        def root(a):
+            while par[a] != a: par[a] = par[par[a]]; a = par[a]
+            return a
+        for a, b, c in at0: par[root(a)] = root(b); par[root(b)] = root(c)
+        rank = {}; whole = [rank.setdefault(root(t[0]), len(rank)) for t in at0]; back = {}      # parts as they were before the sheet moved
+        for i in twin:
+            for v in o.data.polygons[i].vertices: back.setdefault(v, []).append(o.data.polygons[i].normal.copy())
+        for v, n in back.items(): o.data.vertices[v].co += sum(n[1:], n[0]).normalized() * 2e-4
+        raw = np.array([[o.data.vertices[i].co[:] for i in p.vertices] for p in o.data.polygons]); print('inside faces', len(twin))
     bpy.context.view_layer.objects.active = o; o.select_set(True); bpy.ops.object.mode_set(mode='EDIT'); bpy.ops.mesh.select_all(action='SELECT'); bpy.ops.mesh.remove_doubles(threshold=1e-5); bpy.ops.object.mode_set(mode='OBJECT'); me = o.data; new = np.array([[me.vertices[i].co[:] for i in p.vertices] for p in me.polygons]); assert len(me.polygons) == n0 and np.abs(new - raw).max() < 3e-5, 'corner order changed'
     # welding loses which edges are hard: read it back from the reviewed normals, then restore those normals
     at = {}
@@ -20,7 +34,9 @@ for path in A[2:]:
     me.normals_split_custom_set([tuple(x) for x in cn0]); me.update(); print('hard edges', sum(e.use_edge_sharp for e in me.edges), 'normals off by', round(float(np.abs(np.array([c.vector[:] for c in me.corner_normals]) - cn0).max()), 3))
     top = max(v.co.z for v in me.vertices); prep.KEEP = (lambda f, z: comp[f.index] in (5, 6) or z == 2 and f.calc_center_median().z > .84 * top and abs(f.calc_center_median().x) > .06) if 'steel_torso_' in name else (lambda f, z: (i := comp[f.index] - max(comp) + 32) == 0 and abs(f.calc_center_median().x) > .12 or i in (1, 4, 7)) if 'serpent_torso_' in name else None      # Serpent: sleeves at the armpit, the mantle's base cloth, and the pale band, whose tucked edge shows in steps. Steel: mail under the shoulder plates shows when the arms swing, and the navy back band and the steel under the backplate (parts 5 and 6) when the chest leans
     mail = {'torso': (0, 20, 21), 'legs': (0, 4, 5, 6, 7), 'head': (9,), 'feet': (0, 1, 2, 3)}.get(name.split('_')[1], ()) if name.startswith('steel_') else (); band = {'feet': (14, 15), 'hands': tuple(range(12, 18)), 'legs': (21, 22, 23, 24)}.get(name.split('_')[1], ()) if name.startswith('stillwaterserpent_') else (); prep.GROW = (lambda f: 1.5 if comp[f.index] in mail else 1) if mail else (lambda f: (2 if '_feet_' in name else 1.6) if comp[f.index] in band else 1) if band else None      # mail links need about 5 pixels each to show a ring
-    comp = prep.components(me); tw, th = prep.unwrap(o, comp, 8 / 2048, S, tubes=False); B, clash = prep.rasterise(o, comp, tw, th)
+    comp = prep.components(me)
+    if twin: comp = whole
+    tw, th = prep.unwrap(o, comp, 8 / 2048, S, tubes=False); B, clash = prep.rasterise(o, comp, tw, th)
     for lim in (45, 33, 22):
         if clash: tw, th = prep.unwrap(o, comp, 8 / 2048, S, lim, False); B, clash = prep.rasterise(o, comp, tw, th)
     B.update(prep.bake_ao([o], o, tw, th)); C = np.array(comp); co = np.array([v.co[:] for v in me.vertices]); col = me.color_attributes[0]; pz = np.array([d.value for d in me.attributes['_PART'].data]); parts = []
