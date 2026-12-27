@@ -1,6 +1,6 @@
 # Goat leather: geometry
 
-27 December 2026. Fourth version: sleeve weights changed after the set had passed; casting to be checked again, untextured, both bodies. Not in the game.
+27 December 2026. Fourth version: sleeve weights changed after the set had passed, untextured, both bodies. Passed the independent review and the movement check. Not in the game.
 
 Brief: `../briefs/ranged/02_GOAT_LEATHER.md`. Build: `goatleather.py`, with the quilting, fleece and horn toggles in `../tools/soft.py`. Pictures: `goatleather_geometry.jpg`.
 

@@ -1,6 +1,6 @@
 # Fell Stag: geometry
 
-27 December 2026. Second version, after review round 1; untextured, both bodies. Waiting for its second review. Not in the game.
+27 December 2026. Second version, after review round 1; untextured, both bodies. Passed the independent review and the movement check. Not in the game.
 
 Brief: `../briefs/ranged/05_FELL_STAG.md`. Build: `fellstag.py`. Pictures: `fellstag_geometry.jpg`.
 

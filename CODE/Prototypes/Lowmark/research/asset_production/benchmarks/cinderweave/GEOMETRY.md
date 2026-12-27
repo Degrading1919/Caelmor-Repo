@@ -1,6 +1,6 @@
 # Cinderweave silk: geometry
 
-27 December 2026. Passed the independent review in round 3, untextured, both bodies. Skirt narrowed at the hands since then. Waiting for the movement check. Not in the game.
+27 December 2026. Passed the independent review in round 3, untextured, both bodies. Skirt narrowed at the hands since then. Passed the independent review and the movement check. Not in the game.
 
 Brief: `../briefs/mage/06_CINDERWEAVE_SILK.md`. Build: `cinderweave.py`. Pictures: `cinderweave_geometry.jpg`.
 

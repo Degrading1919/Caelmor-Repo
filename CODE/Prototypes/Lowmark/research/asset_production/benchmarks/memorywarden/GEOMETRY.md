@@ -1,6 +1,6 @@
 # Memorywarden wrap: geometry
 
-27 December 2026. Passed the independent review in round 3, untextured, both bodies. Changed after the movement check, waiting for its second look. Not in the game.
+27 December 2026. Passed the independent review in round 3, untextured, both bodies. Passed the independent review and the movement check. Not in the game.
 
 Brief: `../briefs/mage/05_MEMORYWARDEN_WRAP.md`. Build: `memorywarden.py`. Pictures: `memorywarden_geometry.jpg`.
 

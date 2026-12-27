@@ -1,6 +1,6 @@
 # Steel benchmark: untextured geometry
 
-27 December 2026. Seventh version: Collin's corrections of 27 December and the reviewer's second round (`../review/CORRECTIONS.md`). It needs a new review, movement check and paint. Not in the game.
+27 December 2026. Seventh version: Collin's corrections of 27 December and the reviewer's second round (`../review/CORRECTIONS.md`). Passed the independent review and the movement check. Paint is separate. Not in the game.
 Built by [steel.py](steel.py) with [plate.py](../tools/plate.py). Models: `../glb/steel_<head|torso|hands|legs|feet>_<male|female>.glb`.
 Pictures: [grey views and black outlines](steel_geometry.jpg), [both rear plate lengths in hard poses](steel_rear_plate_lengths.jpg)
 (top half full length, bottom half 8 cm shorter; made before the last clearance changes at the hips).
