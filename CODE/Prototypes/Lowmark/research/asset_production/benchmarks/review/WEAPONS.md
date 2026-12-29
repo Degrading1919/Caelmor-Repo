@@ -65,3 +65,27 @@ Rendered by me from the committed files; in the hand on both bodies at 7.5 m and
 **Firstwood staff.** The almond stays open at 7.5 m from in front and behind. (1) Both stems have the same thickness all along and look like bent tube: swell them at the widest point and thin them toward the leaves. (2) The winding strand sinks in and out of the shaft in patches; let it wind visibly or leave it out. (3) The leaves are too small to read; about half as large again.
 
 **The three questions.** Broader greatswords: agreed, the provisional range made them look one-handed, and the wide base is right for a two-handed weapon. The Dawnmetal shield's leaves: too quiet, see above. The staff head turned 55 degrees: agreed; from the side it closes to a line at some moments of the walk, which is acceptable.
+
+## Second gray round (e2015f4f)
+
+All five may be painted. The Dawnmetal shield is still the weakest of the five; its bands should stay clearly darker than the inner oval.
+
+## Painted (2b795d2b, files as of 13eb101e)
+
+![The five painted samples from the front, then in hand on the woman: swings, run, shields, staff casting](weapons_painted.jpg)
+
+Seen front and back; in hand on both bodies as still moments of swing, block, run and staff casting; and the weapon thread's pictures from the development build in daylight and low light, including the row with Stillsilver, Skirl and Hollowglass. Nothing is emissive, so they read without glow. A pass is advice; Collin approves.
+
+| Sample | Verdict |
+|---|---|
+| Deepwrought greatsword | **Pass.** Cut faces with one tone each, dark tongue, brass key. Reads as Deepwrought at 7.5 m |
+| Dawnmetal greatsword | **Pass.** The open eye and pale ridge read at 3.3 m. Polish: at 7.5 m the blade is one even gold; darker outer leaves would let the inner leaf show from afar |
+| Dawnmetal shield | **Pass.** From weakest to one of the best: the pale oval in dark bands reads at once, the leaf tips break the outline and the crown leaf grows from its neighbors |
+| Deepwrought shield | **Pass.** Polish: faint diagonal creases in the plum panels look like modeling triangles, not cut stone |
+| Firstwood staff | **One small correction.** The golden line inside the opening is not visible in any of my pictures, front, back or in hand at 3.3 m. Without it this is a well-made plain wooden staff, below its rank. Make the line wide and pale enough to see at 3.3 m, still without glow |
+
+**Beside the earlier families:** the broad blades of both greatswords hold their own next to Stillsilver and Hollowglass, and better than Skirl's thin one.
+
+**Pose, not model:** straight from the front the greatswords stand almost edge-on in the ready stance, and in the run the guard lies against or in the body. The existing steel greatsword does the same. A small turn of the wrist in the stance would show the blade that these two are made for.
+
+**Not covered:** the film at full speed (I saw stills only), equipment swaps, and shade seen by me. INVENTORY.md was not checked row by row.
