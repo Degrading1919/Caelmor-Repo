@@ -1,6 +1,8 @@
 # Dawnmetal, version 2
 
-**Final, 29 December 2026.** The reviewer compared the model with its sheet: this set needs new geometry; paint alone cannot settle it. Their checks are in `../../review/LATE_SETS.md`.
+**Approved for painting by Collin, 29 December 2026.** The approved model decides wherever it differs from the shapes below.
+
+The first model needed new geometry, which has since been built. Their checks are in `../../review/LATE_SETS.md`.
 
 29 December 2026, after Sol's review: keep the departure from the sheet, refine the execution. Read `../12_LATE_GAME.md` first.
 Sheet: `Plate/11 Dawnmetal.png`. Shared rules: `../10_FAMILY_RULES.md`. Mythic band.
@@ -51,5 +53,9 @@ The slender outline, the forked pale line, two long hip leaves, no rivets, buckl
 - Long tail and hip leaves follow the thigh, their lower third the lower leg. Watch the run from behind.
 - Shoulder leaf against the chest in casting. It follows the upper arm.
 
-## Paint, later
-Pale gold with a wide range: near-ivory light, deep bronze shadow. Long gradients, crisp shadow gaps. The present single yellow is part of why it looks cheap.
+## Paint
+Collin: keep the revised silhouette, and give plate and the garments beneath a stronger contrast.
+- **Plate:** pale gold with a wide range, near-ivory light to deep bronze shadow. Long gradients, crisp shadow gaps.
+- **Garments:** clearly darker or cooler than the plate, so the leaves stand off them at the game camera. Start with a deep bronze-brown cloth and compare it with a shaded, matte ivory. Pale ivory beside pale gold is too close.
+- **Under-plates:** a deeper bronze, between plate and cloth.
+- The pale line stays the brightest thing. No glow.

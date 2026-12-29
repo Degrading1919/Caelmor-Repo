@@ -1,6 +1,8 @@
 # Flaremoth silk, version 2
 
-29 December 2026, after Sol's review, sent by Collin. **Final, 29 December 2026.** The reviewer compared the model with its sheet: this set needs new geometry; paint alone cannot settle it. Their checks are in `../../review/LATE_SETS.md`.
+**Approved for painting by Collin, 29 December 2026.** The approved model decides wherever it differs from the shapes below. **Show Collin the painted set.**
+
+29 December 2026, after Sol's review, sent by Collin. The first model needed new geometry, which has since been built. Their checks are in `../../review/LATE_SETS.md`.
 
 
 **Asked for:** more delicate, irregular layering, so that it reads as silk.
@@ -28,8 +30,12 @@ No rags, wing shapes, eye spots or real transparency. Not Riverwarden: clean dia
 ## Watch
 Fault of version 1: over the raised thigh, edges broke along an uneven line. Keep one set of weights for all strips above the knee.
 
-## Paint direction
-In the overview this set has the narrowest light range of all 28. Silk needs the widest: near-black red in the folds, clear red in the middle, amber only in the last 10 cm of each point, and long thin highlights running down the strips.
+## Paint
+Collin: put the cascading layers first, with the concept's warm ember-colored edges.
+- **Edges:** each layer runs from dark red in the body to ember orange, and to amber at the very edge. The change is gradual, 6 to 10 cm deep and longest at the points, as on the sheet. This replaces my earlier "amber only at the points".
+- **Layers:** every layer throws a dark, soft shadow on the one beneath, so the cascade reads at the game camera.
+- Near-black red in the folds. Long thin highlights running down the strips.
+- The edges are paint, not light. No glow.
 
 ---
 

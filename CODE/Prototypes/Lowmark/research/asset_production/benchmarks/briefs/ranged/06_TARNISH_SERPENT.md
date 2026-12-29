@@ -1,6 +1,8 @@
 # Tarnish serpent, version 2
 
-29 December 2026, after Sol's review, sent by Collin. **Final, 29 December 2026.** The reviewer compared the model with its sheet: this set needs new geometry; paint alone cannot settle it. Their checks are in `../../review/LATE_SETS.md`.
+**Approved for painting by Collin, 29 December 2026.** The approved model decides wherever it differs from the shapes below.
+
+29 December 2026, after Sol's review, sent by Collin. The first model needed new geometry, which has since been built. Their checks are in `../../review/LATE_SETS.md`.
 
 
 **Asked for:** it looks padded; emphasize overlapping metallic scales.
@@ -25,8 +27,11 @@
 ## Watch
 Scales in one row share the body's weights, as on Stillwater. Rows over the belly must slide, not split, in a bow or crouch.
 
-## Paint direction
-Dark olive-brass that reads as metal: narrow bright lip, dark overlap, red sheen only in the overlaps. The placeholder yellow-green is far too light and flat. Cloth much darker than scales.
+## Paint
+Collin: restore the concept's aged olive-bronze, weathered copper edges and dark leather.
+- **Scales:** olive-bronze with worn, uneven patches. Broad soft light on each face, a dark overlap beneath.
+- **Edges:** a narrow copper-red edge along the lower lip of the scales, worn thin in places. This replaces my earlier "red only in the overlaps".
+- **Leather:** dark brown belt, gloves and boots. Cloth dark olive, clearly darker than the scales.
 
 ---
 
@@ -61,7 +66,7 @@ Sheet: `Ranged/06 Tarnish serpent.png`. Shared rules: `../10_FAMILY_RULES.md`. R
 - **Chest and front bands** dip to shallow points on the sheet. Keep them (corrected 29 December 2026; this line used to say to flatten them). The keel, broad scales and level rows keep the set apart from Steel.
 - **Plate faces** bulge softly like horn. They are not flat metal.
 - **Skirt back** is bare on the sheet. Add one wide belly band under the belt so the idea also reads from behind.
-- **Red edges** are paint in the overlaps, not a red rim everywhere.
+- **Red edges:** weathered copper along the lips, worn and uneven, as Collin asked on 29 December 2026.
 - **Nearest families: Stillwater serpent** has rows of curved scales; this has few wide bands. **Mirewrought** has thick stepped metal; this is one thickness and bends with the body.
 
 ## Watch

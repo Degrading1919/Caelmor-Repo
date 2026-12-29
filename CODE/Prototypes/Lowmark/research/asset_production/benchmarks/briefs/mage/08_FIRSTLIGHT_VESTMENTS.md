@@ -1,12 +1,21 @@
 # Firstlight vestments, version 2
 
-**Final, 29 December 2026.** The reviewer compared the model with its sheet: this set needs new geometry; paint alone cannot settle it. Their checks are in `../../review/LATE_SETS.md`.
+**Gray model approved by Collin for fitting to both bodies, 29 December 2026.** This means the draft Collin was shown. Where it differs from the shapes below, the approved model decides.
+
+The first model needed new geometry, which has since been built. Their checks are in `../../review/LATE_SETS.md`.
 
 29 December 2026, after Sol's review: too close to a plain ceremonial robe for the highest magical tier. Read `../12_LATE_GAME.md` first.
 Sheet: `Mage/08 Firstlight vestments.png`. Shared rules: `../10_FAMILY_RULES.md`. Mythic band.
 **In a line:** a tall ivory robe in deep fanning folds, opening like a leaf over soft gold.
 
 Version 1 followed the standard's words, but its folds are shallow and its hem is flat. The sheet has a tall pointed hood and deep folds that fan out to a hem that rises and falls. **Recover those first.** Then come two new ideas only: the opening and the collar.
+
+## As approved
+- **Plain skirt.** Add no pattern, border or extra layer.
+- **Keep:** the mantle in two layers with a point in front and behind, the golden line without a break, the controlled folds, the restrained outline.
+- The line runs over the mantle and on down the robe. This replaces my rule that it stays on the inner robe and that the mantle parts at it.
+- The forearms are wrapped. This replaces "no wrap" below.
+- **During fitting:** solve the clearance between staff and robe, standing and casting.
 
 ## Keep
 No belt, buckle, patch, border or wrap. Smooth ivory cloth, few deep folds, the one line of light.
@@ -46,5 +55,9 @@ No belt, buckle, patch, border or wrap. Smooth ivory cloth, few deep folds, the 
 - Version 1 had faults at the armhole and yoke tip. Check both on the new mantle.
 - **Collin sees gray front, side and back before any fitting work.** This set still departs from its sheet, and Collin has approved that only for Dawnmetal.
 
-## Paint, later
-Warm ivory with long gradients. The line is a thin quiet core, without a halo.
+## Paint
+Collin: warm ivory cloth, subtle champagne variation, darker forearm wraps and boots, restrained light along the golden line.
+- **Cloth:** warm ivory with long gradients. Champagne in the inner robe and the lower mantle layer, only a step apart.
+- **Folds:** warm brown shadow, never gray.
+- **Forearm wraps and boots:** clearly darker, a soft brown, as on the sheet.
+- **Golden line:** a bright thin core with a narrow warm edge. If it gives light, very little. It must read with the light switched off.

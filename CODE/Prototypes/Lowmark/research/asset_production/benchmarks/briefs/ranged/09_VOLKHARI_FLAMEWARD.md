@@ -1,6 +1,8 @@
 # Volkhari flameward leather, version 2
 
-29 December 2026, after Sol's review, sent by Collin. **Final, 29 December 2026.** The reviewer compared the model with its sheet: this set needs new geometry; paint alone cannot settle it. Their checks are in `../../review/LATE_SETS.md`.
+**Approved for painting by Collin, 29 December 2026.** The approved model decides wherever it differs from the shapes below.
+
+29 December 2026, after Sol's review, sent by Collin. The first model needed new geometry, which has since been built. Their checks are in `../../review/LATE_SETS.md`.
 
 
 **Asked for:** too ordinary for ancient equipment; better craftsmanship and clearer materials.
@@ -28,9 +30,13 @@ Made by one person and given to one person. No clan sign, uniform, trade goods, 
 ## Watch
 Tails follow the thigh above and the lower leg below. Close the known gaps between band and cape at the neck while rebuilding the band.
 
-## Paint direction
-Deep, slightly brown red with a supple sheen; lining matte. In the overview this set has the narrowest light range of all the hides.
-**Marks:** they would replace the diamonds on the sheet, so Collin must see them **drawn** and approve them before any are painted. The idea: single upward finger strokes of pale ash, full at the base and fading out, set in uneven groups along the band and tails. No diamonds, no repeating border.
+## Paint
+- Deep, slightly brown red with a supple sheen; the lining matte and pale. In the first overview this set had the narrowest light range of the hides, so widen it.
+- **Diamond markings: approved by Collin, painted as embroidery.** They look stitched, not printed or rubbed on:
+  - pale ash thread, slightly raised, with a thin shadow beneath and short slanting stitches visible at the closest zoom;
+  - they follow the folds of the cloth, and sit where the sheet has them;
+  - plain diamonds only. Add no further signs, and copy no real-world pattern.
+- This replaces the ash finger strokes I had proposed.
 
 ---
 
@@ -62,7 +68,7 @@ Sheet: `Ranged/09 Volkhari flameward leather.png`. Shared rules: `../10_FAMILY_R
 
 ## Rulings
 - **One long piece.** The eye should be able to follow the band from shoulder to waist to sash. Plan its route before modeling: over, under, around, tied.
-- **Patterns are paint only.** The diamond row on the sheet comes close to real woven patterns. The standard forbids real tribal patterns, so the painter needs original marks: a long flame-shaped lozenge, hand-brushed and uneven. **Collin should approve them.**
+- **Patterns are paint only.** Collin approved the diamond markings on 29 December 2026, painted as embroidery. See "Paint" in version 2.
 - **Fewer marks:** shoulder band, skirt hem, sash end, hood back. Leave forearms and shins plain.
 - **Lore:** made and given by one person at a time. Nothing on it may suggest a uniform, clan sign or trade goods.
 - **Nearest family: Memorywarden** wraps are thick, stepped and floor-length. These are thin and close.
@@ -71,4 +77,4 @@ Sheet: `Ranged/09 Volkhari flameward leather.png`. Shared rules: `../10_FAMILY_R
 Bands across the chest share the body's weights, or they will slide through it. The sash follows the left thigh from the hip and must not cut into the knee in the run. Its knot stays with the waist.
 
 ## Paint, later
-Deep red, supple satin. The sheet is a little brighter than the standard. Ash marks look rubbed on by hand. No glow.
+Deep red, supple satin. The sheet is a little brighter than the standard. No glow.

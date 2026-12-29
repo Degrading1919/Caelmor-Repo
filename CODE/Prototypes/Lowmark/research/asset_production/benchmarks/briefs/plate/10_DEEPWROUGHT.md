@@ -1,12 +1,25 @@
 # Deepwrought, version 2
 
-**Final, 29 December 2026.** The reviewer compared the model with its sheet: this set needs new geometry; paint alone cannot settle it. Their checks are in `../../review/LATE_SETS.md`.
+**One targeted refinement before painting (Collin, 29 December 2026).** Not a redesign. The current model stays the base, see "Last refinement".
+
+The first model needed new geometry, which has since been built. Their checks are in `../../review/LATE_SETS.md`.
 
 29 December 2026, after Sol's review: too blocky, needs better bevels and interlocking construction. Read `../12_LATE_GAME.md` first.
 Sheet: `Plate/10 Deepwrought.png`. Shared rules: `../10_FAMILY_RULES.md`. Ancient band.
 **In a line:** a few great stones, cut by a master, so closely locked that they need no fastening.
 
 Version 1 reads as cubes with stair-stepped edges. The small steps look like pixels, and the raised strips look like circuits.
+
+## Last refinement
+| Collin asks | How |
+|---|---|
+| Soften the helmet crown | Lay the two flat crown slabs over in a gentle curve. Keep the dark wedge standing clear above them. Rounder top corners, about 15 mm |
+| Taper the faceplate and jaw | Cheek slabs narrow toward the chin, about a sixth narrower at the bottom than at the eyes, and draw in slightly from the front |
+| Slope the shoulders more naturally | The lintel falls about 15 to 20 degrees and follows the shoulder. It replaces the "10 degrees" below |
+| Less rectangular upper arm | The arm stone narrows toward the elbow and curves round the arm. Its corners are worn round. The dark block sticks out less, about 1 cm |
+
+**Keep:** the architectural character, the weight, the stepped levels, the recessed joints, the brass wedge and the back.
+**Guide:** the approved Deepwrought greatsword and shield. Their broad stones taper and swell, and still look cut.
 
 ## Keep
 Level lines, great thickness, no rivets, one brass key, purple-gray metal, dark plum cloth, and the **keyed joint**, which is this metal's identity on the sheet.
@@ -57,5 +70,5 @@ Large faces bulge very slightly, 3 to 5 mm across. Nothing is perfectly flat.
 - Kneel: hip stones split over the raised thigh, cloth stays closed.
 - Send me the gray chest and one shoulder first. If those joints convince, the rest will follow.
 
-## Paint, later
-Stone-like, darker and grayer than now, pale worn edges, sparse flecks. The placeholder pink works against the set.
+## Paint
+Gray-purple stone, a little darker than the placeholder, pale worn edges, sparse flecks, dark blocks clearly darker. Old brass on the wedge only. Match the approved Deepwrought greatsword and shield.

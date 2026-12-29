@@ -1,6 +1,8 @@
 # Skirl, version 2
 
-29 December 2026, after Sol's review, sent by Collin. **Final, 29 December 2026.** The reviewer compared the model with its sheet: this set needs new geometry; paint alone cannot settle it. Their checks are in `../../review/LATE_SETS.md`.
+**Approved for painting by Collin, 29 December 2026.** The approved model decides wherever it differs from the shapes below.
+
+29 December 2026, after Sol's review, sent by Collin. The first model needed new geometry, which has since been built. Their checks are in `../../review/LATE_SETS.md`.
 
 
 **Asked for:** review the exaggerated shoulder projections and exposed points.
@@ -20,8 +22,11 @@ The outline should read as wind along a body, not as thorns. From the front, no 
 ## Watch
 The left shoulder tip used to show beside the jaw while casting. The new fin should clear it. Check the elbow against the hip plate too.
 
-## Paint direction
-Horn is warm and matte, darker at the root. Blue metal keeps clear light and dark, with fine flutes on the chest. Fins must not be the brightest thing on the set; the crest may be.
+## Paint
+Collin: preserve the crest, the flutes and the swept shapes.
+- Paint the flutes on chest and hips so they survive the game camera: a light edge, a dark groove. Shading follows the sweep, back and up.
+- Horn is warm and matte, darker at the root. The crest is the lightest part; the other fins are a step darker.
+- Blue metal keeps a clear light and dark.
 
 ---
 

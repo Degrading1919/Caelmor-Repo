@@ -1,6 +1,8 @@
 # Slag beetle plate, version 2
 
-29 December 2026, after Sol's review, sent by Collin. **Final, 29 December 2026.** The reviewer compared the model with its sheet: this set needs new geometry; paint alone cannot settle it. Their checks are in `../../review/LATE_SETS.md`.
+**Approved for painting by Collin, 29 December 2026.** The approved model decides wherever it differs from the shapes below.
+
+29 December 2026, after Sol's review, sent by Collin. The first model needed new geometry, which has since been built. Their checks are in `../../review/LATE_SETS.md`.
 
 
 **Asked for:** a stronger shell identity, especially from the front. **Approved:** split wing cases as part of the back armor.
@@ -23,8 +25,11 @@ Folded, closed, part of the back plate, and no more than 3 cm off the body. They
 ## Watch
 Chest halves follow the upper chest as one piece. Belly bands share the body's weights. Check shoulder shells against the new collar when the arms go up.
 
-## Paint direction
-Near-black with one large, soft highlight per shell and a faint cool violet in it. The placeholder is a mid purple, which hides the glossy shell completely. Amber flecks along the lips of chest, shoulders and hips only.
+## Paint
+Collin: keep the split wing cases, polished chitin and restrained orange flecks.
+- Near-black shell with one large, soft highlight per dome and a faint cool violet in it. It must look polished, not like plastic.
+- Orange flecks only along the lips of chest, shoulders, hips and wing cases, few and uneven.
+- Hide and straps matte, so the shell looks polished beside them.
 
 ---
 

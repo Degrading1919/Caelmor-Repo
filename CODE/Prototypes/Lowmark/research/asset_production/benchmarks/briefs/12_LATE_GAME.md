@@ -74,7 +74,9 @@ The wiki pages say little about looks, so the right-hand column is my reading. T
 | Deepwrought | Dark block through light stones, one large keyed joint, one brass key |
 | Firstlight robe and Firstwood staff | Almond opening, Dawnmetal line |
 
-Hollowglass, Stillsilver and Skirl weapons need no change. Sizes and grips stay as they are; only heads, guards and joins change.
+**Since 29 December 2026** the five painted samples are approved as benchmarks: greatsword and shield in Dawnmetal and Deepwrought, and the Firstwood staff. For all weapons, Collin's concept sheets and the approved samples come before the notes below. The Skirl greatsword needs slightly more solid blade; keep its openings.
+
+My earlier view, before those sheets: Hollowglass, Stillsilver and Skirl weapons need no change. Sizes and grips stay as they are; only heads, guards and joins change.
 
 **Dawnmetal**
 - **Signature: the open eye.** Where blade or head meets handle, the metal parts into one slim, open ellipse and closes again. It is on every weapon, once. The pale line runs through it. Skirl's slots are angular and sit in the blade; this is a single smooth eye at the join.

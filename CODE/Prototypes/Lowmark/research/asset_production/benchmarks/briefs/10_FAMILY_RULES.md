@@ -3,13 +3,20 @@
 27 December 2026. Read this once, then use the brief for each set in `plate/`, `ranged/` and `mage/`.
 `11_SIDE_BY_SIDE.md` compares all 28 sets and names the closest pairs.
 Based on Collin's approval of the three benchmarks, their reviews and their motion tests. Since 29 December 2026 painting may resume, set by set, once a set's
-geometry and movement corrections are done. Eight sets stay unpainted until another focused review; they are listed in [11_SIDE_BY_SIDE.md](11_SIDE_BY_SIDE.md).
+geometry and movement corrections are done. The status of each set is at the end of [11_SIDE_BY_SIDE.md](11_SIDE_BY_SIDE.md).
 
 ## Production standard
 
 Sent by Collin on 29 December 2026.
 
-- **Judge at the game camera** (elevated, 7.5 m) and at the closest zoom players can reach (3.3 m), at normal speed. Close-ups are for diagnosis. A flaw seen only closer than that is low priority and blocks nothing.
+- **Judge in this order:**
+  1. the default game camera (overhead, 7.5 m)
+  2. the closest zoom players can reach (3.3 m)
+  3. movement and combat at normal speed
+  4. the equipment inspection view
+  5. technical close-ups, only to find the cause of a fault
+- **Small faults** seen only in exceptional close-ups are written down for polish and block nothing.
+- **Every set** still gets an independent review, tests on both bodies, and a comparison at game distance.
 - **Look first at** the outline, clear materials, readable progression, one hand-painted style and convincing movement.
 - **Every prestigious set** has a memorable outline, its own way of being built, and one deliberate focal point that survives the default camera.
 - **Armor and weapons of one material** share construction and shapes, not only color.

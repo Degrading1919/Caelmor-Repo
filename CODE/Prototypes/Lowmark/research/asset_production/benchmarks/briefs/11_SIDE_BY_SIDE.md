@@ -67,16 +67,22 @@ The sheets share one hood, one trouser and one boot. These columns are where the
 Shared traits that are intended: Mirewrought and Memorywarden both step (the Mire); Skirl, Fell stag, Echohewn, Goat leather and Ridge wool all use horn (Thornfell).
 Horn has a different job in each: fins, throat tie, shoulder stays, toggles, pin.
 
-## Decisions
+## Decisions and status
 
-Sent by Collin with Sol's review on 29 December 2026.
+Sent by Collin with Sol's reviews on 29 December 2026.
 
-1. **Dawnmetal** may depart from its sheet. Craft, forms and helmet need more refinement: `plate/11_DAWNMETAL.md`.
-2. **Hollowglass armor:** approved as built, about 14% glass over all views and 22% from the gameplay camera. The weapon standard stays at 40 to 55%.
-3. **Slag beetle:** split wing cases approved as back armor, folded and close to the body.
-4. **Eight sets** get another focused review before final paint: Deepwrought, Skirl, Dawnmetal, Tarnish serpent, Slag beetle, Volkhari leather, Flaremoth and Firstlight.
-5. **Late-game gear**, weapons included: `12_LATE_GAME.md`.
+| Sets | Status |
+|---|---|
+| Steel, Stillwater serpent, Echohewn | Approved benchmarks |
+| The 17 other painted sets | Painting approved |
+| Dawnmetal, Skirl, Flaremoth, Tarnish serpent, Slag beetle, Volkhari leather | Shapes approved, painting may start. Flaremoth's painted result goes to Collin |
+| Deepwrought | One targeted refinement, then painting |
+| Firstlight | Gray model approved, fitting to both bodies, then painting |
 
-Still open for Collin:
-
-- **Volkhari ash marks.** The idea is in `ranged/09_VOLKHARI_FLAMEWARD.md`.
+- **Hollowglass armor:** stays at its present glass, about 14% over all views and 22% from the gameplay camera. The weapon standard stays at 40 to 55%.
+- **Stillsilver:** the flicker while running blocks nothing. Keep the look. Collin wants a comparison with Steel at normal speed and the default camera, on both bodies.
+- **Cinderbrand and Ashsteel:** consider making the accents a little easier to see in shade, during final polish.
+- **Slag beetle:** split wing cases as back armor, folded and close to the body.
+- **Volkhari:** the diamond markings are approved, painted as embroidery.
+- **Late-game gear**, weapons included: `12_LATE_GAME.md`.
+- The live game stays unchanged until Collin allows it.
