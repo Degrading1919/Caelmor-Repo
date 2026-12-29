@@ -1,6 +1,6 @@
 """Art file for Stillsilver: pale metal that looks poured, with one wave round the body. Pearl faces, blue-green only in the shadows, quiet ripples that follow each edge, blue-gray inlay where the model marks a band. No rivets, no scores with hard corners. Left is the wearer's."""
 from kit import *; import kit
-SILVER = ('#13252a', '#476067', '#9aa6aa', '#d3dbdc', '#f8fbfa'); INLAY = ('#10212a', '#2c4857', '#567685', '#8badb9', '#c6dbe0'); BEAD = ('#03211d', '#0a4a40', '#1c8a75', '#67c9b0', '#e6fff6'); SMAIL = ('#10181c', '#28353c', '#4d5e66', '#82949b', '#bfccd0'); GLOVE_ = ('#0a0f12', '#17222a', '#2a3941', '#50626b', '#8b9ba2'); SOLE = ('#0b1012', '#1c262b', '#35434a', '#5d6d74', '#92a0a6')
+SILVER = ('#13252a', '#476067', '#9aa6aa', '#d3dbdc', '#f8fbfa'); INLAY = ('#10212a', '#2c4857', '#567685', '#8badb9', '#c6dbe0'); BEAD = ('#03211d', '#0a4a40', '#1c8a75', '#67c9b0', '#e6fff6'); SMAIL = ('#1a252a', '#3f4e56', '#6b7c85', '#99aab1', '#cfd9dc'); GLOVE_ = ('#0a0f12', '#17222a', '#2a3941', '#50626b', '#8b9ba2'); SOLE = ('#0b1012', '#1c262b', '#35434a', '#5d6d74', '#92a0a6')
 SIZE = dict(legs=1024, torso=1024, hands=512, feet=512, head=512); TARGET = ('open stillsilver', '#9aa6aa')
 HIDE_IDS = dict(torso=[1, 2, 3, 4, 9, 14, 15, 16, 17, 19], legs=[9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 23, 24], hands=[2, 3, 8, 9, 10, 11, 12, 13], feet=[8, 9, 10, 11], head=[0, 1, 3, 4])
 
@@ -34,7 +34,7 @@ dirt = lambda s, p, c: mud(p, c)
 def plates(s):
     two = lambda a: (a, a + 1); S = silver
     if s.slot == 'torso':
-        L = Lines(s, {'arm': ([17], [19])}); yield from under(s, L, chain, shirt=0, gore=(20, 21))
+        L = Lines(s, {'arm': ([17], [19])}); yield from raised(under(s, L, chain, shirt=0, gore=(20, 21)), .54)
         A1 = lambda n, i, k, f, *x: (n, (i, None) if k == 0 else (None, i), 'arm', 'C', f, *x)
         yield from kit.rows(s, L, TORSO, [('belly', 1, 'body', 'F', lambda p: S(p, -.01, .08)), ('breast', 2, 'body', 'F', lambda p: (soft(p, .75), S(p, .01))[1]), ('belly', 3, 'body', 'B', lambda p: S(p, -.01, .08)), ('back', 4, 'body', 'B', lambda p: (soft(p, .75), S(p, .01))[1]), ('wave', 5, 'body', 'F', lambda p: (soft(p, .7), S(p, .05, .08, 1., 0.))[1], inlay), ('wave_b', 8, 'body', 'B', lambda p: (soft(p, .7), S(p, .05, .08, 1., 0.))[1], inlay), ('set', 6, 'body', 'F', lip), ('bead', 7, 'body', 'F', bead), ('waist', 9, 'body', 'R', lambda p: S(p, .02, .08)), ('collar', [10, 11], 'body', 'R', lambda p: S(p, .02, .08)), ('pad', two(12), 'body', 'N', chain),
             A1('lame', 14, 0, S), A1('lame', 15, 0, S), A1('lame', 16, 1, S), A1('cap', 17, 0, lambda p: S(p, .02, .17)), A1('cap', 19, 1, lambda p: S(p, .02, .17)), A1('crest', 18, 0, lambda p: S(p, .05, .08, 1., 0.), inlay)])

@@ -29,6 +29,9 @@ def rows(s, L, A, table):
             yield p, coats
 
 
+def raised(rows, low):
+    """The mail under a lifted arm keeps a clear middle tone: it lies behind the plates and is never a hole."""
+    for p, [(on, (v, *q), x)] in rows: yield p, [(on, (np.where(v < low, low - .15 * (low - v), v), *q), x)]
 def under(s, L, recipe, trousers=None, shirt=None, gore=(), z=None, x0=None):
     """The soft layer: every limb wraps its own line, the trunk wraps the body, chest panels behind the armholes continue the shirt."""
     male = s.body == 'male'

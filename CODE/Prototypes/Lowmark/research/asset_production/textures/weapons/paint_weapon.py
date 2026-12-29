@@ -55,7 +55,7 @@ def dawnmetal_greatsword(s):
     p = Part(s, 0); c = marks(p.K, '#d3b46c', '#8c7040', '#efd896', '#fffaf0'); mid = c == 2; low = c == 1; line = c == 3; ax = np.abs(p.x)
     # the leaves sweep out from the ridge as they climb, and the strokes follow them
     sweep = ax - .035 * np.sin(np.pi * p.t) - .10 * (p.t - .25) ** 2; v, _, r, m = dawn(p, 0., 1., sweep=sweep)
-    v += .115 * p.half * step(.0, .012, ax) + mid * .08 + .07 * gauss(p.t - .66, .16) * (p.half > 0) * mid - (c == 0) * .045 + .10 * (p.t - .42) * mid; tip = step(.80, 1., p.t); v += .07 * tip
+    v += .115 * p.half * step(.0, .012, ax) + mid * .08 + .07 * gauss(p.t - .66, .16) * (p.half > 0) * mid - (c == 0) * .105 + .10 * (p.t - .42) * mid; tip = step(.80, 1., p.t); v += .07 * tip
     hollow = step(.0, .05, ax - .012) * mid * step(.75, .25, p.t); v -= .06 * hollow; edge = s_edge(p, .13); v += .05 * edge
     v = mix(v, .34 + .05 * p.half - .5 * shade(p), low * .85); base = step(.14, .0, p.t); v -= .13 * base * ~line; ridge = gauss(p.x, .0013) * step(.30, .34, p.t) * (np.abs(p.G[:, 0]) < .6); v += .16 * ridge * ~line
     yield p, [(None, (v, DAWN, r, m)), (line, (.74 + .10 * p.N[:, 2] - .7 * shade(p), IVORY, np.full(len(v), .42, F), np.full(len(v), .55, F)))]
@@ -99,7 +99,8 @@ def brass(p):
     a = noise(p.P / .02, 61); v = .55 + 1.7 * lit(p) + .06 * p.half + .05 * a + .24 * broken(p, .5) * gauss(p.d, .0018) + .06 * step(.008, .002, p.d) - .16 * step(.6, 1., noise(p.P / .008, 62)) * (1 - p.al) - shade(p, .42, .26); return v, BRASS, .46 + .06 * a, np.full(len(v), .8, F)
 def deepwrought_shield(s):
     p = Part(s, 0, 1, 2, 3); x = p.x - .09; plum = marks(p.K, '#7a5069', '#a093a4') == 0; back = p.N[:, 1] > .1; j = np.minimum(np.abs(x), np.abs(p.z + .03)); q = stone(p); v = q[0] + .10 * p.N[:, 2] - .05 * (x > 0) + .05 * (p.z / .37)
-    face = stone(p, .0, PLUM, .35, .45); g = np.hypot(x / .23, (p.z - .02) / .33); vf = face[0] - .05 * (x > 0) + .10 * (p.z / .37) - .11 * step(.30, .06, g) - .11 * gauss(p.dc, .009) - .05 * step(.030, .006, j)
+    E = s.E; flat = Part(s, 0, 1, 2, 3); flat.d, _, _, flat.along = edge_distance(p.P, s.C[p.i], E[E[:, 6] > 40]); flat.dc = edge_distance(p.P, s.C[p.i], E[E[:, 6] < -40], False)[0]      # inside a panel only true cuts count, not the bends of the model
+    face = stone(flat, .0, PLUM, .35, .45); g = np.hypot(x / .23, (p.z - .02) / .33); vf = face[0] - 1.35 * lit(p) - .035 * facet(p) + 1.35 * .10 * (p.N @ np.array([-.42, -.30, .60], F)) - .05 * (x > 0) + .10 * (p.z / .37) - .11 * step(.30, .06, g) - .11 * gauss(flat.dc, .009) - .05 * step(.030, .006, j)
     vb = .37 + .06 * noise(p.P / .05, 63) + .03 * noise(P3(p.x / .02, p.z / .006), 64) - .10 * gauss(x + .09, .03) * step(.13, .08, np.abs(p.z)) - .08 * gauss(x - .11, .035) * step(.11, .06, np.abs(p.z)) + .12 * gauss(p.d, .003) - .5 * shade(p)
     yield p, [(None, (v, *q[1:])), (plum & ~back, (vf, *face[1:])), (plum & back, (vb, PLUM, np.full(len(v), .66, F), np.full(len(v), .4, F)))]
     p = Part(s, 4); q = stone(p, -.10, DEEP, .3, .4); yield p, [(None, (q[0] - .15 * (1 - p.ao), *q[1:]))]
@@ -112,10 +113,18 @@ def wood(p, seed, base=0., twist=0., round_=None, deep=1.):
     """Old pale heartwood: grain that runs with the stem, honey in the grain and the laps, lighter where hands and air have worn it. Matte."""
     th, R = round_ or spine(p.P); R0 = np.median(R); th = th + twist * p.z; c, d = np.cos(th) * R0, np.sin(th) * R0; w = noise(P3(c / .02, d / .02, p.z / .10 + seed), 71); g = noise(P3(c / .0065 + .7 * w, d / .0065, p.z / .24 + seed), 72); f = noise(P3(c / .0028, d / .0028, p.z / .13 + seed), 73)
     v = .55 + base + lit(p, .13) + .075 * deep * g + .028 * f + .05 * w - .11 * step(.45, .85, g + .35 * w) * -1 * .3 - .13 * deep * step(-.35, -.90, g + .3 * w) + .11 * gauss(p.d, .0022) - .12 * gauss(p.dc, .004) - shade(p, .50, .30); return v, WOOD, .72 - .05 * g + .08 * (1 - p.al), np.zeros(len(v), F)
+def inner(p, o, bins=26):
+    """How far a point of stem p lies toward the other stem o, across the opening: 1 on the inmost line, 0 in the middle, -1 outside."""
+    b = np.linspace(p.z.min(), p.z.max(), bins + 1); m = (b[1:] + b[:-1]) / 2
+    def mid(q): return np.array([[(q.P[k, a].min() + q.P[k, a].max()) / 2 for a in (0, 1)] if (k := (q.z >= u) & (q.z <= v)).any() else [np.nan] * 2 for u, v in zip(b, b[1:])])
+    c, e = mid(p), mid(o); w = np.nanmean(e - c, 0); w /= np.hypot(*w); at = np.stack([np.interp(p.z, m, c[:, a]) for a in (0, 1)], 1); s = (p.P[:, :2] - at) @ w; h = np.array([np.abs(s[(p.z >= u) & (p.z <= v)]).max() for u, v in zip(b, b[1:])]); return s / np.interp(p.z, m, h)
+
+
 def firstwood_staff(s):
     p = Part(s, 0); q = wood(p, 1., -.075, 2.2, deep=1.6); hand = step(.11, .03, np.abs(p.z - .02)); foot = step(.10, .0, p.t); yield p, [(None, (q[0] - .05 * hand - .12 * foot, q[1], q[2] - .14 * hand, q[3]))]
-    for k in (1, 2): p = Part(s, k); q = wood(p, 3. + k, .015, 5.); yield p, [(None, (q[0] + .07 * step(.35, .8, p.t) - .07 * step(.25, .0, p.t), *q[1:]))]
-    p = Part(s, 3, 4) if (s.Z == 3).any() else Part(s, 4); v, pal, r, m = dawn(p, .02, .8); yield p, [(None, (v, pal, r, m))]
+    for k in (1, 2): p = Part(s, k); q = wood(p, 3. + k, .0, 5.); a = inner(p, Part(s, 3 - k)); seam = step(.42, .72, a) * step(.02, .10, p.t) * step(1., .95, p.t); yield p, [(None, (q[0] + .07 * step(.35, .8, p.t) - .07 * step(.25, .0, p.t) - .24 * seam, *q[1:]))]
+    # the golden line that grew inside the opening: the palest thing on the staff
+    p = Part(s, 3, 4) if (s.Z == 3).any() else Part(s, 4); yield p, [(None, (.72 + .10 * p.N[:, 2] + .03 * noise(P3(p.z / .05, p.z * 0, p.k), 83) + .10 * gauss(p.d, .0014) - .22 * step(.55, .2, p.al), DAWN, np.full(len(p.i), .42, F), np.full(len(p.i), .50, F)))]
     p = Part(s, 5); q = wood(p, 9., .035, 7.); yield p, [(None, q)]
     z = [k for k in (6, 7, 8) if (s.Z == k).any()]; p = Part(s, *z); f = noise(p.P / .02, 81); rib = gauss(p.d, .0016); v = .56 + lit(p, .16) + .16 * p.t + .05 * f + .20 * rib - .8 * shade(p, .30, .16); yield p, [(None, (v, LEAF, np.full(len(v), .68, F), np.zeros(len(v), F)))]
 

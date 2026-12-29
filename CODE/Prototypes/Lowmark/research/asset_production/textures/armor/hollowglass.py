@@ -1,6 +1,6 @@
 """Art file for Hollowglass: a plain soldier's armor, dull black and a little boring, with pieces of it replaced by red glass. All the contrast belongs to the glass: a dark heart, a narrow bright rim and one hard glint to a piece. Left is the wearer's."""
 from kit import *; import kit
-BLACK = ('#0c0b0b', '#1f1d1d', '#3b3837', '#696564', '#a9a5a2'); LIP = ('#100f10', '#2a2829', '#524f50', '#878384', '#c4c1bf'); GLASS = ('#130207', '#3d0815', '#7c1424', '#c03842', '#fbc6b8'); STRAP = ('#0d0806', '#201612', '#3b2c25', '#624e43', '#96806f'); HMAIL = ('#080808', '#171617', '#302e2f', '#656263', '#a4a1a0'); GLOVE_ = ('#0a0909', '#1a1817', '#322f2d', '#5a5552', '#8f8984'); SOLE = ('#0a0908', '#1c1917', '#37322e', '#5f5852', '#928a82')
+BLACK = ('#0c0b0b', '#1f1d1d', '#3b3837', '#696564', '#a9a5a2'); LIP = ('#100f10', '#2a2829', '#524f50', '#878384', '#c4c1bf'); GLASS = ('#130207', '#3d0815', '#7c1424', '#c03842', '#fbc6b8'); STRAP = ('#0d0806', '#201612', '#3b2c25', '#624e43', '#96806f'); HMAIL = ('#0d0c0d', '#242223', '#454243', '#777374', '#aeabaa'); REAR = ('#131111', '#2f2b2b', '#57524f', '#8b8582', '#c6c1bd'); GLOVE_ = ('#0a0909', '#1a1817', '#322f2d', '#5a5552', '#8f8984'); SOLE = ('#0a0908', '#1c1917', '#37322e', '#5f5852', '#928a82')
 SIZE = dict(legs=1024, torso=1024, hands=512, feet=512, head=512); TARGET = ('open black steel', '#3b3837')
 HIDE_IDS = dict(torso=[1, 2, 3, 4, 5, 6, 7, 16, 17, 18], legs=[*range(5, 13), 19, 20, 22, 23, 24, 25, 34, 35], hands=[6, 8, 9, 10, 11], feet=[*range(0, 6), 8, 9, 10, 11], head=[0, 2, 3])
 
@@ -24,6 +24,13 @@ def heat(s, p, c):
     q = q[:: max(1, len(q) // 500)]; d = np.concatenate([np.sqrt(((a[:, None] - q[None]) ** 2).sum(-1).min(1)) for a in np.array_split(p.P, max(1, len(p.P) // 20000))]); k = step(.026, .004, d + .004 * noise(p.P / .014, 94)); return c[0] - .15 * k, c[1], c[2] + .14 * k, c[3] * (1 - .4 * k)
 GL = dict(torso=[8, 10, 12, 14], legs=[13, 15], head=[4, 6])
 chain = lambda p: (lambda c: (c[0], HMAIL, c[2] + .06, c[3]))(mail(p)); lip = lambda p: (lambda c: (c[0], LIP, c[2], c[3]))(black(p, .05, .05, 1.2)); strap = lambda p: leather(p, STRAP, True, .66); iron = lambda p: (lambda c: (c[0], LIP, c[2], c[3]))(black(p, .0, .03, .9)); BK = lambda b=0., **k: lambda p: black(p, b, **k)
+def rear(b=0., **k):
+    """Back plates carry no glass, so their own three tones and a clear pale edge have to hold them apart."""
+    def f(p): v, _, r, m = black(p, b, **{**dict(rim=1.9, grad=.24), **k}); return v, REAR, r, m
+    return f
+def tucked(p):
+    """The lower back plate. Its upper part lies under the back plate and pushes through it for a moment in the run, so up there it carries that plate's tone."""
+    v, pal, r, m = rear(-.13, grad=.08)(p); up = step(.78, .62, p.t); return v + up * (np.maximum(v, .43) - v), pal, r, m
 def belt(s, p, c):
     from steel import holes; return holes(p, c)
 dirt = lambda s, p, c: mud(p, c)
@@ -38,11 +45,11 @@ HEAD = {'skull': [('glow', .6, 45, (-.3, .3)), ('dent', .6, 9, (-.45, .5)), ('li
 def plates(s):
     two = lambda a: (a, a + 1)
     if s.slot == 'torso':
-        L = Lines(s, {'arm': ([16, 19], [17, 18])}); yield from under(s, L, chain, shirt=0, gore=(20, 21))
-        yield from kit.rows(s, L, TORSO, [('waist', 1, 'body', 'F', BK(-.03, grad=.06)), ('chest', 2, 'body', 'F', lambda p: (soft(p, .70), black(p, .01, .15))[1], heat), ('waist', 3, 'body', 'B', BK(-.03, grad=.06)), ('back', 4, 'body', 'B', lambda p: (soft(p, .70), black(p, .01, .14))[1], heat), ('collar', 5, 'body', 'R', BK(.0, grad=.05)), ('ring', 6, 'body', 'R', BK(.04, grad=.03)), ('ring', 7, 'body', 'R', BK(.02, grad=.03)), *(('shard', i, 'body', 'N', glass) for i in (8, 10, 12, 14)), *(('lip', i, 'body', 'N', lip) for i in (9, 11, 13, 15)), ('band', two(16), 'arm', 'S', BK(.0, grad=.06)), ('cap', (None, 18), 'arm', 'C', BK(.02, grad=.16)), ('slab', (19, None), 'arm', 'C', glass)])
+        L = Lines(s, {'arm': ([16, 19], [17, 18])}); yield from raised(under(s, L, chain, shirt=0, gore=(20, 21)), .50)
+        yield from kit.rows(s, L, TORSO, [('waist', 1, 'body', 'F', BK(-.03, grad=.06)), ('chest', 2, 'body', 'F', lambda p: (soft(p, .70), black(p, .01, .15))[1], heat), ('waist', 3, 'body', 'B', tucked), ('back', 4, 'body', 'B', lambda p: (soft(p, .70), rear(-.03)(p))[1], heat), ('collar', 5, 'body', 'R', BK(.0, grad=.05)), ('ring', 6, 'body', 'R', rear(.04, grad=.03)), ('ring', 7, 'body', 'R', BK(.02, grad=.03)), *(('shard', i, 'body', 'N', glass) for i in (8, 10, 12, 14)), *(('lip', i, 'body', 'N', lip) for i in (9, 11, 13, 15)), ('band', two(16), 'arm', 'S', BK(.0, grad=.06)), ('cap', (None, 18), 'arm', 'C', rear(.05, grad=.20)), ('slab', (19, None), 'arm', 'C', glass)])
     elif s.slot == 'legs':
         L = Lines(s, {'leg': ([22], [23])}); yield from under(s, L, chain, trousers=0)
-        yield from kit.rows(s, L, LEGS, [('belt', 1, 'body', 'R', strap, belt), ('buckle', 2, 'body', 'F', iron), ('tongue', 3, 'body', 'F', iron), ('gap', 4, 'body', 'N', chain), ('leaf', (5, 6), 'body', 'N', BK(-.02)), ('leaf_b', (7, 8), 'body', 'N', BK(-.02)), ('leaf_b', 9, 'body', 'B', BK(-.01)), ('leaf', 10, 'body', 'N', BK(.0)), ('over', 11, 'body', 'N', BK(.03), heat), ('broad', 12, 'body', 'B', BK(.02)), *(('shard', i, 'body', 'N', glass) for i in (13, 15)), *(('lip', i, 'body', 'N', lip) for i in (14, 16)),
+        yield from kit.rows(s, L, LEGS, [('belt', 1, 'body', 'R', strap, belt), ('buckle', 2, 'body', 'F', iron), ('tongue', 3, 'body', 'F', iron), ('gap', 4, 'body', 'N', chain), ('leaf', (5, 6), 'body', 'N', BK(-.02)), ('leaf_b', (7, 8), 'body', 'N', rear(-.20, grad=.12)), ('leaf_b', 9, 'body', 'B', rear(-.14, grad=.14)), ('leaf', 10, 'body', 'N', BK(.0)), ('over', 11, 'body', 'N', BK(.03), heat), ('broad', 12, 'body', 'B', rear(-.09, grad=.22)), *(('shard', i, 'body', 'N', glass) for i in (13, 15)), *(('lip', i, 'body', 'N', lip) for i in (14, 16)),
             ('strap', two(17), 'leg', 'R', strap), ('knee', (None, 19), 'leg', 'F', BK(.02, grad=.16)), ('cup', (20, None), 'leg', 'F', BK(-.01)), ('kneeglass', (21, None), 'leg', 'F', glass), ('greave', two(22), 'leg', 'R', BK(.0)), ('cuff', two(24), 'leg', 'R', BK(.03, grad=.05)), *(('strap', two(i), 'leg', 'R', strap) for i in (26, 30)), *(('buckle', two(i), 'leg', 'N', iron) for i in (28, 32)), ('ankle', two(34), 'leg', 'R', BK(.01, grad=.05))])
     elif s.slot == 'hands':
         L = Lines(s, {'arm': ([7], [6])})
