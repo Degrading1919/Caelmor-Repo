@@ -9,14 +9,14 @@ from drape import cape_bind, cape_sleeve, pressed
 from robe import Robe, robe_bind, high_low
 from shell import shell, ring, tight
 from mathutils.kdtree import KDTree
-CLOTH = ('#8a7c66', '#b3a58c', '#d6cab1', '#eee5d0'); SHADE = ('#6f6250', '#948670', '#b8aa91', '#d6cab1'); GOLD = ('#a8782a', '#d9a846', '#f3cf74', '#fff0b8'); SLEEVE = ('#7d6f5a', '#a4957c', '#c8baa0', '#e2d7c0'); SHOE = ('#7a6c57', '#a09179', '#c4b69b', '#ddd1b9'); SOLE = ('#55493a', '#75674f', '#968770', '#b3a58c'); INNER = ('#8f7443', '#b99a5e', '#d9bf86', '#efdcab'); EARTH = ('#5e4a30', '#86704e', '#ab9470', '#c9b592'); INK = ('#3a3228', '#51473a', '#6b5f4e', '#85775f')
+CLOTH = ('#8a7c66', '#b3a58c', '#d6cab1', '#eee5d0'); SHADE = ('#6f6250', '#948670', '#b8aa91', '#d6cab1'); GOLD = ('#a8782a', '#d9a846', '#f3cf74', '#fff0b8'); SLEEVE = ('#7d6f5a', '#a4957c', '#c8baa0', '#e2d7c0'); SHOE = ('#7a6c57', '#a09179', '#c4b69b', '#ddd1b9'); SOLE = ('#55493a', '#75674f', '#968770', '#b3a58c'); INNER = ('#7d6a4a', '#a38f69', '#c6b38b', '#dfd0ab'); EARTH = ('#5e4a30', '#86704e', '#ab9470', '#c9b592'); INK = ('#3a3228', '#51473a', '#6b5f4e', '#85775f')
 new = lambda b, n, slot: Worn(b, 'x', 'Firstlight ' + n, slot, 'steel', 9000, metal=GOLD, wrap=CLOTH); Z = lambda b, m, f: (m, f)[b.k]; rad = math.radians; SP = lambda n: tuple(i / n for i in range(1, n))
 ZS = lambda b: Z(b, 1.030, 1.080)          # here the body piece ends and the skirt piece goes on
 
 def column(b):
     """The one surface of the robe, from the chest to the hem: follows the chest, narrows a little, then widens steadily."""
-    if b.k == 0: r = [(.08, .350, .275, .250, 2.2), (.30, .298, .246, .240, 2.3), (.50, .254, .222, .230, 2.35), (.70, .220, .198, .218, 2.35), (.85, .197, .170, .200, 2.35), (.97, .172, .143, .175, 2.2), (1.07, .161, .137, .146, 2.15), (1.16, .165, .138, .149, 2.2), (1.22, .172, .137, .160, 2.3), (1.29, .178, .134, .178, 2.4), (1.35, .178, .112, .180, 2.4), (1.42, .160, .080, .166, 2.3)]
-    else: r = [(.08, .340, .265, .240, 2.25), (.30, .288, .236, .230, 2.3), (.50, .246, .212, .222, 2.35), (.70, .213, .187, .212, 2.35), (.83, .199, .162, .204, 2.4), (.93, .178, .138, .194, 2.4), (1.03, .160, .125, .138, 2.15), (1.10, .146, .122, .114, 2.15), (1.17, .143, .127, .109, 2.2), (1.22, .149, .133, .116, 2.3), (1.265, .151, .131, .125, 2.35), (1.31, .146, .108, .126, 2.35), (1.38, .120, .068, .112, 2.2)]
+    if b.k == 0: r = [(.08, .328, .268, .250, 2.2), (.30, .284, .241, .240, 2.3), (.50, .254, .222, .230, 2.35), (.70, .220, .198, .218, 2.35), (.85, .197, .170, .200, 2.35), (.97, .172, .143, .175, 2.2), (1.07, .161, .137, .146, 2.15), (1.16, .165, .138, .149, 2.2), (1.22, .172, .137, .160, 2.3), (1.29, .178, .134, .178, 2.4), (1.35, .178, .112, .180, 2.4), (1.42, .160, .080, .166, 2.3)]
+    else: r = [(.08, .318, .258, .240, 2.25), (.30, .274, .231, .230, 2.3), (.50, .246, .212, .222, 2.35), (.70, .213, .187, .212, 2.35), (.83, .199, .162, .204, 2.4), (.93, .180, .138, .184, 2.4), (1.03, .160, .125, .149, 2.2), (1.10, .146, .122, .121, 2.15), (1.17, .143, .127, .109, 2.2), (1.22, .149, .133, .116, 2.3), (1.265, .151, .131, .125, 2.35), (1.31, .146, .108, .126, 2.35), (1.38, .120, .068, .112, 2.2)]
     return Robe(r, ZS(b), .10, deep=0., pinch=0., hand=(.55, .75)[b.k])
 
 EDGE = curve((.08, .172), (.5, .124), (.80, .088), (1.05, .066), (1.18, .066), (1.38, .080))          # half the width of the front panel by height
@@ -34,7 +34,7 @@ def fall(b):
     return w
 
 PH = curve((0, .25), (.045, .50), (.13, -.95), (.24, 1.), (.355, -.90), (.47, 1.), (.585, -.90), (.70, 1.), (.815, -1.45), (.885, .20), (.94, .50), (1., .62))          # the folds round one half of the robe, from the opening (0) to the middle of the back (1)
-OW = curve((.17, .010), (.24, .016), (.34, .050), (.50, .094), (.66, .120), (.80, .117), (.95, .090), (1.10, .058), (1.22, .034), (1.31, .018), (1.40, .010))          # half the width of the almond opening
+OW = curve((.17, .012), (.24, .016), (.34, .032), (.50, .054), (.66, .068), (.80, .068), (.95, .056), (1.10, .040), (1.22, .027), (1.31, .018), (1.40, .010))          # half the width of the almond opening
 class Cloth:
     """Both robes as surfaces S(share round one half, height, offset). The folds hang on the shares, so they run from the ribs to the hem and spread as the opening narrows."""
     def __init__(s, b):
@@ -62,7 +62,7 @@ def robes(it, b, K, z0, z1, bind, skirt):
     top = zt(1); light(it, lambda x, z, o: K.outer(1, z, o) + Vector((x, 0, 0)), top, K.hem(1) - .001 if skirt else z1, bind, n)
 def calm_shade(it):          # body and skirt are shaded apart; the less of it they carry, the less the join shows
     for p in it.parts:
-        if p['name'] in ('robe', 'inner_robe', 'roll'): p['ao'] = .30
+        if p['name'] in ('robe', 'inner_robe', 'roll'): p['ao'] = .08
 def light(it, S, z0, z1, bind, n):
     """The line of light: a slim raised core in a shallow shaded groove."""
     for w, o, r, nm in ((.0080, .0012, EARTH, 'groove'), (.0044, .0034, GOLD, 'light')): plate(it, lambda x, z, e=0.: S(x * w, z, o + e), -1, 1, z0, z1, cols=(), rows=SP(n), off=0., role='wrap', rim='', bevel='', edges='', both=False, bind=bind, ramp=r, smooth=70, name=nm)
@@ -111,19 +111,31 @@ def torso(b):
         for _ in range(24): m = (u + w) / 2; u, w = (m, w) if CN(a, m).z > z else (u, m)
         return u
     LW = line(*[(a, low(a)) for a in range(0, 181, 4)]); g0 = curve((0, 7), (.35, 9), (.7, 15), (1., 25)); g1 = curve((0, 176.5), (.4, 175), (.75, 171), (1., 163))
-    dr = lambda s, t: Z(b, .0150, .0095) * soft((t - .10) / .55) * (1 - .55 * soft((t - .75) / .2)) * math.cos(math.tau * 4 * (s - .5)) * (.35 + .65 * min(1., abs(s - .5) / .22))          # broad soft folds that run from the collar to the points
+    dr = lambda s, t: Z(b, .0150, .0095) * soft((t - .38) / .45) * (1 - .55 * soft((t - .75) / .2)) * math.cos(math.tau * 4 * (s - .5)) * (.35 + .65 * min(1., abs(s - .5) / .22))          # broad soft folds that run from the collar to the points
     plate(it, CN, g0, g1, lambda s: mix(.25, .03, soft(s / .30)), lambda s: LW(mix(25, 163, s)), cols=(.025, .05, .08, *[.115 + .0515 * i for i in range(16)], .92, .95, .975), rows=(.12, .26, .40, .54, .66, .76, .84, .90, .95), off=lambda s, t: .012 + .006 * t + .0125 * max(math.exp(-((1 - t) / .060) ** 2) * soft(t * 4), math.exp(-(min(s, 1 - s) / .035) ** 2) * soft((t - .05) / .3)) - .004 * (t > .999 or s < .001 or s > .999), relief=dr, keep=True, rim='', edges='lrb', th=.009, lip=.05, bind=cb, role='wrap', ramp=CLOTH, rim_tone=.02, back=('wrap', dict(ramp=EARTH)), name='mantle', smooth=66)
+    # upper layer: one short closed fold over the first, with a point in front and a point behind; the line of light runs down over both
+    hu = curve((0, 1.205), (14, 1.262), (30, 1.322), (55, 1.372), (90, 1.392), (125, 1.372), (150, 1.322), (166, 1.262), (180, 1.200))
+    def ends(a):
+        u, w = 0., 1.2; z = hu(a) - Z(b, 0., .046)
+        for _ in range(24): m = (u + w) / 2; u, w = (m, w) if CN(a, m).z > z else (u, m)
+        return u
+    UW = line(*[(a / 180, ends(a)) for a in range(0, 181, 4)]); t0u = lambda s: mix(.20, .03, soft(s / .30)); ou = lambda s, t: .026 + .008 * t + .006 * math.exp(-((1 - t) / .07) ** 2) - .004 * (t > .999)
+    plate(it, CN, 0, 180, t0u, UW, cols=(.03, .06, .10, .15, .21, .28, .36, .44, .52, .60, .68, .75, .81, .86, .90, .94, .97), rows=(.15, .32, .50, .68, .82, .92), off=ou, relief=lambda s, t: .006 * soft((t - .3) / .5) * math.cos(math.tau * 3 * s), keep=True, center=True, rim='', edges='b', th=.009, lip=.05, bind=cb, role='wrap', ramp=CLOTH, rim_tone=.02, back=('wrap', dict(ramp=EARTH)), name='mantle_upper', smooth=66)
+    for a, s in ((0, 0.), (180, 1.)): light(it, lambda x, q, o, a=a, s=s: CN(a, q, ou(s, (q - t0u(s)) / (UW(s) - t0u(s))) + .006 * soft(((q - t0u(s)) / (UW(s) - t0u(s)) - .3) / .5) + o + .001) + Vector((x, 0, 0)), t0u(s), UW(s), cb, 6)
     # collar: grows out of the yoke in one soft curve, stands low and is open in front; the line of light forks along its two edges
     tz = curve((0, Z(b, 1.488, 1.430)), (40, Z(b, 1.500, 1.442)), (110, Z(b, 1.506, 1.448)), (180, Z(b, 1.514, 1.456))); w, d0, d1 = Z(b, .106, .094), Z(b, .100, .088), Z(b, .112, .092); cy = Z(b, .012, .000)
     def bez(a, h, o=0.):
         q = min(abs((a + 180) % 360 - 180), 180); r = rad(a); B, M = K_(a, .26), K_(a, .03); dd = mix(d0, d1, soft(.5 - .5 * math.cos(r))); T = Vector((w * math.sin(r), cy - dd * math.cos(r), tz(q))); M = M.lerp(Vector((T.x * .97, T.y, M.z)), .45); t = 1 - h; p = B * (1 - t) ** 2 + M * 2 * t * (1 - t) + T * t * t; n = Vector((math.sin(r), -math.cos(r), .4)).normalized(); return p + n * o
-    CS = Norm(bez, lambda p: Vector((0, cy, p.z - .06)))          # a slim band of Dawnmetal: low behind, falling in two short tips along the opening
-    plate(it, CS, lambda t: 6., 180, curve((0, .93), (.10, .62), (.22, .26), (.38, .0), (1, .0)), curve((0, 1.), (.10, .90), (.22, .64), (.38, .40), (1, .36)), cols=(.04, .08, .13, .18, .24, .31, .40, .52, .66, .82), rows=(.35, .7), off=lambda s, t: mix(.0225, .0130, soft(s / .35)) + .003 * math.sin(math.pi * t), rim='tbl', rw=.0045, rise=.0018, bev=.0012, edges='tbl', th=.007, lip=.02, center=True, bind=cb, role='metal', ramp=GOLD, rim_tone=.02, name='collar', smooth=60)
+    CS = Norm(bez, lambda p: Vector((0, cy, p.z - .06)))          # the cloth itself stands up as the collar, low in front; the line of light divides at the throat, follows its edge and closes behind
+    CT = curve((0, .92), (.08, .66), (.20, .28), (.34, .05), (1, 0.)); co = lambda s: mix(.0225, .0130, soft(s / .35))
+    plate(it, CS, 0, 180, CT, 1.03, cols=(.04, .08, .13, .18, .24, .31, .40, .52, .66, .82), rows=(.35, .7), off=lambda s, t: co(s) + .003 * math.sin(math.pi * t), rim='', edges='t', th=.008, lip=.03, center=True, bind=cb, role='wrap', ramp=CLOTH, rim_tone=.02, name='collar', smooth=60)
+    ce = [CS(180 * q, CT(q), co(q) + .001) for q in [j / 26 for j in range(27)]]; ce[0].x = ce[-1].x = 0
+    for m in (1, -1): cord(it, [Vector((q.x * m, q.y, q.z)) for q in ce], .0032, GOLD, cb, 'light', n=6, up=lambda p: Vector((0, 0, 1)), tone=0.)
     if b.k == 0: r = [(1.42, .104, .084, .124, 2.1), (1.47, .090, .080, .118, 2.1), (1.525, .080, .076, .104, 2.1)]
     else: r = [(1.36, .088, .074, .092, 2.1), (1.41, .078, .073, .086, 2.1), (1.462, .070, .076, .078, 2.1)]
     t0 = Z(b, 1.488, 1.430); NH = Hull(r); plate(it, NH, 0, 180, curve((0, t0 - .075 * f), (.14, t0 - .046 * f), (.34, t0 - .010), (.6, t0), (1, t0 + .004)), t0 - .10 * f, cols=SP(8), rows=(.4,), off=.003, rim='', bevel='t', edges='t', th=.006, lip=.05, bind='skin', center=True, role='wrap', ramp=INNER, name='under_collar', smooth=66)
     # sleeves: slim at the top, full and round below the elbow, gathered in on the forearm
-    d = (e - J).normalized(); L = (e - J).length; cut = .32 * L; n_ = 20; wb, sb = cape_sleeve(b, vb, cb, J, d, cut)
+    d = (e - J).normalized(); L = (e - J).length; cut = .32 * L; n_ = 28; wb, sb = cape_sleeve(b, vb, cb, J, d, cut)
     def raised(w):          # the cloth under the arm goes with the arm, so it does not hang down as a pocket when the arm is raised
         def g(p):
             q = Vector((abs(p.x), p.y, p.z)) - J; h = q.dot(d); r = q - d * h; k = .85 * soft((-r.z - .005) / .03) * soft((h - .01) / .05) * soft((abs(p.x) - J.x + .02) / .04); o = {n: x * (1 - k) for n, x in w(p).items()}; n = 'LeftArm' if p.x > 0 else 'RightArm'
@@ -132,7 +144,7 @@ def torso(b):
         return g
     wb, sb = raised(wb), raised(sb)
     st = [('LeftArm', t) for t in (.32, .42, .54, .66, .78, .90)] + [('LeftForeArm', t) for t in (.0, .10, .20, .30, .39, .46, .50)]; gr = (.006, .010, .015, .020, .025, .030, .035, .040, .042, .040, .033, .017, .002)
-    tube(it, b, st, n_, lambda i, a, u: (gr[i] * (.78 + .42 * math.cos(rad(a))) + .30 * gr[i] * soft((i - 1) / 5) * (i < 10) * math.cos(rad(3 * a + 20))) * f, 'sleeve', CLOTH, cap=Z(b, .064, .062), start=.5, smooth=70, bind=sb)
+    tube(it, b, st, n_, lambda i, a, u: (gr[i] * (.78 + .42 * math.cos(rad(a))) + .012 * soft((i - 3) / 5) * (i < 12) * math.cos(rad(7 * a + 20)) * (1. if i < 11 else .5)) * f, 'sleeve', CLOTH, cap=Z(b, .064, .062), start=.5, smooth=70, bind=sb)
     for p in it.parts:
         if p['name'] == 'shirt': p['bind'] = wb; keep = [i for i, q in enumerate(p['f']) if not all((Vector((abs(p['v'][x].x), p['v'][x].y, p['v'][x].z)) - J).dot(d) > cut - .008 and abs(p['v'][x].x) > J.x - .05 for x in q)]; p['tone'] = [p['tone'][i] for i in keep]; p['f'] = [p['f'][i] for i in keep]
     join = seam(it, 'sleeve', 'shirt', J, d, cut, n_, wb); it.clear(A.covers(b, 'torso'), only=('shirt',)); under(it, 'shirt', H, zs - .09, Z(b, 1.285, 1.245), lambda a, z: zs + .03 < z < Z(b, 1.23, 1.19), share=.84, wide=1.5, reach=J.x + .008)
