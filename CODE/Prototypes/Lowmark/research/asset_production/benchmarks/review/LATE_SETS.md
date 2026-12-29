@@ -266,3 +266,18 @@ Same movements, both bodies, as still moments. Kneeling and arms overhead were n
 - **Deepwrought: ready to show Collin as a direction.** The shoulder block now reads as the end of a stone, and the hip is calmer. Still open and small: on the woman, two or three dark specks remain in the front cloth in casting at 1.2 s, visible at 3.3 m.
 
 **Tarnish Serpent, bands compared with the sheet (a7c2bc2d, gray, man, front and back; brief corrected in c3e2a864):** the belly bands do not match. On the sheet they run nearly straight, and the chest and upper back carry one broad plate with a deep point. On the model every row, chest and belly, has about the same shallow point, so no plate leads. I missed this in the pass above. The set may still be shown to Collin, but before paint: make the chest and upper back point clearly deeper, and the belly bands nearly straight. That gives the set the focal point it needs at 7.5 m.
+
+## Slag beetle rebuilt, Tarnish Serpent's chest (234ec2c4, both bodies)
+
+![Slag beetle above, Tarnish Serpent below: front, three-quarter, back; at 7.5 m, casting, running, chopping, kneeling](slag_beetle_4_tarnish_5.jpg)
+
+Standing, running, casting, chopping, kneeling and arms overhead, as still moments.
+
+**Tarnish Serpent: pass, ready for Collin.** The top plate now leads on chest and back, and the belly runs calm below it.
+
+**Slag beetle: one small round.** The front finally reads as a shell: split chest, belly bands, and three lapped shoulder shells that are the best part of the set. Three things hold it back, all visible at 7.5 m or 3.3 m:
+1. **The collar shield looks like a bib.** It is a plain pale crescent, the brightest and emptiest shape on the front, and it covers the top of the chest shells. Give it the same split and a point running into the chest split, or make it much narrower.
+2. **The back is still mostly black shirt.** The wing cases are narrow, and in casting they nearly disappear. Widen them toward the shoulder blades and let them lap over the belt, folded and close. This is the shape Collin approved for the set, so it should lead from behind.
+3. **The front scale looks like a tongue of cloth, and the hip shells like petals.** Their ends are soft and round. Add the split and a shallow point to the front scale, and a thinner, harder lip on both.
+
+Not blocking: the thigh covering the front scale in the run, and the hand in the hip shell in casting at 1.2 s. Polish: tiny thorn-like bits stand out at the shin and forearm straps.
