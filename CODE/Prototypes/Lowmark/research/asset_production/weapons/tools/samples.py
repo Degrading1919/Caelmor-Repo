@@ -2,9 +2,9 @@
 import math
 from mathutils import Vector
 from wkit import Item, interp, TAU
-DAWN = dict(gold='#efd896', deep='#d3b46c', bronze='#8c7040', ivory='#fffaf0', grip='#5f4229')
+DAWN = dict(gold='#f3e2ae', deep='#d3b46c', bronze='#8c7040', ivory='#fffaf0', grip='#5f4229')
 DEEP = dict(pale='#a093a4', stone='#7a5069', dark='#3f2a39', brass='#b08a45', hide='#8b8378')
-WOOD = dict(wood='#d9c49a', gold='#efd896', leaf='#839a55')
+WOOD = dict(wood='#b48c5a', gold='#f3e2ae', leaf='#839a55')
 GRIP_L = (0, 0, -.18)
 BROAD, ARMS = 1.22, 1.12     # greatsword blade and guard: broader than the standard's provisional range, chosen in hand at the default camera (see NOTES.md)
 def broaden(it):
@@ -172,11 +172,11 @@ def firstwood_staff():
             if z <= SPLIT: k = (z - .045) / (SPLIT - .045); a = math.pi * (1 - k); r = .0070 + .0105 * k ** .7; P.append((sx * r * math.cos(a), -sx * r * math.sin(a) * 1.0, z))
             else: P.append((sx * interp(HW, z), 0, z))
         paths[sx] = P; it.rod('stem_' + ('r' if sx > 0 else 'l'), 'firstwood', C['wood'], P, lambda i, t: [(interp(RAD, Z[i]) * 1.08 * math.cos(q), interp(RAD, Z[i]) * .95 * math.sin(q)) for q in [(j + .5) / 7 * TAU for j in range(7)]], smooth=50)
-    # Slim Dawnmetal line set into the inner side of the opening.
+    # Dawnmetal line, wide enough to see at 3.3 m, set into the inner side of the opening.
     for sx in (1, -1):
         P = []
-        for z in Z[5:]: r = interp(RAD, z); P.append((sx * max(.0, interp(HW, z) - r * .97 if z > SPLIT else 0), 0, z + (.012 if z == SPLIT else 0)))
-        it.rod('line_' + ('r' if sx > 0 else 'l'), 'dawnmetal', C['gold'], P, lambda i, t: [(a * .0042, b * .0062) for a, b in ((1, 0), (0, 1), (-1, 0), (0, -1))], smooth=30)
+        for z in Z[5:]: r = interp(RAD, z); P.append((sx * max(.0, interp(HW, z) - r * 1.0 if z > SPLIT else 0), 0, z + (.012 if z == SPLIT else 0)))
+        it.rod('line_' + ('r' if sx > 0 else 'l'), 'dawnmetal', C['gold'], P, lambda i, t: [(a * (.0036 + .0084 * k), b * (.0055 + .0095 * k)) for k in [min(1, max(0, interp(HW, Z[5 + i]) - .02) / .04)] for a, b in ((1, 0), (0, 1), (-1, 0), (0, -1))], smooth=30)
     # A slimmer stem winds down the shaft below the hand and sinks back into it.
     P = []; q = [(-.080, .010, .0080), (-.118, .0190, .0125), (-.18, .0225, .0145), (-.25, .0225, .0150), (-.32, .0225, .0150), (-.39, .0225, .0150), (-.46, .0225, .0150), (-.53, .0225, .0145), (-.60, .0225, .0140), (-.67, .0215, .0130), (-.74, .0180, .0110), (-.79, .0100, .0080)]
     for z, r, _ in q: ox, oy = bend(z); a = .6 + (z + .085) * 11.5; P.append((ox + r * math.cos(a), oy + r * math.sin(a), z))

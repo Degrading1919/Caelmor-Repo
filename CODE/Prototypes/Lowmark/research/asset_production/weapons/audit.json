@@ -41,7 +41,7 @@
     "colour": "#d3b46c",
     "inlays": [
      "#8c7040",
-     "#efd896",
+     "#f3e2ae",
      "#fffaf0"
     ],
     "tris": 530
@@ -50,7 +50,7 @@
     "n": 1,
     "name": "guard_l",
     "material": "dawnmetal",
-    "colour": "#efd896",
+    "colour": "#f3e2ae",
     "inlays": [],
     "tris": 68
    },
@@ -58,7 +58,7 @@
     "n": 2,
     "name": "guard_r",
     "material": "dawnmetal",
-    "colour": "#efd896",
+    "colour": "#f3e2ae",
     "inlays": [],
     "tris": 68
    },
@@ -106,7 +106,7 @@
     "n": 8,
     "name": "swelling",
     "material": "dawnmetal",
-    "colour": "#efd896",
+    "colour": "#f3e2ae",
     "inlays": [],
     "tris": 76
    },
@@ -114,7 +114,7 @@
     "n": 9,
     "name": "pommel",
     "material": "dawnmetal",
-    "colour": "#efd896",
+    "colour": "#f3e2ae",
     "inlays": [],
     "tris": 62
    }
@@ -158,7 +158,7 @@
     "n": 1,
     "name": "inner_oval",
     "material": "dawnmetal",
-    "colour": "#efd896",
+    "colour": "#f3e2ae",
     "inlays": [
      "#fffaf0"
     ],
@@ -168,7 +168,7 @@
     "n": 2,
     "name": "leaf_low_r",
     "material": "dawnmetal",
-    "colour": "#efd896",
+    "colour": "#f3e2ae",
     "inlays": [],
     "tris": 60
    },
@@ -176,7 +176,7 @@
     "n": 3,
     "name": "leaf_side_r",
     "material": "dawnmetal",
-    "colour": "#efd896",
+    "colour": "#f3e2ae",
     "inlays": [],
     "tris": 50
    },
@@ -184,7 +184,7 @@
     "n": 4,
     "name": "leaf_crown_r",
     "material": "dawnmetal",
-    "colour": "#efd896",
+    "colour": "#f3e2ae",
     "inlays": [],
     "tris": 50
    },
@@ -192,7 +192,7 @@
     "n": 5,
     "name": "leaf_low_l",
     "material": "dawnmetal",
-    "colour": "#efd896",
+    "colour": "#f3e2ae",
     "inlays": [],
     "tris": 60
    },
@@ -200,7 +200,7 @@
     "n": 6,
     "name": "leaf_side_l",
     "material": "dawnmetal",
-    "colour": "#efd896",
+    "colour": "#f3e2ae",
     "inlays": [],
     "tris": 50
    },
@@ -208,7 +208,7 @@
     "n": 7,
     "name": "leaf_crown_l",
     "material": "dawnmetal",
-    "colour": "#efd896",
+    "colour": "#f3e2ae",
     "inlays": [],
     "tris": 50
    },
@@ -216,7 +216,7 @@
     "n": 8,
     "name": "leaf_crown",
     "material": "dawnmetal",
-    "colour": "#efd896",
+    "colour": "#f3e2ae",
     "inlays": [],
     "tris": 20
    },
@@ -481,7 +481,7 @@
     "n": 0,
     "name": "shaft",
     "material": "firstwood",
-    "colour": "#d9c49a",
+    "colour": "#b48c5a",
     "inlays": [],
     "tris": 188
    },
@@ -489,7 +489,7 @@
     "n": 1,
     "name": "stem_r",
     "material": "firstwood",
-    "colour": "#d9c49a",
+    "colour": "#b48c5a",
     "inlays": [],
     "tris": 206
    },
@@ -497,7 +497,7 @@
     "n": 2,
     "name": "stem_l",
     "material": "firstwood",
-    "colour": "#d9c49a",
+    "colour": "#b48c5a",
     "inlays": [],
     "tris": 206
    },
@@ -505,7 +505,7 @@
     "n": 3,
     "name": "line_r",
     "material": "dawnmetal",
-    "colour": "#efd896",
+    "colour": "#f3e2ae",
     "inlays": [],
     "tris": 76
    },
@@ -513,7 +513,7 @@
     "n": 4,
     "name": "line_l",
     "material": "dawnmetal",
-    "colour": "#efd896",
+    "colour": "#f3e2ae",
     "inlays": [],
     "tris": 76
    },
@@ -521,7 +521,7 @@
     "n": 5,
     "name": "vine",
     "material": "firstwood",
-    "colour": "#d9c49a",
+    "colour": "#b48c5a",
     "inlays": [],
     "tris": 116
    },

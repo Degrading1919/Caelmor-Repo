@@ -25,30 +25,30 @@ One mesh per item, `_PART` gives the part number of every vertex, vertex color i
 
 | No. | Part | Material | Color | Other colors | Triangles |
 |---|---|---|---|---|---|
-| 0 | blade | dawnmetal | #d3b46c | #8c7040 #efd896 #fffaf0 | 530 |
-| 1 | guard_l | dawnmetal | #efd896 |  | 68 |
-| 2 | guard_r | dawnmetal | #efd896 |  | 68 |
+| 0 | blade | dawnmetal | #d3b46c | #8c7040 #f3e2ae #fffaf0 | 530 |
+| 1 | guard_l | dawnmetal | #f3e2ae |  | 68 |
+| 2 | guard_r | dawnmetal | #f3e2ae |  | 68 |
 | 3 | socket | dawnmetal | #d3b46c |  | 60 |
 | 4 | inlay_f | ivory line | #fffaf0 |  | 8 |
 | 5 | inlay_b | ivory line | #fffaf0 |  | 8 |
 | 6 | grip_upper | bronze leather | #5f4229 |  | 48 |
 | 7 | grip_lower | bronze leather | #5f4229 |  | 32 |
-| 8 | swelling | dawnmetal | #efd896 |  | 76 |
-| 9 | pommel | dawnmetal | #efd896 |  | 62 |
+| 8 | swelling | dawnmetal | #f3e2ae |  | 76 |
+| 9 | pommel | dawnmetal | #f3e2ae |  | 62 |
 
 ### Dawnmetal Shield: 996 triangles, 0.54 x 0.27 x 0.93 m
 
 | No. | Part | Material | Color | Other colors | Triangles |
 |---|---|---|---|---|---|
 | 0 | shell | dawnmetal rim, bronze field | #d3b46c | #8c7040 | 288 |
-| 1 | inner_oval | dawnmetal | #efd896 | #fffaf0 | 252 |
-| 2 | leaf_low_r | dawnmetal | #efd896 |  | 60 |
-| 3 | leaf_side_r | dawnmetal | #efd896 |  | 50 |
-| 4 | leaf_crown_r | dawnmetal | #efd896 |  | 50 |
-| 5 | leaf_low_l | dawnmetal | #efd896 |  | 60 |
-| 6 | leaf_side_l | dawnmetal | #efd896 |  | 50 |
-| 7 | leaf_crown_l | dawnmetal | #efd896 |  | 50 |
-| 8 | leaf_crown | dawnmetal | #efd896 |  | 20 |
+| 1 | inner_oval | dawnmetal | #f3e2ae | #fffaf0 | 252 |
+| 2 | leaf_low_r | dawnmetal | #f3e2ae |  | 60 |
+| 3 | leaf_side_r | dawnmetal | #f3e2ae |  | 50 |
+| 4 | leaf_crown_r | dawnmetal | #f3e2ae |  | 50 |
+| 5 | leaf_low_l | dawnmetal | #f3e2ae |  | 60 |
+| 6 | leaf_side_l | dawnmetal | #f3e2ae |  | 50 |
+| 7 | leaf_crown_l | dawnmetal | #f3e2ae |  | 50 |
+| 8 | leaf_crown | dawnmetal | #f3e2ae |  | 20 |
 | 9 | handle | bronze leather | #5f4229 |  | 60 |
 | 10 | strap | bronze leather | #5f4229 |  | 56 |
 
@@ -83,12 +83,12 @@ One mesh per item, `_PART` gives the part number of every vertex, vertex color i
 
 | No. | Part | Material | Color | Other colors | Triangles |
 |---|---|---|---|---|---|
-| 0 | shaft | firstwood | #d9c49a |  | 188 |
-| 1 | stem_r | firstwood | #d9c49a |  | 206 |
-| 2 | stem_l | firstwood | #d9c49a |  | 206 |
-| 3 | line_r | dawnmetal | #efd896 |  | 76 |
-| 4 | line_l | dawnmetal | #efd896 |  | 76 |
-| 5 | vine | firstwood | #d9c49a |  | 116 |
+| 0 | shaft | firstwood | #b48c5a |  | 188 |
+| 1 | stem_r | firstwood | #b48c5a |  | 206 |
+| 2 | stem_l | firstwood | #b48c5a |  | 206 |
+| 3 | line_r | dawnmetal | #f3e2ae |  | 76 |
+| 4 | line_l | dawnmetal | #f3e2ae |  | 76 |
+| 5 | vine | firstwood | #b48c5a |  | 116 |
 | 6 | leaf_mid | leaf | #839a55 |  | 16 |
 | 7 | leaf_r | leaf | #839a55 |  | 16 |
 | 8 | leaf_l | leaf | #839a55 |  | 16 |
