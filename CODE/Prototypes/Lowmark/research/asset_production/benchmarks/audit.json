@@ -2184,7 +2184,7 @@
   "family": "steel",
   "tris": 7492,
   "budget": 9000,
-  "gpu_verts": 5487,
+  "gpu_verts": 5471,
   "zones": 3,
   "draw_calls": 1,
   "open_edges": 0,
@@ -2208,7 +2208,7 @@
   "set": "dawnmetal_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 365584
+  "glb_bytes": 364688
  },
  "dawnmetal_legs_male": {
   "id": "dawnmetal_legs_male",
@@ -2217,7 +2217,7 @@
   "family": "steel",
   "tris": 7492,
   "budget": 9000,
-  "gpu_verts": 5529,
+  "gpu_verts": 5513,
   "zones": 3,
   "draw_calls": 1,
   "open_edges": 0,
@@ -2241,7 +2241,7 @@
   "set": "dawnmetal_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 367948
+  "glb_bytes": 367052
  },
  "dawnmetal_torso_female": {
   "id": "dawnmetal_torso_female",

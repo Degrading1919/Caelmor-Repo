@@ -8,8 +8,9 @@ from hide import cord
 from hide import shoe
 from fur import local
 from plate import close_crown, Hull, Sweep, Limb, under, gore, plate, curve, line, soft, clamp, mix, seat
+from drape import raised
 from slab import slim, nape
-DAWN = ('#6d5530', '#a5874f', '#c9ad70', '#efdcaa'); RAY = ('#cbb98f', '#e6d9b4', '#f6eed5', '#fffbee'); IVORY = ('#8d8064', '#b9ab89', '#d6caab', '#efe6cd'); MAIL = ('#171412', '#27221e', '#39322c', '#574d44'); DARK = ('#0a0807', '#130f0d', '#1c1714', '#28211d'); GILT = ('#543d20', '#80622f', '#a07f47', '#c6a56a'); HIDE = ('#352816', '#554121', '#745b30', '#987b48'); SOLE = ('#4d3b22', '#775e36', '#96794a', '#b99c69')
+DAWN = ('#6d5530', '#a5874f', '#c9ad70', '#efdcaa'); RAY = ('#cbb98f', '#e6d9b4', '#f6eed5', '#fffbee'); UNDER = ('#2c2014', '#4a3822', '#665032', '#856b46'); IVORY = ('#8d8064', '#b9ab89', '#d6caab', '#efe6cd'); MAIL = ('#171412', '#27221e', '#39322c', '#574d44'); DARK = ('#0a0807', '#130f0d', '#1c1714', '#28211d'); GILT = ('#543d20', '#80622f', '#a07f47', '#c6a56a'); HIDE = ('#352816', '#554121', '#745b30', '#987b48'); SOLE = ('#4d3b22', '#775e36', '#96794a', '#b99c69')
 new = lambda b, n, slot: Worn(b, 'x', 'Dawnmetal ' + n, slot, 'steel', 9000, metal=DAWN); Z = lambda b, m, f: (m, f)[b.k]; CH, WB, HP, TH, KN, HD = {'Spine2': 1}, {'Spine1': 1}, {'Hips': 1}, {'LeftUpLeg': 1}, {'LeftLeg': 1}, {'Head': 1}
 SP = lambda n: tuple(i / n for i in range(1, n)); E = dict(rim='', bw=.0065, bd=.0030, th=.0045, smooth=66)      # no border anywhere: every edge only thins and catches the light
 
@@ -52,18 +53,18 @@ def ribs(it, b, bones, J, d, h0, h1, n, pad, ref, name, lift=.0042, under_='trou
 side_ = lambda a: (lambda u: (u, 0) if u <= 90 else (180 - u, 1))(abs((a + 180) % 360 - 180))
 def chest_hull(b):
     f = (1., .88)[b.k]; z0 = Z(b, 1.326, 1.298)
-    if b.k == 0: r = [(1.03, .136, .113, .111, 2.15), (1.08, .131, .113, .105, 2.1), (1.14, .139, .120, .117, 2.15), (1.22, .168, .146, .155, 2.3), (1.29, .188, .162, .184, 2.35), (1.35, .188, .140, .188, 2.35), (1.40, .178, .101, .179, 2.4), (1.435, .152, .076, .163, 2.3), (1.465, .117, .064, .142, 2.2), (1.49, .100, .062, .128, 2.1)]
-    else: r = [(1.075, .119, .101, .086, 2.1), (1.11, .113, .103, .080, 2.1), (1.16, .124, .115, .092, 2.15), (1.205, .143, .134, .117, 2.25), (1.25, .155, .143, .134, 2.3), (1.29, .159, .130, .139, 2.35), (1.335, .153, .092, .132, 2.4), (1.37, .131, .067, .121, 2.3), (1.40, .103, .064, .107, 2.2), (1.425, .088, .066, .098, 2.1)]
+    if b.k == 0: r = [(1.03, .136, .113, .111, 2.15), (1.08, .131, .113, .105, 2.1), (1.14, .139, .125, .117, 2.15), (1.22, .168, .144, .155, 2.35), (1.29, .188, .155, .184, 2.45), (1.35, .188, .152, .188, 2.45), (1.40, .178, .118, .179, 2.45), (1.435, .152, .076, .163, 2.3), (1.465, .117, .064, .142, 2.2), (1.49, .100, .062, .128, 2.1)]
+    else: r = [(1.075, .119, .101, .086, 2.1), (1.11, .113, .103, .080, 2.1), (1.16, .124, .115, .092, 2.15), (1.205, .143, .134, .117, 2.25), (1.25, .155, .141, .134, 2.35), (1.29, .159, .134, .139, 2.4), (1.335, .153, .100, .132, 2.4), (1.37, .131, .067, .121, 2.3), (1.40, .103, .064, .107, 2.2), (1.425, .088, .066, .098, 2.1)]
     H = Hull(r); H.fork = lambda u: z0 + Z(b, .098, .072) * clamp(u / 58, 0, 1.2) ** .46
-    hc = Z(b, 1.250, 1.212); pa = Z(b, .0085, .0060)
+    hc = Z(b, 1.250, 1.212); pa = Z(b, .0050, .0045)
     def pec(u, h): x = h - hc - .040 * f * (u / 62) ** 2; return pa * (2 * soft((x + .024) / .048) - 1) * soft((.105 - abs(x)) / .07) * (1 - soft((u - 58) / 22))      # a firm upper plane with a hollow beneath
     def keel(a, h):      # soft ridges under the line, so the light breaks along it; between the branches the metal lies a little lower
-        u, bk = side_(a); k = (.0150, -.0065)[bk]; below = soft((z0 + .02 - h) / .05); return k * math.exp(-(u / (14 if bk else 21)) ** 1.5) * below * soft((h - r[0][0]) / .06) + (0. if bk else .0065 * math.exp(-((h - H.fork(u)) / (.021 * f)) ** 2) * soft(u / 14) * (1 - soft((u - 50) / 16)) + pec(u, h))
+        u, bk = side_(a); k = (.0085, -.0065)[bk]; below = soft((z0 + .02 - h) / .05); return k * math.exp(-(u / (14 if bk else 21)) ** 1.5) * below * soft((h - r[0][0]) / .06) + (0. if bk else .0065 * math.exp(-((h - H.fork(u)) / (.021 * f)) ** 2) * soft(u / 14) * (1 - soft((u - 50) / 16)) + pec(u, h))
     H.keel = keel; return H
 
 def torso(b):
     """A full upper form that runs out in a long slim tongue lies over a second form that wraps the ribs from the spine."""
-    it = new(b, 'Unbroken Plate', 'torso'); shirt(it, ramp=IVORY, hem=.028, collar=.006); nape(it, b); H = chest_hull(b); f = (1., .88)[b.k]; top, hem, m0 = Z(b, 1.462, 1.396), Z(b, 1.040, 1.084), Z(b, 1.150, 1.170)
+    it = new(b, 'Unbroken Plate', 'torso'); shirt(it, ramp=UNDER, hem=.028, collar=.006); nape(it, b); H = chest_hull(b); f = (1., .88)[b.k]; top, hem, m0 = Z(b, 1.462, 1.396), Z(b, 1.040, 1.084), Z(b, 1.150, 1.170)
     SB = lambda v: (lambda w: {'Spine1': 1 - w, 'Spine2': w} if 0 < w < 1 else CH if w else WB)(soft((v.z - hem) / .27)); nk = lambda u: top - .046 * f * (1 - soft(u / .85))
     sd = curve((0, 81), (.14, 70), (.30, 67), (.44, 74), (.55, 81), (.63, 75), (.70, 58), (.77, 40), (.84, 26), (.92, 15), (1, 5)); rf = curve((0, 122), (.12, 126), (.30, 122), (.44, 110), (.55, 88), (.63, 60), (.70, 42), (.77, 26), (.84, 13), (.92, 6), (1, 3)); C = (.045, .10, .17, .25, .33, .41, .46, .5, .54, .59, .67, .75, .83, .90, .955)
     ob = lambda s, t: .0160 + .0035 * soft((t - .5) / .25) * soft((abs(2 * s - 1) - .3) / .6) - .003 * soft(t / .1 - 9.); zb = lambda s: hem + .010
@@ -71,21 +72,23 @@ def torso(b):
     plate(it, H, lambda t: -sd(t), lambda t: sd(t), lambda s: nk(abs(2 * s - 1)), zb, cols=C, rows=(.05, .11, .18, .25, .32, .39, .46, .53, .59, .65, .71, .77, .83, .88, .92, .955, .98), off=ob, bevel='tlr', edges='tlr', lip=.02, bind=SB, both=False, name='breast', **{**E, 'bw': .008, 'bd': .0035, 'th': .006})
     So = lambda a, h, o=0.: H(a, h, o + .0160); Sb = lambda a, h, o=0.: H(a, h, o + .0120); zf = H.fork(0)
     ray(it, So, [(0, hem + .016), (0, mix(hem, zf, .3)), (0, mix(hem, zf, .65)), (0, zf + .002)], SB, n=22, both=False, ends=(.55, 1.)); ray(it, So, [(0, zf + .002), (0, mix(zf, top, .4)), (0, nk(0) - .004)], SB, n=6, both=False, ends=(.8, .7)); ray(it, So, [(u, H.fork(u)) for u in (0, 1.2, 4, 9, 17, 27, 42, 60)], SB, n=22, ends=(1., .55))
-    ray(it, Sb, [(180, hem + .012), (180, mix(hem, zf, .3)), (180, mix(hem, zf, .65)), (180, zf + .002)], SB, n=22, both=False); ray(it, Sb, [(180 - u, H.fork(u)) for u in (0, 1.2, 4, 9, 17, 27, 36, 45)], SB, n=22, ends=(1., .55))
+    ray(it, Sb, [(180, hem + .012), (180, mix(hem, zf, .3)), (180, mix(hem, zf, .65)), (180, zf + .002)], SB, n=22, both=False); ray(it, Sb, [(180, zf), (180, mix(zf, top, .5)), (180, top - .016)], SB, n=7, both=False, ends=(1., .7))
+    lb = curve((0, Z(b, 1.352, 1.318)), (.10, Z(b, 1.322, 1.295)), (.28, Z(b, 1.290, 1.268)), (.50, Z(b, 1.240, 1.224)), (.72, Z(b, 1.180, 1.180)), (.88, Z(b, 1.130, 1.145)), (1, Z(b, 1.090, 1.118))); plate(it, H, lambda t: mix(115, 119, t), lambda t: mix(173.5, 176.5, t), top - .010, lb, cols=(.06, .14, .24, .35, .46, .57, .68, .78, .87, .94), rows=(.07, .16, .28, .42, .56, .70, .82, .91, .96), off=lambda s, t: .0195 + .0050 * math.sin(math.pi * clamp(t * .8 + .1)) * math.sin(math.pi * clamp(s * .9 + .05)) - .003 * soft((s - .85) / .15), bevel='tblr', edges='tblr', lip=.035, bind=SB, name='back_leaf', **{**E, 'bw': .008, 'bd': .0036, 'th': .006})
     W_ = lambda t: H.w(mix(top, hem, t)) * 1.0; Se = lambda a, h, o=0.: (lambda t: H(a, h, o + ob((a / sd(t) + 1) / 2, t)))(clamp((top - h) / (top - zb(0)))); ins = lambda t: math.degrees(.013 / max(.05, H.w(mix(top, hem, t)))); band(it, Se, [(max(2.5, sd(t) - ins(t)), mix(nk(1.), zb(0), t)) for t in (.05, .14, .23, .32, .41, .50, .58, .65, .72, .79, .86, .92, .965)], SB, n=34, hw=.0013, up=.0012)
     tz = mix(top, hem, .70); tongue(it, lambda a, h, o=0.: H(a, h, o + .0097), 104, tz + .006, 58, tz - .010, SB, dn=-1, w=.0072 * f)
     collar(it, b, H, f, top); shoulders(it, b, f)
+    J_, E_ = b.J['LeftArm'], b.E['LeftArm']; rw = raised(b, J_, (E_ - J_).normalized(), (E_ - J_).length, b.weights)
     it.clear(A.covers(b, 'torso'), only=('shirt',)); under(it, 'shirt', H, hem - .11, hem - .012, lambda a, z: False, share=Z(b, .70, .60), wide=2., bind=HP); under(it, 'shirt', H, hem - .012, hem + .035, lambda a, z: False, share=.79, wide=2.)
-    under(it, 'shirt', H, hem + .035, Z(b, 1.45, 1.385), lambda a, z: hem + .06 < z < Z(b, 1.42, 1.36) and (a < 22 or a > 138), bind=SB, share=.88); slim(it, b, 'shirt'); gore(it, b, H, SB, IVORY, m0 - .06, off=lambda s, t: -.022 + .017 * (1 - soft((s - .12) / .25)), keep_front=62, sink=.008)
+    under(it, 'shirt', H, hem + .035, Z(b, 1.45, 1.385), lambda a, z: hem + .06 < z < Z(b, 1.42, 1.36) and (a < 22 or a > 138), bind=SB, share=.88); slim(it, b, 'shirt'); gore(it, b, H, SB, UNDER, m0 - .06, off=lambda s, t: -.022 + .017 * (1 - soft((s - .12) / .25)), keep_front=62, sink=.008)
     for p in it.parts:      # behind, the cloth lies deeper, so it cannot break over the edge of the plate when an arm swings back
         if p['name'] != 'shirt': continue
         for i, v in enumerate(p['v']):
             if v.y < .02 or not m0 < v.z < Z(b, 1.465, 1.40): continue
-            q = H.q(v.z); e = (abs(v.x / H.w(v.z)) ** q + abs(v.y / H.b(v.z)) ** q) ** (1 / q); m = 1 - .28 * soft((v.y - .02) / .05)
+            p.setdefault('over', {})[i] = rw(v); q = H.q(v.z); e = (abs(v.x / H.w(v.z)) ** q + abs(v.y / H.b(v.z)) ** q) ** (1 / q); m = 1 - .28 * soft((v.y - .02) / .05)
             if m < e < 1.15: p['v'][i] = Vector((v.x * m / e, v.y * m / e, v.z))
             k_ = .85 * (1 - soft((e - 1.) / .35)) * soft((v.z - Z(b, 1.21, 1.18)) / .05) * soft((v.y - .01) / .04)      # and round the shoulder blade it moves mostly with the plate
             if k_ > .01:
-                o = {n: x * (1 - k_) for n, x in b.weights(v).items()}
+                o = {n: x * (1 - k_) for n, x in rw(v).items()}
                 for n, x in SB(v).items(): o[n] = o.get(n, 0) + x * k_
                 p.setdefault('over', {})[i] = o
     for p in it.parts:      # the shirt's hem below the waist band would stick out at the hips
@@ -93,12 +96,11 @@ def torso(b):
     return it
 
 def collar(it, b, H, f, top):
-    """One crisp curve that rises from inside the chest, higher behind and open at the throat, with an ivory lining just above the gold. The line runs up through it."""
+    """One crisp curve that rises from inside the chest, higher behind and open at the throat, with an ivory lining just above the gold."""
     r = [(1.38, .140, .084, .150, 2.05), (1.425, .124, .086, .146, 2.05), (1.470, .110, .090, .137, 2.05), (1.525, .108, .102, .133, 2.05)] if b.k == 0 else [(1.32, .124, .076, .122, 2.05), (1.365, .110, .079, .112, 2.05), (1.408, .099, .084, .106, 2.05), (1.460, .096, .094, .105, 2.05)]
     N = Hull(r); N.keel = lambda a, h: .0045 * math.exp(-(((a + 180) % 360 - 180) / 16) ** 2); t = Z(b, 1.494, 1.434); up = lambda s: t - .040 * f * (1 - soft(s / .55)) + .010 * f * soft((s - .55) / .4); lw = lambda s: Z(b, 1.385, 1.325)
     plate(it, N, 0, 180, up, lw, cols=SP(14), rows=(.3, .65), off=.002, bevel='t', edges='t', bind=CH, center=True, name='collar', lip=.03, **{**E, 'bw': .006, 'bd': .0028})
     plate(it, N, 0, 180, lambda s: up(s) + .0095 * f, lambda s: up(s) - .020, cols=SP(14), rows=(.35, .7), off=lambda s, t: -.0055 + .002 * (1 - t), bevel='t', edges='t', bind=CH, center=True, name='lining', role='wrap', ramp=IVORY, lip=.02, **{**E, 'th': .004, 'bw': .003, 'bd': .0015})
-    ray(it, lambda a, h, o=0.: N(a, h, o + .002), [(0, up(0) - .036), (0, up(0) - .018), (0, up(0) - .004)], CH, n=5, both=False, ends=(.8, .6))
 
 def shoulders(it, b, f):
     """One long leaf from the collar down the outside of the arm, with a slimmer one beneath it that shows as an even crescent."""
@@ -110,7 +112,7 @@ def shoulders(it, b, f):
     plate(it, G, lambda t: -ww(mix(.45, 1., t)) - 4, lambda t: ww(mix(.45, 1., t)) + 4, .44, lambda s: .475 + .475 * lf(s), cols=C, rows=(.2, .4, .6, .8), off=lambda s, t: -.0035 + .003 * t, bevel='blr', edges='blr', bind=LA, name='inner_leaf', lip=.02, inside=True, ramp=GILT, **E)
     so = lambda s, t: .0065 + .0085 * math.sin(math.pi * clamp(t * .85 + .08)); bt = lambda s: .425 + .475 * lf(s); plate(it, G, lambda t: -ww(t), lambda t: ww(t), lambda s: .050 * abs(2 * s - 1) ** 2, bt, cols=C, rows=R_, off=so, bevel='tblr', edges='tblr', bind=LA, name='leaf', lip=.025, inside=True, **{**E, 'bw': .008, 'bd': .0036})
     SG = lambda a, h, o=0.: G(a, h, o + so(.5, clamp(h / .9))); ray(it, SG, [(0, .30), (0, .48), (0, .68), (0, .875)], LA, n=12, ends=(.25, .9))
-    J2, e2 = h, e; A1 = (e2 - J2); ribs(it, b, ('LeftArm', 'LeftForeArm'), J2, A1, A1.length * .52, A1.length * 1.0, 4, .0095, (1, 0, .3), 'arm_cloth', .0036, 'shirt')
+    J2, e2 = h, e; A1 = (e2 - J2); ribs(it, b, ('LeftArm', 'LeftForeArm'), J2, A1, A1.length * .43, A1.length * 1.04, 5, .0095, (1, 0, .3), 'arm_cloth', .0036, 'shirt')
 
 def hands(b):
     it = new(b, 'Long Gauntlets', 'hands'); glove(it, b, HIDE); J, e = b.J['LeftForeArm'], b.E['LeftForeArm']; d = (e - J).normalized(); L = (e - J).length; B = {'LeftForeArm': 1}; f = (1., .9)[b.k]
@@ -119,7 +121,7 @@ def hands(b):
     plate(it, V, -180, 180, tp, bt, cols=SP(16), rows=(.12, .32, .55, .80), off=sh, bevel='tb', edges='tb', bind=B, name='shell', lip=.03, ramp=GILT, **E)
     wl = curve((0, 14), (.07, 42), (.18, 68), (.34, 86), (.55, 84), (.75, 68), (.90, 42), (1, 14)); h0, h1 = -.026 * f, L + .020 * f; lo_ = lambda s, t: .0065 + .0060 * math.sin(math.pi * clamp(t)) + .004 * soft((t - .85) / .15)
     plate(it, V, lambda t: -wl(t), wl, h0, h1, cols=(.07, .17, .28, .39, .5, .61, .72, .83, .93), rows=(.05, .12, .21, .32, .44, .57, .70, .81, .90, .96), off=lo_, bevel='tblr', edges='tblr', bind=B, name='leaf', lip=.02, inside=True, **{**E, 'bw': .007, 'bd': .0034})
-    S4 = lambda a, h, o=0.: V(a, h, o + lo_(.5, clamp((h - h0) / (h1 - h0)))); ray(it, S4, [(0, h0 + .010), (0, .03), (0, L * .5), (0, h1 - .008)], B, n=16, ends=(.5, .9))
+    S4 = lambda a, h, o=0.: V(a, h, o + lo_(.5, clamp((h - h0) / (h1 - h0)))); 
     p, x, n, u = hand_frame(b); hh, ht = b.J['LeftHand'], b.E['LeftHand']; hl = (ht - hh).length; hb = tuple(q for q in set(b.dom) if q.startswith('LeftHand') and 'Thumb' not in q); HB_ = {'LeftHand': 1}
     M = Limb(b, hb, hh, ht - hh, n, [(k * hl, .0085) for k in (.05, .3, .6, .85, 1.)], second=(0, 1, 0), half=.012); wk = curve((0, 34), (.3, 60), (.65, 74), (.9, 62), (1, 44))
     plate(it, M, lambda t: 22 - wk(t), lambda t: 22 + wk(t) * 1.05, -.06 * hl, lambda s: hl * (.92 - .10 * abs(2 * s - .95) ** 2), cols=(.13, .27, .42, .58, .73, .87), rows=(.15, .35, .55, .75, .9), off=lambda s, t: .0025 + .0025 * math.sin(math.pi * t), bevel='blr', edges='blr', bind=HB_, name='hand_plate', lip=.010, **{**E, 'bw': .005, 'th': .004})
@@ -137,7 +139,7 @@ def legs(b):
     """Two long leaves on each hip, a small one between them in front, and one tapering tail plate behind."""
     it = new(b, 'Leaf Leg Armor', 'legs'); trousers(it, low=-.004, ramp=IVORY); H = hip_hull(b); f = (1., .97)[b.k]; belt = Z(b, 1.066, 1.108); bb = belt - .034; q0 = Z(b, 0., .024); z = lambda m: m + q0
     BT = lambda v: (lambda w: {'Spine': w, 'Hips': 1 - w} if 0 < w < 1 else {'Spine': 1} if w else HP)(1 - soft((v.y + .03) / .12)); fw = lambda v: soft((-v.y - .01) / .07); mid = lambda k_: lambda v: (lambda w, x: {'LeftUpLeg': w * x, 'RightUpLeg': w * (1 - x), 'Hips': 1 - w} if w > 0 else HP)(mix(k_, 1., fw(v)) * soft((bb - mix(.02, -.01, fw(v)) - v.z) / mix(.22, .14, fw(v))), clamp(.5 + v.x / mix(.16, .12, fw(v)))); B = mid(.86)
-    plate(it, H, 0, 180, belt, bb, cols=SP(12), rows=(.5,), off=.0085, bevel='tb', edges='tb', bind=BT, center=True, role='wrap', ramp=IVORY, name='waist_band', **{**E, 'th': .005, 'bw': .004})
+    plate(it, H, 0, 180, lambda s: belt - .014 * (1 - soft(s / .45)) - .012 * soft((s - .6) / .4), bb, cols=SP(12), rows=(.5,), off=.0120, bevel='tb', edges='tb', bind=BT, center=True, ramp=GILT, name='waist_band', **{**E, 'th': .005, 'bw': .004})
     sink = lambda t, d=.024, e=.40: -d * (1 - soft(t / e))
     BO = lambda v: (lambda w, x: {'LeftUpLeg': w * x, 'RightUpLeg': w * (1 - x), 'Hips': 1 - w} if w > 0 else HP)(.97 * soft((bb + .01 - v.z) / .13), clamp(.5 + v.x / .23))
     plate(it, H, -30, 30, bb - .01, lambda s: z(.805), cols=SP(9), rows=SP(7), off=lambda s, t: -.028 + .004 * t, rim='', bevel='b', edges='b', bind=BO, both=False, role='wrap', ramp=IVORY, name='cloth', lip=.012, smooth=66)
@@ -151,7 +153,7 @@ def legs(b):
     plate(it, H, -3, 128, tz, inn, cols=hc[::2] , rows=hr[::2], off=lambda s, t: .0045 + sink(t, .011, .22) + .004 * t, bevel='bl', edges='bl', bind=BL, name='inner_leaf', lip=.03, ramp=GILT, **E)
     leaf = curve((0, z(.952)), (.08, z(.890)), (.18, z(.800)), (.30, z(.700)), (.42, z(.622)), (.53, z(.585)), (.63, z(.598)), (.76, z(.665)), (.88, z(.752)), (1, z(.830))); ho = lambda s, t: .0115 + sink(t, .001, .22) + .014 * t * math.sin(math.pi * clamp(s * 1.05))
     plate(it, H, 9, 162, tz, leaf, cols=hc, rows=hr, off=ho, bevel='tbl', edges='tbl', bind=BL, name='hip_leaf', lip=.03, **{**E, 'bw': .008, 'bd': .0036})
-    Sh = lambda a, h, o=0.: (lambda s: H(a, h, o + ho(s, clamp((tz - h) / (tz - leaf(s))))))(clamp((a - 9) / 153)); band(it, Sh, [(mix(9, 162, s) + 3.2 * (1 - soft(s / .3)), leaf(s) + .0135) for s in (.02, .08, .14, .20, .27, .34, .41, .48, .54, .60)], BL, n=26, hw=.0013, up=.0012); ray(it, Sh, [(mix(9, 162, .535), leaf(.535) + .012), (mix(9, 162, .52), z(.68)), (mix(9, 162, .50), z(.78)), (mix(9, 162, .47), z(.90)), (mix(9, 162, .46), tz - .006)], BL, n=16, ends=(1., .5)); tongue(it, Sh, 106, z(.905), 146, z(.888), BL, dn=-1, w=.0072 * f)
+    Sh = lambda a, h, o=0.: (lambda s: H(a, h, o + ho(s, clamp((tz - h) / (tz - leaf(s))))))(clamp((a - 9) / 153)); band(it, Sh, [(mix(9, 162, s) + 3.2 * (1 - soft(s / .3)), leaf(s) + .0135) for s in (.02, .08, .14, .20, .27, .34, .41, .48, .54, .60)], BL, n=26, hw=.0013, up=.0012); ray(it, Sh, [(mix(9, 162, .535), leaf(.535) + .012), (mix(9, 162, .52), z(.68)), (mix(9, 162, .50), z(.78)), (mix(9, 162, .47), z(.90)), (mix(9, 162, .46), tz - .006)], BL, n=16, ends=(1., .5)); tongue(it, Sh, 106, z(.905), 146, z(.888), BL, dn=-1, w=.0120 * f)
     # behind, one long plate over both, hollowed along the middle
     tw = curve((0, 34), (.12, 42), (.30, 47), (.50, 43), (.70, 33), (.86, 20), (.95, 11), (1, 4)); zt = z(.545); to = lambda s, t: .0195 + sink(t, .002, .20) + .017 * t - .0065 * math.exp(-((s - .5) / .17) ** 2) * soft(t / .12)
     plate(it, H, lambda t: 180 - tw(t), lambda t: 180 + tw(t), tz, zt, cols=(.07, .16, .26, .36, .44, .5, .56, .64, .74, .84, .93), rows=(.07, .15, .24, .33, .42, .51, .60, .68, .76, .83, .89, .94, .975), off=to, bevel='tblr', edges='tblr', bind=B, both=False, name='tail', lip=.03, inside=True, **{**E, 'bw': .008, 'bd': .0036})
@@ -159,7 +161,7 @@ def legs(b):
     # in front a small leaf carries the tongue of the chest and its line on below the waist band
     BC = lambda v: (lambda w: {'LeftUpLeg': w, 'RightUpLeg': w, 'Hips': 1 - 2 * w} if w else HP)(.17 * soft((bb - v.z) / .10))
     ow = curve((0, 15), (.25, 17.5), (.55, 14.5), (.8, 8.5), (1, 2.)); so = lambda s, t: .0185 + sink(t, .006, .20) + .004 * t; plate(it, H, lambda t: -ow(t), ow, tz, z(.922), cols=(.1, .24, .38, .5, .62, .76, .9), rows=(.15, .3, .45, .6, .75, .88, .95), off=so, bevel='tblr', edges='tblr', bind=BC, both=False, name='center_leaf', lip=.02, inside=True, **E)
-    ray(it, lambda a, h, o=0.: H(a, h, o + so(.5, clamp((tz - h) / (tz - z(.922))))), [(0, bb - .004), (0, z(.99)), (0, z(.96)), (0, z(.930))], BC, n=10, both=False, ends=(1., .5))
+    pass
     BF = lambda v: BL(v) if v.y < 0 else B(v) if v.z < Z(b, .89, .93) else HP      # in front the trousers move with the plates over them
     knees(it, b, f)
     for p in it.parts:
@@ -173,7 +175,7 @@ def knees(it, b, f):
     ct = lambda s: cz + .016 * abs(2 * s - 1) ** 2 - .012 * math.exp(-((s - .5) / .2) ** 2); plate(it, G, 82, 278, ct, bt - .006, cols=(.08, .18, .30, .42, .5, .58, .70, .82, .92), rows=(.12, .28, .45, .62, .78, .90), off=lambda s, t: .0005 + .004 * (1 - soft(t / .2)) + .004 * soft((t - .86) / .14), bevel='tb', edges='tb', bind=KN, name='calf', lip=.03, **E)
     kt = hz(Z(b, .542, .555)); wl = curve((0, 9), (.05, 27), (.11, 42), (.20, 58), (.30, 74), (.42, 92), (.60, 98), (1, 100)); bot = lambda s: bt - .016 + .046 * f * max(0., 1 - abs(2 * s - 1) * 1.35) ** 1.25; go = lambda s, t: .0055 + .0035 * math.sin(math.pi * clamp(t * 1.6)) + (.003 + .017 * max(0., 1 - abs(2 * s - 1) * 1.35)) * soft((t - .80) / .2)
     plate(it, G, lambda t: -wl(t), wl, kt, bot, cols=(.06, .14, .23, .32, .41, .5, .59, .68, .77, .86, .94), rows=(.035, .08, .13, .19, .26, .34, .44, .56, .69, .82, .92), off=go, bevel='tblr', edges='tblr', bind=KN, name='greave', lip=.02, inside=True, **{**E, 'bw': .0075, 'bd': .0034})
-    S4 = lambda a, h, o=0.: G(a, h, o + go(.5, clamp((h - kt) / (bot(.5) - kt)))); ray(it, S4, [(0, bot(.5) - .003), (0, mix(kt, bt, .75)), (0, mix(kt, bt, .5)), (0, mix(kt, bt, .25)), (0, kt + .010)], KN, n=24, ends=(1., .55))
+    S4 = lambda a, h, o=0.: G(a, h, o + go(.5, clamp((h - kt) / (bot(.5) - kt)))); 
     tl = mix(kt, bt, .42); tongue(it, lambda a, h, o=0.: G(a, h, o + .0012), 142, tl - .006, 92, tl + .008, KN, w=.0068 * f)
     T_ = Limb; U = (J - hip); ribs(it, b, ('LeftUpLeg', 'LeftLeg'), hip, U, U.length * .50, U.length * 1.10, 6, .0085, FR, 'leg_cloth', .0030, top_=.2)
 
@@ -185,8 +187,8 @@ def feet(b):
     x0, x1 = d0 + .075 * f, d1 - .004; fo = lambda s, t: .0035 * soft((t - .82) / .16) + .0035 * soft((1 - t) / .25) + .0035 * soft((.55 - t) / .2)
     def fb(v): w = soft((Vector((abs(v.x), v.y, v.z)).dot(D) - toe + .030) / .050); n = 'Left' if v.x > 0 else 'Right'; return {k: x for k, x in ((n + 'ToeBase', w), (n + 'Foot', 1 - w)) if x > 0}
     # one long leaf from the ankle to the toe, with a visible edge over the bronze shoe
-    fw_ = curve((0, 34), (.12, 58), (.35, 78), (.6, 80), (.80, 70), (.92, 48), (1, 14)); plate(it, arch, lambda t: -fw_(t), fw_, x0, x1, cols=(.08, .18, .28, .39, .5, .61, .72, .82, .92), rows=(.07, .16, .28, .42, .55, .67, .78, .87, .94), off=fo, bevel='tblr', edges='tblr', bind=fb, name='foot_plate', lip=.012, **{**E, 'smooth': 75, 'bw': .006, 'bd': .003})
-    ray(it, lambda a, d, o=0.: arch(a, d, o + fo(.5, clamp((d - x0) / (x1 - x0)))), [(0, x0 + .012), (0, mix(x0, x1, .3)), (0, mix(x0, x1, .55)), (0, mix(x0, x1, .92))], fb, n=10, dn=1, ends=(1., .6))
+    fw_ = curve((0, 34), (.12, 58), (.35, 78), (.6, 80), (.80, 70), (.92, 52), (1, 34)); plate(it, arch, lambda t: -fw_(t), fw_, x0, x1, cols=(.08, .18, .28, .39, .5, .61, .72, .82, .92), rows=(.07, .16, .28, .42, .55, .67, .78, .87, .94), off=fo, bevel='tblr', edges='tblr', bind=fb, name='foot_plate', lip=.012, **{**E, 'smooth': 75, 'bw': .006, 'bd': .003})
+    pass
     for p in it.parts:
         if p['name'] in ('toe', 'vamp'): p['bind'] = fb; p.pop('over', None)      # the shoe bends exactly as the plate on it
         if p['name'] in ('toe', 'vamp'): p['v'] = [(lambda q: Vector((math.copysign(q.x, v.x), q.y, v.z)))(nar(Vector((abs(v.x), v.y, v.z)))) for v in p['v']]
@@ -200,23 +202,26 @@ def feet(b):
 
 def head(b):
     """An egg that narrows toward the top. The shell runs down over the nape in one long leaf, a slimmer leaf shows beneath it, and a brow leaf comes to a soft point between the eyes."""
-    TL = .024; it = new(b, 'Dawn Helm', 'head'); M = Head(b, .011); f = (1., .95)[b.k]; eye, chin, ap = Z(b, 1.592, 1.552), Z(b, 1.488, 1.438), Z(b, 1.738, 1.696); rx, rf, cy = M.rx * 1.01, M.ry * 1.01, M.cy; fr = lambda x, y, h: Vector((x, cy - y, h)); z0 = eye + .022; tip = Z(b, 1.530, 1.474)
+    TL = .024; it = new(b, 'Dawn Helm', 'head'); M = Head(b, .011); f = (1., .95)[b.k]; eye, chin, ap = Z(b, 1.592, 1.552), Z(b, 1.488, 1.438), Z(b, 1.738, 1.696); rx, rf, cy = M.rx * 1.01, M.ry * 1.01, M.cy; fr = lambda x, y, h: Vector((x, cy - y, h)); z0 = eye + .022; tip = Z(b, 1.508, 1.454)
     dome = [(z0 + (ap - z0) * u, q * (.985 - .13 * u), q * 1.04, q * 1.09, 2.1 - .1 * u) for u in (0., .25, .47, .66, .82, .93, .985) for q in [(1 - u ** 2.0) ** .52]]
     H = Hull([(z, w * rx, a * rf, c * rf, k) for z, w, a, c, k in sorted([(chin - .03, .50, .84, .90, 2.0), (chin + .035, .76, .99, .95, 2.05), (eye - .02, .95, 1.06, 1.06, 2.1), (ap, .001, .001, .001, 2.)] + dome)], fr); cg = lambda a: (lambda u: min(u, 180 - u))(abs((a + 180) % 360 - 180)); bk = lambda a: 180 - abs((a + 180) % 360 - 180)
     tl = curve((tip - .02, 1.1), (tip, 1.), (tip + .030, .62), (tip + .070, .22), (tip + .110, .0)); wd = lambda h: 52
     KL = lambda k_: lambda a, h: .0050 * math.exp(-(cg(a) / 13) ** 2) * soft((h - eye + .02) / .05) * soft((ap - h) / .02) + (.013 * math.exp(-(a / 26) ** 2) * soft((eye + .03 - h) / .05) if abs((a + 180) % 360 - 180) < 90 else 0.) + k_ * TL * tl(h) * math.exp(-(bk(a) / wd(h)) ** 2)
-    H.keel = KL(1.); H0 = copy.copy(H); H0.keel = KL(0.)
-    br = lambda s: eye + .017 - .024 * f * (1 - soft(s / .30)); edge = curve((.46, eye + .017), (.52, eye - .004), (.60, eye - .024), (.72, eye - .036), (.84, mix(eye - .036, tip, .40)), (.93, mix(eye - .036, tip, .78)), (1., tip))
-    lo = lambda s: br(s) if s < .46 else edge(s); so = lambda s, t: .004 + .004 * soft((t - .55) / .4) + .003 * soft((s - .45) / .4) * soft((t - .55) / .45) ** 1.5
-    plate(it, H, 0, 180, eye + .085, lo, cols=(.04, .09, .14, .20, .27, .34, .42, .48, .54, .60, .67, .75, .82, .88, .93, .97), rows=(.25, .45, .62, .76, .88), off=lambda s, t: so(s, mix(.5, 1., t)), ramp=GILT, bevel='b', edges='b', bind=HD, center=True, name='skull', lip=.014, **{**E, 'th': .006, 'bw': .007})
+    K1 = KL(1.); H.keel = lambda a, h: K1(a, h) + .050 * f * math.exp(-(bk(a) / 17) ** 2) * soft((h - eye + .075) / .125) * (1 - .5 * soft((h - eye - .055) / .06)); H0 = copy.copy(H); H0.keel = KL(0.)      # behind, the bronze shell sweeps out to carry the tip of the crown leaf
+    br = lambda s: eye + .017 - .024 * f * (1 - soft(s / .30)); edge = curve((.36, br(.36)), (.42, eye + .006), (.48, eye - .014), (.55, eye - .036), (.63, eye - .054), (.72, eye - .064), (.84, mix(eye - .064, tip, .35)), (.93, mix(eye - .064, tip, .75)), (1., tip))
+    lo = lambda s: br(s) if s < .36 else edge(s); so = lambda s, t: .004 + .004 * soft((t - .55) / .4) + .003 * soft((s - .45) / .4) * soft((t - .55) / .45) ** 1.5
+    plate(it, H, 0, 180, lambda s: eye + .085 + .028 * soft((s - .72) / .2), lo, cols=(.04, .09, .14, .20, .27, .34, .42, .48, .54, .60, .67, .75, .82, .88, .93, .97), rows=(.25, .45, .62, .76, .88), off=lambda s, t: so(s, mix(.5, 1., t)), ramp=GILT, bevel='b', edges='b', bind=HD, center=True, name='skull', lip=.014, **{**E, 'th': .006, 'bw': .007})
     il = lambda s: edge(mix(.52, 1., s)) - .015 * f * math.sin(math.pi * clamp(s * 1.02)) ** .7 + .004 * soft((s - .9) / .1); plate(it, H, 93.6, 180, lambda s: il(s) + .045, il, cols=(.10, .22, .35, .48, .61, .74, .87, .95), rows=(.4, .75), off=lambda s, t: -.0035 + .003 * t - .006 * (1 - soft(s / .2)), bevel='b', edges='b', bind=HD, center=True, name='nape_leaf', lip=.012, ramp=GILT, **E)
     # the crown: one long leaf from a soft point between the eyes back over the ear to the nape, a clear step above the bronze shell
-    ce = curve((0, eye - .008 * f), (.035, eye + .008), (.09, eye + .030), (.18, eye + .046), (.32, eye + .050), (.46, eye + .042), (.60, eye + .022), (.74, eye - .006), (.87, mix(eye - .006, tip, .52)), (.95, mix(eye - .006, tip, .84)), (1, tip + .010)); lo2 = lambda s, t: .0125 - .0055 * soft((t - .80) / .20) * (1 - soft(s / .09)) + .002 * soft((s - .6) / .4)
-    plate(it, H, 0, 180, ap, ce, cols=(.018, .04, .07, .11, .16, .22, .29, .36, .44, .52, .60, .68, .76, .83, .89, .94, .975), rows=(.06, .13, .22, .32, .43, .54, .66, .78, .89, .95), off=lo2, bevel='b', edges='b', bind=HD, center=True, name='crown', lip=.014, **{**E, 'th': .007, 'bw': .007, 'bd': .0036})
-    close_crown(it, 'crown', Vector((0, cy, ap + .0015)), .016, dz=.02); dk = lambda a, h, o=0.: H(a, h, o - .006); plate(it, dk, 0, 112, eye + .032, lambda s: chin + .006 + .066 * f * soft((s - .05) / .9) ** 1.1, cols=(.1, .25, .45, .72, .89), rows=(.2, .45, .75), off=0., rim='', edges='', bind=HD, center=True, name='slit', role='dark', ramp=DARK, smooth=60)
-    ct = lambda s: br(.56 * s) - .0115 * f - .0125 * f * math.sin(math.pi * clamp(s / .80)) ** 1.3; cb = lambda s: chin - .012 * f + .066 * f * soft((s - .05) / .9) ** 1.1
-    plate(it, H, lambda t: mix(4.2, 2.4, t), 108, ct, cb, cols=(.07, .16, .27, .40, .54, .70, .86), rows=(.2, .45, .72), off=lambda s, t: .0020 + .002 * t - .009 * soft((s - .74) / .20), bevel='tbl', edges='tblr', bind=HD, name='cheek', lip=.012, **{**E, 'th': .006})
-    cf = lambda a, h, o=0.: H(a, h, o + lo2(0., clamp((ap - h) / (ap - ce(0.))))); cb_ = lambda a, h, o=0.: H(a, h, o + lo2(1., .5)); zb = ce(1.); ray(it, cf, [(0, ce(0.) + .006), (0, eye + .045), (0, mix(eye, ap, .62)), (0, mix(eye, ap, .86)), (0, ap - .004)], HD, n=18, both=False, ends=(.6, 1.)); ray(it, cb_, [(180, ap - .004), (180, mix(zb, ap, .86)), (180, mix(zb, ap, .60)), (180, mix(zb, ap, .30)), (180, mix(zb, ap, .12)), (180, zb + .004)], HD, n=22, both=False)
+    ze = eye + .050
+    def HC(a, h, o=0.):      # the skull's surface with a low keel, drawn out behind into a free tip that keeps the height of the crown
+        w = math.exp(-(bk(a) / 17) ** 2) * clamp((ap - h) / (ap - ze), 0, 1.15) ** 1.25; p = H0(a, h, o + .017 * f * math.exp(-(cg(a) / 8) ** 2) * soft((h - eye - .03) / .05)); return Vector((p.x * (1 - .45 * w), p.y + .070 * f * w, p.z + f * (.100 * w - .046 * w * w)))
+    ce = curve((0, eye - .008 * f), (.035, eye + .008), (.09, eye + .030), (.18, eye + .046), (.32, eye + .050), (.46, eye + .046), (.60, eye + .036), (.74, eye + .032), (.87, eye + .040), (.95, eye + .048), (1, ze)); lo2 = lambda s, t: .0125 - .0055 * soft((t - .80) / .20) * (1 - soft(s / .09)) + .007 * math.exp(-((s - .5) / .17) ** 2) * t ** 2
+    plate(it, HC, 0, 180, ap, ce, cols=(.018, .04, .07, .11, .16, .22, .29, .36, .44, .52, .60, .68, .76, .83, .89, .94, .975), rows=(.06, .13, .22, .32, .43, .54, .66, .78, .89, .95), off=lo2, bevel='b', edges='b', bind=HD, center=True, name='crown', lip=.030, inside=True, **{**E, 'th': .007, 'bw': .007, 'bd': .0036})
+    close_crown(it, 'crown', Vector((0, cy, ap + .0015)), .016, dz=.02); dk = lambda a, h, o=0.: H(a, h, o - .006); plate(it, dk, 0, 150, eye + .032, lambda s: chin + .006 + .060 * f * soft((s * 150 - 6) / 95) ** 1.1, cols=(.1, .25, .45, .72, .89), rows=(.2, .45, .75), off=0., rim='', edges='', bind=HD, center=True, name='slit', role='dark', ramp=DARK, smooth=60)
+    ct = lambda s: br(.56 * s) - .0115 * f - .0125 * f * math.sin(math.pi * clamp(s / .80)) ** 1.3; cb = lambda s: chin - .012 * f + .060 * f * soft((s - .05) / .9) ** 1.1
+    plate(it, H, lambda t: mix(4.2, 2.4, t), 108, ct, cb, cols=(.07, .16, .27, .40, .54, .70, .86), rows=(.2, .45, .72), off=lambda s, t: .0020 + .002 * t - .009 * soft((s - .62) / .20), bevel='tbl', edges='tblr', bind=HD, name='cheek', lip=.012, **{**E, 'th': .006})
+    cf = lambda a, h, o=0.: HC(a, h, o + lo2(0., clamp((ap - h) / (ap - ce(0.))))); cb_ = lambda a, h, o=0.: HC(a, h, o + lo2(1., .5)); zb = ce(1.); ray(it, cf, [(0, ce(0.) + .006), (0, eye + .045), (0, mix(eye, ap, .62)), (0, mix(eye, ap, .86)), (0, ap - .004)], HD, n=18, both=False, ends=(.6, 1.)); ray(it, cb_, [(180, ap - .004), (180, mix(zb, ap, .86)), (180, mix(zb, ap, .60)), (180, mix(zb, ap, .30)), (180, mix(zb, ap, .12)), (180, zb + .004)], HD, n=22, both=False)
     cord(it, [cf(0, ap - d, -.0012) for d in (.034, .025, .017, .011, .0065, .003, .001)] + [Vector((0, cy, ap + .0030))] + [cb_(180, ap - d, -.0012) for d in (.001, .003, .0065, .011, .017, .025, .034)], .0042, RAY, HD, 'ray', n=7, up=lambda p: (1, 0, 0))      # closes the crown
     aventail(it, b, H0, chin, f); return it
 

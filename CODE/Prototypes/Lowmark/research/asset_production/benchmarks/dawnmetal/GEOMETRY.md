@@ -10,27 +10,30 @@ Long nested leaves, each drawn in one stroke and passing over a slimmer, deeper 
 ## Counts, male / female
 | Piece | Triangles |
 |---|---|
-| head | 3,088 / 3,088 |
-| torso | 7,154 / 7,144 |
-| hands | 3,024 / 3,022 |
-| legs | 7,840 / 7,840 |
-| feet | 2,170 / 2,170 |
-| **Set** | 23,276 / 23,264 |
+| head | 3,810 / 3,810 |
+| torso | 8,010 / 8,012 |
+| hands | 2,832 / 2,830 |
+| legs | 7,492 / 7,492 |
+| feet | 2,050 / 2,050 |
+| **Set** | 24,194 / 24,194 |
 
 ## Choices
-- Helmet: three points were tried (none, 3 cm, 5 cm out at mid-skull). All pointed ones looked like a cycling helmet, so the shell now runs down over the nape and its tip ends above the collar. The crown is one long gold leaf from a soft point between the eyes back over the ear, a clear step above a deeper bronze shell.
-- Chest: a firm upper plane with a hollow beneath, running out in a long tongue. The ribs pass under it from the spine.
-- The pale line also runs up through the throat, so it leads into the face.
+- Helmet: the crown is one long gold leaf that leaves the skull behind and ends in a slim free tip, level with the crown and about 5 cm behind the shell. The bronze shell beneath sweeps out to carry it and covers the neck. A low keel runs along the middle. A flat, wide tip was tried and looked like a cap worn backwards.
+- Chest: fullest high up and evenly rounded, running out in a long tongue. The ribs pass under it from the spine.
+- Upper back: two long leaves carry the shoulders into the spine.
+- The pale line stays on helmet, chest and spine, and once on each shoulder leaf, hip leaf and the tail. It was taken off hands, shins and boots, so it leads.
+- The waistband is bronze and dips in front and behind.
+- The shirt under the armholes is dark bronze, not ivory. In casting its edge no longer shows as torn pale cloth. Quilted ivory begins lower on the arm.
 - Three pairs of tongues instead of four, at the ribs, between hip leaf and tail, and at the calves. At the shoulder two different bones meet, so a fastening there would tear.
 - The shin rises 4 cm over the knee and ends in a leaf over the instep.
 - Boots: one long leaf with a visible edge over a bronze shoe with a slimmer toe.
 - Part numbers are new throughout.
 
 ## Movement test
-`lab_suite.mjs test`, 45 movements and poses on each body, 90 results. Skin in 6 results, 1 point each.
-Looked at on both bodies: standing, walk, run, casting at 1.2, 2.4, 2.8 and 3.4 s, chopping, bow, being hit.
+`lab_suite.mjs test`, 45 movements and poses on each body, 90 results. Skin in 6 results, 1 point each at the head.
+Afterwards only the ivory tongue between hip leaf and tail was made wider.
+Looked at on both bodies: standing, walk, run, casting at 2.4, 2.8, 2.9 and 3.4 s, chopping, bow, being hit.
 
 ## Known polish, only seen close up
-- Walk from behind: the edge of the back plate at the right armhole is slightly uneven where the sleeve presses against it.
 - Casting at 3.4 s: a faint patch of cloth on the front hip leaf.
 - Colors are placeholders.
