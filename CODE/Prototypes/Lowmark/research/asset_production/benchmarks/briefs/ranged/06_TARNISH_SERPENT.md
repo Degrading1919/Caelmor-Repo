@@ -20,7 +20,7 @@
 | Forearms, shins | Two wide scales running down, one over the other. A scale plate also at the calf, where only brown leather shows now |
 | Hood | Keep the shape. One clean fold line along the crown, replacing the cord |
 
-**Not Stillwater:** its scales are curved teardrops in a mantle. These are square-ended, keeled and stacked in level rows.
+**Not Stillwater:** its scales are curved teardrops in a mantle. These are broad, keeled and stacked in level rows, with a **shallow point** at the lower edge, as on the sheet. The sheet shows it most clearly on the chest, upper back and front bands; its belly bands run nearly straight.
 
 ## Watch
 Scales in one row share the body's weights, as on Stillwater. Rows over the belly must slide, not split, in a bow or crouch.
@@ -41,7 +41,7 @@ Sheet: `Ranged/06 Tarnish serpent.png`. Shared rules: `../10_FAMILY_RULES.md`. R
 1. **Horizontal bands.** Stacked belly plates run across the chest, stomach and front of the skirt.
 2. **A wide belt,** the widest of the ranged sets.
 3. **Broad, low, heavy.** Shoulders and skirt are nearly the same width.
-4. **Blunt square ends** on each plate.
+4. **Broad ends with a shallow point** on each plate (corrected to the sheet, 29 December 2026).
 
 ## Build
 | Piece | Shapes |
@@ -58,7 +58,7 @@ Sheet: `Ranged/06 Tarnish serpent.png`. Shared rules: `../10_FAMILY_RULES.md`. R
 | Boots | Broad slanted plate at the top, 0.45 to 0.34 / 0.46 to 0.35, plain shin, one strap, stepped ankle plate |
 
 ## Rulings
-- **Chest and front bands** dip to points on the sheet, as on Steel. Belly plates of a snake run nearly straight: flatten them, with rounded lower corners and at most a 1 cm dip.
+- **Chest and front bands** dip to shallow points on the sheet. Keep them (corrected 29 December 2026; this line used to say to flatten them). The keel, broad scales and level rows keep the set apart from Steel.
 - **Plate faces** bulge softly like horn. They are not flat metal.
 - **Skirt back** is bare on the sheet. Add one wide belly band under the belt so the idea also reads from behind.
 - **Red edges** are paint in the overlaps, not a red rim everywhere.
