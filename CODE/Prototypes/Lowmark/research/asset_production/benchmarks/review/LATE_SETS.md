@@ -204,3 +204,25 @@ Untextured, each item scaled to the same length. Rows: Stillsilver, Skirl, Hollo
 
 The answer is one signature shape per material, carried by every item, and better joins. More size, trim or glow would miss the point. Larger heads are justified only where a head is now smaller than in the other metals.
 The late weapons get the same side-by-side test as the armor, and also a check in the hand at 7.5 m.
+
+## Dawnmetal, second look (da45492f, both bodies)
+
+![Dawnmetal beside the resonant sets, and in casting](dawnmetal_2.jpg)
+
+Stillsilver, Skirl, Hollowglass, Dawnmetal, in placeholder color. Right: helmet from the side, casting from behind at game distance and near the closest zoom.
+
+**Verdict: much better, not yet passed.** The nested hip leaves, the tail, the shoulder leaves, the ivory cloth and the pale spine are its own idea and hold at game distance. It no longer looks like gold Steel. The crown leaf over a bronze shell is better than the version before it (7ab8a5c0).
+**Side by side: third of four from the front, behind Skirl and Hollowglass and about level with Stillsilver; third from behind.** A mythic set should win or tie for first.
+
+Must fix, all visible at the game camera or the closest zoom:
+1. **Helmet.** In black it is a plain dome from the front and behind, and a bicycle helmet from the side: round crown, straight lower edge, bare neck behind the jaw. The crown leaf is a color change, not an outline. Let the leaf leave the skull: a low keel that rises and ends in a free tip behind, or cheek leaves that sweep back past the jaw. The neck needs cover. This is also the missing focal point.
+2. **Chest from the side.** On the man it comes to a point like a bust. Move the fullest part up and spread it, as on Stillsilver.
+3. **Shoulder in casting, from behind (2.4 to 3 s).** Torn-looking cloth and ragged leaf ends show in the open armhole, pale against dark bronze, and still show at 7.5 m. The movement table counts bare skin, so it does not find this.
+4. **Upper back.** One dark smooth tube between a fine collar and a fine tail. Give it two long leaves that carry the shoulders into the spine.
+
+Should improve: the ivory waistband is still an even hoop that cuts the figure in two; the pale line runs along nearly every plate, so no line leads. Keep the spine and one line on each shoulder and hip leaf, and drop the rest.
+
+## Six corrected green sets (742680ae, both bodies)
+
+Copper, Goat leather, Ridge wool, Homespun, Stillsilver, Ashsteel: standing, running, chopping and casting. **All six pass and may be painted.** The reported faults are gone.
+Polish: small dark specks under the raised arm on Ridge wool. On Stillsilver the near-black shirt in the open armhole reads as a hole from behind in casting, even at 7.5 m; it is the same known opening as on Steel, and a mid-gray mail there in paint would settle it.
