@@ -93,3 +93,9 @@ def helix(it, name, mat, col, r, z0, z1, a0, turns, w, t, n=10, x=lambda z: 0):
 def scroll(cx, cz, r, a0, turns, r0, r1, y=0, n=8, end=.22):
     """Points of a spiral that winds inward from radius r; the tendril thins from r0 to r1."""
     return [(cx + r * (1 - (1 - end) * u) * math.cos(a0 + turns * TAU * u), y, cz + r * (1 - (1 - end) * u) * math.sin(a0 + turns * TAU * u), r0 + (r1 - r0) * u) for u in [i / n for i in range(n + 1)]]
+def fold(it, name, mat, col, P, crest=.15, sink=.004, **k):
+    """Broad raised fold on a surface. P: (point, normal, half width, height); crest: how far its top lies to one side."""
+    R = []
+    for i, (c, n, w, h) in enumerate(P):
+        c, n = Vector(c), Vector(n).normalized(); d = (Vector(P[min(i + 1, len(P) - 1)][0]) - Vector(P[max(i - 1, 0)][0])).normalized(); s = n.cross(d).normalized(); R.append([c - s * w - n * sink, c + s * w * (crest - .28) + n * h * .92, c + s * w * (crest + .22) + n * h, c + s * w - n * sink])
+    return it.loft(name, mat, col, R, **{'smooth': 46, **k})

@@ -106,7 +106,8 @@ class Item:
         for Q in seg + [list(q) for q in lines]:
             I = [pid(p) for p in Q]; E += [(a, b) for a, b in zip(I, I[1:]) if a != b]
         def inside(c, Q): return sum((a[1] > c.y) != (b[1] > c.y) and c.x < (b[0] - a[0]) * (c.y - a[1]) / (b[1] - a[1]) + a[0] for a, b in zip(Q, Q[1:] + Q[:1])) % 2 == 1
-        A_ = set(R[0]); B_ = {pid(p) for q in seg for p in q}
+        A_ = set(R[0]) if not (inset and inset[0] == 0) else {R[0][i] for i in range(len(R[0])) if w[i]};      # inset width 0: only the points with their own width carry the edge band
+        B_ = {pid(p) for q in seg for p in q}
         V, _, T, O, _, _ = delaunay_2d_cdt(P, E, [], 0, 1e-6)
         if len(V) != len(P):
             bad = [tuple(round(x, 4) for x in V[i]) for i, o in enumerate(O) if len(o) != 1]; os.environ.get('WVERB') and print('  CROSSING', s.id, name, bad[:6])

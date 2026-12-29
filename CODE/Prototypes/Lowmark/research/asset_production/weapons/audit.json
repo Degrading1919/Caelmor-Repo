@@ -5337,23 +5337,23 @@
  "stillsilver_greatsword": {
   "id": "stillsilver_greatsword",
   "name": "Stillsilver Greatsword",
-  "tris": 972,
-  "gpu_verts": 942,
+  "tris": 1080,
+  "gpu_verts": 1004,
   "open_edges": 0,
   "slivers": 0,
   "size": [
-   0.558,
-   0.082,
+   0.557,
+   0.088,
    1.561
   ],
   "min": [
    -0.262,
-   -0.041,
+   -0.044,
    -0.282
   ],
   "max": [
-   0.296,
-   0.041,
+   0.294,
+   0.044,
    1.279
   ],
   "anchors": {
@@ -5385,18 +5385,26 @@
     "material": "stillsilver",
     "colour": "#b9c3c8",
     "inlays": [],
-    "tris": 106
+    "tris": 92
    },
    {
     "n": 2,
-    "name": "curl",
+    "name": "arm_l",
     "material": "stillsilver",
-    "colour": "#dce2e3",
+    "colour": "#b9c3c8",
     "inlays": [],
     "tris": 68
    },
    {
     "n": 3,
+    "name": "arm_r",
+    "material": "stillsilver",
+    "colour": "#b9c3c8",
+    "inlays": [],
+    "tris": 122
+   },
+   {
+    "n": 4,
     "name": "seat_f",
     "material": "stillsilver",
     "colour": "#dce2e3",
@@ -5404,7 +5412,7 @@
     "tris": 24
    },
    {
-    "n": 4,
+    "n": 5,
     "name": "bead_f",
     "material": "green bead",
     "colour": "#3fa898",
@@ -5412,7 +5420,7 @@
     "tris": 24
    },
    {
-    "n": 5,
+    "n": 6,
     "name": "seat_b",
     "material": "stillsilver",
     "colour": "#dce2e3",
@@ -5420,7 +5428,7 @@
     "tris": 24
    },
    {
-    "n": 6,
+    "n": 7,
     "name": "bead_b",
     "material": "green bead",
     "colour": "#3fa898",
@@ -5428,7 +5436,7 @@
     "tris": 24
    },
    {
-    "n": 7,
+    "n": 8,
     "name": "pommel",
     "material": "stillsilver",
     "colour": "#b9c3c8",
@@ -5436,7 +5444,7 @@
     "tris": 124
    },
    {
-    "n": 8,
+    "n": 9,
     "name": "grip",
     "material": "warm wood",
     "colour": "#8a5b3a",
@@ -5444,7 +5452,7 @@
     "tris": 48
    },
    {
-    "n": 9,
+    "n": 10,
     "name": "collar",
     "material": "stillsilver",
     "colour": "#b9c3c8",
@@ -5452,7 +5460,7 @@
     "tris": 32
    },
    {
-    "n": 10,
+    "n": 11,
     "name": "ring",
     "material": "stillsilver",
     "colour": "#b9c3c8",
@@ -5460,7 +5468,7 @@
     "tris": 32
    },
    {
-    "n": 11,
+    "n": 12,
     "name": "cord_0",
     "material": "tan cord",
     "colour": "#c09a63",
@@ -5468,7 +5476,7 @@
     "tris": 68
    },
    {
-    "n": 12,
+    "n": 13,
     "name": "cord_1",
     "material": "tan cord",
     "colour": "#c09a63",
@@ -5480,23 +5488,23 @@
  "stillsilver_mace": {
   "id": "stillsilver_mace",
   "name": "Stillsilver Mace",
-  "tris": 936,
-  "gpu_verts": 930,
+  "tris": 912,
+  "gpu_verts": 856,
   "open_edges": 0,
   "slivers": 0,
   "size": [
-   0.184,
-   0.182,
+   0.17,
+   0.186,
    0.91
   ],
   "min": [
-   -0.092,
-   -0.091,
+   -0.083,
+   -0.099,
    -0.204
   ],
   "max": [
-   0.092,
-   0.091,
+   0.086,
+   0.087,
    0.706
   ],
   "anchors": {
@@ -5617,7 +5625,7 @@
     "material": "stillsilver",
     "colour": "#dce2e3",
     "inlays": [],
-    "tris": 44
+    "tris": 60
    },
    {
     "n": 14,
@@ -5625,7 +5633,7 @@
     "material": "stillsilver",
     "colour": "#dce2e3",
     "inlays": [],
-    "tris": 44
+    "tris": 60
    },
    {
     "n": 15,
@@ -5633,7 +5641,7 @@
     "material": "stillsilver",
     "colour": "#dce2e3",
     "inlays": [],
-    "tris": 44
+    "tris": 60
    },
    {
     "n": 16,
@@ -5641,26 +5649,10 @@
     "material": "stillsilver",
     "colour": "#dce2e3",
     "inlays": [],
-    "tris": 44
+    "tris": 60
    },
    {
     "n": 17,
-    "name": "swirl_4",
-    "material": "stillsilver",
-    "colour": "#dce2e3",
-    "inlays": [],
-    "tris": 44
-   },
-   {
-    "n": 18,
-    "name": "swirl_5",
-    "material": "stillsilver",
-    "colour": "#dce2e3",
-    "inlays": [],
-    "tris": 44
-   },
-   {
-    "n": 19,
     "name": "curl",
     "material": "stillsilver",
     "colour": "#dce2e3",
@@ -5672,8 +5664,8 @@
  "stillsilver_warhammer": {
   "id": "stillsilver_warhammer",
   "name": "Stillsilver Warhammer",
-  "tris": 1004,
-  "gpu_verts": 926,
+  "tris": 1052,
+  "gpu_verts": 941,
   "open_edges": 0,
   "slivers": 0,
   "size": [
@@ -5826,7 +5818,7 @@
    },
    {
     "n": 15,
-    "name": "wave_f0",
+    "name": "fold_0",
     "material": "stillsilver",
     "colour": "#dce2e3",
     "inlays": [],
@@ -5834,15 +5826,15 @@
    },
    {
     "n": 16,
-    "name": "wave_f1",
+    "name": "fold_1",
     "material": "stillsilver",
     "colour": "#dce2e3",
     "inlays": [],
-    "tris": 28
+    "tris": 52
    },
    {
     "n": 17,
-    "name": "wave_b0",
+    "name": "fold_2",
     "material": "stillsilver",
     "colour": "#dce2e3",
     "inlays": [],
@@ -5850,11 +5842,11 @@
    },
    {
     "n": 18,
-    "name": "wave_b1",
+    "name": "fold_3",
     "material": "stillsilver",
     "colour": "#dce2e3",
     "inlays": [],
-    "tris": 28
+    "tris": 52
    }
   ]
  },
@@ -6496,18 +6488,18 @@
  "stillsilver_shield": {
   "id": "stillsilver_shield",
   "name": "Stillsilver Shield",
-  "tris": 942,
-  "gpu_verts": 824,
+  "tris": 950,
+  "gpu_verts": 922,
   "open_edges": 0,
   "slivers": 0,
   "size": [
    0.551,
-   0.242,
+   0.25,
    0.911
   ],
   "min": [
    -0.185,
-   -0.197,
+   -0.205,
    -0.501
   ],
   "max": [
@@ -6526,19 +6518,19 @@
      "#7d97a5",
      "#dce2e3"
     ],
-    "tris": 628
+    "tris": 440
    },
    {
     "n": 1,
-    "name": "arm",
+    "name": "fold_a",
     "material": "stillsilver",
     "colour": "#dce2e3",
     "inlays": [],
-    "tris": 82
+    "tris": 60
    },
    {
     "n": 2,
-    "name": "foot_scroll",
+    "name": "fold_b",
     "material": "stillsilver",
     "colour": "#dce2e3",
     "inlays": [],
@@ -6546,6 +6538,30 @@
    },
    {
     "n": 3,
+    "name": "fold_c",
+    "material": "stillsilver",
+    "colour": "#dce2e3",
+    "inlays": [],
+    "tris": 68
+   },
+   {
+    "n": 4,
+    "name": "arm",
+    "material": "stillsilver",
+    "colour": "#dce2e3",
+    "inlays": [],
+    "tris": 82
+   },
+   {
+    "n": 5,
+    "name": "foot_scroll",
+    "material": "stillsilver",
+    "colour": "#dce2e3",
+    "inlays": [],
+    "tris": 68
+   },
+   {
+    "n": 6,
     "name": "bead",
     "material": "green bead",
     "colour": "#3fa898",
@@ -6553,7 +6569,7 @@
     "tris": 48
    },
    {
-    "n": 4,
+    "n": 7,
     "name": "handle",
     "material": "brown leather",
     "colour": "#5b4334",
@@ -6561,7 +6577,7 @@
     "tris": 60
    },
    {
-    "n": 5,
+    "n": 8,
     "name": "strap",
     "material": "brown leather",
     "colour": "#5b4334",
@@ -6877,6 +6893,2303 @@
     "colour": "#3fa898",
     "inlays": [],
     "tris": 24
+   }
+  ]
+ },
+ "hollowglass_dagger": {
+  "id": "hollowglass_dagger",
+  "name": "Hollowglass Dagger",
+  "tris": 434,
+  "gpu_verts": 682,
+  "open_edges": 0,
+  "slivers": 0,
+  "size": [
+   0.148,
+   0.052,
+   0.45
+  ],
+  "min": [
+   -0.068,
+   -0.026,
+   -0.09
+  ],
+  "max": [
+   0.08,
+   0.026,
+   0.36
+  ],
+  "anchors": {
+   "tip": [
+    -0.024,
+    0,
+    0.36
+   ]
+  },
+  "parts": [
+   {
+    "n": 0,
+    "name": "blade",
+    "material": "black iron",
+    "colour": "#3f383b",
+    "inlays": [
+     "#a82636"
+    ],
+    "tris": 96
+   },
+   {
+    "n": 1,
+    "name": "shard_f",
+    "material": "red glass",
+    "colour": "#a82636",
+    "inlays": [],
+    "tris": 6
+   },
+   {
+    "n": 2,
+    "name": "shard_b",
+    "material": "red glass",
+    "colour": "#a82636",
+    "inlays": [],
+    "tris": 6
+   },
+   {
+    "n": 3,
+    "name": "guard",
+    "material": "black iron",
+    "colour": "#3f383b",
+    "inlays": [],
+    "tris": 76
+   },
+   {
+    "n": 4,
+    "name": "pommel",
+    "material": "black iron",
+    "colour": "#3f383b",
+    "inlays": [],
+    "tris": 34
+   },
+   {
+    "n": 5,
+    "name": "pommel_ring",
+    "material": "black iron",
+    "colour": "#5d5356",
+    "inlays": [],
+    "tris": 32
+   },
+   {
+    "n": 6,
+    "name": "pommel_glass_f",
+    "material": "red glass",
+    "colour": "#a82636",
+    "inlays": [],
+    "tris": 8
+   },
+   {
+    "n": 7,
+    "name": "pommel_glass_b",
+    "material": "red glass",
+    "colour": "#a82636",
+    "inlays": [],
+    "tris": 8
+   },
+   {
+    "n": 8,
+    "name": "grip",
+    "material": "red wood",
+    "colour": "#6b4029",
+    "inlays": [],
+    "tris": 32
+   },
+   {
+    "n": 9,
+    "name": "collar",
+    "material": "black iron",
+    "colour": "#5d5356",
+    "inlays": [],
+    "tris": 32
+   },
+   {
+    "n": 10,
+    "name": "cord_8_0",
+    "material": "black cord",
+    "colour": "#2b2424",
+    "inlays": [],
+    "tris": 52
+   },
+   {
+    "n": 11,
+    "name": "cord_8_1",
+    "material": "black cord",
+    "colour": "#2b2424",
+    "inlays": [],
+    "tris": 52
+   }
+  ]
+ },
+ "hollowglass_sword": {
+  "id": "hollowglass_sword",
+  "name": "Hollowglass Sword",
+  "tris": 512,
+  "gpu_verts": 788,
+  "open_edges": 0,
+  "slivers": 0,
+  "size": [
+   0.21,
+   0.052,
+   0.935
+  ],
+  "min": [
+   -0.097,
+   -0.026,
+   -0.115
+  ],
+  "max": [
+   0.113,
+   0.026,
+   0.82
+  ],
+  "anchors": {
+   "tip": [
+    -0.013,
+    0,
+    0.82
+   ]
+  },
+  "parts": [
+   {
+    "n": 0,
+    "name": "blade",
+    "material": "black iron",
+    "colour": "#3f383b",
+    "inlays": [
+     "#a82636",
+     "#e0606a"
+    ],
+    "tris": 162
+   },
+   {
+    "n": 1,
+    "name": "shard_a_f",
+    "material": "red glass",
+    "colour": "#a82636",
+    "inlays": [],
+    "tris": 6
+   },
+   {
+    "n": 2,
+    "name": "shard_a_b",
+    "material": "red glass",
+    "colour": "#a82636",
+    "inlays": [],
+    "tris": 6
+   },
+   {
+    "n": 3,
+    "name": "shard_b_f",
+    "material": "red glass",
+    "colour": "#a82636",
+    "inlays": [],
+    "tris": 6
+   },
+   {
+    "n": 4,
+    "name": "shard_b_b",
+    "material": "red glass",
+    "colour": "#a82636",
+    "inlays": [],
+    "tris": 6
+   },
+   {
+    "n": 5,
+    "name": "guard",
+    "material": "black iron",
+    "colour": "#3f383b",
+    "inlays": [],
+    "tris": 76
+   },
+   {
+    "n": 6,
+    "name": "pommel",
+    "material": "black iron",
+    "colour": "#3f383b",
+    "inlays": [],
+    "tris": 34
+   },
+   {
+    "n": 7,
+    "name": "pommel_ring",
+    "material": "black iron",
+    "colour": "#5d5356",
+    "inlays": [],
+    "tris": 32
+   },
+   {
+    "n": 8,
+    "name": "pommel_glass_f",
+    "material": "red glass",
+    "colour": "#a82636",
+    "inlays": [],
+    "tris": 8
+   },
+   {
+    "n": 9,
+    "name": "pommel_glass_b",
+    "material": "red glass",
+    "colour": "#a82636",
+    "inlays": [],
+    "tris": 8
+   },
+   {
+    "n": 10,
+    "name": "grip",
+    "material": "red wood",
+    "colour": "#6b4029",
+    "inlays": [],
+    "tris": 32
+   },
+   {
+    "n": 11,
+    "name": "collar",
+    "material": "black iron",
+    "colour": "#5d5356",
+    "inlays": [],
+    "tris": 32
+   },
+   {
+    "n": 12,
+    "name": "cord_-7_0",
+    "material": "black cord",
+    "colour": "#2b2424",
+    "inlays": [],
+    "tris": 52
+   },
+   {
+    "n": 13,
+    "name": "cord_-7_1",
+    "material": "black cord",
+    "colour": "#2b2424",
+    "inlays": [],
+    "tris": 52
+   }
+  ]
+ },
+ "hollowglass_curved_sword": {
+  "id": "hollowglass_curved_sword",
+  "name": "Hollowglass Curved Sword",
+  "tris": 550,
+  "gpu_verts": 846,
+  "open_edges": 0,
+  "slivers": 0,
+  "size": [
+   0.245,
+   0.05,
+   0.935
+  ],
+  "min": [
+   -0.154,
+   -0.025,
+   -0.115
+  ],
+  "max": [
+   0.091,
+   0.025,
+   0.82
+  ],
+  "anchors": {
+   "tip": [
+    0.021,
+    0,
+    0.82
+   ]
+  },
+  "parts": [
+   {
+    "n": 0,
+    "name": "blade",
+    "material": "black iron",
+    "colour": "#3f383b",
+    "inlays": [
+     "#a82636",
+     "#e0606a"
+    ],
+    "tris": 200
+   },
+   {
+    "n": 1,
+    "name": "shard_a_f",
+    "material": "red glass",
+    "colour": "#a82636",
+    "inlays": [],
+    "tris": 6
+   },
+   {
+    "n": 2,
+    "name": "shard_a_b",
+    "material": "red glass",
+    "colour": "#a82636",
+    "inlays": [],
+    "tris": 6
+   },
+   {
+    "n": 3,
+    "name": "shard_b_f",
+    "material": "red glass",
+    "colour": "#a82636",
+    "inlays": [],
+    "tris": 6
+   },
+   {
+    "n": 4,
+    "name": "shard_b_b",
+    "material": "red glass",
+    "colour": "#a82636",
+    "inlays": [],
+    "tris": 6
+   },
+   {
+    "n": 5,
+    "name": "guard",
+    "material": "black iron",
+    "colour": "#3f383b",
+    "inlays": [],
+    "tris": 76
+   },
+   {
+    "n": 6,
+    "name": "pommel",
+    "material": "black iron",
+    "colour": "#3f383b",
+    "inlays": [],
+    "tris": 34
+   },
+   {
+    "n": 7,
+    "name": "pommel_ring",
+    "material": "black iron",
+    "colour": "#5d5356",
+    "inlays": [],
+    "tris": 32
+   },
+   {
+    "n": 8,
+    "name": "pommel_glass_f",
+    "material": "red glass",
+    "colour": "#a82636",
+    "inlays": [],
+    "tris": 8
+   },
+   {
+    "n": 9,
+    "name": "pommel_glass_b",
+    "material": "red glass",
+    "colour": "#a82636",
+    "inlays": [],
+    "tris": 8
+   },
+   {
+    "n": 10,
+    "name": "grip",
+    "material": "red wood",
+    "colour": "#6b4029",
+    "inlays": [],
+    "tris": 32
+   },
+   {
+    "n": 11,
+    "name": "collar",
+    "material": "black iron",
+    "colour": "#5d5356",
+    "inlays": [],
+    "tris": 32
+   },
+   {
+    "n": 12,
+    "name": "cord_-7_0",
+    "material": "black cord",
+    "colour": "#2b2424",
+    "inlays": [],
+    "tris": 52
+   },
+   {
+    "n": 13,
+    "name": "cord_-7_1",
+    "material": "black cord",
+    "colour": "#2b2424",
+    "inlays": [],
+    "tris": 52
+   }
+  ]
+ },
+ "hollowglass_greatsword": {
+  "id": "hollowglass_greatsword",
+  "name": "Hollowglass Greatsword",
+  "tris": 728,
+  "gpu_verts": 1092,
+  "open_edges": 0,
+  "slivers": 0,
+  "size": [
+   0.574,
+   0.056,
+   1.57
+  ],
+  "min": [
+   -0.285,
+   -0.028,
+   -0.288
+  ],
+  "max": [
+   0.289,
+   0.028,
+   1.282
+  ],
+  "anchors": {
+   "grip_L": [
+    0,
+    0,
+    -0.18
+   ],
+   "tip": [
+    -0.04,
+    0,
+    1.28
+   ]
+  },
+  "parts": [
+   {
+    "n": 0,
+    "name": "blade",
+    "material": "black iron",
+    "colour": "#3f383b",
+    "inlays": [
+     "#a82636",
+     "#e0606a"
+    ],
+    "tris": 230
+   },
+   {
+    "n": 1,
+    "name": "shard_f",
+    "material": "red glass",
+    "colour": "#a82636",
+    "inlays": [],
+    "tris": 6
+   },
+   {
+    "n": 2,
+    "name": "shard_b",
+    "material": "red glass",
+    "colour": "#a82636",
+    "inlays": [],
+    "tris": 6
+   },
+   {
+    "n": 3,
+    "name": "guard",
+    "material": "black iron",
+    "colour": "#3f383b",
+    "inlays": [],
+    "tris": 84
+   },
+   {
+    "n": 4,
+    "name": "guard_glass_l_f",
+    "material": "red glass",
+    "colour": "#a82636",
+    "inlays": [],
+    "tris": 4
+   },
+   {
+    "n": 5,
+    "name": "guard_glass_l_b",
+    "material": "red glass",
+    "colour": "#a82636",
+    "inlays": [],
+    "tris": 4
+   },
+   {
+    "n": 6,
+    "name": "guard_glass_r_f",
+    "material": "red glass",
+    "colour": "#a82636",
+    "inlays": [],
+    "tris": 4
+   },
+   {
+    "n": 7,
+    "name": "guard_glass_r_b",
+    "material": "red glass",
+    "colour": "#a82636",
+    "inlays": [],
+    "tris": 4
+   },
+   {
+    "n": 8,
+    "name": "pommel",
+    "material": "black iron",
+    "colour": "#3f383b",
+    "inlays": [],
+    "tris": 34
+   },
+   {
+    "n": 9,
+    "name": "pommel_ring",
+    "material": "black iron",
+    "colour": "#5d5356",
+    "inlays": [],
+    "tris": 32
+   },
+   {
+    "n": 10,
+    "name": "pommel_glass_f",
+    "material": "red glass",
+    "colour": "#a82636",
+    "inlays": [],
+    "tris": 8
+   },
+   {
+    "n": 11,
+    "name": "pommel_glass_b",
+    "material": "red glass",
+    "colour": "#a82636",
+    "inlays": [],
+    "tris": 8
+   },
+   {
+    "n": 12,
+    "name": "grip",
+    "material": "red wood",
+    "colour": "#6b4029",
+    "inlays": [],
+    "tris": 32
+   },
+   {
+    "n": 13,
+    "name": "collar",
+    "material": "black iron",
+    "colour": "#5d5356",
+    "inlays": [],
+    "tris": 32
+   },
+   {
+    "n": 14,
+    "name": "ring",
+    "material": "black iron",
+    "colour": "#5d5356",
+    "inlays": [],
+    "tris": 32
+   },
+   {
+    "n": 15,
+    "name": "cord_10_0",
+    "material": "black cord",
+    "colour": "#2b2424",
+    "inlays": [],
+    "tris": 52
+   },
+   {
+    "n": 16,
+    "name": "cord_10_1",
+    "material": "black cord",
+    "colour": "#2b2424",
+    "inlays": [],
+    "tris": 52
+   },
+   {
+    "n": 17,
+    "name": "cord_-175_0",
+    "material": "black cord",
+    "colour": "#2b2424",
+    "inlays": [],
+    "tris": 52
+   },
+   {
+    "n": 18,
+    "name": "cord_-175_1",
+    "material": "black cord",
+    "colour": "#2b2424",
+    "inlays": [],
+    "tris": 52
+   }
+  ]
+ },
+ "hollowglass_mace": {
+  "id": "hollowglass_mace",
+  "name": "Hollowglass Mace",
+  "tris": 646,
+  "gpu_verts": 1036,
+  "open_edges": 0,
+  "slivers": 0,
+  "size": [
+   0.188,
+   0.163,
+   0.927
+  ],
+  "min": [
+   -0.094,
+   -0.081,
+   -0.215
+  ],
+  "max": [
+   0.094,
+   0.081,
+   0.712
+  ],
+  "anchors": {
+   "tip": [
+    0,
+    0,
+    0.712
+   ]
+  },
+  "parts": [
+   {
+    "n": 0,
+    "name": "foot",
+    "material": "black iron",
+    "colour": "#3f383b",
+    "inlays": [
+     "#a82636"
+    ],
+    "tris": 48
+   },
+   {
+    "n": 1,
+    "name": "foot_ring",
+    "material": "black iron",
+    "colour": "#5d5356",
+    "inlays": [],
+    "tris": 32
+   },
+   {
+    "n": 2,
+    "name": "wood",
+    "material": "red wood",
+    "colour": "#6b4029",
+    "inlays": [],
+    "tris": 16
+   },
+   {
+    "n": 3,
+    "name": "sleeve",
+    "material": "black iron",
+    "colour": "#3f383b",
+    "inlays": [],
+    "tris": 16
+   },
+   {
+    "n": 4,
+    "name": "ring_low",
+    "material": "black iron",
+    "colour": "#5d5356",
+    "inlays": [],
+    "tris": 32
+   },
+   {
+    "n": 5,
+    "name": "ring_high",
+    "material": "black iron",
+    "colour": "#5d5356",
+    "inlays": [],
+    "tris": 32
+   },
+   {
+    "n": 6,
+    "name": "lace_0_f",
+    "material": "black cord",
+    "colour": "#2b2424",
+    "inlays": [],
+    "tris": 16
+   },
+   {
+    "n": 7,
+    "name": "lace_0_b",
+    "material": "black cord",
+    "colour": "#2b2424",
+    "inlays": [],
+    "tris": 16
+   },
+   {
+    "n": 8,
+    "name": "lace_1_f",
+    "material": "black cord",
+    "colour": "#2b2424",
+    "inlays": [],
+    "tris": 16
+   },
+   {
+    "n": 9,
+    "name": "lace_1_b",
+    "material": "black cord",
+    "colour": "#2b2424",
+    "inlays": [],
+    "tris": 16
+   },
+   {
+    "n": 10,
+    "name": "neck_a",
+    "material": "black iron",
+    "colour": "#5d5356",
+    "inlays": [],
+    "tris": 32
+   },
+   {
+    "n": 11,
+    "name": "neck_b",
+    "material": "black iron",
+    "colour": "#3f383b",
+    "inlays": [],
+    "tris": 32
+   },
+   {
+    "n": 12,
+    "name": "core",
+    "material": "red glass",
+    "colour": "#a82636",
+    "inlays": [],
+    "tris": 56
+   },
+   {
+    "n": 13,
+    "name": "rib_0",
+    "material": "black iron",
+    "colour": "#3f383b",
+    "inlays": [],
+    "tris": 42
+   },
+   {
+    "n": 14,
+    "name": "rib_1",
+    "material": "black iron",
+    "colour": "#3f383b",
+    "inlays": [],
+    "tris": 42
+   },
+   {
+    "n": 15,
+    "name": "rib_2",
+    "material": "black iron",
+    "colour": "#3f383b",
+    "inlays": [],
+    "tris": 42
+   },
+   {
+    "n": 16,
+    "name": "rib_3",
+    "material": "black iron",
+    "colour": "#3f383b",
+    "inlays": [],
+    "tris": 42
+   },
+   {
+    "n": 17,
+    "name": "rib_4",
+    "material": "black iron",
+    "colour": "#3f383b",
+    "inlays": [],
+    "tris": 42
+   },
+   {
+    "n": 18,
+    "name": "rib_5",
+    "material": "black iron",
+    "colour": "#3f383b",
+    "inlays": [],
+    "tris": 42
+   },
+   {
+    "n": 19,
+    "name": "finial",
+    "material": "black iron",
+    "colour": "#5d5356",
+    "inlays": [],
+    "tris": 34
+   }
+  ]
+ },
+ "hollowglass_warhammer": {
+  "id": "hollowglass_warhammer",
+  "name": "Hollowglass Warhammer",
+  "tris": 768,
+  "gpu_verts": 1314,
+  "open_edges": 0,
+  "slivers": 0,
+  "size": [
+   0.385,
+   0.152,
+   1.073
+  ],
+  "min": [
+   -0.222,
+   -0.076,
+   -0.297
+  ],
+  "max": [
+   0.163,
+   0.076,
+   0.776
+  ],
+  "anchors": {
+   "grip_L": [
+    0,
+    0,
+    0.18
+   ],
+   "tip": [
+    0,
+    0,
+    0.776
+   ]
+  },
+  "parts": [
+   {
+    "n": 0,
+    "name": "nub",
+    "material": "black iron",
+    "colour": "#5d5356",
+    "inlays": [],
+    "tris": 44
+   },
+   {
+    "n": 1,
+    "name": "foot",
+    "material": "black iron",
+    "colour": "#3f383b",
+    "inlays": [
+     "#a82636"
+    ],
+    "tris": 80
+   },
+   {
+    "n": 2,
+    "name": "foot_ring",
+    "material": "black iron",
+    "colour": "#5d5356",
+    "inlays": [],
+    "tris": 32
+   },
+   {
+    "n": 3,
+    "name": "wood",
+    "material": "red wood",
+    "colour": "#6b4029",
+    "inlays": [],
+    "tris": 16
+   },
+   {
+    "n": 4,
+    "name": "sleeve",
+    "material": "black iron",
+    "colour": "#3f383b",
+    "inlays": [],
+    "tris": 16
+   },
+   {
+    "n": 5,
+    "name": "ring_low",
+    "material": "black iron",
+    "colour": "#5d5356",
+    "inlays": [],
+    "tris": 32
+   },
+   {
+    "n": 6,
+    "name": "ring_high",
+    "material": "black iron",
+    "colour": "#5d5356",
+    "inlays": [],
+    "tris": 32
+   },
+   {
+    "n": 7,
+    "name": "lace_0_f",
+    "material": "black cord",
+    "colour": "#2b2424",
+    "inlays": [],
+    "tris": 16
+   },
+   {
+    "n": 8,
+    "name": "lace_0_b",
+    "material": "black cord",
+    "colour": "#2b2424",
+    "inlays": [],
+    "tris": 16
+   },
+   {
+    "n": 9,
+    "name": "lace_1_f",
+    "material": "black cord",
+    "colour": "#2b2424",
+    "inlays": [],
+    "tris": 16
+   },
+   {
+    "n": 10,
+    "name": "lace_1_b",
+    "material": "black cord",
+    "colour": "#2b2424",
+    "inlays": [],
+    "tris": 16
+   },
+   {
+    "n": 11,
+    "name": "lace_2_f",
+    "material": "black cord",
+    "colour": "#2b2424",
+    "inlays": [],
+    "tris": 16
+   },
+   {
+    "n": 12,
+    "name": "lace_2_b",
+    "material": "black cord",
+    "colour": "#2b2424",
+    "inlays": [],
+    "tris": 16
+   },
+   {
+    "n": 13,
+    "name": "neck",
+    "material": "black iron",
+    "colour": "#3f383b",
+    "inlays": [
+     "#a82636"
+    ],
+    "tris": 96
+   },
+   {
+    "n": 14,
+    "name": "face",
+    "material": "black iron",
+    "colour": "#3f383b",
+    "inlays": [],
+    "tris": 60
+   },
+   {
+    "n": 15,
+    "name": "body",
+    "material": "black iron",
+    "colour": "#3f383b",
+    "inlays": [
+     "#a82636"
+    ],
+    "tris": 172
+   },
+   {
+    "n": 16,
+    "name": "cap",
+    "material": "black iron",
+    "colour": "#3f383b",
+    "inlays": [],
+    "tris": 92
+   }
+  ]
+ },
+ "hollowglass_battleaxe": {
+  "id": "hollowglass_battleaxe",
+  "name": "Hollowglass Battleaxe",
+  "tris": 702,
+  "gpu_verts": 1154,
+  "open_edges": 0,
+  "slivers": 0,
+  "size": [
+   0.476,
+   0.087,
+   1.237
+  ],
+  "min": [
+   -0.306,
+   -0.044,
+   -0.309
+  ],
+  "max": [
+   0.17,
+   0.044,
+   0.928
+  ],
+  "anchors": {
+   "grip_L": [
+    0,
+    0,
+    0.18
+   ],
+   "tip": [
+    0,
+    0,
+    0.928
+   ]
+  },
+  "parts": [
+   {
+    "n": 0,
+    "name": "foot",
+    "material": "black iron",
+    "colour": "#3f383b",
+    "inlays": [
+     "#a82636"
+    ],
+    "tris": 80
+   },
+   {
+    "n": 1,
+    "name": "foot_ring",
+    "material": "black iron",
+    "colour": "#5d5356",
+    "inlays": [],
+    "tris": 32
+   },
+   {
+    "n": 2,
+    "name": "wood",
+    "material": "red wood",
+    "colour": "#6b4029",
+    "inlays": [],
+    "tris": 16
+   },
+   {
+    "n": 3,
+    "name": "sleeve",
+    "material": "black iron",
+    "colour": "#3f383b",
+    "inlays": [],
+    "tris": 16
+   },
+   {
+    "n": 4,
+    "name": "ring_low",
+    "material": "black iron",
+    "colour": "#5d5356",
+    "inlays": [],
+    "tris": 32
+   },
+   {
+    "n": 5,
+    "name": "ring_high",
+    "material": "black iron",
+    "colour": "#5d5356",
+    "inlays": [],
+    "tris": 32
+   },
+   {
+    "n": 6,
+    "name": "lace_0_f",
+    "material": "black cord",
+    "colour": "#2b2424",
+    "inlays": [],
+    "tris": 16
+   },
+   {
+    "n": 7,
+    "name": "lace_0_b",
+    "material": "black cord",
+    "colour": "#2b2424",
+    "inlays": [],
+    "tris": 16
+   },
+   {
+    "n": 8,
+    "name": "lace_1_f",
+    "material": "black cord",
+    "colour": "#2b2424",
+    "inlays": [],
+    "tris": 16
+   },
+   {
+    "n": 9,
+    "name": "lace_1_b",
+    "material": "black cord",
+    "colour": "#2b2424",
+    "inlays": [],
+    "tris": 16
+   },
+   {
+    "n": 10,
+    "name": "lace_2_f",
+    "material": "black cord",
+    "colour": "#2b2424",
+    "inlays": [],
+    "tris": 16
+   },
+   {
+    "n": 11,
+    "name": "lace_2_b",
+    "material": "black cord",
+    "colour": "#2b2424",
+    "inlays": [],
+    "tris": 16
+   },
+   {
+    "n": 12,
+    "name": "neck_a",
+    "material": "black iron",
+    "colour": "#5d5356",
+    "inlays": [],
+    "tris": 32
+   },
+   {
+    "n": 13,
+    "name": "neck_b",
+    "material": "black iron",
+    "colour": "#3f383b",
+    "inlays": [],
+    "tris": 32
+   },
+   {
+    "n": 14,
+    "name": "crescent",
+    "material": "red glass",
+    "colour": "#a82636",
+    "inlays": [
+     "#e0606a"
+    ],
+    "tris": 118
+   },
+   {
+    "n": 15,
+    "name": "frame",
+    "material": "black iron",
+    "colour": "#3f383b",
+    "inlays": [
+     "#a82636"
+    ],
+    "tris": 112
+   },
+   {
+    "n": 16,
+    "name": "rear_glass_f",
+    "material": "red glass",
+    "colour": "#a82636",
+    "inlays": [],
+    "tris": 6
+   },
+   {
+    "n": 17,
+    "name": "rear_glass_b",
+    "material": "red glass",
+    "colour": "#a82636",
+    "inlays": [],
+    "tris": 6
+   },
+   {
+    "n": 18,
+    "name": "cap",
+    "material": "black iron",
+    "colour": "#3f383b",
+    "inlays": [],
+    "tris": 92
+   }
+  ]
+ },
+ "hollowglass_spear": {
+  "id": "hollowglass_spear",
+  "name": "Hollowglass Spear",
+  "tris": 518,
+  "gpu_verts": 896,
+  "open_edges": 0,
+  "slivers": 0,
+  "size": [
+   0.16,
+   0.073,
+   2.11
+  ],
+  "min": [
+   -0.08,
+   -0.036,
+   -0.9
+  ],
+  "max": [
+   0.08,
+   0.036,
+   1.21
+  ],
+  "anchors": {
+   "grip_L": [
+    0,
+    0,
+    0.35
+   ],
+   "tip": [
+    0,
+    0,
+    1.21
+   ]
+  },
+  "parts": [
+   {
+    "n": 0,
+    "name": "foot",
+    "material": "black iron",
+    "colour": "#3f383b",
+    "inlays": [
+     "#a82636"
+    ],
+    "tris": 48
+   },
+   {
+    "n": 1,
+    "name": "foot_ring",
+    "material": "black iron",
+    "colour": "#5d5356",
+    "inlays": [],
+    "tris": 32
+   },
+   {
+    "n": 2,
+    "name": "wood",
+    "material": "red wood",
+    "colour": "#6b4029",
+    "inlays": [],
+    "tris": 16
+   },
+   {
+    "n": 3,
+    "name": "sleeve",
+    "material": "black iron",
+    "colour": "#3f383b",
+    "inlays": [],
+    "tris": 16
+   },
+   {
+    "n": 4,
+    "name": "ring_low",
+    "material": "black iron",
+    "colour": "#5d5356",
+    "inlays": [],
+    "tris": 32
+   },
+   {
+    "n": 5,
+    "name": "ring_high",
+    "material": "black iron",
+    "colour": "#5d5356",
+    "inlays": [],
+    "tris": 32
+   },
+   {
+    "n": 6,
+    "name": "lace_0_f",
+    "material": "black cord",
+    "colour": "#2b2424",
+    "inlays": [],
+    "tris": 16
+   },
+   {
+    "n": 7,
+    "name": "lace_0_b",
+    "material": "black cord",
+    "colour": "#2b2424",
+    "inlays": [],
+    "tris": 16
+   },
+   {
+    "n": 8,
+    "name": "lace_1_f",
+    "material": "black cord",
+    "colour": "#2b2424",
+    "inlays": [],
+    "tris": 16
+   },
+   {
+    "n": 9,
+    "name": "lace_1_b",
+    "material": "black cord",
+    "colour": "#2b2424",
+    "inlays": [],
+    "tris": 16
+   },
+   {
+    "n": 10,
+    "name": "lace_2_f",
+    "material": "black cord",
+    "colour": "#2b2424",
+    "inlays": [],
+    "tris": 16
+   },
+   {
+    "n": 11,
+    "name": "lace_2_b",
+    "material": "black cord",
+    "colour": "#2b2424",
+    "inlays": [],
+    "tris": 16
+   },
+   {
+    "n": 12,
+    "name": "lace_3_f",
+    "material": "black cord",
+    "colour": "#2b2424",
+    "inlays": [],
+    "tris": 16
+   },
+   {
+    "n": 13,
+    "name": "lace_3_b",
+    "material": "black cord",
+    "colour": "#2b2424",
+    "inlays": [],
+    "tris": 16
+   },
+   {
+    "n": 14,
+    "name": "lace_4_f",
+    "material": "black cord",
+    "colour": "#2b2424",
+    "inlays": [],
+    "tris": 16
+   },
+   {
+    "n": 15,
+    "name": "lace_4_b",
+    "material": "black cord",
+    "colour": "#2b2424",
+    "inlays": [],
+    "tris": 16
+   },
+   {
+    "n": 16,
+    "name": "neck",
+    "material": "black iron",
+    "colour": "#5d5356",
+    "inlays": [],
+    "tris": 32
+   },
+   {
+    "n": 17,
+    "name": "glass",
+    "material": "red glass",
+    "colour": "#a82636",
+    "inlays": [
+     "#e0606a"
+    ],
+    "tris": 70
+   },
+   {
+    "n": 18,
+    "name": "fork",
+    "material": "black iron",
+    "colour": "#3f383b",
+    "inlays": [],
+    "tris": 56
+   },
+   {
+    "n": 19,
+    "name": "fork_l_f",
+    "material": "red glass",
+    "colour": "#a82636",
+    "inlays": [],
+    "tris": 6
+   },
+   {
+    "n": 20,
+    "name": "fork_l_b",
+    "material": "red glass",
+    "colour": "#a82636",
+    "inlays": [],
+    "tris": 6
+   },
+   {
+    "n": 21,
+    "name": "fork_r_f",
+    "material": "red glass",
+    "colour": "#a82636",
+    "inlays": [],
+    "tris": 6
+   },
+   {
+    "n": 22,
+    "name": "fork_r_b",
+    "material": "red glass",
+    "colour": "#a82636",
+    "inlays": [],
+    "tris": 6
+   }
+  ]
+ },
+ "hollowglass_polearm": {
+  "id": "hollowglass_polearm",
+  "name": "Hollowglass Polearm",
+  "tris": 616,
+  "gpu_verts": 1040,
+  "open_edges": 0,
+  "slivers": 0,
+  "size": [
+   0.337,
+   0.073,
+   2.109
+  ],
+  "min": [
+   -0.114,
+   -0.036,
+   -0.9
+  ],
+  "max": [
+   0.224,
+   0.036,
+   1.209
+  ],
+  "anchors": {
+   "grip_L": [
+    0,
+    0,
+    0.35
+   ],
+   "tip": [
+    0.019,
+    0,
+    1.209
+   ]
+  },
+  "parts": [
+   {
+    "n": 0,
+    "name": "foot",
+    "material": "black iron",
+    "colour": "#3f383b",
+    "inlays": [
+     "#a82636"
+    ],
+    "tris": 48
+   },
+   {
+    "n": 1,
+    "name": "foot_ring",
+    "material": "black iron",
+    "colour": "#5d5356",
+    "inlays": [],
+    "tris": 32
+   },
+   {
+    "n": 2,
+    "name": "wood",
+    "material": "red wood",
+    "colour": "#6b4029",
+    "inlays": [],
+    "tris": 16
+   },
+   {
+    "n": 3,
+    "name": "sleeve",
+    "material": "black iron",
+    "colour": "#3f383b",
+    "inlays": [],
+    "tris": 16
+   },
+   {
+    "n": 4,
+    "name": "ring_low",
+    "material": "black iron",
+    "colour": "#5d5356",
+    "inlays": [],
+    "tris": 32
+   },
+   {
+    "n": 5,
+    "name": "ring_high",
+    "material": "black iron",
+    "colour": "#5d5356",
+    "inlays": [],
+    "tris": 32
+   },
+   {
+    "n": 6,
+    "name": "lace_0_f",
+    "material": "black cord",
+    "colour": "#2b2424",
+    "inlays": [],
+    "tris": 16
+   },
+   {
+    "n": 7,
+    "name": "lace_0_b",
+    "material": "black cord",
+    "colour": "#2b2424",
+    "inlays": [],
+    "tris": 16
+   },
+   {
+    "n": 8,
+    "name": "lace_1_f",
+    "material": "black cord",
+    "colour": "#2b2424",
+    "inlays": [],
+    "tris": 16
+   },
+   {
+    "n": 9,
+    "name": "lace_1_b",
+    "material": "black cord",
+    "colour": "#2b2424",
+    "inlays": [],
+    "tris": 16
+   },
+   {
+    "n": 10,
+    "name": "lace_2_f",
+    "material": "black cord",
+    "colour": "#2b2424",
+    "inlays": [],
+    "tris": 16
+   },
+   {
+    "n": 11,
+    "name": "lace_2_b",
+    "material": "black cord",
+    "colour": "#2b2424",
+    "inlays": [],
+    "tris": 16
+   },
+   {
+    "n": 12,
+    "name": "lace_3_f",
+    "material": "black cord",
+    "colour": "#2b2424",
+    "inlays": [],
+    "tris": 16
+   },
+   {
+    "n": 13,
+    "name": "lace_3_b",
+    "material": "black cord",
+    "colour": "#2b2424",
+    "inlays": [],
+    "tris": 16
+   },
+   {
+    "n": 14,
+    "name": "lace_4_f",
+    "material": "black cord",
+    "colour": "#2b2424",
+    "inlays": [],
+    "tris": 16
+   },
+   {
+    "n": 15,
+    "name": "lace_4_b",
+    "material": "black cord",
+    "colour": "#2b2424",
+    "inlays": [],
+    "tris": 16
+   },
+   {
+    "n": 16,
+    "name": "neck_a",
+    "material": "black iron",
+    "colour": "#5d5356",
+    "inlays": [],
+    "tris": 32
+   },
+   {
+    "n": 17,
+    "name": "neck_b",
+    "material": "black iron",
+    "colour": "#3f383b",
+    "inlays": [],
+    "tris": 32
+   },
+   {
+    "n": 18,
+    "name": "head",
+    "material": "black iron",
+    "colour": "#3f383b",
+    "inlays": [
+     "#a82636",
+     "#e0606a"
+    ],
+    "tris": 192
+   },
+   {
+    "n": 19,
+    "name": "neck_l_f",
+    "material": "red glass",
+    "colour": "#a82636",
+    "inlays": [],
+    "tris": 6
+   },
+   {
+    "n": 20,
+    "name": "neck_l_b",
+    "material": "red glass",
+    "colour": "#a82636",
+    "inlays": [],
+    "tris": 6
+   },
+   {
+    "n": 21,
+    "name": "neck_r_f",
+    "material": "red glass",
+    "colour": "#a82636",
+    "inlays": [],
+    "tris": 6
+   },
+   {
+    "n": 22,
+    "name": "neck_r_b",
+    "material": "red glass",
+    "colour": "#a82636",
+    "inlays": [],
+    "tris": 6
+   }
+  ]
+ },
+ "hollowglass_crossbow": {
+  "id": "hollowglass_crossbow",
+  "name": "Hollowglass Crossbow",
+  "tris": 740,
+  "gpu_verts": 1122,
+  "open_edges": 0,
+  "slivers": 0,
+  "size": [
+   0.752,
+   0.643,
+   0.196
+  ],
+  "min": [
+   -0.652,
+   -0.321,
+   -0.086
+  ],
+  "max": [
+   0.1,
+   0.322,
+   0.11
+  ],
+  "anchors": {
+   "string_top": [
+    -0.422,
+    -0.302,
+    0.076
+   ],
+   "string_bot": [
+    -0.422,
+    0.302,
+    0.076
+   ],
+   "nock": [
+    -0.422,
+    0,
+    0.076
+   ],
+   "grip_L": [
+    -0.27,
+    0,
+    0.055
+   ],
+   "tip": [
+    -0.652,
+    0,
+    0.076
+   ]
+  },
+  "parts": [
+   {
+    "n": 0,
+    "name": "stock",
+    "material": "red wood",
+    "colour": "#6b4029",
+    "inlays": [],
+    "tris": 108
+   },
+   {
+    "n": 1,
+    "name": "hand_grip",
+    "material": "red wood",
+    "colour": "#6b4029",
+    "inlays": [],
+    "tris": 76
+   },
+   {
+    "n": 2,
+    "name": "rail",
+    "material": "black iron",
+    "colour": "#3f383b",
+    "inlays": [],
+    "tris": 60
+   },
+   {
+    "n": 3,
+    "name": "lock",
+    "material": "black iron",
+    "colour": "#5d5356",
+    "inlays": [],
+    "tris": 60
+   },
+   {
+    "n": 4,
+    "name": "lever",
+    "material": "black iron",
+    "colour": "#5d5356",
+    "inlays": [],
+    "tris": 12
+   },
+   {
+    "n": 5,
+    "name": "plate_f",
+    "material": "black iron",
+    "colour": "#3f383b",
+    "inlays": [],
+    "tris": 20
+   },
+   {
+    "n": 6,
+    "name": "plate_b",
+    "material": "black iron",
+    "colour": "#3f383b",
+    "inlays": [],
+    "tris": 20
+   },
+   {
+    "n": 7,
+    "name": "side_glass_f",
+    "material": "red glass",
+    "colour": "#a82636",
+    "inlays": [],
+    "tris": 10
+   },
+   {
+    "n": 8,
+    "name": "side_glass_b",
+    "material": "red glass",
+    "colour": "#a82636",
+    "inlays": [],
+    "tris": 10
+   },
+   {
+    "n": 9,
+    "name": "trigger_guard",
+    "material": "black iron",
+    "colour": "#3f383b",
+    "inlays": [],
+    "tris": 28
+   },
+   {
+    "n": 10,
+    "name": "cord_stock",
+    "material": "black cord",
+    "colour": "#2b2424",
+    "inlays": [],
+    "tris": 32
+   },
+   {
+    "n": 11,
+    "name": "bow_block",
+    "material": "black iron",
+    "colour": "#5d5356",
+    "inlays": [],
+    "tris": 60
+   },
+   {
+    "n": 12,
+    "name": "nose",
+    "material": "black iron",
+    "colour": "#3f383b",
+    "inlays": [],
+    "tris": 44
+   },
+   {
+    "n": 13,
+    "name": "limb_l",
+    "material": "black iron",
+    "colour": "#3f383b",
+    "inlays": [],
+    "tris": 46
+   },
+   {
+    "n": 14,
+    "name": "cord_l0",
+    "material": "black cord",
+    "colour": "#2b2424",
+    "inlays": [],
+    "tris": 24
+   },
+   {
+    "n": 15,
+    "name": "cord_l1",
+    "material": "black cord",
+    "colour": "#2b2424",
+    "inlays": [],
+    "tris": 24
+   },
+   {
+    "n": 16,
+    "name": "limb_r",
+    "material": "red glass",
+    "colour": "#a82636",
+    "inlays": [],
+    "tris": 46
+   },
+   {
+    "n": 17,
+    "name": "cord_r0",
+    "material": "black cord",
+    "colour": "#2b2424",
+    "inlays": [],
+    "tris": 24
+   },
+   {
+    "n": 18,
+    "name": "cord_r1",
+    "material": "black cord",
+    "colour": "#2b2424",
+    "inlays": [],
+    "tris": 24
+   },
+   {
+    "n": 19,
+    "name": "string",
+    "material": "waxed string",
+    "colour": "#d1c5aa",
+    "inlays": [],
+    "tris": 12
+   }
+  ]
+ },
+ "hollowglass_shield": {
+  "id": "hollowglass_shield",
+  "name": "Hollowglass Shield",
+  "tris": 576,
+  "gpu_verts": 819,
+  "open_edges": 0,
+  "slivers": 0,
+  "size": [
+   0.574,
+   0.234,
+   0.923
+  ],
+  "min": [
+   -0.197,
+   -0.189,
+   -0.477
+  ],
+  "max": [
+   0.377,
+   0.045,
+   0.446
+  ],
+  "anchors": {},
+  "parts": [
+   {
+    "n": 0,
+    "name": "frame",
+    "material": "black iron",
+    "colour": "#3f383b",
+    "inlays": [
+     "#5d5356",
+     "#a82636"
+    ],
+    "tris": 386
+   },
+   {
+    "n": 1,
+    "name": "shard_a",
+    "material": "red glass",
+    "colour": "#a82636",
+    "inlays": [],
+    "tris": 8
+   },
+   {
+    "n": 2,
+    "name": "shard_b",
+    "material": "red glass",
+    "colour": "#a82636",
+    "inlays": [],
+    "tris": 6
+   },
+   {
+    "n": 3,
+    "name": "stud_0",
+    "material": "black iron",
+    "colour": "#5d5356",
+    "inlays": [],
+    "tris": 12
+   },
+   {
+    "n": 4,
+    "name": "stud_1",
+    "material": "black iron",
+    "colour": "#5d5356",
+    "inlays": [],
+    "tris": 12
+   },
+   {
+    "n": 5,
+    "name": "stud_2",
+    "material": "black iron",
+    "colour": "#5d5356",
+    "inlays": [],
+    "tris": 12
+   },
+   {
+    "n": 6,
+    "name": "stud_3",
+    "material": "black iron",
+    "colour": "#5d5356",
+    "inlays": [],
+    "tris": 12
+   },
+   {
+    "n": 7,
+    "name": "stud_4",
+    "material": "black iron",
+    "colour": "#5d5356",
+    "inlays": [],
+    "tris": 12
+   },
+   {
+    "n": 8,
+    "name": "handle",
+    "material": "dark leather",
+    "colour": "#33261f",
+    "inlays": [],
+    "tris": 60
+   },
+   {
+    "n": 9,
+    "name": "strap",
+    "material": "dark leather",
+    "colour": "#33261f",
+    "inlays": [],
+    "tris": 56
+   }
+  ]
+ },
+ "hollowglass_hatchet": {
+  "id": "hollowglass_hatchet",
+  "name": "Hollowglass Hatchet",
+  "tris": 750,
+  "gpu_verts": 1056,
+  "open_edges": 0,
+  "slivers": 0,
+  "size": [
+   0.301,
+   0.061,
+   0.739
+  ],
+  "min": [
+   -0.215,
+   -0.03,
+   -0.156
+  ],
+  "max": [
+   0.086,
+   0.03,
+   0.583
+  ],
+  "anchors": {
+   "tip": [
+    0,
+    0,
+    0.565
+   ]
+  },
+  "parts": [
+   {
+    "n": 0,
+    "name": "haft",
+    "material": "red wood",
+    "colour": "#6b4029",
+    "inlays": [],
+    "tris": 108
+   },
+   {
+    "n": 1,
+    "name": "foot",
+    "material": "black iron",
+    "colour": "#3f383b",
+    "inlays": [],
+    "tris": 52
+   },
+   {
+    "n": 2,
+    "name": "ring",
+    "material": "black iron",
+    "colour": "#5d5356",
+    "inlays": [],
+    "tris": 32
+   },
+   {
+    "n": 3,
+    "name": "ring_stud_f",
+    "material": "black iron",
+    "colour": "#5d5356",
+    "inlays": [],
+    "tris": 6
+   },
+   {
+    "n": 4,
+    "name": "ring_stud_b",
+    "material": "black iron",
+    "colour": "#5d5356",
+    "inlays": [],
+    "tris": 6
+   },
+   {
+    "n": 5,
+    "name": "cord_205_0",
+    "material": "black cord",
+    "colour": "#2b2424",
+    "inlays": [],
+    "tris": 52
+   },
+   {
+    "n": 6,
+    "name": "cord_205_1",
+    "material": "black cord",
+    "colour": "#2b2424",
+    "inlays": [],
+    "tris": 52
+   },
+   {
+    "n": 7,
+    "name": "cord_85_0",
+    "material": "black cord",
+    "colour": "#2b2424",
+    "inlays": [],
+    "tris": 52
+   },
+   {
+    "n": 8,
+    "name": "cord_85_1",
+    "material": "black cord",
+    "colour": "#2b2424",
+    "inlays": [],
+    "tris": 52
+   },
+   {
+    "n": 9,
+    "name": "cord_-75_0",
+    "material": "black cord",
+    "colour": "#2b2424",
+    "inlays": [],
+    "tris": 52
+   },
+   {
+    "n": 10,
+    "name": "cord_-75_1",
+    "material": "black cord",
+    "colour": "#2b2424",
+    "inlays": [],
+    "tris": 52
+   },
+   {
+    "n": 11,
+    "name": "head",
+    "material": "black iron",
+    "colour": "#3f383b",
+    "inlays": [
+     "#a39d9b",
+     "#a82636"
+    ],
+    "tris": 166
+   },
+   {
+    "n": 12,
+    "name": "shard_a_f",
+    "material": "red glass",
+    "colour": "#a82636",
+    "inlays": [],
+    "tris": 6
+   },
+   {
+    "n": 13,
+    "name": "shard_a_b",
+    "material": "red glass",
+    "colour": "#a82636",
+    "inlays": [],
+    "tris": 6
+   },
+   {
+    "n": 14,
+    "name": "shard_b_f",
+    "material": "red glass",
+    "colour": "#a82636",
+    "inlays": [],
+    "tris": 6
+   },
+   {
+    "n": 15,
+    "name": "shard_b_b",
+    "material": "red glass",
+    "colour": "#a82636",
+    "inlays": [],
+    "tris": 6
+   },
+   {
+    "n": 16,
+    "name": "cap",
+    "material": "red wood",
+    "colour": "#6b4029",
+    "inlays": [],
+    "tris": 44
+   }
+  ]
+ },
+ "hollowglass_pickaxe": {
+  "id": "hollowglass_pickaxe",
+  "name": "Hollowglass Pickaxe",
+  "tris": 716,
+  "gpu_verts": 1038,
+  "open_edges": 0,
+  "slivers": 0,
+  "size": [
+   0.492,
+   0.065,
+   0.785
+  ],
+  "min": [
+   -0.246,
+   -0.032,
+   -0.236
+  ],
+  "max": [
+   0.246,
+   0.032,
+   0.549
+  ],
+  "anchors": {
+   "tip": [
+    0,
+    0,
+    0.549
+   ]
+  },
+  "parts": [
+   {
+    "n": 0,
+    "name": "haft",
+    "material": "red wood",
+    "colour": "#6b4029",
+    "inlays": [],
+    "tris": 108
+   },
+   {
+    "n": 1,
+    "name": "foot",
+    "material": "black iron",
+    "colour": "#3f383b",
+    "inlays": [],
+    "tris": 52
+   },
+   {
+    "n": 2,
+    "name": "ring",
+    "material": "black iron",
+    "colour": "#5d5356",
+    "inlays": [],
+    "tris": 32
+   },
+   {
+    "n": 3,
+    "name": "ring_stud_f",
+    "material": "black iron",
+    "colour": "#5d5356",
+    "inlays": [],
+    "tris": 6
+   },
+   {
+    "n": 4,
+    "name": "ring_stud_b",
+    "material": "black iron",
+    "colour": "#5d5356",
+    "inlays": [],
+    "tris": 6
+   },
+   {
+    "n": 5,
+    "name": "cord_300_0",
+    "material": "black cord",
+    "colour": "#2b2424",
+    "inlays": [],
+    "tris": 52
+   },
+   {
+    "n": 6,
+    "name": "cord_300_1",
+    "material": "black cord",
+    "colour": "#2b2424",
+    "inlays": [],
+    "tris": 52
+   },
+   {
+    "n": 7,
+    "name": "cord_120_0",
+    "material": "black cord",
+    "colour": "#2b2424",
+    "inlays": [],
+    "tris": 52
+   },
+   {
+    "n": 8,
+    "name": "cord_120_1",
+    "material": "black cord",
+    "colour": "#2b2424",
+    "inlays": [],
+    "tris": 52
+   },
+   {
+    "n": 9,
+    "name": "cord_-80_0",
+    "material": "black cord",
+    "colour": "#2b2424",
+    "inlays": [],
+    "tris": 52
+   },
+   {
+    "n": 10,
+    "name": "cord_-80_1",
+    "material": "black cord",
+    "colour": "#2b2424",
+    "inlays": [],
+    "tris": 52
+   },
+   {
+    "n": 11,
+    "name": "head",
+    "material": "black iron",
+    "colour": "#3f383b",
+    "inlays": [
+     "#a82636"
+    ],
+    "tris": 132
+   },
+   {
+    "n": 12,
+    "name": "stud_a_f",
+    "material": "black iron",
+    "colour": "#5d5356",
+    "inlays": [],
+    "tris": 6
+   },
+   {
+    "n": 13,
+    "name": "stud_a_b",
+    "material": "black iron",
+    "colour": "#5d5356",
+    "inlays": [],
+    "tris": 6
+   },
+   {
+    "n": 14,
+    "name": "stud_b_f",
+    "material": "black iron",
+    "colour": "#5d5356",
+    "inlays": [],
+    "tris": 6
+   },
+   {
+    "n": 15,
+    "name": "stud_b_b",
+    "material": "black iron",
+    "colour": "#5d5356",
+    "inlays": [],
+    "tris": 6
+   },
+   {
+    "n": 16,
+    "name": "cap",
+    "material": "red wood",
+    "colour": "#6b4029",
+    "inlays": [],
+    "tris": 44
    }
   ]
  }
