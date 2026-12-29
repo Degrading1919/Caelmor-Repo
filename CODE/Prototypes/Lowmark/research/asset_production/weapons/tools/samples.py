@@ -16,15 +16,15 @@ def dawnmetal_greatsword():
     it = Item('dawnmetal_greatsword', 'Dawnmetal Greatsword'); D = DAWN; TOP = 1.28
     # Blade: half width; the step where the middle leaf lies over the flank leaves; the eye; the pale line round the eye and up the ridge.
     W = [(.150, .060), (.172, .117), (.215, .100), (.30, .078), (.42, .066), (.58, .063), (.78, .0665), (.92, .066), (1.04, .057), (1.15, .040), (1.23, .019), (TOP, 0)]
-    S = [(.150, .020), (.215, .040), (.29, .0445), (.36, .033), (.42, .022), (.52, .024), (.64, .036), (.78, .054), (.90, .0655)]       # hugs the eye, pinches above it, then opens like a leaf
-    EYE = [(.180, 0), (.205, .013), (.245, .0255), (.275, .0275), (.31, .024), (.355, .011), (.385, 0)]
+    S = [(.150, .020), (.215, .044), (.29, .0520), (.36, .036), (.42, .022), (.52, .024), (.64, .036), (.78, .054), (.90, .0655)]       # hugs the eye, pinches above it, then opens like a leaf
+    EYE = [(.180, 0), (.205, .017), (.245, .0325), (.275, .0350), (.31, .0305), (.355, .0145), (.390, 0)]
     TH = [(.15, .0135), (.25, .0165), (.40, .0150), (.70, .0115), (1.0, .0080), (1.2, .0040), (TOP, 0)]
     rows = []
-    for z in (.126, .172, .180, .207, .245, .285, .335, .385, .45, .56, .68, .80, .90, 1.04, 1.15, 1.23, TOP):
+    for z in (.126, .172, .180, .207, .245, .285, .335, .390, .45, .56, .68, .80, .90, 1.04, 1.15, 1.23, TOP):
         if z == .126: rows.append((z, [(0, .010), (.004, .0098), (.010, .009), (.0105, .006), (.014, 0)])); continue      # root of the blade, sunk between the guard arms
         if z == TOP: rows.append((z, [(0, 0)] * 5)); continue
-        w, t = interp(W, z), interp(TH, z); e = interp(EYE, z) if .18 < z < .385 else 0; s = min(interp(S, z) if z < .9 else 9, w - .0012) if z < .9 else w - .0012
-        band = .0065 if .18 <= z <= .385 else interp([(.385, .0055), (.6, .0032), (1.23, .0018)], z); s = max(s, e + band + .003)
+        w, t = interp(W, z), interp(TH, z); e = interp(EYE, z) if .18 < z < .390 else 0; s = min(interp(S, z) if z < .9 else 9, w - .0012) if z < .9 else w - .0012
+        band = .0065 if .18 <= z <= .390 else interp([(.390, .0055), (.6, .0032), (1.23, .0018)], z); s = max(s, e + band + .003)
         step = .0065 * max(0, min(1, (.88 - z) / .25)) if z < .88 else 0; hs = t * (1 - .55 * (s / w) ** 1.5) if e == 0 else t * .93
         fl = max(.0015, min(hs - step, t * .62 * (1 - s / w) + .002)); rows.append((z, [(e, t + (.0015 if e else 0)), (e + band, t * (1.0 if e else .97)), (s, hs), (s + .0012, fl), (w, 0, z - (.012 if z == .172 else 0))]))
     it.grid('blade', 'dawnmetal', rows, [D['ivory'], D['gold'], D['bronze'], D['deep']], smooth=24)
@@ -53,21 +53,21 @@ def deepwrought_greatsword():
     rows = []
     for z in (.150, .225, .290, .475, .560, .80, 1.17, TOP):
         if z == TOP: rows.append((z, [(0, 0)] * 5)); continue
-        w, e = W(z), op(z); t = interp([(.15, .0235), (.56, .0205), (1.17, .0150)], z); m = max(w * .56, e + .013) if e else w * .44
+        w, e = W(z), op(z); t = interp([(.15, .0310), (.56, .0255), (1.17, .0150)], z); m = max(w * .56, e + .013) if e else w * .44
         rows.append((z, [(e, t - (.0055 if e else 0)), (e + .0060 if e else .0, t), (m, t * .97), (w - .0080, .0050), (w, 0)]))
     it.grid('blade', 'deepwrought pale', rows, [D['pale']] * 4 + [D['stone']], smooth=9)
     T = [(.100, .030), (.150, .067), (.225, .063), (.290, .037), (.475, .0295), (.556, .002)]; R = []
-    for z, x in T: y, q = (.0100, .0065) if z > .12 else (.0150, .0100); R.append([(-x, -q, z), (0, -y, z), (x, -q, z), (x, q, z), (0, y, z), (-x, q, z)])
+    for z, x in T: y, q = (.0160, .0115) if z > .12 else (.0170, .0120); R.append([(-x, -q, z), (0, -y, z), (x, -q, z), (x, q, z), (0, y, z), (-x, q, z)])
     it.loft('tenon', 'deepwrought dark', D['dark'], R, smooth=14)
     # Guard: one arched stone, broad chamfers, ends falling.
     G = [(-.222, .076), (-.212, .084), (-.115, .118), (0, .130), (.115, .118), (.212, .084), (.222, .076)]; R = []
     for i, (x, z) in enumerate(G):
-        k = .74 if i in (0, 6) else 1; h, y, c = .0265 * k, .0330 * k * (1.1 if i == 3 else 1), .0100; tilt = -x * 1.3; ca, sa = math.cos(tilt), math.sin(tilt)
+        k = .74 if i in (0, 6) else 1; h, y, c = .0265 * k, .0370 * k * (1.1 if i == 3 else 1), .0100; tilt = -x * 1.3; ca, sa = math.cos(tilt), math.sin(tilt)
         R.append([(x + b * sa, a, z + b * ca) for a, b in [(-y + c, -h), (y - c, -h), (y, -h + c), (y, h - c), (y - c, h), (-y + c, h), (-y, h - c), (-y, -h + c)]])
     it.loft('guard', 'deepwrought pale', D['pale'], R, smooth=12)
     it.turned('collar', 'deepwrought dark', D['dark'], [(.062, .024), (.068, .029), (.112, .029)], n=8, smooth=12)      # foot of the tenon, seen below the guard
     for sy in (-1, 1):      # one brass key, a lozenge standing proud of both faces
-        y = lambda d: sy * d; v = [(0, y(.026), .070), (.0205, y(.026), .124), (0, y(.026), .182), (-.0205, y(.026), .124), (0, y(.0405), .080), (.0145, y(.0405), .124), (0, y(.0405), .170), (-.0145, y(.0405), .124)]
+        y = lambda d: sy * d; v = [(0, y(.024), .056), (.033, y(.024), .124), (0, y(.024), .204), (-.033, y(.024), .124), (0, y(.047), .076), (.0215, y(.050), .124), (0, y(.047), .180), (-.0215, y(.050), .124)]
         it.part('key_' + 'fxb'[sy + 1], 'old brass', D['brass'], v, [(0, 1, 5, 4), (1, 2, 6, 5), (2, 3, 7, 6), (3, 0, 4, 7), (4, 5, 6, 7), (3, 2, 1, 0)], smooth=10)
     it.turned('grip', 'gray hide', D['hide'], [(-.226, .0195), (-.215, .0205), (-.18, .0203), (-.090, .0215), (0, .0203), (.045, .0203), (.066, .0212)], n=8, smooth=60)
     it.turned('neck', 'deepwrought dark', D['dark'], [(-.238, .0215), (-.222, .0215)], n=8, smooth=12)
@@ -91,14 +91,14 @@ def dawnmetal_shield():
     it = Item('dawnmetal_shield', 'Dawnmetal Shield'); D = DAWN; A, B = .252, .45; N = 32
     dish = lambda x, z: -.098 * max(0, 1 - (x / A) ** 2 * .92 - (z / B) ** 2 * .92) ** .8           # height of the outer shell, front is -Y
     pt = lambda k, a, b, q=1.26: (a * math.copysign(abs(math.sin(k)) ** q, math.sin(k)), b * math.cos(k)); K = [i / N * TAU for i in range(N)]
-    a0, b0 = .156, .335; dz = .000; ring = lambda a, b, off, z0=0, q=1.26: [(x, dish(x, z) - off, z) for x, z in [(p[0], p[1] + z0) for p in (pt(k, a, b, q) for k in K)]]
+    a0, b0 = .144, .318; dz = .000; ring = lambda a, b, off, z0=0, q=1.26: [(x, dish(x, z) - off, z) for x, z in [(p[0], p[1] + z0) for p in (pt(k, a, b, q) for k in K)]]
     body = [ring(A, B, -.007), ring(A, B, .001), ring(A - .013, B - .017, .0075), ring(A - .021, B - .027, .0015), ring(a0 - .006, b0 - .008, -.001, dz)]
     v, f = [], []
     for r in body: v += r
     for j in range(len(body) - 1):
         for i in range(N): f.append((j * N + i, j * N + (i + 1) % N, (j + 1) * N + (i + 1) % N, (j + 1) * N + i))
     c = len(v); v.append((0, dish(0, 0) + .012, 0)); f += [(c, (i + 1) % N, i) for i in range(N)]
-    it.part('shell', 'dawnmetal rim, bronze field', D['gold'], v, f, fcol=[D['gold'] if k < 3 * N else D['bronze'] if k < 5 * N else D['deep'] for k in range(len(f))], smooth=30, closed=False)
+    it.part('shell', 'dawnmetal rim, bronze field', D['deep'], v, f, fcol=[D['deep'] if k < 3 * N else D['bronze'] if k < 4 * N else D['deep'] for k in range(len(f))], smooth=30, closed=False)
     # The inner oval: a separate, deeper leaf with a crease down its middle and the pale line round it.
     R = [ring(a0, b0, -.004, dz), ring(a0, b0, .010, dz), ring(a0 - .007, b0 - .010, .013, dz), ring(a0 - .013, b0 - .018, .0125, dz)]; v, f, fc = [], [], []
     for r in R: v += r
@@ -114,10 +114,9 @@ def dawnmetal_shield():
     def arc(k0, k1, r0, r1, n=6, c=1.6): return [pt(k0 + (k1 - k0) * i / (n - 1), A * (r0 + (r1 - r0) * (i / (n - 1)) ** c), B * (r0 + (r1 - r0) * (i / (n - 1)) ** c)) for i in range(n)]
     for sx in (1, -1):
         s = 'r' if sx > 0 else 'l'; mir = lambda P: [(sx * x, z) for x, z in P]; up = lambda k: (lambda x, z: dish(x, z) - k)
-        leaf(it, 'leaf_low_' + s, 'dawnmetal, lower leaf', D['deep'], mir(arc(3.10, 1.72, .835, .925)), prof(.0220 * sx, .42), .021, dish)
-        leaf(it, 'leaf_mid_' + s, 'dawnmetal', D['gold'], mir(arc(3.08, 2.10, .775, .830)), prof(.0220 * sx, .45), .021, up(.004))
-        leaf(it, 'leaf_side_' + s, 'dawnmetal', D['gold'], mir(arc(1.98, .86, .775, .840, 6)), prof(.0170 * sx, .5), .020, dish)
-        leaf(it, 'leaf_crown_' + s, 'dawnmetal', D['gold'], mir(arc(.05, 1.02, .890, .885, 6, 1)), prof(-.0200 * sx, .35), .021, up(.002))
+        leaf(it, 'leaf_low_' + s, 'dawnmetal', D['gold'], mir(arc(3.06, 1.78, .745, .945, 8, 1)), prof(.0310 * sx, .42), .024, dish, ridge=.1)
+        leaf(it, 'leaf_side_' + s, 'dawnmetal', D['gold'], mir(arc(2.36, 1.16, .690, .930, 7, 1)), prof(.0255 * sx, .5), .022, up(.002), ridge=.1)
+        leaf(it, 'leaf_crown_' + s, 'dawnmetal', D['gold'], mir(arc(.10, .98, .790, .940, 7, 1)), prof(-.0250 * sx, .4), .022, up(.004), ridge=.1)
     leaf(it, 'leaf_crown', 'dawnmetal', D['gold'], [(0, .336), (0, .362), (0, .396), (0, .438)], prof(.0200, .45), .022, up(.004), ridge=0)
     it.arm_fittings('bronze leather', D['grip']); return it
 
@@ -142,14 +141,14 @@ def deepwrought_shield():
     for nm, P, W in (('upper', up, IN['up']), ('lower', lo, IN['lo'])):
         for sx in (1, -1):
             n = len(P); L = [[Vector(p) for p in P]] + [offset_loop(P, [w[k] for w in W]) for k in range(3)]; rim = [min(1, w[1] / .053) for w in W]; rv = [max(rim[i], rim[i - 1]) for i in range(n)]
-            H = [[-.012] * n, [.0] * n, [.005 + .021 * r for r in rv], [.005 + .019 * r for r in rv], [.001] * n]; loops = [L[0], L[0], L[1], L[2], L[3]]; v, f, fc = [], [], []
+            H = [[-.012] * n, [.0] * n, [.005 + .021 * r for r in rv], [.005 + .019 * r for r in rv], [.004 + .006 * r for r in rv]]; loops = [L[0], L[0], L[1], L[2], L[3]]; v, f, fc = [], [], []
             for l, h in zip(loops, H): v += [(sx * p.x, dish(p.x, p.y) - q, p.y) for p, q in zip(l, h)]
             for j in range(4):
                 for i in range(n): f.append((j * n + i, j * n + (i + 1) % n, (j + 1) * n + (i + 1) % n, (j + 1) * n + i)); fc.append(D['pale'] if j < 3 else D['stone'])
-            f.append([4 * n + i for i in range(n)]); fc.append(D['stone'])
+            c = len(v); q = sum((p for p in L[3]), Vector((0, 0))) / n; v.append((sx * q.x, dish(q.x, q.y) - .0135, q.y)); f += [(4 * n + i, 4 * n + (i + 1) % n, c) for i in range(n)]; fc += [D['stone']] * n
             f.append(list(range(n))[::-1]); fc.append(D['stone']); it.part(f'stone_{nm}_' + ('r' if sx > 0 else 'l'), 'deepwrought pale rim, plum face', D['stone'], v, f, fcol=fc, smooth=14)
     # The dark block behind, one piece, seen in the joints. It passes through and shows on the back.
-    O = [(-.03, .355), (.03, .355), (.055, .11), (.262, .095), (.262, .03), (.055, .01), (.030, -.345), (-.030, -.345), (-.055, .01), (-.262, .03), (-.262, .095), (-.055, .11)]; O = [(math.copysign(.052, x), zc + math.copysign(.070, z - zc)) if abs(x) == .055 else (x, z) for x, z in O]; v = [(x, dish(x, z) + .0085, z) for x, z in O] + [(x, dish(x, z) + .026, z) for x, z in O]; n = len(O)
+    O = [(-.03, .355), (.03, .355), (.055, .11), (.262, .095), (.262, .03), (.055, .01), (.030, -.345), (-.030, -.345), (-.055, .01), (-.262, .03), (-.262, .095), (-.055, .11)]; O = [(math.copysign(.052, x), zc + math.copysign(.070, z - zc)) if abs(x) == .055 else (x, z) for x, z in O]; v = [(x, dish(x, z) + .0085, z) for x, z in O] + [(x, dish(x, z) + .026, z) for x, z in [((math.copysign(.034, x), zc + math.copysign(.034, z - zc)) if abs(x) == .052 else (math.copysign(.034, x), z) if abs(x) < .04 else (x, zc + math.copysign(.034, z - zc))) for x, z in O]]; n = len(O)
     M = [(0, dish(0, zc) + .0085, zc), (0, dish(0, zc) + .026, zc)]; v += M; f = [(i, (i + 1) % n, 2 * n) for i in range(n)] + [((i + 1) % n + n, i + n, 2 * n + 1) for i in range(n)] + [(i, i + n, (i + 1) % n + n, (i + 1) % n) for i in range(n)]
     it.part('dark_block', 'deepwrought dark', D['dark'], v, f, smooth=14)
     y = dish(0, zc); K = [(.000, .0125, .017), (.008, .0165, .026), (.100, .0370, .026), (.110, .0310, .017)]      # one brass key where the four meet
@@ -165,7 +164,7 @@ def firstwood_staff():
     for z, a, b, w in secs: ox, oy = bend(z); R.append([(ox + a * math.cos(q) * math.cos(w) - b * math.sin(q) * math.sin(w), oy + a * math.cos(q) * math.sin(w) + b * math.sin(q) * math.cos(w), z) for q in [(j + .5) / 8 * TAU for j in range(8)]])
     it.loft('shaft', 'firstwood', C['wood'], R, smooth=50)
     # Two stems wind once round each other, part, and close over a tall empty almond.
-    HW = [(SPLIT, .0175), (.27, .045), (.34, .088), (.41, .112), (.465, .117), (.53, .100), (.60, .058), (.65, .020), (APEX, .0045)]; RAD = [(.045, .0100), (.075, .0150), (.10, .0165), (.16, .0195), (SPLIT, .0210), (.34, .0215), (.45, .0195), (.56, .0145), (.64, .0085), (APEX, .0050)]
+    HW = [(SPLIT, .0175), (.27, .045), (.34, .088), (.41, .112), (.465, .117), (.53, .100), (.60, .058), (.65, .020), (APEX, .0045)]; RAD = [(.045, .0100), (.075, .0150), (.10, .0165), (.16, .0195), (SPLIT, .0230), (.34, .0255), (.45, .0235), (.56, .0175), (.64, .0100), (APEX, .0050)]
     Z = [.045, .075, .11, .145, .18, SPLIT, .26, .31, .37, .43, .48, .53, .58, .63, APEX]; paths = {}
     for sx in (1, -1):
         P = []

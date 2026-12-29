@@ -124,7 +124,7 @@
   "id": "dawnmetal_shield",
   "name": "Dawnmetal Shield",
   "tris": 996,
-  "gpu_verts": 1095,
+  "gpu_verts": 1099,
   "open_edges": 0,
   "slivers": 0,
   "size": [
@@ -148,7 +148,7 @@
     "n": 0,
     "name": "shell",
     "material": "dawnmetal rim, bronze field",
-    "colour": "#efd896",
+    "colour": "#d3b46c",
     "inlays": [
      "#8c7040"
     ],
@@ -167,69 +167,53 @@
    {
     "n": 2,
     "name": "leaf_low_r",
-    "material": "dawnmetal, lower leaf",
-    "colour": "#d3b46c",
-    "inlays": [],
-    "tris": 40
-   },
-   {
-    "n": 3,
-    "name": "leaf_mid_r",
     "material": "dawnmetal",
     "colour": "#efd896",
     "inlays": [],
-    "tris": 40
+    "tris": 60
    },
    {
-    "n": 4,
+    "n": 3,
     "name": "leaf_side_r",
     "material": "dawnmetal",
     "colour": "#efd896",
     "inlays": [],
-    "tris": 40
+    "tris": 50
    },
    {
-    "n": 5,
+    "n": 4,
     "name": "leaf_crown_r",
     "material": "dawnmetal",
     "colour": "#efd896",
     "inlays": [],
-    "tris": 40
+    "tris": 50
    },
    {
-    "n": 6,
+    "n": 5,
     "name": "leaf_low_l",
-    "material": "dawnmetal, lower leaf",
-    "colour": "#d3b46c",
-    "inlays": [],
-    "tris": 40
-   },
-   {
-    "n": 7,
-    "name": "leaf_mid_l",
     "material": "dawnmetal",
     "colour": "#efd896",
     "inlays": [],
-    "tris": 40
+    "tris": 60
    },
    {
-    "n": 8,
+    "n": 6,
     "name": "leaf_side_l",
     "material": "dawnmetal",
     "colour": "#efd896",
     "inlays": [],
-    "tris": 40
+    "tris": 50
    },
    {
-    "n": 9,
+    "n": 7,
     "name": "leaf_crown_l",
     "material": "dawnmetal",
     "colour": "#efd896",
     "inlays": [],
-    "tris": 40
+    "tris": 50
    },
    {
-    "n": 10,
+    "n": 8,
     "name": "leaf_crown",
     "material": "dawnmetal",
     "colour": "#efd896",
@@ -237,7 +221,7 @@
     "tris": 20
    },
    {
-    "n": 11,
+    "n": 9,
     "name": "handle",
     "material": "bronze leather",
     "colour": "#5f4229",
@@ -245,7 +229,7 @@
     "tris": 60
    },
    {
-    "n": 12,
+    "n": 10,
     "name": "strap",
     "material": "bronze leather",
     "colour": "#5f4229",
@@ -258,22 +242,22 @@
   "id": "deepwrought_greatsword",
   "name": "Deepwrought Greatsword",
   "tris": 654,
-  "gpu_verts": 914,
+  "gpu_verts": 916,
   "open_edges": 0,
   "slivers": 0,
   "size": [
    0.51,
-   0.081,
+   0.1,
    1.552
   ],
   "min": [
    -0.255,
-   -0.041,
+   -0.05,
    -0.272
   ],
   "max": [
    0.255,
-   0.041,
+   0.05,
    1.28
   ],
   "anchors": {
@@ -368,8 +352,8 @@
  "deepwrought_shield": {
   "id": "deepwrought_shield",
   "name": "Deepwrought Shield",
-  "tris": 696,
-  "gpu_verts": 1012,
+  "tris": 704,
+  "gpu_verts": 1056,
   "open_edges": 0,
   "slivers": 0,
   "size": [
@@ -397,7 +381,7 @@
     "inlays": [
      "#a88d9d"
     ],
-    "tris": 126
+    "tris": 128
    },
    {
     "n": 1,
@@ -407,7 +391,7 @@
     "inlays": [
      "#a88d9d"
     ],
-    "tris": 126
+    "tris": 128
    },
    {
     "n": 2,
@@ -417,7 +401,7 @@
     "inlays": [
      "#a88d9d"
     ],
-    "tris": 126
+    "tris": 128
    },
    {
     "n": 3,
@@ -427,7 +411,7 @@
     "inlays": [
      "#a88d9d"
     ],
-    "tris": 126
+    "tris": 128
    },
    {
     "n": 4,
@@ -467,22 +451,22 @@
   "id": "firstwood_staff",
   "name": "Firstwood Staff",
   "tris": 916,
-  "gpu_verts": 831,
+  "gpu_verts": 833,
   "open_edges": 0,
   "slivers": 0,
   "size": [
-   0.169,
-   0.228,
+   0.177,
+   0.236,
    1.7
   ],
   "min": [
-   -0.084,
-   -0.114,
+   -0.087,
+   -0.119,
    -0.95
   ],
   "max": [
-   0.086,
-   0.113,
+   0.09,
+   0.117,
    0.75
   ],
   "anchors": {

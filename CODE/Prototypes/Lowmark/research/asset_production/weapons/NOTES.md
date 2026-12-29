@@ -11,7 +11,7 @@ Gray shapes for review, 29 December 2026. No textures yet. Nothing in `models/` 
 - **Broader greatswords.** The standard's provisional range is a blade of 5.5 to 7.5% of the length and a guard of 20 to 26%. In hand at 7.5 m that read as a one-handed sword. The blades are now 10 to 12% wide at the middle and 16 to 18% at the base, the guards 32 to 33%, close to the sheets. Length 1.55 m, grip and `grip_L` are unchanged.
 - **Dawnmetal greatsword:** the eye at the base of the blade is a real opening; the second eye below the guard is a pale inlay.
 - **Deepwrought greatsword:** the dark tenon is its own part, 10 to 13 mm below the pale faces. Its brass key is the sheet's upright lozenge; the shield has the sheet's downward wedge.
-- **Dawnmetal shield:** a bronze field lies between the rim, the leaves and the inner oval, so the leaves show at distance.
+- **Dawnmetal shield:** three nested shapes: deep gold rim with a bronze field, three pairs of broad leaves rising across it, and the inner oval with its pale line.
 - **Firstwood staff:** the head is flat, and is turned 55 degrees in the hand so that the opening shows from in front, behind and the side. The part near the hand is straight and round; the winding stem starts 7.5 cm below it.
 
 RuneScape looked at for weight and proportion only, no shapes copied: [Rune 2h sword equipped](https://runescape.wiki/w/File:Rune_2h_sword_equipped.png), [Armadyl godsword equipped](https://runescape.wiki/w/File:Armadyl_godsword_equipped.png), Dragonwilds [greatswords](https://dragonwilds.runescape.wiki/w/Greatswords) and [shields](https://dragonwilds.runescape.wiki/w/Shields). Both put the width and the craft in the lower third of the sword.
@@ -39,21 +39,19 @@ One mesh per item, `_PART` gives the part number of every vertex, vertex color i
 
 | No. | Part | Material | Color | Other colors | Triangles |
 |---|---|---|---|---|---|
-| 0 | shell | dawnmetal rim, bronze field | #efd896 | #8c7040 | 288 |
+| 0 | shell | dawnmetal rim, bronze field | #d3b46c | #8c7040 | 288 |
 | 1 | inner_oval | dawnmetal | #efd896 | #fffaf0 | 252 |
-| 2 | leaf_low_r | dawnmetal, lower leaf | #d3b46c |  | 40 |
-| 3 | leaf_mid_r | dawnmetal | #efd896 |  | 40 |
-| 4 | leaf_side_r | dawnmetal | #efd896 |  | 40 |
-| 5 | leaf_crown_r | dawnmetal | #efd896 |  | 40 |
-| 6 | leaf_low_l | dawnmetal, lower leaf | #d3b46c |  | 40 |
-| 7 | leaf_mid_l | dawnmetal | #efd896 |  | 40 |
-| 8 | leaf_side_l | dawnmetal | #efd896 |  | 40 |
-| 9 | leaf_crown_l | dawnmetal | #efd896 |  | 40 |
-| 10 | leaf_crown | dawnmetal | #efd896 |  | 20 |
-| 11 | handle | bronze leather | #5f4229 |  | 60 |
-| 12 | strap | bronze leather | #5f4229 |  | 56 |
+| 2 | leaf_low_r | dawnmetal | #efd896 |  | 60 |
+| 3 | leaf_side_r | dawnmetal | #efd896 |  | 50 |
+| 4 | leaf_crown_r | dawnmetal | #efd896 |  | 50 |
+| 5 | leaf_low_l | dawnmetal | #efd896 |  | 60 |
+| 6 | leaf_side_l | dawnmetal | #efd896 |  | 50 |
+| 7 | leaf_crown_l | dawnmetal | #efd896 |  | 50 |
+| 8 | leaf_crown | dawnmetal | #efd896 |  | 20 |
+| 9 | handle | bronze leather | #5f4229 |  | 60 |
+| 10 | strap | bronze leather | #5f4229 |  | 56 |
 
-### Deepwrought Greatsword: 654 triangles, 0.51 x 0.08 x 1.55 m
+### Deepwrought Greatsword: 654 triangles, 0.51 x 0.10 x 1.55 m
 
 | No. | Part | Material | Color | Other colors | Triangles |
 |---|---|---|---|---|---|
@@ -67,20 +65,20 @@ One mesh per item, `_PART` gives the part number of every vertex, vertex color i
 | 7 | neck | deepwrought dark | #3f2a39 |  | 28 |
 | 8 | pommel | deepwrought pale | #a88d9d |  | 60 |
 
-### Deepwrought Shield: 696 triangles, 0.60 x 0.24 x 0.74 m
+### Deepwrought Shield: 704 triangles, 0.60 x 0.24 x 0.74 m
 
 | No. | Part | Material | Color | Other colors | Triangles |
 |---|---|---|---|---|---|
-| 0 | stone_upper_r | deepwrought pale rim, plum face | #80596f | #a88d9d | 126 |
-| 1 | stone_upper_l | deepwrought pale rim, plum face | #80596f | #a88d9d | 126 |
-| 2 | stone_lower_r | deepwrought pale rim, plum face | #80596f | #a88d9d | 126 |
-| 3 | stone_lower_l | deepwrought pale rim, plum face | #80596f | #a88d9d | 126 |
+| 0 | stone_upper_r | deepwrought pale rim, plum face | #80596f | #a88d9d | 128 |
+| 1 | stone_upper_l | deepwrought pale rim, plum face | #80596f | #a88d9d | 128 |
+| 2 | stone_lower_r | deepwrought pale rim, plum face | #80596f | #a88d9d | 128 |
+| 3 | stone_lower_l | deepwrought pale rim, plum face | #80596f | #a88d9d | 128 |
 | 4 | dark_block | deepwrought dark | #3f2a39 |  | 48 |
 | 5 | key | old brass | #b08a45 |  | 28 |
 | 6 | handle | gray hide | #8b8378 |  | 60 |
 | 7 | strap | gray hide | #8b8378 |  | 56 |
 
-### Firstwood Staff: 916 triangles, 0.17 x 0.23 x 1.70 m
+### Firstwood Staff: 916 triangles, 0.18 x 0.24 x 1.70 m
 
 | No. | Part | Material | Color | Other colors | Triangles |
 |---|---|---|---|---|---|
