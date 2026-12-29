@@ -3,6 +3,24 @@
 Experimental, 26 December 2026. Covers section 8 of `benchmarks/BRIEF.md`, the speed half of section 5 and the
 matched views of section 9. Nothing here touches the live game. Fitting limits are in `BENCHMARK_LIMITS.md`.
 
+## Six corrected sets and the rebuilt Dawnmetal, unpainted (December 29)
+
+All seven **pass movement** on both bodies. Files: 742680ae (Copper is unchanged there since 6baa40e7), Dawnmetal da45492f. Each had the full suite of 45 moves and twelve held moments in the development build at the closest player zoom (`devshots.mjs moves`). Pictures are still frames, not playback. Not tested: mixed outfits, speed, painted versions.
+
+| Set | Crossings, man / woman | Skin |
+|---|---|---|
+| Copper | 265 / 261 | man's head, at most 13 points (casting) |
+| Goat leather | 306 / 342 | up to 30 points at 0 mm at the man's right upper arm in casting, 17 points at 1.3 mm in rod casting; not seen from the player cameras |
+| Ridge wool | 227 / 246 | bare hands, up to 20 points |
+| Homespun | 261 / 358 | bare hands, up to 21 points |
+| Stillsilver | 241 / 219 | man's head, 3 points |
+| Ashsteel | 26 / 69 | man's head, 3 points |
+| Dawnmetal, rebuilt | 195 / 221 | man's head, 3 points |
+
+- **Copper:** the hip plates now bend at their upper edge (.36 to 1.26; the version passed on December 27 stayed at .86 to 1). Close up this shows as a small gap or crease under the belt in running. It does not show from the player cameras.
+- **Dawnmetal:** the ivory cloth in the arm opening no longer stands out against the metal. Two small points can be seen at the closest zoom and do not hold the set: gray creases in the cloth under the raised arm in chopping (about .7 s), and a short peg with a dark end on each side of the hip that reads as a stray mark.
+- Ridge wool's first run failed on a file collision between two of my own test runs; the figures are from the repeat.
+
 ## Camera standard for all checks, and casting in the development build (December 29)
 
 **Standard, by Collin's decision of December 29:** a flaw blocks work only if it shows at the default game camera (7.5 m, 32 degrees) or at the closest zoom a player can reach (3.3 m, tilt 12 to 68 degrees), at normal speed. Flaws visible only from nearer are noted and do not block. Close views remain the way to diagnose.

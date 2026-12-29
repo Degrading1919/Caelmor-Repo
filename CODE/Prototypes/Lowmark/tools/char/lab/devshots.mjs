@@ -66,6 +66,17 @@ try {
    const pic = await p.evaluate(async ([rows, times]) => {const Q = 330, cv = document.createElement('canvas'); cv.width = Q * times.length; cv.height = Q * rows.length; const g = cv.getContext('2d'); g.font = '15px Arial'; for (const [r, [k, d, row]] of rows.entries()) for (const [c, u] of row.entries()) {const im = new Image(); im.src = u; await im.decode(); const s = d > 5 ? 330 : 600; g.drawImage(im, 640 - s / 2, d > 5 ? 170 : 50, s, s, c * Q, r * Q, Q, Q); g.fillStyle = '#fff'; g.fillText(`${k}, ${times[c]} s`, c * Q + 6, r * Q + 18)} return cv.toDataURL('image/jpeg', .9)}, [rows, times]);
    await writeFile(`${OUT}${name}_${set}_${NAME[body]}.jpg`, Buffer.from(pic.split(',')[1], 'base64')); console.log(set, NAME[body], 'done')}
  }
+ // Any movement held at given moments, from the closest zoom a player can reach (and the default camera with --far): --poses "walk@.3,run@.5:180,chop@.8:-60" (degrees round the figure).
+ if (mode === 'moves') {
+  const poses = arg('--poses', 'idle@0,idle@0:180,walk@.3:60,walk@.8:-60,run@.2:30,run@.5:0,run@.5:180,chop@.7:-60,chop@.8:0,bow@1:0,slash_1h@.5:0,cast@2.4:0').split(','), name = arg('--out', 'moves'), D = process.argv.includes('--far') ? 7.5 : 3.3;
+  const [X, Z, F] = arg('--at', '8,-3,.5').split(',').map(Number), p = await open(1280, 720); await p.evaluate(a => {lab.streamBudget = 30; dev.place = a; lab.focus = {x: a[0], z: a[1]}}, [X, Z, F]); await p.waitForTimeout(3000); await settle(p, 2000);
+  for (const body of BODIES) for (const set of SETS) {
+   await p.evaluate(async ([s, b]) => {lab.freeze = false; dev.pose = null; dev.set = s; dev.arms = false; await dev.body(b)}, [set, body]); await p.waitForTimeout(900);
+   const pic = await p.evaluate(async ([poses, D]) => {const Q = 330, C = 6, cv = document.createElement('canvas'), [x, z, f] = dev.place; cv.width = Q * C; cv.height = Q * Math.ceil(poses.length / C); const g = cv.getContext('2d'); g.font = '15px Arial'; lab.freeze = true; let t = lab.player.userData.body.now;
+    for (const [i, q] of poses.entries()) {const [clip, r] = q.split('@'), [at, deg = 0] = r.split(':'); dev.pose = clip.split('+').map(c => [c, +at]); lab.shot([x, lab.world.seat(x, z) + 1, z, D, f + deg * Math.PI / 180, 32, 58]); for (let k = 0; k < 4; k++) lab.frame(t += 1 / 60, 1 / 60); const s = D > 5 ? 200 : 400; g.drawImage(lab.r.domElement, 640 - s / 2, 360 - s / 2, s, s, (i % C) * Q, Math.floor(i / C) * Q, Q, Q); g.fillStyle = '#fff'; g.fillText(`${clip} ${at} s, ${deg}`, (i % C) * Q + 6, Math.floor(i / C) * Q + 18)}
+    dev.pose = null; lab.freeze = false; return cv.toDataURL('image/jpeg', .92)}, [poses, D]);
+   await writeFile(`${OUT}${name}_${set}_${NAME[body]}.jpg`, Buffer.from(pic.split(',')[1], 'base64')); console.log(set, NAME[body], 'done')}
+ }
  if (mode === 'cast') {
   const [X, Z, F] = arg('--at', '0,0,0').split(',').map(Number), W = 480, H = 560, p = await open(W, H), res = {}; await p.evaluate(a => {dev.place = a; lab.focus = {x: a[0], z: a[1]}}, [X, Z, F]); await settle(p, 2500);
   for (const body of BODIES) for (const set of SETS) {
