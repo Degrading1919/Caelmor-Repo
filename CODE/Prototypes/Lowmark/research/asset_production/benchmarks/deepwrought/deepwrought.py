@@ -131,17 +131,18 @@ def collar(it, b, f):
 def shoulders(it, b, f):
     """A long worn lintel over the shoulder. A dark tongue fills the large notch in its lower edge and runs down into the arm stone."""
     J = b.J; h, e = J['LeftArm'], b.E['LeftArm']; d = (e - h).normalized(); o = Vector((-d.z, 0, d.x)).normalized(); o = o if o.x > 0 else -o; q = lambda t, r: h + (e - h) * t + o * r; r0 = (.090, .084)[b.k]; LA = lambda v: (lambda w, S_: {S_ + 'Arm': w, S_ + 'Shoulder': 1 - w} if w < 1 else {S_ + 'Arm': 1})(mix(.15, 1., soft((abs(v.x) - h.x + .050 * f) / (.085 * f))), 'Left' if v.x > 0 else 'Right')
-    P = [*Z(b, [(.116, 1.462), (.140, 1.470), (.166, 1.468)], [(.096, 1.402), (.116, 1.410), (.140, 1.408)]), (h.x + .056 * f, h.z + .104 * f), (h.x + .118 * f, h.z + .094 * f), (h.x + .146 * f, h.z + .064 * f)] + [(p.x, p.z) for p in (q(.22, r0 * 1.36), q(.40, r0 * 1.18), q(.62, r0 * 1.04), q(.86, r0 * .93))]
+    P = [*Z(b, [(.116, 1.462), (.140, 1.470), (.166, 1.468)], [(.096, 1.402), (.116, 1.410), (.140, 1.408)]), (h.x + .044 * f, h.z + .092 * f), (h.x + .098 * f, h.z + .068 * f), (h.x + .130 * f, h.z + .032 * f)] + [(p.x, p.z) for p in (q(.24, r0 * 1.24), q(.42, r0 * 1.08), q(.62, r0 * .95), q(.86, r0 * .82))]
     C2 = lambda a: math.radians(a)
     class Box(Sweep):      # like Sweep, but squarer round the arm
         def __call__(s, a, h_, o_=0.):
-            e_ = .02; x = Vector((s.x(h_ + e_) - s.x(h_ - e_), 0, s.z(h_ + e_) - s.z(h_ - e_))).normalized(); n = Vector((-x.z, 0, x.x)); r = C2(a); c = Vector((s.x(h_), s.y(h_), s.z(h_))); k = 2 / 3.0; sn, cs = math.sin(r), math.cos(r); sq = math.copysign(abs(sn) ** k, sn); cq = abs(cs) ** k * (1 if cs > 0 else -1); g = Vector((0, sn * abs(sn) ** .5, 0)) + n * cs * abs(cs) ** .5
+            e_ = .02; x = Vector((s.x(h_ + e_) - s.x(h_ - e_), 0, s.z(h_ + e_) - s.z(h_ - e_))).normalized(); n = Vector((-x.z, 0, x.x)); r = C2(a); c = Vector((s.x(h_), s.y(h_), s.z(h_))); k = 2 / 2.45; sn, cs = math.sin(r), math.cos(r); sq = math.copysign(abs(sn) ** k, sn); cq = abs(cs) ** k * (1 if cs > 0 else -1); g = Vector((0, sn * abs(sn) ** .5, 0)) + n * cs * abs(cs) ** .5
             return c + Vector((0, 1, 0)) * s.d(h_) * sq - n * (s.r(h_) * (1 - cq)) + g.normalized() * o_
-    G = Box(P, ((0, .074), (.25, .092), (.5, .094), (1, .084)), ((0, .040 * f), (.12, .056 * f), (.30, .078 * f), (.5, .092 * f), (1, .082 * f)), ((0, h.y - .004), (.5, h.y - .006), (1, e.y + (h.y - e.y) * .25))); Lh = G.len
+    G = Box(P, ((0, .074), (.25, .090), (.5, .089), (1, .070)), ((0, .040 * f), (.12, .056 * f), (.30, .076 * f), (.5, .086 * f), (1, .070 * f)), ((0, h.y - .004), (.5, h.y - .006), (1, e.y + (h.y - e.y) * .25))); Lh = G.len
     zt = lambda zz: next((i / 200 for i in range(60, 200) if G.z(i / 200) < zz), 1.); hs, ha = zt(Z(b, 1.196, 1.214)), zt(Z(b, 1.155, 1.176)); nt = .046 * f / Lh
     hc = zt(h.z + .066 * f); hk = mix(.20, hc, .52); h1, h2 = mix(hc, hs, .22), mix(hc, hs, .66)
-    stone(it, G, [-86, -58, -24, 24, 58, 86], [.0, .20, hk, hk + .022, hc, h1, h2, hs], lambda i, j: j != 5 or i != 2, lambda x, y: .0270 if y < hk + .01 else .0165, LA, 'lintel', th=.030, w=.0150, r=.002, bulge=.004)
-    stone(it, G, [-25.5, 0, 25.5], [h1 - .006, h2 + .006], AL, .0400, LA, 'core', ramp=CORE, th=.050, w=.0080, e=.002, r=.002, bulge=0.)
+    def GT(a, h_, o_=0.): k_ = soft((h_ - h1) / (hs - h1)); return G(a * mix(1., .74, k_), h_ - .085 * k_ * (abs(a) / 86) ** 1.4, o_)      # the lower end narrows to a blunt shield
+    stone(it, GT, [-86, -58, -24, 24, 58, 86], [.0, .20, hk, hk + .022, hc, h1, h2, hs], lambda i, j: j != 5 or i != 2, lambda x, y: mix(.0215, .0245, soft(y / .2)) if y < hk + .01 else .0145, LA, 'lintel', th=.030, w=.0150, r=.002, bulge=.004)
+    stone(it, G, [-25.5, 0, 25.5], [h1 - .006, h2 + .006], AL, .0330, LA, 'core', ramp=CORE, th=.044, w=.0080, e=.002, r=.002, bulge=0.)
     plate(it, G, -116, 116, .0, .62, cols=SP(11), rows=(.25, .5, .75), off=-.018, rim='', edges='', bind=LA, role='wrap', ramp=MAIL, name='pad', smooth=60)
 
 def hands(b):
@@ -233,24 +234,24 @@ def feet(b):
 
 def head(b):
     it = new(b, 'Keyed Helm', 'head'); M = Head(b, .011); f = (1., .95)[b.k]; eye, chin, ap = Z(b, 1.592, 1.552), Z(b, 1.488, 1.438), Z(b, 1.718, 1.674); rx, rf, cy = M.rx * 1.03, M.ry * 1.02, M.cy; fr = lambda x, y, h: Vector((x, cy - y, h)); z0 = eye + .045 * f; nb = chin + Z(b, .040, .022)
-    H = Hull([(z, w * rx, a * rf, c * rf, k) for z, w, a, c, k in ((chin - .03, .80, .94, .96, 2.5), (chin + .035, .90, 1.02, 1.01, 2.6), (eye - .02, .985, 1.05, 1.05, 2.7), (eye + .034, 1.0, 1.05, 1.07, 2.7), (ap, 1., 1.05, 1.07, 2.7))], fr); zc = eye + .030; rz = ap - zc; pw, pc = 2 / 2.75, 2 / 4.2; se = lambda v, k=pw: math.copysign(abs(v) ** k, v)
-    zr, zt = zc + .56 * rz, ap - .002; ryr = rf * .60; xr = .020 * f; u_ = zr - zc
+    H = Hull([(z, w * rx, a * rf, c * rf, k) for z, w, a, c, k in ((chin - .03, .57, .97, .92, 2.05), (chin + .035, .74, 1.04, 1.0, 2.15), (eye - .02, .955, 1.06, 1.05, 2.4), (eye + .034, 1.0, 1.05, 1.07, 2.45), (ap, .97, 1.02, 1.05, 2.4))], fr); zc = eye + .030; rz = ap - zc; pw, pc = 2 / 2.75, 2 / 4.2; se = lambda v, k=pw: math.copysign(abs(v) ** k, v)
+    zr, zt = zc + .50 * rz, ap + .004; ryr = rf * .60; xr = .020 * f; u_ = zr - zc
     def base(a, s):      # s: below 1 the upright wall, 1 to 2 the slab that leans in to the ridge
-        w = H(a, zc + min(s, 1.) * u_, 0.)
+        w = H(a, zc + min(s, 1.) * u_, -.013 * f * soft((min(s, 1.) - .44) / .56))
         if s <= 1: return w
-        q = min(a, 180 - a); return w.lerp(Vector((xr * soft(q / 13) if a else 0., cy + rf * .02 - ryr * se(math.cos(math.radians(a)), .8), zt)), s - 1)
+        q = min(a, 180 - a); return w.lerp(Vector((xr * soft(q / 13) if a else 0., cy + rf * .02 - ryr * se(math.cos(math.radians(a)), .8), zt)), s - 1) + Vector((math.sin(math.radians(a)) * .5, -math.cos(math.radians(a)) * .5, .8)) * (.017 * f * math.sin(math.pi * (s - 1)))
     def D(a, s, o=0.):
         s0, s1 = (s - .08, s + .08) if s != 1 else (.92, 1.08); s1 = min(s1, 2.); n = (base(a + 2, min(s, 1.98)) - base(a - 2, min(s, 1.98))).cross(base(a, s1) - base(a, s0)).normalized(); P = base(a, s); n = n if n.dot(P - Vector((0, cy, zc - .02))) > 0 else -n; return P + n * o
-    CL = [(-.52, H(0, zc - .52 * u_)), (0, H(0, zc)), (1, H(0, zr)), (2, Vector((0, cy + rf * .02 - ryr, zt))), (3, Vector((0, cy + rf * .02 + ryr, zt))), (4, H(180, zr)), (5, H(180, zc)), (6, H(180, nb - .004))]
+    RD = lambda y, z_: Vector((0, cy + rf * .02 + y * ryr, zt + (z_ - .008) * f)); CL = [(-.52, H(0, zc - .52 * u_)), (0, H(0, zc)), (1, H(0, zr, -.013 * f)), (2, RD(-.86, -.004)), (2.5, RD(-.30, .008)), (3, RD(.45, .006)), (3.5, RD(1.0, -.010)), (4, H(180, zr, -.013 * f)), (5, H(180, zc)), (6, H(180, nb - .004))]
     def W(x, q, o=0.):      # the wedge along the middle, from the brow over the ridge to the nape
         c = lambda v: next(A_.lerp(B__, (v - p) / (r_ - p)) for (p, A_), (r_, B__) in zip(CL, CL[1:]) if v <= r_ + 1e-9); q = min(6., max(-.52, q)); d = c(min(6., q + .12)) - c(max(-.52, q - .12)); n = Vector((0, d.z, -d.y)).normalized() * (1 if d.z * -1 <= 0 else 1); m = c(q) - Vector((0, cy, zc - .03)); n = n if n.dot(m) > 0 else -n; return c(q) + Vector((x, 0, 0)) + n * o
     hs = dict(th=.014, w=.0085, e=.0028, r=.010); dk = dict(rim='', edges='', bind=HD, role='dark', ramp=DARK, name='slit', smooth=60)
     plate(it, lambda a, h, o=0.: H(a, h, o - .004 + .0065 * soft(1 - abs(a) / 16)), 0, 180, zc + .002, lambda s: mix(chin + .004, nb + .004, soft((s - .4) / .3)), cols=SP(9), rows=(.25, .6), off=0., center=True, **dk); plate(it, lambda a, h, o=0.: D(a, h, o - .003), 0, 180, 0, 2, cols=SP(12), rows=(.25, .5, .75), off=0., center=True, **dk)
     # each crown half is one stone: an upright wall that ends in a thick lintel over the eyes, and a slab that leans in to the wedge
-    ea = lambda a: 12 + 0 * a; stone(it, D, [12, 46, 76, 112, 138, 168], [-.52, .30, .44, 1., 2.], AL, lambda a, s: .0160 + .0100 * soft((78 - a) / 26) * soft((.44 - s) / .12), HD, 'crown', bulge=0., skip='b', **{**hs, 'th': .020, 'w': .0080})
-    stone(it, lambda x, q, o=0.: W(x * curve((-.52, 1.18), (1, 1.05), (2, .92), (3, .80), (6, .66))(q), q, o), [-.0300 * f, .0300 * f], [-.52, .30, 1., 2., 3., 4., 5., 6.], AL, .0310, HD, 'capstone', both=False, ramp=CORE, th=.034, w=.0080, e=.0026, r=.006, bulge=0.)
+    ea = lambda a: 12 + 0 * a; stone(it, D, [12, 46, 76, 112, 138, 168], [-.52, .30, .44, 1., 1.42, 2.], AL, lambda a, s: .0160 + .0085 * soft((78 - a) / 26) * soft((.44 - s) / .12), HD, 'crown', bulge=0., skip='b', **{**hs, 'th': .020, 'w': .0080})
+    stone(it, lambda x, q, o=0.: W(x * curve((-.52, 1.18), (1, 1.10), (2, 1.08), (3, 1.10), (4, 1.08), (6, .92))(q), q, o), [-.0300 * f, .0300 * f], [-.52, .30, 1., 2., 2.5, 3., 3.5, 4., 5., 6.], AL, .0285, HD, 'capstone', both=False, ramp=CORE, th=.051, w=.0080, e=.0026, r=.006, bulge=0.)
     # each cheek is one slab from the narrow slit in front, up over the temple and round to the nape
-    stone(it, H, [0, 34, 64, 104, 140, 171], [zc + .012, eye - .012, nb, chin - .016 * f], lambda i, j: (j == 0 and i > 1) or j == 1 or (j == 2 and i < 3), lambda a, h: .0100 + .004 * f * soft((nb + .03 - h) / .04) * soft((a - 104) / 30), HD, 'cheek', bulge=.003, div=2, skip='l', **{**hs, 'th': .018, 'w': .0090, 'r': .012})
+    JW = lambda a, h, o=0.: H(a, h - .015 * f * (1 - soft(a / 62)) * soft((nb + .035 - h) / .05), o); stone(it, JW, [0, 34, 64, 104, 140, 171], [zc + .012, eye - .012, nb, chin - .016 * f], lambda i, j: (j == 0 and i > 1) or j == 1 or (j == 2 and i < 3), lambda a, h: .0100 + .009 * f * (1 - soft(a / 34)) + .004 * f * soft((nb + .03 - h) / .04) * soft((a - 104) / 30), HD, 'cheek', bulge=.003, div=2, skip='l', **{**hs, 'th': .018, 'w': .0090, 'r': .012})
     aventail(it, b, H, chin, f); return it
 
 def aventail(it, b, H, chin, f):

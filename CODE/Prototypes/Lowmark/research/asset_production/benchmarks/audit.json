@@ -2446,66 +2446,66 @@
   "name": "Deepwrought Keyed Helm",
   "category": "head",
   "family": "steel",
-  "tris": 2328,
+  "tris": 2456,
   "budget": 9000,
-  "gpu_verts": 2787,
+  "gpu_verts": 2859,
   "zones": 3,
   "draw_calls": 1,
   "open_edges": 0,
   "sliver_tris": 0,
   "size": [
-   0.237,
-   0.295,
-   0.307
+   0.236,
+   0.29,
+   0.31
   ],
   "min": [
    -0.118,
-   -0.163,
+   -0.161,
    1.396
   ],
   "max": [
    0.118,
-   0.132,
-   1.702
+   0.13,
+   1.706
   ],
   "anchors": {},
   "set": "deepwrought_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 115992
+  "glb_bytes": 119352
  },
  "deepwrought_head_male": {
   "id": "deepwrought_head_male",
   "name": "Deepwrought Keyed Helm",
   "category": "head",
   "family": "steel",
-  "tris": 2328,
+  "tris": 2456,
   "budget": 9000,
-  "gpu_verts": 2791,
+  "gpu_verts": 2852,
   "zones": 3,
   "draw_calls": 1,
   "open_edges": 0,
   "sliver_tris": 0,
   "size": [
-   0.213,
-   0.289,
-   0.3
+   0.212,
+   0.285,
+   0.304
   ],
   "min": [
    -0.106,
-   -0.143,
+   -0.141,
    1.446
   ],
   "max": [
    0.106,
-   0.146,
-   1.746
+   0.144,
+   1.75
   ],
   "anchors": {},
   "set": "deepwrought_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 116132
+  "glb_bytes": 119132
  },
  "deepwrought_legs_female": {
   "id": "deepwrought_legs_female",
@@ -2578,16 +2578,16 @@
   "name": "Deepwrought Keyed Plate",
   "category": "torso",
   "family": "steel",
-  "tris": 5792,
+  "tris": 5536,
   "budget": 9000,
-  "gpu_verts": 7803,
+  "gpu_verts": 7400,
   "zones": 2,
   "draw_calls": 1,
   "open_edges": 0,
   "sliver_tris": 0,
   "size": [
    0.707,
-   0.358,
+   0.35,
    0.531
   ],
   "min": [
@@ -2597,23 +2597,23 @@
   ],
   "max": [
    0.354,
-   0.189,
+   0.182,
    1.479
   ],
   "anchors": {},
   "set": "deepwrought_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 485200
+  "glb_bytes": 461096
  },
  "deepwrought_torso_male": {
   "id": "deepwrought_torso_male",
   "name": "Deepwrought Keyed Plate",
   "category": "torso",
   "family": "steel",
-  "tris": 5750,
+  "tris": 5494,
   "budget": 9000,
-  "gpu_verts": 7725,
+  "gpu_verts": 7350,
   "zones": 2,
   "draw_calls": 1,
   "open_edges": 0,
@@ -2637,7 +2637,7 @@
   "set": "deepwrought_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 480876
+  "glb_bytes": 458116
  },
  "echohewn_feet_female": {
   "id": "echohewn_feet_female",
