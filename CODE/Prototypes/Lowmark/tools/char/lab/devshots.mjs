@@ -2,12 +2,13 @@
 //   node tools/char/lab/devshots.mjs spots                      sunlit and shaded places with a clear view
 //   node tools/char/lab/devshots.mjs scenes --rev C [--only daylight] [--out name]   each set in three lights at the game's three distances, and with its weapon
 //   node tools/char/lab/devshots.mjs cast --rev C [--sets a,b]  the corrected cast at 60 frames a second, front and side: frames, clearance, smoothness
+//   node tools/char/lab/devshots.mjs gamecast --rev C [--from benchmarks] --sets a,b [--video] [--times 1.2,2.4]   the cast from the cameras a player can reach
 import {mkdir, writeFile, rm} from 'node:fs/promises';
 import {start} from './devgame.mjs';
 import {launch} from '../../harness.mjs';
 const arg = (k, d) => {const i = process.argv.indexOf(k); return i > 0 ? process.argv[i + 1] : d}, mode = process.argv[2], OUT = '.work/char/suite/', REV = arg('--rev', '');
 const SETS = arg('--sets', 'steel,stillwaterserpent,echohewn').split(','), BODIES = arg('--bodies', 'b,a').split(','), NAME = {a: 'female', b: 'male'};
-const g = await start({port: +arg('--port', 4232), rev: REV}); let b;
+const g = await start({port: +arg('--port', 4232), rev: REV, from: arg('--from', 'painted'), sets: arg('--sets', '')}); let b;
 const open = async (w, h) => {const p = await (await b.newContext({viewport: {width: w, height: h}})).newPage(); p.setDefaultTimeout(0); p.on('pageerror', e => console.log('ERR', String(e.stack).slice(0, 500))); await p.goto(g.url + '&auto'); await p.waitForFunction(() => window.dev?.ready, null, {timeout: 120000}); await settle(p, 3000); return p};
 const settle = async (p, ms = 800) => {await p.waitForTimeout(400); await p.waitForFunction(() => !lab.res.queue.length && !lab.places.pending.length, null, {timeout: 90000}); await p.waitForTimeout(ms)};
 try {
@@ -50,6 +51,20 @@ try {
     for (let k = 0; k < 386; k++) {if (k === 30) dev.cast(); lab.frame(t += 1 / 60, 1 / 60); see('played', (k - 30) / 60)}
     for (let s = 0; s < 5.35; s += 1 / 30) {S.setPose(h, 'cast_old', s); see('original', s)} lab.freeze = false; return out});
    for (const [k, o] of Object.entries(r)) console.log(NAME[body], k, 'frames', o.frames, 'points', o.most, '/', o.pts, 'depth mm', o.mm, 'at', o.at.slice(0, 1).join(), '-', o.at.slice(-1).join(), o.at.join(' ').slice(0, 220), 'tris', o.tris)}
+ }
+ // The cast as a player can see it: default camera, closest zoom, and closest zoom at the lowest tilt (12 degrees), from the front and from the side the arm opening faces.
+ if (mode === 'gamecast') {
+  const VIEWS = {'default': [7.5, 32, 0], 'default, from the right': [7.5, 32, -.8], 'closest zoom': [3.3, 32, 0], 'closest, low tilt': [3.3, 12, 0], 'closest, from the right': [3.3, 32, -.8]}, times = arg('--times', '0,1.2,2.4,2.8,3.4,3.8,4.3').split(',').map(Number), video = process.argv.includes('--video'), name = arg('--out', 'gamecast');
+  const [X, Z, F] = arg('--at', '8,-3,.5').split(',').map(Number), p = await open(1280, 720); await p.evaluate(a => {lab.streamBudget = 30; dev.place = a; lab.focus = {x: a[0], z: a[1]}}, [X, Z, F]); await p.waitForTimeout(3000); await settle(p, 2000);
+  for (const body of BODIES) for (const set of SETS) {
+   await p.evaluate(async ([s, b]) => {lab.freeze = false; dev.set = s; dev.arms = false; await dev.body(b)}, [set, body]); await p.waitForTimeout(900); await p.evaluate(() => {lab.freeze = true; dev.t = lab.player.userData.body.now}); await p.waitForTimeout(80);
+   const rows = [];
+   for (const [k, v] of Object.entries(VIEWS)) {const film = video && /^(default|closest zoom)$/.test(k), dir = `${OUT}gamecast_${set}_${NAME[body]}_${k.replace(/\W+/g, '_')}/`; if (film) {await rm(dir, {recursive: true, force: true}); await mkdir(dir, {recursive: true})}
+    const n = 30 + 60 * 5 + 45, row = []; for (let i = 0; i < n; i += 30) {const out = await p.evaluate(([i, n, [d, tilt, turn], film, times]) => {const o = [], [x, z, f] = dev.place; for (let j = i; j < Math.min(n, i + 30); j++) {const keep = times.some(q => Math.round(q * 60) + 30 === j); if (film || keep) lab.shot([x, lab.world.seat(x, z) + 1.17, z, d, f + turn, tilt, 58]); if (j === 30) dev.cast(); dev.t += 1 / 60; lab.frame(dev.t, 1 / 60); o.push([film || keep ? lab.r.domElement.toDataURL('image/jpeg', .92) : null, keep])} return o}, [i, n, v, film, times]);
+     for (const [j, [u, keep]] of out.entries()) {if (film) await writeFile(dir + String(i + j).padStart(4, '0') + '.jpg', Buffer.from(u.split(',')[1], 'base64')); if (keep) row.push(u)}}
+    rows.push([k, v[0], row]); await p.evaluate(() => {lab.player.userData.motion.cast = -99})}
+   const pic = await p.evaluate(async ([rows, times]) => {const Q = 330, cv = document.createElement('canvas'); cv.width = Q * times.length; cv.height = Q * rows.length; const g = cv.getContext('2d'); g.font = '15px Arial'; for (const [r, [k, d, row]] of rows.entries()) for (const [c, u] of row.entries()) {const im = new Image(); im.src = u; await im.decode(); const s = d > 5 ? 330 : 600; g.drawImage(im, 640 - s / 2, d > 5 ? 170 : 50, s, s, c * Q, r * Q, Q, Q); g.fillStyle = '#fff'; g.fillText(`${k}, ${times[c]} s`, c * Q + 6, r * Q + 18)} return cv.toDataURL('image/jpeg', .9)}, [rows, times]);
+   await writeFile(`${OUT}${name}_${set}_${NAME[body]}.jpg`, Buffer.from(pic.split(',')[1], 'base64')); console.log(set, NAME[body], 'done')}
  }
  if (mode === 'cast') {
   const [X, Z, F] = arg('--at', '0,0,0').split(',').map(Number), W = 480, H = 560, p = await open(W, H), res = {}; await p.evaluate(a => {dev.place = a; lab.focus = {x: a[0], z: a[1]}}, [X, Z, F]); await settle(p, 2500);

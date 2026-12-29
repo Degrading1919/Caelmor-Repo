@@ -1,9 +1,9 @@
 // The page side of devgame.mjs: dresses the player in a benchmark set and plays the cast. window.dev is used by devshots.mjs.
 const until = async f => {while (!f()) await new Promise(r => setTimeout(r, 100))};
 await until(() => window.ready && window.lab?.live?.state?.me?.ready);
-const {paint, rev} = await (await fetch('/dev/set.json')).json(), G = window.lab, T = await import('three');
+const {paint, rev, sets} = await (await fetch('/dev/set.json')).json(), G = window.lab, T = await import('three');
 await import('/dev/core.js'); const L = window.L, S = await import('/tools/char/lab/lab_suite.js'), look = await import('/core/ui/look.js'), {CLIMATES} = await import('/core/atmosphere.js');
-const M = 'glb:/research/asset_production/textures/glb/', SLOTS = ['head', 'torso', 'legs', 'feet', 'hands'], SETS = ['', 'steel', 'stillwaterserpent', 'echohewn'];
+const M = 'glb:/research/asset_production/textures/glb/', SLOTS = ['head', 'torso', 'legs', 'feet', 'hands'], SETS = ['', ...(sets || ['steel', 'stillwaterserpent', 'echohewn'])];
 export const ARMS = {steel: [M + 'steel_sword.glb', M + 'steel_shield.glb'], stillwaterserpent: ['', M + 'stillwillow_bow.glb'], echohewn: [M + 'stillwillow_staff.glb', '']};
 const urls = (set, male) => set ? SLOTS.map(s => `${paint}${set}_${s}_${male ? 'male' : 'female'}.glb`) : [];
 // The reflection follows the place's light, as the texture thread's note asks: one image per light preset.
@@ -27,7 +27,7 @@ dev.body = b => {const l = [...(p.userData.look || '1,2,0,1,0,1,2').split(',').m
 dev.cast = () => {p.userData.motion.cast = p.userData.body.now};
 // Stand the figure anywhere ([x, z, facing]) without walking there; the host's own position is not touched. Empty: back to the host's place.
 dev.place = dev.pose = null; {const own = G.live.animate; G.live.animate = (...a) => {own(...a); if (!dev.place) return; const [x, z, f] = dev.place; p.position.set(x, G.world.seat(x, z), z); p.rotation.set(0, f, 0); if (dev.pose) {L.pose(p, dev.pose); p.updateMatrixWorld(true)}}}
-await until(() => p.userData.body); await dev.dress('steel');
-addEventListener('keydown', e => {if (dev.busy) return; const i = SETS.indexOf(dev.set); if (e.key === 'F6') dev.dress(SETS[(i + 1) % 4]); else if (e.key === 'F7') dev.dress(dev.set, !dev.arms); else if (e.key === 'F8') dev.body(malePlayer() ? 'a' : 'b'); else if (e.key === 'F9') dev.cast(); else return; e.preventDefault()});
+await until(() => p.userData.body); await dev.dress(SETS[1]);
+addEventListener('keydown', e => {if (dev.busy) return; const i = SETS.indexOf(dev.set); if (e.key === 'F6') dev.dress(SETS[(i + 1) % SETS.length]); else if (e.key === 'F7') dev.dress(dev.set, !dev.arms); else if (e.key === 'F8') dev.body(malePlayer() ? 'a' : 'b'); else if (e.key === 'F9') dev.cast(); else return; e.preventDefault()});
 setInterval(() => {if (!dev.busy && p.userData.body && p.userData.body !== dev.worn) dev.dress(); else if (!dev.busy) shine()}, 500);   // the host re-dressed the player, or the light changed
 dev.ready = true;

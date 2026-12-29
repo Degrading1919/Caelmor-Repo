@@ -3,6 +3,18 @@
 Experimental, 26 December 2026. Covers section 8 of `benchmarks/BRIEF.md`, the speed half of section 5 and the
 matched views of section 9. Nothing here touches the live game. Fitting limits are in `BENCHMARK_LIMITS.md`.
 
+## Camera standard for all checks, and casting in the development build (December 29)
+
+**Standard, by Collin's decision of December 29:** a flaw blocks work only if it shows at the default game camera (7.5 m, 32 degrees) or at the closest zoom a player can reach (3.3 m, tilt 12 to 68 degrees), at normal speed. Flaws visible only from nearer are noted and do not block. Close views remain the way to diagnose.
+
+**The corrected casting motion is in the development build.** It is approved for that build only, not for the live game. `devgame.mjs` now stops with a message if the corrected clip is missing, instead of playing the original.
+
+- **Steel, painted, 6baa40e7, both bodies** (`devshots.mjs gamecast`): default camera and closest zoom from the front and the right, and closest zoom at the lowest tilt. From the front at both distances all 375 frames at 60 per second were rendered; the change from frame to frame stays small while the mail is in view (at most 2.5 of 255) and no jump or flicker shows in the frames viewed. The mail reads as a dark area under the arm. Judged from frames, not from watching it play.
+- **Arm clearance in the build** (`devshots.mjs inside`): no forearm or hand point inside the bare body in any frame, either arm, both bodies. The original clip still shows up to 68 points, 56 mm.
+- **Other plate sets, unpainted, 6baa40e7, both bodies, four moments, the same cameras:** Copper, Iron, Cinderbrand, Deepwrought, Stillsilver, Skirl, Mirewrought, Hollowglass, Dawnmetal and Ashsteel show the same dark undershirt in the arm opening. It stands out most on **Dawnmetal**, dark against pale gold across much of the chest, then on Stillsilver and Deepwrought. It hardly shows on Cinderbrand and Hollowglass. None looks broken at these distances. Nothing blocks; Dawnmetal and Deepwrought are being rebuilt and can take a smaller opening then.
+
+**Low-priority polish:** Steel's mail in the arm opening in casting, about 2.35 to 4.0 s, with the band end and the ragged back plate tip at its lower edge.
+
 ## Steel, casting: what the dark patch at the right shoulder is (December 29)
 
 Collin and the reviewer allow the casting motion into the development build if the patch is a minor, brief visual artifact and not exposed geometry or significant clipping. Checked on painted Steel at 657208ed, both bodies, with every layer drawn in its own flat color (`lab_suite.mjs layers`).

@@ -1,6 +1,6 @@
 // Development build: the real game (its host, land, light, camera and interface) with the new characters, the benchmark armor and the corrected
 // casting clip laid over it. Nothing the live game ships is edited; the changes are made to the served text.
-//   node tools/char/lab/devgame.mjs [--port 4232] [--rev <commit>]    then open the address it prints
+//   node tools/char/lab/devgame.mjs [--port 4232] [--rev <commit>] [--from benchmarks] [--sets iron,copper]    then open the address it prints
 //   Keys: F6 armor set, F7 weapon, F8 body, F9 cast.   Needs the bodies in .work/char/lab2 (not in git).
 import {createServer, request} from 'node:http';
 import {connect} from 'node:net';
@@ -11,14 +11,14 @@ import {extname, normalize} from 'node:path';
 import {pathToFileURL} from 'node:url';
 import {patch} from './body_patch.mjs';
 const swap = (s, a, b) => {if (s.split(a).length !== 2) throw new Error('source changed: ' + a.slice(0, 70)); return s.replace(a, () => b)};
-const COPIES = '.work/char/suite/clip_copies.json', PAINT = 'research/asset_production/textures/armor/out/';
+const COPIES = '.work/char/suite/clip_copies.json', PAINT = 'research/asset_production/textures/armor/out/', PLAIN = 'research/asset_production/benchmarks/glb/';
 // kit/body.js: the new bodies, the corrected cast in place of the original, and a cast in the driver (standing only, eased in and out).
 export function body(s) {
  s = patch(s);
  s = swap(s, "{a: 'female', b: 'male'};", "{a: '../../.work/char/lab2/reff5k2', b: '../../.work/char/lab2/ref5k'};");
  s = swap(s, ' entry.gltf = g; entry.meta = meta; entry.clips = clips;', '\x20'.repeat(0) + '  await castFix(name, clips);\n  entry.gltf = g; entry.meta = meta; entry.clips = clips;');
  s = swap(s, 'let manifest = null;', `const castFix = async (name, clips) => {
- const c = (await (await fetch('/${COPIES}')).json())[name.split('/').pop()]?.cast_clear; if (!c || !clips.cast) return;
+ const c = (await (await fetch('/${COPIES}')).json())[name.split('/').pop()]?.cast_clear; if (!c || !clips.cast) throw new Error('the corrected cast is missing for ' + name + ': rebuild it with lab_suite.mjs armfix');
  clips.cast_old = clips.cast.clone(); clips.cast_old.name = 'cast_old'; clips.cast = new T.AnimationClip('cast', clips.cast.duration, clips.cast.tracks.map(k => k.name === c.bone + '.quaternion' ? new T.QuaternionKeyframeTrack(k.name, c.times, c.values) : k));
 };
 let manifest = null;`);
@@ -38,9 +38,11 @@ function core(html) {
  return swap(swap(s, 'const cam = new T.PerspectiveCamera(28, innerWidth / innerHeight, .1, 200);', 'const cam = new T.PerspectiveCamera(28, 1, .1, 200);'), 'window.ready = true;', '');
 }
 const TYPES = {'.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.json': 'application/json', '.glb': 'model/gltf-binary', '.png': 'image/png', '.jpg': 'image/jpeg'};
-export async function start({port = 4232, rev = ''} = {}) {
+export async function start({port = 4232, rev = '', from = 'painted', sets = ''} = {}) {
+ if (!JSON.parse(readFileSync(COPIES, 'utf8')).ref5k?.cast_clear) throw new Error('no corrected cast in ' + COPIES);
+ const SRC = from === 'benchmarks' ? PLAIN : PAINT;
  // Painted pieces as committed at `rev`, so files saved meanwhile cannot get in.
- let paint = '/' + PAINT; if (rev) {const d = `.work/char/suite/rev_${rev.replace(/\W/g, '')}_painted/`, git = (...a) => execFileSync('git', a, {maxBuffer: 1 << 28}); await mkdir(d, {recursive: true}); for (const f of git('ls-tree', '--name-only', rev, PAINT).toString().trim().split('\n').filter(f => f.endsWith('.glb'))) await writeFile(d + f.split('/').pop(), git('show', `${rev}:./${f}`)); paint = '/' + d}
+ let paint = '/' + SRC; if (rev) {const d = `.work/char/suite/rev_${rev.replace(/\W/g, '')}_${from}/`, git = (...a) => execFileSync('git', a, {maxBuffer: 1 << 28}); await mkdir(d, {recursive: true}); for (const f of git('ls-tree', '--name-only', rev, SRC).toString().trim().split('\n').filter(f => f.endsWith('.glb'))) await writeFile(d + f.split('/').pop(), git('show', `${rev}:./${f}`)); paint = '/' + d}
  const up = port + 1, url = `http://127.0.0.1:${port}`, sdk = 'C:/Program Files/Unity/Hub/Editor/6000.5.5f1/Editor/Data/DotNetSdk';
  const host = spawn(sdk + '/dotnet.exe', [(process.env.LOWMARK_BIN || '.work/bin') + '/LowmarkHost.dll'], {env: {...process.env, DOTNET_ROOT: sdk, TRIAL_RUN: 'test', LOWMARK_PORT: String(up), LOWMARK_ORIGIN: url}, stdio: ['ignore', 'pipe', 'pipe']});
  let log = ''; host.stderr.on('data', d => {log += d}); await new Promise((ok, no) => {host.stdout.on('data', d => {log += d; if (/http:/.test(log)) ok()}); host.on('exit', c => no(new Error('the host stopped: ' + c + '\n' + log.slice(-900)))); setTimeout(() => no(new Error('no host after 60 s\n' + log.slice(-900))), 60000).unref()});
@@ -51,7 +53,7 @@ export async function start({port = 4232, rev = ''} = {}) {
   try {
    if (p === './kit/body.js') return send(body(readFileSync(p, 'utf8')), TYPES['.js']);
    if (p === './dev/core.js') return send(core(readFileSync('tools/char/lab/lab.html', 'utf8')), TYPES['.js']);
-   if (p === './dev/set.json') return send(JSON.stringify({paint, rev: rev || 'working files'}), TYPES['.json']);
+   if (p === './dev/set.json') return send(JSON.stringify({paint, rev: rev || 'working files', sets: sets ? sets.split(',') : null}), TYPES['.json']);
    if (/^\.\/(tools\/char\/lab|research\/asset_production|\.work\/char\/(lab2|suite))\/[\w./ -]+$/.test(p) && TYPES[extname(p)]) return send(await readFile(p), TYPES[extname(p)]);
   } catch (e) {a.writeHead(e.code === 'ENOENT' ? 404 : 500); return a.end(String(e))}
   const u = request({host: '127.0.0.1', port: up, path: q.url, method: q.method, headers: inn(q.headers)}, x => {
@@ -65,6 +67,6 @@ export async function start({port = 4232, rev = ''} = {}) {
  return {url: url + '/?body=glb', stop() {srv.close(); srv.closeAllConnections(); host.removeAllListeners('exit'); host.kill()}};
 }
 if (import.meta.url === pathToFileURL(process.argv[1]).href) {
- const arg = (k, d) => {const i = process.argv.indexOf(k); return i > 0 ? process.argv[i + 1] : d}, g = await start({port: +arg('--port', 4232), rev: arg('--rev', '')});
+ const arg = (k, d) => {const i = process.argv.indexOf(k); return i > 0 ? process.argv[i + 1] : d}, g = await start({port: +arg('--port', 4232), rev: arg('--rev', ''), from: arg('--from', 'painted'), sets: arg('--sets', '')});
  console.log('Development build: ' + g.url + '\nKeys: F6 armor set, F7 weapon, F8 body, F9 cast. Ctrl+C stops it.'); process.on('SIGINT', () => {g.stop(); process.exit()});
 }
