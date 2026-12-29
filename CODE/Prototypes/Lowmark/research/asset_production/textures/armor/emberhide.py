@@ -1,7 +1,7 @@
 """Art file for Ember-hardened hide: boiled leather plates, curled by heat and pinned on with iron. One flat tone per facet under a dark lacquer; the last centimeter of each curled edge is burnt and holds a dull ember orange that fades inward. Left is the wearer's."""
 from softs import *; import kit
-PLATE = ('#120907', '#2f1a13', '#593b2f', '#8a6352', '#c4a08d'); EDGE = ('#1a0a05', '#4d2614', '#8a532f', '#b98152', '#e2b98a'); CAPE = ('#100908', '#291a15', '#493329', '#745847', '#a98f7e'); OLIVE = ('#0d0d08', '#232217', '#424031', '#69674f', '#a19e81'); DARK = ('#0e0806', '#241712', '#3f2c25', '#675046', '#9c857a'); CLOTH = ('#0d0908', '#221815', '#3d2e29', '#62504a', '#958178'); IRON = ('#111112', '#2f2f31', '#59595b', '#8d8d8e', '#cbcac7'); SOLE = ('#0c0806', '#211712', '#3d2d25', '#655045', '#97806f')
-SIZE = dict(legs=1024, torso=1024, hands=512, feet=512, head=512); TARGET = ('open boiled hide', '#593b2f')
+PLATE = ('#160a06', '#3b1e13', '#6e412c', '#a06d50', '#d6aa8c'); EDGE = ('#1a0a05', '#4d2614', '#8a532f', '#b98152', '#e2b98a'); CAPE = ('#0c0a0b', '#1f1a1b', '#352e2f', '#584f4f', '#8b8180'); OLIVE = ('#0d0d08', '#232217', '#424031', '#69674f', '#a19e81'); DARK = ('#0e0806', '#241712', '#3f2c25', '#675046', '#9c857a'); CLOTH = ('#0d0908', '#221815', '#3d2e29', '#62504a', '#958178'); IRON = ('#111112', '#2f2f31', '#59595b', '#8d8d8e', '#cbcac7'); SOLE = ('#0c0806', '#211712', '#3d2d25', '#655045', '#97806f')
+SIZE = dict(legs=1024, torso=1024, hands=512, feet=512, head=512); TARGET = ('open boiled hide', '#6e412c')
 WOMAN = dict(torso=lambda i: 2 if i == 31 else i - (i > 31))      # her left sleeve is a part of its own; his belongs to the shirt
 HIDE_IDS = dict(torso=[4, 5, 11, 12], legs=[5, 6, 9, 10, 13, 14, 22, 23], hands=[4, 5, 6, 7, 16, 17, 18, 19], feet=[10, 11, 20, 21], head=[0])
 

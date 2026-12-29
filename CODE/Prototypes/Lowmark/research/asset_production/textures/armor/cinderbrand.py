@@ -1,20 +1,20 @@
-"""Art file for Cinderbrand: black enforcers' armor, scooped and hooked, clamped shut like shackles. Smooth soot-black faces that stay readable, a cold violet-gray light on the hooked edges, one dull brick brand per piece. Marks as in steel.py; left is the wearer's."""
+"""Art file for Cinderbrand: black enforcers' armor, scooped and hooked, clamped shut like shackles. Smooth soot-black faces that stay readable, a pale ash light on the hooked edges, one dull brick brand per piece. Marks as in steel.py; left is the wearer's."""
 from kit import *; import kit
-CINDER = ('#0d0c10', '#222027', '#3f3c46', '#76727e', '#b9b5bf'); BRICK = ('#1c0a07', '#46190f', '#7a3524', '#a75a44', '#cf917b'); CMAIL = ('#08080a', '#17161a', '#313036', '#68666f', '#a8a5ae'); HIDE_ = ('#0a090b', '#19171b', '#2d2a30', '#524d56', '#87818b'); SOLE = ('#0b0a0b', '#1b191b', '#322f32', '#575257', '#86808a')
-SIZE = dict(legs=1024, torso=1024, hands=512, feet=512, head=512); TARGET = ('open cinderbrand', '#3f3c46')
+CINDER = ('#100d0b', '#2b2521', '#48413c', '#857c76', '#cbc2ba'); BRICK = ('#1c0a07', '#46190f', '#7a3524', '#a75a44', '#cf917b'); CMAIL = ('#090807', '#1a1715', '#36312e', '#6d6762', '#aca59f'); HIDE_ = ('#0b0908', '#1c1715', '#322b28', '#594f4a', '#8e837d'); SOLE = ('#0b0a0b', '#1b191b', '#322f32', '#575257', '#86808a')
+SIZE = dict(legs=1024, torso=1024, hands=512, feet=512, head=512); TARGET = ('open cinderbrand', '#4e4742')
 HIDE_IDS = dict(torso=[1, 2, 3, 4, 5, 6, 31, 32], legs=[6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 18, 19, 20, 21, 22, 23], hands=[2, 3, 4, 5], feet=[8, 9, 10, 11, 12, 13, 14, 15], head=[0, 1, 4, 5, 6, 7])
 
 
 def cinder(p, base=0., grad=.16, rim=1., ridge=0., m=.70):
     """Fire-blacked steel: one long smooth fall of tone on each plate, soot gathered inside the scoops, a hard thin light only where an edge hooks."""
-    long = p.brush(.030, .22, 3); big = p.brush(.09, .10, 4); v = .52 + base + grad * (.45 - p.t) + .10 * p.N[:, 2] + .030 * long + .035 * big + .008 * p.brush(.003, .012, 5)
+    long = p.brush(.030, .22, 3); big = p.brush(.09, .10, 4); v = .53 + base + grad * (.45 - p.t) + .15 * p.N[:, 2] + .030 * long + .035 * big + .008 * p.brush(.003, .012, 5)
     brk = step(-.8, .3, noise(P3(p.along * .4, p.along * 0, p.k), 8)); tip = .45 + .55 * step(.35, 1., np.maximum(p.reach, np.abs(p.b) ** 2))
-    v += rim * p.fade * tip * (.25 * gauss(p.d, .0015) * (.45 + .55 * brk) + .060 * step(.0070, .0030, p.d)) - rim * p.fade * .070 * step(.030, .009, p.d) * step(.007, .010, p.d) - .16 * gauss(p.dc, .0022)
+    v += rim * p.fade * tip * (.30 * gauss(p.d, .0018) * (.45 + .55 * brk) + .060 * step(.0070, .0030, p.d)) - rim * p.fade * .070 * step(.030, .009, p.d) * step(.007, .010, p.d) - .16 * gauss(p.dc, .0022)
     if ridge: v += ridge * p.fade * (.13 * gauss(p.dr, .0018) + .05 * gauss(p.dr, .010) - .035 * gauss(p.dr - .0075, .004))
     r = .47 + .05 * long + .04 * big - .08 * gauss(p.d, .003) * rim + .16 * (1 - p.al); return v - shade(p, .34, .22), CINDER, np.maximum(r, .47 + .15 * step(.15, .8, p.N[:, 2])), np.full(len(v), m, F)
 def brand(p):
     """A sunken square, scorched in: brick frame, black field, burnt outer lip. It never glows."""
-    x, y = (p.P - p.P.mean(0)) @ p.ax, (p.P - p.P.mean(0)) @ p.ay; q = np.maximum(np.abs(x) / np.percentile(np.abs(x), 99), np.abs(y) / np.percentile(np.abs(y), 99)); v = .53 + .06 * p.N[:, 2] + .09 * noise(p.P / .006, 5) + .12 * gauss(q - .88, .05) - .40 * step(.52, .44, q) - .16 * gauss(q - .55, .05) - .10 * step(.94, 1., q); return v - shade(p, .25, .15), BRICK, np.full(len(v), .80, F), np.full(len(v), .15, F)
+    x, y = (p.P - p.P.mean(0)) @ p.ax, (p.P - p.P.mean(0)) @ p.ay; q = np.maximum(np.abs(x) / np.percentile(np.abs(x), 99), np.abs(y) / np.percentile(np.abs(y), 99)); v = .53 + .06 * p.N[:, 2] + .09 * noise(p.P / .006, 5) + .10 * gauss(q - .76, .05) - .40 * step(.52, .44, q) - .16 * gauss(q - .55, .05) - .36 * step(.84, .97, q); return v - shade(p, .25, .15), BRICK, np.full(len(v), .80, F), np.full(len(v), .15, F)
 def framed(p):
     n = p.N.mean(0); n /= np.linalg.norm(n); up = np.array([0, 0, 1.]) - n * n[2]; p.ay = up / np.linalg.norm(up); p.ax = np.cross(p.ay, n); return brand(p)
 def scoot(amt=1.):
