@@ -128,17 +128,17 @@
   "open_edges": 0,
   "slivers": 0,
   "size": [
-   0.507,
+   0.539,
    0.273,
    0.934
   ],
   "min": [
-   -0.164,
+   -0.18,
    -0.239,
    -0.45
   ],
   "max": [
-   0.344,
+   0.36,
    0.034,
    0.484
   ],
@@ -277,9 +277,9 @@
     "n": 0,
     "name": "blade",
     "material": "deepwrought pale",
-    "colour": "#80596f",
+    "colour": "#7a5069",
     "inlays": [
-     "#a88d9d"
+     "#a093a4"
     ],
     "tris": 226
    },
@@ -295,7 +295,7 @@
     "n": 2,
     "name": "guard",
     "material": "deepwrought pale",
-    "colour": "#a88d9d",
+    "colour": "#a093a4",
     "inlays": [],
     "tris": 108
    },
@@ -343,7 +343,7 @@
     "n": 8,
     "name": "pommel",
     "material": "deepwrought pale",
-    "colour": "#a88d9d",
+    "colour": "#a093a4",
     "inlays": [],
     "tris": 60
    }
@@ -353,7 +353,7 @@
   "id": "deepwrought_shield",
   "name": "Deepwrought Shield",
   "tris": 704,
-  "gpu_verts": 1086,
+  "gpu_verts": 1082,
   "open_edges": 0,
   "slivers": 0,
   "size": [
@@ -377,9 +377,9 @@
     "n": 0,
     "name": "stone_upper_r",
     "material": "deepwrought pale rim, plum face",
-    "colour": "#80596f",
+    "colour": "#7a5069",
     "inlays": [
-     "#a88d9d"
+     "#a093a4"
     ],
     "tris": 138
    },
@@ -387,9 +387,9 @@
     "n": 1,
     "name": "stone_upper_l",
     "material": "deepwrought pale rim, plum face",
-    "colour": "#80596f",
+    "colour": "#7a5069",
     "inlays": [
-     "#a88d9d"
+     "#a093a4"
     ],
     "tris": 138
    },
@@ -397,9 +397,9 @@
     "n": 2,
     "name": "stone_lower_r",
     "material": "deepwrought pale rim, plum face",
-    "colour": "#80596f",
+    "colour": "#7a5069",
     "inlays": [
-     "#a88d9d"
+     "#a093a4"
     ],
     "tris": 118
    },
@@ -407,9 +407,9 @@
     "n": 3,
     "name": "stone_lower_l",
     "material": "deepwrought pale rim, plum face",
-    "colour": "#80596f",
+    "colour": "#7a5069",
     "inlays": [
-     "#a88d9d"
+     "#a093a4"
     ],
     "tris": 118
    },

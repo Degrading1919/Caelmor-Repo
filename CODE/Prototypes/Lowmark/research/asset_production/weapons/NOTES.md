@@ -1,6 +1,6 @@
 # Weapon samples, first five
 
-Gray shapes for review, 29 December 2026. No textures yet. Nothing in `models/` or `textures/` is changed; these files replace nothing until they are approved.
+Gray shapes, 29 December 2026; all five passed the shape review and are open for painting. No textures yet. Nothing in `models/` or `textures/` is changed; these files replace nothing until they are approved.
 
 - `glb/` the five models, `blend/samples.blend`, `audit.json` counts, sizes, parts and materials
 - `tools/build.py` builds them (`blender -b --factory-startup -P weapons/tools/build.py`), `tools/samples.py` holds the shapes, `tools/hand.mjs` takes the pictures in hand at the game's cameras

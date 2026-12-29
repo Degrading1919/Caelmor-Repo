@@ -3,7 +3,7 @@ import math
 from mathutils import Vector
 from wkit import Item, interp, TAU
 DAWN = dict(gold='#efd896', deep='#d3b46c', bronze='#8c7040', ivory='#fffaf0', grip='#5f4229')
-DEEP = dict(pale='#a88d9d', stone='#80596f', dark='#3f2a39', brass='#b08a45', hide='#8b8378')
+DEEP = dict(pale='#a093a4', stone='#7a5069', dark='#3f2a39', brass='#b08a45', hide='#8b8378')
 WOOD = dict(wood='#d9c49a', gold='#efd896', leaf='#839a55')
 GRIP_L = (0, 0, -.18)
 BROAD, ARMS = 1.22, 1.12     # greatsword blade and guard: broader than the standard's provisional range, chosen in hand at the default camera (see NOTES.md)
@@ -114,10 +114,10 @@ def dawnmetal_shield():
     def arc(k0, k1, r0, r1, n=6, c=1.6): return [pt(k0 + (k1 - k0) * i / (n - 1), A * (r0 + (r1 - r0) * (i / (n - 1)) ** c), B * (r0 + (r1 - r0) * (i / (n - 1)) ** c)) for i in range(n)]
     for sx in (1, -1):
         s = 'r' if sx > 0 else 'l'; mir = lambda P: [(sx * x, z) for x, z in P]; up = lambda k: (lambda x, z: dish(x, z) - k)
-        leaf(it, 'leaf_low_' + s, 'dawnmetal', D['gold'], mir(arc(3.06, 1.78, .745, 1.035, 8, 1)), prof(.0310 * sx, .42), .024, dish, ridge=.1)
-        leaf(it, 'leaf_side_' + s, 'dawnmetal', D['gold'], mir(arc(2.36, 1.16, .690, 1.015, 7, 1)), prof(.0255 * sx, .5), .022, up(.002), ridge=.1)
+        leaf(it, 'leaf_low_' + s, 'dawnmetal', D['gold'], mir(arc(3.06, 1.78, .745, 1.10, 8, 1.15)), prof(.0310 * sx, .42), .024, dish, ridge=.1)
+        leaf(it, 'leaf_side_' + s, 'dawnmetal', D['gold'], mir(arc(2.36, 1.16, .690, 1.09, 7, 1.15)), prof(.0255 * sx, .5), .022, up(.002), ridge=.1)
         leaf(it, 'leaf_crown_' + s, 'dawnmetal', D['gold'], mir(arc(.10, .98, .790, .940, 7, 1)), prof(-.0250 * sx, .4), .022, up(.004), ridge=.1)
-    leaf(it, 'leaf_crown', 'dawnmetal', D['gold'], [(0, .322), (0, .362), (0, .415), (0, .484)], prof(.0300, .42), .030, up(.004), ridge=0)
+    leaf(it, 'leaf_crown', 'dawnmetal', D['gold'], [(0, .305), (0, .352), (0, .410), (0, .484)], prof(.0470, .40), .030, up(.004), ridge=0)
     it.arm_fittings('bronze leather', D['grip']); return it
 
 
@@ -134,7 +134,7 @@ def deepwrought_shield():
     it = Item('deepwrought_shield', 'Deepwrought Shield'); D = DEEP; g = .0055; zc = -.018
     dish = lambda x, z: -.100 + 1.02 * x * x + .42 * z * z
     # Each stone as a loop from the joint corner outward. Tongues: the pale rim turns in along the joints for a hand's breadth.
-    q, h = .050, .070; J, T, O = (.003, .006, .011), (.006, .024, .032), (.034, .053, .061)
+    q, h = .050, .070; J, T, O = (.003, .006, .011), (.001, .024, .032), (.034, .053, .061)
     up = [((g, zc + h), J), ((q, zc + h), J), ((q, zc + g), J), ((.186, zc + g), J), ((.192, zc + g), T), ((.244, zc), O), ((.283, .080), O), ((.300, .205), O), ((.282, .238), O), ((.222, .312), O), ((.200, .323), O), ((0, .370), T), ((g, .262), J), ((g, .256), J)]
     lo = [((g, zc - h), J), ((g, -.199), J), ((g, -.205), T), ((0, -.372), O), ((.030, -.352), O), ((.108, -.262), O), ((.186, -.142), O), ((.244, zc), T), ((.192, zc - g), J), ((.186, zc - g), J), ((q, zc - g), J), ((q, zc - h), J)]
     IN = {}; IN['up'], IN['lo'] = [w for _, w in up], [w for _, w in lo]; up, lo = [p for p, _ in up], [p for p, _ in lo]
