@@ -272,3 +272,14 @@ export function clearArm(h, from, side, margin, spread = .09, fps = 30) {
  const times = [], values = []; let prev = null, most = 0; for (let f = 0; f <= n; f++) {setPose(h, from, time(f)); turn(D[f]); const q = up.quaternion.clone(); if (prev && prev.dot(q) < 0) q.set(-q.x, -q.y, -q.z, -q.w); prev = q; times.push(f / fps); values.push(...q.toArray().map(x => +x.toFixed(5))); most = Math.max(most, D[f].length())}
  return {copy: {from, bone: 'upperarm_' + side, times, values}, most: most * 180 / Math.PI, turn: D.map(d => Math.round(d.length() * 180 / Math.PI))};
 }
+
+// ---- Which layer is it? ----------------------------------------------------------------------------------------------------
+// Every separate shell in one flat color, its inside white, bare skin pink. Returns the shells with their colors, for counting pixels.
+export function layers(h) {
+ const S = h.suite, list = []; h.worn.forEach((o, i) => {
+  const s = shells(o), {id} = o.geometry.userData.avg, n = o.geometry.attributes.position.count, C = new Uint8Array(n * 3), col = s.list.map((_, k) => {const j = S.base[i] + k + 1; return [20 + (j * 67) % 200, 30 + (j * 131) % 200, 25 + (j * 29) % 200]});
+  for (let v = 0; v < n; v++) C.set(col[s.of[id[v]]] ?? [0, 0, 0], v * 3); o.geometry.setAttribute('labColor', new T.BufferAttribute(C, 3, true));
+  o.material = new T.MeshBasicMaterial({side: T.DoubleSide, toneMapped: false}); o.material.onBeforeCompile = m => {m.vertexShader = 'attribute vec3 labColor; varying vec3 vLab;\n' + m.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n vLab = labColor;'); m.fragmentShader = 'varying vec3 vLab;\n' + m.fragmentShader.replace(/}\s*$/, ' gl_FragColor = vec4(gl_FrontFacing ? vLab : vec3(1.), 1.);\n}')};
+  s.list.forEach((x, k) => list.push({label: S.shells[S.base[i] + k].label, bones: x.bones, metal: x.metal, color: col[k]}))});
+ h.userData.body.body.material = new T.MeshBasicMaterial({color: 0xff00ff, side: T.DoubleSide, toneMapped: false}); L.floor.visible = false; L.s.background = new T.Color(0, 0, 0); return list;
+}

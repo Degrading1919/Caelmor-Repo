@@ -75,6 +75,19 @@ const seen = {}, stamp = u => createHash('md5').update(readFileSync('.' + u)).di
    for (const [i, x] of spots.entries()) {const [m, r] = x.split('@'), [t, bone, deg = 0, zoom = 1] = r.split(':'); if (held) {const e = Object.values(S.MOVES).flatMap(Object.values).find(e => e[0] === m) ?? [], G = 'glb:/research/asset_production/models/glb/'; await L.equip(h, e[1] ? G + e[1] + '.glb' : '', e[2] ? G + e[2] + '.glb' : '')} S.setPose(h, m, +t); if (held && m === 'bow') L.drawBow(h, +t); const c = h.userData.body.bones[bone].getWorldPosition(new L.T.Vector3()), a = deg * Math.PI / 180, d = 2.2 / zoom; view([c.x + Math.sin(a) * d, c.y + .35 * d, c.z + Math.cos(a) * d], c.toArray(), 17); L.r.render(L.s, L.cam); g.drawImage(L.r.domElement, (i % C) * Z, Math.floor(i / C) * Z); g.fillStyle = '#fff'; g.font = '13px Arial'; g.fillText(`${m.startsWith('STRESS') ? 'STRESS POSE ' + m.slice(7) : m} ${t}s, ${bone}`, (i % C) * Z + 5, Math.floor(i / C) * Z + 15)}
    for (const o of h.worn) o.removeFromParent(); h.removeFromParent(); return cv.toDataURL('image/jpeg', .88)}, [n, urls(wear, n), spots, FIN, process.argv.includes('--mark-skin'), process.argv.includes('--held'), process.argv.includes('--no-shadow')]));
  }
+ // Every layer in its own flat color over a stretch of a clip, with the visible pixels of each counted, to say what a patch really is.
+ // layers --wear steel --clip cast_clear --from-to 0,4.8,.1 --at chest:-40:2 [--shots 2.4,2.6]
+ if (mode === 'layers') {
+  const p = await page(b, 400, 400), wear = arg('--wear', 'steel'), [t0, t1, dt] = arg('--from-to', '2,3.4,.1').split(',').map(Number), res = {};
+  for (const n of BODIES) {const r = await p.evaluate(async ([n, urls, clip, t0, t1, dt, at, shots]) => {
+    const Z = 420, h = S.body(n); L.r.setSize(Z, Z); L.r.setPixelRatio(1); L.cam.aspect = 1; await S.dress(h, urls); const list = S.layers(h), [bone, deg, zoom] = at.split(':'), cv = document.createElement('canvas'), one = document.createElement('canvas'); one.width = one.height = Z; cv.width = Z * Math.max(1, shots.length); cv.height = Z; const g = cv.getContext('2d'), g1 = one.getContext('2d', {willReadFrequently: true}), key = c => c[0] << 16 | c[1] << 8 | c[2], who = new Map(list.map((x, i) => [key(x.color), i])), rows = [];
+    const draw = t => {S.setPose(h, clip, t); const c = h.userData.body.bones[bone].getWorldPosition(new L.T.Vector3()), a = +deg * Math.PI / 180, d = 2.2 / +zoom; view([c.x + Math.sin(a) * d, c.y + .35 * d, c.z + Math.cos(a) * d], c.toArray(), 17); L.r.render(L.s, L.cam); g1.drawImage(L.r.domElement, 0, 0)};
+    for (let t = t0; t <= t1 + 1e-6; t += dt) {draw(t); const d = g1.getImageData(0, 0, Z, Z).data, px = {}; for (let i = 0; i < d.length; i += 4) {const k = key([d[i], d[i + 1], d[i + 2]]), w = k === 0 ? null : k === 0xffffff ? 'inside' : k === 0xff00ff ? 'skin' : who.has(k) ? list[who.get(k)].label : 'edge'; if (w) px[w] = (px[w] || 0) + 1} rows.push([+t.toFixed(3), px])}
+    for (const [i, t] of shots.entries()) {draw(t); g.drawImage(one, i * Z, 0); g.fillStyle = '#fff'; g.font = '14px Arial'; g.fillText(`${clip} ${t}s`, i * Z + 6, 18)}
+    for (const o of h.worn) o.removeFromParent(); h.removeFromParent(); return {list, rows, url: cv.toDataURL('image/png')}}, [n, urls(wear, n), arg('--clip', 'cast_clear'), t0, t1, dt, arg('--at', 'chest:-40:2'), arg('--shots', '2.4').split(',').map(Number)]);
+   await writeFile(OUT + `layers_${arg('--out', wear)}_${n}.png`, Buffer.from(r.url.split(',')[1], 'base64')); res[n] = {list: r.list, rows: r.rows}}
+  await writeFile(OUT + `layers_${arg('--out', wear)}.json`, JSON.stringify(res));
+ }
  // Trial: turn an arm bone outward about the trunk's upright axis at one moment, to see what clears a plate. --cases bone:degrees[:x|y|z][+...],...
  if (mode === 'swing') {
   const p = await page(b, 330, 330), at = arg('--at', '2.3,2.45,3').split(',').map(Number), cases = arg('--cases', '').split(',');

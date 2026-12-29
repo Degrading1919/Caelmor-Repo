@@ -3,6 +3,17 @@
 Experimental, 26 December 2026. Covers section 8 of `benchmarks/BRIEF.md`, the speed half of section 5 and the
 matched views of section 9. Nothing here touches the live game. Fitting limits are in `BENCHMARK_LIMITS.md`.
 
+## Steel, casting: what the dark patch at the right shoulder is (December 29)
+
+Collin and the reviewer allow the casting motion into the development build if the patch is a minor, brief visual artifact and not exposed geometry or significant clipping. Checked on painted Steel at 657208ed, both bodies, with every layer drawn in its own flat color (`lab_suite.mjs layers`).
+
+- **What it is:** the outside of the mail shirt, seen through the chest plate's arm opening. The body turns and the shoulder plates move with the upper arm, so the opening faces the viewer. It is not shading.
+- **How long:** from 2.35 to 4.0 s on the man and 2.4 to 3.95 s on the woman, about 1.6 of 4.8 seconds.
+- **How much:** all visible mail, sleeve included, fills up to 38 percent (man) and 22 percent (woman) of a close front view of the chest; at the start of the clip it is 1 and 6 percent.
+- **Not found:** no bare skin in that view in any of 97 moments, on either body. The arm does not come through the front of the chest plate in the views checked. The original clip shows the same patch.
+- **Also there:** the end of the navy band and a ragged tip of the back plate show at the bottom of the opening, both bodies.
+- **Result:** not a shading artifact and not brief, so the condition is not confirmed. The motion is not taken into the development build as approved; it stays a trial on F9 in the private copy. Collin has been asked.
+
 ## Firstlight vestments, untextured, 378699d5 (December 27)
 
 Full movement test, both bodies, bare skin marked, no cast shadow; hands, skirt sides, hem and waist also viewed without the marking. **Held for one fault.** Crossings 195 man, 192 woman. The fingers are bare, so the skin count includes the hands.
