@@ -29,7 +29,7 @@ The budget is 1,000 triangles for each weapon. Nothing is emissive, so every pic
 - [Beside Stillsilver, Skirl and Hollowglass](review/painted_plate_greatswords.jpg) at the same camera. Those three weapons are the older models with the first paint.
 - [Film at full speed](review/painted_motion.mp4): run, swing, block and cast; man at 7.5 m above, woman at 3.3 m below. The run clip is played on the spot.
 - Movement measured every 0.06 s on both bodies by the character work, `../benchmarks/`: hands stay on the grips (left palm within 8 mm, 20 mm at most on the woman's Dawnmetal carry). Timing of attacks is unchanged.
-- Swapping between all five on one figure, twice over, in the test room: no leftover parts.
+- Weapon swaps in the test room, both bodies: 48 changes each, in stance and in mid-swing, by the character work. Every item sits on its hand and nothing stays behind. The game's own equipment code was not tested.
 - Independent review: all five pass as painted, the staff after its golden line was widened. The reviewer worked from still pictures, not the film. The golden line was then made one step paler, as the reviewer suggested; the still pictures show that version, the film the one before.
 
 ## Open
