@@ -3,6 +3,29 @@
 Experimental, 26 December 2026. Covers section 8 of `benchmarks/BRIEF.md`, the speed half of section 5 and the
 matched views of section 9. Nothing here touches the live game. Fitting limits are in `BENCHMARK_LIMITS.md`.
 
+## Slag beetle, Volkhari, Tarnish Serpent again; nine painted sets in mixed outfits and in the game's light; weapon swaps (December 29)
+
+**Unpainted, 45 movements, stills at the closest player zoom in the development build. All pass on both bodies.**
+
+| Set | Commit | Crossings man / woman | Note |
+|---|---|---|---|
+| Slag beetle | 5e3d0c90 | 342 / 230 | Rear hip shells tear at the edge in the crouching stress pose only |
+| Volkhari | ff62abf7 | 279 / 211 | Neck skin for a moment in the woman's casting (5 points), not visible at the closest zoom |
+| Tarnish Serpent | 234ec2c4 | 276 / 211 | Deeper chest point; nothing new in motion |
+
+On Slag beetle and Volkhari the hand enters the hip shell or skirt at 1.2 s of casting; it does not stand out at the closest zoom.
+
+**Mixed outfits, painted, a47b19c5 (`lab_suite.mjs mix`).** Copper, Stillsilver, Ashsteel, Hollowglass, Goat leather, Fell Stag, Homespun, Ridge wool and Riverwarden in three groups of three: 27 outfits on each body, five clips and five stress poses, sampled every 0.12 s. Measured on both bodies; pictures looked through for half of them (one body per group). They hold together. Two pairings showed one piece through another:
+
+- Plate bracers through Ridge wool's wide sleeves (Ashsteel; slightly Stillsilver in Riverwarden's sleeve).
+- Tall boots over legs that already have shin plates (Fell Stag boots over Ashsteel, Goat leather boots over Stillsilver).
+
+**Covering rule (`tuck` in `lab_suite.js`), a proposal for integration.** Between pieces of different sets, a boot with a shaft hides the shin plates below its top, and a sleeve wider than the bracer at its hem hides the bracer further up. Robes, trousers and narrow sleeves stay as they are. Checked in close views on these four outfits on the woman, and Ashsteel with Fell Stag boots on the man as well (not looked at). The outfits were measured before the rule. It must be added to the live game together with the bare-finger rule.
+
+**Light, painted, a47b19c5 (`devshots.mjs scenes`):** the nine sets on both bodies, daylight on grass, shade on Greyharrow's paving, low light at Brookhollow. Seven read clearly at the default camera and the closest zoom. Ashsteel and Ridge wool come close to the paving in value in shade; the outline still separates them. This is judged by eye, for the texture thread and the Director.
+
+**Weapon swaps (`lab_suite.mjs swap`), painted samples with Steel armor:** 48 changes on each body between the five samples, two existing swords and empty hands, in stance and in the middle of a swing. No fault: every item sits on its hand, nothing stays behind, memory does not grow. This is the test room, not the game's own equipment code.
+
 ## Greatsword hold turned; Deepwrought, Tarnish Serpent, Flaremoth and Skirl (December 29)
 
 **Greatsword hold (`lab_suite.mjs grip`, search with `regrip`).** Stance and swing hold the sword 7 cm further forward and 3 cm higher, turned 20 degrees round the haft; the carry sits 6 cm toward the right hand, 4 cm higher and 3 cm forward with the same turn. The swing returns to its old path by .58 s, before the strike at .66 s, and takes the new hold again from 1.08 s; length and strike moment are unchanged. Measured every 0.06 s on both bodies with the matching armor, the green tunic and the bare body, sample weapons at a19da8bd:

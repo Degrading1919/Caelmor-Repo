@@ -94,6 +94,7 @@ Centre heights in the A-pose, in metres. Each skin zone hides as a whole when a 
 8. Two plates that cross a joint share one weight blend, or keep 1.5 cm clearance at full bend.
 9. A plate that bends gets the same weights and the same triangle split on its inner and outer face, or no inner face.
 
+9a. Pieces of different sets (test room only so far, `tuck` in `lab_suite.js`): a tall boot hides the shin plates of other legs below its top; a sleeve wider than the bracer hides the bracer further up the arm.
 ## Head pieces
 
 | | Male | Female |
