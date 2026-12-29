@@ -128,3 +128,17 @@ Seen on both bodies in one stance or working pose per weapon, at 7.5 m and 3.3 m
 For the paint: carry the same ribs onto sword, dagger and curved sword as light and shadow. Separate the weapon's blue from the armor's; at 7.5 m the mace, sword and dagger sink into the skirt in the ready stance, and only their pale edges save them.
 
 Polish: the pommels of the blades are small knobs; the sheet has the split point that the two tools have.
+
+## Deepwrought, eleven gray shapes (eddb7d8f): all may be painted
+
+![Deepwrought weapons in hand: gray on the woman at 3.3 m, six on the man at 7.5 m; bottom row, the Skirl greatsword with its ribs and five Deepwrought swings](weapons_deepwrought_gray.jpg)
+
+Seen on both bodies in one stance or working pose per weapon at 7.5 m and 3.3 m, five of them also at one moment of a swing, in the item views and beside the concept sheets. Film and paint not seen.
+
+Heavy pale heads let onto dark stone and locked by one brass key: this is a construction of its own, neither Dawnmetal's grown shapes nor Skirl's swept points. Warhammer, battleaxe and hatchet are the strongest; the key still shows on them at 7.5 m. It belongs with the refined armor and the approved greatsword and shield.
+
+For the paint: in the ready stance the sword, curved sword and mace lie over the mauve skirt in nearly the same value. Keep the blade edges and the mace ribs the palest stone.
+
+Polish: the mace's ribs stand so far apart that it looks a little like a lantern; the sheet's are thicker and close up. The end caps of the hafted weapons are smaller than drawn and could carry more weight.
+
+**Skirl greatsword (c90fbadd):** the raised ribs are there and catch the light at 3.3 m. May be painted.
