@@ -21,7 +21,10 @@ try {
  await p.evaluate(a => {lab.streamBudget = 30; lab.focus = {x: a[0], z: a[1]}; dev.place = a}, AT); await p.waitForTimeout(3000); await p.waitForFunction(() => !lab.res.queue.length && !lab.places.pending.length, null, {timeout: 90000}); await p.waitForTimeout(1500);
  for (const body of arg('--bodies', 'b').split(',')) {const rows = [], who = body === 'b' ? 'male' : 'female';
   for (const [set, r, l, still, run, act] of JOBS) {
-   await p.evaluate(async ([s, r, l, b]) => {lab.freeze = false; dev.pose = null; dev.ARMS[s] = [r, l]; dev.set = s; dev.arms = true; await dev.body(b); for (const o of lab.player.items || []) o.traverse(m => {if (m.isMesh) m.castShadow = m.receiveShadow = true})}, [GREEN ? 'homespun' : set, r, l, body]); await p.waitForTimeout(700);
+   await p.evaluate(async ([s, r, l, b]) => {lab.freeze = false; dev.pose = null; dev.ARMS[s] = [r, l]; dev.set = s; dev.arms = true; await dev.body(b); for (const o of lab.player.items || []) o.traverse(m => {if (m.isMesh) m.castShadow = m.receiveShadow = true});
+     // The character thread's mended greatsword swing in place of the original, which jumps between .8 and 1 s.
+     const c = lab.player.userData.body, v = (await (await fetch('/.work/char/suite/clip_copies.json')).json())[c.name.split('/').pop()]?.slash_2h, K = c.acts.slash_2h?.getClip(), T = dev.T; if (!v || !K) throw new Error('no mended swing for ' + c.name);
+     const clip = new T.AnimationClip('slash_2h', K.duration, K.tracks.map(x => {const q = x.name.replace(/\.quaternion$/, ''); return q !== x.name && v.bones[q] ? new T.QuaternionKeyframeTrack(x.name, v.times, v.bones[q]) : x.clone()})); c.acts.slash_2h = {getClip: () => clip, setEffectiveWeight() {}}}, [GREEN ? 'homespun' : set, r, l, body]); await p.waitForTimeout(700);
    if (has('--dark')) await p.evaluate(() => lab.player.traverse(o => {if (o.material?.emissive) o.material.emissiveIntensity = 0}));
    const name = (l || r).split('/').pop().replace('.glb', '');
    if (has('--film')) {for (const [k, clip, secs] of [['run', run, 2], ['act', act, 3]]) {const dir = `${OUT}film_${name}_${who}_${k}/`; await mkdir(dir, {recursive: true});
