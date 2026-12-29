@@ -91,3 +91,22 @@ Seen front and back; in hand on both bodies as still moments of swing, block, ru
 **Not covered:** the film at full speed (I saw stills only), equipment swaps, and shade seen by me. INVENTORY.md was not checked row by row.
 
 **Corrected (a47b19c5): the Firstwood staff passes, so all five samples pass.** The pale gold line is clear in the item views and shows as a light inner rim in hand at 3.3 m. It stays quiet there, because it is close to the wood in value; one step paler would be welcome polish. The Dawnmetal greatsword's outer leaves are darker and the inner leaf now shows. Picture: `paint_corrections_3.jpg`.
+
+# Production, family by family
+
+## Dawnmetal, eleven gray shapes (d3f3311c)
+
+![All Dawnmetal weapons in hand, gray, woman at 3.3 m; below, six on the man at 7.5 m](weapons_dawnmetal_gray.jpg)
+
+Seen in hand on both bodies at 7.5 m and 3.3 m in stance and swings, in the producer's item views, and beside the concept sheets. Film, painted state and neighboring tiers not seen yet.
+
+**Eight may be painted:** dagger, sword, curved sword, spear, polearm, hatchet, pickaxe, crossbow. They are clearly one family with the approved greatsword, and each works as its own tool. The differences from the sheet are well reasoned.
+
+**Three small changes first:**
+1. **Warhammer.** The head reads as a megaphone with a ball stuck on. On the sheet it is one grown shape: it swells to the striking face, narrows over the neck and runs out into the rounded rear. Let the body flow into the rear knob, and give it two or three raised folds that sweep back from the face.
+2. **Battleaxe.** The same ball on a stalk. Blend it into the head as one rounded end. The blade itself is good.
+3. **Mace.** Four hard faces make it a flower bud. Give it six to eight soft lobes and make it a little broader; in hand at 7.5 m the head is small for a mace.
+
+The rest is polish: the block on top of the crossbow is a plain cube.
+
+**The open eye:** it sits in the neck of all five hafted weapons, as on the sheets, so it stays. Do not add it anywhere else in the family.
