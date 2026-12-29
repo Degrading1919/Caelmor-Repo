@@ -1,41 +1,41 @@
 # Volkhari flameward: geometry
 
-27 December 2026. Third version after review round 2, untextured, both bodies. Passed the independent review and the movement check. Not in the game.
+29 December 2026. **Rebuilt from the version 2 brief** after Collin's review ("Currently appears too ordinary for ancient equipment."). Untextured, both bodies. Waiting for the focused review. Not in the game. The earlier version is in the history at 657208ed.
 
 Brief: `../briefs/ranged/09_VOLKHARI_FLAMEWARD.md`. Build: `volkhari.py`. Pictures: `volkhari_geometry.jpg`.
 
 ## What makes it its own
-One long supple band the eye can follow from the left shoulder across the chest to the waist, the knot and the sash. No plates, buckles or pins.
+One long band, folded with great care: three flat folds from the right ribs over the left shoulder, gathered behind into a flat fold shaped like a flame, round the waist, tied in a large knot, and hanging in two long tails. Every folded edge turns out a strip of pale lining. No plates, buckles or pins.
 
 ## Counts, male / female
-| Piece | Triangles | GPU vertices |
-|---|---|---|
-| head | 1,034 / 1,034 | 655 / 655 |
-| torso | 6,586 / 6,568 | 4,478 / 4,513 |
-| hands | 2,560 / 2,558 | 1,903 / 1,939 |
-| legs | 5,616 / 5,616 | 3,933 / 3,942 |
-| feet | 4,726 / 4,726 | 3,353 / 3,419 |
-| **Set** | 20,522 / 20,502 | 14,322 / 14,468 |
+| Piece | Triangles |
+|---|---|
+| head | 1,858 / 1,858 |
+| torso | 8,882 / 8,872 |
+| hands | 3,084 / 3,082 |
+| legs | 7,500 / 7,496 |
+| feet | 4,762 / 4,762 |
+| **Set** | 26,086 / 26,070 |
 
 ## How it is built
-- Bands (`ribbon`) are closed strips between two edge curves, both long edges folded over. The wide band runs round the left shoulder and lies on the cape behind.
-- Torso: dark vest, two low wraps, one crossing wrap, a thin dark layer with a cape layer over it, two scarf turns at the neck, one short string of beads at each shoulder.
-- Legs: three waist turns, a knot at the left, the skirt right over left with an opening beside the sash, a dark inner panel. The sash follows the left thigh, the knot stays with the waist.
-- Forearms: wrapped bracer with a folded band at each end. Boots: folded cuff and one band that spirals to the ankle.
-- Hood: soft, low, folded rim.
+- `ribbon`: closed strips between two edge curves. `part` cuts a band into folds, `turned` lays the pale strip along an edge, `spiral` winds one band round a limb so that each turn covers the edge of the last.
+- Chest band: three lapped folds, together 18 mm deep. The cape layers end beneath it.
+- Flame fold: three nested layers on one even curve (`FS`) over band and cape, with the gathered cloth beneath, so no light shows behind it.
+- Knot: larger, bound with seven ember beads. The bead strings at the shoulders are gone.
+- Tails: in front to 0.42 / 0.44, following the left thigh and, below the knee, the shin. Behind to 0.38 / 0.40, hanging from both legs.
+- Skirt: longer on the right and behind, rising to the knot.
+- Forearms and shins: five even turns of one band under a folded cuff.
+- Hood: a flat fold on each side, from the brow over the crown to the nape. Collar in two flat turns with the scarf over it.
+- A hidden ball of cloth fills the armhole.
 
 ## For Collin to approve
-- The marks on the cloth are paint only and not made yet. They need Collin's approval.
+- The marks on the cloth are paint only and not made yet. They must be drawn and approved first.
 
 ## Movement test
-`lab_suite.mjs test`, 45 movements and poses on each body, 90 results. Skin in 6 results, all at the head.
+`lab_suite.mjs test`, 45 movements and poses on each body, 90 results. Skin in 8, 1 point each, at the head or the neck, up to 5 mm in the ones read.
+Looked at with bare skin marked, both bodies: standing, walk, run at 0.2 and 0.5 s, casting at 1.2, 2.8 and 3.2 s, chopping, bow, being hit. Not looked at: kneeling, crouching and overhead strikes.
 
 ## Known faults
-- Chop at 0.8 s: a narrow strip of open air is left between band and cape near the neck, mostly on the woman.
-- Seen by the reviewer: casting at 1.2 s, woman, a corner of the scarf through the band at the neck; casting at 0.8 s, an uneven band edge at the left shoulder with a short dark slit on the woman.
-- Seen in the movement check: casting at 1.3 s, the cape comes through the band on the left shoulder with a ragged edge; run at 0.5 s, a slightly ragged skirt edge beside the knot.
-- Casting at 1.2 s from behind: a small uneven light corner at the left shoulder.
-- In the build pose only, man: a small gap beside the beads under the left arm. Not visible standing in the game pose.
-- Round 3 changes: band 19 mm thick, so its inner side no longer shows through; it lies closer to the back; the thin lower layer ends behind the shoulder.
-- The marks on the cloth are paint and wait for approval. Colors are placeholders.
-
+- Casting at 1.2 s: the hand goes into the skirt, as with other wide hips.
+- Casting at 2.8 s from behind: the pale strips on the raised shoulder break for a few centimeters.
+- Colors are placeholders.

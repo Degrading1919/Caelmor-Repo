@@ -7462,21 +7462,21 @@
   "name": "Slag Beetle Hip Shells",
   "category": "legs",
   "family": "steel",
-  "tris": 4874,
+  "tris": 4914,
   "budget": 9000,
-  "gpu_verts": 3458,
+  "gpu_verts": 3530,
   "zones": 2,
   "draw_calls": 1,
   "open_edges": 0,
   "sliver_tris": 0,
   "size": [
    0.458,
-   0.376,
+   0.37,
    0.967
   ],
   "min": [
    -0.229,
-   -0.18,
+   -0.173,
    0.154
   ],
   "max": [
@@ -7488,28 +7488,28 @@
   "set": "slagbeetle_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 235972
+  "glb_bytes": 240244
  },
  "slagbeetle_legs_male": {
   "id": "slagbeetle_legs_male",
   "name": "Slag Beetle Hip Shells",
   "category": "legs",
   "family": "steel",
-  "tris": 4874,
+  "tris": 4914,
   "budget": 9000,
-  "gpu_verts": 3462,
+  "gpu_verts": 3538,
   "zones": 2,
   "draw_calls": 1,
   "open_edges": 0,
   "sliver_tris": 0,
   "size": [
    0.461,
-   0.398,
+   0.392,
    0.922
   ],
   "min": [
    -0.231,
-   -0.194,
+   -0.187,
    0.156
   ],
   "max": [
@@ -7521,16 +7521,16 @@
   "set": "slagbeetle_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 236432
+  "glb_bytes": 240928
  },
  "slagbeetle_torso_female": {
   "id": "slagbeetle_torso_female",
   "name": "Slag Beetle Wing Cases",
   "category": "torso",
   "family": "steel",
-  "tris": 8898,
+  "tris": 8994,
   "budget": 9000,
-  "gpu_verts": 6718,
+  "gpu_verts": 6729,
   "zones": 2,
   "draw_calls": 1,
   "open_edges": 0,
@@ -7554,16 +7554,16 @@
   "set": "slagbeetle_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 443744
+  "glb_bytes": 444824
  },
  "slagbeetle_torso_male": {
   "id": "slagbeetle_torso_male",
   "name": "Slag Beetle Wing Cases",
   "category": "torso",
   "family": "steel",
-  "tris": 8893,
+  "tris": 8989,
   "budget": 9000,
-  "gpu_verts": 6677,
+  "gpu_verts": 6702,
   "zones": 2,
   "draw_calls": 1,
   "open_edges": 0,
@@ -7587,7 +7587,7 @@
   "set": "slagbeetle_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 441544
+  "glb_bytes": 443520
  },
  "steel_feet_female": {
   "id": "steel_feet_female",
@@ -8914,17 +8914,17 @@
   "name": "Volkhari Soft Boots",
   "category": "feet",
   "family": "steel",
-  "tris": 4726,
+  "tris": 4762,
   "budget": 9000,
-  "gpu_verts": 3419,
+  "gpu_verts": 3578,
   "zones": 1,
   "draw_calls": 1,
   "open_edges": 0,
   "sliver_tris": 0,
   "size": [
    0.557,
-   0.309,
-   0.469
+   0.313,
+   0.47
   ],
   "min": [
    -0.278,
@@ -8933,30 +8933,30 @@
   ],
   "max": [
    0.278,
-   0.153,
-   0.467
+   0.157,
+   0.468
   ],
   "anchors": {},
   "set": "volkhari_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 233116
+  "glb_bytes": 242296
  },
  "volkhari_feet_male": {
   "id": "volkhari_feet_male",
   "name": "Volkhari Soft Boots",
   "category": "feet",
   "family": "steel",
-  "tris": 4726,
+  "tris": 4762,
   "budget": 9000,
-  "gpu_verts": 3353,
+  "gpu_verts": 3587,
   "zones": 1,
   "draw_calls": 1,
   "open_edges": 0,
   "sliver_tris": 2,
   "size": [
    0.558,
-   0.321,
+   0.325,
    0.448
   ],
   "min": [
@@ -8966,31 +8966,31 @@
   ],
   "max": [
    0.279,
-   0.148,
+   0.152,
    0.446
   ],
   "anchors": {},
   "set": "volkhari_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 229544
+  "glb_bytes": 242868
  },
  "volkhari_hands_female": {
   "id": "volkhari_hands_female",
   "name": "Volkhari Wrapped Bracers",
   "category": "hands",
   "family": "steel",
-  "tris": 2558,
+  "tris": 3082,
   "budget": 9000,
-  "gpu_verts": 1939,
+  "gpu_verts": 2583,
   "zones": 1,
   "draw_calls": 1,
   "open_edges": 0,
   "sliver_tris": 0,
   "size": [
    0.793,
-   0.218,
-   0.377
+   0.225,
+   0.386
   ],
   "min": [
    -0.398,
@@ -8999,31 +8999,31 @@
   ],
   "max": [
    0.395,
-   0.118,
-   1.121
+   0.125,
+   1.131
   ],
   "anchors": {},
   "set": "volkhari_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 137004
+  "glb_bytes": 176216
  },
  "volkhari_hands_male": {
   "id": "volkhari_hands_male",
   "name": "Volkhari Wrapped Bracers",
   "category": "hands",
   "family": "steel",
-  "tris": 2560,
+  "tris": 3084,
   "budget": 9000,
-  "gpu_verts": 1903,
+  "gpu_verts": 2547,
   "zones": 1,
   "draw_calls": 1,
   "open_edges": 0,
   "sliver_tris": 0,
   "size": [
    0.89,
-   0.22,
-   0.404
+   0.227,
+   0.412
   ],
   "min": [
    -0.445,
@@ -9032,30 +9032,30 @@
   ],
   "max": [
    0.445,
-   0.124,
-   1.134
+   0.131,
+   1.142
   ],
   "anchors": {},
   "set": "volkhari_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 135232
+  "glb_bytes": 174444
  },
  "volkhari_head_female": {
   "id": "volkhari_head_female",
   "name": "Volkhari Hood",
   "category": "head",
   "family": "steel",
-  "tris": 1034,
+  "tris": 1858,
   "budget": 9000,
-  "gpu_verts": 655,
+  "gpu_verts": 1443,
   "zones": 1,
   "draw_calls": 1,
   "open_edges": 0,
   "sliver_tris": 0,
   "size": [
    0.303,
-   0.285,
+   0.292,
    0.288
   ],
   "min": [
@@ -9065,30 +9065,30 @@
   ],
   "max": [
    0.151,
-   0.139,
+   0.146,
    1.695
   ],
   "anchors": {},
   "set": "volkhari_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 31376
+  "glb_bytes": 64696
  },
  "volkhari_head_male": {
   "id": "volkhari_head_male",
   "name": "Volkhari Hood",
   "category": "head",
   "family": "steel",
-  "tris": 1034,
+  "tris": 1858,
   "budget": 9000,
-  "gpu_verts": 655,
+  "gpu_verts": 1443,
   "zones": 1,
   "draw_calls": 1,
   "open_edges": 0,
   "sliver_tris": 0,
   "size": [
    0.327,
-   0.291,
+   0.298,
    0.296
   ],
   "min": [
@@ -9098,145 +9098,145 @@
   ],
   "max": [
    0.163,
-   0.164,
+   0.171,
    1.741
   ],
   "anchors": {},
   "set": "volkhari_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 31372
+  "glb_bytes": 64692
  },
  "volkhari_legs_female": {
   "id": "volkhari_legs_female",
   "name": "Volkhari Wrapped Skirt",
   "category": "legs",
   "family": "steel",
-  "tris": 5616,
+  "tris": 7496,
   "budget": 9000,
-  "gpu_verts": 3942,
+  "gpu_verts": 5255,
   "zones": 1,
   "draw_calls": 1,
   "open_edges": 0,
   "sliver_tris": 0,
   "size": [
-   0.46,
+   0.462,
    0.429,
-   0.968
+   0.969
   ],
   "min": [
-   -0.23,
+   -0.232,
    -0.18,
    0.154
   ],
   "max": [
    0.23,
-   0.249,
-   1.122
+   0.248,
+   1.123
   ],
   "anchors": {},
   "set": "volkhari_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 267636
+  "glb_bytes": 352388
  },
  "volkhari_legs_male": {
   "id": "volkhari_legs_male",
   "name": "Volkhari Wrapped Skirt",
   "category": "legs",
   "family": "steel",
-  "tris": 5616,
+  "tris": 7500,
   "budget": 9000,
-  "gpu_verts": 3933,
+  "gpu_verts": 5259,
   "zones": 1,
   "draw_calls": 1,
   "open_edges": 0,
   "sliver_tris": 0,
   "size": [
-   0.463,
-   0.448,
+   0.466,
+   0.451,
    0.928
   ],
   "min": [
-   -0.232,
-   -0.19,
+   -0.234,
+   -0.194,
    0.156
   ],
   "max": [
    0.232,
-   0.259,
+   0.257,
    1.084
   ],
   "anchors": {},
   "set": "volkhari_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 267424
+  "glb_bytes": 352872
  },
  "volkhari_torso_female": {
   "id": "volkhari_torso_female",
   "name": "Volkhari Crossed Wraps",
   "category": "torso",
   "family": "steel",
-  "tris": 6568,
+  "tris": 8872,
   "budget": 9000,
-  "gpu_verts": 4513,
+  "gpu_verts": 7091,
   "zones": 1,
   "draw_calls": 1,
   "open_edges": 0,
   "sliver_tris": 0,
   "size": [
    0.71,
-   0.348,
+   0.353,
    0.525
   ],
   "min": [
    -0.355,
-   -0.164,
+   -0.156,
    0.947
   ],
   "max": [
    0.355,
-   0.184,
+   0.197,
    1.472
   ],
   "anchors": {},
   "set": "volkhari_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 305212
+  "glb_bytes": 463404
  },
  "volkhari_torso_male": {
   "id": "volkhari_torso_male",
   "name": "Volkhari Crossed Wraps",
   "category": "torso",
   "family": "steel",
-  "tris": 6586,
+  "tris": 8882,
   "budget": 9000,
-  "gpu_verts": 4478,
+  "gpu_verts": 7103,
   "zones": 1,
   "draw_calls": 1,
   "open_edges": 0,
   "sliver_tris": 0,
   "size": [
    0.851,
-   0.406,
-   0.615
+   0.414,
+   0.616
   ],
   "min": [
    -0.426,
-   -0.166,
+   -0.159,
    0.913
   ],
   "max": [
    0.426,
-   0.24,
+   0.254,
    1.529
   ],
   "anchors": {},
   "set": "volkhari_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 303600
+  "glb_bytes": 464376
  }
 }
