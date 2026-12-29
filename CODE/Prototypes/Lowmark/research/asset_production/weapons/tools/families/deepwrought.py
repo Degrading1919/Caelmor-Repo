@@ -37,7 +37,7 @@ def deepwrought_curved_sword():
 def haft(it, zb, wrap, zt, r, foot, neck=None):
     a, b = wrap; oct_(it, 'foot', M, PA, [(zb + z * foot[2], r * k) for z, k in foot[0]] + [((neck or a - .010), r * 1.02)])
     if neck: tube(it, 'shaft_low', 'dark wood', WD, [(neck - .012, r * .93), (a, r * .93)])      # long shafts: wood shows again between the foot and the wrap
-   ; oct_(it, 'ring', M, PA, [(a - .012, r * 1.05), (a - .008, r * 1.28), (a + .006, r * 1.28), (a + .010, r * 1.05)])
+    ; oct_(it, 'ring', M, PA, [(a - .012, r * 1.05), (a - .008, r * 1.28), (a + .006, r * 1.28), (a + .010, r * 1.05)])
     tube(it, 'wrap', 'gray hide', HI, [(a, r * 1.0), (a + .012, r * 1.07), (b - .010, r * 1.07), (b, r * .98)]); tube(it, 'shaft', 'dark wood', WD, [(b - .012, r * .93), (zt, r * .93)])
 BLOCK = [(0, .75), (.008, 1.95), (.040, 2.05), (.050, 2.05), (.075, 1.45), (.095, 1.02)], 0, 1
 CONE = [(0, .95), (.040, 2.0), (.062, 2.0), (.082, 1.45), (.100, 1.02)], 0, 1
