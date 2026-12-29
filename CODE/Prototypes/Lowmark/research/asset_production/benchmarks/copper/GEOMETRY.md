@@ -1,6 +1,6 @@
 # Copper: geometry
 
-27 December 2026. Fourth version, after review round 3, untextured, both bodies. Not in the game.
+29 December 2026. Fifth version: the upper hip petals no longer come through the rear plate or the belt when standing. Untextured, both bodies. Not in the game.
 
 Brief: `../briefs/plate/01_COPPER.md`. Build: `copper.py`, with the round helpers in `../tools/dish.py`. Pictures: `copper_geometry.jpg`.
 

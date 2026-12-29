@@ -88,12 +88,12 @@ def legs(b):
     plate(it, H, 0, 180, lambda s: belt + wob(s) * .6, bb, cols=SP(8), rows=(.5,), off=.015, edges='tb', bevel='tb', rim='', lip=.012, th=.007, bind=BT, center=True, name='belt', smooth=60, **LE)
     for a in (0, 180): cross(it, H, a, (belt + bb) / 2, {'Spine': 1} if a == 0 else HP, w=.019, l=.015, lift=.0165, ramp=RAW, both=False)
     LR = lambda v: (lambda w: {'LeftUpLeg': w, 'RightUpLeg': 1 - w})(clamp(.5 + v.x / .16))
-    lo2, lo1, tl = Z(b, .632, .652), Z(b, .820, .850), Z(b, .752, .782); UP = {'LeftUpLeg': .80, 'Hips': .20}; drop = lambda lo, tp, p, m: (lambda s: tp + (lo - tp) * max(.12, 1 - abs((s - m) / (m if s < m else 1 - m)) ** p) ** .55)
+    lo2, lo1, tl = Z(b, .632, .652), Z(b, .820, .850), Z(b, .752, .782); UT = lambda v: (lambda w: {('LeftUpLeg' if v.x > 0 else 'RightUpLeg'): w, 'Hips': 1 - w})(.80 * (.55 + .45 * soft((bb + .015 - v.z) / .10))); drop = lambda lo, tp, p, m: (lambda s: tp + (lo - tp) * max(.12, 1 - abs((s - m) / (m if s < m else 1 - m)) ** p) ** .55)
     # leather tab in front
     plate(it, H, 0, lambda t: 21 - 4 * soft((t - .75) / .25) - 5 * t, bb + .008, lambda s: Z(b, .842, .884) + .018 * s ** 2, cols=(.33, .66), rows=(.25, .5, .75), off=lambda s, t: .002 + .006 * t, rim='', bevel='rb', edges='rb', th=.006, lip=.012, bind=LR, center=True, name='tab', smooth=60, **LE)
     # lower petal round the thigh, then the upper one, then the tail plate behind
     P2 = drop(lo2, bb - .06, 2.6, .46); rolled(it, H, lambda t: 15 + 3 * t, 166, bb - .035, P2, 'lrb', .0105, (18, 4), cols=(.06, .14, .24, .35, .46, .58, .70, .81, .91), rows=(.25, .5, .75), off=lambda s, t: -.012 + .020 * soft(t / .75) + .004 * math.sin(math.pi * clamp(s)) - .012 * soft((s - .82) / .18), bind=TH, name='petal', edges='lrb', inside=True, lip=.012, **RO)
-    P1 = drop(lo1, bb + .010, 2.4, .50); rolled(it, H, 17, 158, bb + .020, P1, 'lrb', .0108, (18, 2), cols=(.06, .14, .25, .37, .5, .63, .75, .86, .94), rows=(.25, .5, .75), off=lambda s, t: .002 + .026 * soft(t / .6) - .014 * soft((s - .74) / .2), bind=UP, name='petal', edges='lrb', inside=True, lip=.012, **RO)
+    P1 = drop(lo1, bb + .010, 2.4, .50); rolled(it, H, 17, 148, bb + .020, P1, 'lrb', .0108, (18, 2), cols=(.06, .14, .25, .37, .5, .63, .75, .86, .94), rows=(.25, .5, .75), off=lambda s, t: -.003 + .031 * soft(t / .6) - .014 * soft((s - .74) / .2), bind=UT, name='petal', edges='lrb', inside=True, lip=.012, **RO)
     rolled(it, H, 180, 128, bb + .018, lambda s: mix(tl, bb - .035, s ** 2.6), 'rb', .0105, (12, 2), cols=(.2, .4, .58, .74, .88), rows=(.25, .5, .75), off=lambda s, t: .022 + .016 * soft(t / .40) - .006 * soft((t - .6) / .4), bind=HP, center=True, name='tail', edges='rb', inside=True, lip=.012, **RO)
     knees(it, b, f)
     for p in it.parts:
