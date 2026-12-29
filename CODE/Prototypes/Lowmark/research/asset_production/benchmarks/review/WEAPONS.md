@@ -110,3 +110,21 @@ Seen in hand on both bodies at 7.5 m and 3.3 m in stance and swings, in the prod
 The rest is polish: the block on top of the crossbow is a plain cube.
 
 **The open eye:** it sits in the neck of all five hafted weapons, as on the sheets, so it stays. Do not add it anywhere else in the family.
+
+## Dawnmetal, the three corrections (3813ccc6): pass
+
+Warhammer and battleaxe heads are each one grown shape now, and the mace is a lobed head that reads at 7.5 m. With these, all eleven Dawnmetal shapes may be painted.
+
+## Skirl, thirteen gray shapes (3813ccc6)
+
+![Skirl weapons in hand: gray on the woman at 3.3 m, then six on the man at 7.5 m; bottom row, the three corrected Dawnmetal weapons](weapons_skirl_gray.jpg)
+
+Seen on both bodies in one stance or working pose per weapon, at 7.5 m and 3.3 m, in the item views and beside the concept sheets. The comparison with Stillsilver and Hollowglass is the producer's picture, with those two families' old greatswords. Swings, film and paint not seen.
+
+**All but the greatsword may be painted.** Pale edges, swept points and paired slots make a family that is built differently from Dawnmetal, and it belongs with the armor's crest.
+
+**Greatsword, one change first.** The size is right: about the sheet's proportions, solid below, slots visible at 7.5 m, and it holds its own beside the other two. But the blade is a flat sheet. The concept has raised ribs that run from the guard up to the slots, and flutes are Skirl's mark on the armor too. Add two or three low ribs with real depth.
+
+For the paint: carry the same ribs onto sword, dagger and curved sword as light and shadow. Separate the weapon's blue from the armor's; at 7.5 m the mace, sword and dagger sink into the skirt in the ready stance, and only their pale edges save them.
+
+Polish: the pommels of the blades are small knobs; the sheet has the split point that the two tools have.
