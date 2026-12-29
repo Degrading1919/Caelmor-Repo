@@ -8,7 +8,7 @@
 
 ## Change
 1. **Bands become rows of large scales.** Each belly band has one wide center plate that covers over half the front, with one broad scale a side, lapping like roof tiles. Side scales are 9 to 12 cm wide. The standard forbids small scales, so there are few and they are big.
-2. **Flat with a keel.** Faces are nearly flat, with one low ridge down the middle and a crisp 5 mm lower lip. No swelling.
+2. **Flat with a keel.** Faces are nearly flat, with one low ridge down the middle and a crisp 5 mm lower lip. No swelling. Edges are **sharp and thin** to the eye; nothing on the front may look stuffed.
 3. **Visible overlap:** each scale stands 6 to 8 mm above the one it covers, with a dark gap.
 
 | Piece | New |

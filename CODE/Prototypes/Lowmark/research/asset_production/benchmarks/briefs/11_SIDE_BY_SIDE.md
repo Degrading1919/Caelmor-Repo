@@ -72,7 +72,7 @@ Horn has a different job in each: fins, throat tie, shoulder stays, toggles, pin
 Sent by Collin with Sol's review on 29 December 2026.
 
 1. **Dawnmetal** may depart from its sheet. Craft, forms and helmet need more refinement: `plate/11_DAWNMETAL.md`.
-2. **Hollowglass armor:** about 25 to 35% glass. The weapon standard stays at 40 to 55%.
+2. **Hollowglass armor:** approved as built, about 14% glass over all views and 22% from the gameplay camera. The weapon standard stays at 40 to 55%.
 3. **Slag beetle:** split wing cases approved as back armor, folded and close to the body.
 4. **Eight sets** get another focused review before final paint: Deepwrought, Skirl, Dawnmetal, Tarnish serpent, Slag beetle, Volkhari leather, Flaremoth and Firstlight.
 5. **Late-game gear**, weapons included: `12_LATE_GAME.md`.
@@ -80,4 +80,3 @@ Sent by Collin with Sol's review on 29 December 2026.
 Still open for Collin:
 
 - **Volkhari ash marks.** The idea is in `ranged/09_VOLKHARI_FLAMEWARD.md`.
-- **Hollowglass.** The model measures about 14% glass over all views, below the approved range. Keep the look or enlarge the glass, preferably at the back.

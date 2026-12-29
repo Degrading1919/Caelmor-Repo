@@ -5,6 +5,18 @@
 Based on Collin's approval of the three benchmarks, their reviews and their motion tests. Since 29 December 2026 painting may resume, set by set, once a set's
 geometry and movement corrections are done. Eight sets stay unpainted until another focused review; they are listed in [11_SIDE_BY_SIDE.md](11_SIDE_BY_SIDE.md).
 
+## Production standard
+
+Sent by Collin on 29 December 2026.
+
+- **Judge at the game camera** (elevated, 7.5 m) and at the closest zoom players can reach, at normal speed. Close-ups are for diagnosis. A flaw seen only closer than that is low priority and blocks nothing.
+- **Look first at** the outline, clear materials, readable progression, one hand-painted style and convincing movement.
+- **Every prestigious set** has a memorable outline, its own way of being built, and one deliberate focal point that survives the default camera.
+- **Armor and weapons of one material** share construction and shapes, not only color.
+- **Triangles serve a purpose.** Don't simplify only to lower the count while the budget allows better shapes. Don't add shapes nobody will see.
+- **Sheets** set direction, construction, hierarchy, proportions and appeal. They need not be copied exactly.
+- The eight redesigns are held to the full standard, because their weaknesses show at game distance.
+
 ## The main rule
 
 Collin: "Do not turn the three benchmark models into universal templates." So:

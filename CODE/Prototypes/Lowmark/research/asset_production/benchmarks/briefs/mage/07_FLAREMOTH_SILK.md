@@ -7,7 +7,7 @@
 **My view: geometry, then paint.** Now one heavy sheet lies over a black skirt, under a thick wool-like scarf.
 
 ## Change
-1. **Long, narrow strips that cascade diagonally**, from the left hip across to the right heel, as on the sheet. Five overlapping lengths, 10 to 18 cm wide at the hem, each with its own long point. Lengths run from 0.70 at the left front to 0.12 at the right behind, with no two alike.
+1. **Long, narrow strips that cascade diagonally**, from the left hip across to the right heel, as on the sheet. **Seven** overlapping lengths, wide at the top and tapering to long points, 10 to 18 cm wide at the hem. Lengths run from 0.70 at the left front to 0.12 at the right behind, with no two alike.
 2. **Air between them.** Two narrow gaps show the black robe beneath, from hip to hem.
 3. **Thin edges.** 2 to 3 mm at every free edge. Edges are clean breaks, with one or two small chips each. The present stepped notches look like torn felt.
 4. **Light on the shoulders.** The scarf shrinks to one thin cowl with two folds. The cape becomes three slim overlapping petals a side.
@@ -15,9 +15,9 @@
 | Piece | New |
 |---|---|
 | Hood | Two thin layers. The upper one slips to the right and ends in the rear point |
-| Sleeves | Slim black sleeve with three silk points from the elbow, all different, the longest at 0.84 / 0.87. No bunched frills |
+| Sleeves | Slim black sleeve under a **flowing** silk one that falls open from the elbow in three points, all different, the longest at 0.84 / 0.87. No bunched frills |
 | Waist | One flat wrap, 5 cm. The strips spring from it at different places |
-| Glass drop | A third larger, at the left breast, with one thin strip crossing toward it |
+| Pendant | The glass drop is the **focal point**: 9 to 10 cm long with its dark setting, hung at the left breast, clear of the cowl. It must be recognizable from the game camera. One thin strip crosses toward it without covering it |
 | Back | Three strips cross to the right. Keep the long rear point at 0.125 |
 
 **How to build it safely:** the strips are raised, lapped edges on one shared surface down to the knee. Only the last 25 to 30 cm hang free as separate points. That keeps the lightness without layers cutting through each other.

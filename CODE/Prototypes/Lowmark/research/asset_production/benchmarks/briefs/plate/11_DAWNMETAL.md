@@ -16,6 +16,7 @@ The slender outline, the forked pale line, two long hip leaves, no rivets, buckl
 2. **Nested leaves.** Shoulders, hips and tail each have a gold leaf with a second, slimmer one beneath. The inner one shows as an even crescent.
 3. **Plates that flow over joints.** Each long plate passes over the next with a close, even shadow gap of 4 mm.
 4. **Ivory under gold.** Fine ribbed ivory cloth at arms and thighs replaces the black suit.
+5. **Fastenings that work.** Where long plates meet, a slim ivory tongue passes through a flush slot in the gold and lies flat. Four pairs: shoulders, sides of the chest, hips and calves. Collin asked for functional fastenings; this gives them without buckles, straps or rivets.
 
 ## Build
 | Piece | Shapes |
@@ -38,7 +39,7 @@ The slender outline, the forked pale line, two long hip leaves, no rivets, buckl
 - Nothing else. No filigree, gem, sun, wing, halo or script.
 
 ## Rulings
-- The standard says "no joints" and "one line". The sheet of leaves and the second ivory line are an **armor exception**, following the review. Weapons keep one line.
+- The standard says "no joints", "no fastening" and "one line". The sheet of leaves, the ivory tongues and the second ivory line are an **armor exception**, following the review. Weapons keep one line.
 - **Not Steel:** no three-row skirt, V chest, center ridge or pointed knee.
 - **Not Stillsilver:** perfectly balanced left and right. No waves or curls.
 - **Not Skirl:** the helmet tail follows the skull. It is not a fin or crest.

@@ -66,6 +66,14 @@ The wiki pages say little about looks, so the right-hand column is my reading. T
 
 ## Weapons
 
+**Armor and weapon must be built the same way, not only colored the same** (Collin, 29 December 2026):
+
+| Material | Shared by armor and weapons |
+|---|---|
+| Dawnmetal | Long nested leaves, the pale line, ivory tongue through a flush slot |
+| Deepwrought | Dark block through light stones, one large keyed joint, one brass key |
+| Firstlight robe and Firstwood staff | Almond opening, Dawnmetal line |
+
 Hollowglass, Stillsilver and Skirl weapons need no change. Sizes and grips stay as they are; only heads, guards and joins change.
 
 **Dawnmetal**

@@ -36,7 +36,7 @@ Large faces bulge very slightly, 3 to 5 mm across. Nothing is perfectly flat.
 | Shoulders | One long slab, falling 10 degrees outward, worn round at the end, lower edge 1.24 / 1.26. **One large keyed joint** at its lower edge, 4 to 5 cm deep, readable in the black outline. A dark tongue comes out beneath and locks the arm stone, 1.15 / 1.17. Slab, tongue and arm stone move as one and belong wholly to the shoulder. Nothing bridges the armhole |
 | Forearms | Two half shells locked along the outside by one dark bar. Square cuff, worn round. Hand slab, two knuckles |
 | Belt | Gray hide, mostly hidden under the rib stones. No buckle |
-| Hips | One large stone each side, front edge upright, lower edge level at 0.74 / 0.77 with **one** big worn step. A dark stone beneath, to 0.63 / 0.65. Plum cloth between |
+| Hips | **Two overlapping stones** each side. The front one laps over the side one by 4 cm, both 1.5 cm thick or more at the lap. Lower edge level at 0.74 / 0.77 with **one** big worn step. A dark stone beneath, to 0.63 / 0.65, shows as a second level. Plum cloth between |
 | Skirt, back | Two tall stones locked at the middle by one tongue, 0.70 / 0.72. **One large keyed notch** in the lower edge, as on the sheet, readable in the outline |
 | Knees and shins | Knee block with worn corners, no pattern. Shin in two locked halves, dark bar down the front, top wider than the ankle |
 | Feet | Blunt, heavy, slightly domed toe stone. Separate instep stone |
@@ -44,7 +44,7 @@ Large faces bulge very slightly, 3 to 5 mm across. Nothing is perfectly flat.
 ## Rulings
 - **Remove:** the small stair steps, raised lines on the shoulders, square-in-square on belt, knees and helmet, both wrist keys. The two large keyed joints stay.
 - **One key** on the whole set. The standard says one brass key block, and it only works if it is alone.
-- **No larger than version 1.** Bevels and thickness go inward. Waist, forearm and shin get narrower. Massive does not mean a box.
+- **No larger than version 1.** Bevels and thickness go inward. Waist, forearm and shin get narrower. Massive does not mean a box. **Steps have real depth:** each is a separate level of stone, at least 1.5 cm deep, never a line cut into one surface.
 - **No glow.** Model the slit and leave it dark. The standard allows a small ember, but the review warns against needless effects. Only Collin can ask for it.
 - **Two values:** outer stones light, inner blocks dark. Model them as separate parts.
 - No hint of who made it: no script, key-pattern border or figure.
