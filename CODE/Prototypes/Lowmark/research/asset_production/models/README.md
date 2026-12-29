@@ -27,7 +27,7 @@ blender -b --factory-startup -P tools/build_wear.py -- --fit <folder with the fi
 blender -b --factory-startup -P tools/build_hair.py -- --fit <folder with the fitting bodies> --shots <folder> --save
 ```
 
-The fitting bodies stay on the design PC and are never committed.
+The fitting bodies are backed up in `research/character_rig_refinement/working_files/fit`.
 
 ## Conventions
 

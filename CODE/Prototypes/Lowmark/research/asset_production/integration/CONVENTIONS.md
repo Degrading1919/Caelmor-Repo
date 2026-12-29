@@ -9,7 +9,7 @@ body, legs, hands, feet, ring) and each shows on the character
 (oldschool.runescape.wiki/w/Worn_Equipment). We keep the idea of one visible piece per slot, with
 Caelmor's own cut lines, shapes and names.
 
-## Fitting bodies (this PC only, never commit)
+## Fitting bodies (working copies; backup in `research/character_rig_refinement/working_files/fit`)
 
 - `CODE/Prototypes/Lowmark/.work/char/fit/male_fit.blend`
 - `CODE/Prototypes/Lowmark/.work/char/fit/female_fit.blend`
