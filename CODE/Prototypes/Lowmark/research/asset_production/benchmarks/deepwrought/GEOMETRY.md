@@ -38,7 +38,7 @@ A few great pale stones, locked by dark inner blocks that pass through them. One
 Looked at on both bodies: standing, walk, run, casting at 2.8 and 3.2 s, chopping, bow, being hit. Not looked at: kneeling and overhead strikes.
 
 ## Last refinement
-Collin: soften the helmet crown, taper the faceplate and jaw, slope the shoulders more naturally, less rectangular upper arm; no redesign. Only the helmet and the shoulder stones changed; hands and feet are the same as at 1fa54307. After the review the dark front stone and the cloth under it were bound more evenly to both legs, which removed dark specks in casting at 1.0 to 1.2 s.
+Collin: soften the helmet crown, taper the faceplate and jaw, slope the shoulders more naturally, less rectangular upper arm; no redesign. Only the helmet and the shoulder stones changed; hands and feet are the same as at 1fa54307. After the review the dark front stone and the cloth under it were bound more evenly to both legs, which removed dark specks in casting at 1.0 to 1.2 s. The brass key now rides on the chest as one rigid piece, so the stones no longer push through it in casting. The reviewer cleared the set for painting at 805a1d5d.
 
 ## Known polish
 - Behind, the belt's edge is slightly uneven under the stones.

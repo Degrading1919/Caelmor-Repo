@@ -32,7 +32,7 @@ One long band, folded with great care: three flat folds from the right ribs over
 - The marks on the cloth are paint only and not made yet. They must be drawn and approved first.
 
 ## Movement test
-`lab_suite.mjs test`, 45 movements and poses on each body, 90 results. Skin in 8, 1 point each, at the head or the neck, up to 5 mm in the ones read.
+`lab_suite.mjs test`, 45 movements and poses on each body, 90 results. Skin in 8, 1 point each, at the head or the neck, up to 7 mm.
 Looked at with bare skin marked, both bodies: standing, walk, run at 0.2 and 0.5 s, casting at 1.2, 2.8 and 3.2 s, chopping, bow, being hit. Not looked at: kneeling, crouching and overhead strikes.
 
 ## Known faults

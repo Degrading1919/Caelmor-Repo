@@ -110,7 +110,7 @@ def torso(b):
     ft = lambda h: mix(4.0, rb(h), .30) - 1.6; stone(it, lambda x, h, o=0.: H(x / 100 * ft(h), h, o), [-100, -24, 24, 100], [zl + .02, za - .003, hem + .002], lambda i, j: j == 1 or i == 1, lambda x, h: .0042 - .003 * soft((hem + .02 - h) / .02), SB, 'core', both=False, ramp=CORE, th=.018, w=.005, e=.002, r=.006, bulge=0.)
     K_ = lambda o_: (lambda x, h, o=0.: H(0, kz, o + o_) + (H(2, kz) - H(-2, kz)).normalized() * x + U_ * (h - kz)); n_ = normal(H, 0, kz); U_ = (Vector((0, 0, 1)) - n_ * n_.z * .35).normalized()
     kw = .043 * f; kt, kb = kh * 1.55, -kh * 1.75; KW = lambda x, h, o=0.: K_(0)(x * mix(.60, 1., (h - kz - kb) / (kt - kb)), h, o)
-    stone(it, KW, [-kw, 0, kw], [kz + kt, kz + kb], AL, .0300, SB, 'key', both=False, ramp=BRASS, th=.030, w=.0105, e=.0028, r=.006, bulge=.002)
+    stone(it, KW, [-kw, 0, kw], [kz + kt, kz + kb], AL, .0330, lambda v: SB(Vector((0, 0, kz))), 'key', both=False, ramp=BRASS, th=.030, w=.0105, e=.0028, r=.006, bulge=.002)
     # behind
     mb = curve((hem, 47), (z(1.13, 1.155), 47), (z(1.24, 1.235), 55), (z(1.34, 1.315), 57), (z(1.40, 1.35), 58), (top, 64)); b1, b2 = z(1.352, 1.322), z(1.300, 1.278)
     def V_(x, h, o=0.): h_ = h if h < cz else mix(cz, top - .010 - .016 * soft((abs(x) / 100 - .3) / .4), (h - cz) / (top - cz)); return H(180 - x / 100 * mb(h_), h_, o)

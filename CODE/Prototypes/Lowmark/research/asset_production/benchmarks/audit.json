@@ -2587,12 +2587,12 @@
   "sliver_tris": 0,
   "size": [
    0.707,
-   0.35,
+   0.353,
    0.531
   ],
   "min": [
    -0.354,
-   -0.169,
+   -0.172,
    0.948
   ],
   "max": [
@@ -2620,12 +2620,12 @@
   "sliver_tris": 0,
   "size": [
    0.849,
-   0.376,
+   0.379,
    0.614
   ],
   "min": [
    -0.424,
-   -0.178,
+   -0.181,
    0.913
   ],
   "max": [
@@ -3628,6 +3628,336 @@
   "painted_later": [],
   "concept": "",
   "glb_bytes": 312476
+ },
+ "firstlight_feet_female": {
+  "id": "firstlight_feet_female",
+  "name": "Firstlight Pale Shoes",
+  "category": "feet",
+  "family": "steel",
+  "tris": 2174,
+  "budget": 9000,
+  "gpu_verts": 1651,
+  "zones": 1,
+  "draw_calls": 1,
+  "open_edges": 0,
+  "sliver_tris": 0,
+  "size": [
+   0.55,
+   0.298,
+   0.246
+  ],
+  "min": [
+   -0.275,
+   -0.156,
+   -0.002
+  ],
+  "max": [
+   0.275,
+   0.142,
+   0.244
+  ],
+  "anchors": {},
+  "set": "firstlight_armour",
+  "painted_later": [],
+  "concept": "",
+  "glb_bytes": 118688
+ },
+ "firstlight_feet_male": {
+  "id": "firstlight_feet_male",
+  "name": "Firstlight Pale Shoes",
+  "category": "feet",
+  "family": "steel",
+  "tris": 2174,
+  "budget": 9000,
+  "gpu_verts": 1655,
+  "zones": 1,
+  "draw_calls": 1,
+  "open_edges": 0,
+  "sliver_tris": 2,
+  "size": [
+   0.558,
+   0.303,
+   0.25
+  ],
+  "min": [
+   -0.279,
+   -0.173,
+   -0.002
+  ],
+  "max": [
+   0.279,
+   0.13,
+   0.248
+  ],
+  "anchors": {},
+  "set": "firstlight_armour",
+  "painted_later": [],
+  "concept": "",
+  "glb_bytes": 119092
+ },
+ "firstlight_hands_female": {
+  "id": "firstlight_hands_female",
+  "name": "Firstlight Arm Wraps",
+  "category": "hands",
+  "family": "steel",
+  "tris": 3304,
+  "budget": 9000,
+  "gpu_verts": 2626,
+  "zones": 1,
+  "draw_calls": 1,
+  "open_edges": 0,
+  "sliver_tris": 0,
+  "size": [
+   0.774,
+   0.157,
+   0.22
+  ],
+  "min": [
+   -0.387,
+   -0.06,
+   0.857
+  ],
+  "max": [
+   0.387,
+   0.098,
+   1.077
+  ],
+  "anchors": {},
+  "set": "firstlight_armour",
+  "painted_later": [],
+  "concept": "",
+  "glb_bytes": 180016
+ },
+ "firstlight_hands_male": {
+  "id": "firstlight_hands_male",
+  "name": "Firstlight Arm Wraps",
+  "category": "hands",
+  "family": "steel",
+  "tris": 3304,
+  "budget": 9000,
+  "gpu_verts": 2626,
+  "zones": 1,
+  "draw_calls": 1,
+  "open_edges": 0,
+  "sliver_tris": 0,
+  "size": [
+   0.884,
+   0.185,
+   0.242
+  ],
+  "min": [
+   -0.442,
+   -0.081,
+   0.842
+  ],
+  "max": [
+   0.442,
+   0.105,
+   1.085
+  ],
+  "anchors": {},
+  "set": "firstlight_armour",
+  "painted_later": [],
+  "concept": "",
+  "glb_bytes": 180196
+ },
+ "firstlight_head_female": {
+  "id": "firstlight_head_female",
+  "name": "Firstlight Hood",
+  "category": "head",
+  "family": "steel",
+  "tris": 1189,
+  "budget": 9000,
+  "gpu_verts": 728,
+  "zones": 1,
+  "draw_calls": 1,
+  "open_edges": 0,
+  "sliver_tris": 0,
+  "size": [
+   0.286,
+   0.283,
+   0.301
+  ],
+  "min": [
+   -0.143,
+   -0.143,
+   1.413
+  ],
+  "max": [
+   0.143,
+   0.139,
+   1.714
+  ],
+  "anchors": {},
+  "set": "firstlight_armour",
+  "painted_later": [],
+  "concept": "",
+  "glb_bytes": 34944
+ },
+ "firstlight_head_male": {
+  "id": "firstlight_head_male",
+  "name": "Firstlight Hood",
+  "category": "head",
+  "family": "steel",
+  "tris": 1190,
+  "budget": 9000,
+  "gpu_verts": 729,
+  "zones": 1,
+  "draw_calls": 1,
+  "open_edges": 0,
+  "sliver_tris": 0,
+  "size": [
+   0.304,
+   0.305,
+   0.315
+  ],
+  "min": [
+   -0.152,
+   -0.127,
+   1.458
+  ],
+  "max": [
+   0.152,
+   0.178,
+   1.773
+  ],
+  "anchors": {},
+  "set": "firstlight_armour",
+  "painted_later": [],
+  "concept": "",
+  "glb_bytes": 34980
+ },
+ "firstlight_legs_female": {
+  "id": "firstlight_legs_female",
+  "name": "Firstlight Robe Skirt",
+  "category": "legs",
+  "family": "steel",
+  "tris": 3252,
+  "budget": 9000,
+  "gpu_verts": 2132,
+  "zones": 1,
+  "draw_calls": 1,
+  "open_edges": 0,
+  "sliver_tris": 0,
+  "size": [
+   0.678,
+   0.545,
+   1.002
+  ],
+  "min": [
+   -0.339,
+   -0.271,
+   0.078
+  ],
+  "max": [
+   0.339,
+   0.274,
+   1.08
+  ],
+  "anchors": {},
+  "set": "firstlight_armour",
+  "painted_later": [],
+  "concept": "",
+  "glb_bytes": 151976
+ },
+ "firstlight_legs_male": {
+  "id": "firstlight_legs_male",
+  "name": "Firstlight Robe Skirt",
+  "category": "legs",
+  "family": "steel",
+  "tris": 3252,
+  "budget": 9000,
+  "gpu_verts": 2127,
+  "zones": 1,
+  "draw_calls": 1,
+  "open_edges": 0,
+  "sliver_tris": 0,
+  "size": [
+   0.699,
+   0.565,
+   0.954
+  ],
+  "min": [
+   -0.349,
+   -0.281,
+   0.078
+  ],
+  "max": [
+   0.349,
+   0.284,
+   1.032
+  ],
+  "anchors": {},
+  "set": "firstlight_armour",
+  "painted_later": [],
+  "concept": "",
+  "glb_bytes": 151932
+ },
+ "firstlight_torso_female": {
+  "id": "firstlight_torso_female",
+  "name": "Firstlight Robe",
+  "category": "torso",
+  "family": "steel",
+  "tris": 6128,
+  "budget": 9000,
+  "gpu_verts": 3917,
+  "zones": 1,
+  "draw_calls": 1,
+  "open_edges": 0,
+  "sliver_tris": 0,
+  "size": [
+   0.71,
+   0.394,
+   0.496
+  ],
+  "min": [
+   -0.355,
+   -0.192,
+   0.947
+  ],
+  "max": [
+   0.355,
+   0.202,
+   1.443
+  ],
+  "anchors": {},
+  "set": "firstlight_armour",
+  "painted_later": [],
+  "concept": "",
+  "glb_bytes": 269196
+ },
+ "firstlight_torso_male": {
+  "id": "firstlight_torso_male",
+  "name": "Firstlight Robe",
+  "category": "torso",
+  "family": "steel",
+  "tris": 6146,
+  "budget": 9000,
+  "gpu_verts": 3946,
+  "zones": 1,
+  "draw_calls": 1,
+  "open_edges": 0,
+  "sliver_tris": 0,
+  "size": [
+   0.851,
+   0.459,
+   0.612
+  ],
+  "min": [
+   -0.426,
+   -0.197,
+   0.913
+  ],
+  "max": [
+   0.426,
+   0.262,
+   1.525
+  ],
+  "anchors": {},
+  "set": "firstlight_armour",
+  "painted_later": [],
+  "concept": "",
+  "glb_bytes": 271164
  },
  "flaremoth_feet_female": {
   "id": "flaremoth_feet_female",
