@@ -21,3 +21,23 @@ Seen: game scenes as above (one body for each light), and standing, running, cho
 | Ember-hardened hide | **One correction.** Yes, it is too evenly orange-brown. Hood, cape and hardened plates share one value, so the plates vanish in shade. Make the soft cape and hood darker and cooler, and keep the ember color for the plates |
 
 **Corrected (2b795d2b), seen on the man in shade and low light:** Cinderbrand is now warm soot, its plates part, and the brands sit in the metal. Ember-hardened hide's plates stand clear of the cooler cape. **Both pass.**
+
+## Second nine (a767c0ac)
+
+![Copper, Stillsilver, Ashsteel, Hollowglass, Goat leather, Fell Stag, Homespun, Ridge wool, Riverwarden: game shade at the closest zoom, standing and casting from behind](painted_nine.jpg)
+
+Still moments of standing, running, chopping and casting on both bodies; the game's shade on the man for all nine; the game's daylight on the woman for the first five. **Not seen:** low light for all nine, daylight for the last four, flicker, mixed outfits, full-speed playback. A pass is advice; Collin approves.
+
+| Set | Verdict |
+|---|---|
+| Copper | **Pass.** Warm, worn, simple; right for an early set |
+| Stillsilver | **One small correction.** Beautiful from the front. In casting from behind, the near-black shirt in the open armhole reads as a hole, also at 7.5 m. Paint it mid gray, as mail |
+| Ashsteel | **Pass.** Pale worn edges hold the cut faces apart, the ember seam is a clear focal point |
+| Hollowglass | **One small correction, paint only.** Front strong at both distances. From behind, the back plates, sleeve and hood merge into one black mass; the shoulder glass alone carries it, and only from one side. Lift the plate edges and give the back plates two or three tones. If that is not enough, the small rear continuation of glass Collin allowed for is justified |
+| Goat leather | **Pass.** Pale fleece against brown quilting reads at once |
+| Fell Stag | **Pass.** The red holds in shade; laces and antler marks are the focal point |
+| Homespun | **Pass.** Humble, clearly the plainest |
+| Ridge wool | **Pass.** Quiet; the orange hem band saves it in shade |
+| Riverwarden | **Pass.** Blue, green sash and pale piping stay apart in shade |
+
+Polish: on Hollowglass, the glass knee plate looks loose from the leg in the run from the side. That is shape, not paint, and lasts a moment.
