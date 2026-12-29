@@ -124,7 +124,7 @@ def firstwood_staff(s):
     p = Part(s, 0); q = wood(p, 1., -.075, 2.2, deep=1.6); hand = step(.11, .03, np.abs(p.z - .02)); foot = step(.10, .0, p.t); yield p, [(None, (q[0] - .05 * hand - .12 * foot, q[1], q[2] - .14 * hand, q[3]))]
     for k in (1, 2): p = Part(s, k); q = wood(p, 3. + k, .0, 5.); a = inner(p, Part(s, 3 - k)); seam = step(.42, .72, a) * step(.02, .10, p.t) * step(1., .95, p.t); yield p, [(None, (q[0] + .07 * step(.35, .8, p.t) - .07 * step(.25, .0, p.t) - .24 * seam, *q[1:]))]
     # the golden line that grew inside the opening: the palest thing on the staff
-    p = Part(s, 3, 4) if (s.Z == 3).any() else Part(s, 4); yield p, [(None, (.72 + .10 * p.N[:, 2] + .03 * noise(P3(p.z / .05, p.z * 0, p.k), 83) + .10 * gauss(p.d, .0014) - .22 * step(.55, .2, p.al), DAWN, np.full(len(p.i), .42, F), np.full(len(p.i), .50, F)))]
+    p = Part(s, 3, 4) if (s.Z == 3).any() else Part(s, 4); yield p, [(None, (.82 + .08 * p.N[:, 2] + .03 * noise(P3(p.z / .05, p.z * 0, p.k), 83) + .10 * gauss(p.d, .0014) - .22 * step(.55, .2, p.al), DAWN, np.full(len(p.i), .42, F), np.full(len(p.i), .50, F)))]
     p = Part(s, 5); q = wood(p, 9., .035, 7.); yield p, [(None, q)]
     z = [k for k in (6, 7, 8) if (s.Z == k).any()]; p = Part(s, *z); f = noise(p.P / .02, 81); rib = gauss(p.d, .0016); v = .56 + lit(p, .16) + .16 * p.t + .05 * f + .20 * rib - .8 * shade(p, .30, .16); yield p, [(None, (v, LEAF, np.full(len(v), .68, F), np.zeros(len(v), F)))]
 

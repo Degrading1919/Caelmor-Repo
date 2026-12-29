@@ -1,6 +1,6 @@
 # Flicker of the painted sets in motion
 
-29 December 2026, `lab_suite.mjs shimmer`, man, the game's default camera (7.5 m). Each cell: painted value (share of strongly changing pixels) / the same shape in plain color. Compare with Steel, Stillwater Serpent and Echohewn, which Collin approved. Measured before the later color corrections of Stillsilver and Hollowglass. Numbers only; full-speed playback was not watched here.
+29 December 2026, `lab_suite.mjs shimmer`, man, the game's default camera (7.5 m). Each cell: painted value (share of strongly changing pixels) / the same shape in plain color. Compare with Steel, Stillwater Serpent and Echohewn, which Collin approved. Stillsilver was measured again after its last correction, Hollowglass was not. Numbers only; full-speed playback was not watched here.
 
 | Set | Standing, turning | Walk | Run |
 |---|---|---|---|
@@ -22,5 +22,5 @@
 | ridgewool | 0.6 (0.1%) / 0.32 | 1.08 (0.5%) / 0.72 | 1.46 (0.2%) / 1.09 |
 | riverwarden | 0.88 (0.7%) / 0.4 | 1.37 (2.1%) / 0.77 | 1.64 (1.5%) / 1.09 |
 | steel | 1.27 (3.2%) / 0.48 | 2.19 (7.7%) / 1.04 | 2.31 (8.9%) / 1.22 |
-| stillsilver | 1.33 (3.1%) / 0.67 | 2.29 (8.6%) / 1.41 | 2.64 (11.7%) / 1.73 |
+| stillsilver | 1.31 (2.9%) / 0.71 | 2.27 (8.3%) / 1.46 | 2.61 (11.4%) / 1.81 |
 | stillwaterserpent | 0.98 (1.6%) / 0.41 | 1.64 (3.8%) / 0.95 | 1.85 (3.7%) / 1.12 |
