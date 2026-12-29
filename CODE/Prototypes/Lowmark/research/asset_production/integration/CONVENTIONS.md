@@ -47,8 +47,8 @@ The right hand is always at the origin. Centre to centre, hands need at least 0.
 | Family | `grip_L` | State |
 |---|---|---|
 | Hafted (warhammer, battleaxe) | 0.18 m above the origin | ready and wind-up use 0.18, the strike closes to 0.16; keep the butt within 0.27 m below the origin |
-| Greatsword | 0.18 m below the origin | needs its own clip |
-| Spear, polearm | 0.35 m above the origin | needs its own clip |
+| Greatsword | 0.18 m below the origin | own lab poses: `ready_great`, `carry_great`, `slash_2h`; no two-handed block |
+| Spear, polearm | 0.35 m above the origin | own lab poses: `ready_spear`, `thrust` |
 | Staff | none, one hand | cast clip exists |
 
 ### Left-hand items
