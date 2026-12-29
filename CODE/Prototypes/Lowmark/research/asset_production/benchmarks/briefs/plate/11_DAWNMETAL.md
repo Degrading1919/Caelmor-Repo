@@ -12,7 +12,7 @@ Version 1 avoided gold Steel but became too plain: "introductory equipment made 
 The slender outline, the forked pale line, two long hip leaves, no rivets, buckles or rims, no facets, and the clean face with a Y-shaped opening.
 
 ## What makes it special now
-1. **A helmet with a profile.** The crown draws back into a smooth, rounded point behind the head, like a seed.
+1. **A helmet with a profile.** A long crown leaf leaves the skull and ends in a free tip behind the head.
 2. **Nested leaves.** Shoulders, hips and tail each have a gold leaf with a second, slimmer one beneath. The inner one shows as an even crescent.
 3. **Plates that flow over joints.** Each long plate passes over the next with a close, even shadow gap of 4 mm.
 4. **Ivory under gold.** Fine ribbed ivory cloth at arms and thighs replaces the black suit.
@@ -21,7 +21,7 @@ The slender outline, the forked pale line, two long hip leaves, no rivets, buckl
 ## Build
 | Piece | Shapes |
 |---|---|
-| Helmet | One arc from brow to tail. The tail **follows the skull** and ends in a narrow rounded tip about 3 cm past the nape, just above the collar and 3 cm clear of it (chosen from three gray versions). The brow dips to a soft center over long almond eyes and one narrow slit. Slim cheeks curve in to the chin. It must not look like a racing helmet or a stretched skull |
+| Helmet | One long **crown leaf** lies over a deeper bronze shell. It rises from the brow, follows the skull, leaves it behind the crown and ends in a **free, slim tip** about 5 cm behind the shell. The tip curves gently downward and narrows from both sides, so it is a leaf and never a cap's peak. The bronze shell covers the nape, 3 cm clear of the collar. The brow dips to a soft center over long almond eyes and one narrow slit. Slim cheeks curve in to the chin |
 | Collar | Rises in one curve out of the chest, higher behind, open at the throat. Ivory lining 1 cm above it |
 | Chest | A full upper form that sweeps down into a **long slim tongue** over the belly. Its tip stops just above the waistband, because it moves with the chest. A second form wraps the ribs from behind and passes under it. The join is one long S on each side |
 | Back | Two long forms meet at the spine, narrow at the waist, and overlap the tail |
