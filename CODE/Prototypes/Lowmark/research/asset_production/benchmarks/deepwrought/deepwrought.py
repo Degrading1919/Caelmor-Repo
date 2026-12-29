@@ -168,10 +168,10 @@ def hip_hull(b):
 
 def legs(b):
     it = new(b, 'Coursed Leg Armor', 'legs'); trousers(it, low=-.004, ramp=CLOTH); H = hip_hull(b); f = (1., .97)[b.k]; belt = Z(b, 1.076, 1.118); bb = belt - .052; q0 = Z(b, 0., .028); z = lambda m: m + q0; BT = lambda v: (lambda w: {'Spine': w, 'Hips': 1 - w} if 0 < w < 1 else {'Spine': 1} if w else HP)(1 - soft((v.y + .03) / .12))
-    fw = lambda v: soft((-v.y - .01) / .07); mid = lambda k_: lambda v: (lambda w, x: {'LeftUpLeg': w * x, 'RightUpLeg': w * (1 - x), 'Hips': 1 - w} if w > 0 else HP)(mix(k_, 1., fw(v)) * soft((bb - mix(.02, -.01, fw(v)) - v.z) / mix(.22, .14, fw(v))), clamp(.5 + v.x / mix(.16, .12, fw(v)))); B = mid(.86)
+    fw = lambda v: soft((-v.y - .01) / .07); mid = lambda k_, wd=.12: lambda v: (lambda w, x: {'LeftUpLeg': w * x, 'RightUpLeg': w * (1 - x), 'Hips': 1 - w} if w > 0 else HP)(mix(k_, 1., fw(v)) * soft((bb - mix(.02, -.01, fw(v)) - v.z) / mix(.22, .14, fw(v))), clamp(.5 + v.x / mix(.16, wd, fw(v)))); B = mid(.86); BC = mid(.86, .24)
     plate(it, H, 0, 180, belt, bb, cols=(.12, .26, .38, .5, .62, .74, .88), rows=(.5,), off=.007, bevel='tb', edges='tb', lip=.014, th=.007, bind=BT, center=True, role='wrap', ramp=HIDE, name='belt', **PL)
     # cloth panels under the blocks
-    k = dict(role='wrap', ramp=CLOTH, bevel='b', edges='b', lip=.012, both=False, **{**PL, 'smooth': 60}); plate(it, H, -46, 46, bb - .01, z(.672), cols=SP(9), rows=(.18, .36, .54, .72, .88), off=lambda s, t: -.006 + .004 * math.cos(s * math.tau * 3) * soft((t - .1) / .5), bind=B, name='cloth', **k)
+    k = dict(role='wrap', ramp=CLOTH, bevel='b', edges='b', lip=.012, both=False, **{**PL, 'smooth': 60}); plate(it, H, -46, 46, bb - .01, z(.672), cols=SP(9), rows=(.18, .36, .54, .72, .88), off=lambda s, t: -.010 - .004 * soft(t / .4) + .003 * math.cos(s * math.tau * 3) * soft((t - .1) / .5), bind=BC, name='cloth', **k)
     k['both'] = True; plate(it, H, 42, 160, bb - .01, z(.650), cols=SP(9), rows=(.25, .5, .75), off=-.026, bind=B, name='cloth', **k)
     S = lambda a, h, o=0.: H(a, h, o); Y = [bb + .036, z(.900), z(.805), z(.742)]
     # two overlapping stones on each hip over a dark one; the front stone has one large worn step
@@ -182,7 +182,7 @@ def legs(b):
     stone(it, S, [12, 42, 76], Y1, lambda i, j: j < 1 or i > 0, .0190, B, 'hip_stone', th=.020, w=.0130, bulge=.004, div=2)
     stone(it, S, [62, 94, 126], T1, AL, .0290, B, 'side_cap', th=.022, w=.0130, bulge=.003)
     stone(it, S, [11, 42, 76], T1, lambda i, j: j < 1 or i > 0, .0400, B, 'hip_cap', th=.024, w=.0150, bulge=.003)
-    stone(it, S, [-26, -13, 0, 13, 26], [bb - .002, z(.852), z(.745), z(.655)], lambda i, j: j == 1 or i in (1, 2), .0060, mid(1.), 'center_stone', both=False, ramp=CORE, th=.016, w=.0095, bulge=.002)
+    stone(it, S, [-26, -13, 0, 13, 26], [bb - .002, z(.852), z(.745), z(.655)], lambda i, j: j == 1 or i in (1, 2), lambda x, h: .0060 + .021 * soft((bb - .05 - h) / .20), BC, 'center_stone', both=False, ramp=CORE, th=.010, w=.0095, bulge=.002, div=2, rows=3, back=False)
     # behind, two tall stones and the dark tongue that locks them, with one large notch in the lower edge
     stone(it, S, [121.5, 146, 162, 173.5], [z(.945), z(.840), z(.762), z(.702)], lambda i, j: j < 2 or i < 2, .0120, B, 'rear_stone', th=.020, w=.0120, bulge=.004, div=2)
     stone(it, S, [122, 148, 173], [bb + .036, z(.925), z(.868)], AL, .0320, B, 'rear_cap', th=.022, w=.0140, bulge=.003)

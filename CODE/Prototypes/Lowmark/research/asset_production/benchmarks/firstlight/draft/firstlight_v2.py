@@ -9,7 +9,7 @@ from drape import cape_bind, cape_sleeve, pressed
 from robe import Robe, robe_bind, high_low
 from shell import shell, ring, tight
 from mathutils.kdtree import KDTree
-CLOTH = ('#8a7c66', '#b3a58c', '#d6cab1', '#eee5d0'); SHADE = ('#6f6250', '#948670', '#b8aa91', '#d6cab1'); GOLD = ('#a8782a', '#d9a846', '#f3cf74', '#fff0b8'); SLEEVE = ('#7d6f5a', '#a4957c', '#c8baa0', '#e2d7c0'); SHOE = ('#7a6c57', '#a09179', '#c4b69b', '#ddd1b9'); SOLE = ('#55493a', '#75674f', '#968770', '#b3a58c'); INNER = ('#7d6a4a', '#a38f69', '#c6b38b', '#dfd0ab'); EARTH = ('#5e4a30', '#86704e', '#ab9470', '#c9b592'); INK = ('#3a3228', '#51473a', '#6b5f4e', '#85775f')
+CLOTH = ('#8a7c66', '#b3a58c', '#d6cab1', '#eee5d0'); SHADE = ('#6f6250', '#948670', '#b8aa91', '#d6cab1'); GOLD = ('#a8782a', '#d9a846', '#f3cf74', '#fff0b8'); SLEEVE = ('#7d6f5a', '#a4957c', '#c8baa0', '#e2d7c0'); SHOE = ('#3d2c20', '#5b4433', '#7a5f49', '#9a7f66'); SOLE = ('#241a14', '#3a2b21', '#524034', '#6b574a'); WRAP = ('#4a3a2c', '#6b5743', '#8b755d', '#ab957b'); INNER = ('#7d6a4a', '#a38f69', '#c6b38b', '#dfd0ab'); EARTH = ('#5e4a30', '#86704e', '#ab9470', '#c9b592'); INK = ('#3a3228', '#51473a', '#6b5f4e', '#85775f')
 new = lambda b, n, slot: Worn(b, 'x', 'Firstlight ' + n, slot, 'steel', 9000, metal=GOLD, wrap=CLOTH); Z = lambda b, m, f: (m, f)[b.k]; rad = math.radians; SP = lambda n: tuple(i / n for i in range(1, n))
 ZS = lambda b: Z(b, 1.030, 1.080)          # here the body piece ends and the skirt piece goes on
 
@@ -159,12 +159,14 @@ def torso(b):
     join(); return level(it, b)
 
 def hands(b):
-    """The lower sleeve: smooth and fitted from the gather to the palm, with two faint folds. The fingers are bare, so the skin that is not covered has to stay visible."""
-    it = new(b, 'Lower Sleeves', 'hands'); J, e = b.J['LeftForeArm'], b.E['LeftForeArm']; d = (e - J).normalized(); L = (e - J).length; hh, ht = b.J['LeftHand'], b.E['LeftHand']; hl = (ht - hh).length; f = (1., .9)[b.k]
-    V = Limb(b, ('LeftForeArm',), J, d, (1, 0, .3), ((.055, .0115), (.09, .0105), (.13, .0090), (L - .06, .0070), (L - .006, .0062))); W = dict(role='wrap', rim='', keep=True, ramp=SLEEVE, smooth=70, bind='skin'); h0 = .060 * f; fo = lambda s, t: sum(.0020 * math.exp(-((t - c - .06 * math.sin(rad(s * 360 + ph))) / .060) ** 2) for c, ph in ((.52, 40), (.74, 200)))
-    plate(it, V, -180, 180, h0, L + .010, cols=SP(14), rows=(.12, .25, .36, .44, .52, .60, .68, .76, .84, .92), off=0., relief=fo, bevel='t', edges='tb', th=.004, lip=.02, name='lower_sleeve', **W)
-    hb = tuple(q for q in set(b.dom) if q.startswith('LeftHand') and 'Thumb' not in q); m = hand_frame(b)[2]; M = Limb(b, hb, hh, ht - hh, m, [(k * hl, .0050 + .0036 * (k > .6)) for k in (.06, .2, .45, .70, .95)], second=(0, 1, 0), half=.012)
-    plate(it, M, -180, 180, -.06 * hl, lambda s: hl * (.66 + .05 * math.cos(rad(s * 360))), cols=SP(14), rows=(.12, .25, .5, .75), off=lambda s, t: -.0055 * (1 - soft((t - .10) / .10)), bevel='b', edges='b', th=.0035, lip=.012, name='palm', **W); return it
+    """Forearms wound in one long, even strip from under the sleeve to the palm, every turn slanting the same way. The fingers are bare, so the skin that is not covered has to stay visible."""
+    it = new(b, 'Arm Wraps', 'hands'); J, e = b.J['LeftForeArm'], b.E['LeftForeArm']; d = (e - J).normalized(); L = (e - J).length; hh, ht = b.J['LeftHand'], b.E['LeftHand']; hl = (ht - hh).length; f = (1., .9)[b.k]
+    V = Limb(b, ('LeftForeArm',), J, d, (1, 0, .3), ((.055, .0100), (.09, .0095), (.13, .0085), (L - .06, .0065), (L - .006, .0055))); W = dict(role='wrap', rim='', keep=True, ramp=WRAP, smooth=60, bind='skin'); n = 6; h0, h1 = .060 * f, L - .004; w = (h1 - h0) / n
+    plate(it, V, -180, 180, h0 - .004, L + .010, cols=SP(14), rows=(.12, .25, .37, .5, .62, .75, .88), off=0., bevel='t', edges='tb', th=.004, lip=.02, name='lower_sleeve', **W)
+    for i in range(n - 1, -1, -1): c = h0 + w * i + .004; sl = lambda s: .011 * f * math.cos(rad(s * 360 + 25)); plate(it, V, -180, 180, lambda s, c=c: c + sl(s), lambda s, c=c: c + w * 1.14 + sl(s), cols=SP(14), rows=(.5,), off=lambda s, t: .0052 - .0032 * t, bevel='t', edges='t', th=.0045, lip=.01, name='wrap', **W)
+    hb = tuple(q for q in set(b.dom) if q.startswith('LeftHand') and 'Thumb' not in q); m = hand_frame(b)[2]; M = Limb(b, hb, hh, ht - hh, m, [(k * hl, .0048 + .0038 * (k > .6)) for k in (.06, .2, .45, .70, .95)], second=(0, 1, 0), half=.012)
+    plate(it, M, -180, 180, -.06 * hl, lambda s: hl * (.72 + .05 * math.cos(rad(s * 360))), cols=SP(14), rows=(.12, .25, .5, .75), off=lambda s, t: -.0055 * (1 - soft((t - .10) / .10)), bevel='b', edges='b', th=.0035, lip=.012, name='palm', **W)
+    plate(it, M, -180, 180, lambda s: hl * (.24 + .12 * math.sin(rad(s * 360))), lambda s: hl * (.50 + .12 * math.sin(rad(s * 360))), cols=SP(14), rows=(.5,), off=.0030, bevel='tb', edges='tb', th=.0035, lip=.01, name='wrap', **W); return it
 
 def legs(b):
     """The lower part of the same robe: the panels go on from the body without a break."""

@@ -1,6 +1,6 @@
 # Deepwrought: geometry
 
-29 December 2026. **Rebuilt from the version 2 brief** after Collin's review. Untextured, both bodies. Refined once more on Collin's request the same day ("Last refinement" in the brief); waiting for review and movement check of that round. Not in the game. The earlier version is in the history at 657208ed.
+29 December 2026. **Rebuilt from the version 2 brief** after Collin's review. Untextured, both bodies. Refined once more on Collin's request the same day ("Last refinement" in the brief); the reviewer passed that round at 5b71b8e4 (`../review/PRODUCTION.md`); the movement check is running. Not in the game. The earlier version is in the history at 657208ed.
 
 Brief: `../briefs/plate/10_DEEPWROUGHT.md`. Build: `deepwrought.py`. Pictures: `deepwrought_geometry.jpg`, and `deepwrought_beside.jpg` next to Stillsilver, Skirl and Hollowglass.
 
@@ -13,9 +13,9 @@ A few great pale stones, locked by dark inner blocks that pass through them. One
 | head | 2,456 / 2,456 |
 | torso | 5,494 / 5,536 |
 | hands | 2,452 / 2,450 |
-| legs | 8,590 / 8,610 |
+| legs | 8,798 / 8,822 |
 | feet | 1,684 / 1,684 |
-| **Set** | 20,676 / 20,736 |
+| **Set** | 20,884 / 20,948 |
 
 ## How it is built
 - `stone`: a thick slab on any surface, cut on a grid. Faces are flat and every outer edge has one hard 45 degree chamfer, as on dressed stone. Widths differ by stone.
@@ -38,7 +38,7 @@ A few great pale stones, locked by dark inner blocks that pass through them. One
 Looked at on both bodies: standing, walk, run, casting at 2.8 and 3.2 s, chopping, bow, being hit. Not looked at: kneeling and overhead strikes.
 
 ## Last refinement
-Collin: soften the helmet crown, taper the faceplate and jaw, slope the shoulders more naturally, less rectangular upper arm; no redesign. Only the helmet and the shoulder stones changed; hands, legs and feet are the same as at 1fa54307.
+Collin: soften the helmet crown, taper the faceplate and jaw, slope the shoulders more naturally, less rectangular upper arm; no redesign. Only the helmet and the shoulder stones changed; hands and feet are the same as at 1fa54307. After the review the dark front stone and the cloth under it were bound more evenly to both legs, which removed dark specks in casting at 1.0 to 1.2 s.
 
 ## Known polish
 - Behind, the belt's edge is slightly uneven under the stones.
