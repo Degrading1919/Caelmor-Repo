@@ -9,7 +9,7 @@ geometry and movement corrections are done. Eight sets stay unpainted until anot
 
 Sent by Collin on 29 December 2026.
 
-- **Judge at the game camera** (elevated, 7.5 m) and at the closest zoom players can reach, at normal speed. Close-ups are for diagnosis. A flaw seen only closer than that is low priority and blocks nothing.
+- **Judge at the game camera** (elevated, 7.5 m) and at the closest zoom players can reach (3.3 m), at normal speed. Close-ups are for diagnosis. A flaw seen only closer than that is low priority and blocks nothing.
 - **Look first at** the outline, clear materials, readable progression, one hand-painted style and convincing movement.
 - **Every prestigious set** has a memorable outline, its own way of being built, and one deliberate focal point that survives the default camera.
 - **Armor and weapons of one material** share construction and shapes, not only color.

@@ -15,7 +15,7 @@ No belt, buckle, patch, border or wrap. Smooth ivory cloth, few deep folds, the 
 1. **Deep folds that fan out.** Six to eight large folds start narrow at the ribs and open to a wide, moving hem.
 2. **The almond opening.** The outer robe parts at the throat, opens in one long curve, is widest at mid-thigh, and closes almost to a point at the hem. Inside lies a second robe in soft gold.
 3. **A low Dawnmetal collar.** Slim and quiet, the only metal and the focal point.
-4. **One continuous seam of light.** It starts at the peak of the hood, runs down the middle of the back to the hem, and in front runs from the collar to the hem. Nothing crosses or interrupts it.
+4. **One continuous seam of light.** It starts at the peak of the hood, runs down the middle of the back to the hem, and in front runs from the collar to the hem. Nothing crosses or interrupts it. In front it lies on the **inner robe for its whole length**: mantle and outer robe part from the collar down and never cover it, so it cannot seem to jump from one layer to the other.
 5. **A sculpted mantle** that grows out of the robe's own folds.
 
 ## Build
