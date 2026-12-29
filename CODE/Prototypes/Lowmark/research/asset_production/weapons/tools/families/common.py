@@ -59,3 +59,8 @@ def dish(depth, a, b, y0=0): return lambda x, y, z: (x, y + y0 - depth * max(0, 
 def pistol(it, mat, col, r=1.0):
     """The game's own hand grip of a crossbow: upright at the origin."""
     it.loft('hand_grip', mat, col, [[(ox + .0195 * r * k * x, .0165 * r * k * y, z) for x, y in circle(8, 1)] for z, k, ox in ((-.086, .92, .012), (-.078, 1.06, .010), (-.045, 1.0, .003), (0, 1.0, 0), (.030, 1.0, -.002))], smooth=60)
+def sunk(P, h, d, w=.0022):
+    """A sunk field: its lip at height h and its floor d lower, w further in. Returns the two lines; use P as its colour region."""
+    from samples import offset_loop
+    A = sum(a[0] * b[1] - b[0] * a[1] for a, b in zip(P, P[1:] + P[:1])); Q = [Vector(p[:2]) for p in (P if A > 0 else P[::-1])]; I = offset_loop(Q, [w] * len(Q)); g = h if callable(h) else (lambda x, z: h)
+    o, i = [(p.x, p.y, g(p.x, p.y)) for p in Q], [(p.x, p.y, g(p.x, p.y) - d) for p in I]; return [o + o[:1], i + i[:1]]

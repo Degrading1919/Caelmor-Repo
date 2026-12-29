@@ -3645,5 +3645,1294 @@
     "tris": 316
    }
   ]
+ },
+ "deepwrought_dagger": {
+  "id": "deepwrought_dagger",
+  "name": "Deepwrought Dagger",
+  "tris": 486,
+  "gpu_verts": 760,
+  "open_edges": 0,
+  "slivers": 0,
+  "size": [
+   0.167,
+   0.047,
+   0.449
+  ],
+  "min": [
+   -0.084,
+   -0.024,
+   -0.09
+  ],
+  "max": [
+   0.084,
+   0.024,
+   0.359
+  ],
+  "anchors": {
+   "tip": [
+    0,
+    0,
+    0.36
+   ]
+  },
+  "parts": [
+   {
+    "n": 0,
+    "name": "blade",
+    "material": "deepwrought pale",
+    "colour": "#a093a4",
+    "inlays": [
+     "#3f2a39"
+    ],
+    "tris": 158
+   },
+   {
+    "n": 1,
+    "name": "guard",
+    "material": "deepwrought pale",
+    "colour": "#a093a4",
+    "inlays": [],
+    "tris": 108
+   },
+   {
+    "n": 2,
+    "name": "key_f",
+    "material": "old brass",
+    "colour": "#b08a45",
+    "inlays": [],
+    "tris": 12
+   },
+   {
+    "n": 3,
+    "name": "key_b",
+    "material": "old brass",
+    "colour": "#b08a45",
+    "inlays": [],
+    "tris": 12
+   },
+   {
+    "n": 4,
+    "name": "collar",
+    "material": "deepwrought dark",
+    "colour": "#3f2a39",
+    "inlays": [],
+    "tris": 60
+   },
+   {
+    "n": 5,
+    "name": "grip",
+    "material": "gray hide",
+    "colour": "#8b8378",
+    "inlays": [],
+    "tris": 48
+   },
+   {
+    "n": 6,
+    "name": "neck",
+    "material": "deepwrought dark",
+    "colour": "#3f2a39",
+    "inlays": [],
+    "tris": 28
+   },
+   {
+    "n": 7,
+    "name": "pommel",
+    "material": "deepwrought pale",
+    "colour": "#a093a4",
+    "inlays": [],
+    "tris": 60
+   }
+  ]
+ },
+ "deepwrought_sword": {
+  "id": "deepwrought_sword",
+  "name": "Deepwrought Sword",
+  "tris": 490,
+  "gpu_verts": 782,
+  "open_edges": 0,
+  "slivers": 0,
+  "size": [
+   0.239,
+   0.056,
+   0.936
+  ],
+  "min": [
+   -0.12,
+   -0.028,
+   -0.115
+  ],
+  "max": [
+   0.12,
+   0.028,
+   0.821
+  ],
+  "anchors": {
+   "tip": [
+    0,
+    0,
+    0.82
+   ]
+  },
+  "parts": [
+   {
+    "n": 0,
+    "name": "blade",
+    "material": "deepwrought pale",
+    "colour": "#a093a4",
+    "inlays": [
+     "#3f2a39"
+    ],
+    "tris": 162
+   },
+   {
+    "n": 1,
+    "name": "guard",
+    "material": "deepwrought pale",
+    "colour": "#a093a4",
+    "inlays": [],
+    "tris": 108
+   },
+   {
+    "n": 2,
+    "name": "key_f",
+    "material": "old brass",
+    "colour": "#b08a45",
+    "inlays": [],
+    "tris": 12
+   },
+   {
+    "n": 3,
+    "name": "key_b",
+    "material": "old brass",
+    "colour": "#b08a45",
+    "inlays": [],
+    "tris": 12
+   },
+   {
+    "n": 4,
+    "name": "collar",
+    "material": "deepwrought dark",
+    "colour": "#3f2a39",
+    "inlays": [],
+    "tris": 60
+   },
+   {
+    "n": 5,
+    "name": "grip",
+    "material": "gray hide",
+    "colour": "#8b8378",
+    "inlays": [],
+    "tris": 48
+   },
+   {
+    "n": 6,
+    "name": "neck",
+    "material": "deepwrought dark",
+    "colour": "#3f2a39",
+    "inlays": [],
+    "tris": 28
+   },
+   {
+    "n": 7,
+    "name": "pommel",
+    "material": "deepwrought pale",
+    "colour": "#a093a4",
+    "inlays": [],
+    "tris": 60
+   }
+  ]
+ },
+ "deepwrought_curved_sword": {
+  "id": "deepwrought_curved_sword",
+  "name": "Deepwrought Curved Sword",
+  "tris": 520,
+  "gpu_verts": 766,
+  "open_edges": 0,
+  "slivers": 0,
+  "size": [
+   0.268,
+   0.056,
+   0.936
+  ],
+  "min": [
+   -0.11,
+   -0.028,
+   -0.115
+  ],
+  "max": [
+   0.158,
+   0.028,
+   0.821
+  ],
+  "anchors": {
+   "tip": [
+    0.158,
+    0,
+    0.821
+   ]
+  },
+  "parts": [
+   {
+    "n": 0,
+    "name": "blade",
+    "material": "deepwrought pale",
+    "colour": "#a093a4",
+    "inlays": [
+     "#3f2a39"
+    ],
+    "tris": 192
+   },
+   {
+    "n": 1,
+    "name": "guard",
+    "material": "deepwrought pale",
+    "colour": "#a093a4",
+    "inlays": [],
+    "tris": 108
+   },
+   {
+    "n": 2,
+    "name": "key_f",
+    "material": "old brass",
+    "colour": "#b08a45",
+    "inlays": [],
+    "tris": 12
+   },
+   {
+    "n": 3,
+    "name": "key_b",
+    "material": "old brass",
+    "colour": "#b08a45",
+    "inlays": [],
+    "tris": 12
+   },
+   {
+    "n": 4,
+    "name": "collar",
+    "material": "deepwrought dark",
+    "colour": "#3f2a39",
+    "inlays": [],
+    "tris": 60
+   },
+   {
+    "n": 5,
+    "name": "grip",
+    "material": "gray hide",
+    "colour": "#8b8378",
+    "inlays": [],
+    "tris": 48
+   },
+   {
+    "n": 6,
+    "name": "neck",
+    "material": "deepwrought dark",
+    "colour": "#3f2a39",
+    "inlays": [],
+    "tris": 28
+   },
+   {
+    "n": 7,
+    "name": "pommel",
+    "material": "deepwrought pale",
+    "colour": "#a093a4",
+    "inlays": [],
+    "tris": 60
+   }
+  ]
+ },
+ "deepwrought_mace": {
+  "id": "deepwrought_mace",
+  "name": "Deepwrought Mace",
+  "tris": 740,
+  "gpu_verts": 1280,
+  "open_edges": 0,
+  "slivers": 0,
+  "size": [
+   0.186,
+   0.186,
+   0.852
+  ],
+  "min": [
+   -0.093,
+   -0.093,
+   -0.2
+  ],
+  "max": [
+   0.093,
+   0.093,
+   0.652
+  ],
+  "anchors": {
+   "tip": [
+    0,
+    0,
+    0.652
+   ]
+  },
+  "parts": [
+   {
+    "n": 0,
+    "name": "foot",
+    "material": "deepwrought pale",
+    "colour": "#a093a4",
+    "inlays": [],
+    "tris": 92
+   },
+   {
+    "n": 1,
+    "name": "ring",
+    "material": "deepwrought pale",
+    "colour": "#a093a4",
+    "inlays": [],
+    "tris": 60
+   },
+   {
+    "n": 2,
+    "name": "wrap",
+    "material": "gray hide",
+    "colour": "#8b8378",
+    "inlays": [],
+    "tris": 48
+   },
+   {
+    "n": 3,
+    "name": "shaft",
+    "material": "dark wood",
+    "colour": "#3d3230",
+    "inlays": [],
+    "tris": 16
+   },
+   {
+    "n": 4,
+    "name": "socket",
+    "material": "deepwrought pale",
+    "colour": "#a093a4",
+    "inlays": [],
+    "tris": 108
+   },
+   {
+    "n": 5,
+    "name": "core",
+    "material": "deepwrought dark",
+    "colour": "#3f2a39",
+    "inlays": [],
+    "tris": 44
+   },
+   {
+    "n": 6,
+    "name": "stave_0",
+    "material": "deepwrought pale",
+    "colour": "#a093a4",
+    "inlays": [],
+    "tris": 36
+   },
+   {
+    "n": 7,
+    "name": "stave_1",
+    "material": "deepwrought pale",
+    "colour": "#a093a4",
+    "inlays": [],
+    "tris": 36
+   },
+   {
+    "n": 8,
+    "name": "stave_2",
+    "material": "deepwrought pale",
+    "colour": "#a093a4",
+    "inlays": [],
+    "tris": 36
+   },
+   {
+    "n": 9,
+    "name": "stave_3",
+    "material": "deepwrought pale",
+    "colour": "#a093a4",
+    "inlays": [],
+    "tris": 36
+   },
+   {
+    "n": 10,
+    "name": "stave_4",
+    "material": "deepwrought pale",
+    "colour": "#a093a4",
+    "inlays": [],
+    "tris": 36
+   },
+   {
+    "n": 11,
+    "name": "stave_5",
+    "material": "deepwrought pale",
+    "colour": "#a093a4",
+    "inlays": [],
+    "tris": 36
+   },
+   {
+    "n": 12,
+    "name": "stave_6",
+    "material": "deepwrought pale",
+    "colour": "#a093a4",
+    "inlays": [],
+    "tris": 36
+   },
+   {
+    "n": 13,
+    "name": "stave_7",
+    "material": "deepwrought pale",
+    "colour": "#a093a4",
+    "inlays": [],
+    "tris": 36
+   },
+   {
+    "n": 14,
+    "name": "cap",
+    "material": "deepwrought pale",
+    "colour": "#a093a4",
+    "inlays": [],
+    "tris": 60
+   },
+   {
+    "n": 15,
+    "name": "key_0",
+    "material": "old brass",
+    "colour": "#b08a45",
+    "inlays": [],
+    "tris": 12
+   },
+   {
+    "n": 16,
+    "name": "key_4",
+    "material": "old brass",
+    "colour": "#b08a45",
+    "inlays": [],
+    "tris": 12
+   }
+  ]
+ },
+ "deepwrought_warhammer": {
+  "id": "deepwrought_warhammer",
+  "name": "Deepwrought Warhammer",
+  "tris": 612,
+  "gpu_verts": 1040,
+  "open_edges": 0,
+  "slivers": 0,
+  "size": [
+   0.408,
+   0.156,
+   1.044
+  ],
+  "min": [
+   -0.232,
+   -0.078,
+   -0.285
+  ],
+  "max": [
+   0.176,
+   0.078,
+   0.759
+  ],
+  "anchors": {
+   "grip_L": [
+    0,
+    0,
+    0.18
+   ],
+   "tip": [
+    0,
+    0,
+    0.759
+   ]
+  },
+  "parts": [
+   {
+    "n": 0,
+    "name": "foot",
+    "material": "deepwrought pale",
+    "colour": "#a093a4",
+    "inlays": [],
+    "tris": 92
+   },
+   {
+    "n": 1,
+    "name": "ring",
+    "material": "deepwrought pale",
+    "colour": "#a093a4",
+    "inlays": [],
+    "tris": 60
+   },
+   {
+    "n": 2,
+    "name": "wrap",
+    "material": "gray hide",
+    "colour": "#8b8378",
+    "inlays": [],
+    "tris": 48
+   },
+   {
+    "n": 3,
+    "name": "shaft",
+    "material": "dark wood",
+    "colour": "#3d3230",
+    "inlays": [],
+    "tris": 16
+   },
+   {
+    "n": 4,
+    "name": "socket",
+    "material": "deepwrought pale",
+    "colour": "#a093a4",
+    "inlays": [],
+    "tris": 108
+   },
+   {
+    "n": 5,
+    "name": "face",
+    "material": "deepwrought pale",
+    "colour": "#a093a4",
+    "inlays": [],
+    "tris": 60
+   },
+   {
+    "n": 6,
+    "name": "rear",
+    "material": "deepwrought pale",
+    "colour": "#a093a4",
+    "inlays": [],
+    "tris": 60
+   },
+   {
+    "n": 7,
+    "name": "tenon",
+    "material": "deepwrought dark",
+    "colour": "#3f2a39",
+    "inlays": [],
+    "tris": 28
+   },
+   {
+    "n": 8,
+    "name": "rail_low",
+    "material": "deepwrought pale",
+    "colour": "#a093a4",
+    "inlays": [],
+    "tris": 28
+   },
+   {
+    "n": 9,
+    "name": "rail_high",
+    "material": "deepwrought pale",
+    "colour": "#a093a4",
+    "inlays": [],
+    "tris": 28
+   },
+   {
+    "n": 10,
+    "name": "cap",
+    "material": "deepwrought pale",
+    "colour": "#a093a4",
+    "inlays": [],
+    "tris": 60
+   },
+   {
+    "n": 11,
+    "name": "key_f",
+    "material": "old brass",
+    "colour": "#b08a45",
+    "inlays": [],
+    "tris": 12
+   },
+   {
+    "n": 12,
+    "name": "key_b",
+    "material": "old brass",
+    "colour": "#b08a45",
+    "inlays": [],
+    "tris": 12
+   }
+  ]
+ },
+ "deepwrought_battleaxe": {
+  "id": "deepwrought_battleaxe",
+  "name": "Deepwrought Battleaxe",
+  "tris": 568,
+  "gpu_verts": 936,
+  "open_edges": 0,
+  "slivers": 0,
+  "size": [
+   0.448,
+   0.072,
+   1.077
+  ],
+  "min": [
+   -0.29,
+   -0.036,
+   -0.285
+  ],
+  "max": [
+   0.158,
+   0.036,
+   0.792
+  ],
+  "anchors": {
+   "grip_L": [
+    0,
+    0,
+    0.18
+   ],
+   "tip": [
+    0,
+    0,
+    0.792
+   ]
+  },
+  "parts": [
+   {
+    "n": 0,
+    "name": "foot",
+    "material": "deepwrought pale",
+    "colour": "#a093a4",
+    "inlays": [],
+    "tris": 92
+   },
+   {
+    "n": 1,
+    "name": "ring",
+    "material": "deepwrought pale",
+    "colour": "#a093a4",
+    "inlays": [],
+    "tris": 60
+   },
+   {
+    "n": 2,
+    "name": "wrap",
+    "material": "gray hide",
+    "colour": "#8b8378",
+    "inlays": [],
+    "tris": 48
+   },
+   {
+    "n": 3,
+    "name": "shaft",
+    "material": "dark wood",
+    "colour": "#3d3230",
+    "inlays": [],
+    "tris": 16
+   },
+   {
+    "n": 4,
+    "name": "socket",
+    "material": "deepwrought pale",
+    "colour": "#a093a4",
+    "inlays": [],
+    "tris": 108
+   },
+   {
+    "n": 5,
+    "name": "head",
+    "material": "deepwrought pale",
+    "colour": "#a093a4",
+    "inlays": [
+     "#3f2a39"
+    ],
+    "tris": 100
+   },
+   {
+    "n": 6,
+    "name": "rear",
+    "material": "deepwrought pale",
+    "colour": "#a093a4",
+    "inlays": [],
+    "tris": 60
+   },
+   {
+    "n": 7,
+    "name": "cap",
+    "material": "deepwrought pale",
+    "colour": "#a093a4",
+    "inlays": [],
+    "tris": 60
+   },
+   {
+    "n": 8,
+    "name": "key_f",
+    "material": "old brass",
+    "colour": "#b08a45",
+    "inlays": [],
+    "tris": 12
+   },
+   {
+    "n": 9,
+    "name": "key_b",
+    "material": "old brass",
+    "colour": "#b08a45",
+    "inlays": [],
+    "tris": 12
+   }
+  ]
+ },
+ "deepwrought_spear": {
+  "id": "deepwrought_spear",
+  "name": "Deepwrought Spear",
+  "tris": 456,
+  "gpu_verts": 752,
+  "open_edges": 0,
+  "slivers": 0,
+  "size": [
+   0.148,
+   0.061,
+   2.109
+  ],
+  "min": [
+   -0.074,
+   -0.031,
+   -0.89
+  ],
+  "max": [
+   0.074,
+   0.031,
+   1.219
+  ],
+  "anchors": {
+   "grip_L": [
+    0,
+    0,
+    0.35
+   ],
+   "tip": [
+    0,
+    0,
+    1.219
+   ]
+  },
+  "parts": [
+   {
+    "n": 0,
+    "name": "foot",
+    "material": "deepwrought pale",
+    "colour": "#a093a4",
+    "inlays": [],
+    "tris": 62
+   },
+   {
+    "n": 1,
+    "name": "ring",
+    "material": "deepwrought pale",
+    "colour": "#a093a4",
+    "inlays": [],
+    "tris": 60
+   },
+   {
+    "n": 2,
+    "name": "wrap",
+    "material": "gray hide",
+    "colour": "#8b8378",
+    "inlays": [],
+    "tris": 48
+   },
+   {
+    "n": 3,
+    "name": "shaft",
+    "material": "dark wood",
+    "colour": "#3d3230",
+    "inlays": [],
+    "tris": 16
+   },
+   {
+    "n": 4,
+    "name": "socket",
+    "material": "deepwrought pale",
+    "colour": "#a093a4",
+    "inlays": [],
+    "tris": 108
+   },
+   {
+    "n": 5,
+    "name": "head",
+    "material": "deepwrought pale",
+    "colour": "#a093a4",
+    "inlays": [
+     "#3f2a39"
+    ],
+    "tris": 138
+   },
+   {
+    "n": 6,
+    "name": "key_f",
+    "material": "old brass",
+    "colour": "#b08a45",
+    "inlays": [],
+    "tris": 12
+   },
+   {
+    "n": 7,
+    "name": "key_b",
+    "material": "old brass",
+    "colour": "#b08a45",
+    "inlays": [],
+    "tris": 12
+   }
+  ]
+ },
+ "deepwrought_polearm": {
+  "id": "deepwrought_polearm",
+  "name": "Deepwrought Polearm",
+  "tris": 486,
+  "gpu_verts": 794,
+  "open_edges": 0,
+  "slivers": 0,
+  "size": [
+   0.31,
+   0.065,
+   2.118
+  ],
+  "min": [
+   -0.226,
+   -0.032,
+   -0.89
+  ],
+  "max": [
+   0.084,
+   0.032,
+   1.228
+  ],
+  "anchors": {
+   "grip_L": [
+    0,
+    0,
+    0.35
+   ],
+   "tip": [
+    0,
+    0,
+    1.228
+   ]
+  },
+  "parts": [
+   {
+    "n": 0,
+    "name": "foot",
+    "material": "deepwrought pale",
+    "colour": "#a093a4",
+    "inlays": [],
+    "tris": 62
+   },
+   {
+    "n": 1,
+    "name": "ring",
+    "material": "deepwrought pale",
+    "colour": "#a093a4",
+    "inlays": [],
+    "tris": 60
+   },
+   {
+    "n": 2,
+    "name": "wrap",
+    "material": "gray hide",
+    "colour": "#8b8378",
+    "inlays": [],
+    "tris": 48
+   },
+   {
+    "n": 3,
+    "name": "shaft",
+    "material": "dark wood",
+    "colour": "#3d3230",
+    "inlays": [],
+    "tris": 16
+   },
+   {
+    "n": 4,
+    "name": "socket",
+    "material": "deepwrought pale",
+    "colour": "#a093a4",
+    "inlays": [],
+    "tris": 108
+   },
+   {
+    "n": 5,
+    "name": "head",
+    "material": "deepwrought pale",
+    "colour": "#a093a4",
+    "inlays": [
+     "#3f2a39"
+    ],
+    "tris": 168
+   },
+   {
+    "n": 6,
+    "name": "key_f",
+    "material": "old brass",
+    "colour": "#b08a45",
+    "inlays": [],
+    "tris": 12
+   },
+   {
+    "n": 7,
+    "name": "key_b",
+    "material": "old brass",
+    "colour": "#b08a45",
+    "inlays": [],
+    "tris": 12
+   }
+  ]
+ },
+ "deepwrought_crossbow": {
+  "id": "deepwrought_crossbow",
+  "name": "Deepwrought Crossbow",
+  "tris": 536,
+  "gpu_verts": 854,
+  "open_edges": 0,
+  "slivers": 0,
+  "size": [
+   0.714,
+   0.672,
+   0.203
+  ],
+  "min": [
+   -0.61,
+   -0.336,
+   -0.086
+  ],
+  "max": [
+   0.104,
+   0.336,
+   0.117
+  ],
+  "anchors": {
+   "string_top": [
+    -0.424,
+    -0.322,
+    0.076
+   ],
+   "string_bot": [
+    -0.424,
+    0.322,
+    0.076
+   ],
+   "nock": [
+    -0.424,
+    0,
+    0.076
+   ],
+   "grip_L": [
+    -0.27,
+    0,
+    0.055
+   ],
+   "tip": [
+    -0.61,
+    0,
+    0.076
+   ]
+  },
+  "parts": [
+   {
+    "n": 0,
+    "name": "stock",
+    "material": "dark wood",
+    "colour": "#3d3230",
+    "inlays": [],
+    "tris": 36
+   },
+   {
+    "n": 1,
+    "name": "rail_l",
+    "material": "deepwrought pale",
+    "colour": "#a093a4",
+    "inlays": [],
+    "tris": 28
+   },
+   {
+    "n": 2,
+    "name": "rail_r",
+    "material": "deepwrought pale",
+    "colour": "#a093a4",
+    "inlays": [],
+    "tris": 28
+   },
+   {
+    "n": 3,
+    "name": "channel",
+    "material": "deepwrought stone",
+    "colour": "#7a5069",
+    "inlays": [],
+    "tris": 28
+   },
+   {
+    "n": 4,
+    "name": "butt",
+    "material": "deepwrought pale",
+    "colour": "#a093a4",
+    "inlays": [],
+    "tris": 28
+   },
+   {
+    "n": 5,
+    "name": "hand_grip",
+    "material": "dark wood",
+    "colour": "#3d3230",
+    "inlays": [],
+    "tris": 76
+   },
+   {
+    "n": 6,
+    "name": "trigger_guard",
+    "material": "deepwrought pale",
+    "colour": "#a093a4",
+    "inlays": [],
+    "tris": 28
+   },
+   {
+    "n": 7,
+    "name": "lock",
+    "material": "deepwrought pale",
+    "colour": "#a093a4",
+    "inlays": [],
+    "tris": 28
+   },
+   {
+    "n": 8,
+    "name": "key",
+    "material": "old brass",
+    "colour": "#b08a45",
+    "inlays": [],
+    "tris": 12
+   },
+   {
+    "n": 9,
+    "name": "collar",
+    "material": "deepwrought pale",
+    "colour": "#a093a4",
+    "inlays": [],
+    "tris": 28
+   },
+   {
+    "n": 10,
+    "name": "nose",
+    "material": "deepwrought pale",
+    "colour": "#a093a4",
+    "inlays": [],
+    "tris": 28
+   },
+   {
+    "n": 11,
+    "name": "limb_l",
+    "material": "deepwrought pale",
+    "colour": "#a093a4",
+    "inlays": [],
+    "tris": 60
+   },
+   {
+    "n": 12,
+    "name": "end_l",
+    "material": "deepwrought pale",
+    "colour": "#a093a4",
+    "inlays": [],
+    "tris": 28
+   },
+   {
+    "n": 13,
+    "name": "limb_r",
+    "material": "deepwrought pale",
+    "colour": "#a093a4",
+    "inlays": [],
+    "tris": 60
+   },
+   {
+    "n": 14,
+    "name": "end_r",
+    "material": "deepwrought pale",
+    "colour": "#a093a4",
+    "inlays": [],
+    "tris": 28
+   },
+   {
+    "n": 15,
+    "name": "string",
+    "material": "waxed string",
+    "colour": "#d1c5aa",
+    "inlays": [],
+    "tris": 12
+   }
+  ]
+ },
+ "deepwrought_hatchet": {
+  "id": "deepwrought_hatchet",
+  "name": "Deepwrought Hatchet",
+  "tris": 354,
+  "gpu_verts": 556,
+  "open_edges": 0,
+  "slivers": 0,
+  "size": [
+   0.259,
+   0.066,
+   0.7
+  ],
+  "min": [
+   -0.197,
+   -0.033,
+   -0.155
+  ],
+  "max": [
+   0.062,
+   0.033,
+   0.545
+  ],
+  "anchors": {
+   "tip": [
+    0,
+    0,
+    0.541
+   ]
+  },
+  "parts": [
+   {
+    "n": 0,
+    "name": "haft",
+    "material": "dark wood",
+    "colour": "#3d3230",
+    "inlays": [],
+    "tris": 16
+   },
+   {
+    "n": 1,
+    "name": "foot",
+    "material": "deepwrought pale",
+    "colour": "#a093a4",
+    "inlays": [],
+    "tris": 60
+   },
+   {
+    "n": 2,
+    "name": "wrap",
+    "material": "gray hide",
+    "colour": "#8b8378",
+    "inlays": [],
+    "tris": 48
+   },
+   {
+    "n": 3,
+    "name": "ring",
+    "material": "deepwrought pale",
+    "colour": "#a093a4",
+    "inlays": [],
+    "tris": 60
+   },
+   {
+    "n": 4,
+    "name": "head",
+    "material": "deepwrought pale",
+    "colour": "#a093a4",
+    "inlays": [
+     "#3f2a39",
+     "#cdc3cb"
+    ],
+    "tris": 146
+   },
+   {
+    "n": 5,
+    "name": "key_f",
+    "material": "old brass",
+    "colour": "#b08a45",
+    "inlays": [],
+    "tris": 12
+   },
+   {
+    "n": 6,
+    "name": "key_b",
+    "material": "old brass",
+    "colour": "#b08a45",
+    "inlays": [],
+    "tris": 12
+   }
+  ]
+ },
+ "deepwrought_pickaxe": {
+  "id": "deepwrought_pickaxe",
+  "name": "Deepwrought Pickaxe",
+  "tris": 388,
+  "gpu_verts": 594,
+  "open_edges": 0,
+  "slivers": 0,
+  "size": [
+   0.536,
+   0.082,
+   0.862
+  ],
+  "min": [
+   -0.268,
+   -0.041,
+   -0.235
+  ],
+  "max": [
+   0.268,
+   0.041,
+   0.627
+  ],
+  "anchors": {
+   "tip": [
+    0,
+    0,
+    0.627
+   ]
+  },
+  "parts": [
+   {
+    "n": 0,
+    "name": "haft",
+    "material": "dark wood",
+    "colour": "#3d3230",
+    "inlays": [],
+    "tris": 16
+   },
+   {
+    "n": 1,
+    "name": "foot",
+    "material": "deepwrought pale",
+    "colour": "#a093a4",
+    "inlays": [],
+    "tris": 60
+   },
+   {
+    "n": 2,
+    "name": "wrap",
+    "material": "gray hide",
+    "colour": "#8b8378",
+    "inlays": [],
+    "tris": 48
+   },
+   {
+    "n": 3,
+    "name": "ring",
+    "material": "deepwrought pale",
+    "colour": "#a093a4",
+    "inlays": [],
+    "tris": 60
+   },
+   {
+    "n": 4,
+    "name": "head",
+    "material": "deepwrought pale",
+    "colour": "#a093a4",
+    "inlays": [
+     "#3f2a39"
+    ],
+    "tris": 180
+   },
+   {
+    "n": 5,
+    "name": "key_f",
+    "material": "old brass",
+    "colour": "#b08a45",
+    "inlays": [],
+    "tris": 12
+   },
+   {
+    "n": 6,
+    "name": "key_b",
+    "material": "old brass",
+    "colour": "#b08a45",
+    "inlays": [],
+    "tris": 12
+   }
+  ]
  }
 }

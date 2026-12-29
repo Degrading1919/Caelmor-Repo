@@ -93,3 +93,11 @@ One mesh per item, `_PART` gives the part number of every vertex, vertex color i
 | 7 | leaf_r | leaf | #839a55 |  | 16 |
 | 8 | leaf_l | leaf | #839a55 |  | 16 |
 
+
+## Paused 29 December 2026, 19:43 UTC (Creative Director's request)
+
+- Dawnmetal: 11 shaped. Eight passed the gray review; the warhammer, battleaxe and mace are corrected and wait for a second look.
+- Skirl: 13 shaped, checked in hand on both bodies, waiting for the gray review.
+- Deepwrought: 11 shaped in `tools/families/deepwrought.py`, 0 open edges, picture `review/families/deepwrought_shapes.jpg`. First draft: seen only as a gray board, not yet in hand and not handed to review.
+- Next: check Deepwrought in hand with `tools/family_hand.sh deepwrought`, correct, hand over; then Stillsilver, Hollowglass, Ashsteel, Mirewrought, Cinderbrand, Steel, Iron, Copper, and the nine woods.
+- Still open: wider forearm strap on the painted Dawnmetal and Deepwrought shields, staff clearance with long robes, movement tests of each family, inventory and audit update.
