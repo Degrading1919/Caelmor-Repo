@@ -295,3 +295,10 @@ Standing, running, casting, chopping, kneeling and arms overhead, as still momen
 2. **The strips break on the raised shoulder** in casting at 2.8 s, on both bodies, and it shows at the closest zoom. Fewer lines will help; what remains must stay whole.
 Not blocking: 26,000 triangles, as long as the game's speed test agrees. Polish: the flame-shaped fold behind hangs like a pod; a flatter tip lying on the back would look more like cloth.
 For Collin: the diamond marks of the concept sheet are left out, because painted marks still need Collin's approval.
+
+## Volkhari corrected (ff62abf7, both bodies)
+
+![Man: standing, running, casting, chopping, kneeling, arms overhead](volkhari_5.jpg)
+
+**Pass, ready for Collin.** With one pale edge and uneven folds the band reads as folded cloth, not as sport stripes. The edge on the raised shoulder stays whole in casting (2.4, 2.8 and 3 s). The fold behind lies flatter; it still hints at a pod, which is polish.
+For the paint: the back and the shirt under the band are close to black in casting, so keep the shirt a clear step lighter than the shadow. The diamond marks of the sheet still wait for Collin.
