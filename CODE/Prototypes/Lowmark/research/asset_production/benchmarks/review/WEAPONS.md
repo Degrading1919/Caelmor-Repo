@@ -40,3 +40,28 @@ Hand and wrist on the grip; second hand on the greatsword; shield clear of forea
 ## Side by side
 
 Each late weapon beside Stillsilver, Skirl and Hollowglass at equal camera scale, with the questions in [LATE_SETS.md](LATE_SETS.md). It must win or tie. More size, trim or glow does not count as winning.
+
+## Gray stage, first look (88ea1878)
+
+![The five samples beside the existing Stillsilver, Skirl and Hollowglass weapons](weapons_gray.jpg)
+
+Swords and shields: Stillsilver, Skirl, Hollowglass, Deepwrought, Dawnmetal. Staves: Stormwood, Glasswood, Firstwood. The older ones are the models from before this brief.
+Rendered by me from the committed files; in the hand on both bodies at 7.5 m and 3.3 m, single moments of standing, walking, running, attack, block and casting. Full clips are still untested.
+
+| Sample | Verdict |
+|---|---|
+| Dawnmetal greatsword | **Pass, ready for paint.** The eye is open, the flanks flow, the guard and grip belong to it. The best of the row |
+| Deepwrought greatsword | **Small changes first** |
+| Deepwrought shield | **Small changes first** |
+| Firstwood staff | **Small changes first.** The outline wins its row |
+| Dawnmetal shield | **Back.** The weakest of the five |
+
+**Deepwrought greatsword.** (1) The blade is a plank with almost parallel sides and a blunt cap. Let it taper clearly, with a longer point, and keep the sheet's stepped shoulders at the base. (2) The tenon hardly shows in gray. Deepen it or raise the pale shoulders round it so that it casts a shadow. (3) A pinhole goes right through the blade at the tip of the tenon.
+
+**Deepwrought shield.** It is a real shield now with a good taper. But four near-equal panes with an even cross still suggest a window at 7.5 m. Lower the cross joint, make the upper stones larger, let the rim run unbroken over the joints, and make the key larger. From the side the upper half bulges and the lower half folds back; one continuous curve is better.
+
+**Dawnmetal shield.** In black it is a plain oval, and the leaves are thin ribs that read as a second rim. The inner oval has a flat facet in the middle and looks like a dish. Give it a center ridge as on the sheet, make the side leaves broad enough to overlap each other, and let the crown leaf break the outline at the top, and perhaps two leaf tips lower down.
+
+**Firstwood staff.** The almond stays open at 7.5 m from in front and behind. (1) Both stems have the same thickness all along and look like bent tube: swell them at the widest point and thin them toward the leaves. (2) The winding strand sinks in and out of the shaft in patches; let it wind visibly or leave it out. (3) The leaves are too small to read; about half as large again.
+
+**The three questions.** Broader greatswords: agreed, the provisional range made them look one-handed, and the wide base is right for a two-handed weapon. The Dawnmetal shield's leaves: too quiet, see above. The staff head turned 55 degrees: agreed; from the side it closes to a line at some moments of the walk, which is acceptable.
