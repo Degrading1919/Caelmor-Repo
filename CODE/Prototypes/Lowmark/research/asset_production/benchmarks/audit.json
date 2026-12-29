@@ -1984,25 +1984,25 @@
   "name": "Dawnmetal Slim Shoes",
   "category": "feet",
   "family": "steel",
-  "tris": 1566,
+  "tris": 2170,
   "budget": 9000,
-  "gpu_verts": 1190,
+  "gpu_verts": 1815,
   "zones": 2,
   "draw_calls": 1,
   "open_edges": 0,
-  "sliver_tris": 2,
+  "sliver_tris": 0,
   "size": [
-   0.544,
+   0.528,
    0.301,
    0.178
   ],
   "min": [
-   -0.272,
+   -0.264,
    -0.156,
    -0.002
   ],
   "max": [
-   0.272,
+   0.264,
    0.145,
    0.176
   ],
@@ -2010,32 +2010,32 @@
   "set": "dawnmetal_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 89104
+  "glb_bytes": 127792
  },
  "dawnmetal_feet_male": {
   "id": "dawnmetal_feet_male",
   "name": "Dawnmetal Slim Shoes",
   "category": "feet",
   "family": "steel",
-  "tris": 1534,
+  "tris": 2170,
   "budget": 9000,
-  "gpu_verts": 1178,
+  "gpu_verts": 1808,
   "zones": 2,
   "draw_calls": 1,
   "open_edges": 0,
   "sliver_tris": 2,
   "size": [
-   0.546,
+   0.539,
    0.308,
    0.18
   ],
   "min": [
-   -0.273,
+   -0.269,
    -0.174,
    -0.002
   ],
   "max": [
-   0.273,
+   0.269,
    0.134,
    0.178
   ],
@@ -2043,7 +2043,7 @@
   "set": "dawnmetal_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 88476
+  "glb_bytes": 127576
  },
  "dawnmetal_hands_female": {
   "id": "dawnmetal_hands_female",
@@ -2116,66 +2116,66 @@
   "name": "Dawnmetal Dawn Helm",
   "category": "head",
   "family": "steel",
-  "tris": 2809,
+  "tris": 3088,
   "budget": 9000,
-  "gpu_verts": 2080,
+  "gpu_verts": 2182,
   "zones": 3,
   "draw_calls": 1,
   "open_edges": 0,
   "sliver_tris": 0,
   "size": [
-   0.218,
+   0.221,
    0.278,
-   0.305
+   0.307
   ],
   "min": [
-   -0.109,
-   -0.154,
+   -0.111,
+   -0.151,
    1.396
   ],
   "max": [
-   0.109,
-   0.124,
-   1.701
+   0.111,
+   0.126,
+   1.703
   ],
   "anchors": {},
   "set": "dawnmetal_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 93348
+  "glb_bytes": 98692
  },
  "dawnmetal_head_male": {
   "id": "dawnmetal_head_male",
   "name": "Dawnmetal Dawn Helm",
   "category": "head",
   "family": "steel",
-  "tris": 2803,
+  "tris": 3088,
   "budget": 9000,
-  "gpu_verts": 2076,
+  "gpu_verts": 2183,
   "zones": 3,
   "draw_calls": 1,
   "open_edges": 0,
   "sliver_tris": 0,
   "size": [
-   0.194,
-   0.274,
-   0.297
+   0.198,
+   0.275,
+   0.299
   ],
   "min": [
-   -0.097,
-   -0.134,
+   -0.099,
+   -0.131,
    1.446
   ],
   "max": [
-   0.097,
-   0.14,
-   1.743
+   0.099,
+   0.143,
+   1.745
   ],
   "anchors": {},
   "set": "dawnmetal_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 93160
+  "glb_bytes": 98720
  },
  "dawnmetal_legs_female": {
   "id": "dawnmetal_legs_female",
