@@ -59,7 +59,7 @@ The wiki pages say little about looks, so the right-hand column is my reading. T
 
 | Set | Signature | Focal point | Back |
 |---|---|---|---|
-| Deepwrought | Capstone helm and lintel shoulders | Brass key over a dark slit | Locked monolith |
+| Deepwrought | Capstone helm and lintel shoulders | Brass wedge locking the chest | Locked monolith |
 | Dawnmetal | Swept crown and nested leaves | Pale line rising into the face | One long tail plate |
 | Volkhari leather | Finely folded band, two long tails | Beaded knot | Flame-shaped fold |
 | Firstlight | Deep fanning folds around an almond opening | Dawnmetal collar | Long almond panel |
@@ -86,7 +86,7 @@ Hollowglass, Stillsilver and Skirl weapons need no change. Sizes and grips stay 
 **Deepwrought**
 - **Signature: the through-joint.** One dark block passes right through the head or guard and is locked by the brass key. You can see how it holds.
 - Two values: light outer blocks, dark inner ones. Now everything is one purple.
-- One key, larger, at the join only. Remove those on butt and haft. The slit behind it stays dark.
+- One key, larger, at the join only. Remove those on butt and haft. No slit and no glow. Each piece keeps its sheet's key shape; what they share is one thick piece of old brass that visibly locks the stones.
 - Blades get one broad chamfer that tapers in thickness. The curved sword loses its stair steps: two long blocks meet at one angle.
 - Shield: four thick blocks with joints 8 mm deep, dished toward the edge, the key where they meet.
 
