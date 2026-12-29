@@ -1,0 +1,45 @@
+# Checks for the production round
+
+From Collin's message of 29 December 2026, 19:28 UTC. **Approved by Collin:** the five painted weapon samples with the wider greatswords and the turned stance; all 17 painted armor sets; the shapes of Dawnmetal, Flaremoth, Skirl, Tarnish Serpent, Slag beetle and Volkhari, for painting; Firstlight's gray model, for fitting. The live game stays unchanged until Collin separately allows it.
+
+A pass here is a reviewer's advice. Lines in quotation marks are Collin's words; the rest is mine.
+
+## Order of judging
+1. Default game camera (7.5 m). 2. Closest player zoom (3.3 m). 3. Normal-speed movement and combat. 4. Equipment inspection. 5. Close-ups, only to find the cause of a fault.
+
+Faults that show only at step 5 are written down as polish and hold nothing up. Every piece: both bodies, daylight, shade and low light, beside its neighbors in tier. I review stills; where step 3 needs film, the review says who watched it.
+
+## The six redesigned sets, painted
+
+| Set | Must be true at 7.5 m and 3.3 m |
+|---|---|
+| Dawnmetal | Outline unchanged. "Stronger contrast between plate and underlying garments": the cloth is clearly a different, darker or cooler value than the gold, also in shade |
+| Flaremoth | "Cascading fabric layers": each length parts from the next by value. "Warm ember-colored edge transitions": the edge glows by color, not by light. Collin wants to see the painted result |
+| Skirl | Crest, flutes and swept shape still lead; paint does not flatten the flutes |
+| Tarnish Serpent | "Aged olive-bronze coloration, weathered copper edging and dark leather". Reads as metal, no yellow; chest plate still leads |
+| Slag beetle | Split wing cases, "polished chitin and restrained orange flecking". Flecks gather at the lips, not everywhere. The wing cases part from the black shirt from behind |
+| Volkhari | Diamond marks approved: "Treat them as embroidery." They follow the folds and look sewn, not printed. The band still reads as folded cloth; no sport stripes |
+
+## Deepwrought, one targeted refinement
+"Avoid a complete redesign." Compare with 1fa54307 and with the approved Deepwrought weapons.
+1. Softer helmet crown. 2. Faceplate and jaw taper. 3. Shoulders slope more naturally. 4. Less rectangular upper arms.
+5. Kept: heavy proportions, stepped construction, recessed shapes, dark stone through pale, brass key.
+6. It no longer reads as a robot at 7.5 m, front and back. 7. The dark specks in the woman's front cloth in casting are gone.
+
+## Firstlight, fitted
+1. Skirt plain; two-layer mantle; the golden line unbroken from crown to hem, in movement too. 2. Folds stay controlled; sleeves no longer bulge; no tone step at the waist. 3. The staff clears the robe in stance and casting on both bodies. 4. No legs or skin through the opening in run, kneel and casting.
+Painted later: warm ivory, subtle champagne variation, darker forearm wraps and boots, restrained light along the line that still reads with emission off.
+
+## The 156 weapons, one family at a time
+The checks in `WEAPONS.md` stay. In addition:
+1. **No template.** Two families side by side in black must differ in construction, not only in color. Within a family the pieces must be related without repeating one ornament.
+2. Beside its armor, and beside the tier below and above, at 7.5 m. A higher tier must look at least as desirable.
+3. Functional proportions; a two-handed weapon reads as one.
+4. **Skirl greatsword:** slightly more solid blade, openings kept, visible at 7.5 m beside Stillsilver's and Hollowglass's.
+5. Shield straps clear thick bracers; staffs clear long robes.
+6. Count against `INVENTORY.md`, so that none of the 156 is missed.
+
+## Polish and open items for the approved sets
+- Hollowglass keeps its present glass.
+- Stillsilver's flicker does not block. Collin wants a normal-speed comparison with Steel at the default camera, both bodies.
+- Cinderbrand and Ashsteel: accents a little more visible in shade, at final polish.
