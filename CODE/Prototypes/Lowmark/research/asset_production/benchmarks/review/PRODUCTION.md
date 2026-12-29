@@ -75,3 +75,7 @@ Polish: from behind in the run at about 0.55 s a leg shows through the hem in sm
 
 ## Deepwrought's brass key (8990b889)
 Rigid now and whole when standing and at 2.4 s of casting. At 1.2 s, corners of the chest stones still cut through it on both bodies. Better than before; polish, holds nothing up.
+
+**Firstlight after the fix (e71e70de): may be painted.** The ochre patch is gone on both bodies at 0.6 and 0.8 s of the chop. On the man a small folded scrap in the robe's color stays under the arm at 3.3 m; it does not show at 7.5 m and is polish. Run, casting, kneeling and arms overhead looked at again.
+
+**Deepwrought's key, corrected cause:** I had blamed the chest stones. The modeling thread found that in the clear casting pose the left shoulder plate swings across the chest and through the key. That is a matter for the pose, not the model.

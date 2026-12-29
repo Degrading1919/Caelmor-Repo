@@ -219,3 +219,17 @@ Seen as above. Hooked dark iron with sunk panels and one square brand: grim, pla
 **Twelve may be painted.** **The mace needs one change first:** the head is small and its claws hang down like a squid's arms. Make the head about a quarter larger and let the claws swing outward before they turn down, as on the sheet.
 
 For the paint: this is the darkest family on the darkest armor. At 7.5 m sword, dagger and mace are lost against the skirt. They need a pale worn edge, and the brand must stay the one warm point, also in shade. The plate at the top of the shield is so pale that it looks like a brick; bring it down to the iron.
+
+## Hollowglass greatsword and shield (4ec35568), Cinderbrand mace: pass
+
+The greatsword's glass stands on the iron in large cuts and its guard has a ridge and thinning arms. The shield's glass breaks into big facets with a chipped step, visible at 7.5 m. The Cinderbrand mace is large enough now and its claws swing outward. All thirteen shapes of both families may be painted.
+
+## Steel, thirteen gray shapes (797db407): all may be painted
+
+![Steel weapons in hand: gray on the woman at 3.3 m; swings on the man; the corrected Cinderbrand and Hollowglass pieces; six Steel weapons at 7.5 m](weapons_steel_gray.jpg)
+
+Seen on both bodies in one stance or working pose per weapon at 7.5 m and 3.3 m, four of them also at one moment of a swing. Film and paint not seen.
+
+Straight guards, clean center ridges and one blue chevron: plain, orderly soldier's equipment. It is less showy than the families above it, which is right for its tier, and it matches the armor's chevron. The shield is the strongest piece.
+
+For the paint: sword, dagger and curved sword have the armor's own gray and depend on their edge at 7.5 m. Make the blades a step brighter than the plates, with one dark side of the ridge. The sheet's small square maker's mark is not modeled; paint it.
