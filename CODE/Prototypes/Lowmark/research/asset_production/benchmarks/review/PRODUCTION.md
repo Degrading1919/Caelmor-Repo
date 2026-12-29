@@ -56,3 +56,7 @@ All four of Collin's points show at 7.5 m: the crown curves, face and jaw taper,
 
 **Before paint, one old fault:** on the woman, dark specks still come through the front cloth at 1.2 s of casting, visible at 3.3 m.
 For the paint: from behind, the dark spine and the sleeves run together; keep them a step apart.
+
+**After the fix (805a1d5d):** the specks in the woman's front cloth are gone at 1.0, 1.2 and 1.4 s of casting, and in running and kneeling. May be painted.
+
+One fault I missed before: on the man at 1.2 s of casting, the chest stones push through the brass key and split it into scraps, visible at 3.3 m. The key is the set's focal point, so it should ride on the chest as one rigid piece. This does not hold up the paint.
