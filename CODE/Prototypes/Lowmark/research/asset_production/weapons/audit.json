@@ -7323,9 +7323,9 @@
  "hollowglass_greatsword": {
   "id": "hollowglass_greatsword",
   "name": "Hollowglass Greatsword",
-  "tris": 778,
-  "gpu_verts": 1228,
-  "open_edges": 1,
+  "tris": 772,
+  "gpu_verts": 1210,
+  "open_edges": 0,
   "slivers": 0,
   "size": [
    0.578,
@@ -7372,7 +7372,7 @@
     "material": "red glass",
     "colour": "#a82636",
     "inlays": [],
-    "tris": 86
+    "tris": 80
    },
    {
     "n": 2,
