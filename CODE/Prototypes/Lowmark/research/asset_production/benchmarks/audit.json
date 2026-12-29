@@ -4096,198 +4096,198 @@
   "name": "Flaremoth Hood",
   "category": "head",
   "family": "steel",
-  "tris": 1296,
+  "tris": 1297,
   "budget": 9000,
-  "gpu_verts": 856,
+  "gpu_verts": 870,
   "zones": 1,
   "draw_calls": 1,
   "open_edges": 0,
   "sliver_tris": 0,
   "size": [
-   0.282,
-   0.291,
-   0.28
+   0.301,
+   0.299,
+   0.285
   ],
   "min": [
-   -0.141,
+   -0.159,
    -0.148,
-   1.42
+   1.415
   ],
   "max": [
    0.141,
-   0.143,
+   0.151,
    1.7
   ],
   "anchors": {},
   "set": "flaremoth_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 40192
+  "glb_bytes": 40704
  },
  "flaremoth_head_male": {
   "id": "flaremoth_head_male",
   "name": "Flaremoth Hood",
   "category": "head",
   "family": "steel",
-  "tris": 1299,
+  "tris": 1298,
   "budget": 9000,
-  "gpu_verts": 850,
+  "gpu_verts": 855,
   "zones": 1,
   "draw_calls": 1,
   "open_edges": 0,
   "sliver_tris": 0,
   "size": [
-   0.296,
    0.314,
-   0.287
+   0.322,
+   0.292
   ],
   "min": [
-   -0.148,
+   -0.166,
    -0.133,
-   1.471
+   1.466
   ],
   "max": [
    0.148,
-   0.182,
+   0.189,
    1.758
   ],
   "anchors": {},
   "set": "flaremoth_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 39988
+  "glb_bytes": 40160
  },
  "flaremoth_legs_female": {
   "id": "flaremoth_legs_female",
   "name": "Flaremoth Broken Skirts",
   "category": "legs",
   "family": "steel",
-  "tris": 4752,
+  "tris": 4540,
   "budget": 9000,
-  "gpu_verts": 3670,
+  "gpu_verts": 3736,
   "zones": 1,
   "draw_calls": 1,
   "open_edges": 0,
   "sliver_tris": 0,
   "size": [
-   0.589,
-   0.531,
-   1.014
+   0.627,
+   0.565,
+   1.021
   ],
   "min": [
-   -0.292,
-   -0.259,
-   0.13
+   -0.321,
+   -0.268,
+   0.122
   ],
   "max": [
+   0.307,
    0.297,
-   0.272,
    1.143
   ],
   "anchors": {},
   "set": "flaremoth_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 247168
+  "glb_bytes": 249536
  },
  "flaremoth_legs_male": {
   "id": "flaremoth_legs_male",
   "name": "Flaremoth Broken Skirts",
   "category": "legs",
   "family": "steel",
-  "tris": 4720,
+  "tris": 4534,
   "budget": 9000,
-  "gpu_verts": 3598,
+  "gpu_verts": 3726,
   "zones": 1,
   "draw_calls": 1,
   "open_edges": 0,
   "sliver_tris": 0,
   "size": [
-   0.601,
-   0.546,
-   0.972
+   0.64,
+   0.583,
+   0.979
   ],
   "min": [
-   -0.298,
-   -0.265,
-   0.125
+   -0.327,
+   -0.275,
+   0.118
   ],
   "max": [
-   0.303,
-   0.281,
+   0.313,
+   0.307,
    1.097
   ],
   "anchors": {},
   "set": "flaremoth_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 243160
+  "glb_bytes": 249284
  },
  "flaremoth_torso_female": {
   "id": "flaremoth_torso_female",
   "name": "Flaremoth Broken Cape",
   "category": "torso",
   "family": "steel",
-  "tris": 5322,
+  "tris": 5724,
   "budget": 9000,
-  "gpu_verts": 4064,
+  "gpu_verts": 4307,
   "zones": 2,
   "draw_calls": 1,
   "open_edges": 0,
-  "sliver_tris": 0,
+  "sliver_tris": 1,
   "size": [
-   0.739,
-   0.326,
+   0.741,
+   0.321,
    0.537
   ],
   "min": [
-   -0.37,
-   -0.152,
+   -0.371,
+   -0.151,
    0.947
   ],
   "max": [
-   0.37,
-   0.174,
+   0.371,
+   0.17,
    1.484
   ],
   "anchors": {},
   "set": "flaremoth_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 272708
+  "glb_bytes": 288728
  },
  "flaremoth_torso_male": {
   "id": "flaremoth_torso_male",
   "name": "Flaremoth Broken Cape",
   "category": "torso",
   "family": "steel",
-  "tris": 5376,
+  "tris": 5750,
   "budget": 9000,
-  "gpu_verts": 4052,
+  "gpu_verts": 4326,
   "zones": 2,
   "draw_calls": 1,
   "open_edges": 0,
   "sliver_tris": 0,
   "size": [
-   0.904,
-   0.401,
-   0.616
+   0.919,
+   0.38,
+   0.612
   ],
   "min": [
-   -0.452,
-   -0.163,
+   -0.46,
+   -0.153,
    0.913
   ],
   "max": [
-   0.452,
-   0.238,
-   1.529
+   0.46,
+   0.227,
+   1.525
   ],
   "anchors": {},
   "set": "flaremoth_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 272536
+  "glb_bytes": 290128
  },
  "goatleather_feet_female": {
   "id": "goatleather_feet_female",
