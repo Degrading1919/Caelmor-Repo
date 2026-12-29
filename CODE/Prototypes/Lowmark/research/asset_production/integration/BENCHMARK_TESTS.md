@@ -3,6 +3,21 @@
 Experimental, 26 December 2026. Covers section 8 of `benchmarks/BRIEF.md`, the speed half of section 5 and the
 matched views of section 9. Nothing here touches the live game. Fitting limits are in `BENCHMARK_LIMITS.md`.
 
+## Five weapon samples, Dawnmetal again and the rebuilt Deepwrought (December 29)
+
+Weapon shapes a19da8bd, unpainted, with armor at 126ff750 (`lab_suite.mjs held`, every 0.06 s, both bodies; stills at the closest player zoom). Not tested: painted files, equipment swaps, playback, the game's own light.
+
+| Item | Result |
+|---|---|
+| Dawnmetal armor, 8ba193ce | **Passes.** Crossings 194 man, 241 woman |
+| Deepwrought armor, 126ff750 | **Held.** Woman, run .45 to .55 s and .15 s from behind: the trouser comes through the rear hip plate, visible at 3.3 m. Crossings 265 / 223 |
+| Dawnmetal and Deepwrought shields | **Pass.** Shield bodies clear apart from light touches (hip leaf in the woman's run, thigh plate in her block, one leaf edge on the man's bracer). The forearm strap runs into thick bracers, seen only from inside |
+| Dawnmetal and Deepwrought greatswords | **Pass, with one point for Collin:** the inner guard arm goes into the breastplate, Dawnmetal up to 8 cm in stance and walk, Deepwrought up to 12 cm, more at the start of the swing. At 3.3 m it reads as resting against the chest, except Deepwrought from the front left |
+| Firstwood staff | **Passes.** Lower end goes into Firstlight's wide robe in stance and casting; the old timber staff does too, so it is robe and pose |
+
+- **Animation fault found and repaired in a copy:** `slash_2h` jumped between two wrist solutions from about .8 to 1.0 s, up to 67 degrees (man) and 91 degrees (woman) from one frame to the next. Earlier greatsword passes missed it because they looked at single moments. `lab_suite.mjs mend` replaces .72 to 1.06 s by an even passage with the left palm kept on the grip (at most 8 mm off). `lab_suite.mjs jumps` scans every clip: no other test clip has such jumps; `run` has one quick turn of the right hand of 24 degrees at .20 s. The original stays as `slash_2h_old`; the copy is in `.work` and not yet in the development build.
+- **File fault:** the Deepwrought greatsword and the Firstwood staff carry `grip_L.001`, `tip.001` and `tip.002` instead of `grip_L` and `tip`.
+
 ## Six corrected sets and the rebuilt Dawnmetal, unpainted (December 29)
 
 All seven **pass movement** on both bodies. Files: 742680ae (Copper is unchanged there since 6baa40e7), Dawnmetal da45492f. Each had the full suite of 45 moves and twelve held moments in the development build at the closest player zoom (`devshots.mjs moves`). Pictures are still frames, not playback. Not tested: mixed outfits, speed, painted versions.

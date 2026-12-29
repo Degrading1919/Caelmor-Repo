@@ -5,7 +5,7 @@
 import {createServer, request} from 'node:http';
 import {connect} from 'node:net';
 import {readFile, writeFile, mkdir} from 'node:fs/promises';
-import {readFileSync} from 'node:fs';
+import {readFileSync, writeFileSync} from 'node:fs';
 import {execFileSync, spawn} from 'node:child_process';
 import {extname, normalize} from 'node:path';
 import {pathToFileURL} from 'node:url';
@@ -38,11 +38,13 @@ function core(html) {
  return swap(swap(s, 'const cam = new T.PerspectiveCamera(28, innerWidth / innerHeight, .1, 200);', 'const cam = new T.PerspectiveCamera(28, 1, .1, 200);'), 'window.ready = true;', '');
 }
 const TYPES = {'.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.json': 'application/json', '.glb': 'model/gltf-binary', '.png': 'image/png', '.jpg': 'image/jpeg'};
-export async function start({port = 4232, rev = '', from = 'painted', sets = ''} = {}) {
+export async function start({port = 4232, rev = '', from = 'painted', sets = '', right = '', left = '', heldRev = ''} = {}) {
  if (!JSON.parse(readFileSync(COPIES, 'utf8')).ref5k?.cast_clear) throw new Error('no corrected cast in ' + COPIES);
  const SRC = from === 'benchmarks' ? PLAIN : PAINT;
  // Painted pieces as committed at `rev`, so files saved meanwhile cannot get in.
  let paint = '/' + SRC; if (rev) {const d = `.work/char/suite/rev_${rev.replace(/\W/g, '')}_${from}/`, git = (...a) => execFileSync('git', a, {maxBuffer: 1 << 28}); await mkdir(d, {recursive: true}); for (const f of git('ls-tree', '--name-only', rev, SRC).toString().trim().split('\n').filter(f => f.endsWith('.glb'))) await writeFile(d + f.split('/').pop(), git('show', `${rev}:./${f}`)); paint = '/' + d}
+ // `--right` / `--left`: one item for every set, a file under this folder without .glb, taken from `heldRev` (else from `rev`) when given.
+ const held = f => {if (!f) return ''; const r = heldRev || rev; if (!r) return `glb:/${f}.glb`; const to = `.work/char/suite/rev_${r.replace(/\W/g, '')}_${f.split('/').pop()}.glb`; writeFileSync(to, execFileSync('git', ['show', `${r}:./${f}.glb`], {maxBuffer: 1 << 28})); return 'glb:/' + to}, arms = right || left ? [held(right), held(left)] : null;
  const up = port + 1, url = `http://127.0.0.1:${port}`, sdk = 'C:/Program Files/Unity/Hub/Editor/6000.5.5f1/Editor/Data/DotNetSdk';
  const host = spawn(sdk + '/dotnet.exe', [(process.env.LOWMARK_BIN || '.work/bin') + '/LowmarkHost.dll'], {env: {...process.env, DOTNET_ROOT: sdk, TRIAL_RUN: 'test', LOWMARK_PORT: String(up), LOWMARK_ORIGIN: url}, stdio: ['ignore', 'pipe', 'pipe']});
  let log = ''; host.stderr.on('data', d => {log += d}); await new Promise((ok, no) => {host.stdout.on('data', d => {log += d; if (/http:/.test(log)) ok()}); host.on('exit', c => no(new Error('the host stopped: ' + c + '\n' + log.slice(-900)))); setTimeout(() => no(new Error('no host after 60 s\n' + log.slice(-900))), 60000).unref()});
@@ -53,7 +55,7 @@ export async function start({port = 4232, rev = '', from = 'painted', sets = ''}
   try {
    if (p === './kit/body.js') return send(body(readFileSync(p, 'utf8')), TYPES['.js']);
    if (p === './dev/core.js') return send(core(readFileSync('tools/char/lab/lab.html', 'utf8')), TYPES['.js']);
-   if (p === './dev/set.json') return send(JSON.stringify({paint, rev: rev || 'working files', sets: sets ? sets.split(',') : null}), TYPES['.json']);
+   if (p === './dev/set.json') return send(JSON.stringify({paint, rev: rev || 'working files', sets: sets ? sets.split(',') : null, arms}), TYPES['.json']);
    if (/^\.\/(tools\/char\/lab|research\/asset_production|\.work\/char\/(lab2|suite))\/[\w./ -]+$/.test(p) && TYPES[extname(p)]) return send(await readFile(p), TYPES[extname(p)]);
   } catch (e) {a.writeHead(e.code === 'ENOENT' ? 404 : 500); return a.end(String(e))}
   const u = request({host: '127.0.0.1', port: up, path: q.url, method: q.method, headers: inn(q.headers)}, x => {
@@ -67,6 +69,6 @@ export async function start({port = 4232, rev = '', from = 'painted', sets = ''}
  return {url: url + '/?body=glb', stop() {srv.close(); srv.closeAllConnections(); host.removeAllListeners('exit'); host.kill()}};
 }
 if (import.meta.url === pathToFileURL(process.argv[1]).href) {
- const arg = (k, d) => {const i = process.argv.indexOf(k); return i > 0 ? process.argv[i + 1] : d}, g = await start({port: +arg('--port', 4232), rev: arg('--rev', ''), from: arg('--from', 'painted'), sets: arg('--sets', '')});
+ const arg = (k, d) => {const i = process.argv.indexOf(k); return i > 0 ? process.argv[i + 1] : d}, g = await start({port: +arg('--port', 4232), rev: arg('--rev', ''), from: arg('--from', 'painted'), sets: arg('--sets', ''), right: arg('--right', ''), left: arg('--left', ''), heldRev: arg('--held-rev', '')});
  console.log('Development build: ' + g.url + '\nKeys: F6 armor set, F7 weapon, F8 body, F9 cast. Ctrl+C stops it.'); process.on('SIGINT', () => {g.stop(); process.exit()});
 }

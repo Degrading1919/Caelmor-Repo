@@ -8,7 +8,7 @@ import {start} from './devgame.mjs';
 import {launch} from '../../harness.mjs';
 const arg = (k, d) => {const i = process.argv.indexOf(k); return i > 0 ? process.argv[i + 1] : d}, mode = process.argv[2], OUT = '.work/char/suite/', REV = arg('--rev', '');
 const SETS = arg('--sets', 'steel,stillwaterserpent,echohewn').split(','), BODIES = arg('--bodies', 'b,a').split(','), NAME = {a: 'female', b: 'male'};
-const g = await start({port: +arg('--port', 4232), rev: REV, from: arg('--from', 'painted'), sets: arg('--sets', '')}); let b;
+const g = await start({port: +arg('--port', 4232), rev: REV, from: arg('--from', 'painted'), sets: arg('--sets', ''), right: arg('--right', ''), left: arg('--left', ''), heldRev: arg('--held-rev', '')}); let b;
 const open = async (w, h) => {const p = await (await b.newContext({viewport: {width: w, height: h}})).newPage(); p.setDefaultTimeout(0); p.on('pageerror', e => console.log('ERR', String(e.stack).slice(0, 500))); await p.goto(g.url + '&auto'); await p.waitForFunction(() => window.dev?.ready, null, {timeout: 120000}); await settle(p, 3000); return p};
 const settle = async (p, ms = 800) => {await p.waitForTimeout(400); await p.waitForFunction(() => !lab.res.queue.length && !lab.places.pending.length, null, {timeout: 90000}); await p.waitForTimeout(ms)};
 try {
@@ -71,7 +71,7 @@ try {
   const poses = arg('--poses', 'idle@0,idle@0:180,walk@.3:60,walk@.8:-60,run@.2:30,run@.5:0,run@.5:180,chop@.7:-60,chop@.8:0,bow@1:0,slash_1h@.5:0,cast@2.4:0').split(','), name = arg('--out', 'moves'), D = process.argv.includes('--far') ? 7.5 : 3.3;
   const [X, Z, F] = arg('--at', '8,-3,.5').split(',').map(Number), p = await open(1280, 720); await p.evaluate(a => {lab.streamBudget = 30; dev.place = a; lab.focus = {x: a[0], z: a[1]}}, [X, Z, F]); await p.waitForTimeout(3000); await settle(p, 2000);
   for (const body of BODIES) for (const set of SETS) {
-   await p.evaluate(async ([s, b]) => {lab.freeze = false; dev.pose = null; dev.set = s; dev.arms = false; await dev.body(b)}, [set, body]); await p.waitForTimeout(900);
+   await p.evaluate(async ([s, b, held]) => {lab.freeze = false; dev.pose = null; dev.set = s; dev.arms = held; await dev.body(b)}, [set, body, !!(arg('--right', '') || arg('--left', ''))]); await p.waitForTimeout(900);
    const pic = await p.evaluate(async ([poses, D]) => {const Q = 330, C = 6, cv = document.createElement('canvas'), [x, z, f] = dev.place; cv.width = Q * C; cv.height = Q * Math.ceil(poses.length / C); const g = cv.getContext('2d'); g.font = '15px Arial'; lab.freeze = true; let t = lab.player.userData.body.now;
     for (const [i, q] of poses.entries()) {const [clip, r] = q.split('@'), [at, deg = 0] = r.split(':'); dev.pose = clip.split('+').map(c => [c, +at]); lab.shot([x, lab.world.seat(x, z) + 1, z, D, f + deg * Math.PI / 180, 32, 58]); for (let k = 0; k < 4; k++) lab.frame(t += 1 / 60, 1 / 60); const s = D > 5 ? 200 : 400; g.drawImage(lab.r.domElement, 640 - s / 2, 360 - s / 2, s, s, (i % C) * Q, Math.floor(i / C) * Q, Q, Q); g.fillStyle = '#fff'; g.fillText(`${clip} ${at} s, ${deg}`, (i % C) * Q + 6, Math.floor(i / C) * Q + 18)}
     dev.pose = null; lab.freeze = false; return cv.toDataURL('image/jpeg', .92)}, [poses, D]);

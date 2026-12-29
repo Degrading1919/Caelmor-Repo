@@ -16,7 +16,7 @@
 //   ... test --wear steel [--from benchmarks] [--sheet]  every movement and stress pose, both bodies: numbers, and pictures of the worst moments
 import {createServer} from 'node:http';
 import {readFile, writeFile, mkdir} from 'node:fs/promises';
-import {existsSync, readFileSync, statSync} from 'node:fs';
+import {existsSync, readFileSync, statSync, writeFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';
 import {execFileSync} from 'node:child_process';
 import {extname, normalize} from 'node:path';
@@ -30,8 +30,9 @@ const BODIES = arg('--bodies', 'ref5k,reff5k2').split(',');
 const page = async (b, w = 400, h = 400) => {
  const p = await (await b.newContext({viewport: {width: w, height: h}})).newPage(); p.setDefaultTimeout(0); p.on('pageerror', e => console.log('ERR', String(e))); p.on('console', m => m.type() === 'error' && !/404/.test(m.text()) && console.log('console', m.text().slice(0, 200)));
  for (let k = 0; ; k++) try {await p.goto(`http://127.0.0.1:${srv.address().port}/tools/char/lab/lab.html?d=lab2&n=${BODIES}`, {timeout: 30000}); await p.waitForFunction(() => window.ready, null, {timeout: 30000}); break} catch (e) {if (k === 2) throw e}
- await p.evaluate(async () => {window.S = await import('/tools/char/lab/lab_suite.js')}); if (existsSync(OUT + 'clip_copies.json')) await p.evaluate(c => {Object.assign(S.COPIES, c); for (const k of Object.keys(Object.values(c)[0] ?? {})) S.MOVES.magic[k] = [k]}, JSON.parse(readFileSync(OUT + 'clip_copies.json', 'utf8'))); return p;
+ await p.evaluate(async () => {window.S = await import('/tools/char/lab/lab_suite.js')}); if (existsSync(OUT + 'clip_copies.json')) await p.evaluate(c => {Object.assign(S.COPIES, c); for (const [k, x] of Object.entries(Object.values(c)[0] ?? {})) if (x.from !== k) S.MOVES.magic[k] = [k]}, JSON.parse(readFileSync(OUT + 'clip_copies.json', 'utf8'))); return p;
 };
+const keep = async out => {const f = OUT + 'clip_copies.json', old = existsSync(f) ? JSON.parse(readFileSync(f, 'utf8')) : {}; for (const [n, c] of Object.entries(out)) old[n] = {...old[n], ...c}; await writeFile(f, JSON.stringify(old))};
 const MARK = 'caelmor-cost-' + Date.now(), GPU = arg('--gpu', 'high-performance'), b = await launch({gpu: GPU, extra: mode === 'cost' ? ['--disable-gpu-vsync', '--disable-frame-rate-limit', '--' + MARK] : []});
 try {
  if (mode === 'limits') {
@@ -71,12 +72,37 @@ const seen = {}, stamp = u => createHash('md5').update(readFileSync('.' + u)).di
  const save = (f, url) => writeFile(OUT + f, Buffer.from(url.split(',')[1], 'base64'));
  if (mode === 'near') {
   const p = await page(b, 400, 400), wear = arg('--wear', 'steel'), spots = arg('--spots', '').split(',');
-  for (const n of BODIES) await save(`near_${arg('--out', 'x')}_${n}.jpg`, await p.evaluate(async ([n, urls, spots, fin, mark, held, flat]) => {if (flat) L.s.traverse(o => {if (o.isLight) o.castShadow = false}); const Z = 330, C = spots.length > 24 ? 12 : 4, cv = document.createElement('canvas'); cv.width = Z * C; cv.height = Z * Math.ceil(spots.length / C); const g = cv.getContext('2d'), h = S.body(n); L.r.setSize(Z, Z); L.cam.aspect = 1; L.r.toneMappingExposure = 1.5; await S.dress(h, urls); if (fin) S.finish(h, fin); if (mark) {h.userData.body.body.material = new L.T.MeshBasicMaterial({color: 0xff00ff, side: L.T.DoubleSide}); L.floor.visible = false; L.s.background = new L.T.Color(0x00ff00)}
-   for (const [i, x] of spots.entries()) {const [m, r] = x.split('@'), [t, bone, deg = 0, zoom = 1] = r.split(':'); if (held) {const e = Object.values(S.MOVES).flatMap(Object.values).find(e => e[0] === m) ?? [], G = 'glb:/research/asset_production/models/glb/'; await L.equip(h, e[1] ? G + e[1] + '.glb' : '', e[2] ? G + e[2] + '.glb' : '')} S.setPose(h, m, +t); if (held && m === 'bow') L.drawBow(h, +t); const c = h.userData.body.bones[bone].getWorldPosition(new L.T.Vector3()), a = deg * Math.PI / 180, d = 2.2 / zoom; view([c.x + Math.sin(a) * d, c.y + .35 * d, c.z + Math.cos(a) * d], c.toArray(), 17); L.r.render(L.s, L.cam); g.drawImage(L.r.domElement, (i % C) * Z, Math.floor(i / C) * Z); g.fillStyle = '#fff'; g.font = '13px Arial'; g.fillText(`${m.startsWith('STRESS') ? 'STRESS POSE ' + m.slice(7) : m} ${t}s, ${bone}`, (i % C) * Z + 5, Math.floor(i / C) * Z + 15)}
-   for (const o of h.worn) o.removeFromParent(); h.removeFromParent(); return cv.toDataURL('image/jpeg', .88)}, [n, urls(wear, n), spots, FIN, process.argv.includes('--mark-skin'), process.argv.includes('--held'), process.argv.includes('--no-shadow')]));
+  for (const n of BODIES) await save(`near_${arg('--out', 'x')}_${n}.jpg`, await p.evaluate(async ([n, urls, spots, fin, mark, held, flat, own]) => {if (flat) L.s.traverse(o => {if (o.isLight) o.castShadow = false}); const Z = 330, C = spots.length > 24 ? 12 : 4, cv = document.createElement('canvas'); cv.width = Z * C; cv.height = Z * Math.ceil(spots.length / C); const g = cv.getContext('2d'), h = S.body(n); L.r.setSize(Z, Z); L.cam.aspect = 1; L.r.toneMappingExposure = 1.5; await S.dress(h, urls); if (fin) S.finish(h, fin); if (mark) {h.userData.body.body.material = new L.T.MeshBasicMaterial({color: 0xff00ff, side: L.T.DoubleSide}); L.floor.visible = false; L.s.background = new L.T.Color(0x00ff00)}
+   for (const [i, x] of spots.entries()) {const [m, r] = x.split('@'), [t, bone, deg = 0, zoom = 1] = r.split(':'); if (own) await L.equip(h, ...own); else if (held) {const e = Object.values(S.MOVES).flatMap(Object.values).find(e => e[0] === m) ?? [], G = 'glb:/research/asset_production/models/glb/'; await L.equip(h, e[1] ? G + e[1] + '.glb' : '', e[2] ? G + e[2] + '.glb' : '')} S.setPose(h, m, +t); if (held && m === 'bow') L.drawBow(h, +t); const c = h.userData.body.bones[bone].getWorldPosition(new L.T.Vector3()), a = deg * Math.PI / 180, d = 2.2 / zoom; view([c.x + Math.sin(a) * d, c.y + .35 * d, c.z + Math.cos(a) * d], c.toArray(), 17); L.r.render(L.s, L.cam); g.drawImage(L.r.domElement, (i % C) * Z, Math.floor(i / C) * Z); g.fillStyle = '#fff'; g.font = '13px Arial'; g.fillText(`${m.startsWith('STRESS') ? 'STRESS POSE ' + m.slice(7) : m} ${t}s, ${bone}`, (i % C) * Z + 5, Math.floor(i / C) * Z + 15)}
+   for (const o of h.worn) o.removeFromParent(); h.removeFromParent(); return cv.toDataURL('image/jpeg', .88)}, [n, urls(wear, n), spots, FIN, process.argv.includes('--mark-skin'), process.argv.includes('--held'), process.argv.includes('--no-shadow'), arg('--right', '') || arg('--left', '') ? [arg('--right', ''), arg('--left', '')].map(f => f && 'glb:/' + f + '.glb') : null]));
  }
  // Every layer in its own flat color over a stretch of a clip, with the visible pixels of each counted, to say what a patch really is.
  // layers --wear steel --clip cast_clear --from-to 0,4.8,.1 --at chest:-40:2 [--shots 2.4,2.6]
+ // `held --item <folder/file without .glb> [--left <file>] --moves ready_great,walk+carry_great --wears benchmarks:dawnmetal,models:base_torso+models:base_legs [--rev C]`: a held item through whole movements.
+ // Per outfit and movement: item edges that cut worn pieces, item points inside the bare body, how far the left palm is from `grip_L`, and the lowest point of the item above the ground (mm).
+ if (mode === 'held') {
+  const p = await page(b, 300, 300), get = f => {if (!f) return ''; if (REV) {const to = `.work/char/suite/rev_${REV}_${f.split('/').pop()}.glb`; writeFileSync(to, execFileSync('git', ['show', `${REV}:./${f}.glb`], {maxBuffer: 1 << 28})); return 'glb:/' + to} return `glb:/${f}.glb`}, R = get(arg('--item', '')), Lf = get(arg('--left', '')), res = {};
+  for (const n of BODIES) for (const w of arg('--wears', 'benchmarks:dawnmetal').split(',')) {
+   const list = urls(/_/.test(w) ? w.split('+').join(',') + ',' : SLOTS.map(s => w + '_' + s).join(','), n, false).filter(u => /glb$/.test(u));
+   const r = await p.evaluate(async ([n, list, R, Lf, moves]) => {
+    const T = L.T, V = () => new T.Vector3(), h = S.body(n), B = h.userData.body.bones, out = {}; await S.dress(h, list); await L.equip(h, R, Lf); let g = null; h.items[0].traverse(o => {if (o.name === 'grip_L') g = o});
+    for (const k of moves) {const D = S.length(h, k), o = out[k] = {cut: 0, cutAt: 0, on: {}, frames: 0, body: 0, bodyAt: 0, gripMax: 0, gripAt: 0, low: 9, lowAt: 0};
+     for (let t = 0; t <= D + 1e-6; t += .06) {const at = +t.toFixed(2); S.setPose(h, k, t); const c = S.check(h).item; if (c.n) {o.frames++; for (const [q, x] of Object.entries(c.on)) o.on[q] = Math.max(o.on[q] || 0, x)} if (c.n > o.cut) Object.assign(o, {cut: c.n, cutAt: at, where: c.at, spots: c.spots});
+      const a = B.socket_hand_R.getWorldPosition(V()), l = B.socket_hand_L.getWorldPosition(V()), v = L.overlap(h, a, l), d = Math.max(...[].concat(v).map(Number)); if (d > o.body) Object.assign(o, {body: d, bodyAt: at, raw: String(v)});
+      if (g) {const m = Math.round(g.getWorldPosition(V()).distanceTo(l) * 1000); if (m > o.gripMax) Object.assign(o, {gripMax: m, gripAt: at})}
+      const q = V(); let y = 9; for (const it of h.items) it.traverse(m => {if (m.isMesh) {const A = m.geometry.attributes.position; for (let i = 0; i < A.count; i += 2) y = Math.min(y, m.localToWorld(q.fromBufferAttribute(A, i)).y)}}); if (y < o.low) Object.assign(o, {low: +y.toFixed(3), lowAt: at})}
+     o.of = Math.floor(D / .06) + 1; await new Promise(r => setTimeout(r))}
+    for (const o of h.worn) o.removeFromParent(); h.removeFromParent(); return out}, [n, list, R, Lf, arg('--moves', 'ready_1h').split(',')]);
+   res[`${n} ${w}`] = r; console.log(`\n${n} ${w} (${list.length} pieces)`); for (const [k, o] of Object.entries(r)) {console.log(k.padEnd(22), `cuts worn ${o.cut} at ${o.cutAt}s, in ${o.frames}/${o.of} frames ${JSON.stringify(o.on)} | in body ${o.body} at ${o.bodyAt}s | left palm to grip ${o.gripMax} mm at ${o.gripAt}s | lowest ${o.low} m at ${o.lowAt}s`); for (const [q, e] of Object.entries(o.spots || {})) console.log('    ', q, 'x', e.slice(0, 2).map(v => v.toFixed(3)).join('..'), 'y', e.slice(2).map(v => v.toFixed(3)).join('..'))}}
+  await writeFile(OUT + `held_${arg('--out', 'x')}.json`, JSON.stringify(res));
+ }
+ // `mend --clip slash_2h --between .72,1.06`: an even passage between two good moments of a two-handed clip, kept in .work under the same name (the original becomes `_old`).
+ if (mode === 'mend') {const p = await page(b), out = {}, k = arg('--clip', 'slash_2h'), [t0, t1] = arg('--between', '.72,1.06').split(',').map(Number); for (const n of BODIES) {const r = await p.evaluate(([n, k, t0, t1]) => S.mend(S.body(n), k, t0, t1), [n, k, t0, t1]); out[n] = {[k]: r.copy}; console.log(n, k, 'left hand off its place by at most', r.miss, 'mm')} await keep(out)}
+ // `jumps`: every clip, both hands: frames where the hand turns more than 8 degrees and at once turns back, or more than `--most` degrees at once (30 a second).
+ if (mode === 'jumps') {
+  const p = await page(b); for (const n of BODIES) for (const l of await p.evaluate(([n, most, only]) => {const h = S.body(n), T = L.T, B = h.userData.body.bones, out = [], q = b => B[b].getWorldQuaternion(new T.Quaternion());
+   for (const k of only ? only.split(',') : Object.keys(h.userData.body.acts)) {if (k === 'hit' || (/^carry_/.test(k) && !only)) continue; const D = S.length(h, k), found = []; for (const s of 'RL') {let a = null, v = null; for (let i = 0; i / 30 <= D + 1e-6; i++) {S.setPose(h, k, i / 30); const c = q('hand_' + s); if (a) {const d = c.clone().multiply(a.clone().invert()); if (d.w < 0) d.set(-d.x, -d.y, -d.z, -d.w); const w = 2 * Math.acos(Math.min(1, d.w)) * 57.3, u = new T.Vector3(d.x, d.y, d.z).normalize().multiplyScalar(w); if (w > most || (v && w > 8 && v.length() > 8 && u.angleTo(v) > 2)) found.push(`${s} ${(i / 30).toFixed(2)}s ${w.toFixed(0)}`); v = u} a = c}} if (found.length) out.push(`${n} ${k.padEnd(14)} ${found.join(', ')}`)} h.removeFromParent(); return out}, [n, +arg('--most', 45), arg('--clips', '')])) console.log(l);
+ }
  if (mode === 'layers') {
   const p = await page(b, 400, 400), wear = arg('--wear', 'steel'), [t0, t1, dt] = arg('--from-to', '2,3.4,.1').split(',').map(Number), res = {};
   for (const n of BODIES) {const r = await p.evaluate(async ([n, urls, clip, t0, t1, dt, at, shots]) => {
@@ -112,7 +138,7 @@ const seen = {}, stamp = u => createHash('md5').update(readFileSync('.' + u)).di
   for (const n of BODIES) {
    if (mode === 'armfix') {const f = await p.evaluate(([n, from, side, m]) => S.clearArm(globalThis[n] ??= S.body(n), from, side, m), [n, from, side, +arg('--margin', .06)]); out[n] = {[name]: f.copy}; console.log(n, 'largest turn', f.most.toFixed(0), 'degrees; by frame', f.turn.join(' '))}
    else for (const k of arg('--clips', from).split(',')) console.log(n, k, 'mm in front of the skin, L/R:', (await p.evaluate(([n, k]) => {const h = globalThis[n] ??= S.body(n), D = S.length(h, k), o = []; for (let t = 0; t < D; t += .08) {S.setPose(h, k, t); const f = s => {const g = S.armGap(h, s).gap; return g > 1 ? '-' : Math.round(g * 1000)}; o.push(t.toFixed(2) + ':' + f('L') + '/' + f('R'))} return o}, [n, k])).join(' '))}
-  if (mode === 'armfix') await writeFile(OUT + 'clip_copies.json', JSON.stringify(out));
+  if (mode === 'armfix') await keep(out);
  }
  if (mode === 'mix') {
   const p = await page(b, 300, 300), sets = arg('--sets', 'models:steel,models:boarhide,models:ridgewool').split(','), L9 = [[0, 0, 0, 0], [0, 1, 1, 1], [0, 2, 2, 2], [1, 0, 1, 2], [1, 1, 2, 0], [1, 2, 0, 1], [2, 0, 2, 1], [2, 1, 0, 2], [2, 2, 1, 0]], all = {};
