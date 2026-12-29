@@ -18405,5 +18405,3985 @@
     "tris": 6
    }
   ]
+ },
+ "iron_dagger": {
+  "id": "iron_dagger",
+  "name": "Iron Dagger",
+  "tris": 470,
+  "gpu_verts": 750,
+  "open_edges": 0,
+  "slivers": 0,
+  "size": [
+   0.164,
+   0.05,
+   0.452
+  ],
+  "min": [
+   -0.082,
+   -0.025,
+   -0.092
+  ],
+  "max": [
+   0.082,
+   0.025,
+   0.36
+  ],
+  "anchors": {
+   "tip": [
+    0,
+    0,
+    0.36
+   ]
+  },
+  "parts": [
+   {
+    "n": 0,
+    "name": "blade",
+    "material": "iron",
+    "colour": "#5d5853",
+    "inlays": [
+     "#9a8676"
+    ],
+    "tris": 26
+   },
+   {
+    "n": 1,
+    "name": "plate",
+    "material": "iron",
+    "colour": "#5d5853",
+    "inlays": [
+     "#9a8676"
+    ],
+    "tris": 28
+   },
+   {
+    "n": 2,
+    "name": "plate_rivet_f0",
+    "material": "iron",
+    "colour": "#a18872",
+    "inlays": [],
+    "tris": 8
+   },
+   {
+    "n": 3,
+    "name": "plate_rivet_f1",
+    "material": "iron",
+    "colour": "#a18872",
+    "inlays": [],
+    "tris": 8
+   },
+   {
+    "n": 4,
+    "name": "plate_rivet_b0",
+    "material": "iron",
+    "colour": "#a18872",
+    "inlays": [],
+    "tris": 8
+   },
+   {
+    "n": 5,
+    "name": "plate_rivet_b1",
+    "material": "iron",
+    "colour": "#a18872",
+    "inlays": [],
+    "tris": 8
+   },
+   {
+    "n": 6,
+    "name": "guard_bar",
+    "material": "iron",
+    "colour": "#5d5853",
+    "inlays": [
+     "#9a8676"
+    ],
+    "tris": 28
+   },
+   {
+    "n": 7,
+    "name": "guard_end_l",
+    "material": "iron",
+    "colour": "#5d5853",
+    "inlays": [
+     "#9a8676"
+    ],
+    "tris": 28
+   },
+   {
+    "n": 8,
+    "name": "guard_end_r",
+    "material": "iron",
+    "colour": "#5d5853",
+    "inlays": [
+     "#9a8676"
+    ],
+    "tris": 28
+   },
+   {
+    "n": 9,
+    "name": "guard_block",
+    "material": "iron",
+    "colour": "#5d5853",
+    "inlays": [
+     "#9a8676"
+    ],
+    "tris": 28
+   },
+   {
+    "n": 10,
+    "name": "guard_rivet_f0",
+    "material": "iron",
+    "colour": "#a18872",
+    "inlays": [],
+    "tris": 8
+   },
+   {
+    "n": 11,
+    "name": "guard_rivet_f1",
+    "material": "iron",
+    "colour": "#a18872",
+    "inlays": [],
+    "tris": 8
+   },
+   {
+    "n": 12,
+    "name": "guard_rivet_b0",
+    "material": "iron",
+    "colour": "#a18872",
+    "inlays": [],
+    "tris": 8
+   },
+   {
+    "n": 13,
+    "name": "guard_rivet_b1",
+    "material": "iron",
+    "colour": "#a18872",
+    "inlays": [],
+    "tris": 8
+   },
+   {
+    "n": 14,
+    "name": "grip",
+    "material": "ash wood",
+    "colour": "#80502f",
+    "inlays": [],
+    "tris": 16
+   },
+   {
+    "n": 15,
+    "name": "strap_0",
+    "material": "brown leather",
+    "colour": "#7a4a33",
+    "inlays": [],
+    "tris": 68
+   },
+   {
+    "n": 16,
+    "name": "strap_1",
+    "material": "brown leather",
+    "colour": "#7a4a33",
+    "inlays": [],
+    "tris": 68
+   },
+   {
+    "n": 17,
+    "name": "collar",
+    "material": "iron",
+    "colour": "#5d5853",
+    "inlays": [
+     "#9a8676"
+    ],
+    "tris": 28
+   },
+   {
+    "n": 18,
+    "name": "pommel",
+    "material": "iron",
+    "colour": "#5d5853",
+    "inlays": [
+     "#9a8676"
+    ],
+    "tris": 28
+   },
+   {
+    "n": 19,
+    "name": "pommel_rivet_f0",
+    "material": "iron",
+    "colour": "#a18872",
+    "inlays": [],
+    "tris": 8
+   },
+   {
+    "n": 20,
+    "name": "pommel_rivet_f1",
+    "material": "iron",
+    "colour": "#a18872",
+    "inlays": [],
+    "tris": 8
+   },
+   {
+    "n": 21,
+    "name": "pommel_rivet_b0",
+    "material": "iron",
+    "colour": "#a18872",
+    "inlays": [],
+    "tris": 8
+   },
+   {
+    "n": 22,
+    "name": "pommel_rivet_b1",
+    "material": "iron",
+    "colour": "#a18872",
+    "inlays": [],
+    "tris": 8
+   }
+  ]
+ },
+ "iron_sword": {
+  "id": "iron_sword",
+  "name": "Iron Sword",
+  "tris": 598,
+  "gpu_verts": 930,
+  "open_edges": 0,
+  "slivers": 0,
+  "size": [
+   0.224,
+   0.054,
+   0.937
+  ],
+  "min": [
+   -0.112,
+   -0.027,
+   -0.117
+  ],
+  "max": [
+   0.112,
+   0.027,
+   0.82
+  ],
+  "anchors": {
+   "tip": [
+    0,
+    0,
+    0.82
+   ]
+  },
+  "parts": [
+   {
+    "n": 0,
+    "name": "blade",
+    "material": "iron",
+    "colour": "#5d5853",
+    "inlays": [
+     "#9a8676"
+    ],
+    "tris": 26
+   },
+   {
+    "n": 1,
+    "name": "root",
+    "material": "iron",
+    "colour": "#5d5853",
+    "inlays": [
+     "#9a8676"
+    ],
+    "tris": 28
+   },
+   {
+    "n": 2,
+    "name": "plate",
+    "material": "iron",
+    "colour": "#5d5853",
+    "inlays": [
+     "#9a8676"
+    ],
+    "tris": 28
+   },
+   {
+    "n": 3,
+    "name": "plate_rivet_f0",
+    "material": "iron",
+    "colour": "#a18872",
+    "inlays": [],
+    "tris": 8
+   },
+   {
+    "n": 4,
+    "name": "plate_rivet_f1",
+    "material": "iron",
+    "colour": "#a18872",
+    "inlays": [],
+    "tris": 8
+   },
+   {
+    "n": 5,
+    "name": "plate_rivet_f2",
+    "material": "iron",
+    "colour": "#a18872",
+    "inlays": [],
+    "tris": 8
+   },
+   {
+    "n": 6,
+    "name": "plate_rivet_b0",
+    "material": "iron",
+    "colour": "#a18872",
+    "inlays": [],
+    "tris": 8
+   },
+   {
+    "n": 7,
+    "name": "plate_rivet_b1",
+    "material": "iron",
+    "colour": "#a18872",
+    "inlays": [],
+    "tris": 8
+   },
+   {
+    "n": 8,
+    "name": "plate_rivet_b2",
+    "material": "iron",
+    "colour": "#a18872",
+    "inlays": [],
+    "tris": 8
+   },
+   {
+    "n": 9,
+    "name": "guard_bar",
+    "material": "iron",
+    "colour": "#5d5853",
+    "inlays": [
+     "#9a8676"
+    ],
+    "tris": 28
+   },
+   {
+    "n": 10,
+    "name": "guard_end_l",
+    "material": "iron",
+    "colour": "#5d5853",
+    "inlays": [
+     "#9a8676"
+    ],
+    "tris": 28
+   },
+   {
+    "n": 11,
+    "name": "guard_end_r",
+    "material": "iron",
+    "colour": "#5d5853",
+    "inlays": [
+     "#9a8676"
+    ],
+    "tris": 28
+   },
+   {
+    "n": 12,
+    "name": "guard_block",
+    "material": "iron",
+    "colour": "#5d5853",
+    "inlays": [
+     "#9a8676"
+    ],
+    "tris": 28
+   },
+   {
+    "n": 13,
+    "name": "guard_rivet_f0",
+    "material": "iron",
+    "colour": "#a18872",
+    "inlays": [],
+    "tris": 8
+   },
+   {
+    "n": 14,
+    "name": "guard_rivet_f1",
+    "material": "iron",
+    "colour": "#a18872",
+    "inlays": [],
+    "tris": 8
+   },
+   {
+    "n": 15,
+    "name": "guard_rivet_b0",
+    "material": "iron",
+    "colour": "#a18872",
+    "inlays": [],
+    "tris": 8
+   },
+   {
+    "n": 16,
+    "name": "guard_rivet_b1",
+    "material": "iron",
+    "colour": "#a18872",
+    "inlays": [],
+    "tris": 8
+   },
+   {
+    "n": 17,
+    "name": "grip",
+    "material": "ash wood",
+    "colour": "#80502f",
+    "inlays": [],
+    "tris": 16
+   },
+   {
+    "n": 18,
+    "name": "strap_0",
+    "material": "brown leather",
+    "colour": "#7a4a33",
+    "inlays": [],
+    "tris": 68
+   },
+   {
+    "n": 19,
+    "name": "strap_1",
+    "material": "brown leather",
+    "colour": "#7a4a33",
+    "inlays": [],
+    "tris": 68
+   },
+   {
+    "n": 20,
+    "name": "strap_2",
+    "material": "brown leather",
+    "colour": "#7a4a33",
+    "inlays": [],
+    "tris": 68
+   },
+   {
+    "n": 21,
+    "name": "collar",
+    "material": "iron",
+    "colour": "#5d5853",
+    "inlays": [
+     "#9a8676"
+    ],
+    "tris": 28
+   },
+   {
+    "n": 22,
+    "name": "collar_rivet_f0",
+    "material": "iron",
+    "colour": "#a18872",
+    "inlays": [],
+    "tris": 8
+   },
+   {
+    "n": 23,
+    "name": "collar_rivet_b0",
+    "material": "iron",
+    "colour": "#a18872",
+    "inlays": [],
+    "tris": 8
+   },
+   {
+    "n": 24,
+    "name": "pommel",
+    "material": "iron",
+    "colour": "#5d5853",
+    "inlays": [
+     "#9a8676"
+    ],
+    "tris": 28
+   },
+   {
+    "n": 25,
+    "name": "pommel_rivet_f0",
+    "material": "iron",
+    "colour": "#a18872",
+    "inlays": [],
+    "tris": 8
+   },
+   {
+    "n": 26,
+    "name": "pommel_rivet_f1",
+    "material": "iron",
+    "colour": "#a18872",
+    "inlays": [],
+    "tris": 8
+   },
+   {
+    "n": 27,
+    "name": "pommel_rivet_b0",
+    "material": "iron",
+    "colour": "#a18872",
+    "inlays": [],
+    "tris": 8
+   },
+   {
+    "n": 28,
+    "name": "pommel_rivet_b1",
+    "material": "iron",
+    "colour": "#a18872",
+    "inlays": [],
+    "tris": 8
+   }
+  ]
+ },
+ "iron_curved_sword": {
+  "id": "iron_curved_sword",
+  "name": "Iron Curved Sword",
+  "tris": 730,
+  "gpu_verts": 1100,
+  "open_edges": 0,
+  "slivers": 0,
+  "size": [
+   0.264,
+   0.054,
+   0.936
+  ],
+  "min": [
+   -0.156,
+   -0.027,
+   -0.117
+  ],
+  "max": [
+   0.108,
+   0.027,
+   0.819
+  ],
+  "anchors": {
+   "tip": [
+    -0.153,
+    0,
+    0.82
+   ]
+  },
+  "parts": [
+   {
+    "n": 0,
+    "name": "blade",
+    "material": "iron",
+    "colour": "#5d5853",
+    "inlays": [
+     "#9a8676"
+    ],
+    "tris": 74
+   },
+   {
+    "n": 1,
+    "name": "back_plate",
+    "material": "iron",
+    "colour": "#5d5853",
+    "inlays": [
+     "#9a8676"
+    ],
+    "tris": 68
+   },
+   {
+    "n": 2,
+    "name": "back_rivet_f0",
+    "material": "iron",
+    "colour": "#a18872",
+    "inlays": [],
+    "tris": 8
+   },
+   {
+    "n": 3,
+    "name": "back_rivet_f1",
+    "material": "iron",
+    "colour": "#a18872",
+    "inlays": [],
+    "tris": 8
+   },
+   {
+    "n": 4,
+    "name": "back_rivet_b0",
+    "material": "iron",
+    "colour": "#a18872",
+    "inlays": [],
+    "tris": 8
+   },
+   {
+    "n": 5,
+    "name": "back_rivet_b1",
+    "material": "iron",
+    "colour": "#a18872",
+    "inlays": [],
+    "tris": 8
+   },
+   {
+    "n": 6,
+    "name": "root",
+    "material": "iron",
+    "colour": "#5d5853",
+    "inlays": [
+     "#9a8676"
+    ],
+    "tris": 28
+   },
+   {
+    "n": 7,
+    "name": "plate",
+    "material": "iron",
+    "colour": "#5d5853",
+    "inlays": [
+     "#9a8676"
+    ],
+    "tris": 28
+   },
+   {
+    "n": 8,
+    "name": "plate_rivet_f0",
+    "material": "iron",
+    "colour": "#a18872",
+    "inlays": [],
+    "tris": 8
+   },
+   {
+    "n": 9,
+    "name": "plate_rivet_f1",
+    "material": "iron",
+    "colour": "#a18872",
+    "inlays": [],
+    "tris": 8
+   },
+   {
+    "n": 10,
+    "name": "plate_rivet_b0",
+    "material": "iron",
+    "colour": "#a18872",
+    "inlays": [],
+    "tris": 8
+   },
+   {
+    "n": 11,
+    "name": "plate_rivet_b1",
+    "material": "iron",
+    "colour": "#a18872",
+    "inlays": [],
+    "tris": 8
+   },
+   {
+    "n": 12,
+    "name": "guard_bar",
+    "material": "iron",
+    "colour": "#5d5853",
+    "inlays": [
+     "#9a8676"
+    ],
+    "tris": 28
+   },
+   {
+    "n": 13,
+    "name": "guard_end_l",
+    "material": "iron",
+    "colour": "#5d5853",
+    "inlays": [
+     "#9a8676"
+    ],
+    "tris": 28
+   },
+   {
+    "n": 14,
+    "name": "guard_end_r",
+    "material": "iron",
+    "colour": "#5d5853",
+    "inlays": [
+     "#9a8676"
+    ],
+    "tris": 28
+   },
+   {
+    "n": 15,
+    "name": "guard_block",
+    "material": "iron",
+    "colour": "#5d5853",
+    "inlays": [
+     "#9a8676"
+    ],
+    "tris": 28
+   },
+   {
+    "n": 16,
+    "name": "guard_rivet_f0",
+    "material": "iron",
+    "colour": "#a18872",
+    "inlays": [],
+    "tris": 8
+   },
+   {
+    "n": 17,
+    "name": "guard_rivet_f1",
+    "material": "iron",
+    "colour": "#a18872",
+    "inlays": [],
+    "tris": 8
+   },
+   {
+    "n": 18,
+    "name": "guard_rivet_b0",
+    "material": "iron",
+    "colour": "#a18872",
+    "inlays": [],
+    "tris": 8
+   },
+   {
+    "n": 19,
+    "name": "guard_rivet_b1",
+    "material": "iron",
+    "colour": "#a18872",
+    "inlays": [],
+    "tris": 8
+   },
+   {
+    "n": 20,
+    "name": "grip",
+    "material": "ash wood",
+    "colour": "#80502f",
+    "inlays": [],
+    "tris": 16
+   },
+   {
+    "n": 21,
+    "name": "strap_0",
+    "material": "brown leather",
+    "colour": "#7a4a33",
+    "inlays": [],
+    "tris": 68
+   },
+   {
+    "n": 22,
+    "name": "strap_1",
+    "material": "brown leather",
+    "colour": "#7a4a33",
+    "inlays": [],
+    "tris": 68
+   },
+   {
+    "n": 23,
+    "name": "strap_2",
+    "material": "brown leather",
+    "colour": "#7a4a33",
+    "inlays": [],
+    "tris": 68
+   },
+   {
+    "n": 24,
+    "name": "collar",
+    "material": "iron",
+    "colour": "#5d5853",
+    "inlays": [
+     "#9a8676"
+    ],
+    "tris": 28
+   },
+   {
+    "n": 25,
+    "name": "collar_rivet_f0",
+    "material": "iron",
+    "colour": "#a18872",
+    "inlays": [],
+    "tris": 8
+   },
+   {
+    "n": 26,
+    "name": "collar_rivet_b0",
+    "material": "iron",
+    "colour": "#a18872",
+    "inlays": [],
+    "tris": 8
+   },
+   {
+    "n": 27,
+    "name": "pommel",
+    "material": "iron",
+    "colour": "#5d5853",
+    "inlays": [
+     "#9a8676"
+    ],
+    "tris": 28
+   },
+   {
+    "n": 28,
+    "name": "pommel_rivet_f0",
+    "material": "iron",
+    "colour": "#a18872",
+    "inlays": [],
+    "tris": 8
+   },
+   {
+    "n": 29,
+    "name": "pommel_rivet_f1",
+    "material": "iron",
+    "colour": "#a18872",
+    "inlays": [],
+    "tris": 8
+   },
+   {
+    "n": 30,
+    "name": "pommel_rivet_b0",
+    "material": "iron",
+    "colour": "#a18872",
+    "inlays": [],
+    "tris": 8
+   },
+   {
+    "n": 31,
+    "name": "pommel_rivet_b1",
+    "material": "iron",
+    "colour": "#a18872",
+    "inlays": [],
+    "tris": 8
+   }
+  ]
+ },
+ "iron_greatsword": {
+  "id": "iron_greatsword",
+  "name": "Iron Greatsword",
+  "tris": 866,
+  "gpu_verts": 1338,
+  "open_edges": 0,
+  "slivers": 0,
+  "size": [
+   0.4,
+   0.066,
+   1.57
+  ],
+  "min": [
+   -0.2,
+   -0.033,
+   -0.29
+  ],
+  "max": [
+   0.2,
+   0.033,
+   1.28
+  ],
+  "anchors": {
+   "grip_L": [
+    0,
+    0,
+    -0.18
+   ],
+   "tip": [
+    0,
+    0,
+    1.28
+   ]
+  },
+  "parts": [
+   {
+    "n": 0,
+    "name": "blade",
+    "material": "iron",
+    "colour": "#5d5853",
+    "inlays": [
+     "#9a8676"
+    ],
+    "tris": 26
+   },
+   {
+    "n": 1,
+    "name": "shoulder",
+    "material": "iron",
+    "colour": "#5d5853",
+    "inlays": [
+     "#9a8676"
+    ],
+    "tris": 108
+   },
+   {
+    "n": 2,
+    "name": "cross",
+    "material": "iron",
+    "colour": "#5d5853",
+    "inlays": [
+     "#9a8676"
+    ],
+    "tris": 28
+   },
+   {
+    "n": 3,
+    "name": "cross_rivet_f0",
+    "material": "iron",
+    "colour": "#a18872",
+    "inlays": [],
+    "tris": 8
+   },
+   {
+    "n": 4,
+    "name": "cross_rivet_f1",
+    "material": "iron",
+    "colour": "#a18872",
+    "inlays": [],
+    "tris": 8
+   },
+   {
+    "n": 5,
+    "name": "cross_rivet_b0",
+    "material": "iron",
+    "colour": "#a18872",
+    "inlays": [],
+    "tris": 8
+   },
+   {
+    "n": 6,
+    "name": "cross_rivet_b1",
+    "material": "iron",
+    "colour": "#a18872",
+    "inlays": [],
+    "tris": 8
+   },
+   {
+    "n": 7,
+    "name": "plate",
+    "material": "iron",
+    "colour": "#5d5853",
+    "inlays": [
+     "#9a8676"
+    ],
+    "tris": 28
+   },
+   {
+    "n": 8,
+    "name": "plate_rivet_f0",
+    "material": "iron",
+    "colour": "#a18872",
+    "inlays": [],
+    "tris": 8
+   },
+   {
+    "n": 9,
+    "name": "plate_rivet_f1",
+    "material": "iron",
+    "colour": "#a18872",
+    "inlays": [],
+    "tris": 8
+   },
+   {
+    "n": 10,
+    "name": "plate_rivet_f2",
+    "material": "iron",
+    "colour": "#a18872",
+    "inlays": [],
+    "tris": 8
+   },
+   {
+    "n": 11,
+    "name": "plate_rivet_b0",
+    "material": "iron",
+    "colour": "#a18872",
+    "inlays": [],
+    "tris": 8
+   },
+   {
+    "n": 12,
+    "name": "plate_rivet_b1",
+    "material": "iron",
+    "colour": "#a18872",
+    "inlays": [],
+    "tris": 8
+   },
+   {
+    "n": 13,
+    "name": "plate_rivet_b2",
+    "material": "iron",
+    "colour": "#a18872",
+    "inlays": [],
+    "tris": 8
+   },
+   {
+    "n": 14,
+    "name": "guard_bar",
+    "material": "iron",
+    "colour": "#5d5853",
+    "inlays": [
+     "#9a8676"
+    ],
+    "tris": 28
+   },
+   {
+    "n": 15,
+    "name": "guard_end_l",
+    "material": "iron",
+    "colour": "#5d5853",
+    "inlays": [
+     "#9a8676"
+    ],
+    "tris": 28
+   },
+   {
+    "n": 16,
+    "name": "guard_end_r",
+    "material": "iron",
+    "colour": "#5d5853",
+    "inlays": [
+     "#9a8676"
+    ],
+    "tris": 28
+   },
+   {
+    "n": 17,
+    "name": "guard_block",
+    "material": "iron",
+    "colour": "#5d5853",
+    "inlays": [
+     "#9a8676"
+    ],
+    "tris": 28
+   },
+   {
+    "n": 18,
+    "name": "guard_rivet_f0",
+    "material": "iron",
+    "colour": "#a18872",
+    "inlays": [],
+    "tris": 8
+   },
+   {
+    "n": 19,
+    "name": "guard_rivet_f1",
+    "material": "iron",
+    "colour": "#a18872",
+    "inlays": [],
+    "tris": 8
+   },
+   {
+    "n": 20,
+    "name": "guard_rivet_b0",
+    "material": "iron",
+    "colour": "#a18872",
+    "inlays": [],
+    "tris": 8
+   },
+   {
+    "n": 21,
+    "name": "guard_rivet_b1",
+    "material": "iron",
+    "colour": "#a18872",
+    "inlays": [],
+    "tris": 8
+   },
+   {
+    "n": 22,
+    "name": "grip",
+    "material": "ash wood",
+    "colour": "#80502f",
+    "inlays": [],
+    "tris": 16
+   },
+   {
+    "n": 23,
+    "name": "strap_0",
+    "material": "brown leather",
+    "colour": "#7a4a33",
+    "inlays": [],
+    "tris": 68
+   },
+   {
+    "n": 24,
+    "name": "strap_1",
+    "material": "brown leather",
+    "colour": "#7a4a33",
+    "inlays": [],
+    "tris": 68
+   },
+   {
+    "n": 25,
+    "name": "strap_2",
+    "material": "brown leather",
+    "colour": "#7a4a33",
+    "inlays": [],
+    "tris": 68
+   },
+   {
+    "n": 26,
+    "name": "strap_3",
+    "material": "brown leather",
+    "colour": "#7a4a33",
+    "inlays": [],
+    "tris": 68
+   },
+   {
+    "n": 27,
+    "name": "collar",
+    "material": "iron",
+    "colour": "#5d5853",
+    "inlays": [
+     "#9a8676"
+    ],
+    "tris": 28
+   },
+   {
+    "n": 28,
+    "name": "collar_rivet_f0",
+    "material": "iron",
+    "colour": "#a18872",
+    "inlays": [],
+    "tris": 8
+   },
+   {
+    "n": 29,
+    "name": "collar_rivet_b0",
+    "material": "iron",
+    "colour": "#a18872",
+    "inlays": [],
+    "tris": 8
+   },
+   {
+    "n": 30,
+    "name": "ring",
+    "material": "iron",
+    "colour": "#5d5853",
+    "inlays": [
+     "#9a8676"
+    ],
+    "tris": 28
+   },
+   {
+    "n": 31,
+    "name": "ring_rivet_f0",
+    "material": "iron",
+    "colour": "#a18872",
+    "inlays": [],
+    "tris": 8
+   },
+   {
+    "n": 32,
+    "name": "ring_rivet_f1",
+    "material": "iron",
+    "colour": "#a18872",
+    "inlays": [],
+    "tris": 8
+   },
+   {
+    "n": 33,
+    "name": "ring_rivet_b0",
+    "material": "iron",
+    "colour": "#a18872",
+    "inlays": [],
+    "tris": 8
+   },
+   {
+    "n": 34,
+    "name": "ring_rivet_b1",
+    "material": "iron",
+    "colour": "#a18872",
+    "inlays": [],
+    "tris": 8
+   },
+   {
+    "n": 35,
+    "name": "pommel",
+    "material": "iron",
+    "colour": "#5d5853",
+    "inlays": [
+     "#9a8676"
+    ],
+    "tris": 28
+   },
+   {
+    "n": 36,
+    "name": "pommel_rivet_f0",
+    "material": "iron",
+    "colour": "#a18872",
+    "inlays": [],
+    "tris": 8
+   },
+   {
+    "n": 37,
+    "name": "pommel_rivet_f1",
+    "material": "iron",
+    "colour": "#a18872",
+    "inlays": [],
+    "tris": 8
+   },
+   {
+    "n": 38,
+    "name": "pommel_rivet_b0",
+    "material": "iron",
+    "colour": "#a18872",
+    "inlays": [],
+    "tris": 8
+   },
+   {
+    "n": 39,
+    "name": "pommel_rivet_b1",
+    "material": "iron",
+    "colour": "#a18872",
+    "inlays": [],
+    "tris": 8
+   }
+  ]
+ },
+ "iron_mace": {
+  "id": "iron_mace",
+  "name": "Iron Mace",
+  "tris": 712,
+  "gpu_verts": 1142,
+  "open_edges": 0,
+  "slivers": 0,
+  "size": [
+   0.204,
+   0.22,
+   0.87
+  ],
+  "min": [
+   -0.102,
+   -0.11,
+   -0.19
+  ],
+  "max": [
+   0.102,
+   0.11,
+   0.68
+  ],
+  "anchors": {
+   "tip": [
+    0,
+    0,
+    0.68
+   ]
+  },
+  "parts": [
+   {
+    "n": 0,
+    "name": "haft",
+    "material": "ash wood",
+    "colour": "#80502f",
+    "inlays": [],
+    "tris": 16
+   },
+   {
+    "n": 1,
+    "name": "foot",
+    "material": "iron",
+    "colour": "#5d5853",
+    "inlays": [
+     "#9a8676"
+    ],
+    "tris": 28
+   },
+   {
+    "n": 2,
+    "name": "foot_rivet_f0",
+    "material": "iron",
+    "colour": "#a18872",
+    "inlays": [],
+    "tris": 8
+   },
+   {
+    "n": 3,
+    "name": "foot_rivet_f1",
+    "material": "iron",
+    "colour": "#a18872",
+    "inlays": [],
+    "tris": 8
+   },
+   {
+    "n": 4,
+    "name": "foot_rivet_b0",
+    "material": "iron",
+    "colour": "#a18872",
+    "inlays": [],
+    "tris": 8
+   },
+   {
+    "n": 5,
+    "name": "foot_rivet_b1",
+    "material": "iron",
+    "colour": "#a18872",
+    "inlays": [],
+    "tris": 8
+   },
+   {
+    "n": 6,
+    "name": "leather",
+    "material": "brown leather",
+    "colour": "#5b3423",
+    "inlays": [],
+    "tris": 16
+   },
+   {
+    "n": 7,
+    "name": "strap_0",
+    "material": "brown leather",
+    "colour": "#7a4a33",
+    "inlays": [],
+    "tris": 68
+   },
+   {
+    "n": 8,
+    "name": "strap_1",
+    "material": "brown leather",
+    "colour": "#7a4a33",
+    "inlays": [],
+    "tris": 68
+   },
+   {
+    "n": 9,
+    "name": "strap_2",
+    "material": "brown leather",
+    "colour": "#7a4a33",
+    "inlays": [],
+    "tris": 68
+   },
+   {
+    "n": 10,
+    "name": "collar_0",
+    "material": "iron",
+    "colour": "#5d5853",
+    "inlays": [
+     "#9a8676"
+    ],
+    "tris": 28
+   },
+   {
+    "n": 11,
+    "name": "collar_0_rivet_f0",
+    "material": "iron",
+    "colour": "#a18872",
+    "inlays": [],
+    "tris": 8
+   },
+   {
+    "n": 12,
+    "name": "collar_0_rivet_b0",
+    "material": "iron",
+    "colour": "#a18872",
+    "inlays": [],
+    "tris": 8
+   },
+   {
+    "n": 13,
+    "name": "collar_1",
+    "material": "iron",
+    "colour": "#5d5853",
+    "inlays": [
+     "#9a8676"
+    ],
+    "tris": 28
+   },
+   {
+    "n": 14,
+    "name": "collar_1_rivet_f0",
+    "material": "iron",
+    "colour": "#a18872",
+    "inlays": [],
+    "tris": 8
+   },
+   {
+    "n": 15,
+    "name": "collar_1_rivet_b0",
+    "material": "iron",
+    "colour": "#a18872",
+    "inlays": [],
+    "tris": 8
+   },
+   {
+    "n": 16,
+    "name": "collar_2",
+    "material": "iron",
+    "colour": "#5d5853",
+    "inlays": [
+     "#9a8676"
+    ],
+    "tris": 28
+   },
+   {
+    "n": 17,
+    "name": "collar_2_rivet_f0",
+    "material": "iron",
+    "colour": "#a18872",
+    "inlays": [],
+    "tris": 8
+   },
+   {
+    "n": 18,
+    "name": "collar_2_rivet_b0",
+    "material": "iron",
+    "colour": "#a18872",
+    "inlays": [],
+    "tris": 8
+   },
+   {
+    "n": 19,
+    "name": "core",
+    "material": "iron",
+    "colour": "#5d5853",
+    "inlays": [
+     "#9a8676"
+    ],
+    "tris": 28
+   },
+   {
+    "n": 20,
+    "name": "block_0",
+    "material": "iron",
+    "colour": "#5d5853",
+    "inlays": [
+     "#9a8676"
+    ],
+    "tris": 28
+   },
+   {
+    "n": 21,
+    "name": "block_1",
+    "material": "iron",
+    "colour": "#5d5853",
+    "inlays": [
+     "#9a8676"
+    ],
+    "tris": 28
+   },
+   {
+    "n": 22,
+    "name": "block_2",
+    "material": "iron",
+    "colour": "#5d5853",
+    "inlays": [
+     "#9a8676"
+    ],
+    "tris": 28
+   },
+   {
+    "n": 23,
+    "name": "block_3",
+    "material": "iron",
+    "colour": "#5d5853",
+    "inlays": [
+     "#9a8676"
+    ],
+    "tris": 28
+   },
+   {
+    "n": 24,
+    "name": "block_4",
+    "material": "iron",
+    "colour": "#5d5853",
+    "inlays": [
+     "#9a8676"
+    ],
+    "tris": 28
+   },
+   {
+    "n": 25,
+    "name": "block_5",
+    "material": "iron",
+    "colour": "#5d5853",
+    "inlays": [
+     "#9a8676"
+    ],
+    "tris": 28
+   },
+   {
+    "n": 26,
+    "name": "face_rivet_f0",
+    "material": "iron",
+    "colour": "#a18872",
+    "inlays": [],
+    "tris": 8
+   },
+   {
+    "n": 27,
+    "name": "face_rivet_f1",
+    "material": "iron",
+    "colour": "#a18872",
+    "inlays": [],
+    "tris": 8
+   },
+   {
+    "n": 28,
+    "name": "back_rivet_b0",
+    "material": "iron",
+    "colour": "#a18872",
+    "inlays": [],
+    "tris": 8
+   },
+   {
+    "n": 29,
+    "name": "back_rivet_b1",
+    "material": "iron",
+    "colour": "#a18872",
+    "inlays": [],
+    "tris": 8
+   },
+   {
+    "n": 30,
+    "name": "crown",
+    "material": "iron",
+    "colour": "#5d5853",
+    "inlays": [
+     "#9a8676"
+    ],
+    "tris": 28
+   },
+   {
+    "n": 31,
+    "name": "cap",
+    "material": "iron",
+    "colour": "#5d5853",
+    "inlays": [
+     "#9a8676"
+    ],
+    "tris": 28
+   }
+  ]
+ },
+ "iron_warhammer": {
+  "id": "iron_warhammer",
+  "name": "Iron Warhammer",
+  "tris": 808,
+  "gpu_verts": 1222,
+  "open_edges": 0,
+  "slivers": 0,
+  "size": [
+   0.388,
+   0.16,
+   1.03
+  ],
+  "min": [
+   -0.226,
+   -0.08,
+   -0.27
+  ],
+  "max": [
+   0.162,
+   0.08,
+   0.76
+  ],
+  "anchors": {
+   "grip_L": [
+    0,
+    0,
+    0.18
+   ],
+   "tip": [
+    0,
+    0,
+    0.76
+   ]
+  },
+  "parts": [
+   {
+    "n": 0,
+    "name": "haft",
+    "material": "ash wood",
+    "colour": "#80502f",
+    "inlays": [],
+    "tris": 16
+   },
+   {
+    "n": 1,
+    "name": "foot",
+    "material": "iron",
+    "colour": "#5d5853",
+    "inlays": [
+     "#9a8676"
+    ],
+    "tris": 28
+   },
+   {
+    "n": 2,
+    "name": "foot_rivet_f0",
+    "material": "iron",
+    "colour": "#a18872",
+    "inlays": [],
+    "tris": 8
+   },
+   {
+    "n": 3,
+    "name": "foot_rivet_f1",
+    "material": "iron",
+    "colour": "#a18872",
+    "inlays": [],
+    "tris": 8
+   },
+   {
+    "n": 4,
+    "name": "foot_rivet_b0",
+    "material": "iron",
+    "colour": "#a18872",
+    "inlays": [],
+    "tris": 8
+   },
+   {
+    "n": 5,
+    "name": "foot_rivet_b1",
+    "material": "iron",
+    "colour": "#a18872",
+    "inlays": [],
+    "tris": 8
+   },
+   {
+    "n": 6,
+    "name": "leather",
+    "material": "brown leather",
+    "colour": "#5b3423",
+    "inlays": [],
+    "tris": 16
+   },
+   {
+    "n": 7,
+    "name": "strap_0",
+    "material": "brown leather",
+    "colour": "#7a4a33",
+    "inlays": [],
+    "tris": 68
+   },
+   {
+    "n": 8,
+    "name": "strap_1",
+    "material": "brown leather",
+    "colour": "#7a4a33",
+    "inlays": [],
+    "tris": 68
+   },
+   {
+    "n": 9,
+    "name": "strap_2",
+    "material": "brown leather",
+    "colour": "#7a4a33",
+    "inlays": [],
+    "tris": 68
+   },
+   {
+    "n": 10,
+    "name": "strap_3",
+    "material": "brown leather",
+    "colour": "#7a4a33",
+    "inlays": [],
+    "tris": 68
+   },
+   {
+    "n": 11,
+    "name": "collar_0",
+    "material": "iron",
+    "colour": "#5d5853",
+    "inlays": [
+     "#9a8676"
+    ],
+    "tris": 28
+   },
+   {
+    "n": 12,
+    "name": "collar_0_rivet_f0",
+    "material": "iron",
+    "colour": "#a18872",
+    "inlays": [],
+    "tris": 8
+   },
+   {
+    "n": 13,
+    "name": "collar_0_rivet_b0",
+    "material": "iron",
+    "colour": "#a18872",
+    "inlays": [],
+    "tris": 8
+   },
+   {
+    "n": 14,
+    "name": "collar_1",
+    "material": "iron",
+    "colour": "#5d5853",
+    "inlays": [
+     "#9a8676"
+    ],
+    "tris": 28
+   },
+   {
+    "n": 15,
+    "name": "collar_1_rivet_f0",
+    "material": "iron",
+    "colour": "#a18872",
+    "inlays": [],
+    "tris": 8
+   },
+   {
+    "n": 16,
+    "name": "collar_1_rivet_b0",
+    "material": "iron",
+    "colour": "#a18872",
+    "inlays": [],
+    "tris": 8
+   },
+   {
+    "n": 17,
+    "name": "collar_2",
+    "material": "iron",
+    "colour": "#5d5853",
+    "inlays": [
+     "#9a8676"
+    ],
+    "tris": 28
+   },
+   {
+    "n": 18,
+    "name": "collar_2_rivet_f0",
+    "material": "iron",
+    "colour": "#a18872",
+    "inlays": [],
+    "tris": 8
+   },
+   {
+    "n": 19,
+    "name": "collar_2_rivet_b0",
+    "material": "iron",
+    "colour": "#a18872",
+    "inlays": [],
+    "tris": 8
+   },
+   {
+    "n": 20,
+    "name": "face",
+    "material": "iron",
+    "colour": "#5d5853",
+    "inlays": [
+     "#46423f",
+     "#9a8676"
+    ],
+    "tris": 60
+   },
+   {
+    "n": 21,
+    "name": "face_rivet_f0",
+    "material": "iron",
+    "colour": "#a18872",
+    "inlays": [],
+    "tris": 8
+   },
+   {
+    "n": 22,
+    "name": "face_rivet_f1",
+    "material": "iron",
+    "colour": "#a18872",
+    "inlays": [],
+    "tris": 8
+   },
+   {
+    "n": 23,
+    "name": "face_rivet_f2",
+    "material": "iron",
+    "colour": "#a18872",
+    "inlays": [],
+    "tris": 8
+   },
+   {
+    "n": 24,
+    "name": "face_rivet_f3",
+    "material": "iron",
+    "colour": "#a18872",
+    "inlays": [],
+    "tris": 8
+   },
+   {
+    "n": 25,
+    "name": "face_rivet_b0",
+    "material": "iron",
+    "colour": "#a18872",
+    "inlays": [],
+    "tris": 8
+   },
+   {
+    "n": 26,
+    "name": "face_rivet_b1",
+    "material": "iron",
+    "colour": "#a18872",
+    "inlays": [],
+    "tris": 8
+   },
+   {
+    "n": 27,
+    "name": "face_rivet_b2",
+    "material": "iron",
+    "colour": "#a18872",
+    "inlays": [],
+    "tris": 8
+   },
+   {
+    "n": 28,
+    "name": "face_rivet_b3",
+    "material": "iron",
+    "colour": "#a18872",
+    "inlays": [],
+    "tris": 8
+   },
+   {
+    "n": 29,
+    "name": "eye",
+    "material": "iron",
+    "colour": "#5d5853",
+    "inlays": [
+     "#9a8676"
+    ],
+    "tris": 28
+   },
+   {
+    "n": 30,
+    "name": "plate",
+    "material": "iron",
+    "colour": "#5d5853",
+    "inlays": [
+     "#9a8676"
+    ],
+    "tris": 28
+   },
+   {
+    "n": 31,
+    "name": "plate_rivet_f0",
+    "material": "iron",
+    "colour": "#a18872",
+    "inlays": [],
+    "tris": 8
+   },
+   {
+    "n": 32,
+    "name": "plate_rivet_f1",
+    "material": "iron",
+    "colour": "#a18872",
+    "inlays": [],
+    "tris": 8
+   },
+   {
+    "n": 33,
+    "name": "plate_rivet_b0",
+    "material": "iron",
+    "colour": "#a18872",
+    "inlays": [],
+    "tris": 8
+   },
+   {
+    "n": 34,
+    "name": "plate_rivet_b1",
+    "material": "iron",
+    "colour": "#a18872",
+    "inlays": [],
+    "tris": 8
+   },
+   {
+    "n": 35,
+    "name": "neck",
+    "material": "iron",
+    "colour": "#46423f",
+    "inlays": [],
+    "tris": 12
+   },
+   {
+    "n": 36,
+    "name": "counterweight",
+    "material": "iron",
+    "colour": "#5d5853",
+    "inlays": [
+     "#9a8676"
+    ],
+    "tris": 28
+   },
+   {
+    "n": 37,
+    "name": "weight_rivet_f0",
+    "material": "iron",
+    "colour": "#a18872",
+    "inlays": [],
+    "tris": 8
+   },
+   {
+    "n": 38,
+    "name": "weight_rivet_f1",
+    "material": "iron",
+    "colour": "#a18872",
+    "inlays": [],
+    "tris": 8
+   },
+   {
+    "n": 39,
+    "name": "weight_rivet_b0",
+    "material": "iron",
+    "colour": "#a18872",
+    "inlays": [],
+    "tris": 8
+   },
+   {
+    "n": 40,
+    "name": "weight_rivet_b1",
+    "material": "iron",
+    "colour": "#a18872",
+    "inlays": [],
+    "tris": 8
+   },
+   {
+    "n": 41,
+    "name": "cap",
+    "material": "iron",
+    "colour": "#5d5853",
+    "inlays": [
+     "#9a8676"
+    ],
+    "tris": 28
+   }
+  ]
+ },
+ "iron_battleaxe": {
+  "id": "iron_battleaxe",
+  "name": "Iron Battleaxe",
+  "tris": 794,
+  "gpu_verts": 1214,
+  "open_edges": 0,
+  "slivers": 0,
+  "size": [
+   0.403,
+   0.095,
+   1.041
+  ],
+  "min": [
+   -0.269,
+   -0.047,
+   -0.27
+  ],
+  "max": [
+   0.134,
+   0.047,
+   0.771
+  ],
+  "anchors": {
+   "grip_L": [
+    0,
+    0,
+    0.18
+   ],
+   "tip": [
+    0,
+    0,
+    0.771
+   ]
+  },
+  "parts": [
+   {
+    "n": 0,
+    "name": "haft",
+    "material": "ash wood",
+    "colour": "#80502f",
+    "inlays": [],
+    "tris": 16
+   },
+   {
+    "n": 1,
+    "name": "foot",
+    "material": "iron",
+    "colour": "#5d5853",
+    "inlays": [
+     "#9a8676"
+    ],
+    "tris": 28
+   },
+   {
+    "n": 2,
+    "name": "foot_rivet_f0",
+    "material": "iron",
+    "colour": "#a18872",
+    "inlays": [],
+    "tris": 8
+   },
+   {
+    "n": 3,
+    "name": "foot_rivet_f1",
+    "material": "iron",
+    "colour": "#a18872",
+    "inlays": [],
+    "tris": 8
+   },
+   {
+    "n": 4,
+    "name": "foot_rivet_b0",
+    "material": "iron",
+    "colour": "#a18872",
+    "inlays": [],
+    "tris": 8
+   },
+   {
+    "n": 5,
+    "name": "foot_rivet_b1",
+    "material": "iron",
+    "colour": "#a18872",
+    "inlays": [],
+    "tris": 8
+   },
+   {
+    "n": 6,
+    "name": "leather",
+    "material": "brown leather",
+    "colour": "#5b3423",
+    "inlays": [],
+    "tris": 16
+   },
+   {
+    "n": 7,
+    "name": "strap_0",
+    "material": "brown leather",
+    "colour": "#7a4a33",
+    "inlays": [],
+    "tris": 68
+   },
+   {
+    "n": 8,
+    "name": "strap_1",
+    "material": "brown leather",
+    "colour": "#7a4a33",
+    "inlays": [],
+    "tris": 68
+   },
+   {
+    "n": 9,
+    "name": "strap_2",
+    "material": "brown leather",
+    "colour": "#7a4a33",
+    "inlays": [],
+    "tris": 68
+   },
+   {
+    "n": 10,
+    "name": "strap_3",
+    "material": "brown leather",
+    "colour": "#7a4a33",
+    "inlays": [],
+    "tris": 68
+   },
+   {
+    "n": 11,
+    "name": "collar_0",
+    "material": "iron",
+    "colour": "#5d5853",
+    "inlays": [
+     "#9a8676"
+    ],
+    "tris": 28
+   },
+   {
+    "n": 12,
+    "name": "collar_0_rivet_f0",
+    "material": "iron",
+    "colour": "#a18872",
+    "inlays": [],
+    "tris": 8
+   },
+   {
+    "n": 13,
+    "name": "collar_0_rivet_b0",
+    "material": "iron",
+    "colour": "#a18872",
+    "inlays": [],
+    "tris": 8
+   },
+   {
+    "n": 14,
+    "name": "collar_1",
+    "material": "iron",
+    "colour": "#5d5853",
+    "inlays": [
+     "#9a8676"
+    ],
+    "tris": 28
+   },
+   {
+    "n": 15,
+    "name": "collar_1_rivet_f0",
+    "material": "iron",
+    "colour": "#a18872",
+    "inlays": [],
+    "tris": 8
+   },
+   {
+    "n": 16,
+    "name": "collar_1_rivet_b0",
+    "material": "iron",
+    "colour": "#a18872",
+    "inlays": [],
+    "tris": 8
+   },
+   {
+    "n": 17,
+    "name": "collar_2",
+    "material": "iron",
+    "colour": "#5d5853",
+    "inlays": [
+     "#9a8676"
+    ],
+    "tris": 28
+   },
+   {
+    "n": 18,
+    "name": "collar_2_rivet_f0",
+    "material": "iron",
+    "colour": "#a18872",
+    "inlays": [],
+    "tris": 8
+   },
+   {
+    "n": 19,
+    "name": "collar_2_rivet_b0",
+    "material": "iron",
+    "colour": "#a18872",
+    "inlays": [],
+    "tris": 8
+   },
+   {
+    "n": 20,
+    "name": "blade",
+    "material": "iron",
+    "colour": "#5d5853",
+    "inlays": [
+     "#9a8676"
+    ],
+    "tris": 34
+   },
+   {
+    "n": 21,
+    "name": "plate",
+    "material": "iron",
+    "colour": "#5d5853",
+    "inlays": [
+     "#9a8676"
+    ],
+    "tris": 28
+   },
+   {
+    "n": 22,
+    "name": "plate_rivet_f0",
+    "material": "iron",
+    "colour": "#a18872",
+    "inlays": [],
+    "tris": 8
+   },
+   {
+    "n": 23,
+    "name": "plate_rivet_f1",
+    "material": "iron",
+    "colour": "#a18872",
+    "inlays": [],
+    "tris": 8
+   },
+   {
+    "n": 24,
+    "name": "plate_rivet_b0",
+    "material": "iron",
+    "colour": "#a18872",
+    "inlays": [],
+    "tris": 8
+   },
+   {
+    "n": 25,
+    "name": "plate_rivet_b1",
+    "material": "iron",
+    "colour": "#a18872",
+    "inlays": [],
+    "tris": 8
+   },
+   {
+    "n": 26,
+    "name": "eye",
+    "material": "iron",
+    "colour": "#5d5853",
+    "inlays": [
+     "#9a8676"
+    ],
+    "tris": 28
+   },
+   {
+    "n": 27,
+    "name": "clamp",
+    "material": "iron",
+    "colour": "#5d5853",
+    "inlays": [
+     "#9a8676"
+    ],
+    "tris": 28
+   },
+   {
+    "n": 28,
+    "name": "clamp_rivet_f0",
+    "material": "iron",
+    "colour": "#a18872",
+    "inlays": [],
+    "tris": 8
+   },
+   {
+    "n": 29,
+    "name": "clamp_rivet_f1",
+    "material": "iron",
+    "colour": "#a18872",
+    "inlays": [],
+    "tris": 8
+   },
+   {
+    "n": 30,
+    "name": "clamp_rivet_b0",
+    "material": "iron",
+    "colour": "#a18872",
+    "inlays": [],
+    "tris": 8
+   },
+   {
+    "n": 31,
+    "name": "clamp_rivet_b1",
+    "material": "iron",
+    "colour": "#a18872",
+    "inlays": [],
+    "tris": 8
+   },
+   {
+    "n": 32,
+    "name": "neck",
+    "material": "iron",
+    "colour": "#46423f",
+    "inlays": [
+     "#9a8676"
+    ],
+    "tris": 28
+   },
+   {
+    "n": 33,
+    "name": "counterweight",
+    "material": "iron",
+    "colour": "#5d5853",
+    "inlays": [
+     "#9a8676"
+    ],
+    "tris": 28
+   },
+   {
+    "n": 34,
+    "name": "weight_rivet_f0",
+    "material": "iron",
+    "colour": "#a18872",
+    "inlays": [],
+    "tris": 8
+   },
+   {
+    "n": 35,
+    "name": "weight_rivet_f1",
+    "material": "iron",
+    "colour": "#a18872",
+    "inlays": [],
+    "tris": 8
+   },
+   {
+    "n": 36,
+    "name": "weight_rivet_b0",
+    "material": "iron",
+    "colour": "#a18872",
+    "inlays": [],
+    "tris": 8
+   },
+   {
+    "n": 37,
+    "name": "weight_rivet_b1",
+    "material": "iron",
+    "colour": "#a18872",
+    "inlays": [],
+    "tris": 8
+   },
+   {
+    "n": 38,
+    "name": "cap",
+    "material": "iron",
+    "colour": "#5d5853",
+    "inlays": [
+     "#9a8676"
+    ],
+    "tris": 28
+   }
+  ]
+ },
+ "iron_spear": {
+  "id": "iron_spear",
+  "name": "Iron Spear",
+  "tris": 498,
+  "gpu_verts": 740,
+  "open_edges": 0,
+  "slivers": 0,
+  "size": [
+   0.14,
+   0.058,
+   2.059
+  ],
+  "min": [
+   -0.07,
+   -0.029,
+   -0.88
+  ],
+  "max": [
+   0.07,
+   0.029,
+   1.179
+  ],
+  "anchors": {
+   "tip": [
+    0,
+    0,
+    1.179
+   ]
+  },
+  "parts": [
+   {
+    "n": 0,
+    "name": "haft",
+    "material": "ash wood",
+    "colour": "#80502f",
+    "inlays": [],
+    "tris": 16
+   },
+   {
+    "n": 1,
+    "name": "foot",
+    "material": "iron",
+    "colour": "#5d5853",
+    "inlays": [
+     "#9a8676"
+    ],
+    "tris": 28
+   },
+   {
+    "n": 2,
+    "name": "foot_rivet_f0",
+    "material": "iron",
+    "colour": "#a18872",
+    "inlays": [],
+    "tris": 8
+   },
+   {
+    "n": 3,
+    "name": "foot_rivet_f1",
+    "material": "iron",
+    "colour": "#a18872",
+    "inlays": [],
+    "tris": 8
+   },
+   {
+    "n": 4,
+    "name": "foot_rivet_b0",
+    "material": "iron",
+    "colour": "#a18872",
+    "inlays": [],
+    "tris": 8
+   },
+   {
+    "n": 5,
+    "name": "foot_rivet_b1",
+    "material": "iron",
+    "colour": "#a18872",
+    "inlays": [],
+    "tris": 8
+   },
+   {
+    "n": 6,
+    "name": "leather",
+    "material": "brown leather",
+    "colour": "#5b3423",
+    "inlays": [],
+    "tris": 16
+   },
+   {
+    "n": 7,
+    "name": "strap_0",
+    "material": "brown leather",
+    "colour": "#7a4a33",
+    "inlays": [],
+    "tris": 68
+   },
+   {
+    "n": 8,
+    "name": "strap_1",
+    "material": "brown leather",
+    "colour": "#7a4a33",
+    "inlays": [],
+    "tris": 68
+   },
+   {
+    "n": 9,
+    "name": "strap_2",
+    "material": "brown leather",
+    "colour": "#7a4a33",
+    "inlays": [],
+    "tris": 68
+   },
+   {
+    "n": 10,
+    "name": "collar_0",
+    "material": "iron",
+    "colour": "#5d5853",
+    "inlays": [
+     "#9a8676"
+    ],
+    "tris": 28
+   },
+   {
+    "n": 11,
+    "name": "collar_0_rivet_f0",
+    "material": "iron",
+    "colour": "#a18872",
+    "inlays": [],
+    "tris": 8
+   },
+   {
+    "n": 12,
+    "name": "collar_0_rivet_b0",
+    "material": "iron",
+    "colour": "#a18872",
+    "inlays": [],
+    "tris": 8
+   },
+   {
+    "n": 13,
+    "name": "collar_1",
+    "material": "iron",
+    "colour": "#5d5853",
+    "inlays": [
+     "#9a8676"
+    ],
+    "tris": 28
+   },
+   {
+    "n": 14,
+    "name": "collar_1_rivet_f0",
+    "material": "iron",
+    "colour": "#a18872",
+    "inlays": [],
+    "tris": 8
+   },
+   {
+    "n": 15,
+    "name": "collar_1_rivet_b0",
+    "material": "iron",
+    "colour": "#a18872",
+    "inlays": [],
+    "tris": 8
+   },
+   {
+    "n": 16,
+    "name": "collar_2",
+    "material": "iron",
+    "colour": "#5d5853",
+    "inlays": [
+     "#9a8676"
+    ],
+    "tris": 28
+   },
+   {
+    "n": 17,
+    "name": "collar_2_rivet_f0",
+    "material": "iron",
+    "colour": "#a18872",
+    "inlays": [],
+    "tris": 8
+   },
+   {
+    "n": 18,
+    "name": "collar_2_rivet_b0",
+    "material": "iron",
+    "colour": "#a18872",
+    "inlays": [],
+    "tris": 8
+   },
+   {
+    "n": 19,
+    "name": "head",
+    "material": "iron",
+    "colour": "#5d5853",
+    "inlays": [
+     "#6c665f"
+    ],
+    "tris": 26
+   },
+   {
+    "n": 20,
+    "name": "socket",
+    "material": "iron",
+    "colour": "#5d5853",
+    "inlays": [
+     "#9a8676"
+    ],
+    "tris": 28
+   },
+   {
+    "n": 21,
+    "name": "socket_rivet_f0",
+    "material": "iron",
+    "colour": "#a18872",
+    "inlays": [],
+    "tris": 8
+   },
+   {
+    "n": 22,
+    "name": "socket_rivet_b0",
+    "material": "iron",
+    "colour": "#a18872",
+    "inlays": [],
+    "tris": 8
+   }
+  ]
+ },
+ "iron_polearm": {
+  "id": "iron_polearm",
+  "name": "Iron Polearm",
+  "tris": 664,
+  "gpu_verts": 1024,
+  "open_edges": 0,
+  "slivers": 0,
+  "size": [
+   0.377,
+   0.071,
+   2.093
+  ],
+  "min": [
+   -0.271,
+   -0.035,
+   -0.88
+  ],
+  "max": [
+   0.107,
+   0.035,
+   1.213
+  ],
+  "anchors": {
+   "tip": [
+    0,
+    0,
+    1.213
+   ]
+  },
+  "parts": [
+   {
+    "n": 0,
+    "name": "haft",
+    "material": "ash wood",
+    "colour": "#80502f",
+    "inlays": [],
+    "tris": 16
+   },
+   {
+    "n": 1,
+    "name": "foot",
+    "material": "iron",
+    "colour": "#5d5853",
+    "inlays": [
+     "#9a8676"
+    ],
+    "tris": 28
+   },
+   {
+    "n": 2,
+    "name": "foot_rivet_f0",
+    "material": "iron",
+    "colour": "#a18872",
+    "inlays": [],
+    "tris": 8
+   },
+   {
+    "n": 3,
+    "name": "foot_rivet_f1",
+    "material": "iron",
+    "colour": "#a18872",
+    "inlays": [],
+    "tris": 8
+   },
+   {
+    "n": 4,
+    "name": "foot_rivet_b0",
+    "material": "iron",
+    "colour": "#a18872",
+    "inlays": [],
+    "tris": 8
+   },
+   {
+    "n": 5,
+    "name": "foot_rivet_b1",
+    "material": "iron",
+    "colour": "#a18872",
+    "inlays": [],
+    "tris": 8
+   },
+   {
+    "n": 6,
+    "name": "leather",
+    "material": "brown leather",
+    "colour": "#5b3423",
+    "inlays": [],
+    "tris": 16
+   },
+   {
+    "n": 7,
+    "name": "strap_0",
+    "material": "brown leather",
+    "colour": "#7a4a33",
+    "inlays": [],
+    "tris": 68
+   },
+   {
+    "n": 8,
+    "name": "strap_1",
+    "material": "brown leather",
+    "colour": "#7a4a33",
+    "inlays": [],
+    "tris": 68
+   },
+   {
+    "n": 9,
+    "name": "strap_2",
+    "material": "brown leather",
+    "colour": "#7a4a33",
+    "inlays": [],
+    "tris": 68
+   },
+   {
+    "n": 10,
+    "name": "collar_0",
+    "material": "iron",
+    "colour": "#5d5853",
+    "inlays": [
+     "#9a8676"
+    ],
+    "tris": 28
+   },
+   {
+    "n": 11,
+    "name": "collar_0_rivet_f0",
+    "material": "iron",
+    "colour": "#a18872",
+    "inlays": [],
+    "tris": 8
+   },
+   {
+    "n": 12,
+    "name": "collar_0_rivet_b0",
+    "material": "iron",
+    "colour": "#a18872",
+    "inlays": [],
+    "tris": 8
+   },
+   {
+    "n": 13,
+    "name": "collar_1",
+    "material": "iron",
+    "colour": "#5d5853",
+    "inlays": [
+     "#9a8676"
+    ],
+    "tris": 28
+   },
+   {
+    "n": 14,
+    "name": "collar_1_rivet_f0",
+    "material": "iron",
+    "colour": "#a18872",
+    "inlays": [],
+    "tris": 8
+   },
+   {
+    "n": 15,
+    "name": "collar_1_rivet_b0",
+    "material": "iron",
+    "colour": "#a18872",
+    "inlays": [],
+    "tris": 8
+   },
+   {
+    "n": 16,
+    "name": "collar_2",
+    "material": "iron",
+    "colour": "#5d5853",
+    "inlays": [
+     "#9a8676"
+    ],
+    "tris": 28
+   },
+   {
+    "n": 17,
+    "name": "collar_2_rivet_f0",
+    "material": "iron",
+    "colour": "#a18872",
+    "inlays": [],
+    "tris": 8
+   },
+   {
+    "n": 18,
+    "name": "collar_2_rivet_b0",
+    "material": "iron",
+    "colour": "#a18872",
+    "inlays": [],
+    "tris": 8
+   },
+   {
+    "n": 19,
+    "name": "cleaver",
+    "material": "iron",
+    "colour": "#5d5853",
+    "inlays": [
+     "#9a8676"
+    ],
+    "tris": 46
+   },
+   {
+    "n": 20,
+    "name": "strap_plate",
+    "material": "iron",
+    "colour": "#5d5853",
+    "inlays": [
+     "#9a8676"
+    ],
+    "tris": 44
+   },
+   {
+    "n": 21,
+    "name": "strap_rivet_f0",
+    "material": "iron",
+    "colour": "#a18872",
+    "inlays": [],
+    "tris": 8
+   },
+   {
+    "n": 22,
+    "name": "strap_rivet_f1",
+    "material": "iron",
+    "colour": "#a18872",
+    "inlays": [],
+    "tris": 8
+   },
+   {
+    "n": 23,
+    "name": "strap_rivet_b0",
+    "material": "iron",
+    "colour": "#a18872",
+    "inlays": [],
+    "tris": 8
+   },
+   {
+    "n": 24,
+    "name": "strap_rivet_b1",
+    "material": "iron",
+    "colour": "#a18872",
+    "inlays": [],
+    "tris": 8
+   },
+   {
+    "n": 25,
+    "name": "clamp",
+    "material": "iron",
+    "colour": "#5d5853",
+    "inlays": [
+     "#9a8676"
+    ],
+    "tris": 28
+   },
+   {
+    "n": 26,
+    "name": "clamp_rivet_f0",
+    "material": "iron",
+    "colour": "#a18872",
+    "inlays": [],
+    "tris": 8
+   },
+   {
+    "n": 27,
+    "name": "clamp_rivet_f1",
+    "material": "iron",
+    "colour": "#a18872",
+    "inlays": [],
+    "tris": 8
+   },
+   {
+    "n": 28,
+    "name": "clamp_rivet_b0",
+    "material": "iron",
+    "colour": "#a18872",
+    "inlays": [],
+    "tris": 8
+   },
+   {
+    "n": 29,
+    "name": "clamp_rivet_b1",
+    "material": "iron",
+    "colour": "#a18872",
+    "inlays": [],
+    "tris": 8
+   },
+   {
+    "n": 30,
+    "name": "counterweight",
+    "material": "iron",
+    "colour": "#5d5853",
+    "inlays": [
+     "#9a8676"
+    ],
+    "tris": 28
+   },
+   {
+    "n": 31,
+    "name": "spike",
+    "material": "iron",
+    "colour": "#5d5853",
+    "inlays": [],
+    "tris": 26
+   }
+  ]
+ },
+ "iron_crossbow": {
+  "id": "iron_crossbow",
+  "name": "Iron Crossbow",
+  "tris": 672,
+  "gpu_verts": 1100,
+  "open_edges": 0,
+  "slivers": 0,
+  "size": [
+   0.742,
+   0.64,
+   0.206
+  ],
+  "min": [
+   -0.64,
+   -0.32,
+   -0.086
+  ],
+  "max": [
+   0.102,
+   0.32,
+   0.12
+  ],
+  "anchors": {
+   "string_top": [
+    -0.42,
+    -0.3,
+    0.076
+   ],
+   "string_bot": [
+    -0.42,
+    0.3,
+    0.076
+   ],
+   "nock": [
+    -0.42,
+    0,
+    0.076
+   ],
+   "grip_L": [
+    -0.27,
+    0,
+    0.055
+   ],
+   "tip": [
+    -0.64,
+    0,
+    0.076
+   ]
+  },
+  "parts": [
+   {
+    "n": 0,
+    "name": "stock",
+    "material": "ash wood",
+    "colour": "#80502f",
+    "inlays": [],
+    "tris": 36
+   },
+   {
+    "n": 1,
+    "name": "hand_grip",
+    "material": "ash wood",
+    "colour": "#80502f",
+    "inlays": [],
+    "tris": 76
+   },
+   {
+    "n": 2,
+    "name": "fore_iron",
+    "material": "iron",
+    "colour": "#46423f",
+    "inlays": [
+     "#9a8676"
+    ],
+    "tris": 28
+   },
+   {
+    "n": 3,
+    "name": "band_front",
+    "material": "iron",
+    "colour": "#5d5853",
+    "inlays": [
+     "#9a8676"
+    ],
+    "tris": 28
+   },
+   {
+    "n": 4,
+    "name": "band_rivet_f0",
+    "material": "iron",
+    "colour": "#a18872",
+    "inlays": [],
+    "tris": 8
+   },
+   {
+    "n": 5,
+    "name": "band_rivet_b0",
+    "material": "iron",
+    "colour": "#a18872",
+    "inlays": [],
+    "tris": 8
+   },
+   {
+    "n": 6,
+    "name": "lock",
+    "material": "iron",
+    "colour": "#5d5853",
+    "inlays": [
+     "#9a8676"
+    ],
+    "tris": 28
+   },
+   {
+    "n": 7,
+    "name": "lock_lid",
+    "material": "iron",
+    "colour": "#5d5853",
+    "inlays": [
+     "#9a8676"
+    ],
+    "tris": 28
+   },
+   {
+    "n": 8,
+    "name": "lock_band",
+    "material": "iron",
+    "colour": "#5d5853",
+    "inlays": [
+     "#9a8676"
+    ],
+    "tris": 28
+   },
+   {
+    "n": 9,
+    "name": "band_rear",
+    "material": "iron",
+    "colour": "#5d5853",
+    "inlays": [
+     "#9a8676"
+    ],
+    "tris": 28
+   },
+   {
+    "n": 10,
+    "name": "rear_rivet_f0",
+    "material": "iron",
+    "colour": "#a18872",
+    "inlays": [],
+    "tris": 8
+   },
+   {
+    "n": 11,
+    "name": "rear_rivet_b0",
+    "material": "iron",
+    "colour": "#a18872",
+    "inlays": [],
+    "tris": 8
+   },
+   {
+    "n": 12,
+    "name": "butt",
+    "material": "iron",
+    "colour": "#5d5853",
+    "inlays": [
+     "#9a8676"
+    ],
+    "tris": 28
+   },
+   {
+    "n": 13,
+    "name": "butt_rivet_f0",
+    "material": "iron",
+    "colour": "#a18872",
+    "inlays": [],
+    "tris": 8
+   },
+   {
+    "n": 14,
+    "name": "butt_rivet_f1",
+    "material": "iron",
+    "colour": "#a18872",
+    "inlays": [],
+    "tris": 8
+   },
+   {
+    "n": 15,
+    "name": "butt_rivet_b0",
+    "material": "iron",
+    "colour": "#a18872",
+    "inlays": [],
+    "tris": 8
+   },
+   {
+    "n": 16,
+    "name": "butt_rivet_b1",
+    "material": "iron",
+    "colour": "#a18872",
+    "inlays": [],
+    "tris": 8
+   },
+   {
+    "n": 17,
+    "name": "rail",
+    "material": "iron",
+    "colour": "#9a8676",
+    "inlays": [],
+    "tris": 28
+   },
+   {
+    "n": 18,
+    "name": "trigger_guard",
+    "material": "iron",
+    "colour": "#5d5853",
+    "inlays": [],
+    "tris": 28
+   },
+   {
+    "n": 19,
+    "name": "bow_block",
+    "material": "iron",
+    "colour": "#5d5853",
+    "inlays": [
+     "#9a8676"
+    ],
+    "tris": 28
+   },
+   {
+    "n": 20,
+    "name": "nose",
+    "material": "iron",
+    "colour": "#5d5853",
+    "inlays": [
+     "#9a8676"
+    ],
+    "tris": 28
+   },
+   {
+    "n": 21,
+    "name": "limb_l",
+    "material": "iron",
+    "colour": "#5d5853",
+    "inlays": [
+     "#9a8676"
+    ],
+    "tris": 60
+   },
+   {
+    "n": 22,
+    "name": "end_l",
+    "material": "iron",
+    "colour": "#5d5853",
+    "inlays": [
+     "#9a8676"
+    ],
+    "tris": 28
+   },
+   {
+    "n": 23,
+    "name": "limb_r",
+    "material": "iron",
+    "colour": "#5d5853",
+    "inlays": [
+     "#9a8676"
+    ],
+    "tris": 60
+   },
+   {
+    "n": 24,
+    "name": "end_r",
+    "material": "iron",
+    "colour": "#5d5853",
+    "inlays": [
+     "#9a8676"
+    ],
+    "tris": 28
+   },
+   {
+    "n": 25,
+    "name": "string",
+    "material": "waxed string",
+    "colour": "#d1c5aa",
+    "inlays": [],
+    "tris": 12
+   }
+  ]
+ },
+ "iron_shield": {
+  "id": "iron_shield",
+  "name": "Iron Shield",
+  "tris": 700,
+  "gpu_verts": 1201,
+  "open_edges": 0,
+  "slivers": 0,
+  "size": [
+   0.532,
+   0.208,
+   0.59
+  ],
+  "min": [
+   -0.175,
+   -0.163,
+   -0.294
+  ],
+  "max": [
+   0.357,
+   0.045,
+   0.296
+  ],
+  "anchors": {},
+  "parts": [
+   {
+    "n": 0,
+    "name": "board_0",
+    "material": "ash wood",
+    "colour": "#80502f",
+    "inlays": [
+     "#6b412a"
+    ],
+    "tris": 28
+   },
+   {
+    "n": 1,
+    "name": "board_1",
+    "material": "ash wood",
+    "colour": "#6b412a",
+    "inlays": [],
+    "tris": 28
+   },
+   {
+    "n": 2,
+    "name": "board_2",
+    "material": "ash wood",
+    "colour": "#80502f",
+    "inlays": [
+     "#6b412a"
+    ],
+    "tris": 28
+   },
+   {
+    "n": 3,
+    "name": "bar_top",
+    "material": "iron",
+    "colour": "#5d5853",
+    "inlays": [
+     "#9a8676"
+    ],
+    "tris": 28
+   },
+   {
+    "n": 4,
+    "name": "bar_low",
+    "material": "iron",
+    "colour": "#5d5853",
+    "inlays": [
+     "#9a8676"
+    ],
+    "tris": 28
+   },
+   {
+    "n": 5,
+    "name": "bar_left",
+    "material": "iron",
+    "colour": "#5d5853",
+    "inlays": [
+     "#9a8676"
+    ],
+    "tris": 28
+   },
+   {
+    "n": 6,
+    "name": "bar_right",
+    "material": "iron",
+    "colour": "#5d5853",
+    "inlays": [
+     "#9a8676"
+    ],
+    "tris": 28
+   },
+   {
+    "n": 7,
+    "name": "bar_middle",
+    "material": "iron",
+    "colour": "#5d5853",
+    "inlays": [
+     "#9a8676"
+    ],
+    "tris": 28
+   },
+   {
+    "n": 8,
+    "name": "corner_lt",
+    "material": "iron",
+    "colour": "#5d5853",
+    "inlays": [
+     "#9a8676"
+    ],
+    "tris": 28
+   },
+   {
+    "n": 9,
+    "name": "corner_rivet_lt_f0",
+    "material": "iron",
+    "colour": "#a18872",
+    "inlays": [],
+    "tris": 8
+   },
+   {
+    "n": 10,
+    "name": "corner_rivet_lt_f1",
+    "material": "iron",
+    "colour": "#a18872",
+    "inlays": [],
+    "tris": 8
+   },
+   {
+    "n": 11,
+    "name": "corner_lm",
+    "material": "iron",
+    "colour": "#5d5853",
+    "inlays": [
+     "#9a8676"
+    ],
+    "tris": 28
+   },
+   {
+    "n": 12,
+    "name": "corner_rivet_lm_f0",
+    "material": "iron",
+    "colour": "#a18872",
+    "inlays": [],
+    "tris": 8
+   },
+   {
+    "n": 13,
+    "name": "corner_rivet_lm_f1",
+    "material": "iron",
+    "colour": "#a18872",
+    "inlays": [],
+    "tris": 8
+   },
+   {
+    "n": 14,
+    "name": "corner_lb",
+    "material": "iron",
+    "colour": "#5d5853",
+    "inlays": [
+     "#9a8676"
+    ],
+    "tris": 28
+   },
+   {
+    "n": 15,
+    "name": "corner_rivet_lb_f0",
+    "material": "iron",
+    "colour": "#a18872",
+    "inlays": [],
+    "tris": 8
+   },
+   {
+    "n": 16,
+    "name": "corner_rivet_lb_f1",
+    "material": "iron",
+    "colour": "#a18872",
+    "inlays": [],
+    "tris": 8
+   },
+   {
+    "n": 17,
+    "name": "corner_rt",
+    "material": "iron",
+    "colour": "#5d5853",
+    "inlays": [
+     "#9a8676"
+    ],
+    "tris": 28
+   },
+   {
+    "n": 18,
+    "name": "corner_rivet_rt_f0",
+    "material": "iron",
+    "colour": "#a18872",
+    "inlays": [],
+    "tris": 8
+   },
+   {
+    "n": 19,
+    "name": "corner_rivet_rt_f1",
+    "material": "iron",
+    "colour": "#a18872",
+    "inlays": [],
+    "tris": 8
+   },
+   {
+    "n": 20,
+    "name": "corner_rm",
+    "material": "iron",
+    "colour": "#5d5853",
+    "inlays": [
+     "#9a8676"
+    ],
+    "tris": 28
+   },
+   {
+    "n": 21,
+    "name": "corner_rivet_rm_f0",
+    "material": "iron",
+    "colour": "#a18872",
+    "inlays": [],
+    "tris": 8
+   },
+   {
+    "n": 22,
+    "name": "corner_rivet_rm_f1",
+    "material": "iron",
+    "colour": "#a18872",
+    "inlays": [],
+    "tris": 8
+   },
+   {
+    "n": 23,
+    "name": "corner_rb",
+    "material": "iron",
+    "colour": "#5d5853",
+    "inlays": [
+     "#9a8676"
+    ],
+    "tris": 28
+   },
+   {
+    "n": 24,
+    "name": "corner_rivet_rb_f0",
+    "material": "iron",
+    "colour": "#a18872",
+    "inlays": [],
+    "tris": 8
+   },
+   {
+    "n": 25,
+    "name": "corner_rivet_rb_f1",
+    "material": "iron",
+    "colour": "#a18872",
+    "inlays": [],
+    "tris": 8
+   },
+   {
+    "n": 26,
+    "name": "middle_plate",
+    "material": "iron",
+    "colour": "#5d5853",
+    "inlays": [
+     "#9a8676"
+    ],
+    "tris": 28
+   },
+   {
+    "n": 27,
+    "name": "middle_rivet_f0",
+    "material": "iron",
+    "colour": "#a18872",
+    "inlays": [],
+    "tris": 8
+   },
+   {
+    "n": 28,
+    "name": "middle_rivet_f1",
+    "material": "iron",
+    "colour": "#a18872",
+    "inlays": [],
+    "tris": 8
+   },
+   {
+    "n": 29,
+    "name": "patch",
+    "material": "iron",
+    "colour": "#5d5853",
+    "inlays": [
+     "#9a8676"
+    ],
+    "tris": 28
+   },
+   {
+    "n": 30,
+    "name": "patch_rivet_f0",
+    "material": "iron",
+    "colour": "#a18872",
+    "inlays": [],
+    "tris": 8
+   },
+   {
+    "n": 31,
+    "name": "patch_rivet_f1",
+    "material": "iron",
+    "colour": "#a18872",
+    "inlays": [],
+    "tris": 8
+   },
+   {
+    "n": 32,
+    "name": "patch_rivet_f2",
+    "material": "iron",
+    "colour": "#a18872",
+    "inlays": [],
+    "tris": 8
+   },
+   {
+    "n": 33,
+    "name": "handle",
+    "material": "dark leather",
+    "colour": "#33261f",
+    "inlays": [],
+    "tris": 60
+   },
+   {
+    "n": 34,
+    "name": "strap",
+    "material": "dark leather",
+    "colour": "#33261f",
+    "inlays": [],
+    "tris": 56
+   }
+  ]
+ },
+ "iron_hatchet": {
+  "id": "iron_hatchet",
+  "name": "Iron Hatchet",
+  "tris": 612,
+  "gpu_verts": 915,
+  "open_edges": 0,
+  "slivers": 0,
+  "size": [
+   0.285,
+   0.065,
+   0.628
+  ],
+  "min": [
+   -0.208,
+   -0.032,
+   -0.14
+  ],
+  "max": [
+   0.078,
+   0.032,
+   0.488
+  ],
+  "anchors": {
+   "tip": [
+    0,
+    0,
+    0.485
+   ]
+  },
+  "parts": [
+   {
+    "n": 0,
+    "name": "haft",
+    "material": "ash wood",
+    "colour": "#80502f",
+    "inlays": [],
+    "tris": 16
+   },
+   {
+    "n": 1,
+    "name": "haft_end",
+    "material": "ash wood",
+    "colour": "#80502f",
+    "inlays": [],
+    "tris": 44
+   },
+   {
+    "n": 2,
+    "name": "foot",
+    "material": "iron",
+    "colour": "#5d5853",
+    "inlays": [
+     "#9a8676"
+    ],
+    "tris": 28
+   },
+   {
+    "n": 3,
+    "name": "foot_rivet_f0",
+    "material": "iron",
+    "colour": "#a18872",
+    "inlays": [],
+    "tris": 8
+   },
+   {
+    "n": 4,
+    "name": "foot_rivet_f1",
+    "material": "iron",
+    "colour": "#a18872",
+    "inlays": [],
+    "tris": 8
+   },
+   {
+    "n": 5,
+    "name": "foot_rivet_b0",
+    "material": "iron",
+    "colour": "#a18872",
+    "inlays": [],
+    "tris": 8
+   },
+   {
+    "n": 6,
+    "name": "foot_rivet_b1",
+    "material": "iron",
+    "colour": "#a18872",
+    "inlays": [],
+    "tris": 8
+   },
+   {
+    "n": 7,
+    "name": "strap_0",
+    "material": "brown leather",
+    "colour": "#7a4a33",
+    "inlays": [],
+    "tris": 68
+   },
+   {
+    "n": 8,
+    "name": "strap_1",
+    "material": "brown leather",
+    "colour": "#7a4a33",
+    "inlays": [],
+    "tris": 68
+   },
+   {
+    "n": 9,
+    "name": "strap_2",
+    "material": "brown leather",
+    "colour": "#7a4a33",
+    "inlays": [],
+    "tris": 68
+   },
+   {
+    "n": 10,
+    "name": "leather_top",
+    "material": "brown leather",
+    "colour": "#5b3423",
+    "inlays": [],
+    "tris": 48
+   },
+   {
+    "n": 11,
+    "name": "leather_rivet_f0",
+    "material": "iron",
+    "colour": "#a18872",
+    "inlays": [],
+    "tris": 8
+   },
+   {
+    "n": 12,
+    "name": "blade",
+    "material": "iron",
+    "colour": "#5d5853",
+    "inlays": [
+     "#9a8676"
+    ],
+    "tris": 40
+   },
+   {
+    "n": 13,
+    "name": "poll",
+    "material": "iron",
+    "colour": "#5d5853",
+    "inlays": [
+     "#9a8676"
+    ],
+    "tris": 28
+   },
+   {
+    "n": 14,
+    "name": "plate",
+    "material": "iron",
+    "colour": "#5d5853",
+    "inlays": [
+     "#9a8676"
+    ],
+    "tris": 28
+   },
+   {
+    "n": 15,
+    "name": "plate_rivet_f0",
+    "material": "iron",
+    "colour": "#a18872",
+    "inlays": [],
+    "tris": 8
+   },
+   {
+    "n": 16,
+    "name": "plate_rivet_f1",
+    "material": "iron",
+    "colour": "#a18872",
+    "inlays": [],
+    "tris": 8
+   },
+   {
+    "n": 17,
+    "name": "plate_rivet_f2",
+    "material": "iron",
+    "colour": "#a18872",
+    "inlays": [],
+    "tris": 8
+   },
+   {
+    "n": 18,
+    "name": "plate_rivet_b0",
+    "material": "iron",
+    "colour": "#a18872",
+    "inlays": [],
+    "tris": 8
+   },
+   {
+    "n": 19,
+    "name": "plate_rivet_b1",
+    "material": "iron",
+    "colour": "#a18872",
+    "inlays": [],
+    "tris": 8
+   },
+   {
+    "n": 20,
+    "name": "plate_rivet_b2",
+    "material": "iron",
+    "colour": "#a18872",
+    "inlays": [],
+    "tris": 8
+   },
+   {
+    "n": 21,
+    "name": "sleeve",
+    "material": "iron",
+    "colour": "#46423f",
+    "inlays": [
+     "#9a8676"
+    ],
+    "tris": 28
+   },
+   {
+    "n": 22,
+    "name": "ferrule",
+    "material": "iron",
+    "colour": "#5d5853",
+    "inlays": [
+     "#9a8676"
+    ],
+    "tris": 28
+   },
+   {
+    "n": 23,
+    "name": "ferrule_rivet_f0",
+    "material": "iron",
+    "colour": "#a18872",
+    "inlays": [],
+    "tris": 8
+   },
+   {
+    "n": 24,
+    "name": "ferrule_rivet_f1",
+    "material": "iron",
+    "colour": "#a18872",
+    "inlays": [],
+    "tris": 8
+   },
+   {
+    "n": 25,
+    "name": "ferrule_rivet_b0",
+    "material": "iron",
+    "colour": "#a18872",
+    "inlays": [],
+    "tris": 8
+   },
+   {
+    "n": 26,
+    "name": "ferrule_rivet_b1",
+    "material": "iron",
+    "colour": "#a18872",
+    "inlays": [],
+    "tris": 8
+   }
+  ]
+ },
+ "iron_pickaxe": {
+  "id": "iron_pickaxe",
+  "name": "Iron Pickaxe",
+  "tris": 724,
+  "gpu_verts": 1081,
+  "open_edges": 0,
+  "slivers": 0,
+  "size": [
+   0.516,
+   0.072,
+   0.8
+  ],
+  "min": [
+   -0.258,
+   -0.036,
+   -0.225
+  ],
+  "max": [
+   0.258,
+   0.036,
+   0.575
+  ],
+  "anchors": {
+   "tip": [
+    0,
+    0,
+    0.572
+   ]
+  },
+  "parts": [
+   {
+    "n": 0,
+    "name": "haft",
+    "material": "ash wood",
+    "colour": "#80502f",
+    "inlays": [],
+    "tris": 16
+   },
+   {
+    "n": 1,
+    "name": "haft_end",
+    "material": "ash wood",
+    "colour": "#80502f",
+    "inlays": [],
+    "tris": 44
+   },
+   {
+    "n": 2,
+    "name": "foot",
+    "material": "iron",
+    "colour": "#5d5853",
+    "inlays": [
+     "#9a8676"
+    ],
+    "tris": 28
+   },
+   {
+    "n": 3,
+    "name": "foot_rivet_f0",
+    "material": "iron",
+    "colour": "#a18872",
+    "inlays": [],
+    "tris": 8
+   },
+   {
+    "n": 4,
+    "name": "foot_rivet_f1",
+    "material": "iron",
+    "colour": "#a18872",
+    "inlays": [],
+    "tris": 8
+   },
+   {
+    "n": 5,
+    "name": "foot_rivet_b0",
+    "material": "iron",
+    "colour": "#a18872",
+    "inlays": [],
+    "tris": 8
+   },
+   {
+    "n": 6,
+    "name": "foot_rivet_b1",
+    "material": "iron",
+    "colour": "#a18872",
+    "inlays": [],
+    "tris": 8
+   },
+   {
+    "n": 7,
+    "name": "strap_0",
+    "material": "brown leather",
+    "colour": "#7a4a33",
+    "inlays": [],
+    "tris": 68
+   },
+   {
+    "n": 8,
+    "name": "strap_1",
+    "material": "brown leather",
+    "colour": "#7a4a33",
+    "inlays": [],
+    "tris": 68
+   },
+   {
+    "n": 9,
+    "name": "strap_2",
+    "material": "brown leather",
+    "colour": "#7a4a33",
+    "inlays": [],
+    "tris": 68
+   },
+   {
+    "n": 10,
+    "name": "strap_3",
+    "material": "brown leather",
+    "colour": "#7a4a33",
+    "inlays": [],
+    "tris": 68
+   },
+   {
+    "n": 11,
+    "name": "leather_top",
+    "material": "brown leather",
+    "colour": "#5b3423",
+    "inlays": [],
+    "tris": 48
+   },
+   {
+    "n": 12,
+    "name": "leather_rivet_f0",
+    "material": "iron",
+    "colour": "#a18872",
+    "inlays": [],
+    "tris": 8
+   },
+   {
+    "n": 13,
+    "name": "point_r",
+    "material": "iron",
+    "colour": "#5d5853",
+    "inlays": [
+     "#9a8676"
+    ],
+    "tris": 28
+   },
+   {
+    "n": 14,
+    "name": "arm_r",
+    "material": "iron",
+    "colour": "#5d5853",
+    "inlays": [
+     "#9a8676"
+    ],
+    "tris": 28
+   },
+   {
+    "n": 15,
+    "name": "point_l",
+    "material": "iron",
+    "colour": "#5d5853",
+    "inlays": [
+     "#9a8676"
+    ],
+    "tris": 28
+   },
+   {
+    "n": 16,
+    "name": "arm_l",
+    "material": "iron",
+    "colour": "#5d5853",
+    "inlays": [
+     "#9a8676"
+    ],
+    "tris": 28
+   },
+   {
+    "n": 17,
+    "name": "block",
+    "material": "iron",
+    "colour": "#5d5853",
+    "inlays": [
+     "#9a8676"
+    ],
+    "tris": 28
+   },
+   {
+    "n": 18,
+    "name": "block_rivet_f0",
+    "material": "iron",
+    "colour": "#a18872",
+    "inlays": [],
+    "tris": 8
+   },
+   {
+    "n": 19,
+    "name": "block_rivet_f1",
+    "material": "iron",
+    "colour": "#a18872",
+    "inlays": [],
+    "tris": 8
+   },
+   {
+    "n": 20,
+    "name": "block_rivet_f2",
+    "material": "iron",
+    "colour": "#a18872",
+    "inlays": [],
+    "tris": 8
+   },
+   {
+    "n": 21,
+    "name": "block_rivet_b0",
+    "material": "iron",
+    "colour": "#a18872",
+    "inlays": [],
+    "tris": 8
+   },
+   {
+    "n": 22,
+    "name": "block_rivet_b1",
+    "material": "iron",
+    "colour": "#a18872",
+    "inlays": [],
+    "tris": 8
+   },
+   {
+    "n": 23,
+    "name": "block_rivet_b2",
+    "material": "iron",
+    "colour": "#a18872",
+    "inlays": [],
+    "tris": 8
+   },
+   {
+    "n": 24,
+    "name": "sleeve",
+    "material": "iron",
+    "colour": "#46423f",
+    "inlays": [
+     "#9a8676"
+    ],
+    "tris": 28
+   },
+   {
+    "n": 25,
+    "name": "ferrule",
+    "material": "iron",
+    "colour": "#5d5853",
+    "inlays": [
+     "#9a8676"
+    ],
+    "tris": 28
+   },
+   {
+    "n": 26,
+    "name": "ferrule_rivet_f0",
+    "material": "iron",
+    "colour": "#a18872",
+    "inlays": [],
+    "tris": 8
+   },
+   {
+    "n": 27,
+    "name": "ferrule_rivet_f1",
+    "material": "iron",
+    "colour": "#a18872",
+    "inlays": [],
+    "tris": 8
+   },
+   {
+    "n": 28,
+    "name": "ferrule_rivet_b0",
+    "material": "iron",
+    "colour": "#a18872",
+    "inlays": [],
+    "tris": 8
+   },
+   {
+    "n": 29,
+    "name": "ferrule_rivet_b1",
+    "material": "iron",
+    "colour": "#a18872",
+    "inlays": [],
+    "tris": 8
+   }
+  ]
  }
 }
