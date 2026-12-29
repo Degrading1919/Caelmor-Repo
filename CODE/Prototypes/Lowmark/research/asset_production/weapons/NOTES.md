@@ -36,7 +36,7 @@ One mesh per item, `_PART` gives the part number of every vertex, vertex color i
 | 8 | swelling | dawnmetal | #efd896 |  | 76 |
 | 9 | pommel | dawnmetal | #efd896 |  | 62 |
 
-### Dawnmetal Shield: 996 triangles, 0.51 x 0.27 x 0.93 m
+### Dawnmetal Shield: 996 triangles, 0.54 x 0.27 x 0.93 m
 
 | No. | Part | Material | Color | Other colors | Triangles |
 |---|---|---|---|---|---|
@@ -56,24 +56,24 @@ One mesh per item, `_PART` gives the part number of every vertex, vertex color i
 
 | No. | Part | Material | Color | Other colors | Triangles |
 |---|---|---|---|---|---|
-| 0 | blade | deepwrought pale | #80596f | #a88d9d | 226 |
+| 0 | blade | deepwrought pale | #7a5069 | #a093a4 | 226 |
 | 1 | tenon | deepwrought dark | #3f2a39 |  | 80 |
-| 2 | guard | deepwrought pale | #a88d9d |  | 108 |
+| 2 | guard | deepwrought pale | #a093a4 |  | 108 |
 | 3 | collar | deepwrought dark | #3f2a39 |  | 44 |
 | 4 | key_f | old brass | #b08a45 |  | 12 |
 | 5 | key_b | old brass | #b08a45 |  | 12 |
 | 6 | grip | gray hide | #8b8378 |  | 108 |
 | 7 | neck | deepwrought dark | #3f2a39 |  | 28 |
-| 8 | pommel | deepwrought pale | #a88d9d |  | 60 |
+| 8 | pommel | deepwrought pale | #a093a4 |  | 60 |
 
 ### Deepwrought Shield: 704 triangles, 0.60 x 0.25 x 0.74 m
 
 | No. | Part | Material | Color | Other colors | Triangles |
 |---|---|---|---|---|---|
-| 0 | stone_upper_r | deepwrought pale rim, plum face | #80596f | #a88d9d | 138 |
-| 1 | stone_upper_l | deepwrought pale rim, plum face | #80596f | #a88d9d | 138 |
-| 2 | stone_lower_r | deepwrought pale rim, plum face | #80596f | #a88d9d | 118 |
-| 3 | stone_lower_l | deepwrought pale rim, plum face | #80596f | #a88d9d | 118 |
+| 0 | stone_upper_r | deepwrought pale rim, plum face | #7a5069 | #a093a4 | 138 |
+| 1 | stone_upper_l | deepwrought pale rim, plum face | #7a5069 | #a093a4 | 138 |
+| 2 | stone_lower_r | deepwrought pale rim, plum face | #7a5069 | #a093a4 | 118 |
+| 3 | stone_lower_l | deepwrought pale rim, plum face | #7a5069 | #a093a4 | 118 |
 | 4 | dark_block | deepwrought dark | #3f2a39 |  | 48 |
 | 5 | key | old brass | #b08a45 |  | 28 |
 | 6 | handle | gray hide | #8b8378 |  | 60 |

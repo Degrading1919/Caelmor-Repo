@@ -15,7 +15,7 @@ const b = await launch({}); try {
  const jobs = BOD.flatMap(n => A.map(x => {const [w, r, l, clip, t, yaw, cam] = x.split('|'); return {n, urls: worn(w, n), w, r: item(r), l: item(l), clip, t: +t, yaw: +yaw, cam: cam || 'game', cap: `${w || 'tunic'} ${r || l} ${clip} ${t}s ${cam || 'game'}`}}));
  const url = await p.evaluate(async ([jobs, cols, gray, Z, expo]) => {
   const CAM = {game: [1.17, 7.5, 32, 58, 360], near: [1.17, 3.3, 32, 58, 640], look: [.92, 5.4, 9, 34, 640]}, cv = document.createElement('canvas'); cv.width = Z * cols; cv.height = Z * Math.ceil(jobs.length / cols); const g = cv.getContext('2d'); L.r.setPixelRatio(1); L.r.setSize(1600, 900); L.cam.aspect = 1600 / 900; L.r.toneMappingExposure = expo; let h, key;
-  for (const [i, j] of jobs.entries()) {
+  for (const [i, j] of [...jobs.entries()].sort((a, b) => (a[1].n + a[1].w).localeCompare(b[1].n + b[1].w) || a[0] - b[0])) {      // dress each outfit once
    if (key !== j.n + j.w) {if (h) {for (const o of h.worn ?? []) o.removeFromParent(); h.removeFromParent()} h = S.body(j.n); await S.dress(h, j.urls); key = j.n + j.w; if (gray) h.traverse(m => {if (m.isMesh) m.material = new L.T.MeshStandardMaterial({color: 0x8a8a8a, roughness: .8, skinning: true})})}
    await L.equip(h, j.r, j.l); if (gray) for (const o of h.items) o.traverse(m => {if (m.isMesh) m.material = new L.T.MeshStandardMaterial({color: 0xb8b8b8, roughness: .6, flatShading: false})});
    S.setPose(h, j.clip, j.t); const [y, d, pi, f, cut] = CAM[j.cam], a = j.yaw * Math.PI / 180, e = pi * Math.PI / 180; view([Math.sin(a) * Math.cos(e) * d, y + Math.sin(e) * d, Math.cos(a) * Math.cos(e) * d], [0, y, 0], f); L.r.render(L.s, L.cam);
