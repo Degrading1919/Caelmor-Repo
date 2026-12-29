@@ -255,3 +255,12 @@ A trace of the robot remains in the helmet and the square shoulders. Whether tha
 1. **It no longer says serpent.** Every scale ends in a straight cut, so it reads as folded board or roof shingles. On the concept sheet the wide plates come to a shallow point in the middle of the lower edge. Give that point to the center plates of chest, back and hip and to the shoulder scales. The keel should run out into it. Few and wide, as now.
 2. In casting from behind, a dark patch breaks through the top of the raised shoulder scale (2.8 and 3 s, both bodies), visible at the closest zoom.
 Polish: the hood is large and empty beside the busy body; its fold could end in the same point. Paint must bring the metal: dark olive brass with a red lip, not this yellow.
+
+## Tarnish Serpent (a7c2bc2d) and Deepwrought (1fa54307) after their small round
+
+![Both sets: man at 7.5 m, front, back, casting; woman at 7.5 m and casting](tarnish_deepwrought_final.jpg)
+
+Same movements, both bodies, as still moments. Kneeling and arms overhead were not repeated.
+
+- **Tarnish Serpent: pass, ready for Collin.** The shallow points bring the serpent back, front and rear, and the raised shoulder scale stays whole. The paint must still turn it into metal. Polish: the large empty hood.
+- **Deepwrought: ready to show Collin as a direction.** The shoulder block now reads as the end of a stone, and the hip is calmer. Still open and small: on the woman, two or three dark specks remain in the front cloth in casting at 1.2 s, visible at 3.3 m.
