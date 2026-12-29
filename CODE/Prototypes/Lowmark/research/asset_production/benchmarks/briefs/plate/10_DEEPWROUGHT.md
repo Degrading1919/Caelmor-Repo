@@ -1,5 +1,7 @@
 # Deepwrought, version 2
 
+**Draft.** The reviewer first judges from close comparisons whether this set needs new geometry or only paint. The final version follows that verdict.
+
 29 December 2026, after Sol's review: too blocky, needs better bevels and interlocking construction. Read `../12_LATE_GAME.md` first.
 Sheet: `Plate/10 Deepwrought.png`. Shared rules: `../10_FAMILY_RULES.md`. Ancient band.
 **In a line:** a few great stones, cut by a master, so closely locked that they need no fastening.

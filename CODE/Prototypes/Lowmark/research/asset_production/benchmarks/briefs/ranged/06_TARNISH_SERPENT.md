@@ -1,4 +1,38 @@
-# Tarnish serpent
+# Tarnish serpent, version 2 draft
+
+29 December 2026, after Sol's review, sent by Collin. **Draft.** The reviewer first judges from close comparisons whether this set needs new geometry or only paint. The final version follows that verdict.
+
+
+**Asked for:** it looks padded; emphasize overlapping metallic scales.
+**My view: geometry.** The bands swell like cushions, the hip slabs look like pockets, and paint would only make metal cushions.
+
+## Change
+1. **Bands become rows of large scales.** Each belly band splits into a wide center plate and one or two broad scales a side, each lapping over the next like roof tiles. Scales are 7 to 11 cm wide. The standard forbids small scales, so there are few and they are big.
+2. **Flat with a keel.** Faces are nearly flat, with one low ridge down the middle and a crisp 5 mm lower lip. No swelling.
+3. **Visible overlap:** each scale stands 6 to 8 mm above the one it covers, with a dark gap.
+
+| Piece | New |
+|---|---|
+| Chest and back | Three rows, offset like brickwork. The center plate keeps the belly idea |
+| Shoulders | Three broad overlapping scales a side, replacing two smooth flaps |
+| Hips | Three overlapping rows wrapping round the hip to the back, replacing the pocket-like slabs and their flap |
+| Hip, back | The rows meet the wide rear band |
+| Forearms, shins | Three scales running down, each over the next. Scale plates also at the calf, where only brown leather shows now |
+| Hood | Keep the shape. Three keeled plates along the crown, replacing the cord |
+
+**Not Stillwater:** its scales are curved teardrops in a mantle. These are square-ended, keeled and stacked in level rows.
+
+## Watch
+Scales in one row share the body's weights, as on Stillwater. Rows over the belly must slide, not split, in a bow or crouch.
+
+## Paint direction
+Dark olive-brass that reads as metal: narrow bright lip, dark overlap, red sheen only in the overlaps. The placeholder yellow-green is far too light and flat. Cloth much darker than scales.
+
+---
+
+# Version 1
+
+Still valid where version 2 does not change it.
 
 Sheet: `Ranged/06 Tarnish serpent.png`. Shared rules: `../10_FAMILY_RULES.md`. Resonant hide, earth.
 **In a line:** wide belly plates stacked across the body, over heavy hide.

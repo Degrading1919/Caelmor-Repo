@@ -1,5 +1,7 @@
 # Dawnmetal, version 2
 
+**Draft.** The reviewer first judges from close comparisons whether this set needs new geometry or only paint. The final version follows that verdict.
+
 29 December 2026, after Sol's review: keep the departure from the sheet, refine the execution. Read `../12_LATE_GAME.md` first.
 Sheet: `Plate/11 Dawnmetal.png`. Shared rules: `../10_FAMILY_RULES.md`. Mythic band.
 **In a line:** long golden leaves over ivory, each one drawn in a single stroke.

@@ -3,6 +3,8 @@
 29 December 2026. Answers Sol's review of all 28 sets, which Collin sent on 29 December: ancient and mythic gear looks **less desirable** than Stillsilver, Skirl and Hollowglass.
 Covers Deepwrought, Dawnmetal, Volkhari leather, Firstlight and Firstwood, armor and weapons. Looks only: no stats, levels or sources of items.
 
+**Limits set with the review:** improve through craftsmanship, sophisticated outlines, material treatment and deliberate construction. Avoid excessive ornament, oversized geometry and gratuitous magical effects.
+
 ## What is wrong
 
 I compared the untextured sets in `../all_sets.jpg` and the painted weapons in `../../textures/review/weapons_by_metal.jpg`.
@@ -21,6 +23,15 @@ Hollowglass has a modest outline and still wins, because one red shard gives the
 4. **Short plates.** Top sets stop at the same hip and shoulder lengths as Copper.
 5. **Weapons shrink with rank.** Dawnmetal's hammer, spear and staff have the smallest heads in the game.
 
+## What makes the resonant materials desirable
+
+| Material | Why it draws the eye | What late gear lacks |
+|---|---|---|
+| Stillsilver | One movement runs through every piece, from crest to boot | A single idea carried by the whole outline |
+| Skirl | Two clearly different materials, blue metal and pale horn | A second material worth looking at |
+| Hollowglass | Extreme contrast, and a story told by one shape | A focal point and a question |
+| All three | Weapon and armor obviously belong together | Dawnmetal and Deepwrought weapons share a color with their armor, but hardly a shape |
+
 ## What RuneScape did before the Evolution of Combat
 
 | Case | What it did | What we take |
@@ -37,7 +48,7 @@ The wiki pages say little about looks, so the right-hand column is my reading. T
 
 1. **One signature shape** no other set has, visible in the black outline from the game camera.
 2. **One focal point** on the upper chest or head. Everything else is quieter.
-3. **Longer, larger, fewer.** Plates run past the joints where ordinary plates stop. Length shows rank, not extra parts.
+3. **Longer and fewer.** Plates run past the joints where ordinary plates stop. Length shows rank, not bulk or extra parts. Stay close to the body.
 4. **Its own under-layer.** No shared black suit in sight.
 5. **Three clear values:** a dark, a middle and a light that belong to the material.
 6. **Craft in the joins.** Up close, the way two parts meet is the finest work in the game.
@@ -59,7 +70,7 @@ Hollowglass, Stillsilver and Skirl weapons need no change. Sizes and grips stay 
 
 **Dawnmetal**
 - **Signature: the open eye.** Where blade or head meets handle, the metal parts into one slim, open ellipse and closes again. It is on every weapon, once. The pale line runs through it. Skirl's slots are angular and sit in the blade; this is a single smooth eye at the join.
-- Heads grow by about a fifth in area. Spear leaf a third wider. Hammer becomes one long balanced ellipse, not a peg. Mace becomes a full bud with three long, shallow hollows.
+- Heads grow by about a fifth in area, because they are smaller than those of the other metals now. Spear leaf a third wider. Hammer becomes one long balanced ellipse, not a peg. Mace becomes a full bud with three long, shallow hollows.
 - Guards rise in one long arc that holds the blade. Handles swell and taper; they are not even rods.
 - Grips turn to deeper bronze-brown and ivory. Now grip and metal are the same pale value.
 - Shield: a full, deep oval with a second oval inside it and the line between them.
@@ -72,7 +83,10 @@ Hollowglass, Stillsilver and Skirl weapons need no change. Sizes and grips stay 
 - Shield: four thick blocks with joints 8 mm deep, dished toward the edge, the key where they meet.
 
 **Firstwood**
-- Staff: the crook becomes a tall open almond, about twice today's head height, still empty, with a slim Dawnmetal line inside and three leaves at the tip. It is now the smallest staff head in the game.
+- Staff: the crook becomes a tall open almond, as tall as the Stillsilver staff's head, still empty, with a slim Dawnmetal line inside and three leaves at the tip. It is now the smallest staff head in the game.
 - Bow: fuller at the grip, longer tips that curl slightly forward, the gold grain line from tip to tip.
+
+**Paint for both metals.** In game light the painted Dawnmetal turns a dull tan and Deepwrought one flat purple. Dawnmetal needs a near-ivory light and a bronze shadow. Deepwrought needs grayer stone, dark joints and pale worn edges.
+Fixing paint alone would help, but it cannot give either metal a signature shape.
 
 **Order.** Greatsword and shield in both metals first, then the staff. Judge them beside Hollowglass before changing the other pieces.

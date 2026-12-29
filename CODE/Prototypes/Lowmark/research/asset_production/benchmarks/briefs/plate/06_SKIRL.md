@@ -1,4 +1,33 @@
-# Skirl
+# Skirl, version 2 draft
+
+29 December 2026, after Sol's review, sent by Collin. **Draft.** The reviewer first judges from close comparisons whether this set needs new geometry or only paint. The final version follows that verdict.
+
+
+**Asked for:** review the exaggerated shoulder projections and exposed points.
+**My view: small geometry change.** Paint cannot shorten a spike. Everything else on the set works and stays.
+
+## Change
+| Piece | Now | New |
+|---|---|---|
+| Shoulder fins | Thin horns that stand up and out beside the head | One broad fin a side that **lies along the shoulder plate** and sweeps back past it. Rises 4 cm above the plate at most, reaches 5 cm behind it. It grows from a seat 8 cm long |
+| Fin tips | Needle sharp | Rounded, 6 mm radius, all fins on the set |
+| Elbow fins | Loose blades beside the arm | A third shorter, joined to the plate for two thirds of their length |
+| Shin fins | Outer and inner, standing well off the leg | Keep the outer one, 2.5 cm proud at most. Remove the inner one |
+| Crest | Tall blade | Keep. It is now the only high point, and the set gains from that |
+
+The outline should read as wind along a body, not as thorns. From the front, no fin crosses the line of the helmet.
+
+## Watch
+The left shoulder tip used to show beside the jaw while casting. The new fin should clear it. Check the elbow against the hip plate too.
+
+## Paint direction
+Horn is warm and matte, darker at the root. Blue metal keeps clear light and dark, with fine flutes on the chest. Fins must not be the brightest thing on the set; the crest may be.
+
+---
+
+# Version 1
+
+Still valid where version 2 does not change it.
 
 Sheet: `Plate/06 Skirl.png`. Shared rules: `../10_FAMILY_RULES.md`. Resonant band, air.
 **In a line:** light, narrow armor with long horn fins swept back, as if standing in a high wind.

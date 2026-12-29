@@ -67,12 +67,14 @@ The sheets share one hood, one trouser and one boot. These columns are where the
 Shared traits that are intended: Mirewrought and Memorywarden both step (the Mire); Skirl, Fell stag, Echohewn, Goat leather and Ridge wool all use horn (Thornfell).
 Horn has a different job in each: fins, throat tie, shoulder stays, toggles, pin.
 
-## For Collin to decide
+## Decisions
 
-None of these blocks geometry.
+Sent by Collin with Sol's review on 29 December 2026.
 
-1. **Dawnmetal** departs furthest from its sheet, to stop it reading as gold Steel.
-2. **Hollowglass:** the standard asks for 40 to 55% glass, the sheet shows about a quarter. The brief follows the sheet.
-3. **Volkhari** ash marks need an original pattern that Collin approves.
-4. **Slag beetle** gets split wing cases on the back, where the sheet repeats the chest.
-5. **Final color** of each family waits for the game-lighting test.
+1. **Dawnmetal** may depart from its sheet. Craft, forms and helmet need more refinement: `plate/11_DAWNMETAL.md`.
+2. **Hollowglass armor:** about 25 to 35% glass. The weapon standard stays at 40 to 55%.
+3. **Slag beetle:** split wing cases approved as back armor, folded and close to the body.
+4. **Eight sets** get another focused review before final paint: Deepwrought, Skirl, Dawnmetal, Tarnish serpent, Slag beetle, Volkhari leather, Flaremoth and Firstlight.
+5. **Late-game gear**, weapons included: `12_LATE_GAME.md`.
+
+Still open: the **Volkhari** ash marks need Collin's approval. The idea is in `ranged/09_VOLKHARI_FLAMEWARD.md`.

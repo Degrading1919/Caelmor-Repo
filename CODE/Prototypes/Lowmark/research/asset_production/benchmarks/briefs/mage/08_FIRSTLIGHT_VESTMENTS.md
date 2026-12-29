@@ -1,5 +1,7 @@
 # Firstlight vestments, version 2
 
+**Draft.** The reviewer first judges from close comparisons whether this set needs new geometry or only paint. The final version follows that verdict.
+
 29 December 2026, after Sol's review: too close to a plain ceremonial robe for the highest magical tier. Read `../12_LATE_GAME.md` first.
 Sheet: `Mage/08 Firstlight vestments.png`. Shared rules: `../10_FAMILY_RULES.md`. Mythic band.
 **In a line:** an ivory robe that opens like a leaf over a golden one, and trails behind like water.

@@ -1,4 +1,41 @@
-# Flaremoth silk
+# Flaremoth silk, version 2 draft
+
+29 December 2026, after Sol's review, sent by Collin. **Draft.** The reviewer first judges from close comparisons whether this set needs new geometry or only paint. The final version follows that verdict.
+
+
+**Asked for:** more delicate, irregular layering, so that it reads as silk.
+**My view: geometry, then paint.** Now one heavy sheet lies over a black skirt, under a thick wool-like scarf.
+
+## Change
+1. **Long, narrow strips.** The outer layer becomes five overlapping lengths, 10 to 18 cm wide at the hem, each with its own long point. Lengths run from 0.70 at the left front to 0.12 at the right behind, with no two alike.
+2. **Air between them.** Two narrow gaps show the black robe beneath, from hip to hem.
+3. **Thin edges.** 2 to 3 mm at every free edge. Edges are clean breaks, with one or two small chips each. The present stepped notches look like torn felt.
+4. **Light on the shoulders.** The scarf shrinks to one thin cowl with two folds. The cape becomes three slim overlapping petals a side.
+
+| Piece | New |
+|---|---|
+| Hood | Two thin layers. The upper one slips to the right and ends in the rear point |
+| Sleeves | Slim black sleeve with two long silk drips from the elbow, the longer one at 0.84 / 0.87. No bunched frills |
+| Waist | One flat wrap, 5 cm. The strips spring from it at different places |
+| Glass drop | A third larger, at the left breast, with one thin strip crossing toward it |
+| Back | Three strips cross to the right. Keep the long rear point at 0.125 |
+
+**How to build it safely:** the strips are raised, lapped edges on one shared surface down to the knee. Only the last 25 to 30 cm hang free as separate points. That keeps the lightness without layers cutting through each other.
+
+## Limits
+No rags, wing shapes, eye spots or real transparency. Not Riverwarden: straight falls and sharp breaks, never waves.
+
+## Watch
+Fault of version 1: over the raised thigh, edges broke along an uneven line. Keep one set of weights for all strips above the knee.
+
+## Paint direction
+In the overview this set has the narrowest light range of all 28. Silk needs the widest: near-black red in the folds, clear red in the middle, amber only in the last 10 cm of each point, and long thin highlights running down the strips.
+
+---
+
+# Version 1
+
+Still valid where version 2 does not change it.
 
 Sheet: `Mage/07 Flaremoth silk.png`. Shared rules: `../10_FAMILY_RULES.md`. Warforged band.
 **In a line:** thin red-gold layers that hang like broken glass over black.
