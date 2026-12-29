@@ -1,6 +1,6 @@
 """Art file for Stillsilver: pale metal that looks poured, with one wave round the body. Pearl faces, blue-green only in the shadows, quiet ripples that follow each edge, blue-gray inlay where the model marks a band. No rivets, no scores with hard corners. Left is the wearer's."""
 from kit import *; import kit
-SILVER = ('#13252a', '#476067', '#9aa6aa', '#d3dbdc', '#f8fbfa'); INLAY = ('#10212a', '#2c4857', '#567685', '#8badb9', '#c6dbe0'); BEAD = ('#03211d', '#0a4a40', '#1c8a75', '#67c9b0', '#e6fff6'); SMAIL = ('#080d10', '#18232a', '#36474f', '#73868e', '#b9c8cd'); GLOVE_ = ('#0a0f12', '#17222a', '#2a3941', '#50626b', '#8b9ba2'); SOLE = ('#0b1012', '#1c262b', '#35434a', '#5d6d74', '#92a0a6')
+SILVER = ('#13252a', '#476067', '#9aa6aa', '#d3dbdc', '#f8fbfa'); INLAY = ('#10212a', '#2c4857', '#567685', '#8badb9', '#c6dbe0'); BEAD = ('#03211d', '#0a4a40', '#1c8a75', '#67c9b0', '#e6fff6'); SMAIL = ('#10181c', '#28353c', '#4d5e66', '#82949b', '#bfccd0'); GLOVE_ = ('#0a0f12', '#17222a', '#2a3941', '#50626b', '#8b9ba2'); SOLE = ('#0b1012', '#1c262b', '#35434a', '#5d6d74', '#92a0a6')
 SIZE = dict(legs=1024, torso=1024, hands=512, feet=512, head=512); TARGET = ('open stillsilver', '#9aa6aa')
 HIDE_IDS = dict(torso=[1, 2, 3, 4, 9, 14, 15, 16, 17, 19], legs=[9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 23, 24], hands=[2, 3, 8, 9, 10, 11, 12, 13], feet=[8, 9, 10, 11], head=[0, 1, 3, 4])
 

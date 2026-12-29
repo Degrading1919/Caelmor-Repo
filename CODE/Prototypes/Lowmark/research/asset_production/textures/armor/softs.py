@@ -49,3 +49,15 @@ def bristles(s, ids, pal, center, out=.8, base=0., seed=61):
 def cut_edge(pal, w=.0055, v=.56):
     """The pale core of thick hide where it was cut."""
     return wear(lambda s, p: .85 * p.fade * step(w, w * .55, p.d + .0012 * noise(p.P / .010, 66)), pal, v, .86)
+def line_at(s, p, pts, w, sy, col, v=.60, r=.86, m=0., amt=.9):
+    """A brushed line laid on the cloth, seen from the front (sy -1) or behind (sy 1). pts: (x, z, width 0..1) in the armor's own space, already sampled closely."""
+    q = np.array(pts, F); P = p.P; near_ = (P[:, 0] > q[:, 0].min() - .02) & (P[:, 0] < q[:, 0].max() + .02) & (P[:, 2] > q[:, 1].min() - .02) & (P[:, 2] < q[:, 1].max() + .02) & (p.N[:, 1] * sy > .12); k = np.zeros(len(P), F); i = np.nonzero(near_)[0]
+    for a in np.array_split(i, max(1, len(i) // 40000)):
+        if not len(a): continue
+        A, B = q[:-1], q[1:]; e = B[:, :2] - A[:, :2]; x = P[a][:, None, [0, 2]] - A[None, :, :2]; t = ((x * e).sum(2) / (e * e).sum(1).clip(1e-9)).clip(0, 1); d = np.sqrt(((x - t[..., None] * e) ** 2).sum(2)); ww = w * (A[:, 2] + t * (B[:, 2] - A[:, 2])); k[a] = step(.0007, -.0007, (d - ww).min(1))
+    n = noise(P / .012, 71) + .5 * noise(P / .004, 72); return [(k * amt * step(-1.25, -.75, n), (v + .05 * n + .07 * p.N[:, 2] - shade(p, .30, .20), col, full(p, r), full(p, m)), [])]
+def swirl(c, h, flip=1, turns=1.2):
+    """The stag's breath: a long rising stem that curls over into a hook, with one short branch. c: center (x, z), h: height."""
+    t = np.linspace(0, 1, 26); a, b, d = np.array([-.12, -.60]), np.array([.34, -.34]), np.array([.17, .20]); stem = [(1 - u) ** 2 * a + 2 * u * (1 - u) * b + u * u * d for u in t]; ang = np.linspace(0, 2 * np.pi * turns * .62, 30); rad = np.linspace(.17, .055, 30); curl = [np.array([rad[i] * np.cos(ang[i]), .20 + rad[i] * np.sin(ang[i])]) for i in range(30)]
+    main = [(*q, .25 + .75 * np.sin(np.pi * min(1, (k + 2) / 46)) ** .8) for k, q in enumerate(stem + curl[1:])]; a, b, d = np.array([.10, -.33]), np.array([.02, -.06]), np.array([-.17, -.04]); br = [(*((1 - u) ** 2 * a + 2 * u * (1 - u) * b + u * u * d), .75 * (1 - u) + .08) for u in np.linspace(0, 1, 16)]
+    f = lambda L: [(c[0] + flip * h * x, c[1] + h * z, ww) for x, z, ww in L]; return f(main), f(br)

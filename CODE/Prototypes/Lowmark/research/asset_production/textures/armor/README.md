@@ -210,9 +210,18 @@ Picture: `../review/crowns_closed.jpg`, from above with a magenta ball inside th
 
 Iron, Cinderbrand, Mirewrought, Boarhide, Ash hound, Ember-hardened hide, Memorywarden and Cinderweave, all pieces, both bodies, on the shapes the modeling work declared final. Pictures: [Iron to Boarhide](../review/armor_eight_a.jpg), [Ash hound to Cinderweave](../review/armor_eight_b.jpg) (man three times, woman twice). Awaiting independent review; nothing is in the live game.
 
-- **How they are made:** `kit.py` finds each plate's own space and pairs left with right, `softs.py` holds the brushwork for hide, fleece, fur, cloth and horn. Colors, surfaces, wear and every placed mark are in each set's own art file, so the sets share tools and not a look. Files for Copper, Stillsilver, Ashsteel and Goat leather exist as trials and are not final.
+- **How they are made:** `kit.py` finds each plate's own space and pairs left with right, `softs.py` holds the brushwork for hide, fleece, fur, cloth and horn. Colors, surfaces, wear and every placed mark are in each set's own art file, so the sets share tools and not a look.
 - **Hidden parts seen in motion:** `LATER` in `prep_armor.py` gives mail and the panels behind the armholes more texture room. The insides of both robes keep the middle tone of the outside.
 - **Two women's torsos number their parts differently** from the men's; `WOMAN` in those art files translates.
 - **Checked:** `verify.py` (all 80 pieces keep position, normals and weights), and casting, chopping and running from several sides on both bodies.
 - **Flaws in the shapes, small, painted over or left:** Boarhide's shirt comes through the cape behind in casting (now in the cape's color); a sliver of trouser through Ember-hardened hide's lowest hip plate at 2.4 s of casting on the man; Cinderweave's shirt and seat come through the chest and the pleats in thin slivers (same tone, no edge).
 - **To confirm by the Creative Director:** the three short cuts on Memorywarden's shoulders, hood band and one panel in front and behind.
+
+## The last nine of the seventeen, painted December 29
+
+Copper, Stillsilver, Ashsteel, Hollowglass, Goat leather, Fell Stag, Homespun, Ridge wool and Riverwarden, all pieces, both bodies. Pictures: [Copper to Goat leather](../review/armor_nine_a.jpg), [Fell Stag to Riverwarden](../review/armor_nine_b.jpg). Awaiting independent review; nothing is in the live game. With these, all seventeen sets cleared for painting are painted. The eight sets held for artistic review are untouched.
+
+- **Hollowglass** keeps the approved amount and placing of the glass. The glass is a dark red heart with a thin pale rim, rougher on faces that look up so that it does not flare in the sun.
+- **Stillsilver** has a mid-gray mail, so that the open armhole does not read as a hole in casting. **Copper** has verdigris only in laps and beside the rolls.
+- **Placed marks:** Fell Stag's swirls (hood and coat fronts) and Riverwarden's wave lines are painted, not modeled.
+- **Checked:** `verify.py` (all 90 pieces keep position, normals and weights), and casting, chopping and running from several sides on both bodies in the test lab. Not checked here: the development build's own camera and lights, and mixed outfits.

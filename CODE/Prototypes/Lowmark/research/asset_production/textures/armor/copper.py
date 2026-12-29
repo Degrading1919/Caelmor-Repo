@@ -17,7 +17,7 @@ def roll(p, base=.06):
 def green(amt=1.):
     """Verdigris: thin, cool, only in laps and beside the rolls."""
     def f(s, p):
-        n = noise(p.P / .020, 23) + .6 * noise(p.P / .007, 24); return amt * .72 * step(.10, .60, .95 * (1 - p.al) + .55 * (1 - p.ao) + .30 * step(.014, .004, p.d) + .26 * n - .30)
+        n = noise(p.P / .020, 23) + .6 * noise(p.P / .007, 24); return amt * .50 * step(.16, .70, .95 * (1 - p.al) + .55 * (1 - p.ao) + .30 * step(.014, .004, p.d) + .26 * n - .30)
     return stain(f, .50, VERD, .88, .15)
 def inside(s, p, c): k = step(.13, .09, s.K[p.i][:, 0]); return c[0] - .24 * k, c[1], c[2] + .2 * k, c[3]
 def quilt(p, w=.030):
