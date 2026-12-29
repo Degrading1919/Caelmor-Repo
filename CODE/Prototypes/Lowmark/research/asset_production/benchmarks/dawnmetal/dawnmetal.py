@@ -188,6 +188,7 @@ def feet(b):
     fw_ = curve((0, 34), (.12, 58), (.35, 78), (.6, 80), (.80, 70), (.92, 48), (1, 14)); plate(it, arch, lambda t: -fw_(t), fw_, x0, x1, cols=(.08, .18, .28, .39, .5, .61, .72, .82, .92), rows=(.07, .16, .28, .42, .55, .67, .78, .87, .94), off=fo, bevel='tblr', edges='tblr', bind=fb, name='foot_plate', lip=.012, **{**E, 'smooth': 75, 'bw': .006, 'bd': .003})
     ray(it, lambda a, d, o=0.: arch(a, d, o + fo(.5, clamp((d - x0) / (x1 - x0)))), [(0, x0 + .012), (0, mix(x0, x1, .3)), (0, mix(x0, x1, .55)), (0, mix(x0, x1, .92))], fb, n=10, dn=1, ends=(1., .6))
     for p in it.parts:
+        if p['name'] in ('toe', 'vamp'): p['bind'] = fb; p.pop('over', None)      # the shoe bends exactly as the plate on it
         if p['name'] in ('toe', 'vamp'): p['v'] = [(lambda q: Vector((math.copysign(q.x, v.x), q.y, v.z)))(nar(Vector((abs(v.x), v.y, v.z)))) for v in p['v']]
         if p['name'] == 'sole': p['v'] = [(lambda q: Vector((math.copysign(q.x, v.x), q.y, v.z)))(nar(Vector((abs(v.x), v.y, v.z)))) for v in p['v']]; p.setdefault('over', {}).update({i: {('Left' if v.x > 0 else 'Right') + 'Foot': 1} for i, v in enumerate(p['v']) if Vector((abs(v.x), v.y, v.z)).dot(D) < d0 + .10})
         if p['name'] != 'quarter': continue
