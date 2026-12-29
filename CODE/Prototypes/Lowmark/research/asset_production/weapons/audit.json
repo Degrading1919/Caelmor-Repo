@@ -9192,5 +9192,2305 @@
     "tris": 44
    }
   ]
+ },
+ "ashsteel_dagger": {
+  "id": "ashsteel_dagger",
+  "name": "Ashsteel Dagger",
+  "tris": 506,
+  "gpu_verts": 814,
+  "open_edges": 0,
+  "slivers": 0,
+  "size": [
+   0.161,
+   0.053,
+   0.45
+  ],
+  "min": [
+   -0.081,
+   -0.026,
+   -0.09
+  ],
+  "max": [
+   0.08,
+   0.026,
+   0.36
+  ],
+  "anchors": {
+   "tip": [
+    0.046,
+    0,
+    0.36
+   ]
+  },
+  "parts": [
+   {
+    "n": 0,
+    "name": "blade",
+    "material": "ashsteel",
+    "colour": "#93857a",
+    "inlays": [
+     "#b9aa9c",
+     "#dc6a1e"
+    ],
+    "tris": 78
+   },
+   {
+    "n": 1,
+    "name": "guard",
+    "material": "ashsteel",
+    "colour": "#93857a",
+    "inlays": [],
+    "tris": 92
+   },
+   {
+    "n": 2,
+    "name": "pommel",
+    "material": "ashsteel",
+    "colour": "#93857a",
+    "inlays": [],
+    "tris": 76
+   },
+   {
+    "n": 3,
+    "name": "pommel_ring",
+    "material": "ashsteel",
+    "colour": "#b9aa9c",
+    "inlays": [],
+    "tris": 32
+   },
+   {
+    "n": 4,
+    "name": "pommel_ember_f",
+    "material": "ember",
+    "colour": "#dc6a1e",
+    "inlays": [],
+    "tris": 16
+   },
+   {
+    "n": 5,
+    "name": "pommel_ember_b",
+    "material": "ember",
+    "colour": "#dc6a1e",
+    "inlays": [],
+    "tris": 16
+   },
+   {
+    "n": 6,
+    "name": "grip",
+    "material": "dark wood",
+    "colour": "#3f3029",
+    "inlays": [],
+    "tris": 16
+   },
+   {
+    "n": 7,
+    "name": "collar",
+    "material": "ashsteel",
+    "colour": "#b9aa9c",
+    "inlays": [],
+    "tris": 32
+   },
+   {
+    "n": 8,
+    "name": "strap_0",
+    "material": "brown leather",
+    "colour": "#6b3f28",
+    "inlays": [],
+    "tris": 68
+   },
+   {
+    "n": 9,
+    "name": "strap_1",
+    "material": "brown leather",
+    "colour": "#6b3f28",
+    "inlays": [],
+    "tris": 68
+   },
+   {
+    "n": 10,
+    "name": "strap_stud_0",
+    "material": "ashsteel",
+    "colour": "#b3a89e",
+    "inlays": [],
+    "tris": 6
+   },
+   {
+    "n": 11,
+    "name": "strap_stud_1",
+    "material": "ashsteel",
+    "colour": "#b3a89e",
+    "inlays": [],
+    "tris": 6
+   }
+  ]
+ },
+ "ashsteel_sword": {
+  "id": "ashsteel_sword",
+  "name": "Ashsteel Sword",
+  "tris": 520,
+  "gpu_verts": 796,
+  "open_edges": 0,
+  "slivers": 0,
+  "size": [
+   0.241,
+   0.054,
+   0.935
+  ],
+  "min": [
+   -0.122,
+   -0.027,
+   -0.115
+  ],
+  "max": [
+   0.119,
+   0.027,
+   0.82
+  ],
+  "anchors": {
+   "tip": [
+    0.056,
+    0,
+    0.82
+   ]
+  },
+  "parts": [
+   {
+    "n": 0,
+    "name": "blade",
+    "material": "ashsteel",
+    "colour": "#93857a",
+    "inlays": [
+     "#b9aa9c",
+     "#dc6a1e"
+    ],
+    "tris": 92
+   },
+   {
+    "n": 1,
+    "name": "guard",
+    "material": "ashsteel",
+    "colour": "#93857a",
+    "inlays": [],
+    "tris": 92
+   },
+   {
+    "n": 2,
+    "name": "pommel",
+    "material": "ashsteel",
+    "colour": "#93857a",
+    "inlays": [],
+    "tris": 76
+   },
+   {
+    "n": 3,
+    "name": "pommel_ring",
+    "material": "ashsteel",
+    "colour": "#b9aa9c",
+    "inlays": [],
+    "tris": 32
+   },
+   {
+    "n": 4,
+    "name": "pommel_ember_f",
+    "material": "ember",
+    "colour": "#dc6a1e",
+    "inlays": [],
+    "tris": 16
+   },
+   {
+    "n": 5,
+    "name": "pommel_ember_b",
+    "material": "ember",
+    "colour": "#dc6a1e",
+    "inlays": [],
+    "tris": 16
+   },
+   {
+    "n": 6,
+    "name": "grip",
+    "material": "dark wood",
+    "colour": "#3f3029",
+    "inlays": [],
+    "tris": 16
+   },
+   {
+    "n": 7,
+    "name": "collar",
+    "material": "ashsteel",
+    "colour": "#b9aa9c",
+    "inlays": [],
+    "tris": 32
+   },
+   {
+    "n": 8,
+    "name": "strap_0",
+    "material": "brown leather",
+    "colour": "#6b3f28",
+    "inlays": [],
+    "tris": 68
+   },
+   {
+    "n": 9,
+    "name": "strap_1",
+    "material": "brown leather",
+    "colour": "#6b3f28",
+    "inlays": [],
+    "tris": 68
+   },
+   {
+    "n": 10,
+    "name": "strap_stud_0",
+    "material": "ashsteel",
+    "colour": "#b3a89e",
+    "inlays": [],
+    "tris": 6
+   },
+   {
+    "n": 11,
+    "name": "strap_stud_1",
+    "material": "ashsteel",
+    "colour": "#b3a89e",
+    "inlays": [],
+    "tris": 6
+   }
+  ]
+ },
+ "ashsteel_curved_sword": {
+  "id": "ashsteel_curved_sword",
+  "name": "Ashsteel Curved Sword",
+  "tris": 578,
+  "gpu_verts": 864,
+  "open_edges": 0,
+  "slivers": 0,
+  "size": [
+   0.225,
+   0.054,
+   0.935
+  ],
+  "min": [
+   -0.114,
+   -0.027,
+   -0.115
+  ],
+  "max": [
+   0.111,
+   0.027,
+   0.82
+  ],
+  "anchors": {
+   "tip": [
+    0.111,
+    0,
+    0.82
+   ]
+  },
+  "parts": [
+   {
+    "n": 0,
+    "name": "blade",
+    "material": "ashsteel",
+    "colour": "#93857a",
+    "inlays": [
+     "#b9aa9c",
+     "#dc6a1e"
+    ],
+    "tris": 150
+   },
+   {
+    "n": 1,
+    "name": "guard",
+    "material": "ashsteel",
+    "colour": "#93857a",
+    "inlays": [],
+    "tris": 92
+   },
+   {
+    "n": 2,
+    "name": "pommel",
+    "material": "ashsteel",
+    "colour": "#93857a",
+    "inlays": [],
+    "tris": 76
+   },
+   {
+    "n": 3,
+    "name": "pommel_ring",
+    "material": "ashsteel",
+    "colour": "#b9aa9c",
+    "inlays": [],
+    "tris": 32
+   },
+   {
+    "n": 4,
+    "name": "pommel_ember_f",
+    "material": "ember",
+    "colour": "#dc6a1e",
+    "inlays": [],
+    "tris": 16
+   },
+   {
+    "n": 5,
+    "name": "pommel_ember_b",
+    "material": "ember",
+    "colour": "#dc6a1e",
+    "inlays": [],
+    "tris": 16
+   },
+   {
+    "n": 6,
+    "name": "grip",
+    "material": "dark wood",
+    "colour": "#3f3029",
+    "inlays": [],
+    "tris": 16
+   },
+   {
+    "n": 7,
+    "name": "collar",
+    "material": "ashsteel",
+    "colour": "#b9aa9c",
+    "inlays": [],
+    "tris": 32
+   },
+   {
+    "n": 8,
+    "name": "strap_0",
+    "material": "brown leather",
+    "colour": "#6b3f28",
+    "inlays": [],
+    "tris": 68
+   },
+   {
+    "n": 9,
+    "name": "strap_1",
+    "material": "brown leather",
+    "colour": "#6b3f28",
+    "inlays": [],
+    "tris": 68
+   },
+   {
+    "n": 10,
+    "name": "strap_stud_0",
+    "material": "ashsteel",
+    "colour": "#b3a89e",
+    "inlays": [],
+    "tris": 6
+   },
+   {
+    "n": 11,
+    "name": "strap_stud_1",
+    "material": "ashsteel",
+    "colour": "#b3a89e",
+    "inlays": [],
+    "tris": 6
+   }
+  ]
+ },
+ "ashsteel_greatsword": {
+  "id": "ashsteel_greatsword",
+  "name": "Ashsteel Greatsword",
+  "tris": 674,
+  "gpu_verts": 1016,
+  "open_edges": 0,
+  "slivers": 0,
+  "size": [
+   0.568,
+   0.068,
+   1.568
+  ],
+  "min": [
+   -0.285,
+   -0.034,
+   -0.288
+  ],
+  "max": [
+   0.283,
+   0.034,
+   1.28
+  ],
+  "anchors": {
+   "grip_L": [
+    0,
+    0,
+    -0.18
+   ],
+   "tip": [
+    0.101,
+    0,
+    1.28
+   ]
+  },
+  "parts": [
+   {
+    "n": 0,
+    "name": "blade",
+    "material": "ashsteel",
+    "colour": "#93857a",
+    "inlays": [
+     "#665950",
+     "#b9aa9c",
+     "#dc6a1e"
+    ],
+    "tris": 124
+   },
+   {
+    "n": 1,
+    "name": "guard",
+    "material": "ashsteel",
+    "colour": "#93857a",
+    "inlays": [],
+    "tris": 108
+   },
+   {
+    "n": 2,
+    "name": "pommel",
+    "material": "ashsteel",
+    "colour": "#93857a",
+    "inlays": [],
+    "tris": 76
+   },
+   {
+    "n": 3,
+    "name": "pommel_ring",
+    "material": "ashsteel",
+    "colour": "#b9aa9c",
+    "inlays": [],
+    "tris": 32
+   },
+   {
+    "n": 4,
+    "name": "pommel_ember_f",
+    "material": "ember",
+    "colour": "#dc6a1e",
+    "inlays": [],
+    "tris": 16
+   },
+   {
+    "n": 5,
+    "name": "pommel_ember_b",
+    "material": "ember",
+    "colour": "#dc6a1e",
+    "inlays": [],
+    "tris": 16
+   },
+   {
+    "n": 6,
+    "name": "grip",
+    "material": "dark wood",
+    "colour": "#3f3029",
+    "inlays": [],
+    "tris": 16
+   },
+   {
+    "n": 7,
+    "name": "collar",
+    "material": "ashsteel",
+    "colour": "#b9aa9c",
+    "inlays": [],
+    "tris": 32
+   },
+   {
+    "n": 8,
+    "name": "ring",
+    "material": "ashsteel",
+    "colour": "#b9aa9c",
+    "inlays": [],
+    "tris": 32
+   },
+   {
+    "n": 9,
+    "name": "strap_0",
+    "material": "brown leather",
+    "colour": "#6b3f28",
+    "inlays": [],
+    "tris": 68
+   },
+   {
+    "n": 10,
+    "name": "strap_1",
+    "material": "brown leather",
+    "colour": "#6b3f28",
+    "inlays": [],
+    "tris": 68
+   },
+   {
+    "n": 11,
+    "name": "strap_2",
+    "material": "brown leather",
+    "colour": "#6b3f28",
+    "inlays": [],
+    "tris": 68
+   },
+   {
+    "n": 12,
+    "name": "strap_stud_0",
+    "material": "ashsteel",
+    "colour": "#b3a89e",
+    "inlays": [],
+    "tris": 6
+   },
+   {
+    "n": 13,
+    "name": "strap_stud_1",
+    "material": "ashsteel",
+    "colour": "#b3a89e",
+    "inlays": [],
+    "tris": 6
+   },
+   {
+    "n": 14,
+    "name": "strap_stud_2",
+    "material": "ashsteel",
+    "colour": "#b3a89e",
+    "inlays": [],
+    "tris": 6
+   }
+  ]
+ },
+ "ashsteel_mace": {
+  "id": "ashsteel_mace",
+  "name": "Ashsteel Mace",
+  "tris": 938,
+  "gpu_verts": 1536,
+  "open_edges": 0,
+  "slivers": 0,
+  "size": [
+   0.172,
+   0.194,
+   0.882
+  ],
+  "min": [
+   -0.086,
+   -0.097,
+   -0.19
+  ],
+  "max": [
+   0.086,
+   0.097,
+   0.692
+  ],
+  "anchors": {
+   "tip": [
+    0,
+    0,
+    0.692
+   ]
+  },
+  "parts": [
+   {
+    "n": 0,
+    "name": "foot",
+    "material": "ashsteel",
+    "colour": "#93857a",
+    "inlays": [],
+    "tris": 46
+   },
+   {
+    "n": 1,
+    "name": "foot_ring",
+    "material": "ashsteel",
+    "colour": "#b9aa9c",
+    "inlays": [],
+    "tris": 32
+   },
+   {
+    "n": 2,
+    "name": "foot_ember_f",
+    "material": "ember",
+    "colour": "#dc6a1e",
+    "inlays": [],
+    "tris": 16
+   },
+   {
+    "n": 3,
+    "name": "foot_ember_b",
+    "material": "ember",
+    "colour": "#dc6a1e",
+    "inlays": [],
+    "tris": 16
+   },
+   {
+    "n": 4,
+    "name": "wood",
+    "material": "dark wood",
+    "colour": "#3f3029",
+    "inlays": [],
+    "tris": 16
+   },
+   {
+    "n": 5,
+    "name": "grip",
+    "material": "brown leather",
+    "colour": "#4f2e1e",
+    "inlays": [],
+    "tris": 16
+   },
+   {
+    "n": 6,
+    "name": "ring_low",
+    "material": "ashsteel",
+    "colour": "#b9aa9c",
+    "inlays": [],
+    "tris": 32
+   },
+   {
+    "n": 7,
+    "name": "ring_high",
+    "material": "ashsteel",
+    "colour": "#b9aa9c",
+    "inlays": [],
+    "tris": 32
+   },
+   {
+    "n": 8,
+    "name": "strap_0",
+    "material": "brown leather",
+    "colour": "#6b3f28",
+    "inlays": [],
+    "tris": 68
+   },
+   {
+    "n": 9,
+    "name": "strap_1",
+    "material": "brown leather",
+    "colour": "#6b3f28",
+    "inlays": [],
+    "tris": 68
+   },
+   {
+    "n": 10,
+    "name": "strap_2",
+    "material": "brown leather",
+    "colour": "#6b3f28",
+    "inlays": [],
+    "tris": 68
+   },
+   {
+    "n": 11,
+    "name": "strap_stud_0",
+    "material": "ashsteel",
+    "colour": "#b3a89e",
+    "inlays": [],
+    "tris": 6
+   },
+   {
+    "n": 12,
+    "name": "strap_stud_1",
+    "material": "ashsteel",
+    "colour": "#b3a89e",
+    "inlays": [],
+    "tris": 6
+   },
+   {
+    "n": 13,
+    "name": "strap_stud_2",
+    "material": "ashsteel",
+    "colour": "#b3a89e",
+    "inlays": [],
+    "tris": 6
+   },
+   {
+    "n": 14,
+    "name": "socket",
+    "material": "ashsteel",
+    "colour": "#93857a",
+    "inlays": [],
+    "tris": 108
+   },
+   {
+    "n": 15,
+    "name": "core",
+    "material": "ashsteel",
+    "colour": "#665950",
+    "inlays": [],
+    "tris": 44
+   },
+   {
+    "n": 16,
+    "name": "wedge_0",
+    "material": "ashsteel",
+    "colour": "#93857a",
+    "inlays": [
+     "#b9aa9c"
+    ],
+    "tris": 56
+   },
+   {
+    "n": 17,
+    "name": "wedge_1",
+    "material": "ashsteel",
+    "colour": "#93857a",
+    "inlays": [
+     "#b9aa9c",
+     "#dc6a1e"
+    ],
+    "tris": 56
+   },
+   {
+    "n": 18,
+    "name": "wedge_2",
+    "material": "ashsteel",
+    "colour": "#93857a",
+    "inlays": [
+     "#b9aa9c"
+    ],
+    "tris": 56
+   },
+   {
+    "n": 19,
+    "name": "wedge_3",
+    "material": "ashsteel",
+    "colour": "#93857a",
+    "inlays": [
+     "#b9aa9c",
+     "#dc6a1e"
+    ],
+    "tris": 56
+   },
+   {
+    "n": 20,
+    "name": "wedge_4",
+    "material": "ashsteel",
+    "colour": "#93857a",
+    "inlays": [
+     "#b9aa9c"
+    ],
+    "tris": 56
+   },
+   {
+    "n": 21,
+    "name": "wedge_5",
+    "material": "ashsteel",
+    "colour": "#93857a",
+    "inlays": [
+     "#b9aa9c",
+     "#dc6a1e"
+    ],
+    "tris": 56
+   },
+   {
+    "n": 22,
+    "name": "crown",
+    "material": "ashsteel",
+    "colour": "#b9aa9c",
+    "inlays": [],
+    "tris": 22
+   }
+  ]
+ },
+ "ashsteel_warhammer": {
+  "id": "ashsteel_warhammer",
+  "name": "Ashsteel Warhammer",
+  "tris": 844,
+  "gpu_verts": 1292,
+  "open_edges": 0,
+  "slivers": 0,
+  "size": [
+   0.359,
+   0.144,
+   1.055
+  ],
+  "min": [
+   -0.204,
+   -0.072,
+   -0.277
+  ],
+  "max": [
+   0.155,
+   0.072,
+   0.778
+  ],
+  "anchors": {
+   "grip_L": [
+    0,
+    0,
+    0.18
+   ],
+   "tip": [
+    0,
+    0,
+    0.778
+   ]
+  },
+  "parts": [
+   {
+    "n": 0,
+    "name": "foot",
+    "material": "ashsteel",
+    "colour": "#93857a",
+    "inlays": [],
+    "tris": 60
+   },
+   {
+    "n": 1,
+    "name": "foot_ring",
+    "material": "ashsteel",
+    "colour": "#b9aa9c",
+    "inlays": [],
+    "tris": 32
+   },
+   {
+    "n": 2,
+    "name": "foot_ember_f",
+    "material": "ember",
+    "colour": "#dc6a1e",
+    "inlays": [],
+    "tris": 16
+   },
+   {
+    "n": 3,
+    "name": "foot_ember_b",
+    "material": "ember",
+    "colour": "#dc6a1e",
+    "inlays": [],
+    "tris": 16
+   },
+   {
+    "n": 4,
+    "name": "wood",
+    "material": "dark wood",
+    "colour": "#3f3029",
+    "inlays": [],
+    "tris": 16
+   },
+   {
+    "n": 5,
+    "name": "grip",
+    "material": "brown leather",
+    "colour": "#4f2e1e",
+    "inlays": [],
+    "tris": 16
+   },
+   {
+    "n": 6,
+    "name": "ring_low",
+    "material": "ashsteel",
+    "colour": "#b9aa9c",
+    "inlays": [],
+    "tris": 32
+   },
+   {
+    "n": 7,
+    "name": "ring_high",
+    "material": "ashsteel",
+    "colour": "#b9aa9c",
+    "inlays": [],
+    "tris": 32
+   },
+   {
+    "n": 8,
+    "name": "strap_0",
+    "material": "brown leather",
+    "colour": "#6b3f28",
+    "inlays": [],
+    "tris": 68
+   },
+   {
+    "n": 9,
+    "name": "strap_1",
+    "material": "brown leather",
+    "colour": "#6b3f28",
+    "inlays": [],
+    "tris": 68
+   },
+   {
+    "n": 10,
+    "name": "strap_2",
+    "material": "brown leather",
+    "colour": "#6b3f28",
+    "inlays": [],
+    "tris": 68
+   },
+   {
+    "n": 11,
+    "name": "strap_3",
+    "material": "brown leather",
+    "colour": "#6b3f28",
+    "inlays": [],
+    "tris": 68
+   },
+   {
+    "n": 12,
+    "name": "strap_stud_0",
+    "material": "ashsteel",
+    "colour": "#b3a89e",
+    "inlays": [],
+    "tris": 6
+   },
+   {
+    "n": 13,
+    "name": "strap_stud_1",
+    "material": "ashsteel",
+    "colour": "#b3a89e",
+    "inlays": [],
+    "tris": 6
+   },
+   {
+    "n": 14,
+    "name": "strap_stud_2",
+    "material": "ashsteel",
+    "colour": "#b3a89e",
+    "inlays": [],
+    "tris": 6
+   },
+   {
+    "n": 15,
+    "name": "strap_stud_3",
+    "material": "ashsteel",
+    "colour": "#b3a89e",
+    "inlays": [],
+    "tris": 6
+   },
+   {
+    "n": 16,
+    "name": "socket",
+    "material": "ashsteel",
+    "colour": "#93857a",
+    "inlays": [],
+    "tris": 108
+   },
+   {
+    "n": 17,
+    "name": "face",
+    "material": "ashsteel",
+    "colour": "#93857a",
+    "inlays": [
+     "#b9aa9c"
+    ],
+    "tris": 60
+   },
+   {
+    "n": 18,
+    "name": "body",
+    "material": "ashsteel",
+    "colour": "#93857a",
+    "inlays": [
+     "#b9aa9c"
+    ],
+    "tris": 56
+   },
+   {
+    "n": 19,
+    "name": "crest",
+    "material": "ashsteel",
+    "colour": "#93857a",
+    "inlays": [
+     "#b9aa9c"
+    ],
+    "tris": 28
+   },
+   {
+    "n": 20,
+    "name": "seam_f",
+    "material": "ember",
+    "colour": "#dc6a1e",
+    "inlays": [],
+    "tris": 38
+   },
+   {
+    "n": 21,
+    "name": "seam_b",
+    "material": "ember",
+    "colour": "#dc6a1e",
+    "inlays": [],
+    "tris": 38
+   }
+  ]
+ },
+ "ashsteel_battleaxe": {
+  "id": "ashsteel_battleaxe",
+  "name": "Ashsteel Battleaxe",
+  "tris": 830,
+  "gpu_verts": 1256,
+  "open_edges": 0,
+  "slivers": 0,
+  "size": [
+   0.407,
+   0.081,
+   1.085
+  ],
+  "min": [
+   -0.259,
+   -0.041,
+   -0.287
+  ],
+  "max": [
+   0.148,
+   0.041,
+   0.798
+  ],
+  "anchors": {
+   "grip_L": [
+    0,
+    0,
+    0.18
+   ],
+   "tip": [
+    0,
+    0,
+    0.798
+   ]
+  },
+  "parts": [
+   {
+    "n": 0,
+    "name": "foot",
+    "material": "ashsteel",
+    "colour": "#93857a",
+    "inlays": [],
+    "tris": 46
+   },
+   {
+    "n": 1,
+    "name": "foot_ring",
+    "material": "ashsteel",
+    "colour": "#b9aa9c",
+    "inlays": [],
+    "tris": 32
+   },
+   {
+    "n": 2,
+    "name": "foot_ember_f",
+    "material": "ember",
+    "colour": "#dc6a1e",
+    "inlays": [],
+    "tris": 16
+   },
+   {
+    "n": 3,
+    "name": "foot_ember_b",
+    "material": "ember",
+    "colour": "#dc6a1e",
+    "inlays": [],
+    "tris": 16
+   },
+   {
+    "n": 4,
+    "name": "wood",
+    "material": "dark wood",
+    "colour": "#3f3029",
+    "inlays": [],
+    "tris": 16
+   },
+   {
+    "n": 5,
+    "name": "grip",
+    "material": "brown leather",
+    "colour": "#4f2e1e",
+    "inlays": [],
+    "tris": 16
+   },
+   {
+    "n": 6,
+    "name": "ring_low",
+    "material": "ashsteel",
+    "colour": "#b9aa9c",
+    "inlays": [],
+    "tris": 32
+   },
+   {
+    "n": 7,
+    "name": "ring_high",
+    "material": "ashsteel",
+    "colour": "#b9aa9c",
+    "inlays": [],
+    "tris": 32
+   },
+   {
+    "n": 8,
+    "name": "strap_0",
+    "material": "brown leather",
+    "colour": "#6b3f28",
+    "inlays": [],
+    "tris": 68
+   },
+   {
+    "n": 9,
+    "name": "strap_1",
+    "material": "brown leather",
+    "colour": "#6b3f28",
+    "inlays": [],
+    "tris": 68
+   },
+   {
+    "n": 10,
+    "name": "strap_2",
+    "material": "brown leather",
+    "colour": "#6b3f28",
+    "inlays": [],
+    "tris": 68
+   },
+   {
+    "n": 11,
+    "name": "strap_3",
+    "material": "brown leather",
+    "colour": "#6b3f28",
+    "inlays": [],
+    "tris": 68
+   },
+   {
+    "n": 12,
+    "name": "strap_stud_0",
+    "material": "ashsteel",
+    "colour": "#b3a89e",
+    "inlays": [],
+    "tris": 6
+   },
+   {
+    "n": 13,
+    "name": "strap_stud_1",
+    "material": "ashsteel",
+    "colour": "#b3a89e",
+    "inlays": [],
+    "tris": 6
+   },
+   {
+    "n": 14,
+    "name": "strap_stud_2",
+    "material": "ashsteel",
+    "colour": "#b3a89e",
+    "inlays": [],
+    "tris": 6
+   },
+   {
+    "n": 15,
+    "name": "strap_stud_3",
+    "material": "ashsteel",
+    "colour": "#b3a89e",
+    "inlays": [],
+    "tris": 6
+   },
+   {
+    "n": 16,
+    "name": "socket",
+    "material": "ashsteel",
+    "colour": "#93857a",
+    "inlays": [],
+    "tris": 108
+   },
+   {
+    "n": 17,
+    "name": "head",
+    "material": "ashsteel",
+    "colour": "#93857a",
+    "inlays": [
+     "#b9aa9c"
+    ],
+    "tris": 76
+   },
+   {
+    "n": 18,
+    "name": "crest",
+    "material": "ashsteel",
+    "colour": "#93857a",
+    "inlays": [
+     "#b9aa9c"
+    ],
+    "tris": 24
+   },
+   {
+    "n": 19,
+    "name": "poll",
+    "material": "ashsteel",
+    "colour": "#93857a",
+    "inlays": [
+     "#b9aa9c"
+    ],
+    "tris": 60
+   },
+   {
+    "n": 20,
+    "name": "seam_f",
+    "material": "ember",
+    "colour": "#dc6a1e",
+    "inlays": [],
+    "tris": 30
+   },
+   {
+    "n": 21,
+    "name": "seam_b",
+    "material": "ember",
+    "colour": "#dc6a1e",
+    "inlays": [],
+    "tris": 30
+   }
+  ]
+ },
+ "ashsteel_spear": {
+  "id": "ashsteel_spear",
+  "name": "Ashsteel Spear",
+  "tris": 782,
+  "gpu_verts": 1142,
+  "open_edges": 0,
+  "slivers": 0,
+  "size": [
+   0.133,
+   0.057,
+   2.063
+  ],
+  "min": [
+   -0.067,
+   -0.028,
+   -0.882
+  ],
+  "max": [
+   0.067,
+   0.028,
+   1.181
+  ],
+  "anchors": {
+   "grip_L": [
+    0,
+    0,
+    0.35
+   ],
+   "tip": [
+    0,
+    0,
+    1.181
+   ]
+  },
+  "parts": [
+   {
+    "n": 0,
+    "name": "foot",
+    "material": "ashsteel",
+    "colour": "#93857a",
+    "inlays": [],
+    "tris": 30
+   },
+   {
+    "n": 1,
+    "name": "foot_ring",
+    "material": "ashsteel",
+    "colour": "#b9aa9c",
+    "inlays": [],
+    "tris": 32
+   },
+   {
+    "n": 2,
+    "name": "foot_ember_f",
+    "material": "ember",
+    "colour": "#dc6a1e",
+    "inlays": [],
+    "tris": 8
+   },
+   {
+    "n": 3,
+    "name": "foot_ember_b",
+    "material": "ember",
+    "colour": "#dc6a1e",
+    "inlays": [],
+    "tris": 8
+   },
+   {
+    "n": 4,
+    "name": "wood",
+    "material": "dark wood",
+    "colour": "#3f3029",
+    "inlays": [],
+    "tris": 16
+   },
+   {
+    "n": 5,
+    "name": "grip",
+    "material": "brown leather",
+    "colour": "#4f2e1e",
+    "inlays": [],
+    "tris": 16
+   },
+   {
+    "n": 6,
+    "name": "ring_low",
+    "material": "ashsteel",
+    "colour": "#b9aa9c",
+    "inlays": [],
+    "tris": 32
+   },
+   {
+    "n": 7,
+    "name": "ring_high",
+    "material": "ashsteel",
+    "colour": "#b9aa9c",
+    "inlays": [],
+    "tris": 32
+   },
+   {
+    "n": 8,
+    "name": "strap_0",
+    "material": "brown leather",
+    "colour": "#6b3f28",
+    "inlays": [],
+    "tris": 68
+   },
+   {
+    "n": 9,
+    "name": "strap_1",
+    "material": "brown leather",
+    "colour": "#6b3f28",
+    "inlays": [],
+    "tris": 68
+   },
+   {
+    "n": 10,
+    "name": "strap_2",
+    "material": "brown leather",
+    "colour": "#6b3f28",
+    "inlays": [],
+    "tris": 68
+   },
+   {
+    "n": 11,
+    "name": "strap_3",
+    "material": "brown leather",
+    "colour": "#6b3f28",
+    "inlays": [],
+    "tris": 68
+   },
+   {
+    "n": 12,
+    "name": "strap_4",
+    "material": "brown leather",
+    "colour": "#6b3f28",
+    "inlays": [],
+    "tris": 68
+   },
+   {
+    "n": 13,
+    "name": "strap_stud_0",
+    "material": "ashsteel",
+    "colour": "#b3a89e",
+    "inlays": [],
+    "tris": 6
+   },
+   {
+    "n": 14,
+    "name": "strap_stud_1",
+    "material": "ashsteel",
+    "colour": "#b3a89e",
+    "inlays": [],
+    "tris": 6
+   },
+   {
+    "n": 15,
+    "name": "strap_stud_2",
+    "material": "ashsteel",
+    "colour": "#b3a89e",
+    "inlays": [],
+    "tris": 6
+   },
+   {
+    "n": 16,
+    "name": "strap_stud_3",
+    "material": "ashsteel",
+    "colour": "#b3a89e",
+    "inlays": [],
+    "tris": 6
+   },
+   {
+    "n": 17,
+    "name": "strap_stud_4",
+    "material": "ashsteel",
+    "colour": "#b3a89e",
+    "inlays": [],
+    "tris": 6
+   },
+   {
+    "n": 18,
+    "name": "socket",
+    "material": "ashsteel",
+    "colour": "#93857a",
+    "inlays": [],
+    "tris": 108
+   },
+   {
+    "n": 19,
+    "name": "ring_mid",
+    "material": "ashsteel",
+    "colour": "#b9aa9c",
+    "inlays": [],
+    "tris": 32
+   },
+   {
+    "n": 20,
+    "name": "head",
+    "material": "ashsteel",
+    "colour": "#93857a",
+    "inlays": [
+     "#b9aa9c",
+     "#dc6a1e"
+    ],
+    "tris": 98
+   }
+  ]
+ },
+ "ashsteel_polearm": {
+  "id": "ashsteel_polearm",
+  "name": "Ashsteel Polearm",
+  "tris": 866,
+  "gpu_verts": 1289,
+  "open_edges": 0,
+  "slivers": 0,
+  "size": [
+   0.304,
+   0.072,
+   2.094
+  ],
+  "min": [
+   -0.239,
+   -0.036,
+   -0.884
+  ],
+  "max": [
+   0.066,
+   0.036,
+   1.21
+  ],
+  "anchors": {
+   "grip_L": [
+    0,
+    0,
+    0.35
+   ],
+   "tip": [
+    0.05,
+    0,
+    1.21
+   ]
+  },
+  "parts": [
+   {
+    "n": 0,
+    "name": "foot",
+    "material": "ashsteel",
+    "colour": "#93857a",
+    "inlays": [],
+    "tris": 62
+   },
+   {
+    "n": 1,
+    "name": "foot_ring",
+    "material": "ashsteel",
+    "colour": "#b9aa9c",
+    "inlays": [],
+    "tris": 32
+   },
+   {
+    "n": 2,
+    "name": "foot_ember_f",
+    "material": "ember",
+    "colour": "#dc6a1e",
+    "inlays": [],
+    "tris": 24
+   },
+   {
+    "n": 3,
+    "name": "foot_ember_b",
+    "material": "ember",
+    "colour": "#dc6a1e",
+    "inlays": [],
+    "tris": 24
+   },
+   {
+    "n": 4,
+    "name": "wood",
+    "material": "dark wood",
+    "colour": "#3f3029",
+    "inlays": [],
+    "tris": 16
+   },
+   {
+    "n": 5,
+    "name": "grip",
+    "material": "brown leather",
+    "colour": "#4f2e1e",
+    "inlays": [],
+    "tris": 16
+   },
+   {
+    "n": 6,
+    "name": "ring_low",
+    "material": "ashsteel",
+    "colour": "#b9aa9c",
+    "inlays": [],
+    "tris": 32
+   },
+   {
+    "n": 7,
+    "name": "ring_high",
+    "material": "ashsteel",
+    "colour": "#b9aa9c",
+    "inlays": [],
+    "tris": 32
+   },
+   {
+    "n": 8,
+    "name": "strap_0",
+    "material": "brown leather",
+    "colour": "#6b3f28",
+    "inlays": [],
+    "tris": 68
+   },
+   {
+    "n": 9,
+    "name": "strap_1",
+    "material": "brown leather",
+    "colour": "#6b3f28",
+    "inlays": [],
+    "tris": 68
+   },
+   {
+    "n": 10,
+    "name": "strap_2",
+    "material": "brown leather",
+    "colour": "#6b3f28",
+    "inlays": [],
+    "tris": 68
+   },
+   {
+    "n": 11,
+    "name": "strap_3",
+    "material": "brown leather",
+    "colour": "#6b3f28",
+    "inlays": [],
+    "tris": 68
+   },
+   {
+    "n": 12,
+    "name": "strap_4",
+    "material": "brown leather",
+    "colour": "#6b3f28",
+    "inlays": [],
+    "tris": 68
+   },
+   {
+    "n": 13,
+    "name": "strap_stud_0",
+    "material": "ashsteel",
+    "colour": "#b3a89e",
+    "inlays": [],
+    "tris": 6
+   },
+   {
+    "n": 14,
+    "name": "strap_stud_1",
+    "material": "ashsteel",
+    "colour": "#b3a89e",
+    "inlays": [],
+    "tris": 6
+   },
+   {
+    "n": 15,
+    "name": "strap_stud_2",
+    "material": "ashsteel",
+    "colour": "#b3a89e",
+    "inlays": [],
+    "tris": 6
+   },
+   {
+    "n": 16,
+    "name": "strap_stud_3",
+    "material": "ashsteel",
+    "colour": "#b3a89e",
+    "inlays": [],
+    "tris": 6
+   },
+   {
+    "n": 17,
+    "name": "strap_stud_4",
+    "material": "ashsteel",
+    "colour": "#b3a89e",
+    "inlays": [],
+    "tris": 6
+   },
+   {
+    "n": 18,
+    "name": "socket",
+    "material": "ashsteel",
+    "colour": "#93857a",
+    "inlays": [],
+    "tris": 108
+   },
+   {
+    "n": 19,
+    "name": "ring_mid",
+    "material": "ashsteel",
+    "colour": "#b9aa9c",
+    "inlays": [],
+    "tris": 32
+   },
+   {
+    "n": 20,
+    "name": "head",
+    "material": "ashsteel",
+    "colour": "#93857a",
+    "inlays": [
+     "#b9aa9c",
+     "#dc6a1e"
+    ],
+    "tris": 118
+   }
+  ]
+ },
+ "ashsteel_crossbow": {
+  "id": "ashsteel_crossbow",
+  "name": "Ashsteel Crossbow",
+  "tris": 996,
+  "gpu_verts": 1696,
+  "open_edges": 0,
+  "slivers": 0,
+  "size": [
+   0.748,
+   0.644,
+   0.205
+  ],
+  "min": [
+   -0.64,
+   -0.322,
+   -0.086
+  ],
+  "max": [
+   0.108,
+   0.322,
+   0.119
+  ],
+  "anchors": {
+   "string_top": [
+    -0.42,
+    -0.302,
+    0.076
+   ],
+   "string_bot": [
+    -0.42,
+    0.302,
+    0.076
+   ],
+   "nock": [
+    -0.42,
+    0,
+    0.076
+   ],
+   "grip_L": [
+    -0.27,
+    0,
+    0.055
+   ],
+   "tip": [
+    -0.64,
+    0,
+    0.076
+   ]
+  },
+  "parts": [
+   {
+    "n": 0,
+    "name": "stock",
+    "material": "dark wood",
+    "colour": "#3f3029",
+    "inlays": [],
+    "tris": 76
+   },
+   {
+    "n": 1,
+    "name": "hand_grip",
+    "material": "dark wood",
+    "colour": "#3f3029",
+    "inlays": [],
+    "tris": 76
+   },
+   {
+    "n": 2,
+    "name": "butt",
+    "material": "ashsteel",
+    "colour": "#93857a",
+    "inlays": [
+     "#b9aa9c"
+    ],
+    "tris": 60
+   },
+   {
+    "n": 3,
+    "name": "body",
+    "material": "ashsteel",
+    "colour": "#93857a",
+    "inlays": [
+     "#b9aa9c"
+    ],
+    "tris": 36
+   },
+   {
+    "n": 4,
+    "name": "rail",
+    "material": "ashsteel",
+    "colour": "#93857a",
+    "inlays": [],
+    "tris": 60
+   },
+   {
+    "n": 5,
+    "name": "seam",
+    "material": "ember",
+    "colour": "#dc6a1e",
+    "inlays": [],
+    "tris": 28
+   },
+   {
+    "n": 6,
+    "name": "lock",
+    "material": "ashsteel",
+    "colour": "#93857a",
+    "inlays": [],
+    "tris": 60
+   },
+   {
+    "n": 7,
+    "name": "lock_top",
+    "material": "ashsteel",
+    "colour": "#b9aa9c",
+    "inlays": [],
+    "tris": 60
+   },
+   {
+    "n": 8,
+    "name": "trigger_guard",
+    "material": "ashsteel",
+    "colour": "#b9aa9c",
+    "inlays": [],
+    "tris": 44
+   },
+   {
+    "n": 9,
+    "name": "strap_a",
+    "material": "brown leather",
+    "colour": "#6b3f28",
+    "inlays": [],
+    "tris": 16
+   },
+   {
+    "n": 10,
+    "name": "strap_b",
+    "material": "brown leather",
+    "colour": "#6b3f28",
+    "inlays": [],
+    "tris": 16
+   },
+   {
+    "n": 11,
+    "name": "bow_block",
+    "material": "ashsteel",
+    "colour": "#93857a",
+    "inlays": [],
+    "tris": 60
+   },
+   {
+    "n": 12,
+    "name": "nose",
+    "material": "ashsteel",
+    "colour": "#b9aa9c",
+    "inlays": [],
+    "tris": 60
+   },
+   {
+    "n": 13,
+    "name": "limb_l",
+    "material": "ashsteel",
+    "colour": "#93857a",
+    "inlays": [
+     "#665950",
+     "#b9aa9c"
+    ],
+    "tris": 46
+   },
+   {
+    "n": 14,
+    "name": "root_l",
+    "material": "ashsteel",
+    "colour": "#b9aa9c",
+    "inlays": [],
+    "tris": 60
+   },
+   {
+    "n": 15,
+    "name": "tip_l",
+    "material": "ashsteel",
+    "colour": "#b9aa9c",
+    "inlays": [],
+    "tris": 60
+   },
+   {
+    "n": 16,
+    "name": "limb_r",
+    "material": "ashsteel",
+    "colour": "#93857a",
+    "inlays": [
+     "#665950",
+     "#b9aa9c"
+    ],
+    "tris": 46
+   },
+   {
+    "n": 17,
+    "name": "root_r",
+    "material": "ashsteel",
+    "colour": "#b9aa9c",
+    "inlays": [],
+    "tris": 60
+   },
+   {
+    "n": 18,
+    "name": "tip_r",
+    "material": "ashsteel",
+    "colour": "#b9aa9c",
+    "inlays": [],
+    "tris": 60
+   },
+   {
+    "n": 19,
+    "name": "string",
+    "material": "waxed string",
+    "colour": "#d1c5aa",
+    "inlays": [],
+    "tris": 12
+   }
+  ]
+ },
+ "ashsteel_shield": {
+  "id": "ashsteel_shield",
+  "name": "Ashsteel Shield",
+  "tris": 492,
+  "gpu_verts": 705,
+  "open_edges": 0,
+  "slivers": 0,
+  "size": [
+   0.591,
+   0.218,
+   0.875
+  ],
+  "min": [
+   -0.205,
+   -0.174,
+   -0.453
+  ],
+  "max": [
+   0.385,
+   0.045,
+   0.422
+  ],
+  "anchors": {},
+  "parts": [
+   {
+    "n": 0,
+    "name": "frame",
+    "material": "ashsteel",
+    "colour": "#93857a",
+    "inlays": [
+     "#665950",
+     "#b9aa9c"
+    ],
+    "tris": 220
+   },
+   {
+    "n": 1,
+    "name": "boss",
+    "material": "ashsteel",
+    "colour": "#93857a",
+    "inlays": [
+     "#b9aa9c"
+    ],
+    "tris": 44
+   },
+   {
+    "n": 2,
+    "name": "seam",
+    "material": "ember",
+    "colour": "#dc6a1e",
+    "inlays": [],
+    "tris": 20
+   },
+   {
+    "n": 3,
+    "name": "seam_low",
+    "material": "ember",
+    "colour": "#dc6a1e",
+    "inlays": [],
+    "tris": 44
+   },
+   {
+    "n": 4,
+    "name": "stud_0",
+    "material": "ashsteel",
+    "colour": "#b3a89e",
+    "inlays": [],
+    "tris": 12
+   },
+   {
+    "n": 5,
+    "name": "stud_1",
+    "material": "ashsteel",
+    "colour": "#b3a89e",
+    "inlays": [],
+    "tris": 12
+   },
+   {
+    "n": 6,
+    "name": "stud_2",
+    "material": "ashsteel",
+    "colour": "#b3a89e",
+    "inlays": [],
+    "tris": 12
+   },
+   {
+    "n": 7,
+    "name": "stud_3",
+    "material": "ashsteel",
+    "colour": "#b3a89e",
+    "inlays": [],
+    "tris": 12
+   },
+   {
+    "n": 8,
+    "name": "handle",
+    "material": "dark leather",
+    "colour": "#33261f",
+    "inlays": [],
+    "tris": 60
+   },
+   {
+    "n": 9,
+    "name": "strap",
+    "material": "dark leather",
+    "colour": "#33261f",
+    "inlays": [],
+    "tris": 56
+   }
+  ]
+ },
+ "ashsteel_hatchet": {
+  "id": "ashsteel_hatchet",
+  "name": "Ashsteel Hatchet",
+  "tris": 770,
+  "gpu_verts": 1170,
+  "open_edges": 0,
+  "slivers": 0,
+  "size": [
+   0.286,
+   0.068,
+   0.701
+  ],
+  "min": [
+   -0.208,
+   -0.034,
+   -0.152
+  ],
+  "max": [
+   0.078,
+   0.034,
+   0.549
+  ],
+  "anchors": {
+   "tip": [
+    0,
+    0,
+    0.549
+   ]
+  },
+  "parts": [
+   {
+    "n": 0,
+    "name": "foot",
+    "material": "ashsteel",
+    "colour": "#93857a",
+    "inlays": [],
+    "tris": 76
+   },
+   {
+    "n": 1,
+    "name": "foot_ember_f",
+    "material": "ember",
+    "colour": "#dc6a1e",
+    "inlays": [],
+    "tris": 22
+   },
+   {
+    "n": 2,
+    "name": "foot_ember_b",
+    "material": "ember",
+    "colour": "#dc6a1e",
+    "inlays": [],
+    "tris": 22
+   },
+   {
+    "n": 3,
+    "name": "haft",
+    "material": "dark wood",
+    "colour": "#3f3029",
+    "inlays": [],
+    "tris": 16
+   },
+   {
+    "n": 4,
+    "name": "strap_0",
+    "material": "brown leather",
+    "colour": "#6b3f28",
+    "inlays": [],
+    "tris": 68
+   },
+   {
+    "n": 5,
+    "name": "strap_1",
+    "material": "brown leather",
+    "colour": "#6b3f28",
+    "inlays": [],
+    "tris": 68
+   },
+   {
+    "n": 6,
+    "name": "strap_2",
+    "material": "brown leather",
+    "colour": "#6b3f28",
+    "inlays": [],
+    "tris": 68
+   },
+   {
+    "n": 7,
+    "name": "strap_3",
+    "material": "brown leather",
+    "colour": "#6b3f28",
+    "inlays": [],
+    "tris": 68
+   },
+   {
+    "n": 8,
+    "name": "socket",
+    "material": "ashsteel",
+    "colour": "#93857a",
+    "inlays": [],
+    "tris": 92
+   },
+   {
+    "n": 9,
+    "name": "head",
+    "material": "ashsteel",
+    "colour": "#93857a",
+    "inlays": [
+     "#b9aa9c"
+    ],
+    "tris": 58
+   },
+   {
+    "n": 10,
+    "name": "poll",
+    "material": "ashsteel",
+    "colour": "#b9aa9c",
+    "inlays": [],
+    "tris": 60
+   },
+   {
+    "n": 11,
+    "name": "block",
+    "material": "ashsteel",
+    "colour": "#93857a",
+    "inlays": [
+     "#b9aa9c"
+    ],
+    "tris": 52
+   },
+   {
+    "n": 12,
+    "name": "seam_f",
+    "material": "ember",
+    "colour": "#dc6a1e",
+    "inlays": [],
+    "tris": 28
+   },
+   {
+    "n": 13,
+    "name": "seam_b",
+    "material": "ember",
+    "colour": "#dc6a1e",
+    "inlays": [],
+    "tris": 28
+   },
+   {
+    "n": 14,
+    "name": "cap",
+    "material": "ashsteel",
+    "colour": "#93857a",
+    "inlays": [],
+    "tris": 44
+   }
+  ]
+ },
+ "ashsteel_pickaxe": {
+  "id": "ashsteel_pickaxe",
+  "name": "Ashsteel Pickaxe",
+  "tris": 852,
+  "gpu_verts": 1284,
+  "open_edges": 0,
+  "slivers": 0,
+  "size": [
+   0.494,
+   0.078,
+   0.807
+  ],
+  "min": [
+   -0.247,
+   -0.039,
+   -0.227
+  ],
+  "max": [
+   0.247,
+   0.039,
+   0.58
+  ],
+  "anchors": {
+   "tip": [
+    0,
+    0,
+    0.58
+   ]
+  },
+  "parts": [
+   {
+    "n": 0,
+    "name": "foot",
+    "material": "ashsteel",
+    "colour": "#93857a",
+    "inlays": [],
+    "tris": 76
+   },
+   {
+    "n": 1,
+    "name": "foot_ember_f",
+    "material": "ember",
+    "colour": "#dc6a1e",
+    "inlays": [],
+    "tris": 22
+   },
+   {
+    "n": 2,
+    "name": "foot_ember_b",
+    "material": "ember",
+    "colour": "#dc6a1e",
+    "inlays": [],
+    "tris": 22
+   },
+   {
+    "n": 3,
+    "name": "haft",
+    "material": "dark wood",
+    "colour": "#3f3029",
+    "inlays": [],
+    "tris": 16
+   },
+   {
+    "n": 4,
+    "name": "strap_0",
+    "material": "brown leather",
+    "colour": "#6b3f28",
+    "inlays": [],
+    "tris": 68
+   },
+   {
+    "n": 5,
+    "name": "strap_1",
+    "material": "brown leather",
+    "colour": "#6b3f28",
+    "inlays": [],
+    "tris": 68
+   },
+   {
+    "n": 6,
+    "name": "strap_2",
+    "material": "brown leather",
+    "colour": "#6b3f28",
+    "inlays": [],
+    "tris": 68
+   },
+   {
+    "n": 7,
+    "name": "strap_3",
+    "material": "brown leather",
+    "colour": "#6b3f28",
+    "inlays": [],
+    "tris": 68
+   },
+   {
+    "n": 8,
+    "name": "strap_4",
+    "material": "brown leather",
+    "colour": "#6b3f28",
+    "inlays": [],
+    "tris": 68
+   },
+   {
+    "n": 9,
+    "name": "socket",
+    "material": "ashsteel",
+    "colour": "#93857a",
+    "inlays": [],
+    "tris": 92
+   },
+   {
+    "n": 10,
+    "name": "points",
+    "material": "ashsteel",
+    "colour": "#93857a",
+    "inlays": [
+     "#b9aa9c"
+    ],
+    "tris": 88
+   },
+   {
+    "n": 11,
+    "name": "block",
+    "material": "ashsteel",
+    "colour": "#93857a",
+    "inlays": [
+     "#b9aa9c"
+    ],
+    "tris": 52
+   },
+   {
+    "n": 12,
+    "name": "seam_f",
+    "material": "ember",
+    "colour": "#dc6a1e",
+    "inlays": [],
+    "tris": 28
+   },
+   {
+    "n": 13,
+    "name": "seam_b",
+    "material": "ember",
+    "colour": "#dc6a1e",
+    "inlays": [],
+    "tris": 28
+   },
+   {
+    "n": 14,
+    "name": "cap",
+    "material": "ashsteel",
+    "colour": "#93857a",
+    "inlays": [],
+    "tris": 60
+   },
+   {
+    "n": 15,
+    "name": "cap_seam_f",
+    "material": "ember",
+    "colour": "#dc6a1e",
+    "inlays": [],
+    "tris": 14
+   },
+   {
+    "n": 16,
+    "name": "cap_seam_b",
+    "material": "ember",
+    "colour": "#dc6a1e",
+    "inlays": [],
+    "tris": 14
+   }
+  ]
  }
 }
