@@ -17,12 +17,20 @@ def fin(it, R, E, th, bind, both=True, thin=.0013, name='fin', ramp=HORN):
     n = len(R); v = []; N = []
     for i in range(n): t = R[min(n - 1, i + 1)] - R[max(0, i - 1)]; d = E[i] - R[i]; N.append(t.cross(d).normalized() if d.length > .002 else None)
     good = [i for i in range(n) if N[i]]; N = [N[min(good, key=lambda g: abs(g - i))] for i in range(n)]
+    for i in range(1, n): N[i] = N[i] if N[i].dot(N[i - 1]) > 0 else -N[i]
     for i in range(n):
         h = th / 2 * (.30 + .70 * math.sin(math.pi * clamp(i / (n - 1), .04, .96)) ** .6); w = N[i]; a, e = R[i], E[i]; m = a.lerp(e, .55)
         v += [a + w * h, m + w * h * .85, e + w * thin, e - w * thin, m - w * h * .85, a - w * h]
     F = [[i * 6 + j, i * 6 + (j + 1) % 6, (i + 1) * 6 + (j + 1) % 6, (i + 1) * 6 + j] for i in range(n - 1) for j in range(6)] + [[5, 4, 3, 2, 1, 0], [(n - 1) * 6 + j for j in range(6)]]
-    k = n // 2 * 6; way = (v[k + 1] - v[k]).cross(v[k + 6] - v[k]).dot(N[n // 2]) > 0
+    way = sum((v[k * 6 + 2] - v[k * 6]).cross(v[k * 6 + 6] - v[k * 6]).dot(N[k]) for k in range(n - 1)) > 0
     it.put(v, F if way else [q[::-1] for q in F], 'metal', bind, None, both, ramp=ramp, tone=.04, closed=False, name=name, smooth=34)
+
+def blunt(R, E, T, r=.006, bow=None, n=3, late=.8):
+    """Run a blade on from its last row to the point T and close it with a round end of radius r."""
+    a, e = R[-1], E[-1]; w0 = (e - a).length; m = a.lerp(e, .5); B = bow or m.lerp(T, .5); s = (e - a).normalized(); dr = (T - B).normalized(); s1 = (s - dr * s.dot(dr)).normalized(); g = 1 - r / (T - m).length
+    for i in range(1, n + 1): q = g * i / n; c = m * (1 - q) ** 2 + B * 2 * q * (1 - q) + T * q * q; w = mix(w0, 2 * r, (i / n) ** late) / 2; u = s.lerp(s1, i / n).normalized(); R.append(c - u * w); E.append(c + u * w)
+    c = R[-1].lerp(E[-1], .5)
+    for p in (40, 72): x = math.radians(p); R.append(c - s1 * r * math.cos(x) + dr * r * math.sin(x)); E.append(c + s1 * r * math.cos(x) + dr * r * math.sin(x))
 
 def rib(it, S, path, w, high, bind, both=True, n=9, ramp=None, name='flute', off=0., flat=0., dn=1):
     """A slim sharp rib along a path of (angle, height), running out at both ends. flat: share of the width that stays level, for a border."""
@@ -88,13 +96,11 @@ def shoulders(it, b, f):
     plate(it, G, -76, 76, .36, lambda s: .575 + .135 * pt(s, .22), cols=C, rows=(.35, .7), off=lambda s, t: Z(b, -.004, .002) + .008 * t, rim='blr', edges='blr', bind=LA, name='arm_plate', th=.005, lip=.02, **R2)
     K = lambda a, h_, o_=0.: G(a, h_, o_ + .006 * max(0., 1 - abs(a - 8) / 22) * soft((h_ - .12) / .1))
     plate(it, K, line((0, -40), (.2, -60), (.6, -82), (1, -74)), line((0, 40), (.2, 60), (.6, 84), (1, 76)), .02, lambda s: .385 + .115 * pt(s, .22), cols=C, rows=(.10, .28, .48, .68, .85), off=lambda s, t: .007 + .003 * (1 - soft(t / .15)) + .007 * soft((t - .55) / .45), rim='tblr', edges='tblr', bind=LA, name='cap', th=.006, lip=.025, **R1)
-    # the blade: a long base that climbs along the cap's inner edge from the front, then the free tip, outward and back
-    al, hl = curve((0, -66), (.5, -30), (1, 0)), curve((0, .23), (.4, .20), (1, .31)); m = 10; T_ = Vector((h.x + (.132, .124)[b.k] * f, h.y + (.122, .126)[b.k] * f, h.z + (.146, .160)[b.k] * f)); hi = curve((0, .002), (.35, .014), (.75, .030), (1, .037)); R, E = [], []
-    base = lambda t: K(al(t), hl(t), .006)
-    for i in range(m): t = i / (m - 1); g = (base(min(1, t + .03)) - base(max(0, t - .03))).normalized(); w = (K(al(t), hl(t), .05) - base(t)).normalized() + Vector((.10, .15, .45)); w = (w - g * w.dot(g)).normalized(); R.append(base(t)); E.append(base(t) + w * hi(t) * f)
-    r, e_ = R[-1], E[-1]; gr, ge = (R[-1] - R[-2]).normalized() * .040 * f + Vector((.006, 0, .022)), (E[-1] - E[-2]).normalized() * .050 * f + Vector((.004, 0, .014))      # both edges run on in their own direction and meet in the tip
-    for q in (.17, .34, .51, .68, .84, 1.): R.append(r * (1 - q) ** 2 + (r + gr) * 2 * q * (1 - q) + T_ * q * q); E.append(e_ * (1 - q) ** 2 + (e_ + ge) * 2 * q * (1 - q) + T_ * q * q)
-    fin(it, R, E, .017, LA, name='shoulder_fin')
+    # the fin: one broad blade seated along the top of the cap from front to back, swept on past it, with a round end
+    al, hl = curve((0, -40), (.5, 4), (1, 46)), curve((0, .30), (1, .345)); m = 9; hi = curve((0, .003), (.35, .020), (.7, .036), (1, .042)); R, E = [], []; base = lambda t: K(al(t), hl(t), .006)
+    for i in range(m): t = i / (m - 1); g = (base(min(1, t + .05)) - base(max(0, t - .05))).normalized(); w = Vector((.38, .10, .92)); w = (w - g * w.dot(g) * .8).normalized(); R.append(base(t)); E.append(base(t) + w * hi(t) * f)
+    e_ = E[-1]; rear = max(K(a, hl(1), .010).y for a in (60, 70, 76)); T_ = Vector((e_.x + .012 * f, rear + .054 * f, e_.z - .014 * f)); m_ = R[-1].lerp(e_, .5); g_ = Vector((0, 1, -.12)); blunt(R, E, T_, .0070, bow=m_ + g_ * (T_ - m_).length * .5, n=6, late=1.25)
+    fin(it, R, E, .018, LA, thin=.0020, name='shoulder_fin')
 
 def hands(b):
     it = new(b, 'Swift Gauntlets', 'hands'); glove(it, b, MAIL); J, e = b.J['LeftForeArm'], b.E['LeftForeArm']; d = (e - J).normalized(); L = (e - J).length; B = {'LeftForeArm': 1}; f = (1., .9)[b.k]
@@ -103,8 +109,8 @@ def hands(b):
     plate(it, V, -180, 180, tp, lo, cols=SP(14), rows=(.12, .32, .55, .78, .9), off=sh, rim='tb', edges='tb', bind=B, name='shell', lip=.03, **R2)
     S4 = lambda a, h, o=0.: V(a, h, o + .0035); rib(it, S4, [(48, .050), (44, .5 * L), (36, L - .045 * f)], lambda t: .0040 * math.sin(math.pi * clamp(t, .03, .97)) ** .7, .0040, B, n=7)
     # the blade: along the outer back edge, highest at the elbow, its point just past it
-    n = 11; hh_ = lambda t: mix(L - .020 * f, .010, t); hi = curve((0, .004), (.3, .012), (.7, .030 * f), (1, .046 * f)); R = [V(-24, hh_(i / 8), .004 + .007 * soft((i / 8 - .75) / .25)) for i in range(9)]; E = [V(-26, hh_(i / 8) - .012 * soft(i / 8), .006 + hi(i / 8)) for i in range(9)]; tip = V(-28, .010, .050 * f) - d * .046 * f
-    R += [R[-1].lerp(tip, q) for q in (.5, 1.)]; E += [E[-1].lerp(tip, q) for q in (.5, 1.)]; fin(it, R, E, .010, B, name='elbow_fin')
+    n = 11; hh_ = lambda t: mix(L - .020 * f, .010, t); hi = curve((0, .004), (.3, .012), (.7, .022 * f), (1, .030 * f)); R = [V(-24, hh_(i / 8), .004 + .007 * soft((i / 8 - .75) / .25)) for i in range(9)]; E = [V(-26, hh_(i / 8) - .012 * soft(i / 8), .006 + hi(i / 8)) for i in range(9)]; blunt(R, E, V(-28, .010, .028 * f) - d * .032 * f, .0060)
+    fin(it, R, E, .011, B, thin=.0018, name='elbow_fin')
     p, x, nn, u = hand_frame(b); hh, ht = b.J['LeftHand'], b.E['LeftHand']; hl = (ht - hh).length; hb = tuple(q for q in set(b.dom) if q.startswith('LeftHand') and 'Thumb' not in q); HB_ = {'LeftHand': 1}
     M = Limb(b, hb, hh, ht - hh, nn, [(k * hl, .0085) for k in (.05, .3, .6, .85, 1.)], second=(0, 1, 0), half=.012); M.keel = lambda a, h: .003 * max(0., 1 - abs(a - 20) / 30); cc = (.13, .27, .42, .5, .58, .73, .87)
     for h0, h1, a0, a1, o_ in ((.66, .98, -48, 92, .0008), (.48, .80, -54, 98, .0036), (-.12, .62, -62, 106, .0066)):
@@ -154,8 +160,8 @@ def knees(it, b, f):
     for g in (-1, 1): rib(it, S3, [(g * 9, hz(Z(b, .235, .238))), (g * 17, hz(Z(b, .330, .336))), (g * 27, hz(Z(b, .415, .424)))], lambda t: .0040 * math.sin(math.pi * clamp(t, .03, .97)) ** .7, .0042, KN, n=8)
     def blade(a, z0, z1, high, tip, name):      # shin blades: root climbs the side, the edge leans back and ends in a point above it
         z = lambda t: hz(mix(z0, z1, t)); n = 9; hi = curve((0, .002), (.35, high * .45), (.8, high), (1, high)); back = Vector((0, 1, 0)); R = [G(a, z(i / 8), .003) for i in range(n)]; E = [G(a, z(i / 8), .004 + hi(i / 8)) + back * hi(i / 8) * 1.0 for i in range(n)]; P = E[-1] - dn * tip + back * tip * .5 + (E[-1] - R[-1]).normalized() * tip * .15
-        R += [R[-1].lerp(P, q) for q in (.5, 1.)]; E += [E[-1].lerp(P, q) for q in (.5, 1.)]; fin(it, R, E, .009, KN, name=name)
-    blade(92, Z(b, .200, .200), Z(b, .430, .440), .034 * f, .055 * f, 'shin_fin'); blade(-84, Z(b, .250, .252), Z(b, .392, .400), .011 * f, .020 * f, 'shin_fin_short')
+        blunt(R, E, P, .0060); fin(it, R, E, .010, KN, thin=.0018, name=name)
+    blade(92, Z(b, .200, .200), Z(b, .430, .440), .017 * f, .036 * f, 'shin_fin')
     kt, kb = Z(b, .628, .640), Z(b, .435, .447); w = line((0, 9), (.40, 50), (1, 3)); inn = lambda s: soft((.34 - s) / .30)
     plate(it, K, lambda t: -.78 * w(t), w, hz(kt), hz(kb), cols=(.14, .30, .44, .58, .76, .90), rows=(.10, .25, .40, .55, .72, .88), off=lambda s, t: .010 + .009 * math.sin(math.pi * clamp(t * .9 + .05)) ** .8 - .008 * inn(s), rim='tblr', edges='tblr', bind=TH, name='knee', lip=.018, th=.006, inside=True, **R2)
 
@@ -188,7 +194,7 @@ def head(b):
     for a, z in ((30, .050), (43, .043)): slot(it, SF, a, eye - z * f, .0190 * f, .0034 * f, 74, HD)
     plate(it, H, 180, 80, nb + .080, lambda s: nb - (.012, .002)[b.k] + .014 * s - .008 * (1 - soft(s / .2)), cols=SP(7), rows=(.3, .55, .8), off=lambda s, t: .0020 + .0045 * (1 - soft((s - .7) / .3)) * soft(t / .3) + .020 * f * soft((t - .25) / .75) ** 1.4 * (1 - .75 * soft((s - .55) / .45)), rim='b', edges='tbr', bind=HD, center=True, name='neck_guard', lip=.03, **R2)
     # the crest: one tall blade on the center line, highest just behind the crown, running down to the nape
-    c = Vector((0, cy, z0)); n = 17; R, E = [], []; pk = Z(b, 1.792, 1.750) - ap; hi = line((0, .004), (.1875, .020 * f), (.375, .048 * f), (.5, .070 * f), (.5625, .080 * f), (.625, .040 * f), (.6875, .026 * f), (.8125, .014 * f), (1, .002)); bk_ = line((0, 0), (.1875, .004), (.375, .020), (.5, .044), (.5625, .066), (.625, .020), (.6875, .006), (1, 0))
+    c = Vector((0, cy, z0)); n = 17; R, E = [], []; pk = Z(b, 1.792, 1.750) - ap; hi = line((0, .004), (.1875, .020 * f), (.375, .048 * f), (.5, .070 * f), (.5625, .080 * f), (.625, .052 * f), (.6875, .026 * f), (.8125, .014 * f), (1, .002)); bk_ = line((0, 0), (.1875, .004), (.375, .020), (.5, .044), (.5625, .066), (.625, .036), (.6875, .006), (1, 0))
     for i in range(n):
         t = i / (n - 1); q = mix(math.radians(-68), math.radians(112), t); u = Vector((0, math.sin(q), math.cos(q))); lo_, hi_ = 0., .4
         for _ in range(24):      # where this ray leaves the skull

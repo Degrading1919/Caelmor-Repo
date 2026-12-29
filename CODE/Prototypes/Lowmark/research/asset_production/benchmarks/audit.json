@@ -7000,17 +7000,17 @@
   "name": "Skirl Swift Gauntlets",
   "category": "hands",
   "family": "steel",
-  "tris": 2770,
+  "tris": 2842,
   "budget": 9000,
-  "gpu_verts": 2748,
+  "gpu_verts": 2812,
   "zones": 2,
   "draw_calls": 1,
   "open_edges": 0,
-  "sliver_tris": 5,
+  "sliver_tris": 0,
   "size": [
    0.806,
    0.223,
-   0.414
+   0.4
   ],
   "min": [
    -0.403,
@@ -7020,30 +7020,30 @@
   "max": [
    0.403,
    0.124,
-   1.158
+   1.144
   ],
   "anchors": {},
   "set": "skirl_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 183572
+  "glb_bytes": 187588
  },
  "skirl_hands_male": {
   "id": "skirl_hands_male",
   "name": "Skirl Swift Gauntlets",
   "category": "hands",
   "family": "steel",
-  "tris": 2772,
+  "tris": 2844,
   "budget": 9000,
-  "gpu_verts": 2701,
+  "gpu_verts": 2761,
   "zones": 2,
   "draw_calls": 1,
   "open_edges": 0,
-  "sliver_tris": 6,
+  "sliver_tris": 0,
   "size": [
    0.908,
    0.224,
-   0.442
+   0.426
   ],
   "min": [
    -0.454,
@@ -7053,13 +7053,13 @@
   "max": [
    0.454,
    0.128,
-   1.173
+   1.156
   ],
   "anchors": {},
   "set": "skirl_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 181244
+  "glb_bytes": 185036
  },
  "skirl_head_female": {
   "id": "skirl_head_female",
@@ -7132,25 +7132,25 @@
   "name": "Skirl Split-Tail Leg Armor",
   "category": "legs",
   "family": "steel",
-  "tris": 5260,
+  "tris": 5076,
   "budget": 9000,
-  "gpu_verts": 5132,
+  "gpu_verts": 4954,
   "zones": 3,
   "draw_calls": 1,
   "open_edges": 0,
-  "sliver_tris": 11,
+  "sliver_tris": 0,
   "size": [
-   0.514,
+   0.508,
    0.334,
    0.949
   ],
   "min": [
-   -0.257,
+   -0.254,
    -0.15,
    0.139
   ],
   "max": [
-   0.257,
+   0.254,
    0.185,
    1.088
   ],
@@ -7158,32 +7158,32 @@
   "set": "skirl_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 332020
+  "glb_bytes": 320952
  },
  "skirl_legs_male": {
   "id": "skirl_legs_male",
   "name": "Skirl Split-Tail Leg Armor",
   "category": "legs",
   "family": "steel",
-  "tris": 5260,
+  "tris": 5076,
   "budget": 9000,
-  "gpu_verts": 5150,
+  "gpu_verts": 4967,
   "zones": 3,
   "draw_calls": 1,
   "open_edges": 0,
-  "sliver_tris": 10,
+  "sliver_tris": 0,
   "size": [
-   0.523,
+   0.508,
    0.349,
    0.904
   ],
   "min": [
-   -0.262,
+   -0.254,
    -0.157,
    0.139
   ],
   "max": [
-   0.262,
+   0.254,
    0.191,
    1.044
   ],
@@ -7191,23 +7191,23 @@
   "set": "skirl_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 333320
+  "glb_bytes": 321968
  },
  "skirl_torso_female": {
   "id": "skirl_torso_female",
   "name": "Skirl Finned Plate",
   "category": "torso",
   "family": "steel",
-  "tris": 4982,
+  "tris": 5006,
   "budget": 9000,
-  "gpu_verts": 4485,
+  "gpu_verts": 4501,
   "zones": 2,
   "draw_calls": 1,
   "open_edges": 0,
-  "sliver_tris": 4,
+  "sliver_tris": 0,
   "size": [
    0.707,
-   0.356,
+   0.388,
    0.531
   ],
   "min": [
@@ -7217,30 +7217,30 @@
   ],
   "max": [
    0.354,
-   0.186,
+   0.218,
    1.479
   ],
   "anchors": {},
   "set": "skirl_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 294228
+  "glb_bytes": 295268
  },
  "skirl_torso_male": {
   "id": "skirl_torso_male",
   "name": "Skirl Finned Plate",
   "category": "torso",
   "family": "steel",
-  "tris": 4972,
+  "tris": 4996,
   "budget": 9000,
-  "gpu_verts": 4482,
+  "gpu_verts": 4506,
   "zones": 2,
   "draw_calls": 1,
   "open_edges": 0,
-  "sliver_tris": 5,
+  "sliver_tris": 0,
   "size": [
    0.849,
-   0.387,
+   0.408,
    0.614
   ],
   "min": [
@@ -7250,14 +7250,14 @@
   ],
   "max": [
    0.424,
-   0.206,
+   0.227,
    1.527
   ],
   "anchors": {},
   "set": "skirl_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 294124
+  "glb_bytes": 295612
  },
  "slagbeetle_feet_female": {
   "id": "slagbeetle_feet_female",
