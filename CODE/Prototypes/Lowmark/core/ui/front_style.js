@@ -148,6 +148,7 @@ export function frontStyle() {
 #shape .pick button:hover svg path{fill:#b8402a}
 #shape .pick span{text-align:center;font:700 .96rem 'Palatino Linotype',Georgia,serif;color:#2b1b0c;line-height:1.05}
 #shape .pick span small{display:block;font:italic .66rem Georgia,serif;color:#7a5a36;letter-spacing:.04em}
+#shape .row.off{opacity:.5}#shape .row.off .pick button{visibility:hidden}
 #shape .sws{display:flex;flex-wrap:wrap;gap:.26rem}
 #shape .sw{pointer-events:auto;width:1.56rem;height:1.56rem;border-radius:50%;padding:0;cursor:pointer;border:1px solid #2a1a0c;
  background-image:radial-gradient(circle at 34% 28%,#ffffff70,#fff0 46%),radial-gradient(circle at 60% 75%,#0000 40%,#0006);box-shadow:0 1px 2px #5a3a1a88,inset 0 -1px 2px #0005;transition:transform .12s}

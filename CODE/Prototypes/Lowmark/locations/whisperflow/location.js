@@ -44,6 +44,7 @@ const SPOTS = [
 // their own kit/figure.js figures, placed and roamed by the host (Host/Wander.cs);
 // the yard's poses for them are hidden. The yard's other people are client
 // walkers (BYSTANDERS) that wander a box round their spot on open ground.
+const SACKS = [[-22.9, -22.3, .4], [-22.7, -23.3, 1.3], [-22.1, -23.9, 2.1]];   // polish 7: delivered loads by the camp ring
 const TRUNK = 8;   // yard.js: four carts and horses, then Nan's trunk
 const DISTRICT = {9: 'maelin', 10: 'hollis', 11: 'wynn', 12: 'nan', 13: 'tovin', 16: 'dace'};
 const BYSTANDERS = [14, 15, 17, 18, 19, 20];
@@ -54,6 +55,7 @@ export default function whisperflow(ctx) {
  // have gone, who stays at the camp and what the camp holds.
  const after = ctx.def?.client?.settled || null;
  let camp = null, gone = [], settledNow = null, built = false, writs = null, delivered = [];
+ let silt = null, siltGone = false;
  let panel = null, plants, district, reflect, floor, ticks = [], flats = [], marker, rise, props = null;
  const walkers = [];
  // WS4 crossing cutscene: the ferry's position along the lane while a scene plays, and Maelin poling it.
@@ -155,6 +157,11 @@ export default function whisperflow(ctx) {
   steps.position.set(4, .54, 4.5); panel.add(steps); floors.push(steps);
   // WS3 hero props at the quest targets (after the panel, so its random draws are unchanged).
   props = landingProps(panel, ctx.time); lights.push(props.light);
+  // Polish 7 (blind playtest 6: "Clear the silt" changed nothing to see): a low bank of silt lies over
+  // the footing stone until the player clears it (present: silt_clear), then it washes down and away.
+  {const sg = new T.CylinderGeometry(.74, .95, .16, 16, 1); const sp = sg.attributes.position; for (let i = 0; i < sp.count; i++) {const a = Math.atan2(sp.getZ(i), sp.getX(i)); if (sp.getY(i) > 0) sp.setY(i, sp.getY(i) + .03 * sin(a * 3) + .02 * sin(a * 7))} sg.computeVertexNormals();
+   silt = new T.Mesh(sg, new T.MeshStandardMaterial({color: 0x51432f, roughness: 1, flatShading: true})); silt.name = 'Silt over the footing';
+   silt.position.set(46, H(46, -.8) + .15, -.8); silt.userData.y = silt.position.y; silt.receiveShadow = true; panel.add(silt)}
   // pt3: a wooden signpost where the ferry road leaves the far bank, its arm pointing up the
   // road. Pre-EoC RuneScape puts signposts at road junctions, examined for the way (the wiki's
   // Signpost page). Examine reads it; no new place is named, only Brookhollow at the road's end.
@@ -183,7 +190,9 @@ export default function whisperflow(ctx) {
   // Polish 6 (blind playtest 5: "the sacks vanish when I set them down"): each load the player sets
   // down at the camp ring stays there as two sacks by the ring, as Tutorial Island leaves what you
   // make or bring where you put it; the settled camp (quest done) keeps its own pile.
-  delivered = [[-22, -27, .4], [-22.4, -26.2, 1.3], [-22.7, -25.6, 2.1]].map(([x, z, a], i) => {const k = new Mesher(7400 + i); sackPile(k, x, H(x, z), z, a, {n: 2, rows: 1, top: 0}); const m = k.build('Delivered sacks ' + (i + 1)); m.visible = false; panel.add(m); return m});
+  // Polish 7: they lie along the far (south-west) edge of the moved ring, away from the road in,
+  // clear of the fire and the deposit chest (pt6 read the chest among them as a red sack).
+  delivered = SACKS.map(([x, z, a], i) => {const k = new Mesher(7400 + i); sackPile(k, x, H(x, z), z, a, {n: 2, rows: 1, top: 0}); const m = k.build('Delivered sacks ' + (i + 1)); m.visible = false; panel.add(m); return m});
   built = true;
   return panel;
  }
@@ -210,10 +219,16 @@ export default function whisperflow(ctx) {
   // Quest consequences shown in the world: the weathered post is gone once picked up.
   present(flags) {
    if (props?.oldPost) props.oldPost.visible = !flags.has('post_found');
+   siltGone = flags.has('silt_clear');
+   if (silt && !silt.userData.seen) {silt.userData.seen = true; if (siltGone) silt.scale.y = .02}   // already cleared at login: no replay
    delivered.forEach((m, i) => {m.visible = flags.has('sack' + (i + 1) + '_done') && !flags.has('quest_done')});
    // Polish 6 (pt5): the emergency writ ("OPEN") comes down from the tollpost once Hollis shuts the
    // crossing, so the board shows only the chalked "CROSSING SHUT".
-   if (panel) {writs ??= []; if (!writs.length) panel.traverse(m => {if (m.isMesh && m.material?.map?.name === 'Emergency writ') writs.push(m)}); for (const m of writs) m.visible = !flags.has('crossing_closed')}
+   // Polish 7 (blind playtest 6: "the CROSSING SHUT / OPEN sign never changes"): the writ list was kept
+   // from the first panel built, so after the Landing was rebuilt (streamed out and back) it hid meshes
+   // no longer in the scene. It is looked up again whenever the panel is a new one.
+   if (panel && writs?.panel !== panel) {writs = []; writs.panel = panel}
+   if (panel) {writs ??= []; if (!writs.length) panel.traverse(m => {if (m.isMesh && m.material?.map?.name === 'Emergency writ') writs.push(m)}); for (const m of writs) m.material.visible = !flags.has('crossing_closed')}   // polish 7: the material, since the camera cut-away restores mesh visibility
    // After The True Line the carts have crossed and the camp has settled.
    const settled = !!after && flags.has(after.flag);
    if (after && built && settled !== settledNow) {
@@ -235,6 +250,8 @@ export default function whisperflow(ctx) {
   // fire's ring, Nan's trunk once carried up): a player standing inside one is drawn at its edge.
   standOff(x, z) {
    const solids = [[-24, -26, 1.05]];
+   // Polish 7 (pt6: the player stood in the delivered sack pile): the sacks are solid too.
+   delivered.forEach((m, i) => {if (m.visible) solids.push([SACKS[i][0], SACKS[i][1], .62])});
    if (marker?.visible) solids.push([marker.position.x, marker.position.z, .62]);
    const tr = district?.actors?.[TRUNK]; if (tr) solids.push([tr.position.x, tr.position.z, .75]);
    for (const [cx, cz, r] of solids) {const dx = x - cx, dz = z - cz, d = hypot(dx, dz); if (d < r) {const k = d > .01 ? r / d : 1; return d > .01 ? [cx + dx * k, cz + dz * k] : [cx + r, cz]}}
@@ -254,6 +271,7 @@ export default function whisperflow(ctx) {
    return undefined;
   },
   update(t, dt, focus) {
+   if (silt) {const s = silt.scale.y + (siltGone ? -dt * .7 : 1); silt.scale.y = Math.max(.02, Math.min(1, s)); silt.position.y = silt.userData.y - .1 * (1 - silt.scale.y); silt.visible = silt.scale.y > .03}
    ticks.forEach(fn => fn(t)); breeze.value = t; props?.update(t, ctx.cam);
    for (const p of walkers) {if (!p.o.visible) continue; const st = p.w.step(dt); p.o.position.set(st.u, H(st.u, st.v), st.v); p.o.rotation.y = st.yaw; stride(p.o, t, dt)}
    const live = ctx.live, st = live?.state, p = ctx.player.position;
@@ -283,7 +301,10 @@ export default function whisperflow(ctx) {
    rise.visible = (st?.me?.rise || 0) > 0;
    if (rise.visible) {
     const k = st.me.rise / 100;
-    rise.position.set(46, world.seat(46, -.8) + .04 + .25 * sin(PI * k), -.8); rise.scale.setScalar(.6 + .5 * sin(PI * k));
+    // Polish 7 (blind playtest 6: "nothing visible happens during Watch the river"): the water climbs to
+    // the notch (0.45 m) and turns on itself while it stands there, and a camera shot (content cutscene
+    // river_reads_mark) frames it.
+    rise.position.set(46, world.seat(46, -.8) + .04 + .45 * sin(PI * k), -.8); rise.scale.setScalar(.7 + .7 * sin(PI * k)); rise.rotation.y = t * 1.4;
     rise.userData.rings.forEach((m, i) => {const a = (t * .55 + i / 3) % 1; m.scale.setScalar(.6 + 1.8 * a); m.material.opacity = .55 * (1 - a)});
    }
    void focus; void dt;
@@ -316,7 +337,10 @@ export default function whisperflow(ctx) {
   // host's two ends. Returns the camera focus (the moving deck) and where the
   // player stands on it.
   scene(name, k, d) {
-   if (k === null || k === undefined) {ride = null; if (pilot) pilot.visible = false; return null}
+   // Polish 7 (blind playtest 6: after the crossing the ferry was drawn back at the Landing pier): the
+   // far slip lies outside this location's area, so update() stops when the player lands there and the
+   // ferry kept its last idle place. The scene's end now leaves it moored at the slip it went to.
+   if (k === null || k === undefined) {if (ride !== null && flats[0]) {const zEnd = name === 'ferry_back' ? 9.6 : name === 'ferry_out' ? 22.4 : ride; flats[0].position.z = zEnd; flats[0].visible = true; flats[1].visible = false} ride = null; if (pilot) pilot.visible = false; return null}
    if (name !== 'ferry_out' && name !== 'ferry_back' || !panel) return null;
    const out = name === 'ferry_out', z0 = out ? 9.6 : 22.4, z1 = out ? 22.4 : 9.6;
    const m = k < .14 ? 0 : k > .86 ? 1 : (k - .14) / .72, e = m * m * (3 - 2 * m);

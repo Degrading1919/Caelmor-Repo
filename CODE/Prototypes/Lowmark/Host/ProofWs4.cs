@@ -82,6 +82,15 @@ static partial class Host
         Op(L,"run","",1);Settle();
         Ok(Step()=="talk","running learned, talking comes next");
         // Conditional dialogue before talk: nothing yet. Talk to both sides.
+        // Polish 7 (blind playtest 6): talking to one person opens that person, and the two who argue at
+        // the tollpost never stand inside each other (people keep Wander.Apart between them).
+        Op(L,"talk","maelin");for(int i=0;i<120&&(p.Moving||view?["talk"]==null&&view?["say"]==null);i++)Frame(true);
+        string? talkedTo=view?["talk"]?["id"]?.GetValue<string>();
+        Op(L,"talk","hollis");for(int i=0;i<120&&(p.Moving||view?["talk"]?["id"]?.GetValue<string>()!="hollis"&&view?["say"]==null);i++)Frame(true);
+        string? talkedTo2=view?["talk"]?["id"]?.GetValue<string>();
+        Op(L,"cancel","");for(int i=0;i<300;i++)Frame(true);
+        float tollGap=Wander.ClosestPair(p,Data.targets[Index("maelin")].x,Data.targets[Index("maelin")].z,5);
+        Ok(talkedTo=="maelin"&&talkedTo2=="hollis"&&tollGap>=Wander.Apart-.05f,$"Talk-to Maelin never opens Hollis and Talk-to Hollis never opens Maelin ({talkedTo}, {talkedTo2}); the people at the tollpost stay {tollGap:F2} m apart (at least {Wander.Apart})");
         Drive(L,"hear_river hear_order settle",false);Settle();
         Ok(Step()=="journal"&&Tabs().Contains("quests")&&view?["lessons"]?["flash"]?.GetValue<string>()=="quests","the Quest tab appears and flashes when the journal is taught");
         Op(L,"learn","journal");Settle();
@@ -126,9 +135,26 @@ static partial class Host
         Ok(quietSeen,"the hint panel and arrows hide during the discovery at the stone (TL §8: no interface)");
         Drive(L,"maelin_after",false);Settle();
         Ok(Step()=="prove","then the proof for Hollis");
-        Drive(L,"proof_notches proof_walk close_crossing",false);Settle();
+        // Polish 7 (blind playtest 6, r1_74): choosing "Go down to the bank..." also played "Here's the old
+        // post..." and then "Show the two proofs" aloud. A choice does exactly what it says: one proof,
+        // the shutting still waits for a second, and no option label is ever a spoken line.
+        int sp0=says.Count;
+        Drive(L,"proof_walk",false);Settle();
+        int hollisT=Index("hollis");var offered=p.Topics(hollisT).Select(i=>Data.actions[i].id).ToArray();
+        Ok(p.Game.Has("proof_walk")&&!p.Game.Has("proof_notches")&&!p.Game.Has("crossing_closed")&&offered.Contains("proof_notches")&&!offered.Contains("close_crossing"),$"choosing the walk to the bank gives that proof only; the old post is still an open choice and the crossing is not shut yet (offered: {string.Join(",",offered)})");
+        Drive(L,"proof_notches close_crossing",false);Settle();
+        var proofSays=says.Skip(sp0).ToArray();
+        var labels=Data.actions.Where(a=>a.kind=="dialogue").Select(a=>a.label).ToHashSet();
+        var spokenLabels=says.SelectMany(t=>t.Split(" / ")).Select(x=>x[(x.IndexOf(": ")+2)..]).Where(labels.Contains).Distinct().ToArray();
+        Ok(spokenLabels.Length==0&&proofSays.Any(t=>t.StartsWith("Hollis Avery: The earth's fresh"))&&proofSays.Any(t=>t.Contains("Whisperflow crossing is shut")),$"the host never sends an option's label as a spoken line, so the player's choice is shown once, as the player's own ({string.Join(" | ",spokenLabels)}); each proof gets its own reply ({string.Join(" | ",proofSays)})");
         Ok(Step()=="carry","after the proof, moving the camp follows");
-        Drive(L,"lift1 deliver1 lift2 deliver2 lift3",false);Settle();
+        // Polish 7 (blind playtest 6: "I stepped into the ring and nothing happened"): carrying a load, a walk
+        // that ends inside the set-down ring sets it down; no second click on the ring is needed.
+        Drive(L,"lift1",false);
+        var ring=p.Game.CurrentTargetPosition(Index("camp"));
+        L.Receive(world,new(++seq+L.Ack,"move","",ring.X+1.1f,ring.Z+.6f));for(int i=0;i<900&&(i<3||p.Moving||p.Game.Carry.Length>0&&!p.Game.Has("sack1_done"));i++)Frame(true);Settle();
+        Ok(p.Game.Has("sack1_done")&&p.Game.Carry.Length==0,$"walking into the set-down ring with a sack sets it down (carry '{p.Game.Carry}', at {p.X:F1},{p.Z:F1}, ring {ring.X:F1},{ring.Z:F1})");
+        Drive(L,"lift2 deliver2 lift3",false);Settle();
         Ok(Step()=="boar",$"the boar in the grain takes over the hint (step {Step()}, boar {p.CanFight(Array.FindIndex(Data.enemies,e=>e.id=="boar"))}, dead {p.Game.Has("boar_dead")})");
         Drive(L,"deliver3 trunk_lift trunk_set !boar",false);Settle();
         Ok(Step()=="uphill",$"the camp settled next (step {Step()}, flags {string.Join(",",new[]{"sack1_done","sack2_done","sack3_done","trunk_done","boar_dead","people_uphill"}.Where(p.Game.Has))})");
@@ -137,6 +163,11 @@ static partial class Host
         // The deposit chest, taught before the crossing as Tutorial Island's bank tutor does:
         // open it, put something in, take it back out (Director ruling 2026-12-24).
         var chest=Data.banks!.First(b=>b.id=="landing_deposit_chest");
+        // Polish 7 (blind playtest 6: clicking the chest opened Hollis standing on it): nobody stands on the chest.
+        {var cp=Resident.BankPoint(chest);for(int i=0;i<300;i++)Frame(true);
+         var onChest=Data.targets.Select((t,i)=>(t,i)).Where(x=>x.t.kind=="npc"&&Placed(x.t.id)&&p.Game.TargetVisible(x.i)).Select(x=>(x.t.id,d:MathF.Sqrt((x.t.x-cp.x)*(x.t.x-cp.x)+(x.t.z-cp.z)*(x.t.z-cp.z)))).Where(x=>x.d<1.2f).ToArray();
+         float campGap=Wander.ClosestPair(p,cp.x,cp.z,6);
+         Ok(onChest.Length==0&&campGap>=Wander.Apart-.25f,$"nobody stands on the deposit chest ({string.Join(",",onChest.Select(x=>x.id+" "+x.d.ToString("F2")))}), and the people at the camp stay {campGap:F2} m apart");}
         Ok(view?["lessons"]?["arrow"]?["target"]?.GetValue<string>()=="bank:"+chest.id,"the deposit chest lesson points its arrow at the chest by the fire");
         Ok(view?["near"]?.AsArray().FirstOrDefault(e=>e?["id"]?.GetValue<string>()=="bank:"+chest.id)?["opts"]?[0]?["o"]?.GetValue<string>()=="Open","while learning, the chest's first option is Open");
         Op(L,"bank",chest.id);for(int i=0;i<120&&(p.Moving||p.OpenBank==null);i++)Frame(true);Settle();
@@ -256,8 +287,10 @@ static partial class Host
          var seatAfter=Lessons.Sets[0].steps.First(x=>x.id=="seat").variants!.First(v=>v.when.flags?.Contains("discovery_finished")==true).task;
          Ok(sp.Game.Has("discovery_finished")&&view?["lessons"]?["track"]?["text"]?.GetValue<string>()==seatAfter&&view?["lessons"]?["goal"]?["target"]?.GetValue<string>()=="maelin_footing",$"after the river reads its mark, the task and map flag send the player to Maelin ('{view?["lessons"]?["track"]?["text"]}', flag {view?["lessons"]?["goal"]?["target"]})");
          Drive(S,TrueLine[iAfter..cut],false);Settle();
-         var bankTask=Lessons.Sets[0].steps.First(x=>x.id=="bank").task;
-         Ok(Step()==null&&view?["lessons"]?["track"]?["text"]?.GetValue<string>()==bankTask&&view?["lessons"]?["goal"]?["target"]?.GetValue<string>()=="bank:landing_deposit_chest",$"with the lessons off, the task line and map flag name the deposit chest ('{view?["lessons"]?["track"]?["text"]}')");
+         // Polish 7 (blind playtest 6): with the lessons off the chest lesson is not set; the task line and
+         // flag go straight to the quest's next step (deciding who keeps the proof), titled by the step.
+         var chooseTask=Lessons.Sets[0].steps.First(x=>x.id=="choose").task;
+         Ok(Step()==null&&view?["lessons"]?["track"]?["text"]?.GetValue<string>()==chooseTask&&view?["lessons"]?["goal"]?["target"]?.GetValue<string>()=="maelin_camp"&&view?["lessons"]?["track"]?["title"]?.GetValue<string>()==Data.quests[tl].stages[sp.Game.Stage(tl)].objective,$"with the lessons off, the chest lesson is passed over: the task line and flag name the choice ('{view?["lessons"]?["track"]?["title"]}: {view?["lessons"]?["track"]?["text"]}', flag {view?["lessons"]?["goal"]?["target"]})");
          // Polish 5 (blind playtest 4, r2_45/46): the optional food chain on the skip path. The fire
          // never offers Cook without the meat; asking anyway names what is missing; the harvest
          // asked for from across the camp walks over and puts the meat in the pack; the channel

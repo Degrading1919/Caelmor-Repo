@@ -129,7 +129,11 @@ export function connect(ctx) {
   const c = new Mesher(902); c.push(0, .62, .34, 0, .08, 0); c.push(0, 0, 0, 0, 0, 0); chest(c, 0, -.28, 0, 0); c.pop(); c.pop();
   loads.chest = c.build('Carried trunk'); loads.chest.scale.setScalar(.72);
   const b = new Mesher(903); slatCrate(b, 0, .62, .36, 0); loads.crate = b.build('Carried crate');
-  for (const g of Object.values(loads)) {g.visible = false; g.traverse(m => {if (m.isMesh) m.castShadow = true}); cargo.add(g)}
+  // Polish 7 (blind playtest 6: "a white patch on the player's back"): the carried load stood between the
+  // camera and the body, so the see-through silhouette (core/sight.js, drawn where something hides the
+  // player) lit up the back through the sack. The load is drawn after the silhouette (a later render
+  // order in the transparent pass, fully opaque), so it no longer counts as scenery in front of the body.
+  for (const g of Object.values(loads)) {g.visible = false; g.traverse(m => {if (m.isMesh) {m.castShadow = true; m.material = m.material.clone(); m.material.transparent = true; m.material.opacity = 1; m.renderOrder = 30}}); cargo.add(g)}
  }
  const loadKind = id => /trunk|chest/i.test(id) ? 'chest' : /crate|slat/i.test(id) ? 'crate' : 'sack';
  // An owned actor belongs to a location group; after the location is dropped
@@ -150,13 +154,22 @@ export function connect(ctx) {
   }
   return null;
  }
+ // Polish 7 (blind playtest 6: "Maelin teleports to the footing"): a person who comes to a new stand
+ // while the player is near walks the last stretch in (an offset from the stand to where she starts),
+ // as RuneScape's NPCs walk on in a quest's scripted moments. Not on joining: only after the view settled.
+ const ARRIVE = {maelin_footing: [-8, -.4]}, arrivals = new Map(); let views = 0;
  function place(a, o) {
   if (o && !o.parent) {o.traverse(m => {if (m.isMesh) m.castShadow = m.receiveShadow = true}); scene.add(o)}
   actors.set(a.id, o);
-  if (o && !o.userData.owned) {const p = pos(a.id, a); o.position.set(p.x, seat(p.x, p.z), p.z)}
+  if (o && !o.userData.owned) {
+   const p = pos(a.id, a); o.position.set(p.x, seat(p.x, p.z), p.z);
+   const off = ARRIVE[a.id];
+   if (off && views > 40 && Math.hypot(p.x - me.x, p.z - me.z) < 30) arrivals.set(a.id, {t0: now, x: p.x + off[0], z: p.z + off[1], hx: p.x, hz: p.z});
+  }
  }
  const enemyOf = id => near.find(a => a.id === id && a.kind === 'enemy');
  function update() {
+  views++;
   cargo.visible = !!j.carry; if (j.carry) {const kind = loadKind(j.carry); for (const [n, g] of Object.entries(loads)) g.visible = n === kind}
   for (const o of actors.values()) if (o?.userData.motion) o.userData.motion.keep = false;   // set again below for corpses still listed
   // Owned actors (a location's authored poses) only hide when their target is near but absent.
@@ -444,6 +457,14 @@ export function connect(ctx) {
    // Polish 6 (pt5: the player stood inside the seated post, the fire and the trunk): a player who
    // stops on a solid prop the host's walk grid does not know is drawn just clear of it.
    if (!drawnMoving) {const so = ctx.standOff?.(player.position.x, player.position.z); if (so) {player.position.x = so[0]; player.position.z = so[1]; player.position.y = seat(so[0], so[1])}}
+   // Polish 7 (pt6: the player clipped into Hollis, Maelin and the people at the fire): a stopped
+   // player is drawn at least 0.75 m from anyone standing, as RuneScape's people never share a tile.
+   if (!drawnMoving) for (const a of near) {
+    if (a.kind !== 'npc' && a.kind !== 'keeper') continue;
+    const o = actors.get(a.id), p = o?.visible && attached(o) ? o.position : walkers.get(a.id) || a;
+    const dx = player.position.x - p.x, dz = player.position.z - p.z, d = Math.hypot(dx, dz), R = .75;
+    if (d < R && d > .001) {player.position.x = p.x + dx / d * R; player.position.z = p.z + dz / d * R; player.position.y = seat(player.position.x, player.position.z)}
+   }
    anim.figure(player, t, dt, {channel: me.wait > 0, guard: !!danger?.close && !drawnMoving});
    // Art pass B5: the main-hand item in the fist (this player from the view, peers from pl).
    wield(player, view?.gear?.main_hand?.id);
@@ -468,6 +489,12 @@ export function connect(ctx) {
      const dpx = player.position.x - o.position.x, dpz = player.position.z - o.position.z, close = dpx * dpx + dpz * dpz < 3.6 * 3.6;
      // A seated person keeps their authored facing (userData.face), e.g. Dace at the fire.
      pose(o, a.id, rt, dt, o.userData.face !== undefined ? o.userData.face : close && speedOf(o) < .3 ? Math.atan2(dpx, dpz) : undefined);
+     const ar = arrivals.get(a.id);
+     if (ar) {
+      const k = Math.min(1, (t - ar.t0) / 6.5), x = ar.x + (ar.hx - ar.x) * k, z = ar.z + (ar.hz - ar.z) * k;
+      o.position.set(x, seat(x, z), z); if (k < 1) o.rotation.y = Math.atan2(ar.hx - ar.x, ar.hz - ar.z); else arrivals.delete(a.id);
+      if (!o.userData.tick) anim.figure(o, t, dt);
+     }
      if (o.userData.tick) anim.figure(o, t, dt);
     }
    }

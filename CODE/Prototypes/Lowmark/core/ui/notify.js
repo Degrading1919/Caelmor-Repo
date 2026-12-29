@@ -53,7 +53,10 @@ export function notify(k) {
   if (s.combat) extra.push('Combat level now <b>' + s.combat + '</b>.');
   lw.querySelector('.new').innerHTML = extra.join('<br>');
   lw.hidden = false; lw.classList.remove('pop'); void lw.offsetWidth; lw.classList.add('pop');
-  until = performance.now() + 9000;
+  // Polish 7 (blind playtest 6: level-up messages queued up and stood in the way): RuneScape's level-up
+  // box went as soon as the player clicked on to do something else; here it gives way to any click in
+  // the world (dismissLevel) and stays 5 s, 3 s while more wait behind it.
+  until = performance.now() + (queue.length ? 3000 : 5000);
   audio?.cue('levelup'); k.fireworks?.();
  }
  lw.querySelector('.more').onclick = () => {audio?.cue('click'); nextLevel()};
@@ -67,7 +70,7 @@ export function notify(k) {
    const aw = [];
    if (q.qp) aw.push('<li class="big">' + q.qp + ' Quest Point' + (q.qp > 1 ? 's' : '') + '</li>');
    for (const [sk, n] of q.xp || []) aw.push('<li>' + fmt(n) + ' ' + esc(k.skillName(sk)) + ' XP</li>');
-   for (const r of q.rewards || []) if (!/XP from the work/i.test(r)) aw.push('<li>' + esc(r) + '</li>');
+   for (const r of q.rewards || []) if (!/\bXP\b/.test(r)) aw.push('<li>' + esc(r) + '</li>');
    sc.querySelector('.aw').innerHTML = aw.join('');
    sc.querySelector('.qp').innerHTML = total != null ? 'Quest points: <b>' + total + '</b>' : '';
    sc.hidden = false; sc.classList.remove('pop'); void sc.offsetWidth; sc.classList.add('pop');
@@ -90,6 +93,7 @@ export function notify(k) {
   // Polish 6: a quest scroll is due or showing (the crossing warning waits for it).
   get pending() {return quests.length > 0 || !sc.hidden || performance.now() < expectUntil},
   expect() {expectUntil = performance.now() + 1500},
+  dismissLevel() {if (showing) {showing = null; lw.hidden = true; setTimeout(pump, 600)}},
   close() {const any = !sc.hidden || !fw.hidden; sc.hidden = fw.hidden = true; if (any) setTimeout(pump, 0); return any},
   // A level gained: {id, name, level, unlocks:[text], health?, combat?}.
   level(s) {

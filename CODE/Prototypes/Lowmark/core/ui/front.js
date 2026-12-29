@@ -207,8 +207,11 @@ export function front({auto = false} = {}) {
       // Polish 5 (blind playtest 4): hiding a row (the beard for one body) reflowed the whole
       // creator on a body switch. The row keeps its place and only its contents go.
       const off = !suits(s, id, look, L) && !a.length || (s.suits && s.suits !== sexOf(look, L));
-      row.style.visibility = off ? 'hidden' : ''; row.inert = !!off;
-      span.innerHTML = esc(s.names?.[id]?.label || id) + `<small>${a.indexOf(look[s.i]) + 1} of ${a.length}</small>`;
+      // Polish 7 (blind playtest 6: "a blank gap where facial hair is hidden for women"): the row
+      // keeps its place, as polish 5 wanted, but reads as a settled choice ("None", no arrows)
+      // instead of an empty band. RuneScape's designer keeps its rows on screen for both bodies.
+      row.classList.toggle('off', !!off); row.inert = !!off;
+      span.innerHTML = off ? 'None<small>not for this body</small>' : esc(s.names?.[id]?.label || id) + `<small>${a.indexOf(look[s.i]) + 1} of ${a.length}</small>`;
      });
     } else {
      const sw = document.createElement('div'); sw.className = 'sws';

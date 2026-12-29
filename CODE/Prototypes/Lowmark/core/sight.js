@@ -25,9 +25,12 @@ export function aim(cam, target, radius = 1.3) {
 // outline in Caelmor's warm palette). Drawn only where something stands in front
 // (GreaterDepth). Each vertex moves along its own view ray towards the camera, so it keeps
 // its place on screen but clears the body's own surfaces: the figure never ghosts over itself.
+// Polish 7 (blind playtest 6: "a white patch on the player's back"): seen from behind, the hand and the
+// wielded tool are hidden by the player's own cape, more than 0.5 m away, so their silhouette showed
+// through it in patches. The push towards the camera is now 0.95 m, past the figure's own depth.
 const ghost = (color, alpha) => new T.ShaderMaterial({
  uniforms: {color: {value: new T.Color(color)}, alpha: {value: alpha}},
- vertexShader: `void main(){vec4 v=modelViewMatrix*vec4(position,1.);v.xyz+=normalize(-v.xyz)*.5;gl_Position=projectionMatrix*v;}`,
+ vertexShader: `void main(){vec4 v=modelViewMatrix*vec4(position,1.);v.xyz+=normalize(-v.xyz)*.95;gl_Position=projectionMatrix*v;}`,
  fragmentShader: `uniform vec3 color;uniform float alpha;void main(){gl_FragColor=vec4(color,alpha);}`,
  transparent: true, depthWrite: false, depthFunc: T.GreaterDepth, fog: false, side: T.FrontSide,
 });

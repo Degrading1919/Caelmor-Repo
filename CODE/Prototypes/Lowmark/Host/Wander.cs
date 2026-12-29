@@ -25,12 +25,19 @@ static class Wander
     }
     public static bool Enabled=Environment.GetEnvironmentVariable("LOWMARK_WANDER")!="0";   // LOWMARK_WANDER=0: everyone at their post (diagnosis)
     public const float Speed=.11f,HoldRadius=3f,Active=40f,PostRadius=30f,DefaultHalf=2.5f;
+    // Polish 7: people keep this far apart (pre-EoC RuneScape NPCs never share a tile), and this
+    // far from a bank chest or box, so a click on the chest is never taken by someone standing on it.
+    public const float Apart=1.4f,KeepOff=1.5f;
     public static int Moves,Holds,Posts,Picks,Refused,Homes;
     // Half-size of each roaming box in metres; 0 = stays put, with the reason.
     public static readonly Dictionary<string,(float half,string why)> Boxes=new(){
         ["dace"]=(0,"Seated at the crew fire: his scene is the bandaged deckhand by the fire, and his option is \"Sit by the fire\"."),
         ["dace_camp"]=(0,"Seated by the fire at the high landing camp, as at the crossing."),
-        ["maelin_camp"]=(1.6f,""),["hollis_camp"]=(1.6f,""),["nan_camp"]=(0,"Polish 6: stays by her trunk, clear of the fire ring."),["tovin_camp"]=(.8f,""),   // polish 6: Nan and Tovin stay out of the fire ring["wynn_camp"]=(1.6f,""),["ansel"]=(1.8f,""),
+        ["maelin_camp"]=(1.6f,""),["hollis_camp"]=(1.6f,""),["nan_camp"]=(0,"Polish 6: stays by her trunk, clear of the fire ring."),["tovin_camp"]=(.8f,""),   // polish 6: Nan and Tovin stay out of the fire ring
+        ["wynn_camp"]=(1.6f,""),["ansel"]=(1.8f,""),   // polish 7: these two were commented out by the line above (they roamed 2.5 m)
+        // Polish 7 (blind playtest 6: Maelin and Hollis stood inside each other at the tollpost): the two
+        // who argue there keep close to their own posts, either side of the counter.
+        ["maelin"]=(1f,""),["hollis"]=(1f,""),
         ["maelin_footing"]=(2f,""),["fk_nan"]=(2f,""),["bw_tamsin"]=(3f,""),
         ["bw_upper"]=(1.2f,""),["bw_lower"]=(1.2f,""),
         ["fk_household1"]=(.9f,""),["fk_household2"]=(.9f,""),["fk_household3"]=(.9f,""),["fk_household4"]=(.9f,""),["fk_crew"]=(1f,""),["fk_family"]=(.9f,"")
@@ -108,7 +115,7 @@ static class Wander
             if(d<.7f||!Clear(gx,gz))continue;
             bool crowded=false;
             foreach(var p in players)if(p.Dist(gx,gz)<1.2f){crowded=true;break;}
-            foreach(var o in all)if(o!=w&&!o.Static&&MathF.Abs(o.X-gx)+MathF.Abs(o.Z-gz)<.9f){crowded=true;break;}
+            if(!Spaced(w,gx,gz,players))crowded=true;
             if(crowded)continue;
             if(!Nav.Sight(w.X,w.Z,gx,gz)){
                 // A post in a narrow place (between carts, at a door): a short local route
@@ -126,6 +133,27 @@ static class Wander
             return;
         }
         Refused++;w.Wait=20+(int)(w.Next()*20);
+    }
+    // Polish 7: a goal is spaced when it is Apart from every other person (standing, seated or walking,
+    // and where a walker is heading) and KeepOff from every bank point.
+    static bool Spaced(Walker w,float gx,float gz,List<Resident> players){
+        static float D(float ax,float az,float bx,float bz)=>MathF.Sqrt((ax-bx)*(ax-bx)+(az-bz)*(az-bz));
+        foreach(var o in all){
+            if(o==w||!players.Any(p=>p.Game.TargetVisible(o.Target)))continue;   // the other stand of someone shown elsewhere
+            if(D(o.X,o.Z,gx,gz)<Apart)return false;
+            if(o.Path.Count>0){var e=o.Path.Last();if(D(e.x,e.z,gx,gz)<Apart)return false;}
+        }
+        foreach(var (bx,bz) in BankSpots())if(D(bx,bz,gx,gz)<KeepOff)return false;
+        return true;
+    }
+    static (float x,float z)[]? banks;
+    static (float x,float z)[] BankSpots()=>banks??=(Data.banks?.Select(b=>Resident.BankPoint(b)).ToArray()??Array.Empty<(float,float)>());
+    // Proof helper: the smallest gap between two people posted or roaming within `within` of (x,z).
+    public static float ClosestPair(Resident p,float x,float z,float within){
+        float best=float.MaxValue;var near=all.Where(w=>MathF.Abs(w.X-x)<within&&MathF.Abs(w.Z-z)<within&&p.Game.TargetVisible(w.Target)).ToArray();
+        for(int i=0;i<near.Length;i++)for(int k=i+1;k<near.Length;k++){
+            float d=MathF.Sqrt((near[i].X-near[k].X)*(near[i].X-near[k].X)+(near[i].Z-near[k].Z)*(near[i].Z-near[k].Z));if(d<best)best=d;}
+        return best;
     }
     static void Step(Walker w){
         float remaining=Speed;

@@ -186,7 +186,9 @@ function present(t, dt, weights) {
  // Polish 5 (r1b_103/104, r2_41/42; RuneScape keeps the fought NPC and the player readable):
  // scenery between the camera and the nearby enemy is cut away, and the player's figure
  // shows as a soft silhouette through a post or a trunk (core/sight.js).
- {const th = playing && !plate ? live?.threat : null; aim(cam, th ? {x: th.x, y: seat(th.x, th.z) + .55, z: th.z} : null); ghost(playing && !plate && !cine?.active ? player : null); foeGhost(th && !cine?.active ? live.figure(th.a.id) : null)}
+ // Polish 7 (pt6 r2_39: a trunk filled Ansel's shot in the nightfall scene): during a cutscene the
+ // scenery up to 5 m in front of the shot's subject is cut the same way, as is the lens's own line.
+ {const th = playing && !plate ? live?.threat : null; aim(cam, th ? {x: th.x, y: seat(th.x, th.z) + .55, z: th.z} : cineFocus, cineFocus && !th ? 1.6 : 1.3); ghost(playing && !plate && !cine?.active ? player : null); foeGhost(th && !cine?.active ? live.figure(th.a.id) : null)}
  const n = footfalls(player);
  if (n !== steps) {steps = n; audio.step(footing(p.x, p.z), speed(player))}
  // The host's snapped destination (nearest walkable point to the click).
@@ -219,7 +221,7 @@ function present(t, dt, weights) {
   const packStatus = packs.length ? 'Recovery pack · ' + ui.clock(Math.min(...packs.map(k => k.left))) : '';
   ui.frame(t, dt, {x: p.x, z: p.z, yaw, facing: player.rotation.y, dots, quests: questStarts(), packs, bars, project, seat, projectAny: (x, y, z) => {pv.set(x, y, z).project(cam); return [(pv.x + 1) * innerWidth / 2, (1 - pv.y) * innerHeight / 2, pv.z]}, locate: id => {const h = live.pickables().find(q => q.id === id); return h ? [h.x, h.z, h.kind === 'npc' || h.kind === 'keeper' ? 1.85 : h.enemy ? .95 : Math.min(h.height, 1.25)] : null},
   // Polish 5: the live creature nearest the player within 10 m of a lesson arrow's place (lessons.js).
-  foe: (x, z) => {let b = null, bd = 1e9; for (const q of live.pickables()) if (q.enemy && !q.a.dead && Math.hypot(q.x - x, q.z - z) < 10) {const d = Math.hypot(q.x - p.x, q.z - p.z); if (d < bd) {bd = d; b = q}} return b ? [b.x, b.z, .95] : null}, energy: live?.me.energy ?? live?.view?.me?.energy, hp: live?.me.hp != null ? [live.me.hp, live.me.hpMax] : null,
+  foe: (x, z) => {let b = null, bd = 1e9; for (const q of live.pickables()) if (q.enemy && !q.a.dead && !q.a.calm && Math.hypot(q.x - x, q.z - z) < 10) {const d = Math.hypot(q.x - p.x, q.z - p.z); if (d < bd) {bd = d; b = q}} return b ? [b.x, b.z, .95] : null}, energy: live?.me.energy ?? live?.view?.me?.energy, hp: live?.me.hp != null ? [live.me.hp, live.me.hpMax] : null,
    status: me?.wait && j ? j.activity : danger?.close ? 'In combat' : packStatus});
  }
 }
@@ -284,8 +286,14 @@ c.onpointerup = e => {
  if (!drag) return; const moved = drag[4], button = drag[5]; drag = null; if (moved || !playing) return;
  if (button === 2) {contextMenu(e.clientX, e.clientY); return}
  if (button !== 0) return;
+ ui?.dismissLevel?.();
  // The first option of the nearest thing under the cursor; examine-only things walk.
- const h = pickAll(e.clientX, e.clientY).find(h => h.opts[0] && !/^examine/.test(h.opts[0].op));
+ // Polish 7 (blind playtest 6: hover said "Talk-to Maelin Rowe" and Hollis answered; the deposit
+ // chest opened Hollis): the click takes exactly what the hover text named (when it is still under
+ // the cursor), as RuneScape's left click is the hover text's option; overlapping pick cylinders
+ // can swap order between two hover steps, so the order is never re-decided at the click.
+ const list = pickAll(e.clientX, e.clientY).filter(h => h.opts[0] && !/^examine/.test(h.opts[0].op));
+ const h = hovered && list.find(x => x.id === hovered.id && x.name === hovered.name) || list[0];
  if (h) {perform(h.opts[0], h); return}
  const point = ground(e.clientX, e.clientY);
  if (point) {go(point.x, point.z); plate = null}
@@ -388,7 +396,7 @@ let pendingSpeaker = null, lastText = null, lastNotice = null, lastSay = null, e
 // repeats your chosen option with your head before the reply), then the person answers.
 function withChoice(lines) {
  const c = chosen; chosen = null;
- if (!c || performance.now() - c.at > 15000 || lines[0]?.text === c.label) return lines;
+ if (!c || c.act || performance.now() - c.at > 15000 || lines[0]?.text === c.label) return lines;
  // Already on screen (the option shows as the player's line the moment it is picked): the
  // reply's first line follows it on the next click.
  if (talk.open && talk.state?.object === player && talk.state?.text === c.label) {const rest = lines; talk.show({...talk.state, echo: false, next: () => showSay(rest)}); return null}
@@ -420,7 +428,7 @@ function perform(o, h) {
   const topics = (live.journal?.menu || []).filter(m => m.target === h.id);
   if (!topics.length) {ui.chat(h.name + ' has nothing to say to you right now.', 'game'); return}
   if (topics.length === 1) {pendingSpeaker = {h, at: performance.now()}; live.send(topics[0].op, topics[0].key); return}
-  talk.show({name: h.name, object: live.figure(h.id), choices: topics.map(tp => ({label: tp.label, fn: () => {pendingSpeaker = {h, at: performance.now()}; talk.show({name: profile.name, object: player, text: tp.label}); live.send(tp.op, tp.key)}}))});
+  talk.show({name: h.name, object: live.figure(h.id), choices: topics.map(tp => ({label: tp.label, fn: () => {pendingSpeaker = {h, at: performance.now()}; if (spoken(tp.label)) talk.show({name: profile.name, object: player, text: tp.label}); else talk.hide(); live.send(tp.op, tp.key)}}))});
   return;
  }
  if (o.op === 'talk') {talkShown = null; live.send('talk', o.key); return}
@@ -444,12 +452,69 @@ function afterSay() {if (pendingCs) {talk.hide(); playPending(); return} const t
 // Polish 6 (pt5 r2_39): a story scene the host starts as a reply arrives (the night after the choice)
 // waits until the reply has been read, as RuneScape plays a cutscene after the dialogue that
 // triggers it. Crossings (scene hooks) are timed by the host and play at once.
-let pendingCs = null;
+// Polish 7 (blind playtest 6: creatures spawned under the lesson panel, rings hid behind the side
+// panel): panel-aware framing. The things that matter now (the player, the creature in reach, the
+// set-down and lift rings, the hint arrow's target nearby) are kept out from under the interface by
+// sliding the picture a little (the projection's view offset, so picking and every screen position
+// follow it). RuneScape's fixed-size viewport left the play area clear of its panels; with panels
+// over the picture, the picture moves instead. The shift is worked out from where the targets would
+// be with no shift, so it settles instead of chasing itself; at most 150 px, eased.
+const frameShift = {x: 0, y: 0}, framePts = [];
+function frameAround(dt, off) {
+ let wx = 0, wy = 0;
+ if (!off && playing && ui) {
+  const rects = [];
+  for (const sel of ['#lesson', '#chat', '#side', '#mapbox', '#talk']) {const el = $('ui').querySelector(sel); if (!el || el.hidden || el.closest('[hidden]')) continue; const r = el.getBoundingClientRect(); if (r.width > 20 && r.height > 20) rects.push(r)}
+  framePts.length = 0;
+  const add = (x, z, h = 1) => framePts.push([x, seat(x, z) + h, z]);
+  const me = live?.state?.me; if (me) add(me.x, me.z, 1);
+  const th = live?.threat; if (th) add(th.x, th.z, .6);
+  const cv = live?.view?.carry; if (cv?.drop) add(cv.drop.x, cv.drop.z, .1); for (const l of cv?.lifts || []) add(l.x, l.z, .3);
+  const hn = ui.lessons?.hint; if (hn && me && hypot(hn.x - me.x, hn.z - me.z) < 14) add(hn.x, hn.z, 1);
+  let nx = 0, ny = 0, px = 0, py = 0;
+  for (const [x, y, z] of framePts) {
+   pv.set(x, y, z).project(cam); if (pv.z > 1) continue;
+   const sx = (pv.x + 1) * innerWidth / 2 - frameShift.x, sy = (1 - pv.y) * innerHeight / 2 - frameShift.y;
+   for (const r of rects) {
+    if (sx < r.left - 24 || sx > r.right + 24 || sy < r.top - 24 || sy > r.bottom + 24) continue;
+    const L = r.left - 24 - sx, R = r.right + 24 - sx, U = r.top - 24 - sy, D = r.bottom + 24 - sy;
+    const mx = abs(L) < abs(R) ? L : R, my = abs(U) < abs(D) ? U : D;
+    if (abs(mx) < abs(my)) {if (mx < 0) nx = min(nx, mx); else px = max(px, mx)} else {if (my < 0) ny = min(ny, my); else py = max(py, my)}
+   }
+  }
+  wx = max(-150, min(150, nx + px)); wy = max(-150, min(150, ny + py));
+ }
+ const k = min(1, dt * 2.5); frameShift.x += (wx - frameShift.x) * k; frameShift.y += (wy - frameShift.y) * k;
+ if (abs(frameShift.x) < .5 && abs(frameShift.y) < .5 && !wx && !wy) {frameShift.x = frameShift.y = 0; if (cam.view?.enabled) cam.clearViewOffset(); return}
+ cam.setViewOffset(innerWidth, innerHeight, -frameShift.x, -frameShift.y, innerWidth, innerHeight);
+}
+let pendingCs = null, cineFocus = null, cineAt = null;
+const cineFocusV = new T.Vector3();
 function playPending() {const d = pendingCs; pendingCs = null; if (d) cine.play(d, sim)}
+// Polish 7 (blind playtest 6): a topic list of one was drawn as a continue line under the person's
+// name and head, so the player's own words were shown as theirs first, then again as the player's,
+// and a click meant only to read on said the next option (Hollis's proofs: choosing the walk then
+// also "said" the old post and "Show the two proofs"). Pre-EoC RuneScape: the player's chosen
+// option is said once, with the player's head; an option list always waits for a choice, and
+// carries a way to leave. Here: every list is a real choice and ends with a leave option; the
+// chosen words are shown once, as the player's; an option that is a deed, not words (no closing
+// punctuation in content, such as "Show the two proofs" or "Offer cooked food to the crowd"), is
+// never spoken by anyone: its reply simply follows.
+const spoken = label => /[.?!"\u2019\u201d)]\s*$/.test(String(label || '').trim());
+const LEAVE = 'Nothing more for now.';   // P7 provisional (client text)
+function pickTopic(tp) {
+ const say = spoken(tp.label);
+ chosen = {label: tp.label, at: performance.now(), act: !say};
+ if (say) {talk.show({name: live.view?.me?.name || profile.name, object: player, text: tp.label, echo: true, next: () => afterSay()}); talkShown = null}
+ else talk.hide();   // talkShown stays: the list does not come back before the reply
+ live.send('act', tp.key);
+}
 function showTopics(t) {
  talkShown = t.id;
  const obj = live.figure(t.id);
- talk.show({name: t.name, object: obj, choices: t.topics.map(tp => ({label: tp.label, fn: () => {chosen = {label: tp.label, at: performance.now()}; talk.show({name: live.view?.me?.name || profile.name, object: player, text: tp.label, echo: true, next: () => afterSay()}); talkShown = null; live.send('act', tp.key)}}))});
+ const choices = t.topics.map(tp => ({label: tp.label, fn: () => pickTopic(tp)}));
+ choices.push({label: LEAVE, leave: true, fn: () => {talk.hide(); talkShown = t.id}});
+ talk.show({name: t.name, object: obj, choices});
 }
 function onView(j, near, v, closed) {
  if (closed) {ui?.chat('You have been disconnected. If the game is open in another tab, close it, then reload this page to carry on where you left off.', 'warn'); return}
@@ -533,7 +598,10 @@ onkeydown = e => {
  audio.start();
  if (e.target?.tagName === 'INPUT') return;
  if (e.repeat || !playing) return;
- if (cine?.active) {if (k === 'escape' || k === ' ' || k === 'enter') {e.preventDefault(); cine.skip()} return}
+ // Polish 7 (pt6 r2_40: the nightfall scene was gone after 3 s): Space and Enter, pressed to read on
+ // through the reply that starts a scene, skipped the scene itself. RuneScape's cutscenes are not
+ // ended by the continue key; only Escape or the Skip button ends one here, and not in its first second.
+ if (cine?.active) {if (k === ' ' || k === 'enter') e.preventDefault(); if (k === 'escape' && sim - (cineAt ?? 0) > 1) {e.preventDefault(); cine.skip()} return}
  if (k.startsWith('arrow')) e.preventDefault();
  if (k === 'h') $('hud').hidden = !$('hud').hidden;
  if (k === 'e' && !talk.open) interactNearest();
@@ -610,8 +678,9 @@ function frame(t, dt) {
   const g2 = seat(cam.position.x, cam.position.z) + .45; if (cam.position.y < g2) cam.position.y = g2;
  }
  else for (const loc of here) loc.lens?.(focus, cam, true);
- mat.clip.value = plate || cinePlate ? 0 : cam.position.distanceTo(focus);
- cam.fov = l; cam.updateProjectionMatrix(); cam.lookAt(focus); cam.updateMatrixWorld();
+ mat.clip.value = cinePlate ? cam.position.distanceTo(focus) : plate ? 0 : cam.position.distanceTo(focus);
+ cineFocus = cinePlate ? cineFocusV.copy(focus) : null; if (cinePlate && cineAt == null) cineAt = t; if (!cinePlate) cineAt = null;
+ cam.fov = l; frameAround(dt, !!(plate || cinePlate || making)); cam.updateProjectionMatrix(); cam.lookAt(focus); cam.updateMatrixWorld();
  // Light: each location's climate by distance from its area (transition over
  // its `reach`, default 90 m of road), and a shadow frustum that follows the
  // walker unless the location anchors it (the Landing keeps its authored sun).
@@ -776,14 +845,17 @@ frame(0, 0); window.ready = true; requestAnimationFrame(loop);
   // of the land streams behind it.
   if (ready && live.view?.me?.create && !auto && places.resident(world.at(player.position.x, player.position.z)?.def.id) && performance.now() - t0 > 900) break;
  }
+ // Polish 7 (blind playtest 6: "loading sat at 100% Ready for seconds"): the bar reaches 100% only
+ // once the bodies are dressed and the minimap is primed, the work that used to follow it.
+ frontUi.progress(.96, 'Dressing your travellerâ€¦'); await nextPaint();
  ui.map.prime(player.position.x, player.position.z);
- frontUi.progress(1, 'Ready');
  const L = catalogue(live.cat), v = live.view, host = !!v?.me;
  const stored = (() => {try {return JSON.parse(localStorage.getItem('lowmark.look'))} catch {return null}})();
  let look = host ? v.me.look : stored;
  const needs = host ? v.me.create : !valid(stored, L);
  await bodies;
  if (valid(look, L)) dress(player, look, L);
+ frontUi.progress(1, 'Ready'); await nextPaint();
  await frontUi.done();
  if (needs && !auto) {
   look = valid(look, L) ? look : [...L.default];

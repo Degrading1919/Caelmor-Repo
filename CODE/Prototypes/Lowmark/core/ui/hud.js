@@ -400,6 +400,7 @@ export function hud(o) {
   protectedNow,
   clock: t => N.clock(t),
   // A level gained (host `lv`, or a view difference from a host without it). Announced once.
+  dismissLevel() {N.dismissLevel()},   // polish 7: a click in the world puts the level-up message away
   levelUp(id, level) {
    if ((announced.get(id) || 0) >= level) return; announced.set(id, level);
    const s = cat?.skills?.find(x => x.id === id), name = s?.name || id;

@@ -268,6 +268,10 @@ sealed partial class Resident
         // Run energy: drain while actually running (more with a carried load), refill otherwise.
         if(running&&moved){Energy-=DrainPerTick*(Game.Carry.Length>0?LoadDrain:1);if(Energy<=0){Energy=0;Run=false;}}
         else Energy=MathF.Min(EnergyMax,Energy+RegenPerTick);
+        // Polish 7 (blind playtest 6: "I stepped into the ring and nothing happened"): a walk that ends
+        // inside the drop ring of the load being carried sets it down, as a RuneScape click on a spot
+        // completes its action on arrival; the ring is the place, so arriving there is the request.
+        if(moved&&!Moving&&approach<0&&!pending.HasValue&&Fighting<0&&Game.Carry.Length>0&&DropHere() is int drop)Intent(2,drop,0);
         if(!Moving&&Dst.HasValue&&approach<0)Dst=null;
         if(!Moving&&approach>=0&&Fighting<0&&approachReplans<4){
             var now=Game.CurrentTargetPosition(approach);
@@ -298,6 +302,14 @@ sealed partial class Resident
         if(Dist(at.X,at.Z)<=Encounters.PlayerStop(this,Fighting)+.001f&&Visible(ti)){path.Clear();plan=null;Dst=null;return;}
         float moved=MathF.Sqrt((at.X-fightGoal.x)*(at.X-fightGoal.x)+(at.Z-fightGoal.z)*(at.Z-fightGoal.z));
         if(!plan.HasValue&&(path.Count==0||moved>1f)&&tick>=replanAt){plan=(at.X,at.Z);fightGoal=plan.Value;replanAt=tick+3;}
+    }
+    public const float DropRadius=1.8f;   // polish 7: the drawn set-down ring (core/feedback.js)
+    public int? DropHere(){
+        for(int i=0;i<D.actions.Length;i++){
+            var a=D.actions[i];if(a.kind!="deliver"||a.requiresCarry!=Game.Carry||!Offered(i))continue;
+            var p=Game.CurrentTargetPosition(Index(a.target));if(Dist(p.X,p.Z)<=DropRadius)return i;
+        }
+        return null;
     }
     public bool CanFight(int i){
         var e=D.enemies[i];
@@ -450,7 +462,7 @@ sealed partial class Resident
                 continue;
             }
             var e=i<0?null:Encounters.View(this,i);
-            yield return new{t.id,t.name,t.kind,x=MathF.Round(pos.X,2),z=MathF.Round(pos.Z,2),hp=e?.health,max=i<0?(int?)null:Encounters.MaxHealth(D.enemies[i]),wind=e?.windup,lvl=i<0?(int?)null:Presentation.EnemyLevel(D.enemies[i]),opts=Options(ti)};
+            yield return new{t.id,t.name,t.kind,x=MathF.Round(pos.X,2),z=MathF.Round(pos.Z,2),hp=e?.health,max=i<0?(int?)null:Encounters.MaxHealth(D.enemies[i]),wind=e?.windup,lvl=i<0?(int?)null:Presentation.EnemyLevel(D.enemies[i]),calm=i>=0&&Encounters.RoleOf(D.enemies[i])==Encounters.Role.Passive?true:(bool?)null,opts=Options(ti)};   // polish 7 (additive): passive creatures, never taken for a lesson's foe
         }
         // Foundation pseudo-entities: banks, your own recovery packs, the recovery keeper.
         foreach(var b in D.banks??Array.Empty<BankDefinition>()){

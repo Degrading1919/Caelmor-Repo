@@ -299,9 +299,12 @@ sealed partial class Resident
     string? TaskOf(Lessons.Step st,string quest)=>VariantOf(st,quest) is {} v?v.task??v.text??st.task:st.task;
     // Polish 6: with the lessons off the task card is titled with the quest's current objective
     // (what the journal says), not the lesson's name ("Walking" after arriving).
+    // Polish 7 (blind playtest 6: "Decide who keeps the evidence" over "Open the deposit chest"): only
+    // when the step finishes the stage itself (its flags are the stage's own) does the objective title it.
     string TrackTitle(Lessons.Step st,string quest){
         int q=Quest(quest);if(q<0||!Game.QuestAvailable(q))return st.title;int i=Game.Stage(q);
-        return i>0&&i<D.quests[q].stages.Length?D.quests[q].stages[i].objective:st.title;
+        if(i<=0||i>=D.quests[q].stages.Length)return st.title;var sg=D.quests[q].stages[i];
+        return st.done.flags is {Length:>0} f&&f.Any(x=>sg.all?.Contains(x)==true)?sg.objective:st.title;
     }
 
     // ---- View: the hint panel, tabs, arrows, prompts ------------------------
@@ -345,9 +348,13 @@ sealed partial class Resident
             // Client-only lessons (camera, journal, tabs) are never learned with the lessons off,
             // so they are passed over: the counter and the flag follow the first open step
             // that is about the world.
-            static bool ClientOnly(Lessons.Cond? d)=>d?.ev is {} e&&(e is "camera" or "zoom" or "minimap" or "journal"||e.StartsWith("tab:"));
+            // Polish 7 (blind playtest 6: "the skip dialog says the lessons stop, but the chest lesson is
+            // still forced"): a step that only teaches a control (the deposit chest's put-in-and-take-out,
+            // eating) and the optional food chain are lessons too, so with the lessons off the task line
+            // passes over them to the quest's own next step. The chest still works; it is simply not set.
+            static bool ClientOnly(Lessons.Cond? d)=>d?.ev is {} e&&(e is "camera" or "zoom" or "minimap" or "journal" or "withdraw" or "deposit" or "eat"||e.StartsWith("tab:"));
             foreach(var st in tut.steps){
-                if(LessonDone.Contains(tut.id+"."+st.id)||ClientOnly(st.done)||!Holds(st.when,tut.quest)||Holds(st.done,tut.quest))continue;
+                if(LessonDone.Contains(tut.id+"."+st.id)||st.optional||ClientOnly(st.done)||!Holds(st.when,tut.quest)||Holds(st.done,tut.quest))continue;
                 // WS5d: a step's `task` line names the next action (Settling the camp: the ring and its option).
                 var task=TaskOf(st,tut.quest);var title=TrackTitle(st,tut.quest);
                 if(track==null&&goal==null){if(st.progress is {} pg)track=new{quest=tut.quest,title,pg.label,done=pg.flags.Count(Game.Has),of=pg.flags.Length,text=task};else if(task!=null)track=new{quest=tut.quest,title,label=(string?)null,done=0,of=0,text=task};}

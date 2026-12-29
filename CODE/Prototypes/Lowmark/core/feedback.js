@@ -111,7 +111,7 @@ export function feedback({scene, cam, seat, hud, floors = [], figure = () => nul
  const packTag = document.createElement('div'); packTag.className = 'fxpack'; packTag.innerHTML = '<svg viewBox="0 0 32 32"><path fill="#d9a64e" stroke="#140e09" stroke-width="1.6" d="M9 12c2-5 12-5 14 0 4 3 5 12 1 15H8c-4-3-3-12 1-15z"/><path fill="none" stroke="#5a3a1c" stroke-width="2" d="M9 12c4 3 10 3 14 0M16 6v8"/><circle cx="16" cy="6" r="2.2" fill="#f3dc9a" stroke="#140e09"/></svg>'; layer.append(packTag);
  let pack = null, carrying = null;
  const dropTag = document.createElement('div'); dropTag.className = 'fxdrop'; layer.append(dropTag);
- css.textContent += '.fxdrop{position:absolute;transform:translate(-50%,-100%);font:clamp(13px,1.45vh,17px) Georgia,serif;color:#ffe39a;text-shadow:0 1px 3px #000,0 0 6px #000;display:none;white-space:nowrap;text-align:center}';
+ css.textContent += '.fxdrop{position:absolute;transform:translate(-50%,-50%);font:clamp(13px,1.45vh,17px) Georgia,serif;color:#ffe39a;text-shadow:0 1px 3px #000,0 0 6px #000;display:none;white-space:nowrap;text-align:center}';
  // The hovered thing's outline: child meshes sharing each source mesh's geometry.
  const outlined = {key: '', list: []}, wsph = new T.Sphere();
  function outline(target, o, key) {
@@ -202,14 +202,15 @@ export function feedback({scene, cam, seat, hud, floors = [], figure = () => nul
    const cz = carrying, dz = cz?.id && cz.drop;
    dropRing.visible = dropFill.visible = !!dz;
    if (dz) {
-    const y = seat(dz.x, dz.z) + .07, R = 2.2 * (1 + .05 * sin(t * 3));
+    const y = seat(dz.x, dz.z) + .07, R = 1.8 * (1 + .05 * sin(t * 3));   // polish 7: the host's DropRadius; walking in sets the load down
     dropRing.position.set(dz.x, y, dz.z); dropFill.position.set(dz.x, y, dz.z); dropRing.scale.setScalar(R); dropFill.scale.setScalar(R);
     dropRing.material.opacity = .65 + .3 * sin(t * 3);
     // Polish 5 (r1b_100): the label sat where the hint arrow points (above the zone) and the
     // two overlapped; it now hangs under the ring's near edge, the arrow keeps the space above.
-    const cx = cam.position.x - dz.x, cz = cam.position.z - dz.z, cl = hypot(cx, cz) || 1;
-    const at = toScreen(dz.x, y, dz.z), edge = toScreen(dz.x + cx / cl * R, y, dz.z + cz / cl * R);
-    if (at && edge) at[1] = Math.max(at[1], edge[1]) + 34;
+    // Polish 7 (pt6: the label hung over a building): it now sits on the ring itself, on the ground
+    // in its middle (the arrow keeps the space above), so it can never drift onto the scenery.
+    const at = toScreen(dz.x, y, dz.z);
+    if (at) at[1] += 10;
     dropTag.style.display = at ? 'block' : 'none';
     if (at) {dropTag.style.left = at[0] + 'px'; dropTag.style.top = at[1] + 'px'; const tx = 'Set down ' + (cz.load || 'the load') + ' here'; if (dropTag.textContent !== tx) dropTag.textContent = tx}
    } else dropTag.style.display = 'none';

@@ -177,7 +177,7 @@ static partial class Host
         // 5. Run energy: drains only while running, refills walking or standing, switches off at zero.
         L.Receive(world,new(++seq+L.Ack,"run","",1,0));Frame(true);
         Ok(p.Run,"run toggle accepted");
-        var camp=Data.targets[Index("camp")];var home=Spawn;
+        var camp=Data.targets[Index("maelin_camp")];var home=Spawn;   // polish 7: the set-down ring moved nearer the road; Maelin's camp stand keeps the walk over 20 ticks
         void Go((float x,float z) to)=>L.Receive(world,new(++seq+L.Ack,"move","",to.x,to.z));
         float e0=p.Energy;int moving=0;Go((camp.x,camp.z));   // WS4: the walk from the moved spawn is shorter than 40 ticks; count only while it lasts
         for(int t=0;t<40&&(t<2||p.Moving);t++){float x0=p.X,z0=p.Z;Frame(true);if(p.Dist(x0,z0)>.4f)moving++;}

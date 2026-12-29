@@ -167,7 +167,12 @@ sealed partial class Resident
         int n=count<=0||count>have?have:count;
         if(!Bank.ContainsKey(id)&&Bank.Count>=BankCapacity)return "Your bank is full.";
         if(!Game.HostTransfer(new[]{(id,-n)}))return "That cannot move right now.";
-        Bank[id]=Bank.GetValueOrDefault(id)+n;return null;
+        Bank[id]=Bank.GetValueOrDefault(id)+n;
+        // Polish 7 (blind playtest 6: a pack click with the chest open deposited silently): RuneScape's
+        // bank moves the item visibly; here the chat says where it went too. P7 provisional wording.
+        var itn=Data.items.FirstOrDefault(m=>m.id==id)?.name??id;
+        Notice=(n>1?"You put "+n+" "+itn+" in the ":"You put the "+itn+" in the ")+(b.kind=="deposit_chest"?"chest.":"bank.");
+        return null;
     }
     public string? Withdraw(string id,int count){
         var b=OpenBankDef;if(b==null)return "The bank is not open.";
@@ -175,7 +180,10 @@ sealed partial class Resident
         if(!Bank.TryGetValue(id,out var have)||have<=0)return "You have none of that banked.";
         int n=count<=0||count>have?have:count;
         if(!Game.HostTransfer(new[]{(id,n)}))return "That cannot move right now.";
-        if(have-n<=0)Bank.Remove(id);else Bank[id]=have-n;return null;
+        if(have-n<=0)Bank.Remove(id);else Bank[id]=have-n;
+        var itw=Data.items.FirstOrDefault(m=>m.id==id)?.name??id;
+        Notice=(n>1?"You take "+n+" "+itw+" from the ":"You take the "+itw+" from the ")+(b.kind=="deposit_chest"?"chest.":"bank.");   // polish 7, P7 provisional
+        return null;
     }
 
     // ---- Arrival actions (walk to a point, then act) ----------------------

@@ -61,7 +61,9 @@ export function dialogue({renderer: r, scene, clip, root}) {
    who.textContent = s.name || ''; who.hidden = !s.name;
    line.textContent = s.text || (s.choices ? 'Select an option' : '');
    if (s.choices) {line.textContent = s.text || 'Select an option'; line.style.flex = s.text ? '' : '0'} else line.style.flex = '';
-   opts.replaceChildren(...(s.choices || []).map((ch, i) => {const b = document.createElement('button'); b.textContent = (s.choices.length > 1 ? (i + 1) + '. ' : '') + tidy(ch.label); b.setAttribute('role', 'listitem'); b.onclick = () => ch.fn(); return b}));
+   // Polish 7: options are shown as content writes them; a deed ("Show the two proofs") is not given a
+   // full stop as if it were spoken.
+   opts.replaceChildren(...(s.choices || []).map((ch, i) => {const b = document.createElement('button'); b.textContent = (s.choices.length > 1 ? (i + 1) + '. ' : '') + ch.label; b.setAttribute('role', 'listitem'); b.onclick = () => ch.fn(); return b}));
    more.hidden = !!s.choices?.length;
    // Polish 6 (pt5): "Select an option" over a single option read as a menu of one. RuneScape
    // shows a lone reply as a line to click through; it is offered as one here, with its words.

@@ -200,7 +200,17 @@ export function lessons(o) {
     // Off screen or under the side panel and minimap: the minimap arrow leads instead.
     const side = tabRect('#side'), map = tabRect('#mapbox'), chat = tabRect('#chat');
     const under = r => r && at && at[0] > r.left - 20 && at[0] < r.right + 20 && at[1] > r.top - 40 && at[1] < r.bottom + 20;
-    if (at && (at[0] < 24 || at[1] < 48 || at[0] > innerWidth - 24 || at[1] > innerHeight - 12 || under(side) || under(map) || under(chat) || under(panel.getBoundingClientRect()))) at = null;
+    // Polish 7 (blind playtest 6: the arrow was drawn over the panels): a target on screen but under a
+    // panel keeps its arrow at the panel's edge, pointing in at it (down onto the lesson panel and the
+    // chat from above them, right into the side panel from its left), never on top of the panel.
+    const track = root.querySelector('#ltrack'), panels = [side, map, chat, panel.hidden ? null : panel.getBoundingClientRect(), track && !track.hidden ? track.getBoundingClientRect() : null].filter(r => r && r.width);
+    const hit = panels.find(r => under(r));
+    if (at && hit && !(at[0] < 24 || at[1] < 48 || at[0] > innerWidth - 24 || at[1] > innerHeight - 12)) {
+     if (hit.top > innerHeight * .4) {at = [Math.min(Math.max(at[0], 30), innerWidth - 30), hit.top - 44]; turn = 0}
+     else {at = [hit.left - 22, Math.min(Math.max(at[1], 60), innerHeight - 20)]; turn = -90}
+     if (panels.some(r => under(r))) at = null;
+    }
+    else if (at && (at[0] < 24 || at[1] < 48 || at[0] > innerWidth - 24 || at[1] > innerHeight - 12)) at = null;
     // Polish 6 (pt5: "The arrow shows the way" with no arrow in view): a target off screen gets the
     // arrow at the edge of the view, turned towards it, as well as the flag on the minimap.
     if (!at && projectAny) {
@@ -209,8 +219,10 @@ export function lessons(o) {
      const onScreen = q[2] < 1 && q[0] > 24 && q[0] < innerWidth - 24 && q[1] > 48 && q[1] < innerHeight - 12;
      if (!onScreen && Math.hypot(dx, dy) > 1) {
       const L = Math.hypot(dx, dy), ux = dx / L, uy = dy / L, ex = innerWidth * .34, ey = innerHeight * .34;
-      const k = Math.min(ex / Math.max(1e-3, Math.abs(ux)), ey / Math.max(1e-3, Math.abs(uy)));
+      let k = Math.min(ex / Math.max(1e-3, Math.abs(ux)), ey / Math.max(1e-3, Math.abs(uy)));
       at = [cx + ux * k, cy + uy * k]; turn = Math.atan2(uy, ux) * 180 / Math.PI - 90;
+      // Polish 7: the edge arrow slides in towards the middle until it is clear of every panel.
+      for (let n = 0; n < 12 && panels.some(r => under(r)); n++) {k *= .85; at = [cx + ux * k, cy + uy * k]}
      }
     }
    }

@@ -47,7 +47,9 @@ export class Eye {
   await this.page.goto(BASE + query, {timeout: 120000});
   const auto = /[?&](auto|review)\b/.test(query);
   // Without ?auto the title screen waits for a person: stop at window.ready.
-  await this.page.waitForFunction(auto ? () => window.ready && window.lab?.live?.state?.me?.ready && window.lab.live.journal : () => window.ready, null, {timeout: 180000});
+  // Polish 7: the title form shows before window.ready is set (the app waits for the name), so
+  // a title-screen open stops when the form is up.
+  await this.page.waitForFunction(auto ? () => window.ready && window.lab?.live?.state?.me?.ready && window.lab.live.journal : () => window.ready || document.querySelector('.cm-login #who')?.offsetParent, null, {timeout: 180000});
   if (auto) await settle(this.page, 1500);
   return {url: BASE + query, id: id || 'fresh', size: [width, height]};
  }

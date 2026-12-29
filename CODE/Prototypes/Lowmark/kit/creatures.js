@@ -21,8 +21,11 @@ export function creature(id){
  const pivot=(p,x,y,z)=>{const o=new T.Group();o.position.set(x,y,z);p.add(o);return o};
  function form(c,x,y,z,a,b,d,r=0){return part(ico,c,g,x,y,z,a,b,d,r)}
  if(boar){
-  const hide=0x5a3b2b,dark=0x3a2a22,crest=0x261c17,hoof=0x231a15,snout=0x8e6656,tusk=0xeadbb8;
+  // Polish 7 (blind playtest 6: "the boar and the swimmers are hard to read"): a warmer hide against the
+  // grass, a pale belly and snout, and eyes with a light rim and glint, so the head and its line read.
+  const hide=0x6b4430,dark=0x3a2a22,crest=0x1e1511,hoof=0x231a15,snout=0xb98a72,tusk=0xf2e6c4,belly=0x9c7a5c;
   form(hide,0,.64,-.08,.41,.42,.74);                       // barrel
+  form(belly,0,.46,-.04,.3,.2,.6);                         // pale belly under the barrel
   form(0x4c3226,0,.76,.3,.42,.44,.44);                     // heavy shoulder
   form(0x523627,0,.6,-.55,.32,.33,.34);                    // haunch
   // Bristled crest: a ridge of dark spikes along the spine, tallest at the shoulder.
@@ -35,7 +38,9 @@ export function creature(id){
   for(const s of [-1,1]){
    part(cone,tusk,head,s*.1,-.17,.5,.026,.17,.026,-.75,0,s*.25);   // tusks curving up
    part(cone4,dark,head,s*.15,.15,.06,.06,.15,.035,-.35,0,s*.5);   // ears
-   part(ico0,0x120c0a,head,s*.15,.0,.3,.028,.028,.028);           // eyes
+   part(ico0,0xe8d6b0,head,s*.152,.0,.3,.042,.042,.036);          // eye rim
+   part(ico0,0x0c0806,head,s*.17,.0,.31,.03,.032,.03);             // eyes
+   part(ico0,0xffffff,head,s*.182,.012,.325,.009,.009,.009);       // glint
   }
   const legs=[];
   for(const [s,z,ph] of [[-1,.42,0],[1,.42,Math.PI],[-1,-.5,Math.PI],[1,-.5,0]]){
@@ -90,13 +95,17 @@ export function creature(id){
   // ripples as it moves (core/anim.js rig.segs), a fin ridge along the back, a tail paddle,
   // small eyes high on the head and whisker barbels. The leech is the same chain, thinner,
   // darker and without fins.
-  const top=leech?0x3e2430:0x6b5a40,under=leech?0x6a4a52:0xb8a57c,blot=leech?0x2a1820:0x45382a,fin=leech?0x3e2430:0x5a4a36;
-  const N=leech?8:9,segs=[];let p=pivot(g,0,.1,.42);
+  // Polish 7 (blind playtest 6): darker backs over a light belly (countershading reads against water),
+  // a pale snout tip, and eyes with a pale rim and dark pupil; the chain rides higher, above the sheet.
+  const top=leech?0x34202a:0x5a4630,under=leech?0x8a6470:0xdcc896,blot=leech?0x1e1016:0x34281c,fin=leech?0x34202a:0x4a3a28;
+  const N=leech?8:9,segs=[];let p=pivot(g,0,.15,.42);
   const headM=part(ico,top,p,0,.04,.1,.135,.08,.18);
   part(ico,under,p,0,.0,.08,.1,.045,.15);
   part(ico0,top,p,0,.025,.24,.07,.045,.07);                // snout
+  part(ico0,under,p,0,.02,.3,.045,.03,.03);                // pale snout tip
   for(const s of [-1,1]){
-   part(ico0,0xe0b048,p,s*.07,.09,.16,.022,.022,.02);       // eyes high on the head
+   part(ico0,0xf0d070,p,s*.075,.09,.16,.034,.034,.03);      // eye, pale rim, high on the head
+   part(ico0,0x0a0806,p,s*.088,.095,.175,.02,.022,.018);    // pupil
    if(!leech)part(cone4,0x2c2a1c,p,s*.06,.0,.28,.006,.12,.006,Math.PI/2-.2,0,s*.6);  // barbels
   }
   void headM;

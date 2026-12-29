@@ -477,7 +477,10 @@ export function markingStone(k, x, y, z, a = 0, {r = .7, h = .22, tone = 0x9a958
   }
   if (groove) {k.box('plain', 0, h + .012, 0, r * 1.6, .01, .05, col(0x2c2822)); k.box('plain', 0, h + .014, .03, r * 1.6, .006, .012, col(tone, 1.3))}
   if (mark) for (const [dx, aa] of [[-.12, .7], [-.06, -.7], [.1, .7]]) k.box('plain', r * .3 + dx, h + .016, -r * .3, .02, .008, .16, col(0x241f1a), {ry: aa});
-  if (chalk) for (let i = 0; i < 26; i++) {if (i % 9 === 4) continue; const t = (i + .5) / 26 * tau, R2 = r * 1.35 + .06 * sin(i * 2.3); k.box('plain', cos(t) * R2 * 1.1, sunk + .025, sin(t) * R2 * .95, .22, .012, .06, col(0xf2efe6, .92 + .08 * sin(i)), {ry: -t + PI / 2})}
+  // Polish 7 (blind playtest 6: "the chalk ring looks like debug lines"): drawn by hand, not dashed: two
+  // passes of short, thin, overlapping strokes in a dulled chalk white, wavering in radius, worn through in
+  // places where feet have scuffed it.
+  if (chalk) for (let pass = 0; pass < 2; pass++) for (let i = 0; i < 60; i++) {const t = (i + .5 + pass * .37) / 60 * tau; if (((i * 7 + pass * 3) % 23) < 2 || (pass && i % 3)) continue; const R2 = r * 1.35 + .035 * sin(i * 1.7 + pass) + .02 * sin(i * 5.1); k.box('plain', cos(t) * R2 * 1.1, sunk + .02 + pass * .002, sin(t) * R2 * .95, .17, .006, .026 - pass * .008, col(0xd8d2c2, .78 + .1 * sin(i * 2.9 + pass)), {ry: -t + PI / 2 + .12 * sin(i * 3.3)})}
  });
 }
 // Cooking fire: a kerb of sooted fieldstones, an ash bed, charred logs laid

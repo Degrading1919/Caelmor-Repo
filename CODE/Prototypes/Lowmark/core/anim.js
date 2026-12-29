@@ -192,8 +192,10 @@ export function creature(o, t, dt, cues = {}) {
  if (m.defeat >= 0) {
   // Falls on its side, lies there for half a minute (WS5: a kill left nothing behind), then sinks away.
   // A corpse with a harvest left on it (m.keep, set from the host's view) does not sink.
-  if (m.keep) m.defeat = Math.max(m.defeat, t - 29);
-  const d = min(1, (t - m.defeat) / .9), sink = Math.max(0, min(1, (t - m.defeat - 30) / 1.5));
+  // Polish 7 (blind playtest 6: "the dead leech lies there"): as in RuneScape, where a slain creature
+  // falls and is gone in a moment, it lies for 3.5 s, not half a minute, then sinks away.
+  if (m.keep) m.defeat = Math.max(m.defeat, t - 3);
+  const d = min(1, (t - m.defeat) / .9), sink = Math.max(0, min(1, (t - m.defeat - 3.5) / 1.2));
   // pt3: corpses lay at odd angles: the last lunge or stride tilt (rotation.x) stayed on,
   // and rolling on the feet sank half the body into the ground. The tilt now settles to
   // level and the body rises by half its own width as it rolls, so it lies flat on its side.

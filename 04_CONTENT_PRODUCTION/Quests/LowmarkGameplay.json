@@ -4023,7 +4023,7 @@
     {
       "id": "TL_STONE_PUBLIC",
       "target": "maelin_camp",
-      "label": "Everyone who crosses here should know it's there.",
+      "label": "Everyone who crosses here should know the old stone is there.",
       "text": "Maelin: All right. It's a good stone. People should know where the river keeps its mark.",
       "kind": "dialogue",
       "quest": "lowmark.main.01_true_line",
@@ -4864,7 +4864,9 @@
       "minStage": 10,
       "maxStage": -1,
       "all": [],
-      "none": [],
+      "none": [
+        "maelin_who_asked"
+      ],
       "any": [],
       "anyCount": 0,
       "once": "",
@@ -4873,7 +4875,9 @@
       "tool": "",
       "inputs": [],
       "outputs": [],
-      "flags": [],
+      "flags": [
+        "maelin_who_asked"
+      ],
       "skill": "",
       "xp": 0,
       "carry": "",
@@ -7740,11 +7744,11 @@
         "rewards": [
           "The crossing at Whisperflow Landing",
           "Reading the river: crossing markers become readable",
-          "Crew hatchet",
-          "Small payment",
-          "Melee, Woodcutting, Hunting and Cooking XP from the work itself"
+          "The crew hatchet, yours to keep",
+          "8 coins of payment from Maelin",
+          "Woodcutting XP for the stem, and Hunting and Cooking XP if you dress and cook the boar"
         ],
-        "source": "Caelmor_Lowmark_Quest_The_True_Line.md L11, L62, L298-L307"
+        "source": "Caelmor_Lowmark_Quest_The_True_Line.md L11, L62, L298-L307; rewards provisional: polish 7 (25 Dec 2026), research/art_refinement.md Polish 7"
       }
     },
     {
@@ -7970,19 +7974,24 @@
       "killFlag": "silt1_dead",
       "respawn": 0,
       "lootAction": "",
-      "boundaryTarget": "",
-      "boundaryRadius": 0,
+      "boundaryTarget": "footing",
+      "boundaryRadius": 3,
       "stats": {
         "level": 2,
-        "vitality": 8,
+        "vitality": 6,
         "maxHit": 2,
         "attackTicks": 44,
         "style": "melee",
-        "defenceLevel": 1
+        "defenceLevel": 1,
+        "defence": {
+          "melee": -20,
+          "ranged": -20,
+          "magic": -20
+        }
       },
       "behaviour": {
         "role": "aggressive",
-        "roamHalfSize": 1.2,
+        "roamHalfSize": 0.8,
         "threatRadius": 4,
         "maxRange": 7,
         "unreachableTicks": 30
@@ -8007,19 +8016,24 @@
       "killFlag": "silt2_dead",
       "respawn": 0,
       "lootAction": "",
-      "boundaryTarget": "",
-      "boundaryRadius": 0,
+      "boundaryTarget": "footing",
+      "boundaryRadius": 3,
       "stats": {
         "level": 2,
-        "vitality": 8,
+        "vitality": 6,
         "maxHit": 2,
         "attackTicks": 44,
         "style": "melee",
-        "defenceLevel": 1
+        "defenceLevel": 1,
+        "defence": {
+          "melee": -20,
+          "ranged": -20,
+          "magic": -20
+        }
       },
       "behaviour": {
         "role": "aggressive",
-        "roamHalfSize": 1.2,
+        "roamHalfSize": 0.8,
         "threatRadius": 4,
         "maxRange": 7,
         "unreachableTicks": 30
@@ -8044,19 +8058,24 @@
       "killFlag": "silt3_dead",
       "respawn": 0,
       "lootAction": "",
-      "boundaryTarget": "",
-      "boundaryRadius": 0,
+      "boundaryTarget": "footing",
+      "boundaryRadius": 3,
       "stats": {
         "level": 2,
-        "vitality": 8,
+        "vitality": 6,
         "maxHit": 2,
         "attackTicks": 44,
         "style": "melee",
-        "defenceLevel": 1
+        "defenceLevel": 1,
+        "defence": {
+          "melee": -20,
+          "ranged": -20,
+          "magic": -20
+        }
       },
       "behaviour": {
         "role": "aggressive",
-        "roamHalfSize": 1.2,
+        "roamHalfSize": 0.8,
         "threatRadius": 4,
         "maxRange": 7,
         "unreachableTicks": 30
@@ -8081,19 +8100,24 @@
       "killFlag": "leech_dead",
       "respawn": 0,
       "lootAction": "",
-      "boundaryTarget": "",
-      "boundaryRadius": 0,
+      "boundaryTarget": "footing",
+      "boundaryRadius": 3,
       "stats": {
         "level": 1,
         "vitality": 6,
         "maxHit": 2,
         "attackTicks": 42,
         "style": "melee",
-        "defenceLevel": 1
+        "defenceLevel": 1,
+        "defence": {
+          "melee": -20,
+          "ranged": -20,
+          "magic": -20
+        }
       },
       "behaviour": {
         "role": "aggressive",
-        "roamHalfSize": 1.2,
+        "roamHalfSize": 0.8,
         "threatRadius": 4,
         "maxRange": 7,
         "unreachableTicks": 30
@@ -9359,7 +9383,19 @@
               "tab": "inventory"
             }
           ],
-          "source": "Caelmor_Lowmark_Quest_The_True_Line.md \u00a76 Beat 5; CPF \u00a74 equipment"
+          "source": "Caelmor_Lowmark_Quest_The_True_Line.md \u00a76 Beat 5; CPF \u00a74 equipment",
+          "variants": [
+            {
+              "when": {
+                "flags": [
+                  "tool_loaned"
+                ]
+              },
+              "text": "Maelin has lent you her crew hatchet. Click it in your pack to wield it. The Worn equipment tab shows what you hold, and a wielded hatchet cuts wood and fights.",
+              "task": "Click the crew hatchet in your pack to wield it.",
+              "source": "provisional: polish 7 (25 Dec 2026), research/art_refinement.md Polish 7"
+            }
+          ]
         },
         {
           "id": "gather",
@@ -10045,6 +10081,62 @@
         }
       ],
       "source": "Caelmor_Lowmark_Quest_The_True_Line.md \u00a75.1 area A, \u00a76 Beat 0; Caelmor_Lowmark_The_True_Line_Cast_and_Dialogue.md D0 argument loop"
+    },
+    {
+      "id": "river_reads_mark",
+      "name": "The river reads its mark",
+      "location": "whisperflow",
+      "quest": "lowmark.main.01_true_line",
+      "skippable": true,
+      "trigger": {
+        "flags": [
+          "discovery"
+        ],
+        "none": [
+          "discovery_finished"
+        ]
+      },
+      "source": "provisional: polish 7 (25 Dec 2026), research/art_refinement.md Polish 7 (blind playtest 6: \"show the river turning during Watch the river\")",
+      "shots": [
+        {
+          "at": "footing",
+          "from": [
+            3.4,
+            2.1,
+            3.8
+          ],
+          "to": [
+            2.5,
+            1.6,
+            2.9
+          ],
+          "look": [
+            0,
+            0.3,
+            0
+          ],
+          "seconds": 5
+        },
+        {
+          "at": "footing",
+          "from": [
+            -2.8,
+            2.3,
+            3.2
+          ],
+          "to": [
+            -2.1,
+            1.9,
+            2.5
+          ],
+          "look": [
+            0,
+            0.4,
+            0
+          ],
+          "seconds": 4.5
+        }
+      ]
     },
     {
       "id": "landing_nightfall",
