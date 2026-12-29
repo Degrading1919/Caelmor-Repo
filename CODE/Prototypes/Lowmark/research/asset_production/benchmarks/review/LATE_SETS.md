@@ -8,9 +8,39 @@ My earlier review compared each set with its brief and with its neighbors' outli
 
 Before the rework, man, placeholder color. Top: Stillsilver, Skirl, Hollowglass, Deepwrought, Dawnmetal. Bottom: Volkhari, Slag beetle, Tarnish Serpent, Flaremoth, Firstlight.
 
+## How work is accepted from now on
+
+Collin's later message of 29 December 2026 sets a camera-aware standard. Where anything below differs from this section, this section wins.
+
+| Seen at | A flaw there |
+|---|---|
+| Default game camera: 7.5 m, 32 degrees down, normal speed | Must be fixed |
+| Closest zoom a player can reach: 3.3 m, normal speed (`ZOOM` in `core/app.js`; the player can tilt from 12 to 68 degrees) | Must be fixed if it distracts |
+| Only closer than that, or only in a frozen frame | Noted as polish. Does not fail a set, start a rebuild or hold up other work |
+
+Close-ups stay useful for finding causes. The bar for the eight redesigned sets does not drop, because their faults show at game distance.
+Steel's mail showing while casting is low-priority polish under this rule. The torso must not be pierced by the arm again.
+Hollowglass is accepted at its measured glass share, 14% over all views and 22% from the game camera. Its back is checked at the game camera; only if it has too little identity may the glass continue a little onto it.
+
+**Every prestigious set** (Deepwrought, Volkhari, Dawnmetal, Firstlight) must have these three at the default camera, front and back: a memorable silhouette, a recognizable construction, and one deliberate focal point.
+Armor and weapons of one material share construction and shapes, not only color. Concept sheets set direction, proportions and desirability; they are not exact targets.
+Triangles are not saved for their own sake within the budget, and none are added without a visible purpose.
+
+### Added checks from the same message
+
+| Set | Must also show |
+|---|---|
+| Dawnmetal | Sophisticated overlapping plates, refined proportions, **functional fastenings**, a distinctive prestigious silhouette |
+| Deepwrought | Stepped construction with real depth, better taper, **overlapping hip protection** |
+| Firstlight | Elegant drape, intentional folds, a **sculpted mantle**, one **continuous signature seam**. Restrained. Collin sees the gray model before fitting |
+| Flaremoth | Many more cascading, lopsided, tapered layers, flowing sleeves, a **pendant recognizable** at game distance |
+| Tarnish Serpent | Sharper overlapping sections, clearly not padded clothing |
+| Slag beetle | The ball shoulders become recognizable **overlapping shells** |
+| Skirl | Targeted refinement only; the foundation stays |
+
 ## Checks for each set
 
-Every line is a must-fix unless marked optional. All apply to both bodies, front and back. "Now" is what I see in the picture above.
+Every line is a must-fix where it shows at the game camera or the closest zoom. All apply to both bodies, front and back. "Now" is what I see in the picture above.
 
 ### Deepwrought (ancient)
 Collin: "Still excessively blocky. Needs more sophisticated bevels and interlocking construction."
@@ -122,8 +152,7 @@ I counted pixels, glass against glass plus steel plate. Mail, cloth, gloves, str
 **The model is below the range.** "About a quarter" in the brief and in the model's notes was an estimate by eye, and it was too high.
 A rough count on the concept sheet gives about the same amount of red in front as the model has, so the model did not lose glass. The sheet itself is below a quarter too.
 
-Choices for Collin: keep the look they approved and record the measured amount, or enlarge the glass to reach 25%. I suggest keeping it. Reaching 25% over all views means nearly doubling the glass,
-and Collin liked the contrast as it is. If more is wanted, the back is the place: it has the least glass, and it is what players see most.
+**Ruled by Collin, 29 December 2026:** the existing design and glass share are accepted as an exception for this armor. Weapons keep their own standard.
 
 ## Painted sets
 
