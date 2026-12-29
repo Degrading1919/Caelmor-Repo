@@ -142,3 +142,23 @@ For the paint: in the ready stance the sword, curved sword and mace lie over the
 Polish: the mace's ribs stand so far apart that it looks a little like a lantern; the sheet's are thicker and close up. The end caps of the hafted weapons are smaller than drawn and could carry more weight.
 
 **Skirl greatsword (c90fbadd):** the raised ribs are there and catch the light at 3.3 m. May be painted.
+
+## Stillsilver, thirteen gray shapes (2f652111)
+
+![Stillsilver weapons in hand: gray on the woman at 3.3 m; shield close and five on the man at 7.5 m; bottom row, the corrected Deepwrought mace and five Stillsilver swings](weapons_stillsilver_gray.jpg)
+
+Seen on both bodies in one stance or working pose per weapon at 7.5 m and 3.3 m, five of them also at one moment of a swing, in the item views and beside the concept sheets. Film and paint not seen.
+
+**Nine may be painted:** dagger, sword, curved sword, battleaxe, spear, polearm, crossbow, hatchet, pickaxe. The S line is a construction of its own, and the blades are the most elegant outlines so far. The two counts over budget are no reason to simplify.
+
+**Four need one change first:**
+1. **Shield.** In gray it is a smooth egg with a hook; the flow is only a change of color. On the sheet three raised ridges run in one sweep from the upper curl to the lower one. Model them. It is the largest surface of the family.
+2. **Mace.** The even diagonal bands make a striped ball. On the sheet a few thick ridges twist round the head, rise into blunt knobs and part unevenly. Fewer, thicker ridges that break the round outline.
+3. **Warhammer.** The ridges lie on the head like thin cords. Let two or three broad folds grow out of the striking face and run into the tail.
+4. **Greatsword guard.** At 3.3 m it is a flat board cut like a bird's head, with the gem as its eye. Thin the arms toward the curls, give the plate a raised middle, and let it flow into the root of the blade.
+
+**Beside Skirl, Deepwrought and Dawnmetal** (the producer's picture, greatswords): each has its own outline at 7.5 m and none looks poorer than Stillsilver. Deepwrought's is the plainest, so its paint has the most to carry.
+
+For the paint: in gray at 3.3 m the hollows of sword and greatsword hardly show; they need clear light and dark along the ridge.
+
+**Deepwrought mace (c3624a07):** the ribs close up now and it no longer looks like a lantern.
