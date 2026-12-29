@@ -8584,17 +8584,17 @@
   "name": "Tarnish Serpent Plated Boots",
   "category": "feet",
   "family": "steel",
-  "tris": 4142,
+  "tris": 3086,
   "budget": 9000,
-  "gpu_verts": 3458,
+  "gpu_verts": 2844,
   "zones": 1,
   "draw_calls": 1,
   "open_edges": 0,
   "sliver_tris": 0,
   "size": [
    0.557,
-   0.298,
-   0.488
+   0.309,
+   0.484
   ],
   "min": [
    -0.278,
@@ -8603,31 +8603,31 @@
   ],
   "max": [
    0.278,
-   0.142,
-   0.486
+   0.154,
+   0.482
   ],
   "anchors": {},
   "set": "tarnishserpent_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 231824
+  "glb_bytes": 191104
  },
  "tarnishserpent_feet_male": {
   "id": "tarnishserpent_feet_male",
   "name": "Tarnish Serpent Plated Boots",
   "category": "feet",
   "family": "steel",
-  "tris": 4142,
+  "tris": 3086,
   "budget": 9000,
-  "gpu_verts": 3474,
+  "gpu_verts": 2856,
   "zones": 1,
   "draw_calls": 1,
   "open_edges": 0,
   "sliver_tris": 2,
   "size": [
    0.558,
-   0.307,
-   0.478
+   0.321,
+   0.475
   ],
   "min": [
    -0.279,
@@ -8636,31 +8636,31 @@
   ],
   "max": [
    0.279,
-   0.134,
-   0.476
+   0.148,
+   0.473
   ],
   "anchors": {},
   "set": "tarnishserpent_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 232900
+  "glb_bytes": 191956
  },
  "tarnishserpent_hands_female": {
   "id": "tarnishserpent_hands_female",
   "name": "Tarnish Serpent Wrapped Bracers",
   "category": "hands",
   "family": "steel",
-  "tris": 2986,
+  "tris": 2538,
   "budget": 9000,
-  "gpu_verts": 2460,
+  "gpu_verts": 2360,
   "zones": 1,
   "draw_calls": 1,
   "open_edges": 0,
   "sliver_tris": 0,
   "size": [
    0.793,
-   0.219,
-   0.418
+   0.216,
+   0.412
   ],
   "min": [
    -0.398,
@@ -8669,138 +8669,138 @@
   ],
   "max": [
    0.395,
-   0.119,
-   1.163
+   0.117,
+   1.157
   ],
   "anchors": {},
   "set": "tarnishserpent_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 169224
+  "glb_bytes": 161156
  },
  "tarnishserpent_hands_male": {
   "id": "tarnishserpent_hands_male",
   "name": "Tarnish Serpent Wrapped Bracers",
   "category": "hands",
   "family": "steel",
-  "tris": 2988,
+  "tris": 2540,
   "budget": 9000,
-  "gpu_verts": 2427,
+  "gpu_verts": 2292,
   "zones": 1,
   "draw_calls": 1,
   "open_edges": 0,
   "sliver_tris": 0,
   "size": [
-   0.89,
+   0.891,
    0.22,
-   0.449
+   0.445
   ],
   "min": [
-   -0.445,
+   -0.446,
    -0.096,
    0.731
   ],
   "max": [
-   0.445,
+   0.446,
    0.123,
-   1.18
+   1.176
   ],
   "anchors": {},
   "set": "tarnishserpent_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 167672
+  "glb_bytes": 157432
  },
  "tarnishserpent_head_female": {
   "id": "tarnishserpent_head_female",
   "name": "Tarnish Serpent Hood",
   "category": "head",
   "family": "steel",
-  "tris": 1568,
+  "tris": 1502,
   "budget": 9000,
-  "gpu_verts": 991,
+  "gpu_verts": 995,
   "zones": 1,
   "draw_calls": 1,
   "open_edges": 0,
   "sliver_tris": 0,
   "size": [
    0.295,
-   0.351,
-   0.311
+   0.354,
+   0.3
   ],
   "min": [
    -0.148,
-   -0.189,
+   -0.187,
    1.398
   ],
   "max": [
    0.148,
-   0.163,
-   1.708
+   0.167,
+   1.698
   ],
   "anchors": {},
   "set": "tarnishserpent_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 46776
+  "glb_bytes": 46524
  },
  "tarnishserpent_head_male": {
   "id": "tarnishserpent_head_male",
   "name": "Tarnish Serpent Hood",
   "category": "head",
   "family": "steel",
-  "tris": 1568,
+  "tris": 1502,
   "budget": 9000,
-  "gpu_verts": 1000,
+  "gpu_verts": 1001,
   "zones": 1,
   "draw_calls": 1,
   "open_edges": 0,
   "sliver_tris": 0,
   "size": [
    0.313,
-   0.357,
-   0.321
+   0.361,
+   0.31
   ],
   "min": [
    -0.156,
-   -0.17,
+   -0.169,
    1.439
   ],
   "max": [
    0.156,
-   0.188,
-   1.76
+   0.192,
+   1.75
   ],
   "anchors": {},
   "set": "tarnishserpent_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 47024
+  "glb_bytes": 46664
  },
  "tarnishserpent_legs_female": {
   "id": "tarnishserpent_legs_female",
   "name": "Tarnish Serpent Banded Skirt",
   "category": "legs",
   "family": "steel",
-  "tris": 4904,
+  "tris": 4188,
   "budget": 9000,
-  "gpu_verts": 3312,
+  "gpu_verts": 3809,
   "zones": 2,
   "draw_calls": 1,
   "open_edges": 0,
   "sliver_tris": 0,
   "size": [
-   0.482,
-   0.358,
+   0.492,
+   0.367,
    0.964
   ],
   "min": [
-   -0.241,
-   -0.152,
+   -0.246,
+   -0.16,
    0.154
   ],
   "max": [
-   0.241,
+   0.246,
    0.206,
    1.118
   ],
@@ -8808,32 +8808,32 @@
   "set": "tarnishserpent_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 227992
+  "glb_bytes": 251528
  },
  "tarnishserpent_legs_male": {
   "id": "tarnishserpent_legs_male",
   "name": "Tarnish Serpent Banded Skirt",
   "category": "legs",
   "family": "steel",
-  "tris": 4904,
+  "tris": 4188,
   "budget": 9000,
-  "gpu_verts": 3309,
+  "gpu_verts": 3790,
   "zones": 2,
   "draw_calls": 1,
   "open_edges": 0,
   "sliver_tris": 0,
   "size": [
-   0.485,
-   0.387,
+   0.495,
+   0.39,
    0.919
   ],
   "min": [
-   -0.243,
-   -0.17,
+   -0.248,
+   -0.173,
    0.156
   ],
   "max": [
-   0.243,
+   0.248,
    0.217,
    1.074
   ],
@@ -8841,28 +8841,28 @@
   "set": "tarnishserpent_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 228060
+  "glb_bytes": 250704
  },
  "tarnishserpent_torso_female": {
   "id": "tarnishserpent_torso_female",
   "name": "Tarnish Serpent Belly Plates",
   "category": "torso",
   "family": "steel",
-  "tris": 6130,
+  "tris": 5010,
   "budget": 9000,
-  "gpu_verts": 4860,
+  "gpu_verts": 4882,
   "zones": 2,
   "draw_calls": 1,
   "open_edges": 0,
   "sliver_tris": 0,
   "size": [
    0.71,
-   0.307,
+   0.321,
    0.529
   ],
   "min": [
    -0.355,
-   -0.154,
+   -0.168,
    0.947
   ],
   "max": [
@@ -8874,28 +8874,28 @@
   "set": "tarnishserpent_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 322040
+  "glb_bytes": 316552
  },
  "tarnishserpent_torso_male": {
   "id": "tarnishserpent_torso_male",
   "name": "Tarnish Serpent Belly Plates",
   "category": "torso",
   "family": "steel",
-  "tris": 6128,
+  "tris": 5008,
   "budget": 9000,
-  "gpu_verts": 4745,
+  "gpu_verts": 4818,
   "zones": 2,
   "draw_calls": 1,
   "open_edges": 0,
   "sliver_tris": 0,
   "size": [
    0.851,
-   0.366,
+   0.38,
    0.612
   ],
   "min": [
    -0.426,
-   -0.156,
+   -0.17,
    0.913
   ],
   "max": [
@@ -8907,7 +8907,7 @@
   "set": "tarnishserpent_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 315824
+  "glb_bytes": 313308
  },
  "volkhari_feet_female": {
   "id": "volkhari_feet_female",
