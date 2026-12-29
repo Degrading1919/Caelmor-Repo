@@ -8,8 +8,8 @@ def lace(it, z, h, r, n=8, x=0, oval=1.):
     cross(it, 'lace', 'wool cord', WO, z - h, z + h, r * 1.06, x=x)
 def split_pommel(it, z0, z1, w):
     """Blue core between two bone prongs that part at the foot."""
-    it.loft('pommel', M, BL, [[(x * w * a, y * w * b, z) for x, y in circle(6, 1, turn=0)] for z, a, b in ((z1 + .004, .55, .62), (z0 + (z1 - z0) * .58, .62, .62), (z0 + (z1 - z0) * .30, .16, .30))], smooth=30)
-    for sx in (-1, 1): h = z1 - z0; horn(it, 'prong_' + 'lxr'[sx + 1], 'bone', BO, [(sx * w * .52, 0, z1 - h * .02), (sx * w * .80, 0, z0 + h * .58), (sx * w * .52, 0, z0 + h * .28), (sx * w * .16, 0, z0)], [w * .16, w * .34, w * .28, 0], [w * .30, w * .55, w * .40, 0])
+    h = z1 - z0; it.loft('pommel', M, BL, [[(x * w * a, y * w * b, z) for x, y in circle(6, 1, turn=0)] for z, a, b in ((z1 + .004, .58, .66), (z0 + h * .62, .70, .70), (z0 + h * .40, .16, .34))], smooth=30)
+    for sx in (-1, 1): horn(it, 'prong_' + 'lxr'[sx + 1], 'bone', BO, [(sx * w * .56, 0, z1 - h * .02), (sx * w * .98, 0, z0 + h * .60), (sx * w * .76, 0, z0 + h * .28), (sx * w * .34, 0, z0 - h * .10)], [w * .18, w * .38, w * .30, 0], [w * .32, w * .58, w * .42, 0])
 def hilt(it, zt, zb, r=.0190):
     lace(it, zt - .010, .0085, r); tube(it, 'grip', 'dark grained wood', GR, [(zb + .046, r * .95), (zb + .060, r), (zt - .020, r)]); band(it, 'cord_low', 'wool cord', WO, zb + .046, .0085, r * 1.02, bulge=1.12); split_pommel(it, zb, zb + .042, r * 1.45)
 
@@ -33,9 +33,9 @@ def skirl_curved_sword():
     hilt(it, .066, -.115); it.empties['tip'] = (q(1026, 146)[0], 0, q(1026, 146)[1]); return it
 def skirl_greatsword():
     it = Item('skirl_greatsword', 'Skirl Greatsword'); q = Px(1353, 537, .070, .00228, .00196)
-    # a broad solid lower half; the two slots stay in the upper half and are longer than on the sheet, so that they show at 7.5 m
+    # three raised ribs with flutes between them run from the guard to the slots; a broad solid lower half; the two slots stay in the upper half and are longer than on the sheet, so that they show at 7.5 m
     r = ax(q.pts('1353,537:15 1366,536:15 1380,514:12 1396,498:10 1421,479:5 1400,463:8:0 1391,448:8:0 1392,436:6:0 1409,421:0 1403,398:0 1395,249:0 1384,165:0 1374,93:0 1362,30:0 1353,4:0')); s = q.pts('1364,140:8 1373,212:9 1375,262:10 1369,286:10 1361,270:10 1361,200:10')
-    it.plate('blade', M, BL, sym(r), holes=[s, mir(s)], lines=[ax(q.pts('1353,537:16 1353,440:16 1353,300:14 1353,170:11 1353,90:7 1353,4:0')), *both(q.pts('1364,490:14 1364,400:12 1363,310:11')), *both(q.pts('1360,520:15 1376,470:12 1391,436:6'))], inset=(.0112, .0092), edge=ED, smooth=20)
+    it.plate('blade', M, BL, sym(r), holes=[s, mir(s)], lines=[ax(q.pts('1353,537:16 1353,440:16 1353,300:14 1353,170:11 1353,90:7 1353,4:0')), *[l for t in ('1361,512:9 1361,400:8.5 1361,300:9', '1371,498:16 1371,400:15 1370,296:12', '1381,484:8.5 1381,400:8 1379,300:8.5') for l in both(q.pts(t))]], inset=(.0112, .0092), edge=ED, smooth=20)
     for n, sx in (('l', -1), ('r', 1)): it.plate('horn_' + n, 'bone', BO, [(sx * p[0], *p[1:]) for p in q.pts('1362,526:16 1388,541:13 1398,520:10 1430,501:7 1480,488:0 1432,484:8 1398,492:14')], lines=[[(sx * p[0], *p[1:]) for p in q.pts('1362,526:16 1396,506:19 1432,493:11 1480,488:0')]], smooth=24)
     r = .0198; tube(it, 'grip', 'dark grained wood', GR, [(-.232, r * .95), (-.215, r), (.045, r), (.070, r * 1.04)]); lace(it, .056, .0085, r); lace(it, -.090, .016, r * .98); band(it, 'cord_low', 'wool cord', WO, -.226, .0100, r * 1.02, bulge=1.12); split_pommel(it, -.285, -.222, .0310)
     it.empties.update(grip_L=(0, 0, -.18), tip=(0, 0, 1.28)); return it

@@ -20,7 +20,7 @@ def guard(it, z, w, drop, h, y):
 
 def deepwrought_dagger():
     it = Item('deepwrought_dagger', 'Deepwrought Dagger'); q = Px(285, 655, .070, .00126, .00120); s = sym(ax(q.pts('285,655 306,655 306,636 294,606 291,575 285,545')))
-    it.plate('blade', M, PA, sym(ax(q.pts('285,655:12 326,655:3:0 320,618:0 311,540:0 302,472:0 285,426:0'))), lines=[*sunk(s, .0105, .0040), ax(q.pts('285,543:10 285,480:8 285,426:0')), *both(q.pts('302,472:0 296,500:7 291,570:9'))], inset=(.0072, .0072), regions=[(s, DK)], smooth=12)
+    it.plate('blade', M, PA, sym(ax(q.pts('285,655:12 330,655:3:0 325,618:0 317,540:0 307,472:0 285,426:0'))), lines=[*sunk(s, .0105, .0040), ax(q.pts('285,543:10 285,480:8 285,426:0')), *both(q.pts('307,472:0 298,500:7 291,570:9'))], inset=(.0072, .0072), regions=[(s, DK)], smooth=12)
     guard(it, .068, .080, .010, .0105, .0165); key(it, 0, .073, .0092, 0, .021, .0165, .007, True); hilt(it, .064, -.09, .0185); it.empties['tip'] = (0, 0, .36); return it
 def deepwrought_sword():
     it = Item('deepwrought_sword', 'Deepwrought Sword'); q = Px(610, 640, .080, .00170, .00136); s = sym(ax(q.pts('610,638 640,636 632,606 623,582 621,452 610,420')))
@@ -34,8 +34,10 @@ def deepwrought_curved_sword():
 
 
 # ---- hafted: dark shaft, hide wrap, a faceted foot heavy enough to stand on ----
-def haft(it, zb, wrap, zt, r, foot):
-    a, b = wrap; oct_(it, 'foot', M, PA, [(zb + z * foot[2], r * k) for z, k in foot[0]] + [(a - .010, r * 1.02)]); oct_(it, 'ring', M, PA, [(a - .012, r * 1.05), (a - .008, r * 1.28), (a + .006, r * 1.28), (a + .010, r * 1.05)])
+def haft(it, zb, wrap, zt, r, foot, neck=None):
+    a, b = wrap; oct_(it, 'foot', M, PA, [(zb + z * foot[2], r * k) for z, k in foot[0]] + [((neck or a - .010), r * 1.02)])
+    if neck: tube(it, 'shaft_low', 'dark wood', WD, [(neck - .012, r * .93), (a, r * .93)])      # long shafts: wood shows again between the foot and the wrap
+   ; oct_(it, 'ring', M, PA, [(a - .012, r * 1.05), (a - .008, r * 1.28), (a + .006, r * 1.28), (a + .010, r * 1.05)])
     tube(it, 'wrap', 'gray hide', HI, [(a, r * 1.0), (a + .012, r * 1.07), (b - .010, r * 1.07), (b, r * .98)]); tube(it, 'shaft', 'dark wood', WD, [(b - .012, r * .93), (zt, r * .93)])
 BLOCK = [(0, .75), (.008, 1.95), (.040, 2.05), (.050, 2.05), (.075, 1.45), (.095, 1.02)], 0, 1
 CONE = [(0, .95), (.040, 2.0), (.062, 2.0), (.082, 1.45), (.100, 1.02)], 0, 1
@@ -61,10 +63,10 @@ def deepwrought_warhammer():
 def deepwrought_battleaxe():
     it = Item('deepwrought_battleaxe', 'Deepwrought Battleaxe'); two(it, .500, CONE); socket(it, .480, .575, .0195, 1.65); q = Px(873, 412, .562, .00180)
     f = q.pts('798,361 922,361 922,392 798,392'); rim = q.pts('750,284:0 768,302:6 800,326:10 835,340:16 880,342:20 926,342:20 926,412:20 880,414:20 846,416:16 816,430:11 790,452:8 776,480:5 772,537:0 748,508:0 727,470:0 715,430:0 712,395:0 716,350:0 730,312:0')
-    it.plate('head', M, PA, rim, lines=[*sunk(f, .0215, .0080), q.pts('768,302:6 745,350:10 741,400:10 750,445:9 776,480:5'), q.pts('798,361:20 745,350:10'), q.pts('798,392:20 741,400:10')], regions=[(f, DK)], smooth=12)
+    it.plate('head', M, PA, rim, lines=[*sunk(f, .0215, .0080), q.pts('768,302:6 745,350:10 741,400:10 750,445:9 776,480:5'), q.pts('798,361:20 745,350:10'), q.pts('798,392:20 741,400:10')], regions=[(f, DK), (q.pts('700,280 750,280 768,302 745,350 741,400 750,445 776,480 772,545 700,540'), '#b3a5b4')], smooth=12)
     B = lambda x, h, y: [(x, a, q(0, 377)[1] + b) for a, b in ((-y + .006, -h), (y - .006, -h), (y, -h + .008), (y, h - .008), (y - .006, h), (-y + .006, h), (-y, h - .008), (-y, -h + .008))]
     it.loft('rear', M, PA, [B(.088, .072, .028), B(.094, .080, .034), B(.146, .080, .034), B(.158, .062, .024)], smooth=12); cap(it, q(0, 342)[1] - .004, .044, .032); key(it, 0, q(0, 372)[1], .0170, .0065, .040, .0170, .017); it.empties['tip'] = (0, 0, q(0, 284)[1]); return it
-def long(it, zt): haft(it, -.86, (-.13, .47), zt, .0190, POINT); it.empties['grip_L'] = (0, 0, .35)
+def long(it, zt): haft(it, -.86, (-.13, .47), zt, .0190, POINT, neck=-.640); it.empties['grip_L'] = (0, 0, .35)
 def deepwrought_spear():
     it = Item('deepwrought_spear', 'Deepwrought Spear'); long(it, .730); socket(it, .705, .795, .0190, 1.60); q = Px(1122, 286, .782, .00172); s = sym(ax(q.pts('1122,284 1139,284 1141,248 1131,205 1122,165')))
     it.plate('head', M, PA, sym(ax(q.pts('1122,288:16 1146,288:13:0 1149,268:9:4 1165,241:0 1150,155:0 1135,83:0 1122,32:0'))), lines=[*sunk(s, .0170, .0060), ax(q.pts('1122,162:15 1122,100:9 1122,32:0'))], inset=(.0085, .0095), regions=[(s, DK)], smooth=12)
