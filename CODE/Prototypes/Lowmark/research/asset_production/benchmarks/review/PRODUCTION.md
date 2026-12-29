@@ -60,3 +60,18 @@ For the paint: from behind, the dark spine and the sleeves run together; keep th
 **After the fix (805a1d5d):** the specks in the woman's front cloth are gone at 1.0, 1.2 and 1.4 s of casting, and in running and kneeling. May be painted.
 
 One fault I missed before: on the man at 1.2 s of casting, the chest stones push through the brass key and split it into scraps, visible at 3.3 m. The key is the set's focal point, so it should ride on the chest as one rigid piece. This does not hold up the paint.
+
+## Firstlight, fitted (8990b889, both bodies): one fix, then paint
+
+![Man, then woman, at 7.5 m and close; with the staff in stance, casting and running; bottom row, the patch under the arm in the chop](firstlight_fitted.jpg)
+
+Standing, running, casting, chopping, kneeling and arms overhead, and with the Firstwood staff in stance, casting and run, all as still moments.
+
+**The design holds.** At 7.5 m mantle, hood and the one line read from in front and behind; the darker wraps and boots give the pale figure an end at hand and foot. The skirt is plain and falls in long folds. The staff clears the robe wherever I looked. No legs or skin through the opening in run, kneel and casting.
+
+**Fix first:** in the chop from 0.6 to 0.8 s, the ochre inner robe comes through the outer one under the right arm, on both bodies, with a ragged dark scrap beside it on the man. It is plain at 3.3 m on a white robe. If the inner robe is never seen there, remove it there.
+
+Polish: from behind in the run at about 0.55 s a leg shows through the hem in small patches. When the trunk twists in casting, the line of light is offset between hood, mantle and robe; that is how layered cloth behaves, and it stays readable.
+
+## Deepwrought's brass key (8990b889)
+Rigid now and whole when standing and at 2.4 s of casting. At 1.2 s, corners of the chest stones still cut through it on both bodies. Better than before; polish, holds nothing up.
