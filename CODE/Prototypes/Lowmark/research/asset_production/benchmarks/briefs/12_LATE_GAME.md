@@ -62,7 +62,7 @@ The wiki pages say little about looks, so the right-hand column is my reading. T
 | Deepwrought | Capstone helm and lintel shoulders | Brass key over a sleeping ember | Locked monolith |
 | Dawnmetal | Long swept crown and nested leaves | Pale line rising into the face | One long tail plate |
 | Volkhari leather | Great folded mantle, two long tails | Beaded knot | Flame-shaped fold |
-| Firstlight | Almond opening and sweeping train | Dawnmetal collar | Long almond panel |
+| Firstlight | Almond opening and swept hem | Dawnmetal collar | Long almond panel |
 
 ## Weapons
 

@@ -20,16 +20,16 @@ The slender outline, the forked pale line, two long hip leaves, no rivets, buckl
 ## Build
 | Piece | Shapes |
 |---|---|
-| Helmet | One arc from brow to tail. The skull lengthens behind and ends in a rounded tip 9 to 10 cm past the nape, at 1.60 / 1.55. The brow dips to a soft center over long almond eyes and one narrow slit. Slim cheeks curve in to the chin. From the side it must be known at once |
+| Helmet | One arc from brow to tail. The skull lengthens behind and ends in a narrow rounded tip 9 to 10 cm past the nape, at 1.60 / 1.55. It sweeps back, not down the neck: its lower edge stays 3 cm clear of the collar. The brow dips to a soft center over long almond eyes and one narrow slit. Slim cheeks curve in to the chin. From the side it must be known at once |
 | Collar | Rises in one curve out of the chest, higher behind, open at the throat. Ivory lining 1 cm above it |
-| Chest | A full upper form that sweeps down into a **long slim tongue** over the belly, tip at 0.93 / 0.96. A second form wraps the ribs from behind and passes under it. The join is one long S on each side |
+| Chest | A full upper form that sweeps down into a **long slim tongue** over the belly. Its tip stops just above the waistband, because it moves with the chest. A second form wraps the ribs from behind and passes under it. The join is one long S on each side |
 | Back | Two long forms meet at the spine, narrow at the waist, and overlap the tail |
-| Waist | No belt. The tongue and rib plates cover it. Ivory shows only at the sides |
+| Waist | No belt or buckle. A slim ivory band. Below the tongue's tip a small pointed leaf, fixed to the hips, carries the shape and the line on to 0.93 / 0.96 |
 | Shoulders | One long leaf from the collar down the outside of the arm to 1.13 / 1.15, close to the body. Inner leaf shows 1.5 cm below. No stacked flaps |
 | Forearms | One long leaf from past the elbow to the back of the hand, its elbow end a soft tip. Smooth knuckle piece |
-| Hips | Outer leaf to 0.52 / 0.54, inner ivory-gold leaf 4 cm shorter at the front edge. They cross slightly at the front beneath the tongue |
+| Hips | Outer leaf to 0.52 / 0.54, inner ivory-gold leaf 4 cm shorter at the front edge. They cross slightly at the front beneath the small center leaf |
 | Tail | One long tapering plate from the waist to 0.46 / 0.48, hollowed along the middle. This is the signature from behind |
-| Knees and shins | The shin rises **over** the knee in one leaf shape, split unseen at the joint. Calf plate behind |
+| Knees and shins | The shin rises **over** the knee in one leaf shape, to 5 cm above the joint at most and 2 cm clear of the thigh. No separate knee cap. Ribbed ivory cloth covers the sides and back of the knee. Calf plate behind |
 | Feet | One long plate from ankle to toe, slim, slightly lifted tip |
 
 ## Inlay
@@ -46,7 +46,7 @@ The slender outline, the forked pale line, two long hip leaves, no rivets, buckl
 
 ## Watch
 - Helmet tail against collar and back when the head lifts, in casting and when hit. Shorten the tail before thinning it.
-- The tongue bends with the belly. Weight it from `Spine1` to the hips; check bow, kneel and crouch.
+- The tongue moves with the chest and the center leaf with the hips. Check the gap between them in the bow and crouch.
 - Long tail and hip leaves follow the thigh, their lower third the lower leg. Watch the run from behind.
 - Shoulder leaf against the chest in casting. It follows the upper arm.
 - Send me the gray helmet from the side, and the full front and back, before the fitting work.

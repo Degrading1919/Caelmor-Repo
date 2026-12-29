@@ -33,7 +33,7 @@ Large faces bulge very slightly, 3 to 5 mm across. Nothing is perfectly flat.
 | Collar | Two thick curved walls that lock at the throat, rising to the jaw |
 | Chest | A broad shield-shaped upper stone narrows toward the waist. A dark central block locks it to two rib stones. Brass key, 5 cm, at the crossing, a slit with the ember behind it |
 | Back | One large monolith, narrowing downward, held by the same dark block across the shoulder blades. A second key slot without brass |
-| Shoulders | One long slab, falling 10 degrees outward, worn round at the end, lower edge 1.24 / 1.26. A dark tongue comes out beneath and locks the arm stone, 1.15 / 1.17 |
+| Shoulders | One long slab, falling 10 degrees outward, worn round at the end, lower edge 1.24 / 1.26. A dark tongue comes out beneath and locks the arm stone, 1.15 / 1.17. Slab, tongue and arm stone move as one and belong wholly to the shoulder. Nothing bridges the armhole |
 | Forearms | Two half shells locked along the outside by one dark bar. Square cuff, worn round. Hand slab, two knuckles |
 | Belt | Gray hide, mostly hidden under the rib stones. No buckle |
 | Hips | One large stone each side, front edge upright, lower edge level at 0.74 / 0.77 with **one** big worn step. A dark stone beneath, to 0.63 / 0.65. Plum cloth between |
@@ -52,6 +52,7 @@ Large faces bulge very slightly, 3 to 5 mm across. Nothing is perfectly flat.
 
 ## Watch
 - Shoulder slab against helmet and chest key while casting. Version 1 already touched the key.
+- Every dark block moves together with the stones it passes through.
 - Rigid stones at the waist: rib stones end above the bend, the dark block covers the gap.
 - Kneel: hip stones split over the raised thigh, cloth stays closed.
 - Send me the gray chest and one shoulder first. If those joints convince, the rest will follow.
