@@ -137,6 +137,10 @@ class Item:
     def export(s, fp):
         bpy.ops.object.select_all(action='DESELECT')
         for o in [s.ob] + s.kids: o.select_set(True)
+        # Blender allows a name once: several items in one file would leave with grip_L.001, which the game does not find.
+        for n in s.empties:
+            for o in [o for o in bpy.data.objects if o.name == n and o not in s.kids]: o.name = n + '.other'
+        for n, o in zip(s.empties, s.kids): o.name = n
         bpy.ops.export_scene.gltf(filepath=fp, export_format='GLB', use_selection=True, export_yup=True, export_animations=False, export_vertex_color='ACTIVE', export_all_vertex_colors=False, export_attributes=True, export_extras=True, export_texcoords=False)
 
 
