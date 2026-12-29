@@ -195,3 +195,27 @@ Seen as above. Long stepped facets and one ember seam: again a construction of i
 3. **Battleaxe.** The rear is a faceted ball on a stalk, like the first Dawnmetal one. Set it close to the head as a short block.
 
 For the paint: in the ready stance half the greatsword's blade has the same tone as the ground and vanishes at 7.5 m, and so does the polearm's. The wide facet needs a lighter value and a pale edge. Collin has also asked for the ember accents to show more in shade.
+
+## Ashsteel, the three corrections (ea6fb022): pass
+
+The mace flares to the top round its crown, the shield has a real upper plate, and the battleaxe's rear is a short block. All thirteen Ashsteel shapes may be painted.
+
+## Mirewrought, thirteen gray shapes (809d2225): all may be painted
+
+![Mirewrought weapons in hand: gray on the woman at 3.3 m; swings on the man, with the three corrected Ashsteel pieces; six at 7.5 m](weapons_mirewrought_gray.jpg)
+
+Seen on both bodies in one stance or working pose per weapon at 7.5 m and 3.3 m, four of them also at one moment of a swing. Film and paint not seen.
+
+Stepped slabs held in dark iron, slots in threes, a wide foot: a construction of its own again. The shield is the best so far; its bands, belt and stone are real pieces and it is unmistakable at 7.5 m. Warhammer and crossbow are close behind.
+
+For the paint: the greatsword's blade is nearly one dark green in the ready stance. Part the raised middle from the side steps by value. The slots are flat dark marks; give them a light lower edge so they read as cut.
+
+## Cinderbrand, thirteen gray shapes (ab020c73)
+
+![Cinderbrand weapons in hand: gray on the woman at 3.3 m; swings on the man; six at 7.5 m](weapons_cinderbrand_gray.jpg)
+
+Seen as above. Hooked dark iron with sunk panels and one square brand: grim, plain and clearly its own. The sunk panels show even in gray.
+
+**Twelve may be painted.** **The mace needs one change first:** the head is small and its claws hang down like a squid's arms. Make the head about a quarter larger and let the claws swing outward before they turn down, as on the sheet.
+
+For the paint: this is the darkest family on the darkest armor. At 7.5 m sword, dagger and mace are lost against the skirt. They need a pale worn edge, and the brand must stay the one warm point, also in shade. The plate at the top of the shield is so pale that it looks like a brick; bring it down to the iron.
