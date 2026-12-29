@@ -2,7 +2,7 @@
 import math
 from mathutils import Vector
 from wkit import Item, interp, TAU
-DAWN = dict(gold='#f3e2ae', deep='#d3b46c', bronze='#8c7040', ivory='#fffaf0', grip='#5f4229')
+DAWN = dict(gold='#efd896', deep='#d3b46c', bronze='#8c7040', ivory='#fffaf0', grip='#5f4229')
 DEEP = dict(pale='#a093a4', stone='#7a5069', dark='#3f2a39', brass='#b08a45', hide='#8b8378')
 WOOD = dict(wood='#b48c5a', gold='#f3e2ae', leaf='#839a55')
 GRIP_L = (0, 0, -.18)
