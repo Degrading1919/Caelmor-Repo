@@ -129,3 +129,49 @@ and Collin liked the contrast as it is. If more is wanted, the back is the place
 
 Each painted green set is checked for: its material readable in gray, painting equal front and back, no plastic look, Collin's comment on that set kept, and the game's own light in daylight, shade and low light.
 Steel keeps its present brightness. Stillwater Serpent is not darkened further.
+
+---
+
+# Paint or geometry? Verdicts on the eight sets
+
+29 December 2026. I compared the committed models (09f48e7f) with the concept sheets: front, three-quarter and rear, both bodies. The comparison pictures contain the concept sheets, so they are not in the repository.
+I judged before reading the producers' comparisons and the revised briefs. **None of the eight can be settled by paint alone.**
+
+| Set | Verdict | What the shapes lack |
+|---|---|---|
+| Deepwrought | **Large geometry change** | Shaped, tapering plates; the sheet cuts keyed edges into formed armor, the model stacks boxes. Helmet is a low block. Apron is one flat sheet |
+| Dawnmetal | **Large geometry change** | Waist, chest plane and long tapering shins. Knees are loose eggs, the front plate is a bib, the helmet a plain dome, the shins are plain behind |
+| Firstlight | **Large geometry change** | Deep folds fanning out to a moving hem. The yoke is a short cape, the hood small and round, and the gold line breaks at the yoke in front and the collar behind |
+| Flaremoth | **Large geometry change** | About half the layers and the long diagonal cascade. Layers lie flat, sleeves are padded rings |
+| Tarnish Serpent | **Moderate geometry change, then paint** | Separate, hard-edged, overlapping plates. The chest is one soft pillow. Paint must bring the metal |
+| Slag beetle | **Moderate geometry change in front, then paint** | A shell that covers chest and belly. It is a narrow bib now. Gloss and flecks are paint |
+| Skirl | **Small geometry change, then paint** | Shorter shoulder fins that follow the cap; forearm fin along the whole plate; longer flutes |
+| Volkhari flameward | **Small to moderate geometry change; paint decides it** | A flat, close shoulder band, a real knot, more folds in the skirt. The pale painted band carries most of the sheet's richness |
+
+Part of the cause is in the first briefs: they removed features from the sheets of Dawnmetal, Firstlight and Flaremoth without putting something as good in their place. I had accepted those rulings.
+
+## Limits I ask for in the revised briefs (drafts at b773f38b)
+
+- **Dawnmetal:** helmet tail about 5 cm, not 9 to 10. Hip leaves start at 0.58 and the tail at 0.54, so it does not become a metal robe.
+- **Deepwrought:** keep one large keyed joint at the shoulder and one behind. No larger than now. No glow unless Collin asks.
+- **Firstlight:** too many new ideas at once. Train at most 8 cm past the heel. It departs far from its sheet, so Collin should see gray views before fitting.
+- **Tarnish Serpent:** fewer, wider scales on the limbs; the center plate stays dominant.
+- **Slag beetle:** hood brow about 1 cm; shoulders flare at the lip.
+- **Volkhari:** mantle no wider than the present band. Collin sees the new marks before painting.
+- **Flaremoth:** strips sweep diagonally; not straight.
+
+# Late-game weapons: independent view
+
+![Weapons side by side](late_weapons_before.jpg)
+
+Untextured, each item scaled to the same length. Rows: Stillsilver, Skirl, Hollowglass, Deepwrought, Dawnmetal. Below: bows and staves in Stormwood, Bog oak, Ventpine, Glasswood and Firstwood.
+
+**The same weakness as in the armor, and it lies in the shapes.** I agree with the diagnosis in [12_LATE_GAME.md](../briefs/12_LATE_GAME.md).
+
+- **Dawnmetal:** the battleaxe is good. The shield is an egg, the mace a bulb, the hammer a peg. The sword could be an ordinary one in gold.
+- **Deepwrought:** heavy, but assembled from boxes. The battleaxe has the only convincing joint. The shield reads as a window.
+- **Firstwood:** the quietest bow and staff of the five. The staff is a bare crook.
+- **The three that win** each carry one shape through every item: the curl, the swept fin, the broken shard.
+
+The answer is one signature shape per material, carried by every item, and better joins. More size, trim or glow would miss the point. Larger heads are justified only where a head is now smaller than in the other metals.
+The late weapons get the same side-by-side test as the armor, and also a check in the hand at 7.5 m.
