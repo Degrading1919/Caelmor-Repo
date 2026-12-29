@@ -264,3 +264,5 @@ Same movements, both bodies, as still moments. Kneeling and arms overhead were n
 
 - **Tarnish Serpent: pass, ready for Collin.** The shallow points bring the serpent back, front and rear, and the raised shoulder scale stays whole. The paint must still turn it into metal. Polish: the large empty hood.
 - **Deepwrought: ready to show Collin as a direction.** The shoulder block now reads as the end of a stone, and the hip is calmer. Still open and small: on the woman, two or three dark specks remain in the front cloth in casting at 1.2 s, visible at 3.3 m.
+
+**Tarnish Serpent, bands compared with the sheet (a7c2bc2d, gray, man, front and back; brief corrected in c3e2a864):** the belly bands do not match. On the sheet they run nearly straight, and the chest and upper back carry one broad plate with a deep point. On the model every row, chest and belly, has about the same shallow point, so no plate leads. I missed this in the pass above. The set may still be shown to Collin, but before paint: make the chest and upper back point clearly deeper, and the belly bands nearly straight. That gives the set the focal point it needs at 7.5 m.
