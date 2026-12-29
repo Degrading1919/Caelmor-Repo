@@ -75,6 +75,15 @@ try {
     for (let i = 0; i < N; i++) {const u = await p.evaluate(([clip, t, dist, deg]) => {const [x, z, f] = dev.place; dev.pose = clip.split('+').map(c => [c, t % lab.player.userData.body.acts[c].getClip().duration]); lab.shot([x, lab.world.seat(x, z) + 1, z, dist, f + deg * Math.PI / 180, 32, 58]); lab.frame(dev.t += 1 / 60, 1 / 60); return lab.r.domElement.toDataURL('image/jpeg', .93)}, [clip, i / 60, dist, deg]); await writeFile(`${dir}${String(i).padStart(4, '0')}.jpg`, Buffer.from(u.split(',')[1], 'base64'))}}
    await p.evaluate(() => {dev.pose = null; lab.freeze = false}); console.log(set, NAME[body], N, 'frames')}
  }
+ // Running round a circle at the game's speed, the camera following as in play: round --sets stillsilver,steel --speed 5.4 [--radius 2.6] [--seconds 6]. Native pixels from a 1920 x 1080 screen, cut to 960 x 540 round the figure.
+ if (mode === 'round') {
+  const v = +arg('--speed', 5.5), R = +arg('--radius', 2.6), n = Math.round(+arg('--seconds', 6) * 60), dist = +arg('--dist', 7.5), [X, Z, F] = arg('--at', '8,-3,.5').split(',').map(Number), p = await open(1920, 1080);
+  await p.evaluate(a => {lab.streamBudget = 30; dev.place = a; lab.focus = {x: a[0], z: a[1]}}, [X, Z, F]); await p.waitForTimeout(3000); await settle(p, 2000);
+  for (const body of BODIES) for (const set of SETS) {const dir = `${OUT}${arg('--out', 'round')}_${set}_${NAME[body]}/`; await rm(dir, {recursive: true, force: true}); await mkdir(dir, {recursive: true});
+   await p.evaluate(async ([s, b]) => {lab.freeze = false; dev.pose = null; dev.set = s; dev.arms = false; await dev.body(b)}, [set, body]); await p.waitForTimeout(900); await p.evaluate(() => {lab.freeze = true; dev.t = lab.player.userData.body.now; dev.cut = Object.assign(document.createElement('canvas'), {width: 960, height: 540})});
+   for (let i = 0; i < n; i++) {const u = await p.evaluate(([i, v, R, X, Z, F, dist]) => {const t = i / 60, a = v * t / R, stride = lab.player.userData.body.meta.clips.run.stride, x = X + R * Math.cos(a), z = Z + R * Math.sin(a), f = Math.atan2(-Math.sin(a), Math.cos(a)), D = lab.player.userData.body.acts.run.getClip().duration; dev.place = [x, z, f]; dev.pose = [['run', v * t / stride % 1 * D]]; lab.shot([x, lab.world.seat(x, z) + 1, z, dist, F, 32, 58]); lab.frame(dev.t += 1 / 60, 1 / 60); dev.cut.getContext('2d').drawImage(lab.r.domElement, 480, 270, 960, 540, 0, 0, 960, 540); return dev.cut.toDataURL('image/jpeg', .96)}, [i, v, R, X, Z, F, dist]); await writeFile(`${dir}${String(i).padStart(4, '0')}.jpg`, Buffer.from(u.split(',')[1], 'base64'))}
+   console.log(set, NAME[body], n)}
+ }
  // Any movement held at given moments, from the closest zoom a player can reach (and the default camera with --far): --poses "walk@.3,run@.5:180,chop@.8:-60" (degrees round the figure).
  if (mode === 'moves') {
   const poses = arg('--poses', 'idle@0,idle@0:180,walk@.3:60,walk@.8:-60,run@.2:30,run@.5:0,run@.5:180,chop@.7:-60,chop@.8:0,bow@1:0,slash_1h@.5:0,cast@2.4:0').split(','), name = arg('--out', 'moves'), D = process.argv.includes('--far') ? 7.5 : 3.3;
