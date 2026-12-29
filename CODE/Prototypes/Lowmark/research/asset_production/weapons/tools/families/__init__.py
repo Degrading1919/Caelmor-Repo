@@ -1,4 +1,4 @@
 # One module per family. Each draws its own shapes; common.py holds only measuring and small helpers.
 import importlib
 ITEMS = []
-for n in ('dawnmetal',): ITEMS += importlib.import_module('families.' + n).ITEMS
+for n in ('dawnmetal', 'skirl'): ITEMS += importlib.import_module('families.' + n).ITEMS

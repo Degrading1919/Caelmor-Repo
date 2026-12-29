@@ -851,24 +851,24 @@
  "dawnmetal_mace": {
   "id": "dawnmetal_mace",
   "name": "Dawnmetal Mace",
-  "tris": 584,
-  "gpu_verts": 660,
+  "tris": 710,
+  "gpu_verts": 713,
   "open_edges": 0,
   "slivers": 0,
   "size": [
-   0.149,
-   0.172,
-   0.895
+   0.189,
+   0.194,
+   0.907
   ],
   "min": [
-   -0.074,
-   -0.086,
+   -0.095,
+   -0.097,
    -0.205
   ],
   "max": [
-   0.074,
-   0.086,
-   0.69
+   0.094,
+   0.097,
+   0.702
   ],
   "anchors": {
    "tip": [
@@ -948,31 +948,31 @@
     "material": "dawnmetal",
     "colour": "#efd896",
     "inlays": [],
-    "tris": 166
+    "tris": 292
    }
   ]
  },
  "dawnmetal_warhammer": {
   "id": "dawnmetal_warhammer",
   "name": "Dawnmetal Warhammer",
-  "tris": 690,
-  "gpu_verts": 750,
+  "tris": 742,
+  "gpu_verts": 772,
   "open_edges": 0,
   "slivers": 0,
   "size": [
-   0.383,
-   0.168,
-   1.026
+   0.387,
+   0.17,
+   1.029
   ],
   "min": [
    -0.205,
-   -0.084,
+   -0.085,
    -0.27
   ],
   "max": [
-   0.178,
-   0.084,
-   0.756
+   0.182,
+   0.085,
+   0.759
   ],
   "anchors": {
    "grip_L": [
@@ -1060,28 +1060,20 @@
      "#d3b46c",
      "#fffaf0"
     ],
-    "tris": 164
-   },
-   {
-    "n": 9,
-    "name": "knob",
-    "material": "dawnmetal",
-    "colour": "#efd896",
-    "inlays": [],
-    "tris": 62
+    "tris": 278
    }
   ]
  },
  "dawnmetal_battleaxe": {
   "id": "dawnmetal_battleaxe",
   "name": "Dawnmetal Battleaxe",
-  "tris": 594,
-  "gpu_verts": 685,
+  "tris": 654,
+  "gpu_verts": 721,
   "open_edges": 0,
   "slivers": 0,
   "size": [
-   0.411,
-   0.079,
+   0.413,
+   0.08,
    1.193
   ],
   "min": [
@@ -1090,7 +1082,7 @@
    -0.285
   ],
   "max": [
-   0.17,
+   0.172,
    0.04,
    0.908
   ],
@@ -1176,11 +1168,11 @@
    },
    {
     "n": 8,
-    "name": "knob",
+    "name": "rear",
     "material": "dawnmetal",
     "colour": "#efd896",
     "inlays": [],
-    "tris": 78
+    "tris": 138
    }
   ]
  },
@@ -1395,14 +1387,14 @@
  "dawnmetal_crossbow": {
   "id": "dawnmetal_crossbow",
   "name": "Dawnmetal Crossbow",
-  "tris": 556,
-  "gpu_verts": 644,
+  "tris": 568,
+  "gpu_verts": 662,
   "open_edges": 0,
   "slivers": 0,
   "size": [
    0.763,
    0.682,
-   0.198
+   0.2
   ],
   "min": [
    -0.663,
@@ -1412,7 +1404,7 @@
   "max": [
    0.1,
    0.341,
-   0.112
+   0.114
   ],
   "anchors": {
    "string_top": [
@@ -1480,7 +1472,7 @@
     "material": "dawnmetal",
     "colour": "#efd896",
     "inlays": [],
-    "tris": 12
+    "tris": 24
    },
    {
     "n": 5,
@@ -1726,6 +1718,1931 @@
      "#33211a"
     ],
     "tris": 44
+   }
+  ]
+ },
+ "skirl_dagger": {
+  "id": "skirl_dagger",
+  "name": "Skirl Dagger",
+  "tris": 434,
+  "gpu_verts": 708,
+  "open_edges": 0,
+  "slivers": 0,
+  "size": [
+   0.147,
+   0.05,
+   0.449
+  ],
+  "min": [
+   -0.073,
+   -0.025,
+   -0.09
+  ],
+  "max": [
+   0.073,
+   0.025,
+   0.359
+  ],
+  "anchors": {
+   "tip": [
+    0,
+    0,
+    0.36
+   ]
+  },
+  "parts": [
+   {
+    "n": 0,
+    "name": "blade",
+    "material": "skirl",
+    "colour": "#6f86ad",
+    "inlays": [
+     "#d5c9ba"
+    ],
+    "tris": 154
+   },
+   {
+    "n": 1,
+    "name": "horn_l",
+    "material": "bone",
+    "colour": "#dccba9",
+    "inlays": [],
+    "tris": 22
+   },
+   {
+    "n": 2,
+    "name": "horn_r",
+    "material": "bone",
+    "colour": "#dccba9",
+    "inlays": [],
+    "tris": 22
+   },
+   {
+    "n": 3,
+    "name": "cord_a",
+    "material": "wool cord",
+    "colour": "#cdbd99",
+    "inlays": [],
+    "tris": 32
+   },
+   {
+    "n": 4,
+    "name": "cord_b",
+    "material": "wool cord",
+    "colour": "#cdbd99",
+    "inlays": [],
+    "tris": 32
+   },
+   {
+    "n": 5,
+    "name": "lace_f",
+    "material": "wool cord",
+    "colour": "#cdbd99",
+    "inlays": [],
+    "tris": 16
+   },
+   {
+    "n": 6,
+    "name": "lace_b",
+    "material": "wool cord",
+    "colour": "#cdbd99",
+    "inlays": [],
+    "tris": 16
+   },
+   {
+    "n": 7,
+    "name": "grip",
+    "material": "dark grained wood",
+    "colour": "#54423d",
+    "inlays": [],
+    "tris": 32
+   },
+   {
+    "n": 8,
+    "name": "cord_low",
+    "material": "wool cord",
+    "colour": "#cdbd99",
+    "inlays": [],
+    "tris": 32
+   },
+   {
+    "n": 9,
+    "name": "pommel",
+    "material": "skirl",
+    "colour": "#6f86ad",
+    "inlays": [],
+    "tris": 32
+   },
+   {
+    "n": 10,
+    "name": "prong_l",
+    "material": "bone",
+    "colour": "#dccba9",
+    "inlays": [],
+    "tris": 22
+   },
+   {
+    "n": 11,
+    "name": "prong_r",
+    "material": "bone",
+    "colour": "#dccba9",
+    "inlays": [],
+    "tris": 22
+   }
+  ]
+ },
+ "skirl_sword": {
+  "id": "skirl_sword",
+  "name": "Skirl Sword",
+  "tris": 482,
+  "gpu_verts": 710,
+  "open_edges": 0,
+  "slivers": 0,
+  "size": [
+   0.222,
+   0.052,
+   0.934
+  ],
+  "min": [
+   -0.111,
+   -0.026,
+   -0.115
+  ],
+  "max": [
+   0.111,
+   0.026,
+   0.819
+  ],
+  "anchors": {
+   "tip": [
+    0,
+    0,
+    0.82
+   ]
+  },
+  "parts": [
+   {
+    "n": 0,
+    "name": "blade",
+    "material": "skirl",
+    "colour": "#6f86ad",
+    "inlays": [
+     "#d5c9ba"
+    ],
+    "tris": 194
+   },
+   {
+    "n": 1,
+    "name": "horn_l",
+    "material": "bone",
+    "colour": "#dccba9",
+    "inlays": [],
+    "tris": 26
+   },
+   {
+    "n": 2,
+    "name": "horn_r",
+    "material": "bone",
+    "colour": "#dccba9",
+    "inlays": [],
+    "tris": 26
+   },
+   {
+    "n": 3,
+    "name": "cord_a",
+    "material": "wool cord",
+    "colour": "#cdbd99",
+    "inlays": [],
+    "tris": 32
+   },
+   {
+    "n": 4,
+    "name": "cord_b",
+    "material": "wool cord",
+    "colour": "#cdbd99",
+    "inlays": [],
+    "tris": 32
+   },
+   {
+    "n": 5,
+    "name": "lace_f",
+    "material": "wool cord",
+    "colour": "#cdbd99",
+    "inlays": [],
+    "tris": 16
+   },
+   {
+    "n": 6,
+    "name": "lace_b",
+    "material": "wool cord",
+    "colour": "#cdbd99",
+    "inlays": [],
+    "tris": 16
+   },
+   {
+    "n": 7,
+    "name": "grip",
+    "material": "dark grained wood",
+    "colour": "#54423d",
+    "inlays": [],
+    "tris": 32
+   },
+   {
+    "n": 8,
+    "name": "cord_low",
+    "material": "wool cord",
+    "colour": "#cdbd99",
+    "inlays": [],
+    "tris": 32
+   },
+   {
+    "n": 9,
+    "name": "pommel",
+    "material": "skirl",
+    "colour": "#6f86ad",
+    "inlays": [],
+    "tris": 32
+   },
+   {
+    "n": 10,
+    "name": "prong_l",
+    "material": "bone",
+    "colour": "#dccba9",
+    "inlays": [],
+    "tris": 22
+   },
+   {
+    "n": 11,
+    "name": "prong_r",
+    "material": "bone",
+    "colour": "#dccba9",
+    "inlays": [],
+    "tris": 22
+   }
+  ]
+ },
+ "skirl_curved_sword": {
+  "id": "skirl_curved_sword",
+  "name": "Skirl Curved Sword",
+  "tris": 502,
+  "gpu_verts": 766,
+  "open_edges": 0,
+  "slivers": 0,
+  "size": [
+   0.264,
+   0.052,
+   0.931
+  ],
+  "min": [
+   -0.172,
+   -0.026,
+   -0.115
+  ],
+  "max": [
+   0.093,
+   0.026,
+   0.816
+  ],
+  "anchors": {
+   "tip": [
+    -0.131,
+    0,
+    0.816
+   ]
+  },
+  "parts": [
+   {
+    "n": 0,
+    "name": "blade",
+    "material": "skirl",
+    "colour": "#6f86ad",
+    "inlays": [
+     "#d5c9ba"
+    ],
+    "tris": 222
+   },
+   {
+    "n": 1,
+    "name": "horn_l",
+    "material": "bone",
+    "colour": "#dccba9",
+    "inlays": [],
+    "tris": 22
+   },
+   {
+    "n": 2,
+    "name": "horn_r",
+    "material": "bone",
+    "colour": "#dccba9",
+    "inlays": [],
+    "tris": 22
+   },
+   {
+    "n": 3,
+    "name": "cord_a",
+    "material": "wool cord",
+    "colour": "#cdbd99",
+    "inlays": [],
+    "tris": 32
+   },
+   {
+    "n": 4,
+    "name": "cord_b",
+    "material": "wool cord",
+    "colour": "#cdbd99",
+    "inlays": [],
+    "tris": 32
+   },
+   {
+    "n": 5,
+    "name": "lace_f",
+    "material": "wool cord",
+    "colour": "#cdbd99",
+    "inlays": [],
+    "tris": 16
+   },
+   {
+    "n": 6,
+    "name": "lace_b",
+    "material": "wool cord",
+    "colour": "#cdbd99",
+    "inlays": [],
+    "tris": 16
+   },
+   {
+    "n": 7,
+    "name": "grip",
+    "material": "dark grained wood",
+    "colour": "#54423d",
+    "inlays": [],
+    "tris": 32
+   },
+   {
+    "n": 8,
+    "name": "cord_low",
+    "material": "wool cord",
+    "colour": "#cdbd99",
+    "inlays": [],
+    "tris": 32
+   },
+   {
+    "n": 9,
+    "name": "pommel",
+    "material": "skirl",
+    "colour": "#6f86ad",
+    "inlays": [],
+    "tris": 32
+   },
+   {
+    "n": 10,
+    "name": "prong_l",
+    "material": "bone",
+    "colour": "#dccba9",
+    "inlays": [],
+    "tris": 22
+   },
+   {
+    "n": 11,
+    "name": "prong_r",
+    "material": "bone",
+    "colour": "#dccba9",
+    "inlays": [],
+    "tris": 22
+   }
+  ]
+ },
+ "skirl_greatsword": {
+  "id": "skirl_greatsword",
+  "name": "Skirl Greatsword",
+  "tris": 698,
+  "gpu_verts": 1020,
+  "open_edges": 0,
+  "slivers": 0,
+  "size": [
+   0.498,
+   0.054,
+   1.57
+  ],
+  "min": [
+   -0.249,
+   -0.027,
+   -0.285
+  ],
+  "max": [
+   0.249,
+   0.027,
+   1.285
+  ],
+  "anchors": {
+   "grip_L": [
+    0,
+    0,
+    -0.18
+   ],
+   "tip": [
+    0,
+    0,
+    1.28
+   ]
+  },
+  "parts": [
+   {
+    "n": 0,
+    "name": "blade",
+    "material": "skirl",
+    "colour": "#6f86ad",
+    "inlays": [
+     "#d5c9ba"
+    ],
+    "tris": 290
+   },
+   {
+    "n": 1,
+    "name": "horn_l",
+    "material": "bone",
+    "colour": "#dccba9",
+    "inlays": [],
+    "tris": 30
+   },
+   {
+    "n": 2,
+    "name": "horn_r",
+    "material": "bone",
+    "colour": "#dccba9",
+    "inlays": [],
+    "tris": 30
+   },
+   {
+    "n": 3,
+    "name": "grip",
+    "material": "dark grained wood",
+    "colour": "#54423d",
+    "inlays": [],
+    "tris": 48
+   },
+   {
+    "n": 4,
+    "name": "cord_a",
+    "material": "wool cord",
+    "colour": "#cdbd99",
+    "inlays": [],
+    "tris": 64
+   },
+   {
+    "n": 5,
+    "name": "cord_b",
+    "material": "wool cord",
+    "colour": "#cdbd99",
+    "inlays": [],
+    "tris": 64
+   },
+   {
+    "n": 6,
+    "name": "lace_f",
+    "material": "wool cord",
+    "colour": "#cdbd99",
+    "inlays": [],
+    "tris": 32
+   },
+   {
+    "n": 7,
+    "name": "lace_b",
+    "material": "wool cord",
+    "colour": "#cdbd99",
+    "inlays": [],
+    "tris": 32
+   },
+   {
+    "n": 8,
+    "name": "cord_a",
+    "material": "wool cord",
+    "colour": "#cdbd99",
+    "inlays": [],
+    "tris": 64
+   },
+   {
+    "n": 9,
+    "name": "cord_b",
+    "material": "wool cord",
+    "colour": "#cdbd99",
+    "inlays": [],
+    "tris": 64
+   },
+   {
+    "n": 10,
+    "name": "lace_f",
+    "material": "wool cord",
+    "colour": "#cdbd99",
+    "inlays": [],
+    "tris": 32
+   },
+   {
+    "n": 11,
+    "name": "lace_b",
+    "material": "wool cord",
+    "colour": "#cdbd99",
+    "inlays": [],
+    "tris": 32
+   },
+   {
+    "n": 12,
+    "name": "cord_low",
+    "material": "wool cord",
+    "colour": "#cdbd99",
+    "inlays": [],
+    "tris": 32
+   },
+   {
+    "n": 13,
+    "name": "pommel",
+    "material": "skirl",
+    "colour": "#6f86ad",
+    "inlays": [],
+    "tris": 32
+   },
+   {
+    "n": 14,
+    "name": "prong_l",
+    "material": "bone",
+    "colour": "#dccba9",
+    "inlays": [],
+    "tris": 22
+   },
+   {
+    "n": 15,
+    "name": "prong_r",
+    "material": "bone",
+    "colour": "#dccba9",
+    "inlays": [],
+    "tris": 22
+   }
+  ]
+ },
+ "skirl_mace": {
+  "id": "skirl_mace",
+  "name": "Skirl Mace",
+  "tris": 830,
+  "gpu_verts": 1364,
+  "open_edges": 0,
+  "slivers": 0,
+  "size": [
+   0.188,
+   0.163,
+   0.895
+  ],
+  "min": [
+   -0.094,
+   -0.081,
+   -0.19
+  ],
+  "max": [
+   0.094,
+   0.081,
+   0.705
+  ],
+  "anchors": {
+   "tip": [
+    0,
+    0,
+    0.7
+   ]
+  },
+  "parts": [
+   {
+    "n": 0,
+    "name": "sleeve",
+    "material": "skirl",
+    "colour": "#6f86ad",
+    "inlays": [],
+    "tris": 44
+   },
+   {
+    "n": 1,
+    "name": "collar_low",
+    "material": "bone",
+    "colour": "#dccba9",
+    "inlays": [],
+    "tris": 44
+   },
+   {
+    "n": 2,
+    "name": "foot",
+    "material": "bone",
+    "colour": "#dccba9",
+    "inlays": [],
+    "tris": 60
+   },
+   {
+    "n": 3,
+    "name": "grip",
+    "material": "blue wrap",
+    "colour": "#44557a",
+    "inlays": [],
+    "tris": 16
+   },
+   {
+    "n": 4,
+    "name": "collar_high",
+    "material": "bone",
+    "colour": "#dccba9",
+    "inlays": [],
+    "tris": 44
+   },
+   {
+    "n": 5,
+    "name": "shaft",
+    "material": "twisted gray wood",
+    "colour": "#8e8f9b",
+    "inlays": [],
+    "tris": 16
+   },
+   {
+    "n": 6,
+    "name": "cord_a",
+    "material": "wool cord",
+    "colour": "#cdbd99",
+    "inlays": [],
+    "tris": 32
+   },
+   {
+    "n": 7,
+    "name": "cord_b",
+    "material": "wool cord",
+    "colour": "#cdbd99",
+    "inlays": [],
+    "tris": 32
+   },
+   {
+    "n": 8,
+    "name": "lace_f",
+    "material": "wool cord",
+    "colour": "#cdbd99",
+    "inlays": [],
+    "tris": 16
+   },
+   {
+    "n": 9,
+    "name": "lace_b",
+    "material": "wool cord",
+    "colour": "#cdbd99",
+    "inlays": [],
+    "tris": 16
+   },
+   {
+    "n": 10,
+    "name": "socket",
+    "material": "skirl",
+    "colour": "#6f86ad",
+    "inlays": [],
+    "tris": 44
+   },
+   {
+    "n": 11,
+    "name": "socket_rim",
+    "material": "skirl",
+    "colour": "#d5c9ba",
+    "inlays": [],
+    "tris": 32
+   },
+   {
+    "n": 12,
+    "name": "socket_foot",
+    "material": "skirl",
+    "colour": "#d5c9ba",
+    "inlays": [],
+    "tris": 32
+   },
+   {
+    "n": 13,
+    "name": "core",
+    "material": "skirl",
+    "colour": "#44557a",
+    "inlays": [],
+    "tris": 44
+   },
+   {
+    "n": 14,
+    "name": "spike",
+    "material": "bone",
+    "colour": "#dccba9",
+    "inlays": [],
+    "tris": 22
+   },
+   {
+    "n": 15,
+    "name": "flange_0",
+    "material": "skirl",
+    "colour": "#6f86ad",
+    "inlays": [
+     "#d5c9ba"
+    ],
+    "tris": 56
+   },
+   {
+    "n": 16,
+    "name": "flange_1",
+    "material": "skirl",
+    "colour": "#6f86ad",
+    "inlays": [
+     "#d5c9ba"
+    ],
+    "tris": 56
+   },
+   {
+    "n": 17,
+    "name": "flange_2",
+    "material": "skirl",
+    "colour": "#6f86ad",
+    "inlays": [
+     "#d5c9ba"
+    ],
+    "tris": 56
+   },
+   {
+    "n": 18,
+    "name": "flange_3",
+    "material": "skirl",
+    "colour": "#6f86ad",
+    "inlays": [
+     "#d5c9ba"
+    ],
+    "tris": 56
+   },
+   {
+    "n": 19,
+    "name": "flange_4",
+    "material": "skirl",
+    "colour": "#6f86ad",
+    "inlays": [
+     "#d5c9ba"
+    ],
+    "tris": 56
+   },
+   {
+    "n": 20,
+    "name": "flange_5",
+    "material": "skirl",
+    "colour": "#6f86ad",
+    "inlays": [
+     "#d5c9ba"
+    ],
+    "tris": 56
+   }
+  ]
+ },
+ "skirl_warhammer": {
+  "id": "skirl_warhammer",
+  "name": "Skirl Warhammer",
+  "tris": 738,
+  "gpu_verts": 1184,
+  "open_edges": 0,
+  "slivers": 0,
+  "size": [
+   0.473,
+   0.119,
+   1.002
+  ],
+  "min": [
+   -0.222,
+   -0.059,
+   -0.27
+  ],
+  "max": [
+   0.251,
+   0.059,
+   0.732
+  ],
+  "anchors": {
+   "grip_L": [
+    0,
+    0,
+    0.18
+   ],
+   "tip": [
+    0,
+    0,
+    0.73
+   ]
+  },
+  "parts": [
+   {
+    "n": 0,
+    "name": "sleeve",
+    "material": "skirl",
+    "colour": "#6f86ad",
+    "inlays": [],
+    "tris": 44
+   },
+   {
+    "n": 1,
+    "name": "collar_low",
+    "material": "bone",
+    "colour": "#dccba9",
+    "inlays": [],
+    "tris": 44
+   },
+   {
+    "n": 2,
+    "name": "foot",
+    "material": "bone",
+    "colour": "#dccba9",
+    "inlays": [],
+    "tris": 60
+   },
+   {
+    "n": 3,
+    "name": "grip",
+    "material": "blue wrap",
+    "colour": "#44557a",
+    "inlays": [],
+    "tris": 16
+   },
+   {
+    "n": 4,
+    "name": "collar_high",
+    "material": "bone",
+    "colour": "#dccba9",
+    "inlays": [],
+    "tris": 44
+   },
+   {
+    "n": 5,
+    "name": "shaft",
+    "material": "twisted gray wood",
+    "colour": "#8e8f9b",
+    "inlays": [],
+    "tris": 16
+   },
+   {
+    "n": 6,
+    "name": "cord_a",
+    "material": "wool cord",
+    "colour": "#cdbd99",
+    "inlays": [],
+    "tris": 32
+   },
+   {
+    "n": 7,
+    "name": "cord_b",
+    "material": "wool cord",
+    "colour": "#cdbd99",
+    "inlays": [],
+    "tris": 32
+   },
+   {
+    "n": 8,
+    "name": "lace_f",
+    "material": "wool cord",
+    "colour": "#cdbd99",
+    "inlays": [],
+    "tris": 16
+   },
+   {
+    "n": 9,
+    "name": "lace_b",
+    "material": "wool cord",
+    "colour": "#cdbd99",
+    "inlays": [],
+    "tris": 16
+   },
+   {
+    "n": 10,
+    "name": "socket",
+    "material": "skirl",
+    "colour": "#6f86ad",
+    "inlays": [],
+    "tris": 44
+   },
+   {
+    "n": 11,
+    "name": "socket_rim",
+    "material": "skirl",
+    "colour": "#d5c9ba",
+    "inlays": [],
+    "tris": 32
+   },
+   {
+    "n": 12,
+    "name": "socket_foot",
+    "material": "skirl",
+    "colour": "#d5c9ba",
+    "inlays": [],
+    "tris": 32
+   },
+   {
+    "n": 13,
+    "name": "face",
+    "material": "pale hammered metal",
+    "colour": "#d5c9ba",
+    "inlays": [],
+    "tris": 60
+   },
+   {
+    "n": 14,
+    "name": "body",
+    "material": "skirl",
+    "colour": "#6f86ad",
+    "inlays": [
+     "#d5c9ba"
+    ],
+    "tris": 250
+   }
+  ]
+ },
+ "skirl_battleaxe": {
+  "id": "skirl_battleaxe",
+  "name": "Skirl Battleaxe",
+  "tris": 698,
+  "gpu_verts": 1086,
+  "open_edges": 0,
+  "slivers": 0,
+  "size": [
+   0.455,
+   0.054,
+   1.214
+  ],
+  "min": [
+   -0.27,
+   -0.027,
+   -0.286
+  ],
+  "max": [
+   0.185,
+   0.027,
+   0.928
+  ],
+  "anchors": {
+   "grip_L": [
+    0,
+    0,
+    0.18
+   ],
+   "tip": [
+    0,
+    0,
+    0.928
+   ]
+  },
+  "parts": [
+   {
+    "n": 0,
+    "name": "sleeve",
+    "material": "skirl",
+    "colour": "#6f86ad",
+    "inlays": [],
+    "tris": 44
+   },
+   {
+    "n": 1,
+    "name": "collar_low",
+    "material": "bone",
+    "colour": "#dccba9",
+    "inlays": [],
+    "tris": 44
+   },
+   {
+    "n": 2,
+    "name": "foot",
+    "material": "bone",
+    "colour": "#dccba9",
+    "inlays": [],
+    "tris": 30
+   },
+   {
+    "n": 3,
+    "name": "grip",
+    "material": "blue wrap",
+    "colour": "#44557a",
+    "inlays": [],
+    "tris": 16
+   },
+   {
+    "n": 4,
+    "name": "collar_high",
+    "material": "bone",
+    "colour": "#dccba9",
+    "inlays": [],
+    "tris": 44
+   },
+   {
+    "n": 5,
+    "name": "shaft",
+    "material": "twisted gray wood",
+    "colour": "#8e8f9b",
+    "inlays": [],
+    "tris": 16
+   },
+   {
+    "n": 6,
+    "name": "cord_a",
+    "material": "wool cord",
+    "colour": "#cdbd99",
+    "inlays": [],
+    "tris": 32
+   },
+   {
+    "n": 7,
+    "name": "cord_b",
+    "material": "wool cord",
+    "colour": "#cdbd99",
+    "inlays": [],
+    "tris": 32
+   },
+   {
+    "n": 8,
+    "name": "lace_f",
+    "material": "wool cord",
+    "colour": "#cdbd99",
+    "inlays": [],
+    "tris": 16
+   },
+   {
+    "n": 9,
+    "name": "lace_b",
+    "material": "wool cord",
+    "colour": "#cdbd99",
+    "inlays": [],
+    "tris": 16
+   },
+   {
+    "n": 10,
+    "name": "socket",
+    "material": "skirl",
+    "colour": "#6f86ad",
+    "inlays": [],
+    "tris": 44
+   },
+   {
+    "n": 11,
+    "name": "socket_rim",
+    "material": "skirl",
+    "colour": "#d5c9ba",
+    "inlays": [],
+    "tris": 32
+   },
+   {
+    "n": 12,
+    "name": "socket_foot",
+    "material": "skirl",
+    "colour": "#d5c9ba",
+    "inlays": [],
+    "tris": 32
+   },
+   {
+    "n": 13,
+    "name": "head",
+    "material": "skirl",
+    "colour": "#6f86ad",
+    "inlays": [
+     "#d5c9ba"
+    ],
+    "tris": 300
+   }
+  ]
+ },
+ "skirl_spear": {
+  "id": "skirl_spear",
+  "name": "Skirl Spear",
+  "tris": 634,
+  "gpu_verts": 1032,
+  "open_edges": 0,
+  "slivers": 0,
+  "size": [
+   0.172,
+   0.055,
+   2.147
+  ],
+  "min": [
+   -0.086,
+   -0.028,
+   -0.88
+  ],
+  "max": [
+   0.086,
+   0.028,
+   1.267
+  ],
+  "anchors": {
+   "grip_L": [
+    0,
+    0,
+    0.35
+   ],
+   "tip": [
+    0,
+    0,
+    1.267
+   ]
+  },
+  "parts": [
+   {
+    "n": 0,
+    "name": "sleeve",
+    "material": "skirl",
+    "colour": "#6f86ad",
+    "inlays": [],
+    "tris": 44
+   },
+   {
+    "n": 1,
+    "name": "collar_low",
+    "material": "bone",
+    "colour": "#dccba9",
+    "inlays": [],
+    "tris": 44
+   },
+   {
+    "n": 2,
+    "name": "foot",
+    "material": "bone",
+    "colour": "#dccba9",
+    "inlays": [],
+    "tris": 60
+   },
+   {
+    "n": 3,
+    "name": "grip",
+    "material": "blue wrap",
+    "colour": "#44557a",
+    "inlays": [],
+    "tris": 16
+   },
+   {
+    "n": 4,
+    "name": "collar_high",
+    "material": "bone",
+    "colour": "#dccba9",
+    "inlays": [],
+    "tris": 44
+   },
+   {
+    "n": 5,
+    "name": "shaft",
+    "material": "twisted gray wood",
+    "colour": "#8e8f9b",
+    "inlays": [],
+    "tris": 16
+   },
+   {
+    "n": 6,
+    "name": "cord_a",
+    "material": "wool cord",
+    "colour": "#cdbd99",
+    "inlays": [],
+    "tris": 32
+   },
+   {
+    "n": 7,
+    "name": "cord_b",
+    "material": "wool cord",
+    "colour": "#cdbd99",
+    "inlays": [],
+    "tris": 32
+   },
+   {
+    "n": 8,
+    "name": "lace_f",
+    "material": "wool cord",
+    "colour": "#cdbd99",
+    "inlays": [],
+    "tris": 16
+   },
+   {
+    "n": 9,
+    "name": "lace_b",
+    "material": "wool cord",
+    "colour": "#cdbd99",
+    "inlays": [],
+    "tris": 16
+   },
+   {
+    "n": 10,
+    "name": "socket",
+    "material": "skirl",
+    "colour": "#6f86ad",
+    "inlays": [],
+    "tris": 44
+   },
+   {
+    "n": 11,
+    "name": "socket_rim",
+    "material": "skirl",
+    "colour": "#d5c9ba",
+    "inlays": [],
+    "tris": 32
+   },
+   {
+    "n": 12,
+    "name": "socket_foot",
+    "material": "skirl",
+    "colour": "#d5c9ba",
+    "inlays": [],
+    "tris": 32
+   },
+   {
+    "n": 13,
+    "name": "head",
+    "material": "skirl",
+    "colour": "#6f86ad",
+    "inlays": [
+     "#d5c9ba"
+    ],
+    "tris": 162
+   },
+   {
+    "n": 14,
+    "name": "barb_l",
+    "material": "bone",
+    "colour": "#dccba9",
+    "inlays": [],
+    "tris": 22
+   },
+   {
+    "n": 15,
+    "name": "barb_r",
+    "material": "bone",
+    "colour": "#dccba9",
+    "inlays": [],
+    "tris": 22
+   }
+  ]
+ },
+ "skirl_polearm": {
+  "id": "skirl_polearm",
+  "name": "Skirl Polearm",
+  "tris": 730,
+  "gpu_verts": 1182,
+  "open_edges": 0,
+  "slivers": 0,
+  "size": [
+   0.261,
+   0.055,
+   2.105
+  ],
+  "min": [
+   -0.104,
+   -0.028,
+   -0.88
+  ],
+  "max": [
+   0.157,
+   0.028,
+   1.225
+  ],
+  "anchors": {
+   "grip_L": [
+    0,
+    0,
+    0.35
+   ],
+   "tip": [
+    0.038,
+    0,
+    1.225
+   ]
+  },
+  "parts": [
+   {
+    "n": 0,
+    "name": "sleeve",
+    "material": "skirl",
+    "colour": "#6f86ad",
+    "inlays": [],
+    "tris": 44
+   },
+   {
+    "n": 1,
+    "name": "collar_low",
+    "material": "bone",
+    "colour": "#dccba9",
+    "inlays": [],
+    "tris": 44
+   },
+   {
+    "n": 2,
+    "name": "foot",
+    "material": "bone",
+    "colour": "#dccba9",
+    "inlays": [],
+    "tris": 60
+   },
+   {
+    "n": 3,
+    "name": "grip",
+    "material": "blue wrap",
+    "colour": "#44557a",
+    "inlays": [],
+    "tris": 16
+   },
+   {
+    "n": 4,
+    "name": "collar_high",
+    "material": "bone",
+    "colour": "#dccba9",
+    "inlays": [],
+    "tris": 44
+   },
+   {
+    "n": 5,
+    "name": "shaft",
+    "material": "twisted gray wood",
+    "colour": "#8e8f9b",
+    "inlays": [],
+    "tris": 16
+   },
+   {
+    "n": 6,
+    "name": "cord_a",
+    "material": "wool cord",
+    "colour": "#cdbd99",
+    "inlays": [],
+    "tris": 32
+   },
+   {
+    "n": 7,
+    "name": "cord_b",
+    "material": "wool cord",
+    "colour": "#cdbd99",
+    "inlays": [],
+    "tris": 32
+   },
+   {
+    "n": 8,
+    "name": "lace_f",
+    "material": "wool cord",
+    "colour": "#cdbd99",
+    "inlays": [],
+    "tris": 16
+   },
+   {
+    "n": 9,
+    "name": "lace_b",
+    "material": "wool cord",
+    "colour": "#cdbd99",
+    "inlays": [],
+    "tris": 16
+   },
+   {
+    "n": 10,
+    "name": "socket",
+    "material": "skirl",
+    "colour": "#6f86ad",
+    "inlays": [],
+    "tris": 44
+   },
+   {
+    "n": 11,
+    "name": "socket_rim",
+    "material": "skirl",
+    "colour": "#d5c9ba",
+    "inlays": [],
+    "tris": 32
+   },
+   {
+    "n": 12,
+    "name": "socket_foot",
+    "material": "skirl",
+    "colour": "#d5c9ba",
+    "inlays": [],
+    "tris": 32
+   },
+   {
+    "n": 13,
+    "name": "head",
+    "material": "skirl",
+    "colour": "#6f86ad",
+    "inlays": [
+     "#d5c9ba"
+    ],
+    "tris": 302
+   }
+  ]
+ },
+ "skirl_crossbow": {
+  "id": "skirl_crossbow",
+  "name": "Skirl Crossbow",
+  "tris": 560,
+  "gpu_verts": 752,
+  "open_edges": 0,
+  "slivers": 0,
+  "size": [
+   0.773,
+   0.724,
+   0.202
+  ],
+  "min": [
+   -0.665,
+   -0.362,
+   -0.086
+  ],
+  "max": [
+   0.108,
+   0.362,
+   0.116
+  ],
+  "anchors": {
+   "string_top": [
+    -0.437,
+    -0.318,
+    0.076
+   ],
+   "string_bot": [
+    -0.437,
+    0.318,
+    0.076
+   ],
+   "nock": [
+    -0.437,
+    0,
+    0.076
+   ],
+   "grip_L": [
+    -0.27,
+    0,
+    0.055
+   ],
+   "tip": [
+    -0.665,
+    0,
+    0.076
+   ]
+  },
+  "parts": [
+   {
+    "n": 0,
+    "name": "stock",
+    "material": "brown wood",
+    "colour": "#7a4e34",
+    "inlays": [],
+    "tris": 80
+   },
+   {
+    "n": 1,
+    "name": "rail",
+    "material": "skirl",
+    "colour": "#6f86ad",
+    "inlays": [],
+    "tris": 28
+   },
+   {
+    "n": 2,
+    "name": "butt",
+    "material": "skirl",
+    "colour": "#6f86ad",
+    "inlays": [
+     "#d5c9ba"
+    ],
+    "tris": 46
+   },
+   {
+    "n": 3,
+    "name": "hand_grip",
+    "material": "brown wood",
+    "colour": "#7a4e34",
+    "inlays": [],
+    "tris": 76
+   },
+   {
+    "n": 4,
+    "name": "trigger",
+    "material": "bone",
+    "colour": "#dccba9",
+    "inlays": [],
+    "tris": 28
+   },
+   {
+    "n": 5,
+    "name": "lock",
+    "material": "bone",
+    "colour": "#dccba9",
+    "inlays": [],
+    "tris": 16
+   },
+   {
+    "n": 6,
+    "name": "cord_0",
+    "material": "wool cord",
+    "colour": "#cdbd99",
+    "inlays": [],
+    "tris": 32
+   },
+   {
+    "n": 7,
+    "name": "cord_1",
+    "material": "wool cord",
+    "colour": "#cdbd99",
+    "inlays": [],
+    "tris": 32
+   },
+   {
+    "n": 8,
+    "name": "limb_l",
+    "material": "skirl",
+    "colour": "#6f86ad",
+    "inlays": [],
+    "tris": 36
+   },
+   {
+    "n": 9,
+    "name": "tip_l",
+    "material": "bone",
+    "colour": "#dccba9",
+    "inlays": [],
+    "tris": 14
+   },
+   {
+    "n": 10,
+    "name": "lash_l",
+    "material": "wool cord",
+    "colour": "#cdbd99",
+    "inlays": [],
+    "tris": 24
+   },
+   {
+    "n": 11,
+    "name": "knot_l",
+    "material": "wool cord",
+    "colour": "#cdbd99",
+    "inlays": [],
+    "tris": 24
+   },
+   {
+    "n": 12,
+    "name": "limb_r",
+    "material": "skirl",
+    "colour": "#6f86ad",
+    "inlays": [],
+    "tris": 36
+   },
+   {
+    "n": 13,
+    "name": "tip_r",
+    "material": "bone",
+    "colour": "#dccba9",
+    "inlays": [],
+    "tris": 14
+   },
+   {
+    "n": 14,
+    "name": "lash_r",
+    "material": "wool cord",
+    "colour": "#cdbd99",
+    "inlays": [],
+    "tris": 24
+   },
+   {
+    "n": 15,
+    "name": "knot_r",
+    "material": "wool cord",
+    "colour": "#cdbd99",
+    "inlays": [],
+    "tris": 24
+   },
+   {
+    "n": 16,
+    "name": "nose",
+    "material": "bone",
+    "colour": "#dccba9",
+    "inlays": [],
+    "tris": 14
+   },
+   {
+    "n": 17,
+    "name": "string",
+    "material": "waxed string",
+    "colour": "#d1c5aa",
+    "inlays": [],
+    "tris": 12
+   }
+  ]
+ },
+ "skirl_shield": {
+  "id": "skirl_shield",
+  "name": "Skirl Shield",
+  "tris": 670,
+  "gpu_verts": 852,
+  "open_edges": 0,
+  "slivers": 0,
+  "size": [
+   0.518,
+   0.23,
+   0.921
+  ],
+  "min": [
+   -0.169,
+   -0.185,
+   -0.498
+  ],
+  "max": [
+   0.349,
+   0.045,
+   0.423
+  ],
+  "anchors": {},
+  "parts": [
+   {
+    "n": 0,
+    "name": "field",
+    "material": "skirl",
+    "colour": "#6f86ad",
+    "inlays": [
+     "#44557a",
+     "#d5c9ba"
+    ],
+    "tris": 382
+   },
+   {
+    "n": 1,
+    "name": "horn_l",
+    "material": "bone",
+    "colour": "#dccba9",
+    "inlays": [],
+    "tris": 38
+   },
+   {
+    "n": 2,
+    "name": "cord_l0",
+    "material": "wool cord",
+    "colour": "#cdbd99",
+    "inlays": [],
+    "tris": 24
+   },
+   {
+    "n": 3,
+    "name": "cord_l1",
+    "material": "wool cord",
+    "colour": "#cdbd99",
+    "inlays": [],
+    "tris": 24
+   },
+   {
+    "n": 4,
+    "name": "horn_r",
+    "material": "bone",
+    "colour": "#dccba9",
+    "inlays": [],
+    "tris": 38
+   },
+   {
+    "n": 5,
+    "name": "cord_r0",
+    "material": "wool cord",
+    "colour": "#cdbd99",
+    "inlays": [],
+    "tris": 24
+   },
+   {
+    "n": 6,
+    "name": "cord_r1",
+    "material": "wool cord",
+    "colour": "#cdbd99",
+    "inlays": [],
+    "tris": 24
+   },
+   {
+    "n": 7,
+    "name": "handle",
+    "material": "brown leather",
+    "colour": "#54423d",
+    "inlays": [],
+    "tris": 60
+   },
+   {
+    "n": 8,
+    "name": "strap",
+    "material": "brown leather",
+    "colour": "#54423d",
+    "inlays": [],
+    "tris": 56
+   }
+  ]
+ },
+ "skirl_hatchet": {
+  "id": "skirl_hatchet",
+  "name": "Skirl Hatchet",
+  "tris": 488,
+  "gpu_verts": 740,
+  "open_edges": 0,
+  "slivers": 0,
+  "size": [
+   0.291,
+   0.053,
+   0.703
+  ],
+  "min": [
+   -0.197,
+   -0.027,
+   -0.165
+  ],
+  "max": [
+   0.094,
+   0.027,
+   0.538
+  ],
+  "anchors": {
+   "tip": [
+    0,
+    0,
+    0.53
+   ]
+  },
+  "parts": [
+   {
+    "n": 0,
+    "name": "haft",
+    "material": "brown wood",
+    "colour": "#7a4e34",
+    "inlays": [],
+    "tris": 76
+   },
+   {
+    "n": 1,
+    "name": "butt_l",
+    "material": "skirl",
+    "colour": "#6f86ad",
+    "inlays": [
+     "#d5c9ba"
+    ],
+    "tris": 26
+   },
+   {
+    "n": 2,
+    "name": "butt_r",
+    "material": "skirl",
+    "colour": "#6f86ad",
+    "inlays": [
+     "#d5c9ba"
+    ],
+    "tris": 26
+   },
+   {
+    "n": 3,
+    "name": "cord_a",
+    "material": "wool cord",
+    "colour": "#cdbd99",
+    "inlays": [],
+    "tris": 32
+   },
+   {
+    "n": 4,
+    "name": "cord_b",
+    "material": "wool cord",
+    "colour": "#cdbd99",
+    "inlays": [],
+    "tris": 32
+   },
+   {
+    "n": 5,
+    "name": "lace_f",
+    "material": "wool cord",
+    "colour": "#cdbd99",
+    "inlays": [],
+    "tris": 16
+   },
+   {
+    "n": 6,
+    "name": "lace_b",
+    "material": "wool cord",
+    "colour": "#cdbd99",
+    "inlays": [],
+    "tris": 16
+   },
+   {
+    "n": 7,
+    "name": "cord_grip",
+    "material": "wool cord",
+    "colour": "#cdbd99",
+    "inlays": [],
+    "tris": 32
+   },
+   {
+    "n": 8,
+    "name": "head",
+    "material": "skirl",
+    "colour": "#6f86ad",
+    "inlays": [
+     "#d5c9ba"
+    ],
+    "tris": 232
+   }
+  ]
+ },
+ "skirl_pickaxe": {
+  "id": "skirl_pickaxe",
+  "name": "Skirl Pickaxe",
+  "tris": 604,
+  "gpu_verts": 832,
+  "open_edges": 0,
+  "slivers": 0,
+  "size": [
+   0.557,
+   0.064,
+   0.852
+  ],
+  "min": [
+   -0.279,
+   -0.032,
+   -0.245
+  ],
+  "max": [
+   0.279,
+   0.032,
+   0.607
+  ],
+  "anchors": {
+   "tip": [
+    0,
+    0,
+    0.607
+   ]
+  },
+  "parts": [
+   {
+    "n": 0,
+    "name": "haft",
+    "material": "brown wood",
+    "colour": "#7a4e34",
+    "inlays": [],
+    "tris": 76
+   },
+   {
+    "n": 1,
+    "name": "butt_l",
+    "material": "skirl",
+    "colour": "#6f86ad",
+    "inlays": [
+     "#d5c9ba"
+    ],
+    "tris": 26
+   },
+   {
+    "n": 2,
+    "name": "butt_r",
+    "material": "skirl",
+    "colour": "#6f86ad",
+    "inlays": [
+     "#d5c9ba"
+    ],
+    "tris": 26
+   },
+   {
+    "n": 3,
+    "name": "cord_a",
+    "material": "wool cord",
+    "colour": "#cdbd99",
+    "inlays": [],
+    "tris": 32
+   },
+   {
+    "n": 4,
+    "name": "cord_b",
+    "material": "wool cord",
+    "colour": "#cdbd99",
+    "inlays": [],
+    "tris": 32
+   },
+   {
+    "n": 5,
+    "name": "lace_f",
+    "material": "wool cord",
+    "colour": "#cdbd99",
+    "inlays": [],
+    "tris": 16
+   },
+   {
+    "n": 6,
+    "name": "lace_b",
+    "material": "wool cord",
+    "colour": "#cdbd99",
+    "inlays": [],
+    "tris": 16
+   },
+   {
+    "n": 7,
+    "name": "cord_low",
+    "material": "wool cord",
+    "colour": "#cdbd99",
+    "inlays": [],
+    "tris": 32
+   },
+   {
+    "n": 8,
+    "name": "cord_grip",
+    "material": "wool cord",
+    "colour": "#cdbd99",
+    "inlays": [],
+    "tris": 32
+   },
+   {
+    "n": 9,
+    "name": "head",
+    "material": "skirl",
+    "colour": "#6f86ad",
+    "inlays": [
+     "#d5c9ba",
+     "#dccba9"
+    ],
+    "tris": 316
    }
   ]
  }

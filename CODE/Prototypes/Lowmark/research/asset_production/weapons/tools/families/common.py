@@ -7,9 +7,9 @@ class Px:
     def __init__(s, ox, oy, z, k, kx=None, mirror=False): s.ox, s.oy, s.z, s.k, s.kx = ox, oy, z, k, (kx or k) * (-1 if mirror else 1)
     def __call__(s, x, y): return ((x - s.ox) * s.kx, s.z + (s.oy - y) * s.k)
     def pts(s, text, h=0):
-        """'x,y x,y:h ...': h in millimetres of half thickness, else the given one."""
+        """'x,y x,y:h x,y:h:w ...': h in millimetres of half thickness, else the given one; w is the width of the edge band there."""
         out = []
-        for t in text.split(): p, _, q = t.partition(':'); x, y = p.split(','); out.append((*s(float(x), float(y)), float(q) / 1000 if q else h))
+        for t in text.split(): q = t.split(':'); x, y = q[0].split(','); out.append((*s(float(x), float(y)), float(q[1]) / 1000 if len(q) > 1 and q[1] else h, *([float(q[2]) / 1000] if len(q) > 2 else [])))
         return out
 def mir(P): return [(-p[0], *p[1:]) for p in P]
 def both(P): return [P, mir(P)]
@@ -31,3 +31,31 @@ def string(it, x, y, z, r=.0018, axis='y'):
     R = [[(x + a, b, s * z) for a, b in q] for s in (-1, 1)] if axis == 'z' else [[(x + a, s * y, z + b) for a, b in q] for s in (-1, 1)]
     it.loft('string', 'waxed string', '#d1c5aa', R, smooth=70, node='string')
     it.empties.update(dict(string_top=(x, 0, z), string_bot=(x, 0, -z), nock=(x, 0, 0)) if axis == 'z' else dict(string_top=(x, -y, z), string_bot=(x, y, z), nock=(x, 0, z)))
+def sym(P):
+    """Right half, from the axis at the bottom to the axis at the top, made whole."""
+    return P + [(-p[0], *p[1:]) for p in P[::-1] if abs(p[0]) > 1e-6]
+def ax(P): return [(0, *P[0][1:])] + P[1:-1] + [(0, *P[-1][1:])]
+def band(it, name, mat, col, z, h, r, n=8, bulge=1.16, oval=1., x=0): return it.turned(name, mat, col, [(z - h, r, x), (z, r * bulge, x), (z + h, r, x)], n=n, cap=(False, False), closed=False, oval=oval, smooth=30)
+def tube(it, name, mat, col, secs, n=8, oval=1., **k): return it.turned(name, mat, col, secs, n=n, cap=(False, False), closed=False, oval=oval, **{'smooth': 60, **k})
+def cross(it, name, mat, col, z0, z1, r, w=.0030, x=0):
+    """One crossed lace on front and back."""
+    for sy in (-1, 1):
+        v, f = [], []
+        for sx in (-1, 1):
+            a, b = Vector((x - sx * r * .72, sy * r * .74, z0)), Vector((x + sx * r * .72, sy * r * .74, z1)); m = (a + b) / 2 + Vector((0, sy * r * .42, 0)); u = Vector((0, 0, w)); o = Vector((0, sy * w * .9, 0)); i = len(v)
+            for p in (a, m, b): v += [p - u, p + o, p + u]
+            for j in (0, 3): f += [(i + j, i + j + 3, i + j + 4, i + j + 1), (i + j + 1, i + j + 4, i + j + 5, i + j + 2)]
+        p = it.part(f'{name}_{"fxb"[sy + 1]}', mat, col, v, f, smooth=40, closed=False)
+def turnz(a): c, s = math.cos(a), math.sin(a); return lambda x, y, z: (x * c - y * s, x * s + y * c, z)
+def horn(it, name, mat, col, P, w, t, up=(0, -1, 0), **k):
+    """Tapering spike along P: w and t are half width and half thickness at the root, or lists."""
+    n = len(P); f = lambda q, i: q[i] if isinstance(q, (list, tuple)) else q * (1 - i / (n - 1)) ** .8
+    return it.rod(name, mat, col, P, lambda i, _: [(0, 0)] if i == n - 1 else [(f(w, i), 0), (0, f(t, i)), (-f(w, i), 0), (0, -f(t, i))], up=up, smooth=k.pop('smooth', 28), **k)
+def box(it, name, mat, col, x0, x1, y, z0, z1, c=.004, **k):
+    """Block along X with cut corners: half depth y."""
+    R = lambda x, d: [(x, a, b) for a, b in ((-y + c + d, z0 + d), (y - c - d, z0 + d), (y - d, z0 + c + d), (y - d, z1 - c - d), (y - c - d, z1 - d), (-y + c + d, z1 - d), (-y + d, z1 - c - d), (-y + d, z0 + c + d))]
+    return it.loft(name, mat, col, [R(x0, c), R(x0 + c, 0), R(x1 - c, 0), R(x1, c)], smooth=20, **k)
+def dish(depth, a, b, y0=0): return lambda x, y, z: (x, y + y0 - depth * max(0, 1 - (x / a) ** 2 - (z / b) ** 2), z)
+def pistol(it, mat, col, r=1.0):
+    """The game's own hand grip of a crossbow: upright at the origin."""
+    it.loft('hand_grip', mat, col, [[(ox + .0195 * r * k * x, .0165 * r * k * y, z) for x, y in circle(8, 1)] for z, k, ox in ((-.086, .92, .012), (-.078, 1.06, .010), (-.045, 1.0, .003), (0, 1.0, 0), (.030, 1.0, -.002))], smooth=60)

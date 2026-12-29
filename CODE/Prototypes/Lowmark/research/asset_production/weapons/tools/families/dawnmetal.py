@@ -64,19 +64,23 @@ def lobes(n, rows, dent):
     R = []
     for z, r, d in rows: R.append([(0, 0, z)] if r < 1e-4 else [(r * (1 - d * dent * (j % 2)) * math.cos(a), r * (1 - d * dent * (j % 2)) * math.sin(a), z) for j, a in enumerate([j / (2 * n) * TAU - math.pi / 2 for j in range(2 * n)])])
     return R
+def petals(n, rows, dent):
+    """Soft round lobes with a sharp groove between them: three points for each lobe."""
+    return [[(0, 0, z)] if r < 1e-4 else [(r * (1 - d * dent if j % 3 == 0 else 1) * math.cos(a), r * (1 - d * dent if j % 3 == 0 else 1) * math.sin(a), z) for j, a in enumerate([((j // 3) + (0, .30, .70)[j % 3]) / n * TAU for j in range(3 * n)])] for z, r, d in rows]
 def dawnmetal_mace():
     it = Item('dawnmetal_mace', 'Dawnmetal Mace'); haft(it, -.165, .425, .0185, (.085, .195), [(.427, 1.5, .012), (.462, 1.45, .010)])
     it.turned('butt', M, GO, [(-.166, .0215), (-.160, .0250), (-.148, .0200)], n=8, smooth=40); it.loft('drop', M, GO, lobes(4, [(-.205, 0, 0), (-.190, .013, .3), (-.176, .0235, 1), (-.163, .017, .2)], .2), smooth=35)
-    eye_neck(it, .455, .545, .0255); it.loft('head', M, GO, lobes(6, [(.520, .020, 0), (.538, .034, .4), (.560, .068, 1), (.592, .086, 1), (.622, .080, 1), (.652, .050, 1), (.672, .020, .5), (.690, 0, 0)], .30), smooth=38)
+    eye_neck(it, .455, .545, .0255); it.loft('head', M, GO, petals(7, [(.515, .021, 0), (.533, .036, .5), (.556, .072, 1), (.590, .097, 1), (.625, .094, 1), (.658, .066, 1), (.682, .026, .5), (.702, 0, 0)], .30), smooth=52)
     it.empties['tip'] = (0, 0, .69); return it
 def two_hand(it, zt): haft(it, -.235, zt, .0190, (.052, .128), [(zt + .004, 1.45, .010), (zt + .034, 1.55, .013)]); it.empties['grip_L'] = (0, 0, .18)
 def dawnmetal_warhammer():
     it = Item('dawnmetal_warhammer', 'Dawnmetal Warhammer'); two_hand(it, .475)
     it.turned('butt', M, GO, [(-.27, .024), (-.262, .034), (-.250, .036), (-.222, .0225), (-.205, .0205)], n=8, smooth=30); eye_neck(it, .505, .600, .0270, .0135)
     it.loft('saddle', M, DP, [[(x * a, y * b, z) for x, y in circle(8, 1)] for z, a, b in ((.580, .018, .020), (.605, .036, .030), (.640, .080, .042), (.690, .090, .040))], smooth=50)
-    N = 12; S = [(-.205, .078, 0, 0), (-.200, .086, 0, 0), (-.180, .085, 0, 0), (-.095, .073, 1, .006), (.005, .054, 1.6, .010), (.085, .036, .8, .012), (.112, .0325, 0, .012)]; R = []      # broad flat face, body gathered into folds toward the rear
-    for i, (x, r, d, dz) in enumerate(S): R.append([(x, r * (1 - .13 * d * (j % 2)) * math.sin(a + x * 1.6), .672 + dz + r * (1 - .13 * d * (j % 2)) * math.cos(a + x * 1.6)) for j, a in enumerate([j / N * TAU for j in range(N)])])
-    it.loft('head', M, GO, R, smooth=33, fcol=[GO if i < 2 or (j // 2) % 2 else DP for i in range(len(R) - 1) for j in range(N)] + [IV, GO]); it.ring_x('knob', M, GO, [(.098, .030, .030, .684), (.118, .045, .043, .684), (.143, .050, .048, .684), (.166, .036, .035, .684), (.178, 0, 0, .684)], n=8, smooth=70)
+    # one grown shape: a broad flat face, the body drawn in over the neck by three raised folds, then swelling again into the rounded rear
+    N = 14; S = [(-.205, .078, 0, 0), (-.200, .087, 0, 0), (-.178, .085, .15, 0), (-.110, .070, 1, .003), (-.030, .054, 1.7, .006), (.045, .042, 1.6, .010), (.092, .0395, .7, .012), (.128, .0470, .1, .012), (.156, .0440, 0, .012), (.174, .0270, 0, .012), (.182, 0, 0, .012)]; R = []
+    for x, r, d, dz in S: R.append([(x, 0, .672 + dz)] if r < 1e-4 else [(x, r * (1 - .13 * d * (j % 2)) * math.sin(a + x * 2.2), .672 + dz + r * (1 - .13 * d * (j % 2)) * math.cos(a + x * 2.2)) for j, a in enumerate([j / N * TAU for j in range(N)])])
+    it.loft('head', M, GO, R, smooth=36, fcol=[DP if 1 < i < 6 and (j // 2) % 2 else GO for i in range(len(R) - 1) for j in range(N)] + [IV])
     it.empties['tip'] = (0, 0, .75); return it
 def dawnmetal_battleaxe():
     it = Item('dawnmetal_battleaxe', 'Dawnmetal Battleaxe'); two_hand(it, .455); q = Px(850, 480, .487, .00172)
@@ -84,7 +88,7 @@ def dawnmetal_battleaxe():
     rim = q.pts('828,235:0 811,252:3 804,274:5 808,296:7 822,311:10 842,322:13 872,331:16 896,330:16 898,370:16 885,378:15 872,390:14 864,408:13 850,418:14 836,408:13 827,393:12 812,381:10 795,378:8 778,384:6 764,398:5 753,418:4 750,440:3 760,486:0 737,462 720,428 710,386 711,345 722,307 744,277 776,253')
     fold = q.pts('818,248:4 780,275:9 752,312:10 740,352:10 742,395:8 750,436:4'); belly = q.pts('752,312:10 790,322:13 835,345:19 880,352:20'); low = q.pts('740,352:10 772,350:11 812,360:14 850,392:18')
     it.plate('head', M, GO, rim, lines=[fold, belly, low], regions=[(q.pts('808,262 780,280 752,312 790,322 835,345 872,340 842,322 822,311 808,296'), DP), (q.pts('740,352 772,350 812,360 850,392 836,408 827,393 812,381 795,378 778,384 764,398 753,418 745,410'), BR)], smooth=26)
-    it.ring_x('knob', M, GO, [(.070, .031, .017, .708), (.092, .034, .028, .710), (.118, .046, .043, .711), (.144, .046, .043, .711), (.162, .028, .027, .711), (.170, 0, 0, .711)], n=8, smooth=70)
+    it.ring_x('rear', M, GO, [(-.030, .030, .012, .702), (.012, .044, .0215, .703), (.055, .036, .0250, .707), (.090, .036, .0300, .710), (.120, .0445, .0400, .711), (.145, .0445, .0400, .711), (.164, .028, .0265, .711), (.172, 0, 0, .711)], n=10, smooth=60)
     it.empties['tip'] = (0, 0, .91); return it
 def long_haft(it, zb, zt): haft(it, zb, zt, .0185, (.095, .245), [(zt + .004, 1.45, .012), (zt + .046, 1.5, .013)]); it.empties['grip_L'] = (0, 0, .35)
 def dawnmetal_spear():
@@ -131,7 +135,7 @@ def dawnmetal_crossbow():
     it.loft('butt_plate', M, GO, [[(x, y * w, .042 + v * h) for y, v in ((-.62, -1), (.62, -1), (1, -.45), (1, .55), (.55, 1), (-.55, 1), (-1, .55), (-1, -.45))] for x, w, h in ((.078, .0232, .0385), (.096, .0232, .0385), (.100, .018, .033))], smooth=30)
     it.loft('hand_grip', 'red brown wood', WD, [[(ox + .0195 * k * x, .0165 * k * y, z) for x, y in circle(8, 1)] for z, k, ox in ((-.086, .92, .012), (-.078, 1.06, .010), (-.045, 1.0, .003), (0, 1.0, 0), (.030, 1.0, -.002))], smooth=60)
     it.rod('trigger', M, GO, [(-.060, 0, .034), (-.052, 0, .006), (-.040, 0, -.018), (-.046, 0, -.046)], lambda i, t: [(a * (.0065 - .003 * t), b * .0055) for a, b in ((1, 0), (0, 1), (-1, 0), (0, -1))], smooth=60)
-    it.loft('lock', M, GO, [[(-.150 + .018 * k, y * .011, z) for k, y in ((-1, -1), (1, -1), (1, 1), (-1, 1))] for z in (.088, .112)], smooth=20)
+    it.plate('lock', M, GO, [(-.154, .088, .0105), (-.112, .088, .0105), (-.108, .108, .006), (-.120, .114, .005), (-.131, .101, .0095), (-.146, .112, .005), (-.158, .104, .006)], smooth=20)
     # bow: two swept horns from one open collar
     X = -.520
     for sy in (-1, 1):

@@ -85,13 +85,13 @@ class Item:
                     face(q[::-1] if (sx > 0) != bool(up) else q, colours[min(j, len(colours) - 1)])
         return s.part(name, mat, colours[-1], v, f, fcol=fc, **k)
 
-    def plate(s, name, mat, col, rim, lines=(), holes=(), inset=None, regions=(), warp=None, **k):
+    def plate(s, name, mat, col, rim, lines=(), holes=(), inset=None, edge=None, regions=(), warp=None, **k):
         """Two-faced solid drawn from the front, for blades and heads of any outline. Points are (x, z, h), h = half the thickness there.
         rim: closed outline, h 0 = cutting edge. holes: real openings. lines: creases inside, open polylines. inset (width, h): a second line all round,
-        width a number or one per rim point (0 = none there). regions: (closed polygon, colour) tested at the middle of each face. warp(x, y, z) bends the result."""
+        width a number or one per rim point (0 = none there; a rim point may carry its own as a fourth number). edge: colour between rim and inset. regions: (closed polygon, colour) tested at the middle of each face. warp(x, y, z) bends the result."""
         L = [list(rim)] + [list(h) for h in holes]; area = lambda P: sum(a[0] * b[1] - b[0] * a[1] for a, b in zip(P, P[1:] + P[:1])) / 2; L = [P if area(P) > 0 else P[::-1] for P in L]
         if inset:
-            w, h = inset; n = len(L[0]); w = [w] * n if not isinstance(w, (list, tuple)) else (list(w) if area(list(rim)) > 0 else list(w)[::-1]); I = []
+            w, h = inset; n = len(L[0]); w = [w] * n if not isinstance(w, (list, tuple)) else (list(w) if area(list(rim)) > 0 else list(w)[::-1]); w = [p[3] if len(p) > 3 else a for p, a in zip(L[0], w)]; I = []
             for i, p in enumerate(L[0]):
                 a, b = Vector(L[0][i - 1][:2]), Vector(L[0][(i + 1) % n][:2]); q = Vector(p[:2]); d0, d1 = (q - a).normalized(), (b - q).normalized(); m = Vector((-d0.y - d1.y, d0.x + d1.x)); m = m.normalized() if m.length > 1e-6 else Vector((-d0.y, d0.x)); c = max(.45, m.dot(Vector((-d1.y, d1.x)))); I.append((*(q + m * w[i] / c), h if not callable(h) else h(*(q + m * w[i] / c))) if w[i] else None)
             seg = [[I[i], I[(i + 1) % n]] for i in range(n) if I[i] and I[(i + 1) % n]]
@@ -106,6 +106,7 @@ class Item:
         for Q in seg + [list(q) for q in lines]:
             I = [pid(p) for p in Q]; E += [(a, b) for a, b in zip(I, I[1:]) if a != b]
         def inside(c, Q): return sum((a[1] > c.y) != (b[1] > c.y) and c.x < (b[0] - a[0]) * (c.y - a[1]) / (b[1] - a[1]) + a[0] for a, b in zip(Q, Q[1:] + Q[:1])) % 2 == 1
+        A_ = set(R[0]); B_ = {pid(p) for q in seg for p in q}
         V, _, T, O, _, _ = delaunay_2d_cdt(P, E, [], 0, 1e-6)
         if len(V) != len(P):
             bad = [tuple(round(x, 4) for x in V[i]) for i, o in enumerate(O) if len(o) != 1]; os.environ.get('WVERB') and print('  CROSSING', s.id, name, bad[:6])
@@ -131,15 +132,16 @@ class Item:
         for i in range(n):
             if twin[i] is None: twin[i] = len(v); v.append((V[i].x, hh[i], V[i].y))
         f, fc = [], []
+        band = (lambda t: all(i < len(O) and O[i] and (O[i][0] in A_ or O[i][0] in B_) for i in t) and any(i < len(O) and O[i] and O[i][0] in A_ for i in t)) if edge else (lambda t: False)
         for t, c in F:
-            q = next((g for r, g in regions if inside(c, [p[:2] for p in r])), col); f += [list(t), [twin[i] for i in t][::-1]]; fc += [q, q]
+            q = edge if band(t) else next((g for r, g in regions if inside(c, [p[:2] for p in r])), col); f += [list(t), [twin[i] for i in t][::-1]]; fc += [q, q]
         ED = {}
         for t, _ in F:
             for i in range(3): ED[(t[i], t[(i + 1) % 3])] = 1
         for a, b in ED:                             # walls stand on every open border of the front
             if (b, a) not in ED:
                 q = [b, a] + ([twin[a]] if twin[a] != a else []) + ([twin[b]] if twin[b] != b else [])
-                if len(q) > 2: f.append(q); m = (V[a] + V[b]) / 2; fc.append(next((g for r, g in regions if inside(m, [p[:2] for p in r])), col))
+                if len(q) > 2: f.append(q); m = (V[a] + V[b]) / 2; fc.append(edge if edge and O[a:a + 1] and O[a] and O[a][0] in A_ else next((g for r, g in regions if inside(m, [p[:2] for p in r])), col))
         if warp: v = [warp(*p) for p in v]
         return s.part(name, mat, col, v, f, fcol=fc, **k)
 
