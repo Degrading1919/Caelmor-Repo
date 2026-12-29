@@ -12,6 +12,7 @@ Gray shapes for review, 29 December 2026. No textures yet. Nothing in `models/` 
 - **Dawnmetal greatsword:** the eye at the base of the blade is a real opening; the second eye below the guard is a pale inlay.
 - **Deepwrought greatsword:** the dark tenon is its own part, 10 to 13 mm below the pale faces. Its brass key is the sheet's upright lozenge; the shield has the sheet's downward wedge.
 - **Dawnmetal shield:** three nested shapes: deep gold rim with a bronze field, three pairs of broad leaves rising across it, and the inner oval with its pale line.
+- **Deepwrought shield:** the cross joint sits below the middle, so the upper stones are larger; the joints close at the outer rim, which runs unbroken.
 - **Firstwood staff:** the head is flat, and is turned 55 degrees in the hand so that the opening shows from in front, behind and the side. The part near the hand is straight and round; the winding stem starts 7.5 cm below it.
 
 RuneScape looked at for weight and proportion only, no shapes copied: [Rune 2h sword equipped](https://runescape.wiki/w/File:Rune_2h_sword_equipped.png), [Armadyl godsword equipped](https://runescape.wiki/w/File:Armadyl_godsword_equipped.png), Dragonwilds [greatswords](https://dragonwilds.runescape.wiki/w/Greatswords) and [shields](https://dragonwilds.runescape.wiki/w/Shields). Both put the width and the craft in the lower third of the sword.
@@ -35,7 +36,7 @@ One mesh per item, `_PART` gives the part number of every vertex, vertex color i
 | 8 | swelling | dawnmetal | #efd896 |  | 76 |
 | 9 | pommel | dawnmetal | #efd896 |  | 62 |
 
-### Dawnmetal Shield: 996 triangles, 0.50 x 0.26 x 0.90 m
+### Dawnmetal Shield: 996 triangles, 0.51 x 0.27 x 0.93 m
 
 | No. | Part | Material | Color | Other colors | Triangles |
 |---|---|---|---|---|---|
@@ -51,12 +52,12 @@ One mesh per item, `_PART` gives the part number of every vertex, vertex color i
 | 9 | handle | bronze leather | #5f4229 |  | 60 |
 | 10 | strap | bronze leather | #5f4229 |  | 56 |
 
-### Deepwrought Greatsword: 654 triangles, 0.51 x 0.10 x 1.55 m
+### Deepwrought Greatsword: 678 triangles, 0.51 x 0.10 x 1.55 m
 
 | No. | Part | Material | Color | Other colors | Triangles |
 |---|---|---|---|---|---|
-| 0 | blade | deepwrought pale | #80596f | #a88d9d | 214 |
-| 1 | tenon | deepwrought dark | #3f2a39 |  | 68 |
+| 0 | blade | deepwrought pale | #80596f | #a88d9d | 226 |
+| 1 | tenon | deepwrought dark | #3f2a39 |  | 80 |
 | 2 | guard | deepwrought pale | #a88d9d |  | 108 |
 | 3 | collar | deepwrought dark | #3f2a39 |  | 44 |
 | 4 | key_f | old brass | #b08a45 |  | 12 |
@@ -65,14 +66,14 @@ One mesh per item, `_PART` gives the part number of every vertex, vertex color i
 | 7 | neck | deepwrought dark | #3f2a39 |  | 28 |
 | 8 | pommel | deepwrought pale | #a88d9d |  | 60 |
 
-### Deepwrought Shield: 704 triangles, 0.60 x 0.24 x 0.74 m
+### Deepwrought Shield: 704 triangles, 0.60 x 0.25 x 0.74 m
 
 | No. | Part | Material | Color | Other colors | Triangles |
 |---|---|---|---|---|---|
-| 0 | stone_upper_r | deepwrought pale rim, plum face | #80596f | #a88d9d | 128 |
-| 1 | stone_upper_l | deepwrought pale rim, plum face | #80596f | #a88d9d | 128 |
-| 2 | stone_lower_r | deepwrought pale rim, plum face | #80596f | #a88d9d | 128 |
-| 3 | stone_lower_l | deepwrought pale rim, plum face | #80596f | #a88d9d | 128 |
+| 0 | stone_upper_r | deepwrought pale rim, plum face | #80596f | #a88d9d | 138 |
+| 1 | stone_upper_l | deepwrought pale rim, plum face | #80596f | #a88d9d | 138 |
+| 2 | stone_lower_r | deepwrought pale rim, plum face | #80596f | #a88d9d | 118 |
+| 3 | stone_lower_l | deepwrought pale rim, plum face | #80596f | #a88d9d | 118 |
 | 4 | dark_block | deepwrought dark | #3f2a39 |  | 48 |
 | 5 | key | old brass | #b08a45 |  | 28 |
 | 6 | handle | gray hide | #8b8378 |  | 60 |

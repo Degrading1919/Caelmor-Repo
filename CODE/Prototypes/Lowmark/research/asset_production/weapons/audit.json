@@ -124,23 +124,23 @@
   "id": "dawnmetal_shield",
   "name": "Dawnmetal Shield",
   "tris": 996,
-  "gpu_verts": 1099,
+  "gpu_verts": 1129,
   "open_edges": 0,
   "slivers": 0,
   "size": [
-   0.504,
-   0.26,
-   0.9
+   0.507,
+   0.273,
+   0.934
   ],
   "min": [
-   -0.162,
-   -0.226,
+   -0.164,
+   -0.239,
    -0.45
   ],
   "max": [
-   0.342,
+   0.344,
    0.034,
-   0.45
+   0.484
   ],
   "anchors": {},
   "parts": [
@@ -241,8 +241,8 @@
  "deepwrought_greatsword": {
   "id": "deepwrought_greatsword",
   "name": "Deepwrought Greatsword",
-  "tris": 654,
-  "gpu_verts": 916,
+  "tris": 678,
+  "gpu_verts": 954,
   "open_edges": 0,
   "slivers": 0,
   "size": [
@@ -281,7 +281,7 @@
     "inlays": [
      "#a88d9d"
     ],
-    "tris": 214
+    "tris": 226
    },
    {
     "n": 1,
@@ -289,7 +289,7 @@
     "material": "deepwrought dark",
     "colour": "#3f2a39",
     "inlays": [],
-    "tris": 68
+    "tris": 80
    },
    {
     "n": 2,
@@ -353,17 +353,17 @@
   "id": "deepwrought_shield",
   "name": "Deepwrought Shield",
   "tris": 704,
-  "gpu_verts": 1056,
+  "gpu_verts": 1086,
   "open_edges": 0,
   "slivers": 0,
   "size": [
    0.6,
-   0.241,
+   0.249,
    0.742
   ],
   "min": [
    -0.21,
-   -0.207,
+   -0.215,
    -0.372
   ],
   "max": [
@@ -381,7 +381,7 @@
     "inlays": [
      "#a88d9d"
     ],
-    "tris": 128
+    "tris": 138
    },
    {
     "n": 1,
@@ -391,7 +391,7 @@
     "inlays": [
      "#a88d9d"
     ],
-    "tris": 128
+    "tris": 138
    },
    {
     "n": 2,
@@ -401,7 +401,7 @@
     "inlays": [
      "#a88d9d"
     ],
-    "tris": 128
+    "tris": 118
    },
    {
     "n": 3,
@@ -411,7 +411,7 @@
     "inlays": [
      "#a88d9d"
     ],
-    "tris": 128
+    "tris": 118
    },
    {
     "n": 4,
@@ -451,22 +451,22 @@
   "id": "firstwood_staff",
   "name": "Firstwood Staff",
   "tris": 916,
-  "gpu_verts": 833,
+  "gpu_verts": 836,
   "open_edges": 0,
   "slivers": 0,
   "size": [
-   0.177,
-   0.236,
+   0.184,
+   0.244,
    1.7
   ],
   "min": [
-   -0.087,
-   -0.119,
+   -0.091,
+   -0.123,
    -0.95
   ],
   "max": [
-   0.09,
-   0.117,
+   0.093,
+   0.122,
    0.75
   ],
   "anchors": {
