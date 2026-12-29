@@ -3650,7 +3650,7 @@
   "id": "deepwrought_dagger",
   "name": "Deepwrought Dagger",
   "tris": 486,
-  "gpu_verts": 760,
+  "gpu_verts": 758,
   "open_edges": 0,
   "slivers": 0,
   "size": [
@@ -4253,7 +4253,7 @@
   "id": "deepwrought_battleaxe",
   "name": "Deepwrought Battleaxe",
   "tris": 568,
-  "gpu_verts": 936,
+  "gpu_verts": 948,
   "open_edges": 0,
   "slivers": 0,
   "size": [
@@ -4330,7 +4330,8 @@
     "material": "deepwrought pale",
     "colour": "#a093a4",
     "inlays": [
-     "#3f2a39"
+     "#3f2a39",
+     "#b3a5b4"
     ],
     "tris": 100
    },
@@ -4371,8 +4372,8 @@
  "deepwrought_spear": {
   "id": "deepwrought_spear",
   "name": "Deepwrought Spear",
-  "tris": 456,
-  "gpu_verts": 752,
+  "tris": 472,
+  "gpu_verts": 768,
   "open_edges": 0,
   "slivers": 0,
   "size": [
@@ -4413,6 +4414,14 @@
    },
    {
     "n": 1,
+    "name": "shaft_low",
+    "material": "dark wood",
+    "colour": "#3d3230",
+    "inlays": [],
+    "tris": 16
+   },
+   {
+    "n": 2,
     "name": "ring",
     "material": "deepwrought pale",
     "colour": "#a093a4",
@@ -4420,7 +4429,7 @@
     "tris": 60
    },
    {
-    "n": 2,
+    "n": 3,
     "name": "wrap",
     "material": "gray hide",
     "colour": "#8b8378",
@@ -4428,7 +4437,7 @@
     "tris": 48
    },
    {
-    "n": 3,
+    "n": 4,
     "name": "shaft",
     "material": "dark wood",
     "colour": "#3d3230",
@@ -4436,7 +4445,7 @@
     "tris": 16
    },
    {
-    "n": 4,
+    "n": 5,
     "name": "socket",
     "material": "deepwrought pale",
     "colour": "#a093a4",
@@ -4444,7 +4453,7 @@
     "tris": 108
    },
    {
-    "n": 5,
+    "n": 6,
     "name": "head",
     "material": "deepwrought pale",
     "colour": "#a093a4",
@@ -4454,7 +4463,7 @@
     "tris": 138
    },
    {
-    "n": 6,
+    "n": 7,
     "name": "key_f",
     "material": "old brass",
     "colour": "#b08a45",
@@ -4462,7 +4471,7 @@
     "tris": 12
    },
    {
-    "n": 7,
+    "n": 8,
     "name": "key_b",
     "material": "old brass",
     "colour": "#b08a45",
@@ -4474,8 +4483,8 @@
  "deepwrought_polearm": {
   "id": "deepwrought_polearm",
   "name": "Deepwrought Polearm",
-  "tris": 486,
-  "gpu_verts": 794,
+  "tris": 502,
+  "gpu_verts": 810,
   "open_edges": 0,
   "slivers": 0,
   "size": [
@@ -4516,6 +4525,14 @@
    },
    {
     "n": 1,
+    "name": "shaft_low",
+    "material": "dark wood",
+    "colour": "#3d3230",
+    "inlays": [],
+    "tris": 16
+   },
+   {
+    "n": 2,
     "name": "ring",
     "material": "deepwrought pale",
     "colour": "#a093a4",
@@ -4523,7 +4540,7 @@
     "tris": 60
    },
    {
-    "n": 2,
+    "n": 3,
     "name": "wrap",
     "material": "gray hide",
     "colour": "#8b8378",
@@ -4531,7 +4548,7 @@
     "tris": 48
    },
    {
-    "n": 3,
+    "n": 4,
     "name": "shaft",
     "material": "dark wood",
     "colour": "#3d3230",
@@ -4539,7 +4556,7 @@
     "tris": 16
    },
    {
-    "n": 4,
+    "n": 5,
     "name": "socket",
     "material": "deepwrought pale",
     "colour": "#a093a4",
@@ -4547,7 +4564,7 @@
     "tris": 108
    },
    {
-    "n": 5,
+    "n": 6,
     "name": "head",
     "material": "deepwrought pale",
     "colour": "#a093a4",
@@ -4557,7 +4574,7 @@
     "tris": 168
    },
    {
-    "n": 6,
+    "n": 7,
     "name": "key_f",
     "material": "old brass",
     "colour": "#b08a45",
@@ -4565,7 +4582,7 @@
     "tris": 12
    },
    {
-    "n": 7,
+    "n": 8,
     "name": "key_b",
     "material": "old brass",
     "colour": "#b08a45",
