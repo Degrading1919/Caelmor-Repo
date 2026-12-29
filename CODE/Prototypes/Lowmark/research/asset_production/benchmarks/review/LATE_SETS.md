@@ -226,3 +226,23 @@ Should improve: the ivory waistband is still an even hoop that cuts the figure i
 
 Copper, Goat leather, Ridge wool, Homespun, Stillsilver, Ashsteel: standing, running, chopping and casting. **All six pass and may be painted.** The reported faults are gone.
 Polish: small dark specks under the raised arm on Ridge wool. On Stillsilver the near-black shirt in the open armhole reads as a hole from behind in casting, even at 7.5 m; it is the same known opening as on Steel, and a mid-gray mail there in paint would settle it.
+
+## Dawnmetal, Deepwrought, Flaremoth and Skirl after their rework (both bodies)
+
+![Stillsilver, Skirl, Hollowglass, Deepwrought, Dawnmetal, Flaremoth; right: Deepwrought, Flaremoth and Skirl standing at 7.5 m and casting from behind](late_sets_after.jpg)
+
+Standing, running, casting, chopping, kneeling and arms overhead, as still moments. A pass is advice; Collin approves.
+
+| Set | Commit | Verdict |
+|---|---|---|
+| Dawnmetal | 126ff750 | **Pass, ready for Collin.** Own helmet profile with a free tip, covered neck, rounder chest, back leaves, no torn pale cloth in casting. Second from the front in the row, behind Skirl |
+| Flaremoth | 7a7542d9 | **Pass, ready for Collin.** Torn silk falls in lopsided, tapering lengths from hip to hem, front and back, and the cape and sleeves now belong to it. The strongest gain of all |
+| Skirl | 98682ed6 | **Pass.** In black it still says Skirl at once, because of the crest. The blades no longer look like spikes. The blunt shoulder tips look a little like knobs from behind; a longer taper would keep more of the old swing |
+| Deepwrought | 466104a2 | **Shape good enough to go to Collin as a direction.** Clear gain over 126ff750: tapering outline, stepped hips, spine block. It is about level with Stillsilver, not ahead. See below |
+
+**Deepwrought, still open:** (1) The dark end in the shoulder is sunk in a frame and looks like a screen. Let it stand out of the stone by 1 to 2 cm, as the end of a block. (2) The many small hip tabs flicker into noise at 7.5 m from the front; fewer and wider. (3) Small dark specks come through the front cloth in casting on the woman.
+A trace of the robot remains in the helmet and the square shoulders. Whether that is wanted is Collin's choice.
+
+**Dawnmetal, polish:** the crown leaf's top line is nearly level; a rising curve would help the side outline.
+
+**Firstlight, gray draft (picture only, not fitted):** the falling folds and the seam down the back are right. The wide yellow panel draws the eye and hides the one continuous seam the design is about: narrow the opening and make the inner robe a deeper ivory, not yellow. The gold collar pieces look like loose horns; let the seam itself rise into the collar. The mantle needs two layers with a point in front and behind, and the sleeves real gathers.
