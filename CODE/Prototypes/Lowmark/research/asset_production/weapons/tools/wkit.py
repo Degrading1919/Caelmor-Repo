@@ -2,6 +2,7 @@
 # Axes (Blender): origin at the main grip, +Z to the tip, striking edge -X, front face -Y. Metres. Exported +Y up.
 # One mesh per item. Every real piece is its own part: own vertices, own _PART number, one intended base colour (COLOR_0).
 import bpy, bmesh, math, json, os
+from mathutils.geometry import delaunay_2d_cdt
 from mathutils import Vector
 TAU = 2 * math.pi
 
@@ -26,9 +27,9 @@ def interp(keys, t):
 class Item:
     def __init__(s, id, name): s.id, s.name, s.parts, s.empties, s.notes = id, name, [], {}, []
 
-    def part(s, name, material, colour, v, f, smooth=35, fcol=None, closed=True):
+    def part(s, name, material, colour, v, f, smooth=35, fcol=None, closed=True, node=''):
         """fcol: optional colour per face (an inlay inside a larger piece)."""
-        s.parts.append(dict(name=name, mat=material, col=colour, v=[Vector(p) for p in v], f=[list(x) for x in f], smooth=smooth, fcol=fcol, closed=closed)); return s.parts[-1]
+        s.parts.append(dict(name=name, mat=material, col=colour, v=[Vector(p) for p in v], f=[list(x) for x in f], smooth=smooth, fcol=fcol, closed=closed, node=node)); return s.parts[-1]
 
     def loft(s, name, mat, col, rings, cap=(True, True), **k):
         v, idx, f = [], [], []
@@ -84,25 +85,93 @@ class Item:
                     face(q[::-1] if (sx > 0) != bool(up) else q, colours[min(j, len(colours) - 1)])
         return s.part(name, mat, colours[-1], v, f, fcol=fc, **k)
 
+    def plate(s, name, mat, col, rim, lines=(), holes=(), inset=None, regions=(), warp=None, **k):
+        """Two-faced solid drawn from the front, for blades and heads of any outline. Points are (x, z, h), h = half the thickness there.
+        rim: closed outline, h 0 = cutting edge. holes: real openings. lines: creases inside, open polylines. inset (width, h): a second line all round,
+        width a number or one per rim point (0 = none there). regions: (closed polygon, colour) tested at the middle of each face. warp(x, y, z) bends the result."""
+        L = [list(rim)] + [list(h) for h in holes]; area = lambda P: sum(a[0] * b[1] - b[0] * a[1] for a, b in zip(P, P[1:] + P[:1])) / 2; L = [P if area(P) > 0 else P[::-1] for P in L]
+        if inset:
+            w, h = inset; n = len(L[0]); w = [w] * n if not isinstance(w, (list, tuple)) else (list(w) if area(list(rim)) > 0 else list(w)[::-1]); I = []
+            for i, p in enumerate(L[0]):
+                a, b = Vector(L[0][i - 1][:2]), Vector(L[0][(i + 1) % n][:2]); q = Vector(p[:2]); d0, d1 = (q - a).normalized(), (b - q).normalized(); m = Vector((-d0.y - d1.y, d0.x + d1.x)); m = m.normalized() if m.length > 1e-6 else Vector((-d0.y, d0.x)); c = max(.45, m.dot(Vector((-d1.y, d1.x)))); I.append((*(q + m * w[i] / c), h if not callable(h) else h(*(q + m * w[i] / c))) if w[i] else None)
+            seg = [[I[i], I[(i + 1) % n]] for i in range(n) if I[i] and I[(i + 1) % n]]
+        else: seg = []
+        P, H, E, key = [], [], [], {}
+        def pid(p):
+            q = (round(p[0], 5), round(p[1], 5))
+            if q not in key: key[q] = len(P); P.append(Vector(p[:2])); H.append(p[2])
+            return key[q]
+        R = [[pid(p) for p in Q] for Q in L]
+        for Q in R: E += [(Q[i - 1], Q[i]) for i in range(len(Q))]
+        for Q in seg + [list(q) for q in lines]:
+            I = [pid(p) for p in Q]; E += [(a, b) for a, b in zip(I, I[1:]) if a != b]
+        def inside(c, Q): return sum((a[1] > c.y) != (b[1] > c.y) and c.x < (b[0] - a[0]) * (c.y - a[1]) / (b[1] - a[1]) + a[0] for a, b in zip(Q, Q[1:] + Q[:1])) % 2 == 1
+        V, _, T, O, _, _ = delaunay_2d_cdt(P, E, [], 0, 1e-6)
+        if len(V) != len(P):
+            bad = [tuple(round(x, 4) for x in V[i]) for i, o in enumerate(O) if len(o) != 1]; os.environ.get('WVERB') and print('  CROSSING', s.id, name, bad[:6])
+        def between(p):                             # crossing lines make a new point: its height lies on the line it sits on, the rim first
+            best = None
+            for a, b in E:
+                d = P[b] - P[a]; l = d.length
+                if l < 1e-7: continue
+                t = (p - P[a]).dot(d) / l / l
+                if -1e-4 < t < 1.0001 and abs((p - P[a]).cross(d) / l if hasattr(d, 'cross') else 0) < 2e-6: return H[a] + (H[b] - H[a]) * t
+            return H[min(range(len(P)), key=lambda j: (P[j] - p).length)]
+        hh = [max(H[j] for j in o) if o else between(V[i]) for i, o in enumerate(O)]
+        F = []
+        for t in T:
+            c = sum((V[i] for i in t), Vector((0, 0))) / 3
+            if not inside(c, L[0]) or any(inside(c, h) for h in L[1:]): continue
+            a = sum(V[t[i]].x * V[t[(i + 1) % 3]].y - V[t[(i + 1) % 3]].x * V[t[i]].y for i in range(3))
+            if abs(a) > 1e-9: F.append((t if a > 0 else t[::-1], c))
+        V = list(V)
+        for t, c in [q for q in F if all(hh[i] < 1e-6 for i in q[0])]:      # a corner with no thickness anywhere: give its middle a little
+            F.remove((t, c)); m = len(V); V.append(c); hh.append(.0018); F += [([t[i], t[(i + 1) % 3], m], c) for i in range(3)]
+        v = [(p.x, -h, p.y) for p, h in zip(V, hh)]; n = len(v); twin = [i if hh[i] < 1e-6 else None for i in range(n)]
+        for i in range(n):
+            if twin[i] is None: twin[i] = len(v); v.append((V[i].x, hh[i], V[i].y))
+        f, fc = [], []
+        for t, c in F:
+            q = next((g for r, g in regions if inside(c, [p[:2] for p in r])), col); f += [list(t), [twin[i] for i in t][::-1]]; fc += [q, q]
+        ED = {}
+        for t, _ in F:
+            for i in range(3): ED[(t[i], t[(i + 1) % 3])] = 1
+        for a, b in ED:                             # walls stand on every open border of the front
+            if (b, a) not in ED:
+                q = [b, a] + ([twin[a]] if twin[a] != a else []) + ([twin[b]] if twin[b] != b else [])
+                if len(q) > 2: f.append(q); m = (V[a] + V[b]) / 2; fc.append(next((g for r, g in regions if inside(m, [p[:2] for p in r])), col))
+        if warp: v = [warp(*p) for p in v]
+        return s.part(name, mat, col, v, f, fcol=fc, **k)
+
+    def ring_x(s, name, mat, col, secs, n=8, turn=.5, **k):
+        """Part along X: secs of (x, half height, half depth, z), or (x, 0, 0, z) for a point."""
+        return s.loft(name, mat, col, [[(x, 0, z)] if a < 1e-4 else [(x, b * math.sin(t), z + a * math.cos(t)) for t in [(j + turn) / n * TAU for j in range(n)]] for x, a, b, z in secs], **k)
+
     def move(s, d, only=None):
         for p in s.parts:
             if not only or p['name'] in only: p['v'] = [v + Vector(d) for v in p['v']]
 
-    def arm_fittings(s, mat, col, cx=.09, gap=.106, r=.0165, x_strap=.20, metal=None):
+    def arm_fittings(s, mat, col, cx=.09, gap=.106, r=.0165, x_strap=.20, metal=None, wider=0):
         """Upright handle at the origin and a strap round the forearm; numbers from the character thread's fit test (models/tools/amk.py)."""
         back = max(v.y for p in s.parts for v in p['v'] if -.12 - cx < v.x < .34 - cx and abs(v.z) < .10); s.move((cx, -gap - back, 0)); b = -gap - .003
         P = [(b, -.078), (-.030, -.066), (0, -.052), (0, .052), (-.030, .066), (b, .078)]; K = [.8, .9, 1, 1, .9, .8]; R = []
         for i, (y, z) in enumerate(P):
             a, c = P[max(i - 1, 0)], P[min(i + 1, 5)]; d = Vector((0, c[0] - a[0], c[1] - a[1])).normalized(); w = Vector((1, 0, 0)); u = d.cross(w); R.append([Vector((0, y, z)) + (w * math.cos(t) + u * math.sin(t)) * r * K[i] for t in [(j + .5) / 6 * TAU for j in range(6)]])
         s.loft('handle', mat, col, R, cap=(False, False), smooth=60, closed=False); w = .022
-        P = [(-.074, b), (-.074, -.045), (-.062, .008), (-.034, .034), (.014, .034), (.042, .008), (.054, -.045), (.054, b)]; t = .0045; c = (-.010, -.025)
+        P = [(z + math.copysign(wider / 2, z + .01), y + (wider * .6 if y > 0 else 0)) for z, y in [(-.074, b), (-.074, -.045), (-.062, .008), (-.034, .034), (.014, .034), (.042, .008), (.054, -.045), (.054, b)]]; t = .0045; c = (-.010, -.025)
         inner = [(z - math.copysign(t, z - c[0]), y if y < -.05 else y - t * max(0, (y - c[1]) / .06)) for z, y in P]
         s.loft('strap', mat, col, [[(x_strap - w, y, z), (x_strap + w, y, z), (x_strap + w, y2, z2), (x_strap - w, y2, z2)] for (z, y), (z2, y2) in zip(P, inner)], cap=(False, False), smooth=50, closed=False)
 
     # ---- build, audit, export ----
     def build(s, coll):
-        bm = bmesh.new(); lp = bm.faces.layers.int.new('p'); lc = bm.faces.layers.int.new('c'); cols = []; s.open = 0; s.tris = {}
+        s.open = 0; s.tris = {}; s.kids = []; ob = s.mesh('', coll); s.string = None
+        if any(p['node'] for p in s.parts): s.string = s.mesh('string', coll); s.string.parent = ob; s.kids.append(s.string)      # its own node: the game moves the string
+        for n, p in s.empties.items(): e = bpy.data.objects.new(n, None); e.location = p; e.parent = ob; e.empty_display_size = .03; coll.objects.link(e); s.kids.append(e)
+        return ob
+    def mesh(s, node, coll):
+        bm = bmesh.new(); lp = bm.faces.layers.int.new('p'); lc = bm.faces.layers.int.new('c'); cols = []
         for i, p in enumerate(s.parts):
+            if p['node'] != node: continue
             b2 = bmesh.new(); a, c = b2.faces.layers.int.new('p'), b2.faces.layers.int.new('c'); V = [b2.verts.new(v) for v in p['v']]
             for k, q in enumerate(p['f']):
                 h = p['fcol'][k] if p['fcol'] else p['col']
@@ -115,32 +184,32 @@ class Item:
             if not p['closed']:                       # open shells: face away from the middle of the part
                 m = sum((v.co for v in b2.verts), Vector()) / len(b2.verts); b2.normal_update()
                 if sum((q.calc_center_median() - m).dot(q.normal) * q.calc_area() for q in b2.faces) < 0: bmesh.ops.reverse_faces(b2, faces=b2.faces)
-            if p['closed']: n = sum(1 for e in b2.edges if len(e.link_faces) != 2); s.open += n; n and print('  OPEN', s.id, p['name'], n)
+            if p['closed']: n = sum(1 for e in b2.edges if len(e.link_faces) != 2); s.open += n; n and print('  OPEN', s.id, p['name'], n, [tuple(round(c, 4) for c in v.co) for e in b2.edges if len(e.link_faces) != 2 for v in e.verts][:6])
             bmesh.ops.triangulate(b2, faces=b2.faces, quad_method='SHORT_EDGE'); s.tris[p['name']] = s.tris.get(p['name'], 0) + len(b2.faces)
             for e in b2.edges: e.smooth = len(e.link_faces) == 2 and e.calc_face_angle(9) < math.radians(p['smooth'])
             t = bpy.data.meshes.new('t'); b2.to_mesh(t); b2.free(); bm.from_mesh(t); bpy.data.meshes.remove(t)
-        me = bpy.data.meshes.new(s.id); bm.to_mesh(me); bm.free(); col = me.color_attributes.new('Col', 'FLOAT_COLOR', 'CORNER'); part = me.attributes.new('_PART', 'FLOAT', 'POINT')
+        me = bpy.data.meshes.new(s.id + node); bm.to_mesh(me); bm.free(); col = me.color_attributes.new('Col', 'FLOAT_COLOR', 'CORNER'); part = me.attributes.new('_PART', 'FLOAT', 'POINT')
         P = [x.value for x in me.attributes['p'].data]; C = [x.value for x in me.attributes['c'].data]
         for f in me.polygons:
             for l in f.loop_indices: col.data[l].color = (*lin(cols[C[f.index]]), 1); part.data[me.loops[l].vertex_index].value = P[f.index]
         for n in 'pc': me.attributes.remove(me.attributes[n])
-        me.color_attributes.active_color = me.color_attributes['Col']; me.materials.append(material()); ob = s.ob = bpy.data.objects.new(s.id, me); coll.objects.link(ob); ob['caelmor'] = json.dumps(dict(id=s.id, name=s.name)); s.kids = []
-        for n, p in s.empties.items(): e = bpy.data.objects.new(n, None); e.location = p; e.parent = ob; e.empty_display_size = .03; coll.objects.link(e); s.kids.append(e)
+        me.color_attributes.active_color = me.color_attributes['Col']; me.materials.append(material()); ob = bpy.data.objects.new(node or s.id, me); coll.objects.link(ob)
+        if not node: s.ob = ob; ob['caelmor'] = json.dumps(dict(id=s.id, name=s.name))
         return ob
     def audit(s):
         me = s.ob.data; me.calc_loop_triangles(); lo, hi = [9] * 3, [-9] * 3; cn = me.corner_normals
         for v in me.vertices:
             for i in range(3): lo[i] = min(lo[i], v.co[i]); hi[i] = max(hi[i], v.co[i])
         gv = len({(l.vertex_index, *[round(x, 2) for x in cn[i].vector], *[round(x, 2) for x in me.color_attributes['Col'].data[i].color]) for i, l in enumerate(me.loops)})
-        return dict(id=s.id, name=s.name, tris=len(me.loop_triangles), gpu_verts=gv, open_edges=s.open, slivers=sum(t.area < 2e-7 for t in me.loop_triangles), size=[round(b - a, 3) for a, b in zip(lo, hi)], min=[round(x, 3) for x in lo], max=[round(x, 3) for x in hi],
+        return dict(id=s.id, name=s.name, tris=sum(s.tris.values()), gpu_verts=gv, open_edges=s.open, slivers=sum(t.area < 2e-7 for t in me.loop_triangles), size=[round(b - a, 3) for a, b in zip(lo, hi)], min=[round(x, 3) for x in lo], max=[round(x, 3) for x in hi],
                     anchors={k: [round(x, 3) for x in v] for k, v in s.empties.items()}, parts=[dict(n=i, name=p['name'], material=p['mat'], colour=p['col'], inlays=sorted(set(p['fcol']) - {p['col']}) if p['fcol'] else [], tris=s.tris[p['name']]) for i, p in enumerate(s.parts)])
     def export(s, fp):
         bpy.ops.object.select_all(action='DESELECT')
         for o in [s.ob] + s.kids: o.select_set(True)
         # Blender allows a name once: several items in one file would leave with grip_L.001, which the game does not find.
-        for n in s.empties:
+        for n in [*s.empties, 'string']:
             for o in [o for o in bpy.data.objects if o.name == n and o not in s.kids]: o.name = n + '.other'
-        for n, o in zip(s.empties, s.kids): o.name = n
+        for n, o in zip(([s.string and 'string'] if s.string else []) + list(s.empties), s.kids): o.name = n
         bpy.ops.export_scene.gltf(filepath=fp, export_format='GLB', use_selection=True, export_yup=True, export_animations=False, export_vertex_color='ACTIVE', export_all_vertex_colors=False, export_attributes=True, export_extras=True, export_texcoords=False)
 
 
