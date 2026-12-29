@@ -13,17 +13,17 @@ A few great pale stones, locked by dark inner blocks that pass through them. One
 | head | 2,328 / 2,328 |
 | torso | 5,750 / 5,792 |
 | hands | 2,452 / 2,450 |
-| legs | 8,938 / 8,938 |
+| legs | 8,590 / 8,610 |
 | feet | 1,684 / 1,684 |
-| **Set** | 21,152 / 21,192 |
+| **Set** | 20,804 / 20,864 |
 
 ## How it is built
 - `stone`: a thick slab on any surface, cut on a grid. Faces are flat and every outer edge has one hard 45 degree chamfer, as on dressed stone. Widths differ by stone.
 - Helmet of five stones: two crown halves, each an upright wall with a thick lintel over the eyes and a flat slab that leans in to the middle; a dark wedge from brow to nape that stands clearly above them; two cheek slabs. One level eye slot, no upright slit.
 - Chest: a shield stone with a raised upper course lies over two rib stones. The dark block runs down between them and ends in a foot locked into the ribs.
 - Back: two great stones locked by one dark block down the whole spine.
-- Shoulders: one great lintel stone, wider and higher than before, with a raised course. The end of a dark block shows through its outer face.
-- Hips: two levels all round. A short upper course laps the lower one, and each ends in one deep step. They open outward over a dark lower stone. In front, a dark stepped center stone over a shorter cloth. Behind, a dark tongue between the stones.
+- Shoulders: one great lintel stone, wider and higher than before, with a raised course. The end of a dark block stands about 2 cm out of its outer face.
+- Hips: two levels all round. A short upper course laps the lower one; only the front stones and the lower rear ones end in a step, so the row stays calm from afar. They open outward over a dark lower stone. In front, a dark stepped center stone over a shorter cloth. Behind, a dark tongue between the stones.
 - Shins and forearms: two halves locked by one broad dark bar, closed behind. A raised cuff stone round the top of the shin. One stone on the instep, one toe stone.
 
 ## Decisions
@@ -39,4 +39,5 @@ Looked at on both bodies: standing, walk, run, casting at 2.8 and 3.2 s, choppin
 
 ## Known polish
 - Behind, the belt's edge is slightly uneven under the stones.
+- The seat of the trousers is cut away under the rear stones, where it came through on the woman in the run.
 - Colors are placeholders.

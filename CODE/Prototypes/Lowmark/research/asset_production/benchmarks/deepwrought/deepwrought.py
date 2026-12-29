@@ -141,7 +141,7 @@ def shoulders(it, b, f):
     zt = lambda zz: next((i / 200 for i in range(60, 200) if G.z(i / 200) < zz), 1.); hs, ha = zt(Z(b, 1.196, 1.214)), zt(Z(b, 1.155, 1.176)); nt = .046 * f / Lh
     hc = zt(h.z + .066 * f); hk = mix(.20, hc, .52); h1, h2 = mix(hc, hs, .22), mix(hc, hs, .66)
     stone(it, G, [-86, -58, -24, 24, 58, 86], [.0, .20, hk, hk + .022, hc, h1, h2, hs], lambda i, j: j != 5 or i != 2, lambda x, y: .0270 if y < hk + .01 else .0165, LA, 'lintel', th=.030, w=.0150, r=.002, bulge=.004)
-    stone(it, G, [-25.5, 0, 25.5], [h1 - .006, h2 + .006], AL, .0205, LA, 'core', ramp=CORE, th=.030, w=.0060, e=.002, r=.002, bulge=0.)
+    stone(it, G, [-25.5, 0, 25.5], [h1 - .006, h2 + .006], AL, .0400, LA, 'core', ramp=CORE, th=.050, w=.0080, e=.002, r=.002, bulge=0.)
     plate(it, G, -116, 116, .0, .62, cols=SP(11), rows=(.25, .5, .75), off=-.018, rim='', edges='', bind=LA, role='wrap', ramp=MAIL, name='pad', smooth=60)
 
 def hands(b):
@@ -170,7 +170,7 @@ def legs(b):
     fw = lambda v: soft((-v.y - .01) / .07); mid = lambda k_: lambda v: (lambda w, x: {'LeftUpLeg': w * x, 'RightUpLeg': w * (1 - x), 'Hips': 1 - w} if w > 0 else HP)(mix(k_, 1., fw(v)) * soft((bb - mix(.02, -.01, fw(v)) - v.z) / mix(.22, .14, fw(v))), clamp(.5 + v.x / mix(.16, .12, fw(v)))); B = mid(.86)
     plate(it, H, 0, 180, belt, bb, cols=(.12, .26, .38, .5, .62, .74, .88), rows=(.5,), off=.007, bevel='tb', edges='tb', lip=.014, th=.007, bind=BT, center=True, role='wrap', ramp=HIDE, name='belt', **PL)
     # cloth panels under the blocks
-    k = dict(role='wrap', ramp=CLOTH, bevel='b', edges='b', lip=.012, both=False, **{**PL, 'smooth': 60}); plate(it, H, -46, 46, bb - .01, z(.672), cols=SP(9), rows=(.18, .36, .54, .72, .88), off=lambda s, t: -.012 + .004 * math.cos(s * math.tau * 3) * soft((t - .1) / .5), bind=B, name='cloth', **k)
+    k = dict(role='wrap', ramp=CLOTH, bevel='b', edges='b', lip=.012, both=False, **{**PL, 'smooth': 60}); plate(it, H, -46, 46, bb - .01, z(.672), cols=SP(9), rows=(.18, .36, .54, .72, .88), off=lambda s, t: -.006 + .004 * math.cos(s * math.tau * 3) * soft((t - .1) / .5), bind=B, name='cloth', **k)
     k['both'] = True; plate(it, H, 42, 160, bb - .01, z(.650), cols=SP(9), rows=(.25, .5, .75), off=-.026, bind=B, name='cloth', **k)
     S = lambda a, h, o=0.: H(a, h, o); Y = [bb + .036, z(.900), z(.805), z(.742)]
     # two overlapping stones on each hip over a dark one; the front stone has one large worn step
@@ -178,18 +178,18 @@ def legs(b):
     # two levels all round: a short upper course laps the lower one, and each ends in one deep worn step
     Y1 = [z(.945), z(.840), z(.742)]; T1 = [bb + .036, z(.925), z(.868)]
     stone(it, S, [60, 92, 124], Y1, AL, .0080, B, 'side_stone', th=.018, w=.0110, bulge=.004, div=2)
-    stone(it, S, [12, 36, 76], Y1, lambda i, j: j < 1 or i > 0, .0190, B, 'hip_stone', th=.020, w=.0130, bulge=.004, div=2)
-    stone(it, S, [56, 78, 100, 126], T1, lambda i, j: j < 1 or i == 1, .0290, B, 'side_cap', th=.022, w=.0130, bulge=.003)
-    stone(it, S, [11, 34, 70], T1, lambda i, j: j < 1 or i > 0, .0400, B, 'hip_cap', th=.024, w=.0150, bulge=.003)
+    stone(it, S, [12, 42, 76], Y1, lambda i, j: j < 1 or i > 0, .0190, B, 'hip_stone', th=.020, w=.0130, bulge=.004, div=2)
+    stone(it, S, [62, 94, 126], T1, AL, .0290, B, 'side_cap', th=.022, w=.0130, bulge=.003)
+    stone(it, S, [11, 42, 76], T1, lambda i, j: j < 1 or i > 0, .0400, B, 'hip_cap', th=.024, w=.0150, bulge=.003)
     stone(it, S, [-26, -13, 0, 13, 26], [bb - .002, z(.852), z(.745), z(.655)], lambda i, j: j == 1 or i in (1, 2), .0060, mid(1.), 'center_stone', both=False, ramp=CORE, th=.016, w=.0095, bulge=.002)
     # behind, two tall stones and the dark tongue that locks them, with one large notch in the lower edge
     stone(it, S, [121.5, 146, 162, 173.5], [z(.945), z(.840), z(.762), z(.702)], lambda i, j: j < 2 or i < 2, .0120, B, 'rear_stone', th=.020, w=.0120, bulge=.004, div=2)
-    stone(it, S, [122, 148, 173], [bb + .036, z(.925), z(.868)], lambda i, j: j < 1 or i > 0, .0320, B, 'rear_cap', th=.022, w=.0140, bulge=.003)
+    stone(it, S, [122, 148, 173], [bb + .036, z(.925), z(.868)], AL, .0320, B, 'rear_cap', th=.022, w=.0140, bulge=.003)
     stone(it, S, [169, 191], [bb + .034, z(.880), z(.738)], AL, .0110, B, 'core', both=False, ramp=CORE, th=.018, w=.005, e=.002, r=.006, bulge=0.)
     knees(it, b, f)
     for p in it.parts:
         if p['name'] == 'trousers': p.setdefault('over', {}).update({i: HP for i, v in enumerate(p['v']) if v.y > .045 and v.z > Z(b, .86, .885)})
-    it.clear(A.covers(b, 'legs'), only=('trousers',)); under(it, 'trousers', H, Z(b, .60, .62), Z(b, .80, .82), lambda a, z: False, share=.88, wide=1.5); under(it, 'trousers', H, Z(b, .80, .82), 1.2, lambda a, z: False, share=.80, wide=1.5); under(it, 'trousers', H, bb - .004, 1.2, lambda a, z: False, share=.74, wide=1.5, bind=HP); under(it, 'trousers', H, Z(b, .89, .93), bb - .004, lambda a, z: False, share=.72, wide=1.5, bind=HP); seat(it, H, Z(b, .770, .795), bb - .004, B, share=.64); it.shin.tuck(it, 'trousers', .030, .60, .010); it.kneecap.tuck(it, 'trousers', -.09, .10, .012); return it
+    it.clear(A.covers(b, 'legs'), only=('trousers',)); under(it, 'trousers', H, Z(b, .60, .62), Z(b, .80, .82), lambda a, z: False, share=.88, wide=1.5); under(it, 'trousers', H, Z(b, .775, .803), Z(b, .985, 1.02), lambda a, z: min(abs(a), 360 - abs(a)) > 118, share=.80, wide=1.5); under(it, 'trousers', H, Z(b, .80, .82), 1.2, lambda a, z: False, share=.80, wide=1.5); under(it, 'trousers', H, bb - .004, 1.2, lambda a, z: False, share=.74, wide=1.5, bind=HP); under(it, 'trousers', H, Z(b, .89, .93), bb - .004, lambda a, z: False, share=.72, wide=1.5, bind=HP); seat(it, H, Z(b, .770, .795), bb - .004, B, share=.64); it.shin.tuck(it, 'trousers', .030, .60, .010); it.kneecap.tuck(it, 'trousers', -.09, .10, .012); return it
 
 def knees(it, b, f):
     J, hip, ank = b.J['LeftLeg'], b.J['LeftUpLeg'], b.J['LeftFoot']; up = (J - hip).normalized(); dn = (ank - J).normalized(); FR, O = (0, -1, 0), (1, 0, 0); hz = lambda z: J.z - z; L = (ank - J).length
