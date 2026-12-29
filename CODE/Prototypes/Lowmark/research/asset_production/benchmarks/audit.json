@@ -2314,25 +2314,25 @@
   "name": "Deepwrought Block Boots",
   "category": "feet",
   "family": "steel",
-  "tris": 2352,
+  "tris": 1684,
   "budget": 9000,
-  "gpu_verts": 2787,
+  "gpu_verts": 2028,
   "zones": 2,
   "draw_calls": 1,
   "open_edges": 0,
   "sliver_tris": 3,
   "size": [
-   0.57,
+   0.573,
    0.32,
    0.178
   ],
   "min": [
-   -0.285,
+   -0.287,
    -0.174,
    -0.002
   ],
   "max": [
-   0.285,
+   0.287,
    0.146,
    0.176
   ],
@@ -2340,32 +2340,32 @@
   "set": "deepwrought_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 183272
+  "glb_bytes": 136752
  },
  "deepwrought_feet_male": {
   "id": "deepwrought_feet_male",
   "name": "Deepwrought Block Boots",
   "category": "feet",
   "family": "steel",
-  "tris": 2352,
+  "tris": 1684,
   "budget": 9000,
-  "gpu_verts": 2792,
+  "gpu_verts": 2035,
   "zones": 2,
   "draw_calls": 1,
   "open_edges": 0,
-  "sliver_tris": 0,
+  "sliver_tris": 1,
   "size": [
-   0.585,
-   0.328,
+   0.588,
+   0.329,
    0.18
   ],
   "min": [
-   -0.293,
+   -0.294,
    -0.194,
    -0.002
   ],
   "max": [
-   0.293,
+   0.294,
    0.135,
    0.178
   ],
@@ -2373,57 +2373,57 @@
   "set": "deepwrought_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 183788
+  "glb_bytes": 137380
  },
  "deepwrought_hands_female": {
   "id": "deepwrought_hands_female",
   "name": "Deepwrought Block Gauntlets",
   "category": "hands",
   "family": "steel",
-  "tris": 3282,
+  "tris": 2450,
   "budget": 9000,
-  "gpu_verts": 4156,
+  "gpu_verts": 3441,
   "zones": 2,
   "draw_calls": 1,
   "open_edges": 0,
   "sliver_tris": 0,
   "size": [
-   0.8,
+   0.801,
    0.222,
-   0.399
+   0.4
   ],
   "min": [
-   -0.4,
+   -0.401,
    -0.1,
    0.745
   ],
   "max": [
-   0.4,
-   0.122,
-   1.143
+   0.401,
+   0.123,
+   1.145
   ],
   "anchors": {},
   "set": "deepwrought_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 265632
+  "glb_bytes": 220652
  },
  "deepwrought_hands_male": {
   "id": "deepwrought_hands_male",
   "name": "Deepwrought Block Gauntlets",
   "category": "hands",
   "family": "steel",
-  "tris": 3540,
+  "tris": 2452,
   "budget": 9000,
-  "gpu_verts": 4420,
+  "gpu_verts": 3411,
   "zones": 2,
   "draw_calls": 1,
   "open_edges": 0,
   "sliver_tris": 0,
   "size": [
    0.907,
-   0.226,
-   0.429
+   0.228,
+   0.43
   ],
   "min": [
    -0.453,
@@ -2432,105 +2432,105 @@
   ],
   "max": [
    0.453,
-   0.13,
-   1.16
+   0.132,
+   1.161
   ],
   "anchors": {},
   "set": "deepwrought_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 282144
+  "glb_bytes": 219168
  },
  "deepwrought_head_female": {
   "id": "deepwrought_head_female",
   "name": "Deepwrought Keyed Helm",
   "category": "head",
   "family": "steel",
-  "tris": 3164,
+  "tris": 2328,
   "budget": 9000,
-  "gpu_verts": 3158,
+  "gpu_verts": 2787,
   "zones": 3,
   "draw_calls": 1,
   "open_edges": 0,
   "sliver_tris": 0,
   "size": [
-   0.238,
-   0.279,
-   0.292
+   0.237,
+   0.295,
+   0.307
   ],
   "min": [
-   -0.119,
-   -0.158,
+   -0.118,
+   -0.163,
    1.396
   ],
   "max": [
-   0.119,
-   0.121,
-   1.688
+   0.118,
+   0.132,
+   1.702
   ],
   "anchors": {},
   "set": "deepwrought_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 134620
+  "glb_bytes": 115992
  },
  "deepwrought_head_male": {
   "id": "deepwrought_head_male",
   "name": "Deepwrought Keyed Helm",
   "category": "head",
   "family": "steel",
-  "tris": 3164,
+  "tris": 2328,
   "budget": 9000,
-  "gpu_verts": 3173,
+  "gpu_verts": 2791,
   "zones": 3,
   "draw_calls": 1,
   "open_edges": 0,
   "sliver_tris": 0,
   "size": [
-   0.214,
-   0.274,
-   0.286
+   0.213,
+   0.289,
+   0.3
   ],
   "min": [
-   -0.107,
-   -0.139,
+   -0.106,
+   -0.143,
    1.446
   ],
   "max": [
-   0.107,
-   0.135,
-   1.732
+   0.106,
+   0.146,
+   1.746
   ],
   "anchors": {},
   "set": "deepwrought_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 135012
+  "glb_bytes": 116132
  },
  "deepwrought_legs_female": {
   "id": "deepwrought_legs_female",
   "name": "Deepwrought Coursed Leg Armor",
   "category": "legs",
   "family": "steel",
-  "tris": 7514,
+  "tris": 6234,
   "budget": 9000,
-  "gpu_verts": 8197,
+  "gpu_verts": 7503,
   "zones": 2,
   "draw_calls": 1,
   "open_edges": 0,
   "sliver_tris": 0,
   "size": [
-   0.466,
+   0.473,
    0.376,
-   0.982
+   0.983
   ],
   "min": [
-   -0.233,
+   -0.236,
    -0.171,
-   0.136
+   0.135
   ],
   "max": [
-   0.233,
+   0.236,
    0.205,
    1.118
   ],
@@ -2538,32 +2538,32 @@
   "set": "deepwrought_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 517712
+  "glb_bytes": 470940
  },
  "deepwrought_legs_male": {
   "id": "deepwrought_legs_male",
   "name": "Deepwrought Coursed Leg Armor",
   "category": "legs",
   "family": "steel",
-  "tris": 7330,
+  "tris": 6082,
   "budget": 9000,
-  "gpu_verts": 8040,
+  "gpu_verts": 7332,
   "zones": 2,
   "draw_calls": 1,
   "open_edges": 0,
   "sliver_tris": 0,
   "size": [
-   0.474,
+   0.48,
    0.399,
    0.939
   ],
   "min": [
-   -0.237,
+   -0.24,
    -0.184,
    0.137
   ],
   "max": [
-   0.237,
+   0.24,
    0.215,
    1.076
   ],
@@ -2571,16 +2571,16 @@
   "set": "deepwrought_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 508276
+  "glb_bytes": 460636
  },
  "deepwrought_torso_female": {
   "id": "deepwrought_torso_female",
   "name": "Deepwrought Keyed Plate",
   "category": "torso",
   "family": "steel",
-  "tris": 7304,
+  "tris": 5940,
   "budget": 9000,
-  "gpu_verts": 8878,
+  "gpu_verts": 7884,
   "zones": 2,
   "draw_calls": 1,
   "open_edges": 0,
@@ -2604,40 +2604,40 @@
   "set": "deepwrought_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 554980
+  "glb_bytes": 490400
  },
  "deepwrought_torso_male": {
   "id": "deepwrought_torso_male",
   "name": "Deepwrought Keyed Plate",
   "category": "torso",
   "family": "steel",
-  "tris": 7178,
+  "tris": 5962,
   "budget": 9000,
-  "gpu_verts": 8705,
+  "gpu_verts": 7848,
   "zones": 2,
   "draw_calls": 1,
   "open_edges": 0,
   "sliver_tris": 0,
   "size": [
    0.849,
-   0.372,
+   0.37,
    0.614
   ],
   "min": [
    -0.424,
-   -0.179,
+   -0.178,
    0.913
   ],
   "max": [
    0.424,
-   0.194,
+   0.192,
    1.527
   ],
   "anchors": {},
   "set": "deepwrought_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 544996
+  "glb_bytes": 488812
  },
  "echohewn_feet_female": {
   "id": "echohewn_feet_female",
