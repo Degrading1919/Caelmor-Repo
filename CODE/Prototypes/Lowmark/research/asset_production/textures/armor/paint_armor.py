@@ -39,14 +39,14 @@ def loose(P, C, E):
 
 class Piece:
     def __init__(s, W, name):
-        z = np.load(f'{W}/{name}.npz'); s.name = name; s.set, s.slot, s.body = name.split('_'); s.parts = json.loads(str(z['parts'])); s.mask = z['mask']; s.P, s.N, s.K = z['P'], z['N'], z['K']; s.C = z['C'].astype(int); s.ao, s.al = z['ao_s'].clip(0, 1), z['ao_l'].clip(0, 1); s.E = E = tidy(z['edges'], 14); s.free = loose(s.P, s.C, E); s.n = len(s.P); s.d, _, _, s.along = edge_distance(s.P, s.C, E[E[:, 6] > 14]); s.dc = edge_distance(s.P, s.C, E[E[:, 6] < -9], False)[0]
+        z = np.load(f'{W}/{name}.npz'); s.name = name; s.set, s.slot, s.body = name.split('_'); s.parts = json.loads(str(z['parts'])); s.mask = z['mask']; s.P, s.N, s.K = z['P'], z['N'], z['K']; s.C = z['C'].astype(int); w = getattr(importlib.import_module(s.set), 'WOMAN', {}).get(s.slot) if s.body == 'female' else None; edges = z['edges'].copy(); s.C = np.vectorize(w)(s.C) if w else s.C; edges[:, 7] = np.vectorize(w)(edges[:, 7].astype(int)) if w and len(edges) else edges[:, 7]; s.ao, s.al = z['ao_s'].clip(0, 1), z['ao_l'].clip(0, 1); s.E = E = tidy(edges, 14); s.free = loose(s.P, s.C, E); s.n = len(s.P); s.d, _, _, s.along = edge_distance(s.P, s.C, E[E[:, 6] > 14]); s.dc = edge_distance(s.P, s.C, E[E[:, 6] < -9], False)[0]
         s.navy = s.K[:, 2] / s.K[:, 0].clip(1e-4) > 1.72
 class Line:
     """A limb's centre line: straight, fitted through one or more closed parts."""
     def __init__(s, P, axis=None):
         m = P.mean(0); a = axis if axis is not None else np.linalg.eigh(np.cov((P - m).T))[1][:, 2]; a = a / np.linalg.norm(a); s.a = a if a[2] < 0 else -a; s.m = m
 def limb(P):      # centre by height, so a bulge at the back does not tilt it
-    z = P[:, 2]; b = np.linspace(z.min(), z.max(), 9); c = [(P[(z >= lo) & (z <= hi)].min(0) + P[(z >= lo) & (z <= hi)].max(0)) / 2 for lo, hi in zip(b, b[1:])]; c = np.array(c); d = np.polyfit(c[:, 2], c[:, :2], 1); l = Line(P, np.array([-d[0, 0], -d[0, 1], -1.])); l.m = np.array([*(d[0] * z.mean() + d[1]), z.mean()]); return l
+    z = P[:, 2]; b = np.linspace(z.min(), z.max(), 9); c = [(P[(z >= lo) & (z <= hi)].min(0) + P[(z >= lo) & (z <= hi)].max(0)) / 2 for lo, hi in zip(b, b[1:]) if ((z >= lo) & (z <= hi)).any()]; c = np.array(c); d = np.polyfit(c[:, 2], c[:, :2], 1); l = Line(P, np.array([-d[0, 0], -d[0, 1], -1.])); l.m = np.array([*(d[0] * z.mean() + d[1]), z.mean()]); return l
 class Plate:
     """One plate's own space. u across and v down in metres, b -1..1 across, t 0..1 down, d to a hard edge, dc to an inner step, dr to the centre ridge, reach 0..1 toward the plate's far point."""
     def __init__(p, s, ids, line, face=None, name='plate', mid=False):

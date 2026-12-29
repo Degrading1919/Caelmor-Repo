@@ -205,3 +205,14 @@ Picture: `../review/steel_armhole.jpg`, man in the top three rows, woman below: 
 ### Closed crowns on Steel and Stillwater Serpent (f3b275c)
 
 Picture: `../review/crowns_closed.jpg`, from above with a magenta ball inside the helmet: man before, man after, woman before, woman after. The hole at the top of the crown is closed on both bodies. The new shapes only moved points, so `move_shape.py` put the new positions and normals into the painted heads; texture layout and paint are unchanged, and the script stops if a change is more than that. On Serpent the pale seam now ends in a point at the crown. `verify.py` BAD 0 of 6 head pieces. The movement and flicker tests were not repeated. A ring about .6 mm wide remains at the very tip in the shape itself: 2 to 5 pixels when 20 cm fills 400 pixels.
+
+## Eight more armor families, painted December 29
+
+Iron, Cinderbrand, Mirewrought, Boarhide, Ash hound, Ember-hardened hide, Memorywarden and Cinderweave, all pieces, both bodies, on the shapes the modeling work declared final. Pictures: [Iron to Boarhide](../review/armor_eight_a.jpg), [Ash hound to Cinderweave](../review/armor_eight_b.jpg) (man three times, woman twice). Awaiting independent review; nothing is in the live game.
+
+- **How they are made:** `kit.py` finds each plate's own space and pairs left with right, `softs.py` holds the brushwork for hide, fleece, fur, cloth and horn. Colors, surfaces, wear and every placed mark are in each set's own art file, so the sets share tools and not a look. Files for Copper, Stillsilver, Ashsteel and Goat leather exist as trials and are not final.
+- **Hidden parts seen in motion:** `LATER` in `prep_armor.py` gives mail and the panels behind the armholes more texture room. The insides of both robes keep the middle tone of the outside.
+- **Two women's torsos number their parts differently** from the men's; `WOMAN` in those art files translates.
+- **Checked:** `verify.py` (all 80 pieces keep position, normals and weights), and casting, chopping and running from several sides on both bodies.
+- **Flaws in the shapes, small, painted over or left:** Boarhide's shirt comes through the cape behind in casting (now in the cape's color); a sliver of trouser through Ember-hardened hide's lowest hip plate at 2.4 s of casting on the man; Cinderweave's shirt and seat come through the chest and the pleats in thin slivers (same tone, no edge).
+- **To confirm by the Creative Director:** the three short cuts on Memorywarden's shoulders, hood band and one panel in front and behind.
