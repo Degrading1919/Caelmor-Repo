@@ -162,3 +162,36 @@ Seen on both bodies in one stance or working pose per weapon at 7.5 m and 3.3 m,
 For the paint: in gray at 3.3 m the hollows of sword and greatsword hardly show; they need clear light and dark along the ridge.
 
 **Deepwrought mace (c3624a07):** the ribs close up now and it no longer looks like a lantern.
+
+## Stillsilver, the four corrections (a1fee603): pass
+
+The shield's folds sweep from curl to curl and read at 7.5 m, the mace is a twisted head and no striped ball, the warhammer's folds grow out of the face, and the greatsword's guard flows into the blade. All thirteen Stillsilver shapes may be painted.
+
+## Hollowglass, thirteen gray shapes (07e55b7c)
+
+![Hollowglass weapons in hand: gray on the woman at 3.3 m; then swings on the man; bottom row, the corrected Stillsilver pieces](weapons_hollowglass_gray.jpg)
+
+Seen on both bodies in one stance or working pose per weapon at 7.5 m and 3.3 m, five of them also at one moment of a swing. Film and paint not seen.
+
+**Eleven may be painted.** Iron on one side and glass carrying the edge on the other is a construction of its own, uneven like the armor, and it reads at 7.5 m in every piece. Battleaxe, polearm and crossbow are the strongest.
+
+**Two need one change first:**
+1. **Greatsword.** In gray it is one flat sheet with a straight board as guard. Let the glass stand proud of the iron in two or three large facets, and give the guard a ridge and arms that thin toward the ends, as on the sheet.
+2. **Shield.** The glass is one nearly smooth sheet. Break it into a few large facets with chipped steps along one side, as drawn.
+
+**The mace** reads well in the swing. In the ready stance its dark red sits before the armor's glass. That is for the paint: a paler iron edge on the flanges, and brighter glass between them.
+
+## Ashsteel, thirteen gray shapes (405a8773)
+
+![Ashsteel weapons in hand: gray on the woman at 3.3 m; swings on the man; bottom row, greatsword from two sides and both shields close](weapons_ashsteel_gray.jpg)
+
+Seen as above. Long stepped facets and one ember seam: again a construction of its own, and the seam ties it to the armor.
+
+**Ten may be painted.**
+
+**Three need one change first:**
+1. **Mace.** It narrows at both ends like a lemon. On the sheet broad wedges flare outward to the top round a pointed crown: fewer, thicker wedges, widest near the top.
+2. **Shield.** The arrow-shaped step across the middle is only a change of tone. On the sheet it is an upper plate lying over a lower one. Give it a real edge.
+3. **Battleaxe.** The rear is a faceted ball on a stalk, like the first Dawnmetal one. Set it close to the head as a short block.
+
+For the paint: in the ready stance half the greatsword's blade has the same tone as the ground and vanishes at 7.5 m, and so does the polearm's. The wide facet needs a lighter value and a pale edge. Collin has also asked for the ember accents to show more in shade.
