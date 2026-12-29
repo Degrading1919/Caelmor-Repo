@@ -302,3 +302,14 @@ For Collin: the diamond marks of the concept sheet are left out, because painted
 
 **Pass, ready for Collin.** With one pale edge and uneven folds the band reads as folded cloth, not as sport stripes. The edge on the raised shoulder stays whole in casting (2.4, 2.8 and 3 s). The fold behind lies flatter; it still hints at a pod, which is polish.
 For the paint: the back and the shirt under the band are close to black in casting, so keep the shirt a clear step lighter than the shadow. The diamond marks of the sheet still wait for Collin.
+
+## Firstlight, second gray draft (0993f76a)
+
+Judged only from the modeling thread's picture, which holds the concept sheet and is not in the repository. Not fitted, not seen in movement or at the game cameras by me.
+
+**Ready to show Collin.** The set now has a sculpted mantle with a deep point in front and behind, and one line of light from the crown to the hem that belongs to the construction. The back has its own focal point. The opening no longer competes with the line.
+Before or during fitting:
+1. The two ends of the line at the collar stand free beside the neck like thin prongs, seen from three-quarter and from the game angle. Lay them on the hood's edge or end them in the collar.
+2. The gathers on the sleeves look like lumps of clay. Make a few long folds that run into the cuff, as in the skirt.
+3. The lower layer of the mantle has a wavy, uncertain edge beside the crisp upper one. Give it one clean curve.
+For Collin to weigh: in outline it is still a plain long cone below the mantle. That is restrained, as asked, but the mantle and the line must carry the rank alone.
