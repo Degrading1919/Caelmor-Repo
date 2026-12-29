@@ -70,6 +70,23 @@ export function mend(h, name, t0, t1) {
  return {copy: {from: name, times, bones}, miss: Math.round(miss * 1000)};
 }
 
+// Move a two-handed hold as one piece: both hands and the haft shift by `by` metres [left, up, forward] and turn `roll` degrees round the haft
+// and `tip` degrees round the body's left-right axis, all seen from the shoulders; the arms follow. Returns the reach still missing (mm) and the bend of each wrist (degrees).
+const ARM = s => ['upperarm_', 'forearm_', 'hand_'].map(b => b + s), wQ = (h, b) => h.userData.body.bones[b].getWorldQuaternion(Q()), wP = (h, b) => h.userData.body.bones[b].getWorldPosition(V());
+function aim(h, b, q) {const o = h.userData.body.bones[b]; o.quaternion.copy(o.parent.getWorldQuaternion(Q()).invert().multiply(q)); o.updateMatrixWorld(true)}
+function armTo(h, s, goal, hq) {
+ const [u, f, w] = ARM(s), S = wP(h, u), E = wP(h, f), W = wP(h, w), l1 = E.distanceTo(S), l2 = W.distanceTo(E), to = goal.clone().sub(S), far = to.length(), d = Math.min(far, (l1 + l2) * .998), n = to.normalize(), pole = E.clone().sub(S); pole.addScaledVector(n, -pole.dot(n)).normalize(); const c = (l1 * l1 - l2 * l2 + d * d) / (2 * d), E2 = S.clone().addScaledVector(n, c).addScaledVector(pole, Math.sqrt(Math.max(0, l1 * l1 - c * c)));
+ aim(h, u, Q().setFromUnitVectors(E.clone().sub(S).normalize(), E2.sub(S).normalize()).multiply(wQ(h, u))); const E3 = wP(h, f); aim(h, f, Q().setFromUnitVectors(wP(h, w).sub(E3).normalize(), S.clone().addScaledVector(n, d).sub(E3).normalize()).multiply(wQ(h, f))); aim(h, w, hq); return Math.max(0, far - d);
+}
+export function regrip(h, {by = [0, 0, 0], roll = 0, tip = 0}, k = 1) {
+ const o = h.items[0], left = wP(h, 'upperarm_L').sub(wP(h, 'upperarm_R')).setY(0).normalize(), up = V().set(0, 1, 0), fwd = left.clone().cross(up), sock = wP(h, 'socket_hand_R'), haft = o.localToWorld(V().set(0, 1, 0)).sub(o.localToWorld(V())).normalize(), T1 = Q().setFromAxisAngle(left, tip * k * Math.PI / 180).multiply(Q().setFromAxisAngle(haft, roll * k * Math.PI / 180)), mv = left.clone().multiplyScalar(by[0] * k).addScaledVector(up, by[1] * k).addScaledVector(fwd, by[2] * k);
+ const want = ['R', 'L'].map(s => [s, wP(h, 'hand_' + s).sub(sock).applyQuaternion(T1).add(sock).add(mv), T1.clone().multiply(wQ(h, 'hand_' + s))]); let miss = 0; for (const [s, p, q] of want) miss = Math.max(miss, armTo(h, s, p, q)); h.updateMatrixWorld(true);
+ return {miss: Math.round(miss * 1000), wrist: ['R', 'L'].map(s => wristBend(h, s))};
+}
+export const wristBend = (h, s) => {const r = (h.restWrist ??= {})[s] ??= (() => {const B = h.userData.body, a = B.bind['hand_' + s]; return a.clone()})(); return Math.round(2 * Math.acos(Math.min(1, Math.abs(h.userData.body.bones['hand_' + s].quaternion.dot(r)))) * 57.3)};
+// The whole clip with that hold; `weight(t)` 0 to 1 says how much of it applies.
+export function regripClip(h, name, how, weight = () => 1) {const B = h.userData.body.bones, D = length(h, name), N = Math.max(1, Math.round(D * 60)), all = ['shoulder_R', ...ARM('R'), 'shoulder_L', ...ARM('L')], times = [], bones = Object.fromEntries(all.map(b => [B[b].name, []])); let miss = 0; for (let i = 0; i <= N; i++) {const t = D * i / N, k = weight(t); setPose(h, name, t); times.push(+t.toFixed(5)); if (k > 0) miss = Math.max(miss, regrip(h, how, k).miss); for (const b of all) bones[B[b].name].push(...B[b].quaternion.toArray().map(x => +x.toFixed(6)))} return {copy: {from: name, grip: how, times, bones}, miss}}
+
 // ---- Posed positions -------------------------------------------------------------------------------------------------------
 export function posed(o, extra = 0) { // extra: distance along the rest normal, for outward directions
  const g = o.geometry, n = g.attributes.position.count, key = 'lab' + extra; let c = g.userData[key];

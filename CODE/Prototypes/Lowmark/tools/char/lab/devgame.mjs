@@ -18,7 +18,10 @@ export function body(s) {
  s = swap(s, "{a: 'female', b: 'male'};", "{a: '../../.work/char/lab2/reff5k2', b: '../../.work/char/lab2/ref5k'};");
  s = swap(s, ' entry.gltf = g; entry.meta = meta; entry.clips = clips;', '\x20'.repeat(0) + '  await castFix(name, clips);\n  entry.gltf = g; entry.meta = meta; entry.clips = clips;');
  s = swap(s, 'let manifest = null;', `const castFix = async (name, clips) => {
- const c = (await (await fetch('/${COPIES}')).json())[name.split('/').pop()]?.cast_clear; if (!c || !clips.cast) throw new Error('the corrected cast is missing for ' + name + ': rebuild it with lab_suite.mjs armfix');
+ const every = (await (await fetch('/${COPIES}')).json())[name.split('/').pop()], all = every ?? {}, c = all.cast_clear;
+ // The mended greatsword swing and the greatsword hold that clears the breastplate (lab_suite.mjs mend, grip).
+ for (const [n, g] of Object.entries(all)) if (g.bones && g.from === n && clips[n]) clips[n] = new T.AnimationClip(n, clips[n].duration, clips[n].tracks.map(k => {const v = g.bones[k.name.replace(/\\.quaternion$/, '')]; return v && k.name.endsWith('.quaternion') ? new T.QuaternionKeyframeTrack(k.name, g.times, v) : k}));
+ if (!c || !clips.cast) throw new Error('the corrected cast is missing for ' + name + ': rebuild it with lab_suite.mjs armfix');
  clips.cast_old = clips.cast.clone(); clips.cast_old.name = 'cast_old'; clips.cast = new T.AnimationClip('cast', clips.cast.duration, clips.cast.tracks.map(k => k.name === c.bone + '.quaternion' ? new T.QuaternionKeyframeTrack(k.name, c.times, c.values) : k));
 };
 let manifest = null;`);

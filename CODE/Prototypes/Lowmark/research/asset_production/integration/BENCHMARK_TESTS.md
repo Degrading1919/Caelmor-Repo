@@ -3,6 +3,25 @@
 Experimental, 26 December 2026. Covers section 8 of `benchmarks/BRIEF.md`, the speed half of section 5 and the
 matched views of section 9. Nothing here touches the live game. Fitting limits are in `BENCHMARK_LIMITS.md`.
 
+## Greatsword hold turned; Deepwrought, Tarnish Serpent, Flaremoth and Skirl (December 29)
+
+**Greatsword hold (`lab_suite.mjs grip`, search with `regrip`).** Stance and swing hold the sword 7 cm further forward and 3 cm higher, turned 20 degrees round the haft; the carry sits 6 cm toward the right hand, 4 cm higher and 3 cm forward with the same turn. The swing returns to its old path by .58 s, before the strike at .66 s, and takes the new hold again from 1.08 s; length and strike moment are unchanged. Measured every 0.06 s on both bodies with the matching armor, the green tunic and the bare body, sample weapons at a19da8bd:
+
+- Both sample guards clear the breastplate in stance, walk, run and swing (before: up to 51 cutting edges). Left: Deepwrought's guard touches the upper right sleeve at about .48 s of the swing, 2 to 3 of 25 samples. On the woman without clothes the Deepwrought sword touches the body in the run (7 points).
+- Left palm at most 8 mm off the grip (Dawnmetal), 20 mm in the woman's carry. No wrist jumps found by `jumps`.
+- The copies are in `.work/char/suite/clip_copies.json` and the development build loads them (`devgame.mjs`). Filmed there at 60 frames a second with the painted samples, default camera and closest zoom (`devshots.mjs film`); checked in 8 stills per sword and body.
+
+**Armor at a7c2bc2d, unpainted, 45 movements, stills at the closest player zoom in the development build:**
+
+| Set | Result | Crossings man / woman |
+|---|---|---|
+| Deepwrought | **Passes.** The rear hip plate is clean in the run | 280 / 273 |
+| Tarnish Serpent | **Passes** | 272 / 237 |
+| Flaremoth | **Passes.** In the lab's close views a small dark triangle shows in the rear skirt of the running man; not visible at the closest zoom | 135 / 95 |
+| Skirl | **Passes.** The front cloth has a ragged edge against the thigh in the woman's run, only in the lab's close views | 192 / 171 |
+
+Not tested: mixed outfits and the paint of these four sets.
+
 ## Five weapon samples, Dawnmetal again and the rebuilt Deepwrought (December 29)
 
 Weapon shapes a19da8bd, unpainted, with armor at 126ff750 (`lab_suite.mjs held`, every 0.06 s, both bodies; stills at the closest player zoom). Not tested: painted files, equipment swaps, playback, the game's own light.
