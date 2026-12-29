@@ -1,39 +1,58 @@
-# Deepwrought
+# Deepwrought, version 2
 
+29 December 2026, after Sol's review: too blocky, needs better bevels and interlocking construction. Read `../12_LATE_GAME.md` first.
 Sheet: `Plate/10 Deepwrought.png`. Shared rules: `../10_FAMILY_RULES.md`. Ancient band.
-**In a line:** armor put together like masonry, from blocks that key into each other.
+**In a line:** a few great stones, cut by a master, so closely locked that they need no fastening.
 
-## What sets it apart
-1. **Keyed joints.** Plates meet in square notches, like the top of a castle wall. Two plates share one toothed line.
-2. **Level and upright.** Edges run flat or straight down. Its shoulders are level blocks.
-3. **Thick.** Edges are 10 to 12 mm with wide, even chamfers. It should look twice as heavy as Steel.
-4. **Square within a square:** chest, knees and wrists.
+Version 1 reads as cubes with stair-stepped edges. The small steps look like pixels, and the raised strips look like circuits.
+
+## Keep
+Level lines, great thickness, no rivets, the square key, purple-gray metal, dark plum cloth.
+
+## What makes it special now
+1. **Capstone helmet and lintel shoulders.** One wedge stone locks the crown. One long worn slab lies across each shoulder.
+2. **Joints that work.** A dark inner block passes through lighter outer ones. You see the tongue, the slot and the shadow between.
+3. **Three kinds of edge** in place of one (below).
+4. **One sleeping ember** behind the brass key at the chest.
+
+## Edges
+| Edge | Shape |
+|---|---|
+| Main outer edges | Broad 45 degree face, 14 to 18 mm, **with a second narrow bevel of 4 mm on each side** so light rolls over it |
+| Corners | Worn round, 10 to 15 mm. No sharp cube corner anywhere |
+| Joints | Tight, 5 mm wide, 8 to 10 mm deep, dark, with a crisp 2 mm bevel |
+
+Large faces bulge very slightly, 3 to 5 mm across. Nothing is perfectly flat.
 
 ## Build
 | Piece | Shapes |
 |---|---|
-| Helmet | Squared block with softened corners, 1.72 / 1.66. A thick raised bar runs from brow to nape. Level eye slot. T-shaped raised face, no breathing slots. Square key block behind |
-| Collar | Thick upright wall with a square notch at the throat |
-| Chest | Upper and lower blocks locked by one deep toothed joint at mid chest. One square brass key at the center |
-| Back | Toothed joint just below the shoulders, wider teeth than in front |
-| Shoulders | Level block, two faces, lower edge 1.24 / 1.26 cut in one large step. Plain sleeve band beneath, 1.17 / 1.19 |
-| Forearms | Square-sided tapering block with a keyed elbow joint. Square wrist block. Thick hand slab, two square knuckles |
-| Belt | Dark, plain, with one square clasp |
-| Skirt | Two blocks a side with stepped inner edges, 0.89 and 0.74 / 0.92 and 0.77. Outer side slab 0.65. Dark purple cloth panels in front, 0.62 / 0.64 |
-| Skirt, back | A full block wall: upper course keyed into the lower, 0.75 / 0.78, with a square gap at the middle |
-| Knees | Thick block with a raised square, wide chamfers |
-| Shins and feet | Squared shin with a keyed top band. Heavy square boot, blunt block toe |
+| Helmet | A tapered block, slightly wider at the brow than the jaw, 1.74 / 1.68. A dark **capstone wedge** sits in the crown from brow to nape. Two cheek slabs close around a deep T-shaped opening. The brow stone overhangs the eyes by 2 cm |
+| Collar | Two thick curved walls that lock at the throat, rising to the jaw |
+| Chest | A broad shield-shaped upper stone narrows toward the waist. A dark central block locks it to two rib stones. Brass key, 5 cm, at the crossing, a slit with the ember behind it |
+| Back | One large monolith, narrowing downward, held by the same dark block across the shoulder blades. A second key slot without brass |
+| Shoulders | One long slab, falling 10 degrees outward, worn round at the end, lower edge 1.24 / 1.26. A dark tongue comes out beneath and locks the arm stone, 1.15 / 1.17 |
+| Forearms | Two half shells locked along the outside by one dark bar. Square cuff, worn round. Hand slab, two knuckles |
+| Belt | Gray hide, mostly hidden under the rib stones. No buckle |
+| Hips | One large stone each side, front edge upright, lower edge level at 0.74 / 0.77 with **one** big worn step. A dark stone beneath, to 0.63 / 0.65. Plum cloth between |
+| Skirt, back | Two tall stones locked at the middle by one tongue, 0.70 / 0.72 |
+| Knees and shins | Knee block with worn corners, no pattern. Shin in two locked halves, dark bar down the front, top wider than the ankle |
+| Feet | Blunt, heavy, slightly domed toe stone. Separate instep stone |
 
 ## Rulings
-- **Brass.** The sheet has it on the chest, belt and both wrists. The standard says one key block per item. Keep the chest and one per wrist; make the belt clasp purple metal.
-- **Joints must be real.** Model the toothed lines as steps 6 to 8 mm deep. If they are only drawn on, the set has nothing else.
-- **Two or three large teeth per joint**, not a row of small ones. Skirt corners get one step each, not three.
-- **Chest V fold and pointed elbow** on the sheet come from Steel. Make both level.
-- **Straps behind the knees:** hidden dark band. No buckles or rivets anywhere.
-- **Nearest family: Iron.** Iron is thin sheets and rivets; this is thick blocks and none.
+- **Remove:** every staircase edge, raised line on the shoulders, square-in-square on belt, knees and helmet, both wrist keys.
+- **One key** on the whole set. The standard says one brass key block, and it only works if it is alone.
+- **Taper.** Shoulder to waist must narrow clearly. Massive does not mean a box.
+- **Ember:** 1 cm wide, dull orange at rest, about 1% of the surface. The standard allows it; version 1 left it out. Model the slit; paint does the rest.
+- **Two values:** outer stones light, inner blocks dark. Model them as separate parts.
+- No hint of who made it: no script, key-pattern border or figure.
+- **Not Iron:** no straps, bars or thin plate edges. **Not Mirewrought:** no terraces. **Not Ashsteel:** no columns or lean.
 
 ## Watch
-A block has no give. Leave 5 mm more room than Steel at the waist, elbow and seat. The rear wall needs the 12 cm overlap, and its lower course splits at the center gap.
+- Shoulder slab against helmet and chest key while casting. Version 1 already touched the key.
+- Rigid stones at the waist: rib stones end above the bend, the dark block covers the gap.
+- Kneel: hip stones split over the raised thigh, cloth stays closed.
+- Send me the gray chest and one shoulder first. If those joints convince, the rest will follow.
 
 ## Paint, later
-Stone-like, with sparse pale flecks. The ember core in the standard is not on the sheet. I leave it out until Collin asks for it.
+Stone-like, darker and grayer than now, pale worn edges, sparse flecks. The placeholder pink works against the set.

@@ -1,44 +1,53 @@
-# Dawnmetal
+# Dawnmetal, version 2
 
+29 December 2026, after Sol's review: keep the departure from the sheet, refine the execution. Read `../12_LATE_GAME.md` first.
 Sheet: `Plate/11 Dawnmetal.png`. Shared rules: `../10_FAMILY_RULES.md`. Mythic band.
-**In a line:** the least detail and the best curves in the game.
+**In a line:** long golden leaves over ivory, each one drawn in a single stroke.
 
-## The problem to solve
-On the sheet this is close to Steel in gold: same knee, same hip rows, same pointed plates. Without its color it would fail the outline test.
-Its standard asks for one continuous arc, slender ovals and "no third shape". So take the sheet's calm, its proportions and its pale line, and remove what belongs to Steel.
+Version 1 avoided gold Steel but became too plain: "introductory equipment made from expensive material". My brief removed too much.
 
-## What sets it apart
-1. **One line of light** that forks at the collarbones and runs down the whole body.
-2. **Few, long pieces.** One hip plate where other sets have three.
-3. **No visible fastening**, rivet, buckle or rim.
-4. **Slender and close.** The body's own shape shows more than in any other plate set.
+## Keep
+The slender outline, the forked pale line, two long hip leaves, no rivets, buckles or rims, no facets, and the clean face with a Y-shaped opening.
+
+## What makes it special now
+1. **A helmet with a profile.** The crown draws back into a long, smooth point behind the head, like a seed.
+2. **Nested leaves.** Shoulders, hips and tail each have a gold leaf with a second, slimmer one beneath. The inner one shows as an even crescent.
+3. **Plates that flow over joints.** Each long plate passes over the next with a close, even shadow gap of 4 mm.
+4. **Ivory under gold.** Fine ribbed ivory cloth at arms and thighs replaces the black suit.
 
 ## Build
 | Piece | Shapes |
 |---|---|
-| Helmet | One smooth arc from brow to nape, 1.73 / 1.67, no point. Clean Y-shaped opening. Pale line over the crown |
-| Collar | Low, smooth, one soft dip. It flows into the chest with no second tier |
-| Chest | One unbroken form from collar to waist. The line forks at 1.33 / 1.32 toward both shoulders |
-| Back | Same form, same fork, hollowed at the small of the back |
-| Shoulders | One small smooth oval cap to 1.26 / 1.27. The lower plate continues its curve, ending at 1.20 / 1.22 |
-| Forearms | One long shell from elbow to wrist, soft peak at the elbow, pale line along the outside. Smooth hand plate. Knuckles are one curved piece |
-| Waist | A slim ivory band. No buckle |
-| Skirt | One long, leaf-shaped plate on each hip, 0.62 / 0.64, whose front edge falls in a single curve. A shorter oval plate in front, 0.86 / 0.89 |
-| Skirt, back | The hip plates curve in and meet at the spine line. Beneath them, one smooth tail plate, 0.68 / 0.71 |
-| Knees | A long smooth oval with the line through it. No facets |
-| Shins and feet | One long form, calf and shin in one curve, soft fork at the top. Slim plain shoe, one plate |
+| Helmet | One arc from brow to tail. The skull lengthens behind and ends in a rounded tip 9 to 10 cm past the nape, at 1.60 / 1.55. The brow dips to a soft center over long almond eyes and one narrow slit. Slim cheeks curve in to the chin. From the side it must be known at once |
+| Collar | Rises in one curve out of the chest, higher behind, open at the throat. Ivory lining 1 cm above it |
+| Chest | A full upper form that sweeps down into a **long slim tongue** over the belly, tip at 0.93 / 0.96. A second form wraps the ribs from behind and passes under it. The join is one long S on each side |
+| Back | Two long forms meet at the spine, narrow at the waist, and overlap the tail |
+| Waist | No belt. The tongue and rib plates cover it. Ivory shows only at the sides |
+| Shoulders | One long leaf from the collar down the outside of the arm to 1.13 / 1.15, close to the body. Inner leaf shows 1.5 cm below. No stacked flaps |
+| Forearms | One long leaf from past the elbow to the back of the hand, its elbow end a soft tip. Smooth knuckle piece |
+| Hips | Outer leaf to 0.52 / 0.54, inner ivory-gold leaf 4 cm shorter at the front edge. They cross slightly at the front beneath the tongue |
+| Tail | One long tapering plate from the waist to 0.46 / 0.48, hollowed along the middle. This is the signature from behind |
+| Knees and shins | The shin rises **over** the knee in one leaf shape, split unseen at the joint. Calf plate behind |
+| Feet | One long plate from ankle to toe, slim, slightly lifted tip |
+
+## Inlay
+- **Main line,** 5 mm: tail of the helmet, crown, brow, throat fork, tongue, hip tips, shins. Unbroken while standing.
+- **Second line,** 2 mm, ivory: follows one long edge of the chest, helmet and hip leaves, 8 mm inside it. Never closed into a border.
+- Nothing else. No filigree, gem, sun, wing, halo or script.
 
 ## Rulings
-- **Brown belt, straps and buckle** on the sheet: remove. The standard says "no joints, collar or fastenings".
-- **Stacked hip rows, faceted knees, V chest step, rims:** remove, for the reason above.
-- **Edges:** no border at all. The surface thins to a soft 4 mm edge and catches the light by itself.
-- **The line** is a shallow inlaid groove, 5 mm wide, unbroken across joins when standing. Not on hands or shoulders.
-- **Nearest family: Stillsilver.** That one is lopsided and wavy. This is balanced and still.
-
-This departs from the sheet more than any other plate brief. If the first gray version looks empty, bring back a second hip plate before adding any detail.
+- The standard says "no joints" and "one line". The sheet of leaves and the second ivory line are an **armor exception**, following the review. Weapons keep one line.
+- **Not Steel:** no three-row skirt, V chest, center ridge or pointed knee.
+- **Not Stillsilver:** perfectly balanced left and right. No waves or curls.
+- **Not Skirl:** the helmet tail follows the skull. It is not a fin or crest.
+- **Triangles:** spend them on smooth curves. 16,000 to 20,000 is reasonable.
 
 ## Watch
-Large smooth plates show every dent, so shading and weights need the most care here. A long hip plate must follow its thigh from the hip joint down. Keep it clear of the seat in the run.
+- Helmet tail against collar and back when the head lifts, in casting and when hit. Shorten the tail before thinning it.
+- The tongue bends with the belly. Weight it from `Spine1` to the hips; check bow, kneel and crouch.
+- Long tail and hip leaves follow the thigh, their lower third the lower leg. Watch the run from behind.
+- Shoulder leaf against the chest in casting. It follows the upper arm.
+- Send me the gray helmet from the side, and the full front and back, before the fitting work.
 
 ## Paint, later
-Pale gold, one long gradient per form. The sheet is a deeper bronze gold, which pulls toward Copper; test closer to the standard. The line is steady and dim.
+Pale gold with a wide range: near-ivory light, deep bronze shadow. Long gradients, crisp shadow gaps. The present single yellow is part of why it looks cheap.
