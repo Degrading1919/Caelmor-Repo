@@ -19,7 +19,7 @@ Large, flat, keeled scales that end in a shallow point, with thin sharp lips, la
 
 ## How it is built
 - `scale`: two flat faces that meet in a low keel, about 6 mm thick, tilted so that its lip stands clear of the scale below. Nothing swells any more.
-- Chest and back: three rows of three. A wide middle scale laps the two beside it, each row laps the next one down, and the seams are offset like brickwork.
+- Chest and back: three rows of three. The top plate leads, with a point about 5 cm deep; the two belly rows below run nearly straight. A wide middle scale laps the two beside it, each row laps the next one down, and the seams are offset like brickwork.
 - Shoulders: two broad scales a side.
 - Hips: two rows round the hip, three scales over four, seams offset. Two wide scales down the middle in front, one behind.
 - Forearms and shins: two wide scales, one over the other, and one over the calf.

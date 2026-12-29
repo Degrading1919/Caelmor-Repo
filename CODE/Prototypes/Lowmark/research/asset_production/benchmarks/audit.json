@@ -7405,18 +7405,18 @@
   "sliver_tris": 0,
   "size": [
    0.3,
-   0.3,
-   0.289
+   0.307,
+   0.29
   ],
   "min": [
    -0.15,
-   -0.159,
+   -0.167,
    1.409
   ],
   "max": [
    0.15,
-   0.141,
-   1.698
+   0.14,
+   1.699
   ],
   "anchors": {},
   "set": "slagbeetle_armour",
@@ -7438,18 +7438,18 @@
   "sliver_tris": 0,
   "size": [
    0.323,
-   0.314,
-   0.295
+   0.322,
+   0.296
   ],
   "min": [
    -0.161,
-   -0.14,
+   -0.148,
    1.451
   ],
   "max": [
    0.161,
    0.175,
-   1.746
+   1.747
   ],
   "anchors": {},
   "set": "slagbeetle_armour",
@@ -7462,21 +7462,21 @@
   "name": "Slag Beetle Hip Shells",
   "category": "legs",
   "family": "steel",
-  "tris": 4362,
+  "tris": 4874,
   "budget": 9000,
-  "gpu_verts": 3124,
+  "gpu_verts": 3458,
   "zones": 2,
   "draw_calls": 1,
   "open_edges": 0,
   "sliver_tris": 0,
   "size": [
    0.458,
-   0.348,
+   0.376,
    0.967
   ],
   "min": [
    -0.229,
-   -0.152,
+   -0.18,
    0.154
   ],
   "max": [
@@ -7488,28 +7488,28 @@
   "set": "slagbeetle_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 214252
+  "glb_bytes": 235972
  },
  "slagbeetle_legs_male": {
   "id": "slagbeetle_legs_male",
   "name": "Slag Beetle Hip Shells",
   "category": "legs",
   "family": "steel",
-  "tris": 4362,
+  "tris": 4874,
   "budget": 9000,
-  "gpu_verts": 3125,
+  "gpu_verts": 3462,
   "zones": 2,
   "draw_calls": 1,
   "open_edges": 0,
   "sliver_tris": 0,
   "size": [
    0.461,
-   0.371,
+   0.398,
    0.922
   ],
   "min": [
    -0.231,
-   -0.166,
+   -0.194,
    0.156
   ],
   "max": [
@@ -7521,73 +7521,73 @@
   "set": "slagbeetle_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 214544
+  "glb_bytes": 236432
  },
  "slagbeetle_torso_female": {
   "id": "slagbeetle_torso_female",
   "name": "Slag Beetle Wing Cases",
   "category": "torso",
   "family": "steel",
-  "tris": 7034,
+  "tris": 8898,
   "budget": 9000,
-  "gpu_verts": 5298,
+  "gpu_verts": 6718,
   "zones": 2,
   "draw_calls": 1,
   "open_edges": 0,
   "sliver_tris": 0,
   "size": [
    0.71,
-   0.365,
+   0.374,
    0.529
   ],
   "min": [
    -0.355,
-   -0.167,
+   -0.172,
    0.947
   ],
   "max": [
    0.355,
-   0.198,
+   0.202,
    1.476
   ],
   "anchors": {},
   "set": "slagbeetle_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 353096
+  "glb_bytes": 443744
  },
  "slagbeetle_torso_male": {
   "id": "slagbeetle_torso_male",
   "name": "Slag Beetle Wing Cases",
   "category": "torso",
   "family": "steel",
-  "tris": 7024,
+  "tris": 8893,
   "budget": 9000,
-  "gpu_verts": 5269,
+  "gpu_verts": 6677,
   "zones": 2,
   "draw_calls": 1,
   "open_edges": 0,
   "sliver_tris": 0,
   "size": [
    0.851,
-   0.385,
+   0.39,
    0.612
   ],
   "min": [
    -0.426,
-   -0.171,
+   -0.172,
    0.913
   ],
   "max": [
    0.426,
-   0.214,
+   0.218,
    1.525
   ],
   "anchors": {},
   "set": "slagbeetle_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 351368
+  "glb_bytes": 441544
  },
  "steel_feet_female": {
   "id": "steel_feet_female",
@@ -8850,19 +8850,19 @@
   "family": "steel",
   "tris": 5154,
   "budget": 9000,
-  "gpu_verts": 5025,
+  "gpu_verts": 5005,
   "zones": 2,
   "draw_calls": 1,
   "open_edges": 0,
   "sliver_tris": 0,
   "size": [
    0.71,
-   0.323,
+   0.324,
    0.529
   ],
   "min": [
    -0.355,
-   -0.17,
+   -0.171,
    0.947
   ],
   "max": [
@@ -8874,7 +8874,7 @@
   "set": "tarnishserpent_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 325424
+  "glb_bytes": 324304
  },
  "tarnishserpent_torso_male": {
   "id": "tarnishserpent_torso_male",
@@ -8883,19 +8883,19 @@
   "family": "steel",
   "tris": 5152,
   "budget": 9000,
-  "gpu_verts": 4990,
+  "gpu_verts": 4971,
   "zones": 2,
   "draw_calls": 1,
   "open_edges": 0,
   "sliver_tris": 0,
   "size": [
    0.851,
-   0.381,
+   0.382,
    0.612
   ],
   "min": [
    -0.426,
-   -0.171,
+   -0.172,
    0.913
   ],
   "max": [
@@ -8907,7 +8907,7 @@
   "set": "tarnishserpent_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 323748
+  "glb_bytes": 322736
  },
  "volkhari_feet_female": {
   "id": "volkhari_feet_female",

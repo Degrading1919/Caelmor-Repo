@@ -57,8 +57,8 @@ def torso(b):
         up = lambda a: top(a) - (.020 * f if q else .012); O = .003 if q else 0.
         for i, (zt, zb, w, a1) in enumerate(((None, z1, 42, 78), (z1 + .014, z2, 31, 82), (z2 + .014, z3, 38, 84))):
             o0, o1 = (.004, .0205) if i == 0 else (.0055, .0190 - .001 * i); a_ = w - 5
-            scale(it, H, q + sg * a_, q + sg * a1, (lambda s, a_=a_, a1=a1: up(mix(a_, a1, s)) - .004) if zt is None else zt, zb + .003, o0 - O, o1 - O, SB, ('chest', 'row2', 'row3')[i] + '_side', keel=.006, dip=.012)
-            scale(it, H, q - w, q + w, (lambda s, w=w: up(w * abs(2 * s - 1))) if zt is None else zt, zb - .014 * f, o0 + .005 - O, o1 + .0085 - O, SB, ('chest', 'row2', 'row3')[i], dip=(.030, .024, .020)[i] * f, keel=.0110, cols=(.25, .5, .75), both=False)
+            scale(it, H, q + sg * a_, q + sg * a1, (lambda s, a_=a_, a1=a1: up(mix(a_, a1, s)) - .004) if zt is None else zt, zb + .003, o0 - O, o1 - O, SB, ('chest', 'row2', 'row3')[i] + '_side', keel=.006, dip=.012 if i == 0 else .003)
+            scale(it, H, q - w, q + w, (lambda s, w=w: up(w * abs(2 * s - 1))) if zt is None else zt, zb - (.036, .005, .004)[i] * f, o0 + .005 - O, o1 + .0085 - O, SB, ('chest', 'row2', 'row3')[i], dip=(.056, .008, .007)[i] * f, keel=(.0135, .0075, .0075)[i], cols=(.25, .5, .75), both=False)
     # two wide plates over each shoulder, almost flat like a roof, square at both ends, the upper clearly stepped over the lower. They hang from under the cloth
     def roof(sd): return Norm(Cape(sd, C_FRONT[b.k], C_BACK[b.k], Z(b, .060, .045)))
     def low(R, z):
