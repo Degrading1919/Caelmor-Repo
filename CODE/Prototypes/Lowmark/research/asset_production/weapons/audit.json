@@ -1,0 +1,570 @@
+{
+ "dawnmetal_greatsword": {
+  "id": "dawnmetal_greatsword",
+  "name": "Dawnmetal Greatsword",
+  "tris": 960,
+  "gpu_verts": 981,
+  "open_edges": 0,
+  "slivers": 0,
+  "size": [
+   0.491,
+   0.056,
+   1.553
+  ],
+  "min": [
+   -0.245,
+   -0.028,
+   -0.273
+  ],
+  "max": [
+   0.245,
+   0.028,
+   1.28
+  ],
+  "anchors": {
+   "grip_L": [
+    0,
+    0,
+    -0.18
+   ],
+   "tip": [
+    0,
+    0,
+    1.28
+   ]
+  },
+  "parts": [
+   {
+    "n": 0,
+    "name": "blade",
+    "material": "dawnmetal",
+    "colour": "#d3b46c",
+    "inlays": [
+     "#8c7040",
+     "#efd896",
+     "#fffaf0"
+    ],
+    "tris": 530
+   },
+   {
+    "n": 1,
+    "name": "guard_l",
+    "material": "dawnmetal",
+    "colour": "#efd896",
+    "inlays": [],
+    "tris": 68
+   },
+   {
+    "n": 2,
+    "name": "guard_r",
+    "material": "dawnmetal",
+    "colour": "#efd896",
+    "inlays": [],
+    "tris": 68
+   },
+   {
+    "n": 3,
+    "name": "socket",
+    "material": "dawnmetal",
+    "colour": "#d3b46c",
+    "inlays": [],
+    "tris": 60
+   },
+   {
+    "n": 4,
+    "name": "inlay_f",
+    "material": "ivory line",
+    "colour": "#fffaf0",
+    "inlays": [],
+    "tris": 8
+   },
+   {
+    "n": 5,
+    "name": "inlay_b",
+    "material": "ivory line",
+    "colour": "#fffaf0",
+    "inlays": [],
+    "tris": 8
+   },
+   {
+    "n": 6,
+    "name": "grip_upper",
+    "material": "bronze leather",
+    "colour": "#5f4229",
+    "inlays": [],
+    "tris": 48
+   },
+   {
+    "n": 7,
+    "name": "grip_lower",
+    "material": "bronze leather",
+    "colour": "#5f4229",
+    "inlays": [],
+    "tris": 32
+   },
+   {
+    "n": 8,
+    "name": "swelling",
+    "material": "dawnmetal",
+    "colour": "#efd896",
+    "inlays": [],
+    "tris": 76
+   },
+   {
+    "n": 9,
+    "name": "pommel",
+    "material": "dawnmetal",
+    "colour": "#efd896",
+    "inlays": [],
+    "tris": 62
+   }
+  ]
+ },
+ "dawnmetal_shield": {
+  "id": "dawnmetal_shield",
+  "name": "Dawnmetal Shield",
+  "tris": 996,
+  "gpu_verts": 1095,
+  "open_edges": 0,
+  "slivers": 0,
+  "size": [
+   0.504,
+   0.26,
+   0.9
+  ],
+  "min": [
+   -0.162,
+   -0.226,
+   -0.45
+  ],
+  "max": [
+   0.342,
+   0.034,
+   0.45
+  ],
+  "anchors": {},
+  "parts": [
+   {
+    "n": 0,
+    "name": "shell",
+    "material": "dawnmetal rim, bronze field",
+    "colour": "#efd896",
+    "inlays": [
+     "#8c7040"
+    ],
+    "tris": 288
+   },
+   {
+    "n": 1,
+    "name": "inner_oval",
+    "material": "dawnmetal",
+    "colour": "#efd896",
+    "inlays": [
+     "#fffaf0"
+    ],
+    "tris": 252
+   },
+   {
+    "n": 2,
+    "name": "leaf_low_r",
+    "material": "dawnmetal, lower leaf",
+    "colour": "#d3b46c",
+    "inlays": [],
+    "tris": 40
+   },
+   {
+    "n": 3,
+    "name": "leaf_mid_r",
+    "material": "dawnmetal",
+    "colour": "#efd896",
+    "inlays": [],
+    "tris": 40
+   },
+   {
+    "n": 4,
+    "name": "leaf_side_r",
+    "material": "dawnmetal",
+    "colour": "#efd896",
+    "inlays": [],
+    "tris": 40
+   },
+   {
+    "n": 5,
+    "name": "leaf_crown_r",
+    "material": "dawnmetal",
+    "colour": "#efd896",
+    "inlays": [],
+    "tris": 40
+   },
+   {
+    "n": 6,
+    "name": "leaf_low_l",
+    "material": "dawnmetal, lower leaf",
+    "colour": "#d3b46c",
+    "inlays": [],
+    "tris": 40
+   },
+   {
+    "n": 7,
+    "name": "leaf_mid_l",
+    "material": "dawnmetal",
+    "colour": "#efd896",
+    "inlays": [],
+    "tris": 40
+   },
+   {
+    "n": 8,
+    "name": "leaf_side_l",
+    "material": "dawnmetal",
+    "colour": "#efd896",
+    "inlays": [],
+    "tris": 40
+   },
+   {
+    "n": 9,
+    "name": "leaf_crown_l",
+    "material": "dawnmetal",
+    "colour": "#efd896",
+    "inlays": [],
+    "tris": 40
+   },
+   {
+    "n": 10,
+    "name": "leaf_crown",
+    "material": "dawnmetal",
+    "colour": "#efd896",
+    "inlays": [],
+    "tris": 20
+   },
+   {
+    "n": 11,
+    "name": "handle",
+    "material": "bronze leather",
+    "colour": "#5f4229",
+    "inlays": [],
+    "tris": 60
+   },
+   {
+    "n": 12,
+    "name": "strap",
+    "material": "bronze leather",
+    "colour": "#5f4229",
+    "inlays": [],
+    "tris": 56
+   }
+  ]
+ },
+ "deepwrought_greatsword": {
+  "id": "deepwrought_greatsword",
+  "name": "Deepwrought Greatsword",
+  "tris": 654,
+  "gpu_verts": 914,
+  "open_edges": 0,
+  "slivers": 0,
+  "size": [
+   0.51,
+   0.081,
+   1.552
+  ],
+  "min": [
+   -0.255,
+   -0.041,
+   -0.272
+  ],
+  "max": [
+   0.255,
+   0.041,
+   1.28
+  ],
+  "anchors": {
+   "grip_L": [
+    0,
+    0,
+    -0.18
+   ],
+   "tip": [
+    0,
+    0,
+    1.28
+   ]
+  },
+  "parts": [
+   {
+    "n": 0,
+    "name": "blade",
+    "material": "deepwrought pale",
+    "colour": "#80596f",
+    "inlays": [
+     "#a88d9d"
+    ],
+    "tris": 214
+   },
+   {
+    "n": 1,
+    "name": "tenon",
+    "material": "deepwrought dark",
+    "colour": "#3f2a39",
+    "inlays": [],
+    "tris": 68
+   },
+   {
+    "n": 2,
+    "name": "guard",
+    "material": "deepwrought pale",
+    "colour": "#a88d9d",
+    "inlays": [],
+    "tris": 108
+   },
+   {
+    "n": 3,
+    "name": "collar",
+    "material": "deepwrought dark",
+    "colour": "#3f2a39",
+    "inlays": [],
+    "tris": 44
+   },
+   {
+    "n": 4,
+    "name": "key_f",
+    "material": "old brass",
+    "colour": "#b08a45",
+    "inlays": [],
+    "tris": 12
+   },
+   {
+    "n": 5,
+    "name": "key_b",
+    "material": "old brass",
+    "colour": "#b08a45",
+    "inlays": [],
+    "tris": 12
+   },
+   {
+    "n": 6,
+    "name": "grip",
+    "material": "gray hide",
+    "colour": "#8b8378",
+    "inlays": [],
+    "tris": 108
+   },
+   {
+    "n": 7,
+    "name": "neck",
+    "material": "deepwrought dark",
+    "colour": "#3f2a39",
+    "inlays": [],
+    "tris": 28
+   },
+   {
+    "n": 8,
+    "name": "pommel",
+    "material": "deepwrought pale",
+    "colour": "#a88d9d",
+    "inlays": [],
+    "tris": 60
+   }
+  ]
+ },
+ "deepwrought_shield": {
+  "id": "deepwrought_shield",
+  "name": "Deepwrought Shield",
+  "tris": 696,
+  "gpu_verts": 1012,
+  "open_edges": 0,
+  "slivers": 0,
+  "size": [
+   0.6,
+   0.241,
+   0.742
+  ],
+  "min": [
+   -0.21,
+   -0.207,
+   -0.372
+  ],
+  "max": [
+   0.39,
+   0.034,
+   0.37
+  ],
+  "anchors": {},
+  "parts": [
+   {
+    "n": 0,
+    "name": "stone_upper_r",
+    "material": "deepwrought pale rim, plum face",
+    "colour": "#80596f",
+    "inlays": [
+     "#a88d9d"
+    ],
+    "tris": 126
+   },
+   {
+    "n": 1,
+    "name": "stone_upper_l",
+    "material": "deepwrought pale rim, plum face",
+    "colour": "#80596f",
+    "inlays": [
+     "#a88d9d"
+    ],
+    "tris": 126
+   },
+   {
+    "n": 2,
+    "name": "stone_lower_r",
+    "material": "deepwrought pale rim, plum face",
+    "colour": "#80596f",
+    "inlays": [
+     "#a88d9d"
+    ],
+    "tris": 126
+   },
+   {
+    "n": 3,
+    "name": "stone_lower_l",
+    "material": "deepwrought pale rim, plum face",
+    "colour": "#80596f",
+    "inlays": [
+     "#a88d9d"
+    ],
+    "tris": 126
+   },
+   {
+    "n": 4,
+    "name": "dark_block",
+    "material": "deepwrought dark",
+    "colour": "#3f2a39",
+    "inlays": [],
+    "tris": 48
+   },
+   {
+    "n": 5,
+    "name": "key",
+    "material": "old brass",
+    "colour": "#b08a45",
+    "inlays": [],
+    "tris": 28
+   },
+   {
+    "n": 6,
+    "name": "handle",
+    "material": "gray hide",
+    "colour": "#8b8378",
+    "inlays": [],
+    "tris": 60
+   },
+   {
+    "n": 7,
+    "name": "strap",
+    "material": "gray hide",
+    "colour": "#8b8378",
+    "inlays": [],
+    "tris": 56
+   }
+  ]
+ },
+ "firstwood_staff": {
+  "id": "firstwood_staff",
+  "name": "Firstwood Staff",
+  "tris": 916,
+  "gpu_verts": 831,
+  "open_edges": 0,
+  "slivers": 0,
+  "size": [
+   0.169,
+   0.228,
+   1.7
+  ],
+  "min": [
+   -0.084,
+   -0.114,
+   -0.95
+  ],
+  "max": [
+   0.086,
+   0.113,
+   0.75
+  ],
+  "anchors": {
+   "tip": [
+    0,
+    0,
+    0.75
+   ]
+  },
+  "parts": [
+   {
+    "n": 0,
+    "name": "shaft",
+    "material": "firstwood",
+    "colour": "#d9c49a",
+    "inlays": [],
+    "tris": 188
+   },
+   {
+    "n": 1,
+    "name": "stem_r",
+    "material": "firstwood",
+    "colour": "#d9c49a",
+    "inlays": [],
+    "tris": 206
+   },
+   {
+    "n": 2,
+    "name": "stem_l",
+    "material": "firstwood",
+    "colour": "#d9c49a",
+    "inlays": [],
+    "tris": 206
+   },
+   {
+    "n": 3,
+    "name": "line_r",
+    "material": "dawnmetal",
+    "colour": "#efd896",
+    "inlays": [],
+    "tris": 76
+   },
+   {
+    "n": 4,
+    "name": "line_l",
+    "material": "dawnmetal",
+    "colour": "#efd896",
+    "inlays": [],
+    "tris": 76
+   },
+   {
+    "n": 5,
+    "name": "vine",
+    "material": "firstwood",
+    "colour": "#d9c49a",
+    "inlays": [],
+    "tris": 116
+   },
+   {
+    "n": 6,
+    "name": "leaf_mid",
+    "material": "leaf",
+    "colour": "#839a55",
+    "inlays": [],
+    "tris": 16
+   },
+   {
+    "n": 7,
+    "name": "leaf_r",
+    "material": "leaf",
+    "colour": "#839a55",
+    "inlays": [],
+    "tris": 16
+   },
+   {
+    "n": 8,
+    "name": "leaf_l",
+    "material": "leaf",
+    "colour": "#839a55",
+    "inlays": [],
+    "tris": 16
+   }
+  ]
+ }
+}
