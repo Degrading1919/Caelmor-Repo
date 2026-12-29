@@ -41,3 +41,12 @@ Still moments of standing, running, chopping and casting on both bodies; the gam
 | Riverwarden | **Pass.** Blue, green sash and pale piping stay apart in shade |
 
 Polish: on Hollowglass, the glass knee plate looks loose from the leg in the run from the side. That is shape, not paint, and lasts a moment.
+
+**Corrected (a47b19c5), lab light, both bodies: Stillsilver and Hollowglass pass.** All 17 painted sets now pass my review.
+
+![Stillsilver and Hollowglass from behind: standing, casting, running; below, the five weapon samples and the staff enlarged from 3.3 m](paint_corrections_3.jpg)
+
+- Stillsilver: the armhole no longer reads as a hole, near or far.
+- Hollowglass: collar, back plate and skirt part at 7.5 m, and the back has an identity without more glass. The trace of the lower back plate in the run does not catch the eye.
+- **Flicker:** Stillsilver has the highest number of all sets in the run (11.7%, against 8.9% for the approved Steel; measured before this correction). In eight neighboring moments of the run beside Steel I see lights sliding along the plates and nothing that pops on or off. I cannot judge still pictures as film, so Collin should watch it once at full speed.
+- Not repeated: the game's own shade and low light.

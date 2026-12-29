@@ -89,3 +89,5 @@ Seen front and back; in hand on both bodies as still moments of swing, block, ru
 **Pose, not model:** straight from the front the greatswords stand almost edge-on in the ready stance, and in the run the guard lies against or in the body. The existing steel greatsword does the same. A small turn of the wrist in the stance would show the blade that these two are made for.
 
 **Not covered:** the film at full speed (I saw stills only), equipment swaps, and shade seen by me. INVENTORY.md was not checked row by row.
+
+**Corrected (a47b19c5): the Firstwood staff passes, so all five samples pass.** The pale gold line is clear in the item views and shows as a light inner rim in hand at 3.3 m. It stays quiet there, because it is close to the wood in value; one step paler would be welcome polish. The Dawnmetal greatsword's outer leaves are darker and the inner leaf now shows. Picture: `paint_corrections_3.jpg`.
