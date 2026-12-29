@@ -3898,9 +3898,9 @@
   "name": "Firstlight Robe",
   "category": "torso",
   "family": "steel",
-  "tris": 6128,
+  "tris": 6014,
   "budget": 9000,
-  "gpu_verts": 3917,
+  "gpu_verts": 3857,
   "zones": 1,
   "draw_calls": 1,
   "open_edges": 0,
@@ -3924,16 +3924,16 @@
   "set": "firstlight_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 269196
+  "glb_bytes": 265152
  },
  "firstlight_torso_male": {
   "id": "firstlight_torso_male",
   "name": "Firstlight Robe",
   "category": "torso",
   "family": "steel",
-  "tris": 6146,
+  "tris": 5996,
   "budget": 9000,
-  "gpu_verts": 3946,
+  "gpu_verts": 3842,
   "zones": 1,
   "draw_calls": 1,
   "open_edges": 0,
@@ -3957,7 +3957,7 @@
   "set": "firstlight_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 271164
+  "glb_bytes": 264440
  },
  "flaremoth_feet_female": {
   "id": "flaremoth_feet_female",

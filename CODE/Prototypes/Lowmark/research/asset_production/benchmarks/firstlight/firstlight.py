@@ -65,12 +65,13 @@ def robes(it, b, K, z0, z1, bind, skirt):
     wd = lambda x, z: x * .026 * (OW(z / K.k) / .12) ** .55 * 57.3 / max(.10, K.C.H(K.e(z), z).xy.length)
     F = lambda x, z, o=0.: K.staff(K.C.H(K.e(z) + wd(x, z) - .4 * (1 - x), z, o + K.A(z) * (lambda q: PH(q) + K.up(q))(wd(x, z) / (180 - K.e(z))) + .004 * soft((1.15 - z) / .3) + .0135 * math.sin(math.pi * min(1., .10 + x * .90)) ** .7 * (.5 + .5 * OW(z / K.k) / .12) + .001))
     for s in (1,): plate(it, F, 0, 1, min(zt(0), Z(b, 1.345, 1.295)), K.hem(0) if skirt else z1, cols=(.12, .3, .5, .7, .88), rows=rw, off=0., role='wrap', rim='', bevel='', edges='', bind=bind, ramp=INNER, smooth=70, name='roll')
-    zi = z1 if not skirt else Z(b, .120, .116); ti = z0 if skirt else Z(b, 1.425, 1.375); plate(it, K.inner, 0, (100 if skirt else 180), ti, zi, cols=((.054, .108, .162, .216, .27, .342, .432, .54, .67, .81) if skirt else (.03, .06, .09, .12, .15, .19, .24, .30, .37, .45, .6, .8)), rows=rw, off=0., edges='b' if skirt else '', bevel='', th=.006, lip=.08, ramp=INNER, smooth=66, name='inner_robe', **kw)
+    zi = z1 if not skirt else Z(b, .120, .116); ti = z0 if skirt else Z(b, 1.425, 1.375); plate(it, K.inner, 0, (100 if skirt else 60), ti, zi, cols=((.054, .108, .162, .216, .27, .342, .432, .54, .67, .81) if skirt else (.09, .18, .27, .36, .45, .57, .72, .86)), rows=rw, off=0., edges='b' if skirt else '', bevel='', th=.006, lip=.08, ramp=INNER, smooth=66, name='inner_robe', **kw)
     light(it, lambda x, z, o: K.inner(0, z, o) + Vector((x, 0, 0)), ti - (0 if skirt else .045), zi - .001, bind, n)
     top = zt(1); light(it, lambda x, z, o: K.outer(1, z, o) + Vector((x, 0, 0)), top, K.hem(1) - .001 if skirt else z1, bind, n)
 def calm_shade(it):          # body and skirt are shaded apart; the less of it they carry, the less the join shows
     for p in it.parts:
         if p['name'] in ('robe', 'inner_robe', 'roll'): p['ao'] = .08
+        if p['name'] in ('shirt', 'gore', 'sleeve'): p['ao'] = .10          # the armpit opens when an arm is raised: deep shade there would show as a black scrap
 
 def light(it, S, z0, z1, bind, n):
     """The line of light: a slim raised core in a shallow shaded groove."""
@@ -121,7 +122,7 @@ def torso(b):
         return u
     LW = line(*[(a, low(a)) for a in range(0, 181, 4)]); g0 = curve((0, 7), (.35, 9), (.7, 15), (1., 25)); g1 = curve((0, 176.5), (.4, 175), (.75, 171), (1., 163))
     dr = lambda s, t: Z(b, .0060, .0045) * soft((t - .38) / .45) * (1 - .55 * soft((t - .75) / .2)) * math.cos(math.tau * 4 * (s - .5)) * (.35 + .65 * min(1., abs(s - .5) / .22))          # broad soft folds that run from the collar to the points
-    plate(it, CN, g0, g1, lambda s: mix(.25, .16, soft(s / .30)), lambda s: LW(mix(25, 163, s)), cols=(.025, .05, .08, *[.115 + .0515 * i for i in range(16)], .92, .95, .975), rows=(.12, .26, .40, .54, .66, .76, .84, .90, .95), off=lambda s, t: .012 + .006 * t + .0125 * max(math.exp(-((1 - t) / .060) ** 2) * soft(t * 4), math.exp(-(min(s, 1 - s) / .035) ** 2) * soft((t - .62) / .2)) - .008 * (1 - soft((t - .45) / .2)) - .004 * (t > .999 or s < .001 or s > .999), relief=dr, keep=True, rim='', edges='lrb', th=.009, lip=.05, bind=cb, role='wrap', ramp=CLOTH, rim_tone=.02, back=('wrap', dict(ramp=EARTH)), name='mantle', smooth=66)
+    plate(it, CN, g0, g1, lambda s: mix(.25, .16, soft(s / .30)), lambda s: LW(mix(25, 163, s)), cols=(.025, .05, .08, *[.115 + .0515 * i for i in range(16)], .92, .95, .975), rows=(.12, .26, .40, .54, .66, .76, .84, .90, .95), off=lambda s, t: .012 + .006 * t + .0125 * max(math.exp(-((1 - t) / .060) ** 2) * soft(t * 4), math.exp(-(min(s, 1 - s) / .035) ** 2) * soft((t - .62) / .2)) - .008 * (1 - soft((t - .45) / .2)) - .004 * (t > .999 or s < .001 or s > .999), relief=dr, keep=True, rim='', edges='lrb', th=.009, lip=.05, bind=cb, role='wrap', ramp=CLOTH, rim_tone=.02, back=('wrap', dict(ramp=SHADE)), name='mantle', smooth=66)
     # upper layer: one short closed fold over the first, with a point in front and a point behind; the line of light runs down over both
     hu = curve((0, 1.205), (14, 1.262), (30, 1.322), (55, 1.372), (90, 1.392), (125, 1.372), (150, 1.322), (166, 1.262), (180, 1.200))
     def ends(a):
@@ -129,7 +130,7 @@ def torso(b):
         for _ in range(24): m = (u + w) / 2; u, w = (m, w) if CN(a, m).z > z else (u, m)
         return u
     UW = line(*[(a / 180, ends(a)) for a in range(0, 181, 4)]); t0u = lambda s: mix(.20, .13, soft(s / .30)); ou = lambda s, t: .026 + .008 * t + .006 * math.exp(-((1 - t) / .07) ** 2) - .004 * (t > .999)
-    plate(it, CN, 0, 180, t0u, UW, cols=(.03, .06, .10, .15, .21, .28, .36, .44, .52, .60, .68, .75, .81, .86, .90, .94, .97), rows=(.15, .32, .50, .68, .82, .92), off=ou, relief=lambda s, t: .006 * soft((t - .3) / .5) * math.cos(math.tau * 3 * s), keep=True, center=True, rim='', edges='b', th=.009, lip=.05, bind=cb, role='wrap', ramp=CLOTH, rim_tone=.02, back=('wrap', dict(ramp=EARTH)), name='mantle_upper', smooth=66)
+    plate(it, CN, 0, 180, t0u, UW, cols=(.03, .06, .10, .15, .21, .28, .36, .44, .52, .60, .68, .75, .81, .86, .90, .94, .97), rows=(.15, .32, .50, .68, .82, .92), off=ou, relief=lambda s, t: .006 * soft((t - .3) / .5) * math.cos(math.tau * 3 * s), keep=True, center=True, rim='', edges='b', th=.009, lip=.05, bind=cb, role='wrap', ramp=CLOTH, rim_tone=.02, back=('wrap', dict(ramp=SHADE)), name='mantle_upper', smooth=66)
     for a, s in ((0, 0.), (180, 1.)): light(it, lambda x, q, o, a=a, s=s: CN(a, q, ou(s, (q - t0u(s)) / (UW(s) - t0u(s))) + .006 * soft(((q - t0u(s)) / (UW(s) - t0u(s)) - .3) / .5) + o + .001) + Vector((x, 0, 0)), t0u(s), UW(s), cb, 6)
     # collar: grows out of the yoke in one soft curve, stands low and is open in front; the line of light forks along its two edges
     tz = curve((0, Z(b, 1.488, 1.430)), (40, Z(b, 1.500, 1.442)), (110, Z(b, 1.506, 1.448)), (180, Z(b, 1.514, 1.456))); w, d0, d1 = Z(b, .106, .094), Z(b, .100, .088), Z(b, .112, .092); cy = Z(b, .012, .000)
@@ -161,11 +162,17 @@ def torso(b):
         if p['name'] == 'shirt': keep = [i for i, q in enumerate(p['f']) if not all(p['v'][x].z < zs + .07 and abs(p['v'][x].x) < .21 for x in q)]; p['tone'] = [p['tone'][i] for i in keep]; p['f'] = [p['f'][i] for i in keep]
         if p['name'] in ('shirt', 'sleeve'):
             for v in p['v']: q = Vector((abs(v.x), v.y, v.z)) - J; h = q.dot(d); r = q - d * h; v -= Vector((math.copysign(r.x, v.x * r.x), r.y, r.z)).normalized() * .012 * soft((abs(v.x) - J.x + .07) / .035) * (1 - soft((h - cut) / .055)) * soft((r.z + .02) / .025)
+    for p in it.parts:          # no shirt below the armpit: the robe and the piece behind the armhole close it, and a raised arm would pull its folds out as scraps
+        if p['name'] == 'shirt': keep = [i for i, q in enumerate(p['f']) if not all(p['v'][x].z < J.z - .045 for x in q)]; p['tone'] = [p['tone'][i] for i in keep]; p['f'] = [p['f'][i] for i in keep]
     N = lambda *n: [p for p in it.parts if p['name'] in n]; cp = N('mantle'); gore(it, b, H, vb, CLOTH, Z(b, 1.225, 1.190), off=lambda s, t: -.014 - .022 * soft((t - .35) / .4), wide=Z(b, 1.07, 1.12), much=.7, covered=lambda a, z: zs + .01 < z < Z(b, 1.265, 1.222) + .100 * f * abs(math.cos(rad(a))) ** .9); beneath(N('gore'), cp, gap=.052, edge=.012, deep=.060); beneath(N('shirt'), cp, gap=.050, edge=.012, deep=.064)
     press([p for p in body if p['name'] in ('robe',)], cp, .020, 2)
     calm_shade(it)
     for p in N('shirt', 'gore'): p['ao'] = .15          # it shows under a raised arm
-    join(); return level(it, b)
+    join(); it = level(it, b)
+    for p in it.parts:          # the underside of the sleeve faces up into view when the arm is raised, so it is not as dark as its place at rest suggests
+        if p['name'] in ('sleeve', 'shirt'):
+            for i, v in enumerate(p['v']): q = Vector((abs(v.x), v.y, v.z)) - J; h = q.dot(d); r = q - d * h; p['vt'][i] += .30 * soft((-r.z + .01) / .04) * (1 - soft((h - cut) / .10))
+    return it
 
 def hands(b):
     """Forearms wound in one long, even strip from under the sleeve to the palm, every turn slanting the same way. The fingers are bare, so the skin that is not covered has to stay visible."""
