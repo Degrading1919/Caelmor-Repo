@@ -4955,19 +4955,19 @@
  "stillsilver_dagger": {
   "id": "stillsilver_dagger",
   "name": "Stillsilver Dagger",
-  "tris": 760,
-  "gpu_verts": 670,
+  "tris": 620,
+  "gpu_verts": 564,
   "open_edges": 0,
   "slivers": 0,
   "size": [
    0.14,
-   0.058,
-   0.448
+   0.059,
+   0.447
   ],
   "min": [
    -0.069,
    -0.029,
-   -0.088
+   -0.087
   ],
   "max": [
    0.071,
@@ -5014,7 +5014,7 @@
     "material": "stillsilver",
     "colour": "#dce2e3",
     "inlays": [],
-    "tris": 32
+    "tris": 24
    },
    {
     "n": 4,
@@ -5022,7 +5022,7 @@
     "material": "green bead",
     "colour": "#3fa898",
     "inlays": [],
-    "tris": 32
+    "tris": 24
    },
    {
     "n": 5,
@@ -5030,7 +5030,7 @@
     "material": "stillsilver",
     "colour": "#dce2e3",
     "inlays": [],
-    "tris": 32
+    "tris": 24
    },
    {
     "n": 6,
@@ -5038,7 +5038,7 @@
     "material": "green bead",
     "colour": "#3fa898",
     "inlays": [],
-    "tris": 32
+    "tris": 24
    },
    {
     "n": 7,
@@ -5046,7 +5046,7 @@
     "material": "stillsilver",
     "colour": "#b9c3c8",
     "inlays": [],
-    "tris": 124
+    "tris": 92
    },
    {
     "n": 8,
@@ -5071,37 +5071,29 @@
     "colour": "#c09a63",
     "inlays": [],
     "tris": 76
-   },
-   {
-    "n": 11,
-    "name": "cord_1",
-    "material": "tan cord",
-    "colour": "#c09a63",
-    "inlays": [],
-    "tris": 76
    }
   ]
  },
  "stillsilver_sword": {
   "id": "stillsilver_sword",
   "name": "Stillsilver Sword",
-  "tris": 808,
-  "gpu_verts": 720,
+  "tris": 776,
+  "gpu_verts": 704,
   "open_edges": 0,
   "slivers": 0,
   "size": [
    0.196,
-   0.064,
+   0.065,
    0.933
   ],
   "min": [
    -0.097,
-   -0.032,
+   -0.033,
    -0.113
   ],
   "max": [
    0.099,
-   0.032,
+   0.033,
    0.82
   ],
   "anchors": {
@@ -5144,7 +5136,7 @@
     "material": "stillsilver",
     "colour": "#dce2e3",
     "inlays": [],
-    "tris": 32
+    "tris": 24
    },
    {
     "n": 4,
@@ -5152,7 +5144,7 @@
     "material": "green bead",
     "colour": "#3fa898",
     "inlays": [],
-    "tris": 32
+    "tris": 24
    },
    {
     "n": 5,
@@ -5160,7 +5152,7 @@
     "material": "stillsilver",
     "colour": "#dce2e3",
     "inlays": [],
-    "tris": 32
+    "tris": 24
    },
    {
     "n": 6,
@@ -5168,7 +5160,7 @@
     "material": "green bead",
     "colour": "#3fa898",
     "inlays": [],
-    "tris": 32
+    "tris": 24
    },
    {
     "n": 7,
@@ -5215,23 +5207,23 @@
  "stillsilver_curved_sword": {
   "id": "stillsilver_curved_sword",
   "name": "Stillsilver Curved Sword",
-  "tris": 912,
-  "gpu_verts": 812,
+  "tris": 880,
+  "gpu_verts": 796,
   "open_edges": 0,
   "slivers": 0,
   "size": [
    0.207,
-   0.064,
+   0.065,
    0.932
   ],
   "min": [
    -0.111,
-   -0.032,
+   -0.033,
    -0.113
   ],
   "max": [
    0.097,
-   0.032,
+   0.033,
    0.819
   ],
   "anchors": {
@@ -5274,7 +5266,7 @@
     "material": "stillsilver",
     "colour": "#dce2e3",
     "inlays": [],
-    "tris": 32
+    "tris": 24
    },
    {
     "n": 4,
@@ -5282,7 +5274,7 @@
     "material": "green bead",
     "colour": "#3fa898",
     "inlays": [],
-    "tris": 32
+    "tris": 24
    },
    {
     "n": 5,
@@ -5290,7 +5282,7 @@
     "material": "stillsilver",
     "colour": "#dce2e3",
     "inlays": [],
-    "tris": 32
+    "tris": 24
    },
    {
     "n": 6,
@@ -5298,7 +5290,7 @@
     "material": "green bead",
     "colour": "#3fa898",
     "inlays": [],
-    "tris": 32
+    "tris": 24
    },
    {
     "n": 7,
@@ -5345,23 +5337,23 @@
  "stillsilver_greatsword": {
   "id": "stillsilver_greatsword",
   "name": "Stillsilver Greatsword",
-  "tris": 1084,
-  "gpu_verts": 1018,
+  "tris": 972,
+  "gpu_verts": 942,
   "open_edges": 0,
   "slivers": 0,
   "size": [
    0.558,
-   0.08,
+   0.082,
    1.561
   ],
   "min": [
    -0.262,
-   -0.04,
+   -0.041,
    -0.282
   ],
   "max": [
    0.296,
-   0.04,
+   0.041,
    1.279
   ],
   "anchors": {
@@ -5409,7 +5401,7 @@
     "material": "stillsilver",
     "colour": "#dce2e3",
     "inlays": [],
-    "tris": 32
+    "tris": 24
    },
    {
     "n": 4,
@@ -5417,7 +5409,7 @@
     "material": "green bead",
     "colour": "#3fa898",
     "inlays": [],
-    "tris": 32
+    "tris": 24
    },
    {
     "n": 5,
@@ -5425,7 +5417,7 @@
     "material": "stillsilver",
     "colour": "#dce2e3",
     "inlays": [],
-    "tris": 32
+    "tris": 24
    },
    {
     "n": 6,
@@ -5433,7 +5425,7 @@
     "material": "green bead",
     "colour": "#3fa898",
     "inlays": [],
-    "tris": 32
+    "tris": 24
    },
    {
     "n": 7,
@@ -5473,7 +5465,7 @@
     "material": "tan cord",
     "colour": "#c09a63",
     "inlays": [],
-    "tris": 108
+    "tris": 68
    },
    {
     "n": 12,
@@ -5481,30 +5473,30 @@
     "material": "tan cord",
     "colour": "#c09a63",
     "inlays": [],
-    "tris": 108
+    "tris": 68
    }
   ]
  },
  "stillsilver_mace": {
   "id": "stillsilver_mace",
   "name": "Stillsilver Mace",
-  "tris": 1032,
-  "gpu_verts": 1007,
+  "tris": 936,
+  "gpu_verts": 930,
   "open_edges": 0,
   "slivers": 0,
   "size": [
-   0.191,
-   0.177,
-   0.908
+   0.184,
+   0.182,
+   0.91
   ],
   "min": [
-   -0.095,
-   -0.088,
-   -0.203
+   -0.092,
+   -0.091,
+   -0.204
   ],
   "max": [
-   0.095,
-   0.088,
+   0.092,
+   0.091,
    0.706
   ],
   "anchors": {
@@ -5521,7 +5513,7 @@
     "material": "stillsilver",
     "colour": "#b9c3c8",
     "inlays": [],
-    "tris": 124
+    "tris": 108
    },
    {
     "n": 1,
@@ -5585,7 +5577,7 @@
     "material": "stillsilver",
     "colour": "#dce2e3",
     "inlays": [],
-    "tris": 32
+    "tris": 24
    },
    {
     "n": 9,
@@ -5593,7 +5585,7 @@
     "material": "green bead",
     "colour": "#3fa898",
     "inlays": [],
-    "tris": 32
+    "tris": 24
    },
    {
     "n": 10,
@@ -5601,7 +5593,7 @@
     "material": "stillsilver",
     "colour": "#dce2e3",
     "inlays": [],
-    "tris": 32
+    "tris": 24
    },
    {
     "n": 11,
@@ -5609,7 +5601,7 @@
     "material": "green bead",
     "colour": "#3fa898",
     "inlays": [],
-    "tris": 32
+    "tris": 24
    },
    {
     "n": 12,
@@ -5625,7 +5617,7 @@
     "material": "stillsilver",
     "colour": "#dce2e3",
     "inlays": [],
-    "tris": 52
+    "tris": 44
    },
    {
     "n": 14,
@@ -5633,7 +5625,7 @@
     "material": "stillsilver",
     "colour": "#dce2e3",
     "inlays": [],
-    "tris": 52
+    "tris": 44
    },
    {
     "n": 15,
@@ -5641,7 +5633,7 @@
     "material": "stillsilver",
     "colour": "#dce2e3",
     "inlays": [],
-    "tris": 52
+    "tris": 44
    },
    {
     "n": 16,
@@ -5649,7 +5641,7 @@
     "material": "stillsilver",
     "colour": "#dce2e3",
     "inlays": [],
-    "tris": 52
+    "tris": 44
    },
    {
     "n": 17,
@@ -5657,7 +5649,7 @@
     "material": "stillsilver",
     "colour": "#dce2e3",
     "inlays": [],
-    "tris": 52
+    "tris": 44
    },
    {
     "n": 18,
@@ -5665,7 +5657,7 @@
     "material": "stillsilver",
     "colour": "#dce2e3",
     "inlays": [],
-    "tris": 52
+    "tris": 44
    },
    {
     "n": 19,
@@ -5680,22 +5672,22 @@
  "stillsilver_warhammer": {
   "id": "stillsilver_warhammer",
   "name": "Stillsilver Warhammer",
-  "tris": 1088,
-  "gpu_verts": 973,
+  "tris": 1004,
+  "gpu_verts": 926,
   "open_edges": 0,
   "slivers": 0,
   "size": [
-   0.439,
+   0.438,
    0.17,
-   1.069
+   1.071
   ],
   "min": [
    -0.226,
    -0.085,
-   -0.283
+   -0.285
   ],
   "max": [
-   0.213,
+   0.212,
    0.085,
    0.786
   ],
@@ -5718,7 +5710,7 @@
     "material": "stillsilver",
     "colour": "#b9c3c8",
     "inlays": [],
-    "tris": 124
+    "tris": 108
    },
    {
     "n": 1,
@@ -5782,7 +5774,7 @@
     "material": "stillsilver",
     "colour": "#dce2e3",
     "inlays": [],
-    "tris": 32
+    "tris": 24
    },
    {
     "n": 9,
@@ -5790,7 +5782,7 @@
     "material": "green bead",
     "colour": "#3fa898",
     "inlays": [],
-    "tris": 32
+    "tris": 24
    },
    {
     "n": 10,
@@ -5798,7 +5790,7 @@
     "material": "stillsilver",
     "colour": "#dce2e3",
     "inlays": [],
-    "tris": 32
+    "tris": 24
    },
    {
     "n": 11,
@@ -5806,7 +5798,7 @@
     "material": "green bead",
     "colour": "#3fa898",
     "inlays": [],
-    "tris": 32
+    "tris": 24
    },
    {
     "n": 12,
@@ -5822,7 +5814,7 @@
     "material": "stillsilver",
     "colour": "#b9c3c8",
     "inlays": [],
-    "tris": 140
+    "tris": 104
    },
    {
     "n": 14,
@@ -5869,19 +5861,19 @@
  "stillsilver_battleaxe": {
   "id": "stillsilver_battleaxe",
   "name": "Stillsilver Battleaxe",
-  "tris": 948,
-  "gpu_verts": 909,
+  "tris": 900,
+  "gpu_verts": 884,
   "open_edges": 0,
   "slivers": 0,
   "size": [
    0.434,
-   0.066,
-   1.121
+   0.067,
+   1.122
   ],
   "min": [
    -0.281,
    -0.033,
-   -0.283
+   -0.285
   ],
   "max": [
    0.153,
@@ -5907,7 +5899,7 @@
     "material": "stillsilver",
     "colour": "#b9c3c8",
     "inlays": [],
-    "tris": 124
+    "tris": 108
    },
    {
     "n": 1,
@@ -5990,7 +5982,7 @@
     "material": "stillsilver",
     "colour": "#dce2e3",
     "inlays": [],
-    "tris": 32
+    "tris": 24
    },
    {
     "n": 11,
@@ -5998,7 +5990,7 @@
     "material": "green bead",
     "colour": "#3fa898",
     "inlays": [],
-    "tris": 32
+    "tris": 24
    },
    {
     "n": 12,
@@ -6006,7 +5998,7 @@
     "material": "stillsilver",
     "colour": "#dce2e3",
     "inlays": [],
-    "tris": 32
+    "tris": 24
    },
    {
     "n": 13,
@@ -6014,26 +6006,26 @@
     "material": "green bead",
     "colour": "#3fa898",
     "inlays": [],
-    "tris": 32
+    "tris": 24
    }
   ]
  },
  "stillsilver_spear": {
   "id": "stillsilver_spear",
   "name": "Stillsilver Spear",
-  "tris": 778,
-  "gpu_verts": 758,
+  "tris": 730,
+  "gpu_verts": 729,
   "open_edges": 0,
   "slivers": 0,
   "size": [
    0.148,
-   0.063,
-   2.058
+   0.064,
+   2.06
   ],
   "min": [
    -0.074,
    -0.032,
-   -0.878
+   -0.879
   ],
   "max": [
    0.074,
@@ -6059,7 +6051,7 @@
     "material": "stillsilver",
     "colour": "#b9c3c8",
     "inlays": [],
-    "tris": 124
+    "tris": 108
    },
    {
     "n": 1,
@@ -6123,7 +6115,7 @@
     "material": "stillsilver",
     "colour": "#dce2e3",
     "inlays": [],
-    "tris": 32
+    "tris": 24
    },
    {
     "n": 9,
@@ -6131,7 +6123,7 @@
     "material": "green bead",
     "colour": "#3fa898",
     "inlays": [],
-    "tris": 32
+    "tris": 24
    },
    {
     "n": 10,
@@ -6139,7 +6131,7 @@
     "material": "stillsilver",
     "colour": "#dce2e3",
     "inlays": [],
-    "tris": 32
+    "tris": 24
    },
    {
     "n": 11,
@@ -6147,7 +6139,7 @@
     "material": "green bead",
     "colour": "#3fa898",
     "inlays": [],
-    "tris": 32
+    "tris": 24
    },
    {
     "n": 12,
@@ -6164,19 +6156,19 @@
  "stillsilver_polearm": {
   "id": "stillsilver_polearm",
   "name": "Stillsilver Polearm",
-  "tris": 922,
-  "gpu_verts": 915,
+  "tris": 874,
+  "gpu_verts": 886,
   "open_edges": 0,
   "slivers": 0,
   "size": [
    0.412,
-   0.063,
-   2.081
+   0.064,
+   2.082
   ],
   "min": [
    -0.283,
    -0.032,
-   -0.878
+   -0.879
   ],
   "max": [
    0.13,
@@ -6202,7 +6194,7 @@
     "material": "stillsilver",
     "colour": "#b9c3c8",
     "inlays": [],
-    "tris": 124
+    "tris": 108
    },
    {
     "n": 1,
@@ -6285,7 +6277,7 @@
     "material": "stillsilver",
     "colour": "#dce2e3",
     "inlays": [],
-    "tris": 32
+    "tris": 24
    },
    {
     "n": 11,
@@ -6293,7 +6285,7 @@
     "material": "green bead",
     "colour": "#3fa898",
     "inlays": [],
-    "tris": 32
+    "tris": 24
    },
    {
     "n": 12,
@@ -6301,7 +6293,7 @@
     "material": "stillsilver",
     "colour": "#dce2e3",
     "inlays": [],
-    "tris": 32
+    "tris": 24
    },
    {
     "n": 13,
@@ -6309,15 +6301,15 @@
     "material": "green bead",
     "colour": "#3fa898",
     "inlays": [],
-    "tris": 32
+    "tris": 24
    }
   ]
  },
  "stillsilver_crossbow": {
   "id": "stillsilver_crossbow",
   "name": "Stillsilver Crossbow",
-  "tris": 902,
-  "gpu_verts": 799,
+  "tris": 870,
+  "gpu_verts": 783,
   "open_edges": 0,
   "slivers": 0,
   "size": [
@@ -6401,7 +6393,7 @@
     "material": "stillsilver",
     "colour": "#dce2e3",
     "inlays": [],
-    "tris": 32
+    "tris": 24
    },
    {
     "n": 5,
@@ -6409,7 +6401,7 @@
     "material": "green bead",
     "colour": "#3fa898",
     "inlays": [],
-    "tris": 32
+    "tris": 24
    },
    {
     "n": 6,
@@ -6417,7 +6409,7 @@
     "material": "stillsilver",
     "colour": "#dce2e3",
     "inlays": [],
-    "tris": 32
+    "tris": 24
    },
    {
     "n": 7,
@@ -6425,7 +6417,7 @@
     "material": "green bead",
     "colour": "#3fa898",
     "inlays": [],
-    "tris": 32
+    "tris": 24
    },
    {
     "n": 8,
@@ -6581,13 +6573,13 @@
  "stillsilver_hatchet": {
   "id": "stillsilver_hatchet",
   "name": "Stillsilver Hatchet",
-  "tris": 870,
-  "gpu_verts": 864,
+  "tris": 838,
+  "gpu_verts": 848,
   "open_edges": 0,
   "slivers": 0,
   "size": [
    0.275,
-   0.069,
+   0.07,
    0.707
   ],
   "min": [
@@ -6705,7 +6697,7 @@
     "material": "stillsilver",
     "colour": "#dce2e3",
     "inlays": [],
-    "tris": 32
+    "tris": 24
    },
    {
     "n": 12,
@@ -6713,7 +6705,7 @@
     "material": "green bead",
     "colour": "#3fa898",
     "inlays": [],
-    "tris": 32
+    "tris": 24
    },
    {
     "n": 13,
@@ -6721,7 +6713,7 @@
     "material": "stillsilver",
     "colour": "#dce2e3",
     "inlays": [],
-    "tris": 32
+    "tris": 24
    },
    {
     "n": 14,
@@ -6729,30 +6721,30 @@
     "material": "green bead",
     "colour": "#3fa898",
     "inlays": [],
-    "tris": 32
+    "tris": 24
    }
   ]
  },
  "stillsilver_pickaxe": {
   "id": "stillsilver_pickaxe",
   "name": "Stillsilver Pickaxe",
-  "tris": 856,
-  "gpu_verts": 818,
+  "tris": 824,
+  "gpu_verts": 802,
   "open_edges": 0,
   "slivers": 0,
   "size": [
    0.474,
-   0.072,
+   0.073,
    0.796
   ],
   "min": [
    -0.236,
-   -0.036,
+   -0.037,
    -0.244
   ],
   "max": [
    0.238,
-   0.036,
+   0.037,
    0.552
   ],
   "anchors": {
@@ -6860,7 +6852,7 @@
     "material": "stillsilver",
     "colour": "#dce2e3",
     "inlays": [],
-    "tris": 32
+    "tris": 24
    },
    {
     "n": 12,
@@ -6868,7 +6860,7 @@
     "material": "green bead",
     "colour": "#3fa898",
     "inlays": [],
-    "tris": 32
+    "tris": 24
    },
    {
     "n": 13,
@@ -6876,7 +6868,7 @@
     "material": "stillsilver",
     "colour": "#dce2e3",
     "inlays": [],
-    "tris": 32
+    "tris": 24
    },
    {
     "n": 14,
@@ -6884,7 +6876,7 @@
     "material": "green bead",
     "colour": "#3fa898",
     "inlays": [],
-    "tris": 32
+    "tris": 24
    }
   ]
  }
