@@ -281,3 +281,17 @@ Standing, running, casting, chopping, kneeling and arms overhead, as still momen
 3. **The front scale looks like a tongue of cloth, and the hip shells like petals.** Their ends are soft and round. Add the split and a shallow point to the front scale, and a thinner, harder lip on both.
 
 Not blocking: the thigh covering the front scale in the run, and the hand in the hip shell in casting at 1.2 s. Polish: tiny thorn-like bits stand out at the shin and forearm straps.
+
+## Slag beetle corrected, Volkhari rebuilt (5e3d0c90, both bodies)
+
+![Slag beetle above, Volkhari below: front, three-quarter, back; at 7.5 m, running, casting, chopping, kneeling](slag_beetle_5_volkhari_4.jpg)
+
+Standing, running, casting, chopping, kneeling and arms overhead, as still moments.
+
+**Slag beetle: pass, ready for Collin.** The split collar now leads the eye into the chest shells, the wing cases cover the back and lap over the belt, and the front scale reads as shell. The extra 5 mm over the belt does not show. For the paint: in casting from behind the wing cases still sink into the black shirt. Give them a clear pale lip and keep the shirt a step apart from them.
+
+**Volkhari flameward: one small round.** The strongest change after Flaremoth. The band can be followed over shoulder, chest and back, the knot with its beads is a clear focal point, and the wraps on arms and legs look skilled. It no longer looks ordinary.
+1. **Yes, the lines read as sport stripes.** Four pale lines of the same width at the same distance do that at both cameras, and the two lines down the back of the hood add a racing stripe. Keep the pale edge on the outermost fold, let the inner folds show by their shadow, or make the distances clearly uneven. On the hood, one pale edge is enough.
+2. **The strips break on the raised shoulder** in casting at 2.8 s, on both bodies, and it shows at the closest zoom. Fewer lines will help; what remains must stay whole.
+Not blocking: 26,000 triangles, as long as the game's speed test agrees. Polish: the flame-shaped fold behind hangs like a pod; a flatter tip lying on the back would look more like cloth.
+For Collin: the diamond marks of the concept sheet are left out, because painted marks still need Collin's approval.
