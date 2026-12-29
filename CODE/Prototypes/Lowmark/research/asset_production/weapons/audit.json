@@ -3944,22 +3944,22 @@
   "id": "deepwrought_mace",
   "name": "Deepwrought Mace",
   "tris": 740,
-  "gpu_verts": 1280,
+  "gpu_verts": 1248,
   "open_edges": 0,
   "slivers": 0,
   "size": [
-   0.186,
-   0.186,
+   0.191,
+   0.191,
    0.852
   ],
   "min": [
-   -0.093,
-   -0.093,
+   -0.096,
+   -0.096,
    -0.2
   ],
   "max": [
-   0.093,
-   0.093,
+   0.096,
+   0.096,
    0.652
   ],
   "anchors": {
@@ -4112,7 +4112,7 @@
   "id": "deepwrought_warhammer",
   "name": "Deepwrought Warhammer",
   "tris": 612,
-  "gpu_verts": 1040,
+  "gpu_verts": 1024,
   "open_edges": 0,
   "slivers": 0,
   "size": [
@@ -4258,17 +4258,17 @@
   "slivers": 0,
   "size": [
    0.448,
-   0.072,
+   0.085,
    1.077
   ],
   "min": [
    -0.29,
-   -0.036,
+   -0.042,
    -0.285
   ],
   "max": [
    0.158,
-   0.036,
+   0.042,
    0.792
   ],
   "anchors": {
@@ -4373,22 +4373,22 @@
   "id": "deepwrought_spear",
   "name": "Deepwrought Spear",
   "tris": 472,
-  "gpu_verts": 768,
+  "gpu_verts": 784,
   "open_edges": 0,
   "slivers": 0,
   "size": [
    0.148,
-   0.061,
+   0.07,
    2.109
   ],
   "min": [
    -0.074,
-   -0.031,
+   -0.035,
    -0.89
   ],
   "max": [
    0.074,
-   0.031,
+   0.035,
    1.219
   ],
   "anchors": {
@@ -4484,22 +4484,22 @@
   "id": "deepwrought_polearm",
   "name": "Deepwrought Polearm",
   "tris": 502,
-  "gpu_verts": 810,
+  "gpu_verts": 826,
   "open_edges": 0,
   "slivers": 0,
   "size": [
    0.31,
-   0.065,
+   0.07,
    2.118
   ],
   "min": [
    -0.226,
-   -0.032,
+   -0.035,
    -0.89
   ],
   "max": [
    0.084,
-   0.032,
+   0.035,
    1.228
   ],
   "anchors": {
@@ -4949,6 +4949,1942 @@
     "colour": "#b08a45",
     "inlays": [],
     "tris": 12
+   }
+  ]
+ },
+ "stillsilver_dagger": {
+  "id": "stillsilver_dagger",
+  "name": "Stillsilver Dagger",
+  "tris": 760,
+  "gpu_verts": 670,
+  "open_edges": 0,
+  "slivers": 0,
+  "size": [
+   0.14,
+   0.058,
+   0.448
+  ],
+  "min": [
+   -0.069,
+   -0.029,
+   -0.088
+  ],
+  "max": [
+   0.071,
+   0.029,
+   0.359
+  ],
+  "anchors": {
+   "tip": [
+    0.005,
+    0,
+    0.36
+   ]
+  },
+  "parts": [
+   {
+    "n": 0,
+    "name": "blade",
+    "material": "stillsilver",
+    "colour": "#b9c3c8",
+    "inlays": [
+     "#7d97a5"
+    ],
+    "tris": 146
+   },
+   {
+    "n": 1,
+    "name": "guard",
+    "material": "stillsilver",
+    "colour": "#b9c3c8",
+    "inlays": [],
+    "tris": 78
+   },
+   {
+    "n": 2,
+    "name": "curl",
+    "material": "stillsilver",
+    "colour": "#dce2e3",
+    "inlays": [],
+    "tris": 68
+   },
+   {
+    "n": 3,
+    "name": "seat_f",
+    "material": "stillsilver",
+    "colour": "#dce2e3",
+    "inlays": [],
+    "tris": 32
+   },
+   {
+    "n": 4,
+    "name": "bead_f",
+    "material": "green bead",
+    "colour": "#3fa898",
+    "inlays": [],
+    "tris": 32
+   },
+   {
+    "n": 5,
+    "name": "seat_b",
+    "material": "stillsilver",
+    "colour": "#dce2e3",
+    "inlays": [],
+    "tris": 32
+   },
+   {
+    "n": 6,
+    "name": "bead_b",
+    "material": "green bead",
+    "colour": "#3fa898",
+    "inlays": [],
+    "tris": 32
+   },
+   {
+    "n": 7,
+    "name": "pommel",
+    "material": "stillsilver",
+    "colour": "#b9c3c8",
+    "inlays": [],
+    "tris": 124
+   },
+   {
+    "n": 8,
+    "name": "grip",
+    "material": "warm wood",
+    "colour": "#8a5b3a",
+    "inlays": [],
+    "tris": 32
+   },
+   {
+    "n": 9,
+    "name": "collar",
+    "material": "stillsilver",
+    "colour": "#b9c3c8",
+    "inlays": [],
+    "tris": 32
+   },
+   {
+    "n": 10,
+    "name": "cord_0",
+    "material": "tan cord",
+    "colour": "#c09a63",
+    "inlays": [],
+    "tris": 76
+   },
+   {
+    "n": 11,
+    "name": "cord_1",
+    "material": "tan cord",
+    "colour": "#c09a63",
+    "inlays": [],
+    "tris": 76
+   }
+  ]
+ },
+ "stillsilver_sword": {
+  "id": "stillsilver_sword",
+  "name": "Stillsilver Sword",
+  "tris": 808,
+  "gpu_verts": 720,
+  "open_edges": 0,
+  "slivers": 0,
+  "size": [
+   0.196,
+   0.064,
+   0.933
+  ],
+  "min": [
+   -0.097,
+   -0.032,
+   -0.113
+  ],
+  "max": [
+   0.099,
+   0.032,
+   0.82
+  ],
+  "anchors": {
+   "tip": [
+    0.02,
+    0,
+    0.82
+   ]
+  },
+  "parts": [
+   {
+    "n": 0,
+    "name": "blade",
+    "material": "stillsilver",
+    "colour": "#b9c3c8",
+    "inlays": [
+     "#7d97a5"
+    ],
+    "tris": 194
+   },
+   {
+    "n": 1,
+    "name": "guard",
+    "material": "stillsilver",
+    "colour": "#b9c3c8",
+    "inlays": [],
+    "tris": 78
+   },
+   {
+    "n": 2,
+    "name": "curl",
+    "material": "stillsilver",
+    "colour": "#dce2e3",
+    "inlays": [],
+    "tris": 68
+   },
+   {
+    "n": 3,
+    "name": "seat_f",
+    "material": "stillsilver",
+    "colour": "#dce2e3",
+    "inlays": [],
+    "tris": 32
+   },
+   {
+    "n": 4,
+    "name": "bead_f",
+    "material": "green bead",
+    "colour": "#3fa898",
+    "inlays": [],
+    "tris": 32
+   },
+   {
+    "n": 5,
+    "name": "seat_b",
+    "material": "stillsilver",
+    "colour": "#dce2e3",
+    "inlays": [],
+    "tris": 32
+   },
+   {
+    "n": 6,
+    "name": "bead_b",
+    "material": "green bead",
+    "colour": "#3fa898",
+    "inlays": [],
+    "tris": 32
+   },
+   {
+    "n": 7,
+    "name": "pommel",
+    "material": "stillsilver",
+    "colour": "#b9c3c8",
+    "inlays": [],
+    "tris": 124
+   },
+   {
+    "n": 8,
+    "name": "grip",
+    "material": "warm wood",
+    "colour": "#8a5b3a",
+    "inlays": [],
+    "tris": 32
+   },
+   {
+    "n": 9,
+    "name": "collar",
+    "material": "stillsilver",
+    "colour": "#b9c3c8",
+    "inlays": [],
+    "tris": 32
+   },
+   {
+    "n": 10,
+    "name": "cord_0",
+    "material": "tan cord",
+    "colour": "#c09a63",
+    "inlays": [],
+    "tris": 76
+   },
+   {
+    "n": 11,
+    "name": "cord_1",
+    "material": "tan cord",
+    "colour": "#c09a63",
+    "inlays": [],
+    "tris": 76
+   }
+  ]
+ },
+ "stillsilver_curved_sword": {
+  "id": "stillsilver_curved_sword",
+  "name": "Stillsilver Curved Sword",
+  "tris": 912,
+  "gpu_verts": 812,
+  "open_edges": 0,
+  "slivers": 0,
+  "size": [
+   0.207,
+   0.064,
+   0.932
+  ],
+  "min": [
+   -0.111,
+   -0.032,
+   -0.113
+  ],
+  "max": [
+   0.097,
+   0.032,
+   0.819
+  ],
+  "anchors": {
+   "tip": [
+    0.003,
+    0,
+    0.82
+   ]
+  },
+  "parts": [
+   {
+    "n": 0,
+    "name": "blade",
+    "material": "stillsilver",
+    "colour": "#b9c3c8",
+    "inlays": [
+     "#7d97a5"
+    ],
+    "tris": 298
+   },
+   {
+    "n": 1,
+    "name": "guard",
+    "material": "stillsilver",
+    "colour": "#b9c3c8",
+    "inlays": [],
+    "tris": 78
+   },
+   {
+    "n": 2,
+    "name": "curl",
+    "material": "stillsilver",
+    "colour": "#dce2e3",
+    "inlays": [],
+    "tris": 68
+   },
+   {
+    "n": 3,
+    "name": "seat_f",
+    "material": "stillsilver",
+    "colour": "#dce2e3",
+    "inlays": [],
+    "tris": 32
+   },
+   {
+    "n": 4,
+    "name": "bead_f",
+    "material": "green bead",
+    "colour": "#3fa898",
+    "inlays": [],
+    "tris": 32
+   },
+   {
+    "n": 5,
+    "name": "seat_b",
+    "material": "stillsilver",
+    "colour": "#dce2e3",
+    "inlays": [],
+    "tris": 32
+   },
+   {
+    "n": 6,
+    "name": "bead_b",
+    "material": "green bead",
+    "colour": "#3fa898",
+    "inlays": [],
+    "tris": 32
+   },
+   {
+    "n": 7,
+    "name": "pommel",
+    "material": "stillsilver",
+    "colour": "#b9c3c8",
+    "inlays": [],
+    "tris": 124
+   },
+   {
+    "n": 8,
+    "name": "grip",
+    "material": "warm wood",
+    "colour": "#8a5b3a",
+    "inlays": [],
+    "tris": 32
+   },
+   {
+    "n": 9,
+    "name": "collar",
+    "material": "stillsilver",
+    "colour": "#b9c3c8",
+    "inlays": [],
+    "tris": 32
+   },
+   {
+    "n": 10,
+    "name": "cord_0",
+    "material": "tan cord",
+    "colour": "#c09a63",
+    "inlays": [],
+    "tris": 76
+   },
+   {
+    "n": 11,
+    "name": "cord_1",
+    "material": "tan cord",
+    "colour": "#c09a63",
+    "inlays": [],
+    "tris": 76
+   }
+  ]
+ },
+ "stillsilver_greatsword": {
+  "id": "stillsilver_greatsword",
+  "name": "Stillsilver Greatsword",
+  "tris": 1084,
+  "gpu_verts": 1018,
+  "open_edges": 0,
+  "slivers": 0,
+  "size": [
+   0.558,
+   0.08,
+   1.561
+  ],
+  "min": [
+   -0.262,
+   -0.04,
+   -0.282
+  ],
+  "max": [
+   0.296,
+   0.04,
+   1.279
+  ],
+  "anchors": {
+   "grip_L": [
+    0,
+    0,
+    -0.18
+   ],
+   "tip": [
+    0.067,
+    0,
+    1.28
+   ]
+  },
+  "parts": [
+   {
+    "n": 0,
+    "name": "blade",
+    "material": "stillsilver",
+    "colour": "#b9c3c8",
+    "inlays": [
+     "#7d97a5"
+    ],
+    "tris": 330
+   },
+   {
+    "n": 1,
+    "name": "guard",
+    "material": "stillsilver",
+    "colour": "#b9c3c8",
+    "inlays": [],
+    "tris": 106
+   },
+   {
+    "n": 2,
+    "name": "curl",
+    "material": "stillsilver",
+    "colour": "#dce2e3",
+    "inlays": [],
+    "tris": 68
+   },
+   {
+    "n": 3,
+    "name": "seat_f",
+    "material": "stillsilver",
+    "colour": "#dce2e3",
+    "inlays": [],
+    "tris": 32
+   },
+   {
+    "n": 4,
+    "name": "bead_f",
+    "material": "green bead",
+    "colour": "#3fa898",
+    "inlays": [],
+    "tris": 32
+   },
+   {
+    "n": 5,
+    "name": "seat_b",
+    "material": "stillsilver",
+    "colour": "#dce2e3",
+    "inlays": [],
+    "tris": 32
+   },
+   {
+    "n": 6,
+    "name": "bead_b",
+    "material": "green bead",
+    "colour": "#3fa898",
+    "inlays": [],
+    "tris": 32
+   },
+   {
+    "n": 7,
+    "name": "pommel",
+    "material": "stillsilver",
+    "colour": "#b9c3c8",
+    "inlays": [],
+    "tris": 124
+   },
+   {
+    "n": 8,
+    "name": "grip",
+    "material": "warm wood",
+    "colour": "#8a5b3a",
+    "inlays": [],
+    "tris": 48
+   },
+   {
+    "n": 9,
+    "name": "collar",
+    "material": "stillsilver",
+    "colour": "#b9c3c8",
+    "inlays": [],
+    "tris": 32
+   },
+   {
+    "n": 10,
+    "name": "ring",
+    "material": "stillsilver",
+    "colour": "#b9c3c8",
+    "inlays": [],
+    "tris": 32
+   },
+   {
+    "n": 11,
+    "name": "cord_0",
+    "material": "tan cord",
+    "colour": "#c09a63",
+    "inlays": [],
+    "tris": 108
+   },
+   {
+    "n": 12,
+    "name": "cord_1",
+    "material": "tan cord",
+    "colour": "#c09a63",
+    "inlays": [],
+    "tris": 108
+   }
+  ]
+ },
+ "stillsilver_mace": {
+  "id": "stillsilver_mace",
+  "name": "Stillsilver Mace",
+  "tris": 1032,
+  "gpu_verts": 1007,
+  "open_edges": 0,
+  "slivers": 0,
+  "size": [
+   0.191,
+   0.177,
+   0.908
+  ],
+  "min": [
+   -0.095,
+   -0.088,
+   -0.203
+  ],
+  "max": [
+   0.095,
+   0.088,
+   0.706
+  ],
+  "anchors": {
+   "tip": [
+    0,
+    0,
+    0.703
+   ]
+  },
+  "parts": [
+   {
+    "n": 0,
+    "name": "drop",
+    "material": "stillsilver",
+    "colour": "#b9c3c8",
+    "inlays": [],
+    "tris": 124
+   },
+   {
+    "n": 1,
+    "name": "drop_ridge",
+    "material": "stillsilver",
+    "colour": "#dce2e3",
+    "inlays": [],
+    "tris": 68
+   },
+   {
+    "n": 2,
+    "name": "wood",
+    "material": "pale wood",
+    "colour": "#8a5b3a",
+    "inlays": [],
+    "tris": 16
+   },
+   {
+    "n": 3,
+    "name": "braid",
+    "material": "dark braid",
+    "colour": "#46525b",
+    "inlays": [],
+    "tris": 16
+   },
+   {
+    "n": 4,
+    "name": "ring_low",
+    "material": "stillsilver",
+    "colour": "#dce2e3",
+    "inlays": [],
+    "tris": 32
+   },
+   {
+    "n": 5,
+    "name": "ring_high",
+    "material": "stillsilver",
+    "colour": "#dce2e3",
+    "inlays": [],
+    "tris": 32
+   },
+   {
+    "n": 6,
+    "name": "neck",
+    "material": "stillsilver",
+    "colour": "#b9c3c8",
+    "inlays": [],
+    "tris": 44
+   },
+   {
+    "n": 7,
+    "name": "neck_ridge",
+    "material": "stillsilver",
+    "colour": "#dce2e3",
+    "inlays": [],
+    "tris": 92
+   },
+   {
+    "n": 8,
+    "name": "seat_f",
+    "material": "stillsilver",
+    "colour": "#dce2e3",
+    "inlays": [],
+    "tris": 32
+   },
+   {
+    "n": 9,
+    "name": "bead_f",
+    "material": "green bead",
+    "colour": "#3fa898",
+    "inlays": [],
+    "tris": 32
+   },
+   {
+    "n": 10,
+    "name": "seat_b",
+    "material": "stillsilver",
+    "colour": "#dce2e3",
+    "inlays": [],
+    "tris": 32
+   },
+   {
+    "n": 11,
+    "name": "bead_b",
+    "material": "green bead",
+    "colour": "#3fa898",
+    "inlays": [],
+    "tris": 32
+   },
+   {
+    "n": 12,
+    "name": "head",
+    "material": "stillsilver",
+    "colour": "#7d97a5",
+    "inlays": [],
+    "tris": 100
+   },
+   {
+    "n": 13,
+    "name": "swirl_0",
+    "material": "stillsilver",
+    "colour": "#dce2e3",
+    "inlays": [],
+    "tris": 52
+   },
+   {
+    "n": 14,
+    "name": "swirl_1",
+    "material": "stillsilver",
+    "colour": "#dce2e3",
+    "inlays": [],
+    "tris": 52
+   },
+   {
+    "n": 15,
+    "name": "swirl_2",
+    "material": "stillsilver",
+    "colour": "#dce2e3",
+    "inlays": [],
+    "tris": 52
+   },
+   {
+    "n": 16,
+    "name": "swirl_3",
+    "material": "stillsilver",
+    "colour": "#dce2e3",
+    "inlays": [],
+    "tris": 52
+   },
+   {
+    "n": 17,
+    "name": "swirl_4",
+    "material": "stillsilver",
+    "colour": "#dce2e3",
+    "inlays": [],
+    "tris": 52
+   },
+   {
+    "n": 18,
+    "name": "swirl_5",
+    "material": "stillsilver",
+    "colour": "#dce2e3",
+    "inlays": [],
+    "tris": 52
+   },
+   {
+    "n": 19,
+    "name": "curl",
+    "material": "stillsilver",
+    "colour": "#dce2e3",
+    "inlays": [],
+    "tris": 68
+   }
+  ]
+ },
+ "stillsilver_warhammer": {
+  "id": "stillsilver_warhammer",
+  "name": "Stillsilver Warhammer",
+  "tris": 1088,
+  "gpu_verts": 973,
+  "open_edges": 0,
+  "slivers": 0,
+  "size": [
+   0.439,
+   0.17,
+   1.069
+  ],
+  "min": [
+   -0.226,
+   -0.085,
+   -0.283
+  ],
+  "max": [
+   0.213,
+   0.085,
+   0.786
+  ],
+  "anchors": {
+   "grip_L": [
+    0,
+    0,
+    0.18
+   ],
+   "tip": [
+    0,
+    0,
+    0.785
+   ]
+  },
+  "parts": [
+   {
+    "n": 0,
+    "name": "drop",
+    "material": "stillsilver",
+    "colour": "#b9c3c8",
+    "inlays": [],
+    "tris": 124
+   },
+   {
+    "n": 1,
+    "name": "drop_ridge",
+    "material": "stillsilver",
+    "colour": "#dce2e3",
+    "inlays": [],
+    "tris": 68
+   },
+   {
+    "n": 2,
+    "name": "wood",
+    "material": "pale wood",
+    "colour": "#8a5b3a",
+    "inlays": [],
+    "tris": 16
+   },
+   {
+    "n": 3,
+    "name": "braid",
+    "material": "dark braid",
+    "colour": "#46525b",
+    "inlays": [],
+    "tris": 16
+   },
+   {
+    "n": 4,
+    "name": "ring_low",
+    "material": "stillsilver",
+    "colour": "#dce2e3",
+    "inlays": [],
+    "tris": 32
+   },
+   {
+    "n": 5,
+    "name": "ring_high",
+    "material": "stillsilver",
+    "colour": "#dce2e3",
+    "inlays": [],
+    "tris": 32
+   },
+   {
+    "n": 6,
+    "name": "neck",
+    "material": "stillsilver",
+    "colour": "#b9c3c8",
+    "inlays": [],
+    "tris": 44
+   },
+   {
+    "n": 7,
+    "name": "neck_ridge",
+    "material": "stillsilver",
+    "colour": "#dce2e3",
+    "inlays": [],
+    "tris": 92
+   },
+   {
+    "n": 8,
+    "name": "seat_f",
+    "material": "stillsilver",
+    "colour": "#dce2e3",
+    "inlays": [],
+    "tris": 32
+   },
+   {
+    "n": 9,
+    "name": "bead_f",
+    "material": "green bead",
+    "colour": "#3fa898",
+    "inlays": [],
+    "tris": 32
+   },
+   {
+    "n": 10,
+    "name": "seat_b",
+    "material": "stillsilver",
+    "colour": "#dce2e3",
+    "inlays": [],
+    "tris": 32
+   },
+   {
+    "n": 11,
+    "name": "bead_b",
+    "material": "green bead",
+    "colour": "#3fa898",
+    "inlays": [],
+    "tris": 32
+   },
+   {
+    "n": 12,
+    "name": "head",
+    "material": "stillsilver",
+    "colour": "#b9c3c8",
+    "inlays": [],
+    "tris": 156
+   },
+   {
+    "n": 13,
+    "name": "tail",
+    "material": "stillsilver",
+    "colour": "#b9c3c8",
+    "inlays": [],
+    "tris": 140
+   },
+   {
+    "n": 14,
+    "name": "crest",
+    "material": "stillsilver",
+    "colour": "#dce2e3",
+    "inlays": [],
+    "tris": 80
+   },
+   {
+    "n": 15,
+    "name": "wave_f0",
+    "material": "stillsilver",
+    "colour": "#dce2e3",
+    "inlays": [],
+    "tris": 52
+   },
+   {
+    "n": 16,
+    "name": "wave_f1",
+    "material": "stillsilver",
+    "colour": "#dce2e3",
+    "inlays": [],
+    "tris": 28
+   },
+   {
+    "n": 17,
+    "name": "wave_b0",
+    "material": "stillsilver",
+    "colour": "#dce2e3",
+    "inlays": [],
+    "tris": 52
+   },
+   {
+    "n": 18,
+    "name": "wave_b1",
+    "material": "stillsilver",
+    "colour": "#dce2e3",
+    "inlays": [],
+    "tris": 28
+   }
+  ]
+ },
+ "stillsilver_battleaxe": {
+  "id": "stillsilver_battleaxe",
+  "name": "Stillsilver Battleaxe",
+  "tris": 948,
+  "gpu_verts": 909,
+  "open_edges": 0,
+  "slivers": 0,
+  "size": [
+   0.434,
+   0.066,
+   1.121
+  ],
+  "min": [
+   -0.281,
+   -0.033,
+   -0.283
+  ],
+  "max": [
+   0.153,
+   0.033,
+   0.837
+  ],
+  "anchors": {
+   "grip_L": [
+    0,
+    0,
+    0.18
+   ],
+   "tip": [
+    0,
+    0,
+    0.837
+   ]
+  },
+  "parts": [
+   {
+    "n": 0,
+    "name": "drop",
+    "material": "stillsilver",
+    "colour": "#b9c3c8",
+    "inlays": [],
+    "tris": 124
+   },
+   {
+    "n": 1,
+    "name": "drop_ridge",
+    "material": "stillsilver",
+    "colour": "#dce2e3",
+    "inlays": [],
+    "tris": 68
+   },
+   {
+    "n": 2,
+    "name": "wood",
+    "material": "pale wood",
+    "colour": "#8a5b3a",
+    "inlays": [],
+    "tris": 16
+   },
+   {
+    "n": 3,
+    "name": "braid",
+    "material": "dark braid",
+    "colour": "#46525b",
+    "inlays": [],
+    "tris": 16
+   },
+   {
+    "n": 4,
+    "name": "ring_low",
+    "material": "stillsilver",
+    "colour": "#dce2e3",
+    "inlays": [],
+    "tris": 32
+   },
+   {
+    "n": 5,
+    "name": "ring_high",
+    "material": "stillsilver",
+    "colour": "#dce2e3",
+    "inlays": [],
+    "tris": 32
+   },
+   {
+    "n": 6,
+    "name": "neck",
+    "material": "stillsilver",
+    "colour": "#b9c3c8",
+    "inlays": [],
+    "tris": 44
+   },
+   {
+    "n": 7,
+    "name": "neck_ridge",
+    "material": "stillsilver",
+    "colour": "#dce2e3",
+    "inlays": [],
+    "tris": 92
+   },
+   {
+    "n": 8,
+    "name": "head",
+    "material": "stillsilver",
+    "colour": "#b9c3c8",
+    "inlays": [
+     "#7d97a5",
+     "#dce2e3"
+    ],
+    "tris": 328
+   },
+   {
+    "n": 9,
+    "name": "curl",
+    "material": "stillsilver",
+    "colour": "#dce2e3",
+    "inlays": [],
+    "tris": 68
+   },
+   {
+    "n": 10,
+    "name": "seat_f",
+    "material": "stillsilver",
+    "colour": "#dce2e3",
+    "inlays": [],
+    "tris": 32
+   },
+   {
+    "n": 11,
+    "name": "bead_f",
+    "material": "green bead",
+    "colour": "#3fa898",
+    "inlays": [],
+    "tris": 32
+   },
+   {
+    "n": 12,
+    "name": "seat_b",
+    "material": "stillsilver",
+    "colour": "#dce2e3",
+    "inlays": [],
+    "tris": 32
+   },
+   {
+    "n": 13,
+    "name": "bead_b",
+    "material": "green bead",
+    "colour": "#3fa898",
+    "inlays": [],
+    "tris": 32
+   }
+  ]
+ },
+ "stillsilver_spear": {
+  "id": "stillsilver_spear",
+  "name": "Stillsilver Spear",
+  "tris": 778,
+  "gpu_verts": 758,
+  "open_edges": 0,
+  "slivers": 0,
+  "size": [
+   0.148,
+   0.063,
+   2.058
+  ],
+  "min": [
+   -0.074,
+   -0.032,
+   -0.878
+  ],
+  "max": [
+   0.074,
+   0.031,
+   1.18
+  ],
+  "anchors": {
+   "grip_L": [
+    0,
+    0,
+    0.35
+   ],
+   "tip": [
+    0,
+    0,
+    1.18
+   ]
+  },
+  "parts": [
+   {
+    "n": 0,
+    "name": "drop",
+    "material": "stillsilver",
+    "colour": "#b9c3c8",
+    "inlays": [],
+    "tris": 124
+   },
+   {
+    "n": 1,
+    "name": "drop_ridge",
+    "material": "stillsilver",
+    "colour": "#dce2e3",
+    "inlays": [],
+    "tris": 68
+   },
+   {
+    "n": 2,
+    "name": "wood",
+    "material": "pale wood",
+    "colour": "#8a5b3a",
+    "inlays": [],
+    "tris": 16
+   },
+   {
+    "n": 3,
+    "name": "braid",
+    "material": "dark braid",
+    "colour": "#46525b",
+    "inlays": [],
+    "tris": 16
+   },
+   {
+    "n": 4,
+    "name": "ring_low",
+    "material": "stillsilver",
+    "colour": "#dce2e3",
+    "inlays": [],
+    "tris": 32
+   },
+   {
+    "n": 5,
+    "name": "ring_high",
+    "material": "stillsilver",
+    "colour": "#dce2e3",
+    "inlays": [],
+    "tris": 32
+   },
+   {
+    "n": 6,
+    "name": "neck",
+    "material": "stillsilver",
+    "colour": "#b9c3c8",
+    "inlays": [],
+    "tris": 44
+   },
+   {
+    "n": 7,
+    "name": "neck_ridge",
+    "material": "stillsilver",
+    "colour": "#dce2e3",
+    "inlays": [],
+    "tris": 92
+   },
+   {
+    "n": 8,
+    "name": "seat_f",
+    "material": "stillsilver",
+    "colour": "#dce2e3",
+    "inlays": [],
+    "tris": 32
+   },
+   {
+    "n": 9,
+    "name": "bead_f",
+    "material": "green bead",
+    "colour": "#3fa898",
+    "inlays": [],
+    "tris": 32
+   },
+   {
+    "n": 10,
+    "name": "seat_b",
+    "material": "stillsilver",
+    "colour": "#dce2e3",
+    "inlays": [],
+    "tris": 32
+   },
+   {
+    "n": 11,
+    "name": "bead_b",
+    "material": "green bead",
+    "colour": "#3fa898",
+    "inlays": [],
+    "tris": 32
+   },
+   {
+    "n": 12,
+    "name": "head",
+    "material": "stillsilver",
+    "colour": "#b9c3c8",
+    "inlays": [
+     "#7d97a5"
+    ],
+    "tris": 226
+   }
+  ]
+ },
+ "stillsilver_polearm": {
+  "id": "stillsilver_polearm",
+  "name": "Stillsilver Polearm",
+  "tris": 922,
+  "gpu_verts": 915,
+  "open_edges": 0,
+  "slivers": 0,
+  "size": [
+   0.412,
+   0.063,
+   2.081
+  ],
+  "min": [
+   -0.283,
+   -0.032,
+   -0.878
+  ],
+  "max": [
+   0.13,
+   0.031,
+   1.203
+  ],
+  "anchors": {
+   "grip_L": [
+    0,
+    0,
+    0.35
+   ],
+   "tip": [
+    0,
+    0,
+    1.203
+   ]
+  },
+  "parts": [
+   {
+    "n": 0,
+    "name": "drop",
+    "material": "stillsilver",
+    "colour": "#b9c3c8",
+    "inlays": [],
+    "tris": 124
+   },
+   {
+    "n": 1,
+    "name": "drop_ridge",
+    "material": "stillsilver",
+    "colour": "#dce2e3",
+    "inlays": [],
+    "tris": 68
+   },
+   {
+    "n": 2,
+    "name": "wood",
+    "material": "pale wood",
+    "colour": "#8a5b3a",
+    "inlays": [],
+    "tris": 16
+   },
+   {
+    "n": 3,
+    "name": "braid",
+    "material": "dark braid",
+    "colour": "#46525b",
+    "inlays": [],
+    "tris": 16
+   },
+   {
+    "n": 4,
+    "name": "ring_low",
+    "material": "stillsilver",
+    "colour": "#dce2e3",
+    "inlays": [],
+    "tris": 32
+   },
+   {
+    "n": 5,
+    "name": "ring_high",
+    "material": "stillsilver",
+    "colour": "#dce2e3",
+    "inlays": [],
+    "tris": 32
+   },
+   {
+    "n": 6,
+    "name": "neck",
+    "material": "stillsilver",
+    "colour": "#b9c3c8",
+    "inlays": [],
+    "tris": 44
+   },
+   {
+    "n": 7,
+    "name": "neck_ridge",
+    "material": "stillsilver",
+    "colour": "#dce2e3",
+    "inlays": [],
+    "tris": 92
+   },
+   {
+    "n": 8,
+    "name": "head",
+    "material": "stillsilver",
+    "colour": "#b9c3c8",
+    "inlays": [
+     "#7d97a5",
+     "#dce2e3"
+    ],
+    "tris": 316
+   },
+   {
+    "n": 9,
+    "name": "spike",
+    "material": "stillsilver",
+    "colour": "#b9c3c8",
+    "inlays": [],
+    "tris": 54
+   },
+   {
+    "n": 10,
+    "name": "seat_f",
+    "material": "stillsilver",
+    "colour": "#dce2e3",
+    "inlays": [],
+    "tris": 32
+   },
+   {
+    "n": 11,
+    "name": "bead_f",
+    "material": "green bead",
+    "colour": "#3fa898",
+    "inlays": [],
+    "tris": 32
+   },
+   {
+    "n": 12,
+    "name": "seat_b",
+    "material": "stillsilver",
+    "colour": "#dce2e3",
+    "inlays": [],
+    "tris": 32
+   },
+   {
+    "n": 13,
+    "name": "bead_b",
+    "material": "green bead",
+    "colour": "#3fa898",
+    "inlays": [],
+    "tris": 32
+   }
+  ]
+ },
+ "stillsilver_crossbow": {
+  "id": "stillsilver_crossbow",
+  "name": "Stillsilver Crossbow",
+  "tris": 902,
+  "gpu_verts": 799,
+  "open_edges": 0,
+  "slivers": 0,
+  "size": [
+   0.767,
+   0.677,
+   0.19
+  ],
+  "min": [
+   -0.648,
+   -0.338,
+   -0.086
+  ],
+  "max": [
+   0.119,
+   0.338,
+   0.104
+  ],
+  "anchors": {
+   "string_top": [
+    -0.424,
+    -0.3,
+    0.076
+   ],
+   "string_bot": [
+    -0.424,
+    0.3,
+    0.076
+   ],
+   "nock": [
+    -0.424,
+    0,
+    0.076
+   ],
+   "grip_L": [
+    -0.27,
+    0,
+    0.055
+   ],
+   "tip": [
+    -0.648,
+    0,
+    0.062
+   ]
+  },
+  "parts": [
+   {
+    "n": 0,
+    "name": "stock",
+    "material": "dark warm wood",
+    "colour": "#6b4a38",
+    "inlays": [],
+    "tris": 108
+   },
+   {
+    "n": 1,
+    "name": "hand_grip",
+    "material": "dark warm wood",
+    "colour": "#6b4a38",
+    "inlays": [],
+    "tris": 76
+   },
+   {
+    "n": 2,
+    "name": "rail",
+    "material": "stillsilver",
+    "colour": "#b9c3c8",
+    "inlays": [],
+    "tris": 80
+   },
+   {
+    "n": 3,
+    "name": "crest",
+    "material": "stillsilver",
+    "colour": "#dce2e3",
+    "inlays": [],
+    "tris": 116
+   },
+   {
+    "n": 4,
+    "name": "seat_f",
+    "material": "stillsilver",
+    "colour": "#dce2e3",
+    "inlays": [],
+    "tris": 32
+   },
+   {
+    "n": 5,
+    "name": "bead_f",
+    "material": "green bead",
+    "colour": "#3fa898",
+    "inlays": [],
+    "tris": 32
+   },
+   {
+    "n": 6,
+    "name": "seat_b",
+    "material": "stillsilver",
+    "colour": "#dce2e3",
+    "inlays": [],
+    "tris": 32
+   },
+   {
+    "n": 7,
+    "name": "bead_b",
+    "material": "green bead",
+    "colour": "#3fa898",
+    "inlays": [],
+    "tris": 32
+   },
+   {
+    "n": 8,
+    "name": "beak",
+    "material": "stillsilver",
+    "colour": "#dce2e3",
+    "inlays": [],
+    "tris": 34
+   },
+   {
+    "n": 9,
+    "name": "trigger_ring",
+    "material": "stillsilver",
+    "colour": "#b9c3c8",
+    "inlays": [],
+    "tris": 44
+   },
+   {
+    "n": 10,
+    "name": "limb_l",
+    "material": "stillsilver",
+    "colour": "#b9c3c8",
+    "inlays": [],
+    "tris": 104
+   },
+   {
+    "n": 11,
+    "name": "lash_l",
+    "material": "rope",
+    "colour": "#c2ab88",
+    "inlays": [],
+    "tris": 24
+   },
+   {
+    "n": 12,
+    "name": "knot_l",
+    "material": "rope",
+    "colour": "#c2ab88",
+    "inlays": [],
+    "tris": 24
+   },
+   {
+    "n": 13,
+    "name": "limb_r",
+    "material": "stillsilver",
+    "colour": "#b9c3c8",
+    "inlays": [],
+    "tris": 104
+   },
+   {
+    "n": 14,
+    "name": "lash_r",
+    "material": "rope",
+    "colour": "#c2ab88",
+    "inlays": [],
+    "tris": 24
+   },
+   {
+    "n": 15,
+    "name": "knot_r",
+    "material": "rope",
+    "colour": "#c2ab88",
+    "inlays": [],
+    "tris": 24
+   },
+   {
+    "n": 16,
+    "name": "string",
+    "material": "waxed string",
+    "colour": "#d1c5aa",
+    "inlays": [],
+    "tris": 12
+   }
+  ]
+ },
+ "stillsilver_shield": {
+  "id": "stillsilver_shield",
+  "name": "Stillsilver Shield",
+  "tris": 942,
+  "gpu_verts": 824,
+  "open_edges": 0,
+  "slivers": 0,
+  "size": [
+   0.551,
+   0.242,
+   0.911
+  ],
+  "min": [
+   -0.185,
+   -0.197,
+   -0.501
+  ],
+  "max": [
+   0.366,
+   0.045,
+   0.41
+  ],
+  "anchors": {},
+  "parts": [
+   {
+    "n": 0,
+    "name": "field",
+    "material": "stillsilver",
+    "colour": "#b9c3c8",
+    "inlays": [
+     "#7d97a5",
+     "#dce2e3"
+    ],
+    "tris": 628
+   },
+   {
+    "n": 1,
+    "name": "arm",
+    "material": "stillsilver",
+    "colour": "#dce2e3",
+    "inlays": [],
+    "tris": 82
+   },
+   {
+    "n": 2,
+    "name": "foot_scroll",
+    "material": "stillsilver",
+    "colour": "#dce2e3",
+    "inlays": [],
+    "tris": 68
+   },
+   {
+    "n": 3,
+    "name": "bead",
+    "material": "green bead",
+    "colour": "#3fa898",
+    "inlays": [],
+    "tris": 48
+   },
+   {
+    "n": 4,
+    "name": "handle",
+    "material": "brown leather",
+    "colour": "#5b4334",
+    "inlays": [],
+    "tris": 60
+   },
+   {
+    "n": 5,
+    "name": "strap",
+    "material": "brown leather",
+    "colour": "#5b4334",
+    "inlays": [],
+    "tris": 56
+   }
+  ]
+ },
+ "stillsilver_hatchet": {
+  "id": "stillsilver_hatchet",
+  "name": "Stillsilver Hatchet",
+  "tris": 870,
+  "gpu_verts": 864,
+  "open_edges": 0,
+  "slivers": 0,
+  "size": [
+   0.275,
+   0.069,
+   0.707
+  ],
+  "min": [
+   -0.21,
+   -0.035,
+   -0.164
+  ],
+  "max": [
+   0.065,
+   0.035,
+   0.543
+  ],
+  "anchors": {
+   "tip": [
+    0,
+    0,
+    0.545
+   ]
+  },
+  "parts": [
+   {
+    "n": 0,
+    "name": "haft",
+    "material": "dark warm wood",
+    "colour": "#7a573f",
+    "inlays": [],
+    "tris": 124
+   },
+   {
+    "n": 1,
+    "name": "butt",
+    "material": "stillsilver",
+    "colour": "#b9c3c8",
+    "inlays": [],
+    "tris": 108
+   },
+   {
+    "n": 2,
+    "name": "strip",
+    "material": "stillsilver",
+    "colour": "#b9c3c8",
+    "inlays": [],
+    "tris": 84
+   },
+   {
+    "n": 3,
+    "name": "rope_0",
+    "material": "rope",
+    "colour": "#c2ab88",
+    "inlays": [],
+    "tris": 32
+   },
+   {
+    "n": 4,
+    "name": "tie_0_f",
+    "material": "rope",
+    "colour": "#a8906c",
+    "inlays": [],
+    "tris": 16
+   },
+   {
+    "n": 5,
+    "name": "tie_0_b",
+    "material": "rope",
+    "colour": "#a8906c",
+    "inlays": [],
+    "tris": 16
+   },
+   {
+    "n": 6,
+    "name": "rope_1",
+    "material": "rope",
+    "colour": "#c2ab88",
+    "inlays": [],
+    "tris": 32
+   },
+   {
+    "n": 7,
+    "name": "tie_1_f",
+    "material": "rope",
+    "colour": "#a8906c",
+    "inlays": [],
+    "tris": 16
+   },
+   {
+    "n": 8,
+    "name": "tie_1_b",
+    "material": "rope",
+    "colour": "#a8906c",
+    "inlays": [],
+    "tris": 16
+   },
+   {
+    "n": 9,
+    "name": "head",
+    "material": "stillsilver",
+    "colour": "#b9c3c8",
+    "inlays": [
+     "#7d97a5",
+     "#dce2e3"
+    ],
+    "tris": 254
+   },
+   {
+    "n": 10,
+    "name": "cap",
+    "material": "dark warm wood",
+    "colour": "#8c6748",
+    "inlays": [],
+    "tris": 44
+   },
+   {
+    "n": 11,
+    "name": "seat_f",
+    "material": "stillsilver",
+    "colour": "#dce2e3",
+    "inlays": [],
+    "tris": 32
+   },
+   {
+    "n": 12,
+    "name": "bead_f",
+    "material": "green bead",
+    "colour": "#3fa898",
+    "inlays": [],
+    "tris": 32
+   },
+   {
+    "n": 13,
+    "name": "seat_b",
+    "material": "stillsilver",
+    "colour": "#dce2e3",
+    "inlays": [],
+    "tris": 32
+   },
+   {
+    "n": 14,
+    "name": "bead_b",
+    "material": "green bead",
+    "colour": "#3fa898",
+    "inlays": [],
+    "tris": 32
+   }
+  ]
+ },
+ "stillsilver_pickaxe": {
+  "id": "stillsilver_pickaxe",
+  "name": "Stillsilver Pickaxe",
+  "tris": 856,
+  "gpu_verts": 818,
+  "open_edges": 0,
+  "slivers": 0,
+  "size": [
+   0.474,
+   0.072,
+   0.796
+  ],
+  "min": [
+   -0.236,
+   -0.036,
+   -0.244
+  ],
+  "max": [
+   0.238,
+   0.036,
+   0.552
+  ],
+  "anchors": {
+   "tip": [
+    0,
+    0,
+    0.552
+   ]
+  },
+  "parts": [
+   {
+    "n": 0,
+    "name": "haft",
+    "material": "dark warm wood",
+    "colour": "#7a573f",
+    "inlays": [],
+    "tris": 124
+   },
+   {
+    "n": 1,
+    "name": "butt",
+    "material": "stillsilver",
+    "colour": "#b9c3c8",
+    "inlays": [],
+    "tris": 108
+   },
+   {
+    "n": 2,
+    "name": "strip",
+    "material": "stillsilver",
+    "colour": "#b9c3c8",
+    "inlays": [],
+    "tris": 84
+   },
+   {
+    "n": 3,
+    "name": "rope_0",
+    "material": "rope",
+    "colour": "#c2ab88",
+    "inlays": [],
+    "tris": 32
+   },
+   {
+    "n": 4,
+    "name": "tie_0_f",
+    "material": "rope",
+    "colour": "#a8906c",
+    "inlays": [],
+    "tris": 16
+   },
+   {
+    "n": 5,
+    "name": "tie_0_b",
+    "material": "rope",
+    "colour": "#a8906c",
+    "inlays": [],
+    "tris": 16
+   },
+   {
+    "n": 6,
+    "name": "rope_1",
+    "material": "rope",
+    "colour": "#c2ab88",
+    "inlays": [],
+    "tris": 32
+   },
+   {
+    "n": 7,
+    "name": "tie_1_f",
+    "material": "rope",
+    "colour": "#a8906c",
+    "inlays": [],
+    "tris": 16
+   },
+   {
+    "n": 8,
+    "name": "tie_1_b",
+    "material": "rope",
+    "colour": "#a8906c",
+    "inlays": [],
+    "tris": 16
+   },
+   {
+    "n": 9,
+    "name": "head",
+    "material": "stillsilver",
+    "colour": "#b9c3c8",
+    "inlays": [
+     "#7d97a5",
+     "#dce2e3"
+    ],
+    "tris": 224
+   },
+   {
+    "n": 10,
+    "name": "cap",
+    "material": "dark warm wood",
+    "colour": "#8c6748",
+    "inlays": [],
+    "tris": 60
+   },
+   {
+    "n": 11,
+    "name": "seat_f",
+    "material": "stillsilver",
+    "colour": "#dce2e3",
+    "inlays": [],
+    "tris": 32
+   },
+   {
+    "n": 12,
+    "name": "bead_f",
+    "material": "green bead",
+    "colour": "#3fa898",
+    "inlays": [],
+    "tris": 32
+   },
+   {
+    "n": 13,
+    "name": "seat_b",
+    "material": "stillsilver",
+    "colour": "#dce2e3",
+    "inlays": [],
+    "tris": 32
+   },
+   {
+    "n": 14,
+    "name": "bead_b",
+    "material": "green bead",
+    "colour": "#3fa898",
+    "inlays": [],
+    "tris": 32
    }
   ]
  }

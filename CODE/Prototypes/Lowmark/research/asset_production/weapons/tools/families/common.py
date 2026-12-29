@@ -64,3 +64,32 @@ def sunk(P, h, d, w=.0022):
     from samples import offset_loop
     A = sum(a[0] * b[1] - b[0] * a[1] for a, b in zip(P, P[1:] + P[:1])); Q = [Vector(p[:2]) for p in (P if A > 0 else P[::-1])]; I = offset_loop(Q, [w] * len(Q)); g = h if callable(h) else (lambda x, z: h)
     o, i = [(p.x, p.y, g(p.x, p.y)) for p in Q], [(p.x, p.y, g(p.x, p.y) - d) for p in I]; return [o + o[:1], i + i[:1]]
+def eased(P, closed=False, least=.040, turn=50):
+    """One more point in the middle of every long, gently turning stretch, on the curve through its neighbours. Corners sharper than turn stay corners."""
+    n = len(P); V = [Vector(p[:2]) for p in P]; out = []
+    def bend(i): 
+        if not closed and i in (0, n - 1): return 0
+        a, b = V[i] - V[i - 1], V[(i + 1) % n] - V[i]; return math.degrees(a.angle(b, 0))
+    for i in range(n):
+        out.append(P[i]); j = (i + 1) % n
+        if (j == 0 and not closed) or (V[j] - V[i]).length < least: continue
+        a, b = P[i], P[j]; t0 = (V[j] - V[i - 1]) if (closed or i) and bend(i) < turn else V[j] - V[i]; t1 = (V[(j + 1) % n] - V[i]) if (closed or j < n - 1) and bend(j) < turn else V[j] - V[i]; l = (V[j] - V[i]).length
+        m = (V[i] + V[j]) / 2 + (t0.normalized() - t1.normalized()) * l / 8; out.append((m.x, m.y, (a[2] + b[2]) / 2, *([(a[3] + b[3]) / 2] if len(a) > 3 and len(b) > 3 else [])))
+    return out
+def hollow(q, a, b, dip):
+    """A flowing hollow between two ridges that meet at both ends, drawn with the same number of points. Returns its three lines and its outline."""
+    A, B = q.pts(a), q.pts(b); A, B = eased(A, least=.035), eased(B, least=.035); A, B = (A, B) if len(A) == len(B) else (q.pts(a), q.pts(b)); return [A, B, [A[0]] + [((c[0] + d[0]) / 2, (c[1] + d[1]) / 2, max(.0015, min(c[2], d[2]) - dip)) for c, d in zip(A[1:-1], B[1:-1])] + [A[-1]]], [p[:2] for p in A] + [p[:2] for p in B[-2:0:-1]]
+def vine(it, name, mat, col, P, flat=.75, n=6, up=(0, -1, 0), **k):
+    """Round tendril through (x, y, z, radius); flat squeezes it front to back; radius 0 at the end makes a point."""
+    return it.rod(name, mat, col, [p[:3] for p in P], lambda i, t: [(0, 0)] if P[i][3] <= 0 else circle(n, P[i][3], P[i][3] * flat), up=up, **{'smooth': 70, **k})
+def helix(it, name, mat, col, r, z0, z1, a0, turns, w, t, n=10, x=lambda z: 0):
+    """Ribbon wound round a shaft, thinning to nothing at both ends. r: radius or a function of z."""
+    R = []
+    for i in range(n + 1):
+        u = i / n; a = a0 + turns * TAU * u; z = z0 + (z1 - z0) * u; k = max(.12, math.sin(math.pi * min(1, max(0, u))) ** .5); f = r(z) if callable(r) else r
+        e = Vector(((z1 - z0) / turns / TAU, -f)).normalized() * (1 if turns > 0 else -1)      # across the ribbon: part along the shaft, part round it
+        R.append([(x(z) + q * math.cos(a + d * e.y / f), q * math.sin(a + d * e.y / f), z + d * e.x) for q, d in ((f - .003, -w * k), (f + t * k, -w * k * .45), (f + t * k, w * k * .45), (f - .003, w * k))])
+    return it.loft(name, mat, col, R, smooth=50)
+def scroll(cx, cz, r, a0, turns, r0, r1, y=0, n=8, end=.22):
+    """Points of a spiral that winds inward from radius r; the tendril thins from r0 to r1."""
+    return [(cx + r * (1 - (1 - end) * u) * math.cos(a0 + turns * TAU * u), y, cz + r * (1 - (1 - end) * u) * math.sin(a0 + turns * TAU * u), r0 + (r1 - r0) * u) for u in [i / n for i in range(n + 1)]]

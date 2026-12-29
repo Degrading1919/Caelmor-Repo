@@ -39,16 +39,16 @@ def haft(it, zb, wrap, zt, r, foot, neck=None):
     if neck: tube(it, 'shaft_low', 'dark wood', WD, [(neck - .012, r * .93), (a, r * .93)])      # long shafts: wood shows again between the foot and the wrap
     oct_(it, 'ring', M, PA, [(a - .012, r * 1.05), (a - .008, r * 1.28), (a + .006, r * 1.28), (a + .010, r * 1.05)])
     tube(it, 'wrap', 'gray hide', HI, [(a, r * 1.0), (a + .012, r * 1.07), (b - .010, r * 1.07), (b, r * .98)]); tube(it, 'shaft', 'dark wood', WD, [(b - .012, r * .93), (zt, r * .93)])
-BLOCK = [(0, .75), (.008, 1.95), (.040, 2.05), (.050, 2.05), (.075, 1.45), (.095, 1.02)], 0, 1
-CONE = [(0, .95), (.040, 2.0), (.062, 2.0), (.082, 1.45), (.100, 1.02)], 0, 1
-POINT = [(-.030, 0), (.034, 1.75), (.046, 1.70), (.085, 1.02)], 0, 1
+BLOCK = [(0, .80), (.008, 2.25), (.040, 2.40), (.050, 2.40), (.075, 1.60), (.095, 1.02)], 0, 1
+CONE = [(0, 1.0), (.040, 2.35), (.062, 2.35), (.082, 1.60), (.100, 1.02)], 0, 1
+POINT = [(-.030, 0), (.034, 2.0), (.046, 1.95), (.085, 1.02)], 0, 1
 def socket(it, z0, z1, r, k): oct_(it, 'socket', M, PA, [(z0, r * 1.02), (z0 + .004, r * 1.30), (z0 + .016, r * 1.30), (z0 + .024, r * 1.12), (z1 - .030, r * 1.25), (z1 - .008, r * k), (z1, r * k * .9)])
 def cap(it, z, w, d, x=0): it.loft('cap', M, PA, [[(x + a * w * k, b * d * k, z + h) for a, b in ((-1, -.6), (-.6, -1), (.6, -1), (1, -.6), (1, .6), (.6, 1), (-.6, 1), (-1, .6))] for k, h in ((.82, -.004), (1, .012), (1, .024), (.62, .040))], smooth=14)
 def deepwrought_mace():
     it = Item('deepwrought_mace', 'Deepwrought Mace'); r = .0190; haft(it, -.20, (-.095, .175), .400, r, CONE); socket(it, .375, .450, r, 1.75); q = Px(208, 495, .435, .00145)
     it.loft('core', 'deepwrought dark', DK, [[(x * a, y * a, z) for x, y in circle(8, 1)] for z, a in ((.440, .024), (.555, .066), (.615, .044))], smooth=14)
     for i in range(8):      # eight stone staves stand on the dark core
-        a = (i + .5) / 8 * TAU; W = turnz(a); S = [(.020, .444, .010, .010), (.082, .528, .021, .014), (.091, .562, .023, .014), (.052, .617, .014, .013)]; it.loft(f'stave_{i}', M, PA, [[W(x - t * .9, -w * .8, z), W(x, -w, z), W(x + t * .25, 0, z + .002), W(x, w, z), W(x - t * .9, w * .8, z)] for x, z, w, t in S], smooth=12)
+        a = (i + .5) / 8 * TAU; W = turnz(a); S = [(.020, .444, .0105, .012), (.082, .528, .0275, .018), (.091, .562, .0300, .018), (.052, .617, .0180, .015)]; it.loft(f'stave_{i}', M, PA, [[W(x - t * .9, -w * .8, z), W(x, -w, z), W(x + t * .25, 0, z + .002), W(x, w, z), W(x - t * .9, w * .8, z)] for x, z, w, t in S], smooth=12)
     cap(it, .612, .036, .036); it.empties['tip'] = (0, 0, .652)
     for i in (0, 4): a = i / 8 * TAU - math.pi / 2; W = turnz(a); it.part(f'key_{i}', 'old brass', BR, [W(x, y, z) for x, y, z in ((.064, -.005, .520), (.064, .005, .520), (.066, .011, .585), (.066, -.011, .585), (.090, -.003, .530), (.090, .003, .530), (.086, .006, .578), (.086, -.006, .578))], [(0, 1, 5, 4), (1, 2, 6, 5), (2, 3, 7, 6), (3, 0, 4, 7), (4, 5, 6, 7), (3, 2, 1, 0)], smooth=10)
     return it
