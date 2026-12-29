@@ -77,4 +77,7 @@ Sent by Collin with Sol's review on 29 December 2026.
 4. **Eight sets** get another focused review before final paint: Deepwrought, Skirl, Dawnmetal, Tarnish serpent, Slag beetle, Volkhari leather, Flaremoth and Firstlight.
 5. **Late-game gear**, weapons included: `12_LATE_GAME.md`.
 
-Still open: the **Volkhari** ash marks need Collin's approval. The idea is in `ranged/09_VOLKHARI_FLAMEWARD.md`.
+Still open for Collin:
+
+- **Volkhari ash marks.** The idea is in `ranged/09_VOLKHARI_FLAMEWARD.md`.
+- **Hollowglass.** The model measures about 14% glass over all views, below the approved range. Keep the look or enlarge the glass, preferably at the back.

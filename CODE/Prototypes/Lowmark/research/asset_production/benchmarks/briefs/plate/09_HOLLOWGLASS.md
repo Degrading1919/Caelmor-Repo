@@ -27,7 +27,7 @@ Sheet: `Plate/09 Hollowglass.png`. Shared rules: `../10_FAMILY_RULES.md`. Warfor
 - **Helmet shard** sits on the left in front but on the right from behind. Left on both.
 - **Splinters.** The sheet's small diamonds look stuck on and all alike. Make each a different broken triangle, half buried, with a sagging lip.
 - **Back.** The sheet leaves it almost bare. The emerging tip gives it a focal point and explains the chest shard.
-- **Amount of glass: ruled, 29 December 2026.** About 25 to 35% of the visible metalwork on armor, sent by Collin with Sol's review. Keep the lopsided black and red construction. Weapons keep the standard's 40 to 55%. Measure armor and weapons the same way: visible area of glass against glass plus metal, averaged over front, back and both sides.
+- **Amount of glass: ruled, 29 December 2026.** About 25 to 35% of the visible metalwork on armor, sent by Collin with Sol's review. Keep the lopsided black and red construction. Weapons keep the standard's 40 to 55%. The reviewer measured the present model at 14% (man) and 13% (woman) over eight level views, and 22% from its best front view (`../../review/LATE_SETS.md`). Whether to enlarge the glass or keep the look Collin liked is **open for Collin**. Don't change the model until then.
 - **Belt and straps:** charred black-brown, black iron buckle, not the sheet's brass.
 
 ## Watch

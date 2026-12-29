@@ -2,8 +2,8 @@
 
 27 December 2026. Read this once, then use the brief for each set in `plate/`, `ranged/` and `mage/`.
 `11_SIDE_BY_SIDE.md` compares all 28 sets and names the closest pairs.
-Based on Collin's approval of the three benchmarks, their reviews and their motion tests. Work stops at untextured geometry: bulk final painting is on hold
-until Collin has judged the benchmarks in game lighting.
+Based on Collin's approval of the three benchmarks, their reviews and their motion tests. Since 29 December 2026 painting may resume, set by set, once a set's
+geometry and movement corrections are done. Eight sets stay unpainted until another focused review; they are listed in [11_SIDE_BY_SIDE.md](11_SIDE_BY_SIDE.md).
 
 ## The main rule
 
