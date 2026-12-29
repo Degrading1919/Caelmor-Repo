@@ -35,7 +35,7 @@ A closed carapace. Swollen shells part along a middle line on chest, shoulders, 
 
 ## Movement test
 `lab_suite.mjs test`, 45 movements and poses on each body, 90 results.
-- Skin in 18 results, all at the head, 2 to 7 mm, inside the hood.
+- Skin in 10 results, 1 point each, all at the head, 2 to 7 mm, inside the hood.
 
 Looked at with bare skin marked, both bodies: standing, walk, run at 0.2 and 0.5 s, casting at 1.2, 2.8 and 3.2 s, chopping at 0.7 s, bow, being hit. Not looked at: kneeling, crouching and overhead strikes.
 

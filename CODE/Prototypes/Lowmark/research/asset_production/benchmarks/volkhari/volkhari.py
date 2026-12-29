@@ -90,7 +90,7 @@ def torso(b):
     r = Z(b, .165, .142); k = dict(r=r)
     for q in (0, 180):      # lowest: a narrow turn that runs down into the waist
         E = edges(H, P((q - 88, 1.170), (q - 45, 1.140), (q, 1.102), (q + 45, 1.066), (q + 84, 1.050)), .026 * f, .0045, **k); ribbon(it, *E, out, SB, 'wrap_low', SATIN, n=16, th=.007)
-    E = edges(H, P((-40, 1.425), (-18, 1.345), (8, 1.255), (40, 1.180), (74, 1.138), (106, 1.138), (140, 1.180), (172, 1.255), (198, 1.345), (220, 1.425)), .034 * f, .0085, **k); ribbon(it, *E, out, SB, 'wrap_cross', SATIN, n=34, th=.006); turned(it, *E, out, SB, n=26, w=.010 * f, name='lining_cross')
+    E = edges(H, P((-40, 1.425), (-18, 1.345), (8, 1.255), (40, 1.180), (74, 1.138), (106, 1.138), (140, 1.180), (172, 1.255), (198, 1.345), (220, 1.425)), .034 * f, .0085, **k); ribbon(it, *E, out, SB, 'wrap_cross', SATIN, n=34, th=.006)
     cloak(it, b, f, C, CN, cb)
     # the wide band: from the right ribs over the left shoulder and back, one closed turn
     def at(a, z, o):
@@ -109,17 +109,18 @@ def torso(b):
         if p['name'] in ('layer', 'cloak'):
             up = p['name'] == 'cloak'; gone = lambda v: v.x > .03 and 20 < ang(v) < 160 and (v.z < zat(T1, ang(v)) - (.002 if ang(v) < 75 else .014) * f if up else v.z > zat(T2, ang(v)) + (.002 if ang(v) < 125 else .014) * f or (v.x > .03 and p['name'] == 'layer' and ang(v) < 156))
             keep = [i for i, q in enumerate(p['f']) if not all(gone(p['v'][x]) for x in q)]; p['tone'] = [p['tone'][i] for i in keep]; p['f'] = [p['f'][i] for i in keep]
-    # three flat folds, each lying over the next, each with a strip of the pale lining turned out along its lower edge
+    # three flat folds, each lying over the next, the inner ones told apart by their shadow; only the outermost edge turns out the pale lining
     ob = lambda p: Vector((p.x, p.y, max(0, p.z - y(1.33)) * 2)); lift = lambda q: (lambda s, t: q * f + .006 * f * soft((t - .27) / .10) * (1 - soft((t - .68) / .10)) * 4 * s * (1 - s))
-    for i, (s0, s1, l_) in enumerate(((.64, .96, .0005), (.33, .72, .0062), (.0, .41, .0120))):
-        a_, c_ = part(E1, E2, s0), part(E1, E2, s1); ribbon(it, a_, c_, ob, BB, 'band', BAND, n=40, th=.0060, loop=True, folds=lift(l_), PROFILE=FLAT); turned(it, a_, c_, ob, BB, w=(.0065 if i else .0105) * f, n=40, loop=True, lift=(l_ - .0005) * f)
+    for i, (s0, s1, l_) in enumerate(((.56, .96, .0045), (.24, .66, .0110), (.0, .33, .0175))):
+        a_, c_ = part(E1, E2, s0), part(E1, E2, s1); ribbon(it, a_, c_, ob, BB, 'band', BAND, n=40, th=.0060, loop=True, folds=lift(l_), PROFILE=FLAT)
+        if i == 0: turned(it, a_, c_, ob, BB, w=.0120 * f, n=40, loop=True, lift=l_ * f, th=.0045)
     # behind, the band is gathered into one flat fold in the shape of a flame
-    hy_ = y(1.13); hy = [y(1.10 + .05 * i) for i in range(7)]; ys = [max(H(180, h, .031 if h > hy_ else .022).y, at(180, h, .022).y if h > y(1.22) else -9) for h in hy]; uy = lambda h: (h - hy[0]) / (hy[-1] - hy[0]); cd = lambda h: mix(ys[0], ys[-1], uy(h)); up_ = max(0., max((v_ - cd(h)) / (4 * uy(h) * (1 - uy(h))) for h, v_ in list(zip(hy, ys))[1:-1])); Y_ = lambda h: cd(h) + up_ * 4 * uy(h) * (1 - uy(h))      # one even curve, close at both ends
+    hy_ = y(1.10); hy = [y(1.10 + .05 * i) for i in range(7)]; ys = [max(H(180, h, mix(.012, .033, soft((h - hy_) / .08))).y, at(180, h, .022).y if h > y(1.22) else -9) for h in hy]; uy = lambda h: (h - hy[0]) / (hy[-1] - hy[0]); cd = lambda h: mix(ys[0], ys[-1], uy(h)); up_ = max(0., max((v_ - cd(h)) / (4 * uy(h) * (1 - uy(h))) for h, v_ in list(zip(hy, ys))[1:-1])); Y_ = lambda h: cd(h) + up_ * 4 * uy(h) * (1 - uy(h))      # one even curve, close at both ends
     def FS(a, h, o): p_ = H(a, h, 0.); return Vector((p_.x, Y_(h) + o - .0375 - 1.6 * p_.x ** 2, p_.z))      # a calm surface behind band and cape
     FC = curve((0, 168), (.15, 174), (.32, 183), (.55, 189), (.8, 185), (1, 178)); FW = curve((0, .5), (.15, 6), (.34, 14), (.55, 23), (.70, 25), (.86, 16), (1, 1))
     plate(it, FS, lambda t: FC(t) - FW(t) * .74, lambda t: FC(t) + FW(t) * .74, y(1.385), y(1.112), cols=(.5,), rows=(.12, .3, .5, .7, .88), off=.0360, rim='', bevel='', edges='tblr', th=.030, lip=.004, bind=SB, both=False, name='flame', ramp=WINE, role='wrap', smooth=50)      # the gathered cloth beneath, so no light shows behind the fold
-    for i, (k_, zt, zb, o_, rp) in enumerate(((1., 1.400, 1.098, .0375, ASH), (.84, 1.400, 1.098, .0420, BAND), (.46, 1.400, 1.098, .0480, SATIN))):
-        plate(it, FS, lambda t, k_=k_: FC(t) - FW(t) * k_, lambda t, k_=k_: FC(t) + FW(t) * k_, y(zt), y(zb), cols=(.25, .5, .75), rows=(.1, .22, .35, .48, .6, .72, .84, .93), off=lambda s, t, o_=o_, zt=zt, zb=zb: o_, relief=lambda s, t, i=i: (0., .004, .006)[i] * (1 - abs(2 * s - 1)), keep=True, rim='', bevel='lr', edges='tblr', th=.006, lip=.016, bw=.003, bd=.002, bind=SB, both=False, name='flame', ramp=rp, role='wrap', smooth=40)
+    for i, (k_, zt, zb, o_, rp) in enumerate(((1., 1.400, 1.098, .0375, ASH), (.84, 1.400, 1.098, .0405, BAND), (.46, 1.400, 1.098, .0435, SATIN))):
+        plate(it, FS, lambda t, k_=k_: FC(t) - FW(t) * k_, lambda t, k_=k_: FC(t) + FW(t) * k_, y(zt), y(zb), cols=(.25, .5, .75), rows=(.1, .22, .35, .48, .6, .72, .84, .93), off=lambda s, t, o_=o_, zt=zt, zb=zb: o_, relief=lambda s, t, i=i: (0., .0015, .0025)[i] * (1 - abs(2 * s - 1)), keep=True, rim='', bevel='lr', edges='tblr', th=.006, lip=.016, bw=.003, bd=.002, bind=SB, both=False, name='flame', ramp=rp, role='wrap', smooth=40)
     d = (e - J).normalized(); L = (e - J).length; cut = .32 * L; wb, sb = cape_sleeve(b, vb, cb, J, d, cut); F = [fold(.42, .008 * f, 200, .06, .05), fold(.58, .011 * f, 30, .06, .05), fold(.72, .009 * f, 220, .05, .04)]
     tube(it, b, [('LeftArm', t) for t in (.32, .42, .52, .62, .70, .76)], 12, lambda i, a, u: (.012, .015, .017, .020, .022, .013)[i] * f + sum(q(a, u) for q in F[:1]) * soft(u * 6), 'sleeve', CLOTH, cap=Z(b, .064, .062), start=.5, bind=sb)
     tube(it, b, [('LeftArm', t) for t in (.62, .72, .82, .92)] + [('LeftForeArm', t) for t in (.0, .08, .18, .32, .50)], 12, lambda i, a, u: (.008, .010, .011, .011, .011, .009, .007, .005, .004)[i] * f + sum(q(a, u) for q in (fold(.30, .007 * f, 220, .07, .04), fold(.48, .008 * f, 30, .07, -.04))), 'undersleeve', WINE, cap=Z(b, .062, .060), bind=sb)
@@ -255,7 +256,7 @@ def head(b):
     close_crown(it, 'hood', ct, .018)
     hs = [bo] + [z(q) for q in (1.480, 1.510, 1.545, 1.58, 1.61, 1.64, 1.664, 1.6800)]; P = [S(A0(h), h, .006) for h in hs]; P[-1].x = 0; Q = P + [Vector((-p.x, p.y, p.z)) for p in P[-2::-1]]; cord(it, Q, .0125 * f, SATIN, HD, 'hood_rim', n=8, flat=.7, up=lambda p: p - Vector((0, cy, p.z)))
     HF = edges(lambda a, h, o=0.: S(a, h, o), [(12, z(1.700)), (34, z(1.714)), (84, z(1.716)), (132, z(1.704)), (154, z(1.668)), (163, z(1.605)), (166, z(1.540)), (168, z(1.478))], lambda t: .017 * f * curve((0, .75), (.3, 1), (.8, 1), (1, .8))(t), .0070, r=.10); oh = lambda p: p - Vector((0, cy, z(1.58)))
-    ribbon(it, *HF, oh, HD, 'hood_fold', BAND, n=20, th=.0060, both=True, PROFILE=FLAT); turned(it, *HF, oh, HD, n=20, w=.008 * f, both=True)
+    ribbon(it, *HF, oh, HD, 'hood_fold', BAND, n=20, th=.0060, both=True, PROFILE=FLAT); pr = [q + (q - Vector((0, cy, q.z))).normalized() * .003 + Vector((0, .013 * f, .002)) for q in Q]; cord(it, pr, .0062 * f, ASH, HD, 'rim_lining', n=5)
     m = len(Q); hl = curve((bo, 98), (z(1.505), 98), (z(1.55), 92), (z(1.60), 78), (z(1.64), 56), (z(1.663), 34), (ap, 0))      # dark lining back to the hairline, and behind the jaw
     def skin(a, h): o = Vector((0, Z(b, -.004, -.028), h)); d = Vector((math.sin(rad(a)), -math.cos(rad(a)), .0)); x = b.ray(o, d) or .08; return o + d * (min(x, .1) + .005)
     I = [skin(hl(h), min(h, z(1.655))) for h in hs]; I[-1].x = 0; I = I + [Vector((-p.x, p.y, p.z)) for p in I[-2::-1]]; rows = [Q, [p.lerp(i, .5) + (p - Vector((0, cy, p.z))).normalized() * -.006 for p, i in zip(Q, I)], I]; ln = dict(ramp=INK, closed=False, name='lining', smooth=80)
