@@ -6,7 +6,7 @@ Paused at Collin's request. Resume only when Collin says so.
 |---|---|
 | Dawnmetal | `dawnmetal.py` written, first pass painted on the man. Looked at in the lit viewer only. |
 | Skirl | `skirl.py` written, second pass painted on the man (brighter blue, deeper grooves). Lit viewer only. |
-| Flaremoth, Tarnish Serpent, Slag beetle, Volkhari | Not painted. UV prep done except Volkhari's torso on the man (check `.work/tex/st`). No art files yet. |
+| Flaremoth, Tarnish Serpent, Slag beetle, Volkhari | Not painted. UV prep done except Volkhari's boots on the woman (check `.work/tex/st`). No art files yet. |
 
 Not done for any of them: the woman's body, `verify.py`, movement, game light, flicker, independent review. The files for Dawnmetal and Skirl in `out/` are drafts.
 
