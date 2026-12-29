@@ -69,13 +69,13 @@ SLIM = [(-.026, 0), (.034, 1.55), (.072, 1.05)]
 LOBED = [(-.028, 0), (.006, 1.25), (.030, 2.00), (.044, 1.90), (.070, 1.10)]
 def ashsteel_mace():
     it = Item('ashsteel_mace', 'Ashsteel Mace'); r = .0188; haft(it, (-.060, .115), .468, r, -.168, POINT, collar=1.90)
-    it.turned('core', M, DK, [(.466, .024), (.560, .046), (.625, .040), (.668, .012)], n=6, smooth=12)
-    K = [(.462, .026, .0105), (.500, .036, .0125), (.590, .097, .0165), (.640, .078, .0165), (.678, .022, .0100)]      # six broad wedges; every second one carries the seam
-    for i in range(6):
-        g = i % 2 == 1; R = []
-        for z, R_, w in K: e = .0042 if g else .0030; R.append([(.006, -w * .55, z), (R_ - .008, -w, z), (R_, -e, z), (R_, e, z), (R_ - .008, w, z), (.006, w * .55, z)])
-        t = turnz(math.radians(i * 60 + 30)); C = [EM if g and j == 2 else (HI if j in (1, 3) and k >= 2 else AS) for k in range(len(K) - 1) for j in range(6)] + [AS, AS]; it.loft(f'wedge_{i}', M, AS, [[t(*p) for p in q] for q in R], fcol=C, smooth=12)
-    it.turned('crown', M, HI, [(.664, .026), (.674, .024), (.692, 0)], n=6, smooth=12); it.empties['tip'] = (0, 0, .692); return it
+    it.turned('core', M, DK, [(.466, .026), (.560, .044), (.640, .052), (.652, .030)], n=10, smooth=12)
+    K = [(.462, .026, .0120), (.505, .040, .0170), (.612, .096, .0290), (.638, .088, .0270), (.652, .046, .0170)]      # five thick wedges that flare to the top; the seam lies on three, so one shows from every side
+    for i in range(5):
+        g = i in (0, 2, 3); R = []
+        for z, R_, w in K: e = .0050 if g else .0030; R.append([(.006, -w * .55, z), (R_ - .010, -w, z), (R_, -e, z), (R_, e, z), (R_ - .010, w, z), (.006, w * .55, z)])
+        t = turnz(math.radians(i * 72 - 90)); C = [EM if g and j == 2 else (HI if j in (1, 3) and k >= 2 else AS) for k in range(len(K) - 1) for j in range(6)] + [AS, HI]; it.loft(f'wedge_{i}', M, AS, [[t(*p) for p in q] for q in R], fcol=C, smooth=12)
+    it.turned('crown', M, HI, [(.640, .046), (.656, .044), (.704, 0)], n=5, smooth=12); it.empties['tip'] = (0, 0, .704); return it
 def two(it, zt, P, **k): haft(it, (-.115, .285), zt, .0193, -.265, P, turns=4, **k); it.empties['grip_L'] = (0, 0, .18)
 def ashsteel_warhammer():
     it = Item('ashsteel_warhammer', 'Ashsteel Warhammer'); two(it, .575, BLOCK); q = Px(535, 372, .655, .00160)
@@ -89,7 +89,7 @@ def ashsteel_battleaxe():
     it = Item('ashsteel_battleaxe', 'Ashsteel Battleaxe'); two(it, .575, POINT); q = Px(862, 372, .670, .00170, .00180)
     plate(it, 'head', q, '747,309:0 726,348:0 718,384:0 724,424:0 743,480:0 765,514:0 771,470:5 785,440:10 806,418:15 836,404:24 838,428:26 886,428:26 888,394:32 894,390:32 894,338:32 862,338:33 800,326:16', ['747,309:0 760,345:12 744,386:12 753,440:10 765,514:0', '744,386:12 836,372:30 862,370:37 888,368:35', '760,345:12 800,326:16'], ['747,309 760,345 744,386 753,440 765,514 700,500 700,300'])
     plate(it, 'crest', q, '800,328:12 830,308:18 863,297:22 889,336:18 886,352:28 836,352:26', ['830,308:18 862,332:33 889,336:18'], ['790,325 863,290 895,336 862,332'])
-    it.ring_x('poll', M, AS, [(q(892, 0)[0], .024, .022, q(0, 366)[1]), (q(904, 0)[0], .036, .034, q(0, 366)[1]), (q(926, 0)[0], .056, .044, q(0, 369)[1]), (q(944, 0)[0], .026, .020, q(0, 369)[1])], smooth=12, fcol=[AS] * 16 + [HI] * 8 + [AS, HI])
+    it.ring_x('poll', M, AS, [(q(886, 0)[0], .042, .036, q(0, 367)[1]), (q(898, 0)[0], .050, .041, q(0, 367)[1]), (q(922, 0)[0], .050, .041, q(0, 367)[1]), (q(933, 0)[0], .038, .029, q(0, 367)[1])], smooth=12, fcol=[AS] * 16 + [HI] * 8 + [AS, HI])
     ember(it, 'seam', [(0, q(0, 428)[1], .026, .005), (0, q(0, 402)[1], .0335, .0056), (0, q(0, 370)[1], .0375, .0060), (0, q(0, 336)[1], .0340, .0060), (.002, q(0, 299)[1], .0230, 0)], t=.0028)
     it.empties['tip'] = (0, 0, q(0, 297)[1]); return it
 def long(it, zt, P, **k): haft(it, (-.130, .470), zt, .0187, -.856, P, turns=5, **k); it.empties['grip_L'] = (0, 0, .35)
@@ -124,10 +124,11 @@ def ashsteel_shield():
     it = Item('ashsteel_shield', 'Ashsteel Shield'); q = Px(466, 610, 0, .00160, .00142); W = dish(.050, .32, .52); g = q.pts('466,858 590,738 584,700 612,598 596,585 612,520 612,470 510,428 466,428')
     g = g + [(-p[0], *p[1:]) for p in g[-2:0:-1]]; rim = sym(ax(q.pts('466,893:9 620,743:9 640,620:9 653,594:9 664,508:9 674,494:9 654,434:9 526,384:9 466,384:9')))
     low = '466,858 590,738 584,700 606,612 466,700'; F = [p[:2] for p in q.pts(low)]; f = F + [(-p[0], p[1]) for p in F[::-1]]
-    it.plate('frame', M, AS, rim, lines=[*sunk(g, .0165, .0060, .005), [(0, *q(0, y)[1:], h / 1000) for y, h in ((450, 23), (580, 27), (700, 27), (846, 14))], *both(q.pts('466,580:27 600,528:14')), *both(q.pts('466,700:27 596,612:14')), *both(q.pts('612,470:16.5 654,434:9')), *both(q.pts('612,520:16.5 664,508:9'))], regions=[(f, DK), ([p[:2] for p in g], AS), ([p[:2] for p in q.pts('200,384 730,384 730,508 612,508 612,470 510,428 422,428 320,470 320,508 200,508')], HI)], warp=W, smooth=12)
+    it.plate('frame', M, AS, rim, lines=[*sunk(g, .0165, .0060, .005), [(0, *q(0, y)[1:], h / 1000) for y, h in ((450, 14), (580, 15), (700, 16), (846, 14))], *both(q.pts('612,470:16.5 654,434:9')), *both(q.pts('612,520:16.5 664,508:9'))], regions=[(f, DK), ([p[:2] for p in g], AS), ([p[:2] for p in q.pts('200,384 730,384 730,508 612,508 612,470 510,428 422,428 320,470 320,508 200,508')], HI)], warp=W, smooth=12)
+    it.plate('upper', M, AS, sym(ax(q.pts('466,712:26 608,614:24 591,586:24 606,522:24 606,474:24 508,434:24 466,434:24'))), inset=(.0060, .0290), edge=HI, lines=[q.pts('466,690:36 466,580:38 466,452:33'), *both(q.pts('466,580:38 585,540:29'))], warp=W, smooth=10)      # a real upper plate over the lower one
     B = [p[:2] for p in q.pts('414,412 412,366 432,346 500,346 520,366 518,412 494,430 438,430')]; c = q(466, 388); it.loft('boss', M, AS, [[W(c[0] + (x - c[0]) * k, y, c[1] + (z - c[1]) * k) for x, z in B] for k, y in ((1, .008), (1, -.020), (.80, -.036))], smooth=12, fcol=[AS] * 8 + [HI] * 8 + [AS, HI])
     it.loft('seam', 'ember', EM, [[W(q(466 + a * w, 0)[0], -(h + b) / 1000, q(0, y)[1]) for a, b in ((-1, -4), (-.6, 2.2), (.6, 2.2), (1, -4))] for y, h, w in ((374, 36.5, 2), (386, 36.5, 5), (416, 36.5, 5))], smooth=30)
-    it.loft('seam_low', 'ember', EM, [[W(q(466 + a * w, 0)[0], -(h + b) / 1000, q(0, y)[1]) for a, b in ((-1, -4), (-.6, 2.2), (.6, 2.2), (1, -4))] for y, h, w in ((428, 20, 5), (450, 23, 5), (580, 27, 5.5), (700, 27, 5.5), (846, 16.5, 5), (886, 10, 1.5))], smooth=30)
+    it.loft('seam_low', 'ember', EM, [[W(q(466 + a * w, 0)[0], -(h + b) / 1000, q(0, y)[1]) for a, b in ((-1, -4), (-.6, 2.2), (.6, 2.2), (1, -4))] for y, h, w in ((428, 24, 5), (452, 33, 5), (580, 38, 5.5), (690, 36, 5.5), (712, 27, 5.5), (718, 16, 5.5), (846, 16.5, 5), (886, 10, 1.5))], smooth=30)
     for i, (x, y) in enumerate(((294, 526), (638, 526), (324, 692), (608, 692))): c = W(q(x, y)[0], -.0128, q(x, y)[1]); ball(it, f'stud_{i}', M, SD, c, .0125, n=6, rows=2, squash=(1, .8, 1))
     it.arm_fittings('dark leather', '#33261f', wider=.018); return it
 def tool(it, zb, zt, r, wrap, n):
