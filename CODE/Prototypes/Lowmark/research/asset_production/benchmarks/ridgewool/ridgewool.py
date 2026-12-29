@@ -6,7 +6,7 @@ from plates import *
 from plate import Hull, Limb, under, plate, curve, line, soft, clamp, mix, gore
 from hide import Norm, Cape, beneath, tube, fold, cord, strip, shoe, seam
 from slab import slat, slim
-from drape import cape_sleeve, cape_bind, ride
+from drape import raised, cape_sleeve, cape_bind, ride
 from robe import Robe, robe_bind, layer, behind
 FELT = ('#372e25', '#5c4f42', '#7d6e5d', '#a0907b'); CAPE = ('#2c241e', '#4a3e35', '#66584c', '#84746a'); EDGE = ('#3d342a', '#67594b', '#8a7b68', '#ad9d88'); UNDER = ('#221b16', '#3a3029', '#524539', '#6c5d50'); RUST = ('#3f1e10', '#653420', '#874b30', '#a96a4a'); EMBER = ('#4f2b18', '#7b472c', '#9e6440', '#bf855e')
 BELT = ('#26150d', '#46291a', '#66402a', '#8a5c40'); WRAP = ('#22150e', '#3d281b', '#583d2b', '#785840'); HORN = ('#5d4a30', '#97805a', '#c9b48c', '#efe2c2'); SHOE = ('#24150d', '#432a1b', '#61402a', '#875d3f'); SOLE = ('#1a100a', '#2f1e13', '#4a3020', '#694730'); LINEN = ('#2a2019', '#463930', '#625248', '#7f6d62'); INK = ('#0f0b08', '#19130f', '#251d17', '#352b23')
@@ -52,7 +52,7 @@ def torso(b):
     d = (e - J).normalized(); L = (e - J).length; cut = .32 * L; n = 14
     def ab(p):          # the wide sleeve hangs from its own arm only, never from the hip beside it
         s = 'Left' if p.x > 0 else 'Right'; u = soft(((Vector((abs(p.x), p.y, p.z)) - J).dot(d) - L + .07) / .14); return {s + 'Arm': 1 - u, s + 'ForeArm': u}
-    wb, sb = cape_sleeve(b, vb, cb, J, d, cut, ab)
+    wb, sb = cape_sleeve(b, vb, cb, J, d, cut, ab); wb, sb = raised(b, J, d, L, wb), raised(b, J, d, L, sb)
     st = [('LeftArm', t) for t in (.32, .42, .53, .65, .77, .89)] + [('LeftForeArm', t) for t in (.0, .11, .22, .33, .44, .55, .64)]; gr = (.002, .002, .004, .010, .020, .035, .040, .046, .052, .058, .064, .070, .074)
     tube(it, b, st, n, lambda i, a, u: (gr[i] + .050 * (.5 + .5 * math.cos(rad(a))) ** 1.4 * soft((u - .40) / .60) + .005 * math.sin(rad(a * 2 + 40)) * soft(u * 2)) * f, 'sleeve', FELT, cap=Z(b, .062, .060), start=.5, smooth=74, bind=sb)
     G = it.parts[-2]['v']; G = G if G[-1].x > 0 else it.parts[-1]['v']; last = [G[(len(st) - 1) * n + j].copy() for j in range(n)]; cord(it, last, .0245 * f, EDGE, sb, 'sleeve_edge', n=8, flat=.50, up=lambda p, c=sum(last, Vector()) / n: p - c - d * (p - c).dot(d), loop=True, both=True)
@@ -67,6 +67,8 @@ def torso(b):
         if p['name'] in ('shirt', 'sleeve'):
             for v in p['v']: q = Vector((abs(v.x), v.y, v.z)) - J; h = q.dot(d); r = q - d * h; v -= Vector((math.copysign(r.x, v.x * r.x), r.y, r.z)).normalized() * .012 * soft((abs(v.x) - J.x + .07) / .035) * (1 - soft((h - cut) / .055)) * soft((r.z + .02) / .025)
     gore(it, b, H, vb, FELT, Z(b, 1.225, 1.190), off=-.014, wide=1.12, much=0.7, covered=lambda a, z: hem + .01 < z < Z(b, 1.265, 1.222) + .115 * f * abs(math.cos(rad(a))) ** .9); beneath([p for p in it.parts if p['name'] == 'gore'], [p for p in it.parts if p['name'] == 'cape'], gap=0.070, edge=.012, deep=0.078)
+    for p in it.parts:          # shows under a raised arm: little baked shade
+        if p['name'] in ('shirt', 'gore'): p['ao'] = .15
     beneath([p for p in it.parts if p['name'] in ('shirt', 'coat', 'edge')], [p for p in it.parts if p['name'] == 'cape'], gap=.060, edge=.014, deep=.065); join(); return it
 
 def hands(b):

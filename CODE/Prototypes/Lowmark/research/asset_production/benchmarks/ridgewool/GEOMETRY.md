@@ -1,6 +1,6 @@
 # Ridge wool: geometry
 
-27 December 2026. Fourth version: sleeve weights changed after the set had passed, untextured, both bodies. Passed the independent review and the movement check. Not in the game.
+29 December 2026. Fifth version: the cloth under a raised arm now goes with the arm, so nothing looks torn when chopping. Untextured, both bodies. Ran through the movement suite. Not in the game.
 
 Brief: `../briefs/mage/02_RIDGE_WOOL.md`. Build: `ridgewool.py`. Pictures: `ridgewool_geometry.jpg`.
 

@@ -1979,336 +1979,6 @@
   "concept": "",
   "glb_bytes": 289880
  },
- "dawnmetal_feet_female": {
-  "id": "dawnmetal_feet_female",
-  "name": "Dawnmetal Slim Shoes",
-  "category": "feet",
-  "family": "steel",
-  "tris": 1398,
-  "budget": 9000,
-  "gpu_verts": 1040,
-  "zones": 2,
-  "draw_calls": 1,
-  "open_edges": 0,
-  "sliver_tris": 2,
-  "size": [
-   0.544,
-   0.301,
-   0.178
-  ],
-  "min": [
-   -0.272,
-   -0.156,
-   -0.002
-  ],
-  "max": [
-   0.272,
-   0.145,
-   0.176
-  ],
-  "anchors": {},
-  "set": "dawnmetal_armour",
-  "painted_later": [],
-  "concept": "",
-  "glb_bytes": 79696
- },
- "dawnmetal_feet_male": {
-  "id": "dawnmetal_feet_male",
-  "name": "Dawnmetal Slim Shoes",
-  "category": "feet",
-  "family": "steel",
-  "tris": 1366,
-  "budget": 9000,
-  "gpu_verts": 1028,
-  "zones": 2,
-  "draw_calls": 1,
-  "open_edges": 0,
-  "sliver_tris": 2,
-  "size": [
-   0.546,
-   0.308,
-   0.18
-  ],
-  "min": [
-   -0.273,
-   -0.174,
-   -0.002
-  ],
-  "max": [
-   0.273,
-   0.134,
-   0.178
-  ],
-  "anchors": {},
-  "set": "dawnmetal_armour",
-  "painted_later": [],
-  "concept": "",
-  "glb_bytes": 79068
- },
- "dawnmetal_hands_female": {
-  "id": "dawnmetal_hands_female",
-  "name": "Dawnmetal Long Gauntlets",
-  "category": "hands",
-  "family": "steel",
-  "tris": 2026,
-  "budget": 9000,
-  "gpu_verts": 1622,
-  "zones": 2,
-  "draw_calls": 1,
-  "open_edges": 0,
-  "sliver_tris": 0,
-  "size": [
-   0.794,
-   0.216,
-   0.418
-  ],
-  "min": [
-   -0.398,
-   -0.1,
-   0.745
-  ],
-  "max": [
-   0.396,
-   0.117,
-   1.163
-  ],
-  "anchors": {},
-  "set": "dawnmetal_armour",
-  "painted_later": [],
-  "concept": "",
-  "glb_bytes": 116060
- },
- "dawnmetal_hands_male": {
-  "id": "dawnmetal_hands_male",
-  "name": "Dawnmetal Long Gauntlets",
-  "category": "hands",
-  "family": "steel",
-  "tris": 2028,
-  "budget": 9000,
-  "gpu_verts": 1581,
-  "zones": 2,
-  "draw_calls": 1,
-  "open_edges": 0,
-  "sliver_tris": 0,
-  "size": [
-   0.899,
-   0.222,
-   0.452
-  ],
-  "min": [
-   -0.449,
-   -0.096,
-   0.731
-  ],
-  "max": [
-   0.449,
-   0.126,
-   1.183
-  ],
-  "anchors": {},
-  "set": "dawnmetal_armour",
-  "painted_later": [],
-  "concept": "",
-  "glb_bytes": 114012
- },
- "dawnmetal_head_female": {
-  "id": "dawnmetal_head_female",
-  "name": "Dawnmetal Dawn Helm",
-  "category": "head",
-  "family": "steel",
-  "tris": 1793,
-  "budget": 9000,
-  "gpu_verts": 1306,
-  "zones": 3,
-  "draw_calls": 1,
-  "open_edges": 0,
-  "sliver_tris": 0,
-  "size": [
-   0.219,
-   0.279,
-   0.297
-  ],
-  "min": [
-   -0.11,
-   -0.152,
-   1.396
-  ],
-  "max": [
-   0.11,
-   0.127,
-   1.693
-  ],
-  "anchors": {},
-  "set": "dawnmetal_armour",
-  "painted_later": [],
-  "concept": "",
-  "glb_bytes": 59640
- },
- "dawnmetal_head_male": {
-  "id": "dawnmetal_head_male",
-  "name": "Dawnmetal Dawn Helm",
-  "category": "head",
-  "family": "steel",
-  "tris": 1795,
-  "budget": 9000,
-  "gpu_verts": 1312,
-  "zones": 3,
-  "draw_calls": 1,
-  "open_edges": 0,
-  "sliver_tris": 0,
-  "size": [
-   0.197,
-   0.276,
-   0.289
-  ],
-  "min": [
-   -0.099,
-   -0.132,
-   1.446
-  ],
-  "max": [
-   0.099,
-   0.144,
-   1.735
-  ],
-  "anchors": {},
-  "set": "dawnmetal_armour",
-  "painted_later": [],
-  "concept": "",
-  "glb_bytes": 59860
- },
- "dawnmetal_legs_female": {
-  "id": "dawnmetal_legs_female",
-  "name": "Dawnmetal Leaf Leg Armor",
-  "category": "legs",
-  "family": "steel",
-  "tris": 4444,
-  "budget": 9000,
-  "gpu_verts": 3385,
-  "zones": 2,
-  "draw_calls": 1,
-  "open_edges": 0,
-  "sliver_tris": 0,
-  "size": [
-   0.458,
-   0.348,
-   0.97
-  ],
-  "min": [
-   -0.229,
-   -0.168,
-   0.137
-  ],
-  "max": [
-   0.229,
-   0.18,
-   1.107
-  ],
-  "anchors": {},
-  "set": "dawnmetal_armour",
-  "painted_later": [],
-  "concept": "",
-  "glb_bytes": 229300
- },
- "dawnmetal_legs_male": {
-  "id": "dawnmetal_legs_male",
-  "name": "Dawnmetal Leaf Leg Armor",
-  "category": "legs",
-  "family": "steel",
-  "tris": 4444,
-  "budget": 9000,
-  "gpu_verts": 3372,
-  "zones": 2,
-  "draw_calls": 1,
-  "open_edges": 0,
-  "sliver_tris": 0,
-  "size": [
-   0.458,
-   0.365,
-   0.926
-  ],
-  "min": [
-   -0.229,
-   -0.178,
-   0.139
-  ],
-  "max": [
-   0.229,
-   0.187,
-   1.065
-  ],
-  "anchors": {},
-  "set": "dawnmetal_armour",
-  "painted_later": [],
-  "concept": "",
-  "glb_bytes": 228812
- },
- "dawnmetal_torso_female": {
-  "id": "dawnmetal_torso_female",
-  "name": "Dawnmetal Unbroken Plate",
-  "category": "torso",
-  "family": "steel",
-  "tris": 4210,
-  "budget": 9000,
-  "gpu_verts": 3083,
-  "zones": 2,
-  "draw_calls": 1,
-  "open_edges": 0,
-  "sliver_tris": 0,
-  "size": [
-   0.707,
-   0.345,
-   0.531
-  ],
-  "min": [
-   -0.354,
-   -0.17,
-   0.948
-  ],
-  "max": [
-   0.354,
-   0.175,
-   1.479
-  ],
-  "anchors": {},
-  "set": "dawnmetal_armour",
-  "painted_later": [],
-  "concept": "",
-  "glb_bytes": 210992
- },
- "dawnmetal_torso_male": {
-  "id": "dawnmetal_torso_male",
-  "name": "Dawnmetal Unbroken Plate",
-  "category": "torso",
-  "family": "steel",
-  "tris": 4224,
-  "budget": 9000,
-  "gpu_verts": 3097,
-  "zones": 2,
-  "draw_calls": 1,
-  "open_edges": 0,
-  "sliver_tris": 0,
-  "size": [
-   0.849,
-   0.388,
-   0.614
-  ],
-  "min": [
-   -0.424,
-   -0.189,
-   0.913
-  ],
-  "max": [
-   0.424,
-   0.2,
-   1.527
-  ],
-  "anchors": {},
-  "set": "dawnmetal_armour",
-  "painted_later": [],
-  "concept": "",
-  "glb_bytes": 212096
- },
  "deepwrought_feet_female": {
   "id": "deepwrought_feet_female",
   "name": "Deepwrought Block Boots",
@@ -8190,7 +7860,7 @@
   "family": "steel",
   "tris": 5896,
   "budget": 9000,
-  "gpu_verts": 5148,
+  "gpu_verts": 5152,
   "zones": 2,
   "draw_calls": 1,
   "open_edges": 0,
@@ -8214,7 +7884,7 @@
   "set": "stillsilver_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 336752
+  "glb_bytes": 336976
  },
  "stillsilver_torso_male": {
   "id": "stillsilver_torso_male",
@@ -8223,7 +7893,7 @@
   "family": "steel",
   "tris": 5886,
   "budget": 9000,
-  "gpu_verts": 5081,
+  "gpu_verts": 5082,
   "zones": 2,
   "draw_calls": 1,
   "open_edges": 0,
@@ -8247,7 +7917,7 @@
   "set": "stillsilver_armour",
   "painted_later": [],
   "concept": "",
-  "glb_bytes": 333176
+  "glb_bytes": 333232
  },
  "stillwaterserpent_feet_female": {
   "id": "stillwaterserpent_feet_female",

@@ -37,6 +37,14 @@ def cape_sleeve(b, vb, cb, J, d, cut, arm=None):
     wb = lambda p: both(vb(p), cb(p), soft((abs(p.x) - J.x + .07) / .05))
     return wb, lambda p: both(wb(p), (arm or free)(p), soft(((Vector((abs(p.x), p.y, p.z)) - J).dot(d) - cut) / .16))
 
+def raised(b, J, d, L, w):
+    """The cloth under the arm goes with the arm, so it does not hang down as a torn pocket when the arm is raised. w: the weights to change; J, d, L: start, direction and length of the upper arm."""
+    def g(p):
+        q = Vector((abs(p.x), p.y, p.z)) - J; h = q.dot(d); r = q - d * h; k = .85 * soft((-r.z - .005) / .03) * soft((h - .01) / .05) * soft((abs(p.x) - J.x + .02) / .04); o = {n: x * (1 - k) for n, x in w(p).items()}; n = 'LeftArm' if p.x > 0 else 'RightArm'
+        if h > .5 * L: return w(p)
+        o[n] = o.get(n, 0) + k; return o
+    return g
+
 def tufts(it, S, A, top, tip, bind, ramp, n, name='bristle', teeth=3, lift=(.004, .016), fat=.008, over=.18, both=True, sweep=0., jit=1., **k):
     """A row of thick, pointed tufts lying on a surface. A(s): the angle along the row. top(s), tip(s): where they start and end. Each tuft ends in a few uneven teeth and lies partly over the last one."""
     rnd = lambda i, q: (math.sin(i * 12.9898 + q * 78.233) * 43758.5453) % 1

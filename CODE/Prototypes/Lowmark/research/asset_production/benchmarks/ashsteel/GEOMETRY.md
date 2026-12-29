@@ -1,6 +1,6 @@
 # Ashsteel: geometry
 
-27 December 2026. Second version, untextured, both bodies. Reworked after review round 1. Passed the independent review. Front middle plate shortened after the movement check, which it then passed; inner plates widened after the reviewer's second look, then changed again after the movement check. Passed both checks. Not in the game.
+29 December 2026. Third version: the seam strip on the helmet closes the slit at the back. Polish left, only seen very close: a dark gap in the back seam of the man's left shin and a small nick in the rear plate while running. Untextured, both bodies. Ran through the movement suite. Not in the game.
 
 Brief: `../briefs/plate/08_ASHSTEEL.md`. Build: `ashsteel.py`. Pictures: `ashsteel_geometry.jpg`.
 

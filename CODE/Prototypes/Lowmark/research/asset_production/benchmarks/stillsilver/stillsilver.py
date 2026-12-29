@@ -55,27 +55,27 @@ def torso(b):
     it = new(b, 'Wave Plate', 'torso'); shirt(it, ramp=MAIL, hem=.028, collar=.006); nape(it, b); H = chest_hull(b); f = (1., .88)[b.k]; top, seam_, hem = Z(b, 1.462, 1.396), Z(b, 1.172, 1.186), Z(b, 1.050, 1.094); C = (.06, .14, .23, .32, .41, .5, .59, .68, .77, .86, .94)
     # breast and belly part along one long ripple that is higher on the left
     rip = lambda a: seam_ + (.028 * math.sin(math.radians(a * 1.15)) + .010 * math.sin(math.radians(a * 2.6 + 20))) * f
-    side = curve((0, 81), (.18, 69), (.42, 68), (.66, 74), (.88, 84), (1, 91)); sideb = curve((0, 84), (.18, 74), (.42, 69), (.66, 74), (.88, 84), (1, 89.5)); nk = lambda u: top - .052 * f * (1 - soft(u / .85))
+    side = curve((0, 81), (.18, 69), (.42, 68), (.66, 74), (.88, 82), (1, 87)); sideb = curve((0, 84), (.18, 74), (.42, 69), (.66, 74), (.88, 84), (1, 89.5)); nk = lambda u: top - .052 * f * (1 - soft(u / .85))
     for back in (0, 1):
         c0 = 180 * back; sd = sideb if back else side; w = 91 if not back else 89.5; low = lambda a: Z(b, 1.066, 1.104)
         plate(it, H, c0 - w, c0 + w, lambda s: rip((2 * s - 1) * w * (1 - 2 * back)) + .050 * f, lambda s: low((2 * s - 1) * w), cols=C, rows=(.3, .62), off=lambda s, t: -.0115 * (1 - soft(t / .45)) + Z(b, .001, .0065) * soft((t - .5) / .4), rim='b', edges='b', lip=.03, bind=WB, both=False, name='belly', **R2)
         plate(it, H, lambda t: c0 - sd(t), lambda t: c0 + sd(t), (lambda s: nk(abs(2 * s - 1))) if not back else (lambda s: top - .008 * (1 - abs(2 * s - 1))), lambda s: rip((2 * s - 1) * w * (1 - 2 * back)), cols=C, rows=(.14, .30, .46, .62, .78, .90), off=lambda s, t: .0085 + .004 * soft((t - .8) / .2), rim='blr', edges='blr', bind=CH, both=False, name='breast' if not back else 'back_plate', lip=.03, th=.007, **R1)
     # the wave: narrow at the right ribs, full over the breast, wound round the bead; behind it comes over the left shoulder and falls wide to the right ribs
-    ba, bh = Z(b, 24, 25), Z(b, 1.350, 1.326); S9 = lambda a, h, o=0.: H(a, h, o + .0095)
+    ba, bh = Z(b, 24, 25), Z(b, 1.350, 1.326); S9 = lambda a, h, o=0.: H(a, h, o + .0095 + .003 * soft((abs(a) - 50) / 14) * (a < 90))
     wave(it, S9, [(-80, Z(b, 1.135, 1.160)), (-58, Z(b, 1.185, 1.198)), (-34, Z(b, 1.262, 1.252)), (-10, Z(b, 1.312, 1.292)), (12, Z(b, 1.326, 1.304)), (32, Z(b, 1.352, 1.326)), (52, Z(b, 1.396, 1.352)), (74, Z(b, 1.440, 1.378))], curve((0, .012), (.18, .034 * f), (.42, .052 * f), (.66, .036 * f), (.84, .036 * f), (1, .030 * f)), .0100, CH, dn=1, n=26)
     bead(it, S9, ba, bh, .0165 * f, CH, off=.0065)
     wave(it, S9, [(104, Z(b, 1.446, 1.380)), (120, Z(b, 1.438, 1.372)), (136, Z(b, 1.412, 1.348)), (158, Z(b, 1.352, 1.308)), (182, Z(b, 1.282, 1.258)), (208, Z(b, 1.222, 1.216)), (236, Z(b, 1.176, 1.190)), (262, Z(b, 1.150, 1.172))], curve((0, .030 * f), (.3, .054 * f), (.65, .046 * f), (1, .012 * f)), .0100, CH, dn=1, n=20)
     # waist: one smooth band, dipped off the middle
     wt = Z(b, 1.092, 1.126); BT = lambda v: (lambda w: {'Spine': w, 'Hips': 1 - w} if 0 < w < 1 else {'Spine': 1} if w else HP)(1 - soft((v.y + .03) / .12)); WH = Hull([(z, w_, q, r, 2.2) for z, w_, q, r in (Z(b, ((.96, .170, .140, .154), (1.02, .150, .133, .126), (1.06, .144, .129, .117), (1.12, .149, .131, .124)), ((1.00, .150, .121, .130), (1.05, .131, .117, .099), (1.09, .121, .112, .086), (1.15, .125, .118, .092))))])
-    plate(it, WH, 0, 360, wt, lambda s: wt - (.070 + .016 * math.cos(math.tau * s + .5) + .006 * math.sin(2 * math.tau * s)) * f, cols=SP(24), rows=(.35, .7), off=lambda s, t: -.004 + .012 * soft(t / .6), rim='b', edges='b', bind=BT, both=False, name='waist', lip=.016, th=.007, **R1)
+    plate(it, WH, 0, 360, wt, lambda s: wt - (.070 + .016 * math.cos(math.tau * s + .5) + .006 * math.sin(2 * math.tau * s)) * f, cols=SP(24), rows=(.35, .7), off=lambda s, t: -.012 + .020 * soft((t - .32) / .5), rim='b', edges='b', bind=BT, both=False, name='waist', lip=.016, th=.007, **R1)
     collar(it, b, H, f, top); shoulders(it, b, f); SB = lambda v: (lambda w: {'Spine1': 1 - w, 'Spine2': w} if 0 < w < 1 else CH if w else WB)(soft((v.z - seam_) / .08))
     it.clear(A.covers(b, 'torso'), only=('shirt',)); under(it, 'shirt', H, hem - .11, hem - .012, lambda a, z: False, share=.70, wide=2., bind=HP); under(it, 'shirt', H, hem - .012, hem + .035, lambda a, z: False, share=.79, wide=2.)
     under(it, 'shirt', H, hem + .035, Z(b, 1.45, 1.385), lambda a, z: hem + .06 < z < Z(b, 1.42, 1.36) and (a < 20 or (a > 138 and not seam_ - .04 < z < seam_ + .15 * f)), bind=SB, share=.88); slim(it, b, 'shirt'); gore(it, b, H, SB, MAIL, seam_ - .04, off=lambda s, t: -.022 + .017 * (1 - soft((s - .12) / .25)), keep_front=62, sink=.010); return it
 
 def collar(it, b, H, f, top):
     plate(it, H, 0, 180, curve((0, top + .004), (.3, top + .016), (1, top + .022)), curve((0, top - .100 * f), (.2, top - .078 * f), (.45, top - .052 * f), (1, top - .040 * f)), cols=(.1, .22, .36, .5, .64, .8), rows=(.5,), off=-.0010, rim='', edges='', bind=CH, center=True, name='gorget', smooth=50)
-    if b.k == 0: r = [(1.40, .134, .112, .152, 2.05), (1.47, .110, .096, .134, 2.05), (1.525, .108, .100, .134, 2.05)]
-    else: r = [(1.34, .121, .104, .126, 2.05), (1.405, .099, .090, .108, 2.05), (1.46, .097, .093, .106, 2.05)]
+    if b.k == 0: r = [(1.40, .194, .114, .196, 2.05), (1.47, .118, .097, .146, 2.05), (1.525, .108, .100, .134, 2.05)]
+    else: r = [(1.34, .165, .106, .142, 2.05), (1.405, .105, .091, .112, 2.05), (1.46, .097, .093, .106, 2.05)]
     N = Hull(r); t = Z(b, 1.508, 1.446); tp = lambda s: t - .020 * f * (1 - soft(s / .40))
     plate(it, N, 0, 180, tp, lambda s: t - (.082 - .012 * soft(s / .5)) * f, cols=SP(9), rows=(.3, .62), off=.002, rim='t', edges='tb', bind=CH, center=True, name='collar', th=.008, lip=.02, **R2)
 

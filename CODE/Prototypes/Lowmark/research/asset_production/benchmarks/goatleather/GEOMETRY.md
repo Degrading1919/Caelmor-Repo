@@ -1,6 +1,6 @@
 # Goat leather: geometry
 
-27 December 2026. Fourth version: sleeve weights changed after the set had passed, untextured, both bodies. Passed the independent review and the movement check. Not in the game.
+29 December 2026. Fifth version: the cloth under a raised arm now goes with the arm and is one brown, so nothing looks torn when chopping. Untextured, both bodies. Ran through the movement suite. Not in the game.
 
 Brief: `../briefs/ranged/02_GOAT_LEATHER.md`. Build: `goatleather.py`, with the quilting, fleece and horn toggles in `../tools/soft.py`. Pictures: `goatleather_geometry.jpg`.
 

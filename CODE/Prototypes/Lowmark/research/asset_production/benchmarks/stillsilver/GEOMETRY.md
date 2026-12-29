@@ -1,6 +1,6 @@
 # Stillsilver: geometry
 
-27 December 2026. Fourth version, untextured, both bodies. New crest after review round 3. Passed the independent review. Not in the game.
+29 December 2026. Fifth version: clean line at the waist and collar, and the gray patch on the wave is gone. Polish left, only seen very close: a pale sliver at the left armhole. Untextured, both bodies. Ran through the movement suite. Not in the game.
 
 Brief: `../briefs/plate/05_STILLSILVER.md`. Build: `stillsilver.py`. Pictures: `stillsilver_geometry.jpg`.
 
