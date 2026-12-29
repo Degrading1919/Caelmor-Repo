@@ -16,12 +16,12 @@ The slender outline, the forked pale line, two long hip leaves, no rivets, buckl
 2. **Nested leaves.** Shoulders, hips and tail each have a gold leaf with a second, slimmer one beneath. The inner one shows as an even crescent.
 3. **Plates that flow over joints.** Each long plate passes over the next with a close, even shadow gap of 4 mm.
 4. **Ivory under gold.** Fine ribbed ivory cloth at arms and thighs replaces the black suit.
-5. **Fastenings that work.** Where long plates meet, a slim ivory tongue passes through a flush slot in the gold and lies flat. Four pairs: shoulders, sides of the chest, hips and calves. Collin asked for functional fastenings; this gives them without buckles, straps or rivets.
+5. **Fastenings that work.** Where long plates meet, a slim ivory tongue passes through a flush slot in the gold and lies flat. Three pairs: sides of the chest, hips and calves. None at the shoulder, because two bones meet there. Collin asked for functional fastenings; this gives them without buckles, straps or rivets.
 
 ## Build
 | Piece | Shapes |
 |---|---|
-| Helmet | One arc from brow to tail. The tail **follows the skull** and ends in a narrow rounded tip, about 5 cm past the nape at most, at 1.60 / 1.55, its lower edge 3 cm clear of the collar. The brow dips to a soft center over long almond eyes and one narrow slit. Slim cheeks curve in to the chin. **First make three gray side views: no tail, 3 cm and 5 cm.** It must not look like a racing helmet or a stretched skull |
+| Helmet | One arc from brow to tail. The tail **follows the skull** and ends in a narrow rounded tip about 3 cm past the nape, just above the collar and 3 cm clear of it (chosen from three gray versions). The brow dips to a soft center over long almond eyes and one narrow slit. Slim cheeks curve in to the chin. It must not look like a racing helmet or a stretched skull |
 | Collar | Rises in one curve out of the chest, higher behind, open at the throat. Ivory lining 1 cm above it |
 | Chest | A full upper form that sweeps down into a **long slim tongue** over the belly. Its tip stops just above the waistband, because it moves with the chest. A second form wraps the ribs from behind and passes under it. The join is one long S on each side |
 | Back | Two long forms meet at the spine, narrow at the waist, and overlap the tail |
@@ -50,7 +50,6 @@ The slender outline, the forked pale line, two long hip leaves, no rivets, buckl
 - The tongue moves with the chest and the center leaf with the hips. Check the gap between them in the bow and crouch.
 - Long tail and hip leaves follow the thigh, their lower third the lower leg. Watch the run from behind.
 - Shoulder leaf against the chest in casting. It follows the upper arm.
-- Send the three gray helmets first, then the full front and back, to the reviewer and me before the fitting work.
 
 ## Paint, later
 Pale gold with a wide range: near-ivory light, deep bronze shadow. Long gradients, crisp shadow gaps. The present single yellow is part of why it looks cheap.
