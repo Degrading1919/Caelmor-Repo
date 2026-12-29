@@ -1979,6 +1979,336 @@
   "concept": "",
   "glb_bytes": 289880
  },
+ "dawnmetal_feet_female": {
+  "id": "dawnmetal_feet_female",
+  "name": "Dawnmetal Slim Shoes",
+  "category": "feet",
+  "family": "steel",
+  "tris": 1566,
+  "budget": 9000,
+  "gpu_verts": 1190,
+  "zones": 2,
+  "draw_calls": 1,
+  "open_edges": 0,
+  "sliver_tris": 2,
+  "size": [
+   0.544,
+   0.301,
+   0.178
+  ],
+  "min": [
+   -0.272,
+   -0.156,
+   -0.002
+  ],
+  "max": [
+   0.272,
+   0.145,
+   0.176
+  ],
+  "anchors": {},
+  "set": "dawnmetal_armour",
+  "painted_later": [],
+  "concept": "",
+  "glb_bytes": 89104
+ },
+ "dawnmetal_feet_male": {
+  "id": "dawnmetal_feet_male",
+  "name": "Dawnmetal Slim Shoes",
+  "category": "feet",
+  "family": "steel",
+  "tris": 1534,
+  "budget": 9000,
+  "gpu_verts": 1178,
+  "zones": 2,
+  "draw_calls": 1,
+  "open_edges": 0,
+  "sliver_tris": 2,
+  "size": [
+   0.546,
+   0.308,
+   0.18
+  ],
+  "min": [
+   -0.273,
+   -0.174,
+   -0.002
+  ],
+  "max": [
+   0.273,
+   0.134,
+   0.178
+  ],
+  "anchors": {},
+  "set": "dawnmetal_armour",
+  "painted_later": [],
+  "concept": "",
+  "glb_bytes": 88476
+ },
+ "dawnmetal_hands_female": {
+  "id": "dawnmetal_hands_female",
+  "name": "Dawnmetal Long Gauntlets",
+  "category": "hands",
+  "family": "steel",
+  "tris": 3022,
+  "budget": 9000,
+  "gpu_verts": 2364,
+  "zones": 2,
+  "draw_calls": 1,
+  "open_edges": 0,
+  "sliver_tris": 0,
+  "size": [
+   0.793,
+   0.215,
+   0.414
+  ],
+  "min": [
+   -0.398,
+   -0.1,
+   0.745
+  ],
+  "max": [
+   0.395,
+   0.115,
+   1.159
+  ],
+  "anchors": {},
+  "set": "dawnmetal_armour",
+  "painted_later": [],
+  "concept": "",
+  "glb_bytes": 163648
+ },
+ "dawnmetal_hands_male": {
+  "id": "dawnmetal_hands_male",
+  "name": "Dawnmetal Long Gauntlets",
+  "category": "hands",
+  "family": "steel",
+  "tris": 3024,
+  "budget": 9000,
+  "gpu_verts": 2303,
+  "zones": 2,
+  "draw_calls": 1,
+  "open_edges": 0,
+  "sliver_tris": 0,
+  "size": [
+   0.906,
+   0.218,
+   0.444
+  ],
+  "min": [
+   -0.453,
+   -0.096,
+   0.731
+  ],
+  "max": [
+   0.453,
+   0.122,
+   1.175
+  ],
+  "anchors": {},
+  "set": "dawnmetal_armour",
+  "painted_later": [],
+  "concept": "",
+  "glb_bytes": 160424
+ },
+ "dawnmetal_head_female": {
+  "id": "dawnmetal_head_female",
+  "name": "Dawnmetal Dawn Helm",
+  "category": "head",
+  "family": "steel",
+  "tris": 2809,
+  "budget": 9000,
+  "gpu_verts": 2080,
+  "zones": 3,
+  "draw_calls": 1,
+  "open_edges": 0,
+  "sliver_tris": 0,
+  "size": [
+   0.218,
+   0.278,
+   0.305
+  ],
+  "min": [
+   -0.109,
+   -0.154,
+   1.396
+  ],
+  "max": [
+   0.109,
+   0.124,
+   1.701
+  ],
+  "anchors": {},
+  "set": "dawnmetal_armour",
+  "painted_later": [],
+  "concept": "",
+  "glb_bytes": 93348
+ },
+ "dawnmetal_head_male": {
+  "id": "dawnmetal_head_male",
+  "name": "Dawnmetal Dawn Helm",
+  "category": "head",
+  "family": "steel",
+  "tris": 2803,
+  "budget": 9000,
+  "gpu_verts": 2076,
+  "zones": 3,
+  "draw_calls": 1,
+  "open_edges": 0,
+  "sliver_tris": 0,
+  "size": [
+   0.194,
+   0.274,
+   0.297
+  ],
+  "min": [
+   -0.097,
+   -0.134,
+   1.446
+  ],
+  "max": [
+   0.097,
+   0.14,
+   1.743
+  ],
+  "anchors": {},
+  "set": "dawnmetal_armour",
+  "painted_later": [],
+  "concept": "",
+  "glb_bytes": 93160
+ },
+ "dawnmetal_legs_female": {
+  "id": "dawnmetal_legs_female",
+  "name": "Dawnmetal Leaf Leg Armor",
+  "category": "legs",
+  "family": "steel",
+  "tris": 7840,
+  "budget": 9000,
+  "gpu_verts": 5829,
+  "zones": 3,
+  "draw_calls": 1,
+  "open_edges": 0,
+  "sliver_tris": 0,
+  "size": [
+   0.479,
+   0.367,
+   0.997
+  ],
+  "min": [
+   -0.24,
+   -0.146,
+   0.111
+  ],
+  "max": [
+   0.24,
+   0.221,
+   1.108
+  ],
+  "anchors": {},
+  "set": "dawnmetal_armour",
+  "painted_later": [],
+  "concept": "",
+  "glb_bytes": 386712
+ },
+ "dawnmetal_legs_male": {
+  "id": "dawnmetal_legs_male",
+  "name": "Dawnmetal Leaf Leg Armor",
+  "category": "legs",
+  "family": "steel",
+  "tris": 7840,
+  "budget": 9000,
+  "gpu_verts": 5875,
+  "zones": 3,
+  "draw_calls": 1,
+  "open_edges": 0,
+  "sliver_tris": 0,
+  "size": [
+   0.479,
+   0.389,
+   0.953
+  ],
+  "min": [
+   -0.24,
+   -0.161,
+   0.113
+  ],
+  "max": [
+   0.24,
+   0.228,
+   1.066
+  ],
+  "anchors": {},
+  "set": "dawnmetal_armour",
+  "painted_later": [],
+  "concept": "",
+  "glb_bytes": 389580
+ },
+ "dawnmetal_torso_female": {
+  "id": "dawnmetal_torso_female",
+  "name": "Dawnmetal Unbroken Plate",
+  "category": "torso",
+  "family": "steel",
+  "tris": 7144,
+  "budget": 9000,
+  "gpu_verts": 5573,
+  "zones": 3,
+  "draw_calls": 1,
+  "open_edges": 0,
+  "sliver_tris": 0,
+  "size": [
+   0.707,
+   0.36,
+   0.531
+  ],
+  "min": [
+   -0.354,
+   -0.182,
+   0.948
+  ],
+  "max": [
+   0.354,
+   0.178,
+   1.479
+  ],
+  "anchors": {},
+  "set": "dawnmetal_armour",
+  "painted_later": [],
+  "concept": "",
+  "glb_bytes": 368092
+ },
+ "dawnmetal_torso_male": {
+  "id": "dawnmetal_torso_male",
+  "name": "Dawnmetal Unbroken Plate",
+  "category": "torso",
+  "family": "steel",
+  "tris": 7154,
+  "budget": 9000,
+  "gpu_verts": 5592,
+  "zones": 3,
+  "draw_calls": 1,
+  "open_edges": 0,
+  "sliver_tris": 0,
+  "size": [
+   0.849,
+   0.406,
+   0.614
+  ],
+  "min": [
+   -0.424,
+   -0.204,
+   0.913
+  ],
+  "max": [
+   0.424,
+   0.202,
+   1.527
+  ],
+  "anchors": {},
+  "set": "dawnmetal_armour",
+  "painted_later": [],
+  "concept": "",
+  "glb_bytes": 369396
+ },
  "deepwrought_feet_female": {
   "id": "deepwrought_feet_female",
   "name": "Deepwrought Block Boots",
