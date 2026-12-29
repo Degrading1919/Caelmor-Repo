@@ -1,6 +1,6 @@
-# Slag beetle plate, version 2 draft
+# Slag beetle plate, version 2
 
-29 December 2026, after Sol's review, sent by Collin. **Draft.** The reviewer first judges from close comparisons whether this set needs new geometry or only paint. The final version follows that verdict.
+29 December 2026, after Sol's review, sent by Collin. **Final, 29 December 2026.** The reviewer compared the model with its sheet: this set needs new geometry; paint alone cannot settle it. Their checks are in `../../review/LATE_SETS.md`.
 
 
 **Asked for:** a stronger shell identity, especially from the front. **Approved:** split wing cases as part of the back armor.
@@ -15,8 +15,8 @@ Folded, closed, part of the back plate, and no more than 3 cm off the body. They
 | Chest | A small heart-shaped plate on black cloth. It could belong to any thief | **Two large shell halves** that meet in a center split, wrap under the arms and cover the ribs. Smooth, full, with a rolled dark lip |
 | Belly | Bare cloth and straps | Three curved shell bands beneath, each tucked under the one above, narrowing to the belt |
 | Upper edge | Cloth | One curved shell collar over the top of the chest, like the shield behind a beetle's head |
-| Shoulders | Smooth round balls | Same size, lower and longer, with a clear lip and the center split repeated |
-| Hood | Three thin ridges | Shell brow stands 2 cm forward over the face. Three ridges, broader and lower |
+| Shoulders | Smooth round balls | Lower and longer domes that **flare outward at the lip**, as on the sheet, with the center split repeated |
+| Hood | Three thin ridges | Shell brow stands about 1 cm forward, no more, or it starts to look like an insect's head. Three ridges, broader and lower |
 | Front tab | Brown cloth | One long shell scale. It also ends the fault where the raised thigh hides half of it |
 | Knees | Plain eggs | One split down the middle |
 

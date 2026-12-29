@@ -1,6 +1,6 @@
 # Dawnmetal, version 2
 
-**Draft.** The reviewer first judges from close comparisons whether this set needs new geometry or only paint. The final version follows that verdict.
+**Final, 29 December 2026.** The reviewer compared the model with its sheet: this set needs new geometry; paint alone cannot settle it. Their checks are in `../../review/LATE_SETS.md`.
 
 29 December 2026, after Sol's review: keep the departure from the sheet, refine the execution. Read `../12_LATE_GAME.md` first.
 Sheet: `Plate/11 Dawnmetal.png`. Shared rules: `../10_FAMILY_RULES.md`. Mythic band.
@@ -12,7 +12,7 @@ Version 1 avoided gold Steel but became too plain: "introductory equipment made 
 The slender outline, the forked pale line, two long hip leaves, no rivets, buckles or rims, no facets, and the clean face with a Y-shaped opening.
 
 ## What makes it special now
-1. **A helmet with a profile.** The crown draws back into a long, smooth point behind the head, like a seed.
+1. **A helmet with a profile.** The crown draws back into a smooth, rounded point behind the head, like a seed.
 2. **Nested leaves.** Shoulders, hips and tail each have a gold leaf with a second, slimmer one beneath. The inner one shows as an even crescent.
 3. **Plates that flow over joints.** Each long plate passes over the next with a close, even shadow gap of 4 mm.
 4. **Ivory under gold.** Fine ribbed ivory cloth at arms and thighs replaces the black suit.
@@ -20,15 +20,15 @@ The slender outline, the forked pale line, two long hip leaves, no rivets, buckl
 ## Build
 | Piece | Shapes |
 |---|---|
-| Helmet | One arc from brow to tail. The skull lengthens behind and ends in a narrow rounded tip 9 to 10 cm past the nape, at 1.60 / 1.55. It sweeps back, not down the neck: its lower edge stays 3 cm clear of the collar. The brow dips to a soft center over long almond eyes and one narrow slit. Slim cheeks curve in to the chin. From the side it must be known at once |
+| Helmet | One arc from brow to tail. The tail **follows the skull** and ends in a narrow rounded tip, about 5 cm past the nape at most, at 1.60 / 1.55, its lower edge 3 cm clear of the collar. The brow dips to a soft center over long almond eyes and one narrow slit. Slim cheeks curve in to the chin. **First make three gray side views: no tail, 3 cm and 5 cm.** It must not look like a racing helmet or a stretched skull |
 | Collar | Rises in one curve out of the chest, higher behind, open at the throat. Ivory lining 1 cm above it |
 | Chest | A full upper form that sweeps down into a **long slim tongue** over the belly. Its tip stops just above the waistband, because it moves with the chest. A second form wraps the ribs from behind and passes under it. The join is one long S on each side |
 | Back | Two long forms meet at the spine, narrow at the waist, and overlap the tail |
 | Waist | No belt or buckle. A slim ivory band. Below the tongue's tip a small pointed leaf, fixed to the hips, carries the shape and the line on to 0.93 / 0.96 |
 | Shoulders | One long leaf from the collar down the outside of the arm to 1.13 / 1.15, close to the body. Inner leaf shows 1.5 cm below. No stacked flaps |
 | Forearms | One long leaf from past the elbow to the back of the hand, its elbow end a soft tip. Smooth knuckle piece |
-| Hips | Outer leaf to 0.52 / 0.54, inner ivory-gold leaf 4 cm shorter at the front edge. They cross slightly at the front beneath the small center leaf |
-| Tail | One long tapering plate from the waist to 0.46 / 0.48, hollowed along the middle. This is the signature from behind |
+| Hips | Outer leaf to 0.58 / 0.60, inner ivory-gold leaf 4 cm shorter at the front edge. They cross slightly at the front beneath the small center leaf |
+| Tail | One tapering plate from the waist to 0.54 / 0.56, hollowed along the middle. This is the signature from behind. Lengthen hips and tail only if the set looks short; longer, it becomes a metal robe |
 | Knees and shins | The shin rises **over** the knee in one leaf shape, to 5 cm above the joint at most and 2 cm clear of the thigh. No separate knee cap. Ribbed ivory cloth covers the sides and back of the knee. Calf plate behind |
 | Feet | One long plate from ankle to toe, slim, slightly lifted tip |
 
@@ -45,11 +45,11 @@ The slender outline, the forked pale line, two long hip leaves, no rivets, buckl
 - **Triangles:** spend them on smooth curves. 16,000 to 20,000 is reasonable.
 
 ## Watch
-- Helmet tail against collar and back when the head lifts, in casting and when hit. Shorten the tail before thinning it.
+- Helmet tail against collar and back when the head lifts, in casting and when hit.
 - The tongue moves with the chest and the center leaf with the hips. Check the gap between them in the bow and crouch.
 - Long tail and hip leaves follow the thigh, their lower third the lower leg. Watch the run from behind.
 - Shoulder leaf against the chest in casting. It follows the upper arm.
-- Send me the gray helmet from the side, and the full front and back, before the fitting work.
+- Send the three gray helmets first, then the full front and back, to the reviewer and me before the fitting work.
 
 ## Paint, later
 Pale gold with a wide range: near-ivory light, deep bronze shadow. Long gradients, crisp shadow gaps. The present single yellow is part of why it looks cheap.

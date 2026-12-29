@@ -1,50 +1,48 @@
 # Firstlight vestments, version 2
 
-**Draft.** The reviewer first judges from close comparisons whether this set needs new geometry or only paint. The final version follows that verdict.
+**Final, 29 December 2026.** The reviewer compared the model with its sheet: this set needs new geometry; paint alone cannot settle it. Their checks are in `../../review/LATE_SETS.md`.
 
 29 December 2026, after Sol's review: too close to a plain ceremonial robe for the highest magical tier. Read `../12_LATE_GAME.md` first.
 Sheet: `Mage/08 Firstlight vestments.png`. Shared rules: `../10_FAMILY_RULES.md`. Mythic band.
-**In a line:** an ivory robe that opens like a leaf over a golden one, and trails behind like water.
+**In a line:** a tall ivory robe in deep fanning folds, opening like a leaf over soft gold.
 
-Version 1 followed the standard's words, but a pale tube with a gold line could belong to any temple. Its puffed sleeves and wrapped wrists come from humbler sets.
+Version 1 followed the standard's words, but its folds are shallow and its hem is flat. The sheet has a tall pointed hood and deep folds that fan out to a hem that rises and falls. **Recover those first.** Then come two new ideas only: the opening and the collar.
 
 ## Keep
 No belt, buckle, patch, border or wrap. Smooth ivory cloth, few deep folds, the one line of light.
 
 ## What makes it special now
-1. **The almond opening.** The outer robe parts at the throat, opens in one long curve, is widest at mid-thigh, and closes almost to a point at the hem. Inside lies a second robe in soft gold.
-2. **The train.** Seen from the side, the back falls in one long arc to a hem that dips low behind and rises in front.
-3. **A Dawnmetal collar.** One slim, sculpted piece from which the whole robe hangs. It is the only metal and the focal point.
-4. **Long arc sleeves** that hang in a point below the hand.
+1. **Deep folds that fan out.** Six to eight large folds start narrow at the ribs and open to a wide, moving hem.
+2. **The almond opening.** The outer robe parts at the throat, opens in one long curve, is widest at mid-thigh, and closes almost to a point at the hem. Inside lies a second robe in soft gold.
+3. **A low Dawnmetal collar.** Slim and quiet, the only metal and the focal point.
 
 ## Build
 | Piece | Shapes |
 |---|---|
-| Hood | Tall and deep, 1.76 / 1.70. Its back draws out in the same curve as Dawnmetal's helmet, in soft cloth, ending 7 cm behind the head. The rim is a smooth thick fold, with a slim Dawnmetal edge at the brow only |
-| Collar | Dawnmetal, 4 cm high at the back, falling in two long tips to the breastbone, 1.27 / 1.27. Smooth, no gem |
+| Hood | Tall, deep and clearly **pointed**, 1.76 / 1.70, as on the sheet. The rim is a smooth thick fold. No metal edge and no tail behind |
+| Collar | Dawnmetal, 2.5 cm high at the back, lying close, falling in two short tips to 1.34 / 1.33. Smooth, no gem |
 | Shoulders | No separate cape. Cloth falls from the collar over the shoulder in one unbroken curve. Remove the yoke edge |
-| Outer robe | Follows the chest, lightly drawn in under the ribs, then widens. Almond opening from the collar tips to 0.20, about 24 cm wide at mid-thigh, clear of the knees. Its edges roll softly outward and show the golden inside |
+| Outer robe | Follows the chest, lightly drawn in under the ribs, then fans out in folds 4 to 6 cm deep at the hem. Almond opening from the collar tips to 0.20, about 24 cm wide at mid-thigh, clear of the knees. Its edges roll softly outward and show the golden inside |
 | Inner robe | Soft gold-ivory, slim, three long folds from the breast to 0.12. The line of light runs down its middle |
-| Back | One long almond panel between two deep folds, from the nape to the train. The line runs down it |
-| Train | Hem 0.16 in front, falling in one curve along the sides to 0.09 behind, where it reaches 8 to 10 cm past the heel. The curve gives the sweep, not the length |
-| Sleeves | Slim to the elbow, then opening in one arc. Lower point at 0.72 / 0.75, golden lining. Beneath, a plain fitted sleeve to the wrist, no rings or folds |
+| Back | One long almond panel between two deep folds, from the nape to the hem. The line runs down it |
+| Hem | Rises and falls with the folds, 0.16 in front to 0.09 behind, at most 8 cm past the heel |
+| Sleeves | Full to the forearm as on the sheet, but falling in three long folds instead of a puff, then closing into a slim smooth cuff. No wrap, no hanging point |
 | Shoes | Slim, pale, pointed softly, one Dawnmetal line |
 
 ## Rulings
-- **Two layers, no more.** The standard forbids layered priest robes. The almond opening keeps this from being one: no stole, cape, bands or border.
-- **"Seamless, with no fastening"** still holds: the collar carries the robe, nothing closes it.
-- **No cross or halo.** Collar tips fall steeply; the hood edge is not a ring round the head.
+- **Two layers, no more.** The standard forbids layered priest robes. No stole, cape, bands or border.
+- **"Seamless, with no fastening"** still holds: nothing visibly closes the robe.
+- **No cross or halo.** Collar tips fall steeply.
 - **Value steps:** ivory outside, soft gold inside, bronze-brown in the folds. Version 1 has gray fold bottoms, which look dirty.
-- **Not Echohewn:** no tall stiff collar, horns or split tails. **Not Riverwarden:** symmetrical, no waves. **Not Ridge wool:** the front stays slim, only the back sweeps.
-- Kinship with Dawnmetal is wanted: same curve at the head, same metal, same line.
+- **Not Echohewn:** no tall stiff collar, horns or split tails. **Not Riverwarden:** symmetrical, no waves. **Not Ridge wool:** deep moving folds, not a heavy bell.
+- Kinship with Dawnmetal: same metal, same line. The opening is large and runs the full length here; on the weapons it is a small eye at the join.
 
 ## Watch
-- The train is the risk. Weight it to both lower legs together, and keep it off the ground in the run and on steps. There is no cloth simulation, so the rear foot in the run and the stairs decide the final length.
+- The hem behind is the risk. Weight it to both lower legs together and keep it off the ground in the run and on steps. There is no cloth simulation, so the rear foot and the stairs decide the final length.
 - In the run, the opening may show the inner robe, never the legs. The inner robe is closed all round, carries the same weights as the outer one and passes 10 cm under its edges.
-- Sleeve points against the skirt in idle, walk and casting. Shorten to 0.80 if they cut in.
-- Hood tail against the back when the head lifts.
+- Full sleeves against the skirt and hood in idle, walk and casting.
 - Known faults of version 1 at the armhole and yoke tip should go with the yoke.
-- Send me the gray side view and front first.
+- **Collin sees gray front, side and back before any fitting work.** This set still departs from its sheet, and Collin has approved that only for Dawnmetal.
 
 ## Paint, later
 Warm ivory with long gradients. The line is a thin quiet core, without a halo.

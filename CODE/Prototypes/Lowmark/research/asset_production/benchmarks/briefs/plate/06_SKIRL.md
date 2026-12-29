@@ -1,6 +1,6 @@
-# Skirl, version 2 draft
+# Skirl, version 2
 
-29 December 2026, after Sol's review, sent by Collin. **Draft.** The reviewer first judges from close comparisons whether this set needs new geometry or only paint. The final version follows that verdict.
+29 December 2026, after Sol's review, sent by Collin. **Final, 29 December 2026.** The reviewer compared the model with its sheet: this set needs new geometry; paint alone cannot settle it. Their checks are in `../../review/LATE_SETS.md`.
 
 
 **Asked for:** review the exaggerated shoulder projections and exposed points.
@@ -15,7 +15,7 @@
 | Shin fins | Outer and inner, standing well off the leg | Keep the outer one, 2.5 cm proud at most. Remove the inner one |
 | Crest | Tall blade | Keep. It is now the only high point, and the set gains from that |
 
-The outline should read as wind along a body, not as thorns. From the front, no fin crosses the line of the helmet.
+The outline should read as wind along a body, not as thorns. From the front, no fin crosses the line of the helmet. Check in black that the crest alone still says wind.
 
 ## Watch
 The left shoulder tip used to show beside the jaw while casting. The new fin should clear it. Check the elbow against the hip plate too.

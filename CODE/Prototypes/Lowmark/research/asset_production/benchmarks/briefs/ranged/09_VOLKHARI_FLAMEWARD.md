@@ -1,13 +1,13 @@
-# Volkhari flameward leather, version 2 draft
+# Volkhari flameward leather, version 2
 
-29 December 2026, after Sol's review, sent by Collin. **Draft.** The reviewer first judges from close comparisons whether this set needs new geometry or only paint. The final version follows that verdict.
+29 December 2026, after Sol's review, sent by Collin. **Final, 29 December 2026.** The reviewer compared the model with its sheet: this set needs new geometry; paint alone cannot settle it. Their checks are in `../../review/LATE_SETS.md`.
 
 
 **Asked for:** too ordinary for ancient equipment; better craftsmanship and clearer materials.
 **My view: both.** Paint carries much of this set, but its short skirt, plain limbs and thin sash need new shapes. Read `../12_LATE_GAME.md`.
 
 ## Change
-1. **A great folded mantle.** The chest band widens into three folds, each lying over the next with a rolled edge. It crosses the left shoulder and continues round the back, where it is gathered into **one flame-shaped fold**.
+1. **A finely folded band.** The chest band becomes three flat folds, each lying over the next. It is **no wider than now and thinner**, close to the body. It crosses the left shoulder and continues round the back, where it is gathered into **one flat flame-shaped fold**.
 2. **Two long tails.** The sash ends in front at 0.42 / 0.44 and behind at 0.38 / 0.40, 14 cm wide, tapering to a slant.
 3. **A finer inside.** Every folded edge turns out a strip of pale ash-colored lining, 1.5 cm wide. It gives three values: deep red, dark red-brown, pale ash.
 4. **The knot is the focal point.** A larger flat knot, bound with a row of seven small ember beads. The dangling beads at the shoulders go.
@@ -26,11 +26,11 @@ Craftsmanship shows in evenness: every turn the same width, every edge folded, e
 Made by one person and given to one person. No clan sign, uniform, trade goods, real tribal pattern, chain, scar or flame print.
 
 ## Watch
-Tails follow the thigh above and the lower leg below. Close the known gaps between band and cape at the neck while rebuilding the mantle.
+Tails follow the thigh above and the lower leg below. Close the known gaps between band and cape at the neck while rebuilding the band.
 
 ## Paint direction
 Deep, slightly brown red with a supple sheen; lining matte. In the overview this set has the narrowest light range of all the hides.
-**Marks, for Collin to approve:** single upward finger strokes of pale ash, full at the base and fading out, set in uneven groups along the mantle and tails. No diamonds, no repeating border.
+**Marks:** they would replace the diamonds on the sheet, so Collin must see them **drawn** and approve them before any are painted. The idea: single upward finger strokes of pale ash, full at the base and fading out, set in uneven groups along the band and tails. No diamonds, no repeating border.
 
 ---
 

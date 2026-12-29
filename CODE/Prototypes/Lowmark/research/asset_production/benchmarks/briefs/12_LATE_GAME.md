@@ -59,10 +59,10 @@ The wiki pages say little about looks, so the right-hand column is my reading. T
 
 | Set | Signature | Focal point | Back |
 |---|---|---|---|
-| Deepwrought | Capstone helm and lintel shoulders | Brass key over a sleeping ember | Locked monolith |
-| Dawnmetal | Long swept crown and nested leaves | Pale line rising into the face | One long tail plate |
-| Volkhari leather | Great folded mantle, two long tails | Beaded knot | Flame-shaped fold |
-| Firstlight | Almond opening and swept hem | Dawnmetal collar | Long almond panel |
+| Deepwrought | Capstone helm and lintel shoulders | Brass key over a dark slit | Locked monolith |
+| Dawnmetal | Swept crown and nested leaves | Pale line rising into the face | One long tail plate |
+| Volkhari leather | Finely folded band, two long tails | Beaded knot | Flame-shaped fold |
+| Firstlight | Deep fanning folds around an almond opening | Dawnmetal collar | Long almond panel |
 
 ## Weapons
 
@@ -70,7 +70,7 @@ Hollowglass, Stillsilver and Skirl weapons need no change. Sizes and grips stay 
 
 **Dawnmetal**
 - **Signature: the open eye.** Where blade or head meets handle, the metal parts into one slim, open ellipse and closes again. It is on every weapon, once. The pale line runs through it. Skirl's slots are angular and sit in the blade; this is a single smooth eye at the join.
-- Heads grow by about a fifth in area, because they are smaller than those of the other metals now. Spear leaf a third wider. Hammer becomes one long balanced ellipse, not a peg. Mace becomes a full bud with three long, shallow hollows.
+- Heads grow by up to a fifth in area, only on weapons whose head is now smaller than in the other metals. Spear leaf a third wider. Hammer becomes one long balanced ellipse, not a peg. Mace becomes a full bud with three long, shallow hollows.
 - Guards rise in one long arc that holds the blade. Handles swell and taper; they are not even rods.
 - Grips turn to deeper bronze-brown and ivory. Now grip and metal are the same pale value.
 - Shield: a full, deep oval with a second oval inside it and the line between them.
@@ -78,7 +78,7 @@ Hollowglass, Stillsilver and Skirl weapons need no change. Sizes and grips stay 
 **Deepwrought**
 - **Signature: the through-joint.** One dark block passes right through the head or guard and is locked by the brass key. You can see how it holds.
 - Two values: light outer blocks, dark inner ones. Now everything is one purple.
-- One key, larger, at the join only. Remove those on butt and haft. A small ember sleeps in the slit behind it.
+- One key, larger, at the join only. Remove those on butt and haft. The slit behind it stays dark.
 - Blades get one broad chamfer that tapers in thickness. The curved sword loses its stair steps: two long blocks meet at one angle.
 - Shield: four thick blocks with joints 8 mm deep, dished toward the edge, the key where they meet.
 
@@ -88,5 +88,9 @@ Hollowglass, Stillsilver and Skirl weapons need no change. Sizes and grips stay 
 
 **Paint for both metals.** In game light the painted Dawnmetal turns a dull tan and Deepwrought one flat purple. Dawnmetal needs a near-ivory light and a bronze shadow. Deepwrought needs grayer stone, dark joints and pale worn edges.
 Fixing paint alone would help, but it cannot give either metal a signature shape.
+
+**The almond in three places.** On weapons it is a small eye at the join, on the Firstwood staff the open head, on the Firstlight robe the full-length opening. Size and place must differ, or it becomes a badge.
+
+**Test** with the grip in the hand at game distance. The eye must stay visible there.
 
 **Order.** Greatsword and shield in both metals first, then the staff. Judge them beside Hollowglass before changing the other pieces.
