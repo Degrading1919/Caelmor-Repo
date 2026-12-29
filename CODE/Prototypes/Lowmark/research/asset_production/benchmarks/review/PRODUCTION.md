@@ -43,3 +43,16 @@ The checks in `WEAPONS.md` stay. In addition:
 - Hollowglass keeps its present glass.
 - Stillsilver's flicker does not block. Collin wants a normal-speed comparison with Steel at the default camera, both bodies.
 - Cinderbrand and Ashsteel: accents a little more visible in shade, at final polish.
+
+# Results
+
+## Deepwrought's refinement (5b71b8e4, both bodies): pass
+
+![Before (1fa54307) above, after below; right: with the approved greatsword and shield, at 7.5 m, casting and running](deepwrought_5.jpg)
+
+Standing, running, casting, chopping, kneeling and arms overhead, as still moments; with the approved greatsword and shield on the man.
+
+All four of Collin's points show at 7.5 m: the crown curves, face and jaw taper, the shoulders fall away from the neck, and the arm stones follow the arm. It reads as a knight in cut stone and no longer as a robot. The steps, the weight, the dark stone and the brass key are kept, and it belongs with its greatsword and shield. No redesign.
+
+**Before paint, one old fault:** on the woman, dark specks still come through the front cloth at 1.2 s of casting, visible at 3.3 m.
+For the paint: from behind, the dark spine and the sleeves run together; keep them a step apart.
