@@ -19,7 +19,8 @@ def put(src, rel):
     shutil.copy2(src, target)
 
 
-for p in [LOW / 'index.html', *LOW.glob('layout/*.py'), *LOW.glob('core/*.js'), *LOW.glob('kit/*.js'), *LOW.glob('kit/chars/*.glb'), *LOW.glob('kit/chars/clips/*'), *LOW.glob('kit/items/*.glb'),
+core_modules = sorted((LOW / 'core').rglob('*.js'))
+for p in [LOW / 'index.html', *LOW.glob('layout/*.py'), *core_modules, *LOW.glob('kit/*.js'), *LOW.glob('kit/chars/*.glb'), *LOW.glob('kit/chars/clips/*'), *LOW.glob('kit/items/*.glb'),
           *LOW.glob('locations/*/*.js'), *LOW.glob('locations/*/*.py'), LOW / '.work/world.json', LOW / '.work/world.bin']:
     put(p, p.relative_to(REPO))
 for sub in ['build/three.module.js', 'build/three.core.js']:
@@ -27,7 +28,7 @@ for sub in ['build/three.module.js', 'build/three.core.js']:
 WF = LOW.parent / 'Whisperflow'
 # Only the Three.js addons the client imports (and what they import in turn).
 import re
-todo = {m for f in [*LOW.glob('core/*.js'), *LOW.glob('kit/*.js'), *LOW.glob('locations/*/*.js'), *WF.glob('*.js')]
+todo = {m for f in [*core_modules, *LOW.glob('kit/*.js'), *LOW.glob('locations/*/*.js'), *WF.glob('*.js')]
         for m in re.findall(r"three/addons/([\w/.]+\.js)", f.read_text(encoding='utf-8'))}
 done = set()
 while todo:

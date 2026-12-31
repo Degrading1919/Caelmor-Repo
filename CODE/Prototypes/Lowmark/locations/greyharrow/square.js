@@ -6,7 +6,7 @@ import * as T from 'three';
 import {col} from '../../kit/mesher.js';
 import {mesher} from '../../kit/glass.js';
 import {riverTree} from '../../kit/trees.js';
-import {bake, pose, dress} from '../../kit/crowd.js';
+import {bakeSlices, pose, dress} from '../../kit/crowd.js';
 import {plantKit} from '../../core/verge.js';
 import {canvasTexture, seeded} from '../../kit/finishes.js';
 import {trestle, basket, buntingHeap, bucket, barrel, crate, sack, well, bench, wheelbarrow, ladder, board, stall, cart, trough, lantern, firewood} from '../../kit/props.js';
@@ -59,6 +59,7 @@ function rosterTexture() {
 export function* square(env) {
  const {add, Hg} = env;
  const rosterM = new T.MeshStandardMaterial({vertexColors: true, map: rosterTexture(), roughness: .9, side: T.DoubleSide}); rosterM.name = 'Greyharrow roster';
+ yield;
  const k = mesher(808, {roster: rosterM});
  const y = u => Hg(u, 41);
  // The roster board on the tower's north face, facing the square.
@@ -83,6 +84,7 @@ export function* square(env) {
  k.push(3.4, Hg(3.4, 42), 41.9, 0, -.2); k.box('oak', 0, 1.1, 0, 2.2, .05, .7, col(0x9b7b56), {rx: PI / 2 - .25}); k.pop();
  // The well at the top of the square.
  well(k, 5.4, Hg(5.4, 12.5), 12.5, .4);
+ yield;
  // Everyday: a cart wheel against the militia house, barrels by the tally house, a barrow.
  wheelbarrow(k, -12.5, Hg(-12.5, 26), 26, 1.2, kk => {for (let i = 0; i < 4; i++) sack(kk, k.j(.15), .5, k.j(.2), .7, k.r())});
  for (const [u, v, s] of [[-14.6, 4.3, 1], [-14.1, 5.1, .9], [11.4, 6.8, .95]]) barrel(k, u, Hg(u, v), v, s, k.r());
@@ -91,6 +93,7 @@ export function* square(env) {
  bench(k, 14.6, Hg(14.6, 17), 17, 1.6, PI / 2);
  // Carriage-stone posts at the gate street mouth.
  for (const [u, v] of [[-19.2, 21.2], [-15.6, 28.5]]) k.lathe('ashlar', u, Hg(u, v), v, [[0, .2], [.6, .17], [.7, .19], [.78, 0]], 8, col(0xb2aa9a));
+ yield;
  // The square's old lime tree with a stone ring seat round its foot.
  {
   const pk = plantKit(env.ctx.time, env.ctx.clip, env.ctx.rng), t = mesher(4402, {leaf: pk.leaf, bark: pk.bark}), tu = -5, tv2 = 17.5, ty = Hg(tu, tv2);
@@ -98,6 +101,7 @@ export function* square(env) {
   for (let i = 0; i < 14; i++) {const b = i / 14 * PI * 2; t.box('ashlar', tu + cos(b) * 1.75, ty + .22, tv2 + sin(b) * 1.75, .82, .44, .5, col(0xa8a090, .9 + t.r() * .15), {ry: -b + PI / 2})}
   add(t.build('Square lime tree'));
  }
+ yield;
  // Between market days: a few standing stalls, a handcart, the trough by the well.
  const goods = kind => (kk, w, d) => {
   for (let i = 0; i < 4; i++) {
@@ -127,6 +131,7 @@ export function* square(env) {
  // Two stalls brought into the middle of the square between the tree and the well.
  stall(k, -1.4, Hg(-1.4, 20.6), 20.6, .3, {w: 2.4, cloth: [0x8f4d3a, 0xe2d4b0], goods: goods(1)});
  stall(k, 9, Hg(9, 21.2), 21.2, -PI / 2 + .15, {w: 2.4, cloth: [0x4f6f78, 0xd9ccaa], goods: goods(0)});
+ yield;
  // The lower square: a cart rank by the gate street mouth (two carts in,
  // shafts down, a tethering rail) and the ice house's fish stall.
  cart(k, -10.4, Hg(-10.4, 31.6), 31.6, .45, {fill: kk => {for (let i = 0; i < 3; i++) barrel(kk, kk.j(.2), .1, -.5 + i * .5, .8, kk.r())}});
@@ -145,6 +150,7 @@ export function* square(env) {
   const v0 = 24 + .3 * sin(u * .2), v1 = 24 + .3 * sin((u + .6) * .2);
   k.quad('plain', [u, Hg(u, v0 - .22) + .025, v0 - .22], [u + .6, Hg(u + .6, v1 - .22) + .025, v1 - .22], [u + .6, Hg(u + .6, v1 + .22) + .025, v1 + .22], [u, Hg(u, v0 + .22) + .025, v0 + .22], col(0x4f4a40), col(0x5a5447));
  }
+ yield;
  // ---- Gatherings: each cluster has a reason to be where it is. -------------
  const people = [], fig = (kind, seed, u, v, face, s = 1) => {const o = env.ctx.make(kind, seed); o.position.set(u, Hg(u, v), v); o.rotation.y = face; if (s !== 1) o.scale.setScalar(s); people.push(o); return o};
  // Militia muster at the roster: a file of the watch facing the board, the sergeant reading names.
@@ -159,43 +165,45 @@ export function* square(env) {
   k.lathe('fire', bu, by + .95, bv, [[0, .3], [.08, .25], [.14, 0]], 8, col(0xff8a3a));
   env.lights.push({position: new T.Vector3(...env.F.world(bu, bv).flatMap((x, i) => i ? [by + 1.5, x] : [x])), color: 0xff8a3a, intensity: 2.4, distance: 11, night: true, flicker: () => .8 + .2 * sin(performance.now() * .013) * sin(performance.now() * .0071)});
  }
+ yield;
  // Rope Day preparation: two lifting a trestle off the stack, one opening the bunting basket, a clerk with a tally.
  fig('person', 41, -5.8, 36.6, .9); fig('person', 42, -3.4, 36.2, -2.2);
  fig('person', 43, -2.2, 39.4, PI + .3, .95);
  fig('person', 44, 7.6, 33.6, -PI / 2);
  fig('person', 45, 5.6, 34.4, PI / 2 + .4, .72);
+ yield;
  // Crowd at the well: buckets down, talking.
  for (const [u, v, a, sd, sc] of [[4.1, 11.2, .9, 51, 1], [6.9, 11.4, -.8, 52, 1], [6.6, 14.1, -2.5, 53, .96], [3.6, 13.9, 2.4, 54, 1], [2.2, 12.6, 1.6, 55, .72]]) {fig('person', sd, u, v, a, sc); bucket(k, u + .35 * sin(a + 1), Hg(u, v), v + .35 * cos(a + 1), a)}
+ yield;
  // Market traffic at the stalls: keepers behind counters, buyers in front.
  fig('person', 61, -12.2, 8.7, 0); fig('person', 62, -8.6, 8.7, 0); fig('person', 63, -16.9, 15.5, PI / 2);
  for (const [u, v, a, sd] of [[-12.5, 11.2, PI, 64], [-11.4, 11.4, PI + .5, 65], [-8.2, 11.6, PI - .4, 66], [-14.6, 15.8, -PI / 2, 67], [-14.2, 14.6, -PI / 2 - .5, 68]]) fig('person', sd, u, v, a);
- // At the market cross: two sitting on the steps, one reading the notice, a child.
- dress(pose(fig('person', 71, 4.3, 26.4, 2.2), 'sit', {seat: .62}), 71, 171);
- dress(pose(fig('person', 72, 1.8, 26.6, -2.4), 'sit', {seat: .32}), 72, 172);
- dress(pose(fig('person', 73, 3, 27.3, PI), 'fold'), 73, 173);
- dress(pose(fig('person', 74, 1.4, 24.3, -.8), 'child'), 74, 174);
- // Keepers and buyers at the two middle stalls.
- dress(fig('person', 75, -1.6, 20.1, .3), 75, 175);
- dress(pose(fig('person', 76, -.8, 22.1, PI + .3), 'hold'), 76, 176);
- dress(pose(fig('person', 77, -2.4, 22, PI + .6), 'reach'), 77, 177);
- dress(fig('person', 78, 8.5, 21.2, -PI / 2 + .15), 78, 178);
- dress(pose(fig('person', 79, 10.6, 21.8, PI / 2), 'fold'), 79, 179);
- dress(pose(fig('person', 80, 10.4, 20.3, PI / 2 + .5), 'shoulder'), 80, 180);
- // Two talking by the tree's ring seat, one sat on it.
- dress(pose(fig('person', 81, -6.9, 18.6, -2.1), 'sit', {seat: .44}), 81, 181);
- dress(fig('person', 82, -7.6, 20.2, -2.9), 82, 182);
- // The carters at the rank, and a buyer at the fish stall.
- dress(pose(fig('person', 83, -9.2, 33.2, 2.6), 'lean'), 83, 183);
- dress(pose(fig('person', 84, -11.6, 35.6, .2), 'hold'), 84, 184);
- dress(fig('person', 85, 6.2, 29.4, -PI / 2 - .1), 85, 185);
- dress(pose(fig('person', 86, 4.6, 29.9, PI / 2), 'reach'), 86, 186);
+ for (const [seed, u, v, face, posture, seat] of [
+  // At the market cross: two on the steps, one reading the notice, a child.
+  [71, 4.3, 26.4, 2.2, 'sit', .62], [72, 1.8, 26.6, -2.4, 'sit', .32],
+  [73, 3, 27.3, PI, 'fold'], [74, 1.4, 24.3, -.8, 'child'],
+  // Keepers and buyers at the two middle stalls.
+  [75, -1.6, 20.1, .3], [76, -.8, 22.1, PI + .3, 'hold'], [77, -2.4, 22, PI + .6, 'reach'],
+  [78, 8.5, 21.2, -PI / 2 + .15], [79, 10.6, 21.8, PI / 2, 'fold'], [80, 10.4, 20.3, PI / 2 + .5, 'shoulder'],
+  // Two talking by the tree, then the carters and a buyer at the fish stall.
+  [81, -6.9, 18.6, -2.1, 'sit', .44], [82, -7.6, 20.2, -2.9],
+  [83, -9.2, 33.2, 2.6, 'lean'], [84, -11.6, 35.6, .2, 'hold'],
+  [85, 6.2, 29.4, -PI / 2 - .1], [86, 4.6, 29.9, PI / 2, 'reach'],
+ ]) {
+  const person = fig('person', seed, u, v, face);
+  dress(posture ? pose(person, posture, {seat}) : person, seed, seed + 100);
+  yield;
+ }
  // Carter resting by his handcart.
  fig('sit', 69, 11.2, 23.2, 1.6);
- const crowd = add(bake(people, 'Square gatherings'));
+ yield;
+ const crowd = add(yield* bakeSlices(people, 'Square gatherings'));
+ yield;
  // Presentation LOD: the baked crowd (about 3k triangles a figure) is not
  // drawn once the camera is far above or beyond the square (overview shots);
  // the gameplay camera never gets that far. No camera change.
  {const [cx, cz] = env.F.world(0, 24), far2 = 85 * 85; env.ticks.push((t, dt, focus, cam) => {if (!cam) return; const dx = cam.position.x - cx, dz = cam.position.z - cz; crowd.visible = dx * dx + dz * dz + (cam.position.y - Hg(0, 24)) ** 2 < far2})}
+ yield;
  // Square lanterns on posts (lit at dusk), each asking the pool for a light.
  for (const [u, v] of [[-16.5, 22], [14.8, 9], [14.8, 36], [-9, 40.4], [-3.5, 8]]) {
   const y0 = Hg(u, v);

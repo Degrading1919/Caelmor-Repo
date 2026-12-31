@@ -3,8 +3,9 @@
 // into a 2D canvas tile, so the map shows the real roofs, roads, water and
 // fields in each location's own light. Tiles are made one at a time, only on a
 // quiet frame (or all at once behind the loading screen), and re-made when a
-// location finishes building. Per frame the map is a few rotated drawImage
-// calls plus dots: NPCs, enemies, other players and quest starts. The map
+// location finishes building. In play, a single in-flight readback keeps the
+// GPU fence off the frame's synchronous path. Per frame the map draws a few
+// rotated tiles plus dots for NPCs, enemies, other players and quests. The map
 // turns with the camera; the compass shows north and resets the view to
 // north when clicked. Clicking the map walks there.
 import * as T from 'three';
@@ -26,9 +27,10 @@ export function minimap({renderer: r, scene, world, places, canvas, compass, hid
  const ortho = new T.OrthographicCamera(-S / 2, S / 2, S / 2, -S / 2, 1, 400);
  ortho.up.set(0, 0, -1);
  const buf = new Uint8Array(PX * PX * 4);
+ const pendingPixels = new Uint8Array(buf.length);
  const tiles = new Map();
- let epoch = 0, sig = '', lastMake = -9, size = 0, yaw = 0, cx = 0, cz = 0, k = 1;
- function make(i, j) {
+ let epoch = 0, sig = '', lastMake = -9, size = 0, yaw = 0, cx = 0, cz = 0, k = 1, pending = false;
+ function readTile(i, j, pixels, asynchronous) {
   const x = (i + .5) * S, z = (j + .5) * S, y = world.ground(x, z) + 150;
   ortho.position.set(x, y, z); ortho.lookAt(x, y - 1, z); ortho.updateMatrixWorld();
   const fog = scene.fog, density = fog?.density, clipped = clip?.value, hidden = hide().filter(o => o && o.visible);
@@ -37,20 +39,44 @@ export function minimap({renderer: r, scene, world, places, canvas, compass, hid
   for (const o of hidden) o.visible = false;
   const before = r.getRenderTarget();
   const info = r.info.render, was = [info.calls, info.triangles, info.points, info.lines];
-  r.setRenderTarget(rt); r.render(scene, ortho); r.readRenderTargetPixels(rt, 0, 0, PX, PX, buf); r.setRenderTarget(before);
-  // Keep the frame counters about the player's view (probes read them).
-  [info.calls, info.triangles, info.points, info.lines] = was;
-  if (fog) fog.density = density;
-  if (clip) clip.value = clipped;
-  for (const o of hidden) o.visible = true;
-  let t = tiles.get(i + ',' + j);
-  if (!t) {const c = document.createElement('canvas'); c.width = c.height = PX; t = {c, img: c.getContext('2d').createImageData(PX, PX)}; tiles.set(i + ',' + j, t)}
+  try {
+   r.setRenderTarget(rt);
+   r.render(scene, ortho);
+   if (asynchronous) return r.readRenderTargetPixelsAsync(rt, 0, 0, PX, PX, pixels);
+   r.readRenderTargetPixels(rt, 0, 0, PX, PX, pixels);
+   return pixels;
+  } finally {
+   r.setRenderTarget(before);
+   // Keep the frame counters about the player's view (probes read them).
+   [info.calls, info.triangles, info.points, info.lines] = was;
+   if (fog) fog.density = density;
+   if (clip) clip.value = clipped;
+   for (const o of hidden) o.visible = true;
+  }
+ }
+ function storeTile(i, j, pixels, capturedEpoch) {
+  const key = i + ',' + j;
+  let t = tiles.get(key);
+  if (t?.epoch >= capturedEpoch) return;
+  if (!t) {const c = document.createElement('canvas'); c.width = c.height = PX; t = {c, img: c.getContext('2d').createImageData(PX, PX)}; tiles.set(key, t)}
   const d = t.img.data;
   for (let row = 0; row < PX; row++) {
    const src = (PX - 1 - row) * PX * 4, dst = row * PX * 4;
-   for (let a = 0; a < PX * 4; a += 4) {d[dst + a] = lut[buf[src + a]]; d[dst + a + 1] = lut[buf[src + a + 1]]; d[dst + a + 2] = lut[buf[src + a + 2]]; d[dst + a + 3] = 255}
+   for (let a = 0; a < PX * 4; a += 4) {d[dst + a] = lut[pixels[src + a]]; d[dst + a + 1] = lut[pixels[src + a + 1]]; d[dst + a + 2] = lut[pixels[src + a + 2]]; d[dst + a + 3] = 255}
   }
-  t.c.getContext('2d').putImageData(t.img, 0, 0); t.epoch = epoch;
+  t.c.getContext('2d').putImageData(t.img, 0, 0); t.epoch = capturedEpoch;
+ }
+ async function refreshTile(i, j) {
+  const capturedEpoch = epoch;
+  pending = true;
+  try {
+   const pixels = await readTile(i, j, pendingPixels, true);
+   if (pixels) storeTile(i, j, pixels, capturedEpoch);
+  } catch (error) {
+   console.warn('Minimap tile readback failed', error);
+  } finally {
+   pending = false;
+  }
  }
  // The nearest missing or out-of-date tile around (x, z).
  function want(x, z, reach) {
@@ -68,12 +94,23 @@ export function minimap({renderer: r, scene, world, places, canvas, compass, hid
   tiles,
   get radius() {return R},
   // All tiles around a point now (behind the loading screen).
-  prime(x, z) {let n = 0, w; while (n < 16 && (w = want(x, z, R + S * .5))) {make(...w); n++} return n},
+  prime(x, z) {
+   let n = 0, w;
+   while (n < 16 && (w = want(x, z, R + S * .5))) {
+    const [i, j] = w;
+    storeTile(i, j, readTile(i, j, buf, false), epoch);
+    n++;
+   }
+   return n;
+  },
   update(t, dt, s) {
    const st = places.list.map(p => p.state).join();
    if (st !== sig) {sig = st; epoch++}
    // Not while land or a location is still arriving: the square would be drawn bare.
-   if (t - lastMake > .35 && dt < .021 && !busy()) {const w = want(s.x, s.z, R + S * .5); if (w) {make(...w); lastMake = t}}
+   if (!pending && t - lastMake > .35 && dt < .021 && !busy()) {
+    const w = want(s.x, s.z, R + S * .5);
+    if (w) {refreshTile(...w); lastMake = t}
+   }
    const rect = canvas.getBoundingClientRect(), px = Math.round(rect.width * Math.min(2, devicePixelRatio));
    if (!px) return;
    if (px !== size) {size = canvas.width = canvas.height = px}

@@ -8,6 +8,11 @@ import {createHmac} from 'node:crypto';
 export const RUN = process.env.TRIAL_RUN || 'test';
 export const PORT = process.env.LOWMARK_PORT || ({test: 4217, bench: 4218, local: 4216})[RUN];
 export const URL = `http://127.0.0.1:${PORT}/`;
+// Layout names do not encode which end of a polyline was authored first.
+export function orientRoute(line, [x, z]) {
+ const distance = ([px, pz]) => Math.hypot(x - px, z - pz);
+ return distance(line[0]) <= distance(line.at(-1)) ? line : [...line].reverse();
+}
 function guidBytes(n) {
  const h = n.match(/../g).map(x => parseInt(x, 16));
  return Buffer.from([h[3], h[2], h[1], h[0], h[5], h[4], h[7], h[6], ...h.slice(8)]);
@@ -20,8 +25,9 @@ export async function launch({gpu = 'high-performance', headless = true, extra =
  const args = ['--enable-gpu', '--use-angle=d3d11', '--ignore-gpu-blocklist', `--force-${gpu}-gpu`, '--disable-background-timer-throttling', '--disable-renderer-backgrounding', '--disable-backgrounding-occluded-windows', ...extra];
  return chromium.launch({channel: 'msedge', headless, args});
 }
-export async function open(browser, {id, width = 1600, height = 900, query = '', live = true} = {}) {
+export async function open(browser, {id, width = 1600, height = 900, query = '', live = true, configure} = {}) {
  const context = await browser.newContext({viewport: {width, height}, deviceScaleFactor: 1});
+ if (configure) await configure(context);
  if (id) await context.addCookies([{name: 'lowmark', value: cookie(id), domain: '127.0.0.1', path: '/', httpOnly: true, sameSite: 'Strict'}]);
  const page = await context.newPage();
  const errors = [];
@@ -42,11 +48,23 @@ export async function walk(page, x, z, timeout = 300000) {
  await page.waitForFunction(([x, z]) => {const p = window.lab.live.state.me; return p && !p.moving && Math.hypot(p.x - x, p.z - z) < 3}, [x, z], {timeout, polling: 250});
 }
 // WS4/WS5: the ferry lane is shut to walking; the crossing is played with the cross op.
-// Sends it (confirmed) and waits until the player has landed on the other side.
+// The host can walk the player to the slip before starting the crossing.
+// Completion means landing near the opposite endpoint of the authored route.
 export async function cross(page, id = 'whisperflow_ferry', timeout = 120000) {
- const from = await page.evaluate(() => ({x: window.lab.live.state.me.x, z: window.lab.live.state.me.z}));
+ const destination = await page.evaluate(() => {
+  const {world, live} = window.lab;
+  const line = world.routes.find(r => r.id === 'ferry')?.line.p;
+  if (!line?.length) throw new Error('Ferry route is missing from the world layout');
+  const {x, z} = live.state.me;
+  const a = line[0], b = line.at(-1);
+  return Math.hypot(x - a[0], z - a[1]) <= Math.hypot(x - b[0], z - b[1]) ? b : a;
+ });
  await page.evaluate(id => window.lab.live.send('cross', id, 1, 0), id);
- await page.waitForFunction(([x, z]) => {const p = window.lab.live.state.me, v = window.lab.live.view; return p && !v?.lessons?.ferry && !document.body.classList.contains('cine') && Math.hypot(p.x - x, p.z - z) > 12}, [from.x, from.z], {timeout, polling: 250});
+ await page.waitForFunction(([x, z]) => {
+  const {state, view} = window.lab.live;
+  const p = state.me;
+  return p && !p.moving && !view?.lessons?.ferry && !document.body.classList.contains('cine') && Math.hypot(p.x - x, p.z - z) < 3;
+ }, destination, {timeout, polling: 250});
 }
 export async function settle(page, ms = 1500) {
  await page.waitForFunction(() => window.lab.res.queue.length === 0, null, {timeout: 90000, polling: 200}).catch(() => {});

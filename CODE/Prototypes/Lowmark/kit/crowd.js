@@ -19,6 +19,14 @@ import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
 const {PI, abs, min, max, hypot, atan2} = Math;
 
 export function bake(figures, name = 'Crowd') {
+ const work = bakeSlices(figures, name);
+ let step = work.next();
+ while (!step.done) step = work.next();
+ return step.value;
+}
+
+// A streamed location can hand control back between figures and material batches.
+export function* bakeSlices(figures, name = 'Crowd') {
  const sets = new Map();
  for (const f of figures) {
   f.updateMatrixWorld(true);
@@ -29,6 +37,7 @@ export function bake(figures, name = 'Crowd') {
    if (!sets.has(o.material)) sets.set(o.material, []);
    sets.get(o.material).push(g);
   });
+  yield;
  }
  const group = new T.Group(); group.name = name;
  for (const [m, list] of sets) {
@@ -39,6 +48,7 @@ export function bake(figures, name = 'Crowd') {
   const merged = mergeGeometries(list, false); if (!merged) continue;
   const mesh = new T.Mesh(merged, m); mesh.castShadow = mesh.receiveShadow = true; mesh.name = name + ' / ' + (m.name || 'mat');
   group.add(mesh);
+  yield;
  }
  return group;
 }

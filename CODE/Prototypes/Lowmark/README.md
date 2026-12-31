@@ -10,7 +10,7 @@ One authoritative .NET 8 host runs the existing Caelmor gameplay code and the pr
 
 ## Run
 
-Run these from this folder in PowerShell. Node 20 or later and Edge are needed. The .NET SDK comes from the installed Unity Editor.
+Run these from this folder in PowerShell with Node 20 or later and Edge. The build uses a .NET 8 SDK on PATH or the .NET 8 SDK bundled with the installed Unity Editor.
 
 ```powershell
 npm ci
@@ -42,9 +42,12 @@ Point these at a running host with `TRIAL_RUN=test|bench`.
 | --- | --- |
 | `tools/look.mjs` | Review stills from fixed plates |
 | `tools/bench.mjs views\|journey\|soak` | Frame pacing per GPU and resolution, cross-world journeys, client soak |
+| `tools/hitch.mjs` | Accelerated streaming comparison, build and upload phases, optional CPU, GPU and memory profiles |
 | `tools/netbots.mjs` | Real-socket bots through a latency and jitter proxy |
 | `tools/film.mjs journey\|bankwalk` | Recorded gameplay |
 | `tools/export.mjs` | GLB export for the matched Unity player in `unity/` (`tools/unity-matched.ps1`) |
+
+See the [runtime optimization record](research/Runtime_Optimization.md) for the physical-hardware results, experiment flags and reproducible controls.
 
 ### Deployment
 
