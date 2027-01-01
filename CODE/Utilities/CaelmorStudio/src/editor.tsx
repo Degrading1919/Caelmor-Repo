@@ -2,6 +2,8 @@ import { useEffect, useState } from 'react';
 import { Download, FilePenLine, RotateCcw } from 'lucide-react';
 import { request, message } from './api.js';
 import { editSpec, type EditField, type EditInput, type EditResult } from '../shared/edits.js';
+import { draftAction, draftsApi } from './pending.js';
+import type { Draft, Pending } from '../shared/drafts.js';
 
 const send = (input: EditInput) => request<EditResult>('/api/edit', input);
 export function Editing({ entity, field }: { entity: string; field: EditField }) {
@@ -12,10 +14,15 @@ export function Editing({ entity, field }: { entity: string; field: EditField })
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
   const [editing, setEditing] = useState(false);
+  const [draft, setDraft] = useState<Draft>();
+  const [saved, setSaved] = useState(false);
   useEffect(() => {
     let live = true;
-    send({ operation: 'load', entity, field }).then(data => {
-      if (live) { setCurrent(data); setValue(data.original); }
+    Promise.all([send({ operation: 'load', entity, field }), draftsApi()]).then(([data, pending]) => {
+      const previous = pending.drafts.find(d => d.entity === entity && d.field === field);
+      if (live) {
+        setCurrent(data); setDraft(previous); setValue(typeof previous?.after === 'string' ? previous.after : data.original);
+      }
     }).catch(err => { if (live) setError(message(err)); });
     return () => { live = false; };
   }, [entity, field]);
@@ -46,10 +53,11 @@ export function Editing({ entity, field }: { entity: string; field: EditField })
   };
   return <section className="data-section edit-panel">
     <div className="section-line"><h2><FilePenLine size={17}/> {spec?.label}</h2>
-      <span className="tag">{current?.rehearsal ? 'Disposable rehearsal' : 'Production source · patch export'}</span></div>
+      <span className="tag">{current?.rehearsal ? 'Disposable rehearsal' : 'Authoritative source · local draft'}</span></div>
     <p className="source-path">{current?.rehearsalPath || current?.source}</p>
-    <p className="section-help">Validate a change and export its patch. A rehearsal saves to a disposable copy with recovery and undo. A production change takes effect the next time Lowmark loads or stages its content.</p>
+    <p className="section-help">Save a local draft and apply it through Pending changes. You can also export a validated patch or save to a rehearsal copy. Lowmark reads production changes on reload or rebuild.</p>
     {error && <p className="error-inline" role="alert">{error} <button onClick={() => void operate('load')}>Reload source</button></p>}
+    {saved && <p role="status" className="section-help">Draft saved. Open Pending changes to review and apply it.</p>}
     {!current ? <p className="muted">Reading source…</p> : !editing ?
       <><p className="verbatim edit-original">{current.original}</p><button className="primary" onClick={() => setEditing(true)}>Edit field</button>
       {current.canUndo && <button disabled={busy} onClick={() => void operate('undo')}><RotateCcw size={14}/> Undo rehearsal save</button>}</> :
@@ -59,6 +67,14 @@ export function Editing({ entity, field }: { entity: string; field: EditField })
           <label>Proposed value<textarea rows={4} maxLength={6000} value={value} onChange={e => { setValue(e.target.value); setPreview(undefined); }}/></label>
         </div>
         <div className="review-toolbar">
+          {!current.rehearsal && <button className="primary" disabled={busy || value === current.original} onClick={async () => {
+            setBusy(true); setSaved(false); setError('');
+            try {
+              const result = await draftAction<Pending>('queue', { entity, field, value, before: current.original, updated: draft?.updated });
+              setDraft(result.drafts.find(d => d.entity === entity && d.field === field)); setSaved(true);
+            } catch (err) { setError(message(err)); }
+            finally { setBusy(false); }
+          }}>Save draft</button>}
           <button className="primary" disabled={busy || value === current.original} onClick={() => void operate('preview')}>{busy ? 'Checking…' : 'Validate and preview diff'}</button>
           {!current.rehearsal && <button disabled={busy} onClick={() => void operate('rehearse')}>Create rehearsal copy</button>}
           <button disabled={busy} onClick={() => { setValue(current.original); setPreview(undefined); }}>Revert draft</button>

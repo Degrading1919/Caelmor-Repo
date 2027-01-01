@@ -8,6 +8,7 @@ import { homedir } from 'node:os';
 import sharp from 'sharp';
 import { buildCatalogue, within } from './catalogue.js';
 import { EditError, Editor } from './editor.js';
+import { Drafts } from './drafts.js';
 import { noteKinds, reviewDimensions, reviewRecipients, reviewStatuses, type Note, type ReviewChanges, type RevisionRecord } from '../shared/types.js';
 
 const studio = fileURLToPath(new URL('../../', import.meta.url));
@@ -21,6 +22,7 @@ const address = '127.0.0.1:' + port;
 const origin = 'http://' + address;
 let index = buildCatalogue(root);
 const editor = new Editor(root, process.env.CAELMOR_STUDIO_EDIT_SCRATCH || join(studio, '.work', 'editing'));
+const drafts = new Drafts(root, profile, join(studio, 'server', 'publish.ps1'), editor);
 const thumbnails = new Map<string, Promise<Buffer>>();
 
 const mime: Record<string, string> = {
@@ -251,6 +253,15 @@ const server = createServer(async (req, res) => {
         break;
       case '/api/edit':
         if (mutate) return json(res, editor.execute(await body(req)));
+        break;
+      case '/api/drafts':
+        if (get) return json(res, drafts.list());
+        if (mutate) {
+          const input = await body(req);
+          const result = drafts.action(input);
+          if (['apply', 'undo', 'recover'].includes(input.operation)) index = buildCatalogue(root);
+          return json(res, result);
+        }
         break;
       default:
         if (get && (url.pathname === '/' || /^\/assets\/[a-zA-Z0-9_.-]+$/.test(url.pathname))) {

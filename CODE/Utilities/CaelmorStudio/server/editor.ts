@@ -10,8 +10,8 @@ import { editSpec, type EditInput, type EditResult } from '../shared/edits.js';
 export const contentPath = '04_CONTENT_PRODUCTION/Quests/LowmarkGameplay.json';
 const schemaPath = 'DESIGNS/Templates & Schemas/GameplayContent.schema.json';
 const validatorPath = 'CODE/Prototypes/Lowmark/tools/validate.py';
-const hash = (value: Buffer | string) => createHash('sha256').update(value).digest('hex');
-const decode = (buffer: Buffer) => new TextDecoder('utf-8', { fatal: true, ignoreBOM: true }).decode(buffer);
+export const hash = (value: Buffer | string) => createHash('sha256').update(value).digest('hex');
+export const decode = (buffer: Buffer) => new TextDecoder('utf-8', { fatal: true, ignoreBOM: true }).decode(buffer);
 const safeId = /^[a-f0-9-]{36}$/;
 export class EditError extends Error {
   constructor(public status: number, message: string) { super(message); }
@@ -24,7 +24,7 @@ function fieldOf(input: EditInput) {
   if (!spec) throw new EditError(400, 'This field is outside the supported authoring scope.');
   return spec;
 }
-function recordAt(bytes: Buffer, input: EditInput) {
+export function recordAt(bytes: Buffer, input: EditInput) {
   const spec = fieldOf(input);
   const whole = decode(bytes);
   const bom = whole.startsWith('\uFEFF') ? 1 : 0;
@@ -99,7 +99,7 @@ export class Editor {
     return { original: data.value, revision: hash(bytes), source: contentPath, rehearsal: input.rehearsal,
       rehearsalPath: input.rehearsal ? relative(this.root, this.fixture(input.rehearsal)).replaceAll('\\', '/') : undefined };
   }
-  private validate(bytes: Buffer) {
+  validate(bytes: Buffer) {
     mkdirSync(this.scratch, { recursive: true });
     const folder = join(this.scratch, 'validator-' + randomUUID());
     try {
