@@ -7,6 +7,7 @@ import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 import type { Media } from '../shared/types.js';
 
 import { mediaUrl } from './api.js';
+import type { CameraBus, CameraPose } from './asset-inspection.js';
 const views = {
   Orbit: [1.25, 0.75, 1.7], Front: [0, 0.03, 2.1], Side: [2.1, 0.03, 0],
   Rear: [0, 0.03, -2.1], Gameplay: [1, 1.65, 1.2]
@@ -25,7 +26,7 @@ const distance = (view: View, stage: Stage) => {
   stage.controls.update();
 };
 
-export function ModelViewer({ models }: { models: Media[] }) {
+export function ModelViewer({ models, sync }: { models: Media[]; sync?: CameraBus }) {
   const [variant, setVariant] = useState(0);
   const [view, setView] = useState<View>('Orbit');
   const [wire, setWire] = useState(false);
@@ -37,6 +38,7 @@ export function ModelViewer({ models }: { models: Media[] }) {
   const canvas = useRef<HTMLDivElement>(null);
   const panel = useRef<HTMLElement>(null);
   const stage = useRef<Stage>(undefined);
+  const receiving = useRef(false);
   const path = models[variant]?.path;
   useEffect(() => {
     const host = canvas.current;
@@ -165,6 +167,35 @@ export function ModelViewer({ models }: { models: Media[] }) {
   }, [path]);
 
   useEffect(() => { if (stage.current) distance(view, stage.current); }, [view]);
+  useEffect(() => {
+    const active = stage.current;
+    if (!active || !sync || !stats) return;
+    const publish = () => {
+      if (receiving.current) return;
+      sync.pose = { position: active.camera.position.clone().divideScalar(active.fit).toArray(),
+        target: active.controls.target.clone().divideScalar(active.fit).toArray() };
+      sync.dispatchEvent(new CustomEvent('camera', { detail: { active, pose: sync.pose } }));
+    };
+    const receive = (event: Event) => {
+      const { active: sender, pose } = (event as CustomEvent<{ active: Stage; pose: CameraPose }>).detail;
+      if (sender === active) return;
+      receiving.current = true;
+      active.camera.position.fromArray(pose.position).multiplyScalar(active.fit);
+      active.controls.target.fromArray(pose.target).multiplyScalar(active.fit);
+      active.controls.update();
+      receiving.current = false;
+    };
+    active.controls.enableDamping = false;
+    if (sync.pose) receive(new CustomEvent('camera', { detail: { pose: sync.pose } }));
+    else publish();
+    active.controls.addEventListener('change', publish);
+    sync.addEventListener('camera', receive);
+    return () => {
+      active.controls.removeEventListener('change', publish);
+      sync.removeEventListener('camera', receive);
+      active.controls.enableDamping = true;
+    };
+  }, [sync, stats]);
   useEffect(() => {
     for (const m of stage.current?.material || []) if ('wireframe' in m) {
       m.wireframe = wire;

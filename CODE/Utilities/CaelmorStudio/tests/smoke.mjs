@@ -1,10 +1,11 @@
 import assert from 'node:assert/strict';
 import { spawn } from 'node:child_process';
-import { mkdirSync, mkdtempSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
 import { once } from 'node:events';
 import { createServer } from 'node:net';
 import { resolve } from 'node:path';
 import { chromium } from 'playwright-core';
+import { hostOracle } from './host-fixture.mjs';
 
 const work = resolve('.work');
 mkdirSync(work, { recursive: true });
@@ -113,6 +114,18 @@ try {
   await page.getByLabel('Quest reading NPC').selectOption({ label: 'Hollis Avery' });
   await page.getByRole('main').getByText("Maelin: Marker's wrong.", {exact: true}).count().then(n => assert.equal(n, 0));
   await page.getByRole('main').getByText("Marker's wrong.", {exact: true}).first().waitFor();
+  await section('Preview').click();
+  await page.locator('.preview-settings select').nth(1).selectOption('1');
+  await page.getByLabel('Preview NPC').selectOption('hollis');
+  await page.getByRole('button', { name: 'What does the order say?', exact: true }).click();
+  await page.getByLabel('Preview NPC').selectOption('maelin');
+  await page.getByRole('button', { name: "Why won't you cross?", exact: true }).click();
+  await page.getByLabel('Preview NPC').selectOption('hollis');
+  await page.getByRole('button', { name: 'So how do we settle this?', exact: true }).click();
+  await page.getByText(/Current stage.*Examine the new marker post/).waitFor();
+  await page.screenshot({ path: resolve(profile, 'conversation-preview.png') });
+  await page.getByRole('button', { name: 'Previous choice', exact: true }).click();
+  await page.getByRole('button', { name: 'So how do we settle this?', exact: true }).waitFor();
   await section('Dialogue').click();
   await page.getByText('Executable conversation record').waitFor();
   await page.locator('.quest-dialogue').getByText('What does the order say?', { exact: true }).waitFor();
@@ -137,6 +150,43 @@ try {
 
   await section('Source').click();
   await page.locator('.source-code').getByText(/crew_hatchet/).waitFor();
+  await section('Edit').click();
+  await page.getByRole('button', { name: 'Edit field' }).click();
+  const proposed = 'The Crew hatchet carries a bright edge. Studio rehearsal.';
+  await page.getByLabel('Proposed value').fill(proposed);
+  await page.getByRole('button', { name: 'Validate and preview diff' }).click();
+  await page.getByRole('heading', { name: 'Validated change' }).waitFor();
+  await page.screenshot({ path: resolve(profile, 'editing.png') });
+  const input = { entity: hatchet, field: 'examine', value: proposed };
+  const original = await write('/api/edit', { ...input, operation: 'load' });
+  const deny = await fetch(url + '/api/edit', { method: 'POST', headers: { Origin: url, 'Content-Type': 'application/json' },
+    body: JSON.stringify({ ...input, operation: 'save', revision: original.revision }) });
+  assert.equal(deny.status, 403);
+  const malformed = await fetch(url + '/api/edit', { method: 'POST', headers: { Origin: url, 'Content-Type': 'application/json' },
+    body: JSON.stringify({ ...input, operation: 'preview', revision: original.revision, value: '' }) });
+  assert.equal(malformed.status, 400);
+  const fixture = await write('/api/edit', { ...input, operation: 'rehearse', revision: original.revision });
+  const authoring = { ...input, rehearsal: fixture.rehearsal, revision: fixture.revision };
+  const rehearsalPath = resolve('../../..', fixture.rehearsalPath);
+  const baseline = readFileSync(rehearsalPath);
+  const preview = await write('/api/edit', { ...authoring, operation: 'preview' });
+  assert.match(preview.patch, /Studio rehearsal/);
+  writeFileSync(rehearsalPath, Buffer.concat([baseline, Buffer.from('\n')]));
+  const changed = await fetch(url + '/api/edit', { method: 'POST', headers: { Origin: url, 'Content-Type': 'application/json' },
+    body: JSON.stringify({ ...authoring, operation: 'save', confirmed: preview.confirmed }) });
+  assert.equal(changed.status, 409);
+  writeFileSync(rehearsalPath, baseline);
+  const saved = await write('/api/edit', { ...authoring, operation: 'save', confirmed: preview.confirmed });
+  assert.equal(saved.original, proposed);
+  if (process.env.CAELMOR_PROOF_RUNTIME === '1') {
+    const runtime = await hostOracle(browser, profile, rehearsalPath);
+    assert.equal(runtime.items.crew_hatchet.ex, proposed);
+    console.log('Normal Lowmark loader and client catalogue received the rehearsal description.');
+  }
+  const recovered = await write('/api/edit', { ...authoring, operation: 'undo', revision: saved.revision });
+  assert.equal(recovered.original, original.original);
+  assert.deepEqual(readFileSync(rehearsalPath), baseline);
+  assert.equal((await write('/api/edit', { ...input, operation: 'load' })).revision, original.revision);
   await page.getByRole('button', { name: 'Add favorite' }).click();
   await section('Review').click();
   await page.getByRole('button', { name: 'New note' }).click();
@@ -165,6 +215,18 @@ try {
   await heading('Steel greatsword').waitFor();
   await page.getByText('No binding verified', { exact: true }).waitFor();
   await page.getByText(/triangles ·/).waitFor({ timeout: 15000 });
+  await search.fill('steel greatsword');
+  await page.getByRole('checkbox', { name: 'Select Steel greatsword for comparison', exact: true }).check();
+  await search.fill('iron sword');
+  await page.getByRole('checkbox', { name: 'Select Iron sword for comparison', exact: true }).check();
+  await page.getByRole('button', { name: 'Compare selected (2)', exact: true }).click();
+  await heading('Asset comparison').waitFor();
+  await page.getByRole('combobox', { name: 'Comparison view for Steel greatsword' }).selectOption('Concept');
+  await page.getByRole('button', { name: 'Zoom image in' }).click();
+  await page.getByText(/triangles ·/).waitFor({ timeout: 15000 });
+  await page.screenshot({ path: resolve(profile, 'asset-comparison.png') });
+  await page.getByRole('tab', { name: 'Steel greatsword', exact: true }).click();
+  await heading('Steel greatsword').waitFor();
 
   await page.route('**/api/media?*', route => route.request().url().includes('.glb') ? route.fulfill({ status: 404 }) : route.continue());
   await page.reload();

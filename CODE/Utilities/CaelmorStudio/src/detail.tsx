@@ -1,5 +1,5 @@
 import { lazy, Suspense, useEffect, useMemo, useState } from 'react';
-import { ArrowUpRight, Box, ChevronRight, Copy, FileCode2, FolderOpen, Image, MessageSquare, Star } from 'lucide-react';
+import { ArrowUpRight, Box, ChevronLeft, ChevronRight, Copy, FileCode2, FolderOpen, Image, MessageSquare, Star } from 'lucide-react';
 import Markdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import type { Data, Detail, Entry, Link, Note, Source } from '../shared/types.js';
@@ -7,6 +7,10 @@ import { api, mediaUrl, message, pretty } from './api.js';
 import { Review } from './review.js';
 import { ReferenceList, Relationships } from './relationships.js';
 import { QuestFacts, QuestReading } from './quest-reader.js';
+import { Editing } from './editor.js';
+import { editSpec } from '../shared/edits.js';
+import { ConversationPreview } from './conversation-preview.js';
+import { ImageInspection } from './asset-inspection.js';
 
 type EntityMap = Map<string, Entry>;
 const ModelViewer = lazy(() => import('./viewer.js').then(module => ({ default: module.ModelViewer })));
@@ -129,9 +133,10 @@ function QuestDialogue({ detail, entries, open }: { detail: Detail; entries: Ent
   </section>;
 }
 
-export function EntityPage({ detail, entries, open, navigateCategory, favorite, setFavorite, notes, save, notify }: {
+export function EntityPage({ detail, entries, open, navigateCategory, favorite, setFavorite, notes, save, notify, previous, next }: {
   detail: Detail; entries: EntityMap; open: Open; navigateCategory: () => void; favorite: boolean;
   setFavorite: () => void; notes: Note[]; save: (note: Partial<Note>) => Promise<boolean>; notify: (message: string) => void;
+  previous?: () => void; next?: () => void;
 }) {
   const [section, setSection] = useState('Overview');
   const [source, setSource] = useState(detail.sources[0]);
@@ -150,7 +155,8 @@ export function EntityPage({ detail, entries, open, navigateCategory, favorite, 
     return () => { live = false; };
   }, [linkedKey]);
   const models = detail.models?.length ? detail.models : linked?.models;
-  const tabs = ['Overview', ...(quest ? ['Timeline', 'Transcript', 'Dialogue', 'Authored material'] : []), 'Fields', 'References', 'Source', 'Review'];
+  const editable = !!editSpec(detail.key, 'examine');
+  const tabs = ['Overview', ...(quest ? ['Timeline', 'Transcript', 'Preview', 'Dialogue', 'Authored material'] : []), 'Fields', 'References', 'Source', ...(editable ? ['Edit'] : []), 'Review'];
   const objectives = values(f.stages);
   const presentation = row(f.presentation);
   const questSignals = values(f.all);
@@ -168,6 +174,8 @@ export function EntityPage({ detail, entries, open, navigateCategory, favorite, 
       <div><div className="type-row"><span className="tag accent">{detail.type}</span><span className="muted">{detail.origin}</span></div>
       <h1>{detail.name}</h1><code>{detail.type === 'Document' ? detail.sources[0]?.path.split('/').at(-1) : detail.id}</code></div>
       <div className="entity-tools">
+        {previous && <button aria-label="Previous catalogue result" title="Previous catalogue result" onClick={previous}><ChevronLeft size={14}/></button>}
+        {next && <button aria-label="Next catalogue result" title="Next catalogue result" onClick={next}><ChevronRight size={14}/></button>}
         <button title="Copy entity ID" aria-label="Copy entity ID" onClick={() => copy(detail.id, 'Entity ID')}><Copy size={14}/> ID</button>
         <button title="Copy entity reference" aria-label="Copy entity reference" onClick={() => copy(location.href, 'Entity reference')}><Copy size={14}/> Link</button>
         <button className={favorite ? 'favorite on' : 'favorite'} onClick={setFavorite} aria-label={favorite ? 'Remove favorite' : 'Add favorite'} title={favorite ? 'Remove favorite' : 'Add favorite'}><Star size={18} fill={favorite ? 'currentColor' : 'none'}/></button>
@@ -180,7 +188,7 @@ export function EntityPage({ detail, entries, open, navigateCategory, favorite, 
       {document ? <SourceReader source={document}/> : <>
         {detail.summary && !['Dialogue action', 'Action', 'Crafting action', 'Gathering action'].includes(detail.type) && <p className="entity-summary verbatim">{detail.summary}</p>}
         {!!models?.length && <Suspense fallback={<p className="empty-state">Opening model inspection…</p>}><ModelViewer models={models}/></Suspense>}
-        {detail.image && <details className="image-reference" open={!models?.length}><summary><Image size={15}/> {detail.image.label}</summary><img src={mediaUrl(detail.image.path)} alt={detail.name + ' reference'}/></details>}
+        {detail.image && <details className="image-reference" open={!models?.length}><summary><Image size={15}/> {detail.image.label}</summary><ImageInspection image={detail.image} name={detail.name}/></details>}
         {detail.status && <section className="data-section"><h2>Production evidence</h2><Fields data={detail.status}/></section>}
         {quest ? <>
           <section className="data-section"><div className="section-line"><h2>Objectives</h2><span className="muted">{objectives.length} stages</span></div>
@@ -208,6 +216,7 @@ export function EntityPage({ detail, entries, open, navigateCategory, favorite, 
     </>}
     {section === 'Dialogue' && <QuestDialogue detail={detail} entries={entries} open={open}/>}
     {(section === 'Timeline' || section === 'Transcript') && <QuestReading key={section} mode={section} detail={detail} entries={entries} open={open}/>}
+    {section === 'Preview' && <ConversationPreview quest={detail.key} entries={entries}/>}
     {section === 'Authored material' && <section className="data-section"><h2>Written quest and dialogue packages</h2>
       <p className="section-help">Repository narrative documents may contain scenes and variants beyond the executable quest.</p>
       <ReferenceList links={authored} entries={entries} open={open}/>
@@ -222,6 +231,7 @@ export function EntityPage({ detail, entries, open, navigateCategory, favorite, 
       {source && <SourceReader source={source} fields={f}/>}
     </section>}
     {section === 'Review' && <Review entity={detail} notes={notes} save={save} openEntity={open}/>}
+    {section === 'Edit' && editable && <Editing entity={detail.key} field="examine"/>}
     </>}
   </article>;
 }

@@ -7,6 +7,7 @@ import { fileURLToPath } from 'node:url';
 import { homedir } from 'node:os';
 import sharp from 'sharp';
 import { buildCatalogue, within } from './catalogue.js';
+import { EditError, Editor } from './editor.js';
 import { noteKinds, type Note } from '../shared/types.js';
 
 const studio = fileURLToPath(new URL('../../', import.meta.url));
@@ -18,6 +19,7 @@ const port = Number(process.env.CAELMOR_STUDIO_PORT || 4276);
 const address = '127.0.0.1:' + port;
 const origin = 'http://' + address;
 let index = buildCatalogue(root);
+const editor = new Editor(root, join(studio, '.work', 'editing'));
 const thumbnails = new Map<string, Promise<Buffer>>();
 
 const mime: Record<string, string> = {
@@ -156,6 +158,13 @@ const server = createServer(async (req, res) => {
           return json(res, entity);
         }
         break;
+      case '/api/preview':
+        if (get) {
+          const model = index.previews.get(url.searchParams.get('key') || '');
+          if (model) return json(res, model);
+          throw new RequestError(404, 'No executable quest preview is available.');
+        }
+        break;
       case '/api/media':
         if (get && /\.(png|jpe?g|webp|glb)$/i.test(path)) return sendFile(res, localFile(path));
         break;
@@ -186,6 +195,9 @@ const server = createServer(async (req, res) => {
         if (get) return json(res, notes());
         if (mutate) return json(res, saveNote(await body(req)), 200);
         break;
+      case '/api/edit':
+        if (mutate) return json(res, editor.execute(await body(req)));
+        break;
       default:
         if (get && (url.pathname === '/' || /^\/assets\/[a-zA-Z0-9_.-]+$/.test(url.pathname))) {
           const file = url.pathname === '/' ? join(dist, 'index.html') : join(dist, url.pathname);
@@ -195,7 +207,7 @@ const server = createServer(async (req, res) => {
     throw new RequestError(404, 'This Studio resource is unavailable');
   } catch (err) {
     if (res.headersSent) { res.destroy(); return; }
-    if (err instanceof RequestError) return json(res, { error: err.message }, err.status);
+    if (err instanceof RequestError || err instanceof EditError) return json(res, { error: err.message }, err.status);
     console.error(err);
     return json(res, { error: 'Studio could not complete this operation. See the launcher console for details.' }, 500);
   }

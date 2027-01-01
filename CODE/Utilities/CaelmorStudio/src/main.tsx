@@ -8,6 +8,7 @@ import { categories, type Catalogue, type Category, type Detail, type Entry, typ
 import { api, message } from './api.js';
 import { EntityPage, Inspector } from './detail.js';
 import { Review } from './review.js';
+import { AssetComparison } from './asset-inspection.js';
 import './studio.css';
 
 const icons = {
@@ -15,9 +16,9 @@ const icons = {
   'Skills & actions': Zap, 'Recipes & resources': Layers3, World: MapIcon,
   Assets: Box, Materials: Gem, 'Lore & factions': BookOpen, Validation: CircleAlert
 };
-type Page = Category | 'Favorites' | 'Recent' | 'Review queue';
+type Page = Category | 'Favorites' | 'Recent' | 'Review queue' | 'Compare';
 const questKey = 'lowmark:quests:lowmark.main.01_true_line';
-const pageSet = new Set<string>([...categories, 'Favorites', 'Recent', 'Review queue']);
+const pageSet = new Set<string>([...categories, 'Favorites', 'Recent', 'Review queue', 'Compare']);
 const validPage = (value: string): value is Page => pageSet.has(value);
 const formatDate = (value: string) => new Date(value).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
 
@@ -51,20 +52,37 @@ function Thumb({ entry }: { entry: Entry }) {
   const Icon = entry.modelCount ? Box : icons[entry.category] || FileText;
   return <span className="thumbnail-placeholder"><Icon size={27} strokeWidth={1.25}/></span>;
 }
-function Browser({ entries, name, query, open, layout, setLayout }: {
-  entries: Entry[]; name: string; query: string; open: (key: string) => void;
+function Browser({ entries, name, query, open, layout, setLayout, picked, select, compare, notes }: {
+  entries: Entry[]; name: string; query: string; open: (key: string, order: string[]) => void;
   layout: 'Gallery' | 'Table'; setLayout: (v: 'Gallery' | 'Table') => void;
+  picked: string[]; select: (key: string) => void; compare: () => void; notes: Note[];
 }) {
   const [type, setType] = useState('All types');
   const [origin, setOrigin] = useState('All sources');
   const [sortMode, setSort] = useState('Name A–Z');
   const [limit, setLimit] = useState(72);
+  const [facets, setFacets] = useState<Record<string, string[]>>({});
+  const [tile, setTile] = useStored('thumbnailSize', 155);
+  const isAssets = name === 'Assets' || name === 'Materials' || !!query && entries.some(e => e.facets);
+  const reviewByKey = new Map<string, string[]>();
+  for (const note of notes) reviewByKey.set(note.entity, [...(reviewByKey.get(note.entity) || []), note.resolved ? 'Resolved' : note.kind]);
+  const facetValues = (entry: Entry, facet: string) => {
+    const known = facet === 'Personal review' ? reviewByKey.get(entry.key) : entry.facets?.[facet];
+    return known?.length ? known : ['Unrecorded'];
+  };
+  const facetNames = Object.keys(entries.find(e => e.facets)?.facets || {});
+  if (isAssets) facetNames.push('Personal review');
   const types = [...new Set(entries.map(e => e.type))].sort();
   const origins = [...new Set(entries.map(e => e.origin))].sort();
-  const filtered = entries.filter(e => (type === 'All types' || e.type === type) && (origin === 'All sources' || e.origin === origin));
+  const filtered = entries.filter(e => (type === 'All types' || e.type === type) && (origin === 'All sources' || e.origin === origin) &&
+    Object.entries(facets).every(([facet, values]) => !values.length || values.some(value => facetValues(e, facet).includes(value))));
   if (sortMode === 'Name Z–A') filtered.reverse();
   if (sortMode === 'Type') filtered.sort((a, b) => a.type.localeCompare(b.type));
+  if (sortMode === 'Most model variants') filtered.sort((a, b) => b.modelCount - a.modelCount);
   const list = filtered.slice(0, limit);
+  const track = (key: string) => open(key, filtered.map(e => e.key));
+  const checkbox = (e: Entry) => e.facets && <input type="checkbox" checked={picked.includes(e.key)} disabled={picked.length >= 4 && !picked.includes(e.key)}
+    aria-label={'Select ' + e.name + ' for comparison'} onClick={event => event.stopPropagation()} onChange={() => select(e.key)}/>;
   return <section className="browse">
     <div className="breadcrumbs"><span>Catalogue</span><ChevronRight size={13}/><span>{name}</span></div>
     <header className="browse-header">
@@ -77,18 +95,34 @@ function Browser({ entries, name, query, open, layout, setLayout }: {
     <div className="filter-bar">
       <select aria-label="Filter by type" value={type} onChange={e => { setType(e.target.value); setLimit(72); }}><option>All types</option>{types.map(t => <option key={t}>{t}</option>)}</select>
       <select aria-label="Filter by source" value={origin} onChange={e => { setOrigin(e.target.value); setLimit(72); }}><option>All sources</option>{origins.map(t => <option key={t}>{t}</option>)}</select>
-      <select aria-label="Sort results" value={sortMode} onChange={e => setSort(e.target.value)}><option>Name A–Z</option><option>Name Z–A</option><option>Type</option></select>
+      <select aria-label="Sort results" value={sortMode} onChange={e => setSort(e.target.value)}><option>Name A–Z</option><option>Name Z–A</option><option>Type</option><option>Most model variants</option></select>
       <span>{filtered.length.toLocaleString()} shown in scope</span>
     </div>
+    {isAssets && <div className="facet-bar">
+      {facetNames.map(facet => {
+        const options = [...new Set(entries.flatMap(e => facetValues(e, facet)))].sort();
+        return <details className="facet" key={facet}><summary>{facet}{facets[facet]?.length ? ' (' + facets[facet].length + ')' : ''}</summary>
+          <div className="facet-options">{options.map(value => <label key={value}><input type="checkbox" checked={!!facets[facet]?.includes(value)} onChange={e => {
+            const current = facets[facet] || [];
+            setFacets({ ...facets, [facet]: e.target.checked ? [...current, value] : current.filter(v => v !== value) }); setLimit(72);
+          }}/><span>{value}</span></label>)}</div>
+        </details>;
+      })}
+      {Object.values(facets).some(v => v.length) && <button onClick={() => setFacets({})}>Clear filters</button>}
+      {layout === 'Gallery' && <label className="thumbnail-slider">Thumbnail size<input aria-label="Thumbnail size" type="range" min="122" max="290" step="7" value={tile} onChange={e => setTile(Number(e.target.value))}/></label>}
+      <button className="primary" disabled={picked.length < 2} onClick={compare}>Compare selected ({picked.length})</button>
+    </div>}
     {!list.length ? <p className="empty-state">No matching records.</p> : layout === 'Gallery' ?
-      <div className="gallery">{list.map(e => <button className="gallery-tile" key={e.key} onClick={() => open(e.key)}>
-        <div className="tile-image"><Thumb entry={e}/></div><strong title={e.name}>{e.name}</strong>
-        <span>{e.type}{e.modelCount > 0 && ' · ' + e.modelCount + ' GLB' + (e.modelCount === 1 ? '' : 's')}</span>
-      </button>)}</div> :
+      <div className="gallery" style={{ gridTemplateColumns: 'repeat(auto-fill, minmax(' + tile + 'px, 1fr))' }}>{list.map(e => <div key={e.key} className="gallery-cell">
+        <button className="gallery-tile" onClick={() => track(e.key)}>
+          <div className="tile-image" style={{ height: Math.round(tile * .68) }}><Thumb entry={e}/></div><strong title={e.name}>{e.name}</strong>
+          <span>{e.type}{e.modelCount > 0 && ' · ' + e.modelCount + ' GLB' + (e.modelCount === 1 ? '' : 's')}</span>
+        </button><div className="tile-selection">{checkbox(e)}</div>
+      </div>)}</div> :
       <table className="catalogue-table">
         <thead><tr><th>Name</th><th>Type</th><th>Source</th><th><span className="sr-only">Open</span></th></tr></thead>
-        <tbody>{list.map(e => <tr key={e.key} onClick={() => open(e.key)}>
-          <td><button onClick={event => { event.stopPropagation(); open(e.key); }}><Thumb entry={e}/><span>{e.name}<small>{e.type === 'Document' ? e.id.split('/').at(-1) : e.id}</small></span></button></td>
+        <tbody>{list.map(e => <tr key={e.key} onClick={() => track(e.key)}>
+          <td>{checkbox(e)}<button onClick={event => { event.stopPropagation(); track(e.key); }}><Thumb entry={e}/><span>{e.name}<small>{e.type === 'Document' ? e.id.split('/').at(-1) : e.id}</small></span></button></td>
           <td>{e.type}</td><td>{e.origin}</td><td><ChevronRight size={14}/></td>
         </tr>)}</tbody>
       </table>}
@@ -115,6 +149,8 @@ function Studio() {
   const [notes, setNotes] = useState<Note[]>([]);
   const [tabs, setTabs] = useStored<string[]>('tabs', [questKey]);
   const [pins, setPins] = useStored<string[]>('pinnedTabs', []);
+  const [picked, setPicked] = useStored<string[]>('compareSelection', []);
+  const [sequence, setSequence] = useState<string[]>([]);
   const [favorites, setFavorites] = useStored<string[]>('favorites', []);
   const [recent, setRecent] = useStored<string[]>('recent', []);
   const [theme, setTheme] = useStored<'dark' | 'light'>('theme', 'dark');
@@ -133,6 +169,8 @@ function Studio() {
     return result;
   }, [byKey]);
   const current = detail?.key === nav.key ? detail : undefined;
+  const sequenceIndex = current ? sequence.indexOf(current.key) : -1;
+  const pick = (key: string) => setPicked(previous => previous.includes(key) ? previous.filter(id => id !== key) : [...previous, key].slice(0, 4));
 
   useEffect(() => {
     api.catalogue().then(setCatalogue).catch(e => setError(message(e)));
@@ -247,6 +285,7 @@ function Studio() {
             {navButton('Favorites', Star, favorites.length)}
             {navButton('Recent', Clock3)}
             {navButton('Review queue', MessageSquare, notes.filter(n => !n.resolved).length)}
+            {navButton('Compare', Layers3, picked.length)}
           </div>
           {!!recent.length && <div className="side-section side-recent"><div className="side-label">Recently opened</div>
             {recent.slice(0, 5).map(key => byKey.get(key) && <button className="nav-item" key={key} title={byKey.get(key)?.name} onClick={() => open(key)}><FileText size={14}/><span>{byKey.get(key)?.name}</span></button>)}
@@ -273,12 +312,15 @@ function Studio() {
         <div className="content-scroll" ref={content}>
           {error ? <p role="alert" className="empty-state">{error}</p> : !catalogue ? <p className="empty-state">Building catalogue…</p> :
             current && !detailError ? <EntityPage key={current.key} detail={current} entries={byKey} open={open} navigateCategory={() => navigate(current.category)} favorite={favorites.includes(current.key)}
+              previous={sequenceIndex > 0 ? () => open(sequence[sequenceIndex - 1]) : undefined}
+              next={sequenceIndex >= 0 && sequenceIndex < sequence.length - 1 ? () => open(sequence[sequenceIndex + 1]) : undefined}
               setFavorite={() => setFavorites(items => items.includes(current.key) ? items.filter(id => id !== current.key) : [current.key, ...items])} notes={notes} save={save} notify={setNotice}/> :
             nav.key ? <div className="empty-state"><p>{detailError || 'Opening entity…'}</p>{detailError && <button onClick={() => navigate(nav.page)}>Return to catalogue</button>}</div> :
+            nav.page === 'Compare' && !query ? <AssetComparison ids={picked} remove={pick}/> :
             nav.page === 'Review queue' && !query ? <div className="browse"><div className="breadcrumbs">Workspace <ChevronRight size={13}/> Review queue</div><h1>Review queue</h1><p className="section-help">Personal notes stored separately from repository sources.</p><Review notes={notes} save={save} openEntity={open}/></div> :
             nav.page === 'Validation' && !query ? <div className="browse"><div className="breadcrumbs">Catalogue <ChevronRight size={13}/> Validation</div><h1>Index findings</h1><p className="section-help">Findings from the current Studio scan. Run the normal repository validators for gameplay validation.</p>
               {!catalogue.findings.length ? <p className="empty-state">No index findings.</p> : <table className="catalogue-table"><thead><tr><th>Source</th><th>Finding</th></tr></thead><tbody>{catalogue.findings.map((f, i) => <tr key={i}><td>{byKey.has(f.source) ? <button className="text-link" onClick={() => open(f.source)}>{byKey.get(f.source)?.name}<ArrowUpRight size={12}/></button> : f.source}</td><td>{f.message}</td></tr>)}</tbody></table>}
-            </div> : <Browser key={heading + ':' + query} entries={records} name={heading} query={query} open={open} layout={layout} setLayout={value => setLayouts(existing => ({ ...existing, [heading]: value }))}/>
+            </div> : <Browser key={heading + ':' + query} entries={records} name={heading} query={query} open={(key, order) => { setSequence(order); open(key); }} picked={picked} select={pick} compare={() => navigate('Compare')} notes={notes} layout={layout} setLayout={value => setLayouts(existing => ({ ...existing, [heading]: value }))}/>
           }
         </div>
       </main>

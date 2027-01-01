@@ -9,6 +9,7 @@ export type Entity = {
   key: string; id: string; name: string; category: Category; type: string;
   origin: string; summary?: string; fields: Data; sources: Source[];
   links: Link[]; models?: Media[]; image?: Media; status?: Status;
+  facets?: Record<string, string[]>;
 };
 export type Entry = Omit<Entity, 'fields' | 'sources' | 'links' | 'models'> & { modelCount: number };
 export type Detail = Entity & { incoming: Link[] };

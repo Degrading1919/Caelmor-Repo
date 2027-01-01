@@ -109,7 +109,9 @@ export function QuestReading({ detail, entries, open, mode }: Props & { mode: 'T
             <div className="timeline-body">{render(visible.filter(b => b.from === undefined))}</div>
           </details>}
         </> : <>
-          {render([...visible].sort((a, b) => (a.from ?? Infinity) - (b.from ?? Infinity) || a.order - b.order))}
+          {[...new Set(visible.map(b => b.from ?? Infinity))].sort((a, b) => a - b)
+            .map(from => <section key={from} className="data-section"><h2>{Number.isFinite(from) ? (string(stages[from]?.objective) || 'After quest completion') : 'Location and state-dependent content'}</h2>
+              {render(visible.filter(b => (b.from ?? Infinity) === from))}</section>)}
           {!visible.length && <p className="empty-state">No exchanges match those filters.</p>}
         </>}
       </div>}

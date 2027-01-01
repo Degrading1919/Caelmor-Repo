@@ -3,6 +3,7 @@ import { basename, dirname, extname, join, relative, resolve } from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
 import { parse } from 'csv-parse/sync';
 import type { Catalogue, Data, Detail, Entity, Media, Source, Status } from '../shared/types.js';
+import type { PreviewModel } from '../shared/preview.js';
 
 const low = 'CODE/Prototypes/Lowmark';
 const art = low + '/research/asset_production';
@@ -42,6 +43,7 @@ export function buildCatalogue(root: string) {
   const findings: Catalogue['findings'] = [];
   const files = new Set<string>();
   const indexes = new Map<string, Map<string, string>>();
+  const previews = new Map<string, PreviewModel>();
   const optional = (path: string) => {
     try { return within(root, path); } catch { return undefined; }
   };
@@ -254,6 +256,13 @@ export function buildCatalogue(root: string) {
         connect(other, quest.key, 'Prerequisite quest');
         connect(quest, other.key, 'Subsequent quest');
       }
+      const actions = rows(data.actions).filter(a => a.quest === quest.id || (!a.quest && placement.get(str(a.target)) === loc.id));
+      previews.set(quest.key, { quest: quest.fields, actions,
+        targets: rows(data.targets).filter(t => actions.some(a => a.target === t.id)),
+        items: rows(data.items), exclusive: rows(data.exclusiveFlags),
+        enemyLoot: rows(data.enemies).map(e => str(e.lootAction)).filter(Boolean),
+        flockTargets: rows(data.flocks).flatMap(f => [str(f.target), str(f.recoveryTarget)]).filter(Boolean),
+        placed: placement.size ? [...placement.keys()] : undefined });
     }
     const trueLine = entities.get('lowmark:quests:lowmark.main.01_true_line');
     if (trueLine) for (const [path, title] of [
@@ -467,11 +476,24 @@ export function buildCatalogue(root: string) {
     incoming.push({ key: entity.key, label: link.label });
     reverse.set(link.key, incoming);
   }
-  const entries = [...entities.values()].map(({ fields, sources, links, models, ...e }) => ({
-    ...e, modelCount: models?.length || 0
-  })).sort((a, b) => byName(a.name, b.name) || byName(a.key, b.key));
+  const entries = [...entities.values()].map(({ fields, sources, links, models, ...e }) => {
+    const evidence = Object.entries(fields).filter(([k]) => k.endsWith(' audit')).map(([, v]) => row(v));
+    const stages = [e.status?.Design, e.status?.Texture, e.status?.Fitting].filter(value => value && value !== 'Unrecorded') as string[];
+    const facet = (values: unknown[]) => [...new Set(values.map(str).filter(Boolean))];
+    const facets = e.category === 'Assets' || e.category === 'Materials' ? {
+      'Asset category': [e.type], Subcategory: facet([fields.item, fields.category, ...evidence.map(x => x.category)]),
+      'Asset family': facet([fields.family, ...evidence.map(x => x.family)]),
+      'Material family': facet(e.category === 'Materials' ? [fields.family] : []),
+      Region: facet([...list(fields.regions), fields.region]),
+      'Production evidence': stages,
+      'Implementation status': facet([e.status?.['Runtime integration']]),
+      Source: [e.origin],
+      Availability: [...(models?.length ? ['3D export'] : []), ...(e.image ? ['Image'] : []), ...(!models?.length && !e.image ? ['Record only'] : [])]
+    } : undefined;
+    return { ...e, facets, modelCount: models?.length || 0 };
+  }).sort((a, b) => byName(a.name, b.name) || byName(a.key, b.key));
   return {
-    files, catalogue: { entries, findings, indexedAt: new Date().toISOString() } satisfies Catalogue,
+    files, previews, catalogue: { entries, findings, indexedAt: new Date().toISOString() } satisfies Catalogue,
     get(key: string): Detail | undefined {
       const entity = entities.get(key);
       return entity && { ...entity, incoming: reverse.get(key) || [] };
