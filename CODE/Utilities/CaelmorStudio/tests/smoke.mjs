@@ -101,9 +101,21 @@ try {
   await page.goto(url);
   await heading('The True Line').waitFor();
   await page.screenshot({ path: resolve(profile, 'quest.png') });
+  await page.getByRole('button', { name: 'Pin The True Line', exact: true }).click();
+  await page.getByLabel('Search within entity').fill('questPoints');
+  await page.getByRole('heading', { name: 'Matching fields and references' }).waitFor();
+  await page.getByRole('button', { name: 'Clear', exact: true }).click();
+  await section('Timeline').click();
+  await page.getByRole('button', { name: 'Expand all stages' }).click();
+  await page.getByText('Talking to people', { exact: true }).first().waitFor();
+  await page.screenshot({ path: resolve(profile, 'timeline.png') });
+  await section('Transcript').click();
+  await page.getByLabel('Quest reading NPC').selectOption({ label: 'Hollis Avery' });
+  await page.getByRole('main').getByText("Maelin: Marker's wrong.", {exact: true}).count().then(n => assert.equal(n, 0));
+  await page.getByRole('main').getByText("Marker's wrong.", {exact: true}).first().waitFor();
   await section('Dialogue').click();
   await page.getByText('Executable conversation record').waitFor();
-  await page.getByText('What does the order say?', { exact: true }).waitFor();
+  await page.locator('.quest-dialogue').getByText('What does the order say?', { exact: true }).waitFor();
   await page.getByText("Maelin: Marker's wrong.", { exact: false }).first().waitFor();
   await page.locator('.quest-dialogue').getByRole('button', { name: 'Hollis Avery', exact: true }).first().click();
   await page.getByRole('heading', { level: 1 }).filter({ hasText: /Hollis/ }).waitFor();
@@ -156,6 +168,7 @@ try {
 
   await page.route('**/api/media?*', route => route.request().url().includes('.glb') ? route.fulfill({ status: 404 }) : route.continue());
   await page.reload();
+  await page.getByRole('button', { name: 'Unpin The True Line', exact: true }).waitFor();
   await page.getByText('This model could not be loaded.', { exact: false }).waitFor();
   await page.unroute('**/api/media?*');
   await write('/api/reindex');

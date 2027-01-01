@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { Box, LoaderCircle, RotateCcw } from 'lucide-react';
+import { Box, LoaderCircle, Maximize, RotateCcw } from 'lucide-react';
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
@@ -35,6 +35,7 @@ export function ModelViewer({ models }: { models: Media[] }) {
   const [stats, setStats] = useState<Stats>();
   const [error, setError] = useState('');
   const canvas = useRef<HTMLDivElement>(null);
+  const panel = useRef<HTMLElement>(null);
   const stage = useRef<Stage>(undefined);
   const path = models[variant]?.path;
   useEffect(() => {
@@ -186,7 +187,7 @@ export function ModelViewer({ models }: { models: Media[] }) {
     }
   }, [clip]);
 
-  return <section className="model-section">
+  return <section className="model-section" ref={panel}>
     <div className="viewer-bar">
       <span><Box size={15}/> Model inspection</span>
       {models.length > 1 && <select aria-label="Model variant" value={variant} onChange={e => setVariant(Number(e.target.value))}>{models.map((model, index) => <option key={model.path} value={index}>{model.label}</option>)}</select>}
@@ -194,6 +195,10 @@ export function ModelViewer({ models }: { models: Media[] }) {
       <button aria-label="Reset camera" title="Reset camera" onClick={() => stage.current && distance(view, stage.current)}><RotateCcw size={14}/></button>
       <select aria-label="Lighting" value={light} onChange={e => setLight(e.target.value)}><option>Studio</option><option>Daylight</option></select>
       <button className={wire ? 'selected' : ''} aria-pressed={wire} onClick={() => setWire(!wire)}>Wireframe</button>
+      <button title="Full-screen inspection" aria-label="Full-screen inspection" onClick={() => {
+        const action = document.fullscreenElement ? document.exitFullscreen() : panel.current?.requestFullscreen();
+        void action?.catch(() => setError('Full-screen mode is unavailable.'));
+      }}><Maximize size={14}/></button>
     </div>
     <div className="viewport" ref={canvas}>
       {error ? <div role="status" className="viewport-message">{error}</div> : !stats && <div className="viewport-message"><LoaderCircle className="spinning" size={16}/> Loading model…</div>}

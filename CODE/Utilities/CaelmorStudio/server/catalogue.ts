@@ -227,6 +227,7 @@ export function buildCatalogue(root: string) {
     }
     for (const [entity, group] of records) {
       scan(entity, entity.fields);
+      if (group === 'actions' && entity.fields.kind === 'dialogue') ref(entity, 'targets', entity.fields.target, 'Spoken by');
       conditions(entity, entity.fields, group === 'actions');
       if (group === 'targets') ref(entity, 'locations', placement.get(entity.id), 'Placed at');
     }
@@ -241,7 +242,17 @@ export function buildCatalogue(root: string) {
         const shared = !e.fields.quest && (group === 'cutscenes' || group === 'crossings') && e.fields.location === loc.id;
         if (!belongs && !shared) continue;
         connect(quest, e.key, shared || !e.fields.quest ? 'Location content' : e.type);
-        if (group === 'actions') ref(quest, 'targets', e.fields.target, 'Involves');
+        if (group === 'actions') {
+          ref(quest, 'targets', e.fields.target, 'Involves');
+          ref(quest, 'skills', e.fields.skill, 'Quest skill', false);
+          for (const link of e.links) if (link.key.startsWith('lowmark:items:')) connect(quest, link.key, 'Quest item');
+        }
+      }
+      const finishFlags = list(rows(quest.fields.stages).at(-1)?.all);
+      for (const [other, group] of records) if (group === 'quests' && other !== quest &&
+        list(other.fields.all).some(flag => finishFlags.includes(flag))) {
+        connect(other, quest.key, 'Prerequisite quest');
+        connect(quest, other.key, 'Subsequent quest');
       }
     }
     const trueLine = entities.get('lowmark:quests:lowmark.main.01_true_line');

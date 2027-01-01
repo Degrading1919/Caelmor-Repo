@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import {
   ArrowLeft, ArrowRight, ArrowUpRight, BookOpen, Box, ChevronRight, CircleAlert, Clock3, FileText, Gem, Grid2X2, Layers3,
-  List, Map as MapIcon, MessageSquare, Moon, Mountain, PanelLeft, PanelRight, Plus, RefreshCw, ScrollText, Search, Star, Sun, Swords, Users, X, Zap
+  List, Map as MapIcon, MessageSquare, Moon, Mountain, PanelLeft, PanelRight, Pin, Plus, RefreshCw, ScrollText, Search, Star, Sun, Swords, Users, X, Zap
 } from 'lucide-react';
 import { categories, type Catalogue, type Category, type Detail, type Entry, type Note } from '../shared/types.js';
 import { api, message } from './api.js';
@@ -114,6 +114,7 @@ function Studio() {
   const [refreshing, setRefreshing] = useState(false);
   const [notes, setNotes] = useState<Note[]>([]);
   const [tabs, setTabs] = useStored<string[]>('tabs', [questKey]);
+  const [pins, setPins] = useStored<string[]>('pinnedTabs', []);
   const [favorites, setFavorites] = useStored<string[]>('favorites', []);
   const [recent, setRecent] = useStored<string[]>('recent', []);
   const [theme, setTheme] = useStored<'dark' | 'light'>('theme', 'dark');
@@ -174,6 +175,7 @@ function Studio() {
     navigate(byKey.get(key)?.category || nav.page, key);
   }
   function closeTab(key: string) {
+    if (pins.includes(key)) return;
     const remaining = tabs.filter(id => id !== key);
     setTabs(remaining);
     if (nav.key !== key) return;
@@ -255,12 +257,15 @@ function Studio() {
       {showLeft && <ResizeRail side="left" move={delta => setLeft(n => Math.min(340, Math.max(164, n + delta)))} reset={() => setLeft(216)}/>}
       <main className="main-pane">
         <div className="work-tabs" role="tablist" aria-label="Open entities">
-          {tabs.map(key => {
+          {[...tabs].sort((a, b) => Number(pins.includes(b)) - Number(pins.includes(a))).map(key => {
             const entry = byKey.get(key);
             const Icon = entry ? icons[entry.category] : FileText;
             return <div key={key} className={nav.key === key ? 'work-tab selected' : 'work-tab'}>
               <button role="tab" aria-selected={nav.key === key} onClick={() => open(key)} title={entry?.name || key}><Icon size={14}/><span>{entry?.name || key}</span></button>
-              <button title="Close tab" aria-label={'Close ' + (entry?.name || key)} className="close-tab" onClick={() => closeTab(key)}><X size={13}/></button>
+              <button className={'pin-tab' + (pins.includes(key) ? ' pinned' : '')} title={pins.includes(key) ? 'Unpin tab' : 'Pin tab'}
+                aria-label={(pins.includes(key) ? 'Unpin ' : 'Pin ') + (entry?.name || key)}
+                aria-pressed={pins.includes(key)} onClick={() => setPins(previous => previous.includes(key) ? previous.filter(id => id !== key) : [...previous, key])}><Pin size={12}/></button>
+              {!pins.includes(key) && <button title="Close tab" aria-label={'Close ' + (entry?.name || key)} className="close-tab" onClick={() => closeTab(key)}><X size={13}/></button>}
             </div>;
           })}
           <button className="new-tab" title="Browse catalogue" aria-label="Browse catalogue" onClick={() => navigate(nav.page)}><Plus size={17}/></button>

@@ -237,6 +237,34 @@ details > summary { cursor: pointer; color: var(--muted); }
 .status-right { margin-left: auto; }
 .toast { position: fixed; bottom: 36px; right: 16px; z-index: 5; display: flex; gap: 10px; align-items: center; max-width: min(420px, 90vw); padding: 7px 10px; background: var(--raised); border: 1px solid var(--brass-soft); border-radius: 5px; }
 .spinning { animation: turn 1s linear infinite; }
+.entity-tools, .entity-find, .relationship-toolbar { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+.entity-tools button { border-color: var(--line); }
+.entity-find { margin: 10px 0; }
+.entity-find input { width: min(320px, 100%); }
+.pin-tab { color: var(--muted); padding-inline: 4px; }
+.pin-tab.pinned { color: var(--brass); }
+.relationships { margin: 12px 0; }
+.relationships h2 { display: flex; gap: 5px; align-items: center; }
+.relationships .relationship-toolbar { margin: 7px 0; }
+.relationships.compact .relationship-toolbar > * { width: 100%; }
+.relationships details { border-bottom: 1px solid var(--soft-line); }
+.relationships summary { padding: 6px 0; color: var(--secondary); }
+.relationships summary small { float: right; color: var(--muted); margin-right: 4px; }
+.model-section:fullscreen { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; background: var(--viewport); width: 100%; height: 100%; margin: 0; }
+.model-section:fullscreen .viewport { height: 100%; }
+.quest-reading { margin-top: 18px; }
+.timeline-stage, .beat-card { margin: 7px 0; border: 1px solid var(--line); border-radius: 5px; }
+.timeline-stage > summary, .beat-card > summary { display: flex; align-items: baseline; gap: 9px; padding: 8px 10px; color: var(--text); list-style: none; }
+.timeline-stage > summary { background: var(--pane); }
+.timeline-stage summary code, .speaker { color: var(--brass); }
+.timeline-stage summary small, .beat-card summary small { margin-left: auto; color: var(--muted); }
+.timeline-body, .beat-content { padding: 0 10px 8px; }
+.beat-content { color: var(--secondary); }
+.beat-content .player-line { padding-inline: 0; }
+.beat-variant, .transcript-lines { padding: 5px 0 5px 10px; margin: 6px 0; border-left: 2px solid var(--brass-soft); line-height: 1.65; }
+.speaker { display: block; font-size: 11px; }
+.beat-links { display: flex; gap: 12px; margin-top: 5px; }
+.completion { margin: 7px 0 3px; }
 @keyframes turn { to { transform: rotate(360deg); } }
 @media (max-width: 960px) {
   .inspector, .resize-rail.right { display: none; }

@@ -1,10 +1,12 @@
 import { lazy, Suspense, useEffect, useMemo, useState } from 'react';
-import { ArrowDownLeft, ArrowUpRight, Box, ChevronRight, FileCode2, FolderOpen, Image, MessageSquare, Star } from 'lucide-react';
+import { ArrowUpRight, Box, ChevronRight, Copy, FileCode2, FolderOpen, Image, MessageSquare, Star } from 'lucide-react';
 import Markdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import type { Data, Detail, Entry, Link, Note, Source } from '../shared/types.js';
 import { api, mediaUrl, message, pretty } from './api.js';
 import { Review } from './review.js';
+import { ReferenceList, Relationships } from './relationships.js';
+import { QuestFacts, QuestReading } from './quest-reader.js';
 
 type EntityMap = Map<string, Entry>;
 const ModelViewer = lazy(() => import('./viewer.js').then(module => ({ default: module.ModelViewer })));
@@ -16,31 +18,23 @@ const populated = (v: unknown) => v !== undefined && v !== null && v !== '' && (
 const shownField = (key: string, value: unknown) => populated(value) && key !== 'provenance';
 const docSource = (d: Detail) => d.type === 'Document' ? d.sources[0] : undefined;
 
-function Value({ value }: { value: unknown }) {
+export function Value({ value, complete = false }: { value: unknown; complete?: boolean }) {
   if (Array.isArray(value)) {
     if (!value.length) return <span className="muted">None</span>;
     return value.every(item => typeof item !== 'object') ? <div className="inline-values">{value.map((item, i) => <span className="tag" key={i}>{String(item)}</span>)}</div> :
-      <ol className="object-list">{value.map((item, i) => <li key={i}><Value value={item}/></li>)}</ol>;
+      <ol className="object-list">{value.map((item, i) => <li key={i}><Value value={item} complete={complete}/></li>)}</ol>;
   }
-  if (value && typeof value === 'object') return <Fields data={value as Data}/>;
+  if (value && typeof value === 'object') return <Fields data={value as Data} complete={complete}/>;
+  if (complete && (value === '' || value === null || value === undefined)) return <code>{value === '' ? '""' : String(value)}</code>;
   if (value === undefined || value === null || value === '') return <span className="muted">—</span>;
   if (typeof value === 'boolean') return <span>{value ? 'Yes' : 'No'}</span>;
   return <span className="verbatim">{String(value)}</span>;
 }
 
-function Fields({ data, omit = [] }: { data: Data; omit?: string[] }) {
-  const fields = Object.entries(data).filter(([key, value]) => !omit.includes(key) && shownField(key, value));
+export function Fields({ data, omit = [], complete = false }: { data: Data; omit?: string[]; complete?: boolean }) {
+  const fields = Object.entries(data).filter(([key, value]) => !omit.includes(key) && (complete || shownField(key, value)));
   if (!fields.length) return <span className="muted">No fields recorded.</span>;
-  return <dl className="fields">{fields.map(([key, value]) => <div key={key}><dt>{pretty(key)}</dt><dd><Value value={value}/></dd></div>)}</dl>;
-}
-
-export function ReferenceList({ links, entries, open }: { links: Link[]; entries: EntityMap; open: Open }) {
-  return <div className="reference-list">{links.map(({ key, label }) => {
-    const linked = entries.get(key);
-    return <button key={key + ':' + label} onClick={() => open(key)} title={linked?.name || key}>
-      <span><strong>{linked?.name || key}</strong><small>{label}</small></span><ChevronRight size={13}/>
-    </button>;
-  })}</div>;
+  return <dl className="fields">{fields.map(([key, value]) => <div key={key}><dt>{pretty(key)}</dt><dd><Value value={value} complete={complete}/></dd></div>)}</dl>;
 }
 
 function SourceReader({ source, fields }: { source: Source; fields?: Data }) {
@@ -141,6 +135,7 @@ export function EntityPage({ detail, entries, open, navigateCategory, favorite, 
 }) {
   const [section, setSection] = useState('Overview');
   const [source, setSource] = useState(detail.sources[0]);
+  const [find, setFind] = useState('');
   const f = detail.fields;
   const quest = detail.type === 'Quest';
   const document = docSource(detail);
@@ -155,20 +150,32 @@ export function EntityPage({ detail, entries, open, navigateCategory, favorite, 
     return () => { live = false; };
   }, [linkedKey]);
   const models = detail.models?.length ? detail.models : linked?.models;
-  const tabs = ['Overview', ...(quest ? ['Dialogue', 'Authored material'] : []), 'References', 'Source', 'Review'];
+  const tabs = ['Overview', ...(quest ? ['Timeline', 'Transcript', 'Dialogue', 'Authored material'] : []), 'Fields', 'References', 'Source', 'Review'];
   const objectives = values(f.stages);
   const presentation = row(f.presentation);
   const questSignals = values(f.all);
   const showSource = (value: Source) => { setSource(value); setSection('Source'); };
   const reveal = (value: Source, folder: boolean) => { void api.reveal(value, folder).catch(err => notify(message(err))); };
+  const copy = (value: string, label: string) => void navigator.clipboard.writeText(value)
+    .then(() => notify(label + ' copied')).catch(err => notify(message(err)));
+  const fieldMatches = Object.fromEntries(Object.entries(f).filter(([key, value]) =>
+    (key + ' ' + JSON.stringify(value)).toLowerCase().includes(find.trim().toLowerCase())));
+  const referenceMatches = [...detail.links, ...detail.incoming].filter(link =>
+    (link.label + ' ' + (entries.get(link.key)?.name || link.key)).toLowerCase().includes(find.trim().toLowerCase()));
   return <article className="entity-page">
     <div className="breadcrumbs"><button onClick={navigateCategory}>Catalogue</button><ChevronRight size={13}/><button onClick={navigateCategory}>{detail.category}</button><ChevronRight size={13}/><span>{detail.name}</span></div>
     <header className="entity-header">
       <div><div className="type-row"><span className="tag accent">{detail.type}</span><span className="muted">{detail.origin}</span></div>
       <h1>{detail.name}</h1><code>{detail.type === 'Document' ? detail.sources[0]?.path.split('/').at(-1) : detail.id}</code></div>
-      <button className={favorite ? 'favorite on' : 'favorite'} onClick={setFavorite} aria-label={favorite ? 'Remove favorite' : 'Add favorite'} title={favorite ? 'Remove favorite' : 'Add favorite'}><Star size={18} fill={favorite ? 'currentColor' : 'none'}/></button>
+      <div className="entity-tools">
+        <button title="Copy entity ID" aria-label="Copy entity ID" onClick={() => copy(detail.id, 'Entity ID')}><Copy size={14}/> ID</button>
+        <button title="Copy entity reference" aria-label="Copy entity reference" onClick={() => copy(location.href, 'Entity reference')}><Copy size={14}/> Link</button>
+        <button className={favorite ? 'favorite on' : 'favorite'} onClick={setFavorite} aria-label={favorite ? 'Remove favorite' : 'Add favorite'} title={favorite ? 'Remove favorite' : 'Add favorite'}><Star size={18} fill={favorite ? 'currentColor' : 'none'}/></button>
+      </div>
     </header>
     <nav className="entity-tabs" aria-label="Entity sections">{tabs.map(tab => <button key={tab} className={section === tab ? 'selected' : ''} onClick={() => setSection(tab)}>{tab}{tab === 'Review' && reviewCount > 0 && <span className="small-count">{reviewCount}</span>}</button>)}</nav>
+    <div className="entity-find"><input placeholder="Find in fields and references…" aria-label="Search within entity" value={find} onChange={e => setFind(e.target.value)}/>{find && <button onClick={() => setFind('')}>Clear</button>}</div>
+    {find.trim() ? <section className="data-section"><h2>Matching fields and references</h2><Fields data={fieldMatches} complete/><ReferenceList links={referenceMatches.filter((l, i, a) => a.findIndex(x => x.key === l.key && x.label === l.label) === i)} entries={entries} open={open}/></section> : <>
     {section === 'Overview' && <>
       {document ? <SourceReader source={document}/> : <>
         {detail.summary && !['Dialogue action', 'Action', 'Crafting action', 'Gathering action'].includes(detail.type) && <p className="entity-summary verbatim">{detail.summary}</p>}
@@ -189,23 +196,24 @@ export function EntityPage({ detail, entries, open, navigateCategory, favorite, 
             start: presentation.startHint, requiredFlags: questSignals, rewards: presentation.rewards,
             questPoints: f.questPoints, xpRewards: f.xpRewards, authoredSource: presentation.source
           }}/></section>
+          <QuestFacts detail={detail} entries={entries} open={open}/>
         </> : ['Dialogue action', 'Action', 'Crafting action', 'Gathering action', 'Cutscene', 'Tutorial instructions', 'Crossings'].includes(detail.type) ?
           <DialogueBlock detail={detail} entries={entries} open={open}/> :
           Object.values(f).some(populated) && <section className="data-section">
-            <h2>Details</h2>{populated(f.provenance) && <p className="section-help">{String(f.provenance)}</p>}
-            <Fields data={f} omit={['id', 'name', 'examine']}/>
+            <h2>{detail.type === 'Equipment' ? 'Equipment properties' : 'Details'}</h2>{populated(f.provenance) && <p className="section-help">{String(f.provenance)}</p>}
+            {detail.type === 'Equipment' ? <Fields data={{ ...row(f.equipment), ...(Number(f.heal) > 0 ? { heal: f.heal } : {}) }}/> :
+              <Fields data={f} omit={['id', 'name', 'examine']}/>}
           </section>}
       </>}
     </>}
     {section === 'Dialogue' && <QuestDialogue detail={detail} entries={entries} open={open}/>}
+    {(section === 'Timeline' || section === 'Transcript') && <QuestReading key={section} mode={section} detail={detail} entries={entries} open={open}/>}
     {section === 'Authored material' && <section className="data-section"><h2>Written quest and dialogue packages</h2>
       <p className="section-help">Repository narrative documents may contain scenes and variants beyond the executable quest.</p>
       <ReferenceList links={authored} entries={entries} open={open}/>
     </section>}
-    {section === 'References' && <section className="data-section refs-full">
-      <div><h2><ArrowUpRight size={16}/> Outgoing · {detail.links.length}</h2><ReferenceList links={detail.links} entries={entries} open={open}/></div>
-      <div><h2><ArrowDownLeft size={16}/> Incoming · {detail.incoming.length}</h2><ReferenceList links={detail.incoming} entries={entries} open={open}/></div>
-    </section>}
+    {section === 'Fields' && <section className="data-section"><h2>Complete structured fields</h2><Fields data={f} complete/></section>}
+    {section === 'References' && <Relationships detail={detail} entries={entries} open={open}/>}
     {section === 'Source' && <section className="data-section">
       {detail.sources.map(value => <div className="source-action" key={JSON.stringify(value)}>
         <button className="text-link" onClick={() => showSource(value)}><FileCode2 size={15}/>{value.label}</button>
@@ -214,22 +222,17 @@ export function EntityPage({ detail, entries, open, navigateCategory, favorite, 
       {source && <SourceReader source={source} fields={f}/>}
     </section>}
     {section === 'Review' && <Review entity={detail} notes={notes} save={save} openEntity={open}/>}
+    </>}
   </article>;
 }
 
 export function Inspector({ detail, catalog, open, notes }: { detail: Detail; catalog: EntityMap; open: Open; notes: Note[] }) {
-  const prioritized = [...detail.links].sort((a, b) => {
-    const rank = (l: Link) => ['Quest location', 'Placed at', 'Runtime model', 'Read authored material', 'Requires tool', 'Grants'].includes(l.label) ? 0 : l.label === 'Involves' ? 1 : 2;
-    return rank(a) - rank(b);
-  });
-  const unique = (links: Link[]) => links.filter((l, i) => links.findIndex(other => other.key === l.key) === i);
   return <div className="inspector-content">
     <div className="inspector-title"><span>Inspector</span><span className="muted">Read-only</span></div>
     <section><h2>Provenance</h2><p>{detail.origin}</p>
       {detail.sources.slice(0, 3).map(s => <div className="source-preview" key={s.path + s.label}><FileCode2 size={14}/><span title={s.path}>{s.label}</span></div>)}
     </section>
-    <section><h2><ArrowUpRight size={14}/> Outgoing <small>{detail.links.length}</small></h2>{detail.links.length ? <ReferenceList links={unique(prioritized).slice(0, 10)} entries={catalog} open={open}/> : <p className="muted">No confirmed references.</p>}</section>
-    <section><h2><ArrowDownLeft size={14}/> Incoming <small>{detail.incoming.length}</small></h2>{detail.incoming.length ? <ReferenceList links={unique(detail.incoming).slice(0, 10)} entries={catalog} open={open}/> : <p className="muted">No indexed references.</p>}</section>
+    <Relationships key={detail.key} detail={detail} entries={catalog} open={open} compact/>
     <section><h2><MessageSquare size={14}/> Personal review</h2><p>{notes.filter(n => n.entity === detail.key && !n.resolved).length} outstanding</p></section>
     <div className="inspector-footer"><Box size={13}/> Local project sources</div>
   </div>;
