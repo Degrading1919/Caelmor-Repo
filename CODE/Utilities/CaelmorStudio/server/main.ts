@@ -9,6 +9,7 @@ import sharp from 'sharp';
 import { buildCatalogue, within } from './catalogue.js';
 import { EditError, Editor } from './editor.js';
 import { Drafts } from './drafts.js';
+import { labManifest, serveLab } from './lab.js';
 import { noteKinds, reviewDimensions, reviewRecipients, reviewStatuses, type Note, type ReviewChanges, type RevisionRecord } from '../shared/types.js';
 
 const studio = fileURLToPath(new URL('../../', import.meta.url));
@@ -170,7 +171,7 @@ const server = createServer(async (req, res) => {
   res.setHeader('X-Content-Type-Options', 'nosniff');
   res.setHeader('Referrer-Policy', 'no-referrer');
   res.setHeader('Cross-Origin-Resource-Policy', 'same-origin');
-  res.setHeader('Content-Security-Policy', "default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; connect-src 'self' blob: data:; font-src 'self'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'");
+  res.setHeader('Content-Security-Policy', "default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; connect-src 'self' blob: data:; font-src 'self'; frame-src 'self'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'");
   res.setHeader('Cache-Control', 'no-store');
   try {
     if (req.headers.host !== address) throw new RequestError(403, 'Use the Studio loopback address');
@@ -182,12 +183,16 @@ const server = createServer(async (req, res) => {
       throw new RequestError(403, 'Use the Studio interface to make this request');
     }
     const path = url.searchParams.get('path') || '';
+    if (get && url.pathname.startsWith('/studio-lab/')) return await serveLab(root, studio, url, res);
     switch (url.pathname) {
       case '/api/health':
         if (get) return json(res, { app: 'Caelmor Studio', root });
         break;
       case '/api/catalogue':
         if (get) return json(res, index.catalogue);
+        break;
+      case '/api/lab':
+        if (get) return json(res, labManifest(root));
         break;
       case '/api/reindex':
         if (mutate) { index = buildCatalogue(root); return json(res, index.catalogue); }
@@ -253,6 +258,9 @@ const server = createServer(async (req, res) => {
         break;
       case '/api/edit':
         if (mutate) return json(res, editor.execute(await body(req)));
+        break;
+      case '/api/edit-controls':
+        if (get) return json(res, editor.controls(url.searchParams.get('entity') || ''));
         break;
       case '/api/drafts':
         if (get) return json(res, drafts.list());

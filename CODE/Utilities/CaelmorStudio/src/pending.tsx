@@ -47,10 +47,10 @@ export function PendingChanges({ refresh, open }: { refresh: () => Promise<void>
     {pending?.drafts.map(d => {
       const result = byId.get(d.id);
       return <section className="publication-row" key={d.id}>
-        <div className="section-line"><h2>{d.title}</h2><div className="entity-tools"><button onClick={() => open(d.entity)}>Open record</button>
+        <div className="section-line"><h2>{d.title}</h2><div className="entity-tools">{d.field !== 'draftItem' && <button onClick={() => open(d.entity)}>Open record</button>}
           <button aria-label={'Discard ' + d.title} disabled={busy} onClick={() => discard(d)}><Trash2 size={14}/></button></div></div>
         <div className="edit-values">
-          <label>Before<pre className="edit-original verbatim">{print(d.before)}</pre></label>
+          <label>Before<pre className="edit-original verbatim">{d.field === 'draftItem' ? 'New record' : print(d.before)}</pre></label>
           <label>Proposed<pre className="edit-original verbatim">{print(d.after)}</pre></label>
         </div>
         {result?.conflict && <div className="error-inline"><strong>{result.conflict}</strong>

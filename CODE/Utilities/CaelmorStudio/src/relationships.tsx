@@ -25,9 +25,28 @@ function relation(label: string) {
   return label;
 }
 export function ReferenceList({ links, entries, open }: { links: Link[]; entries: Map<string, Entry>; open: (key: string) => void }) {
-  return <div className="reference-list">{links.map(({ key, label }) => <button key={key + ':' + label} onClick={() => open(key)}>
-    <span><strong>{entries.get(key)?.name || key}</strong><small>{label}</small></span><ArrowUpRight size={12}/>
-  </button>)}</div>;
+  const grouped = new Map<string, Set<string>>();
+  for (const { key, label } of links) {
+    if (!grouped.has(key)) grouped.set(key, new Set());
+    grouped.get(key)!.add(label);
+  }
+  const names = new Map<string, number>();
+  for (const key of grouped.keys()) {
+    const name = entries.get(key)?.name || key;
+    names.set(name, (names.get(name) || 0) + 1);
+  }
+  return <div className="reference-list">{[...grouped].map(([key, labels]) => {
+    const entry = entries.get(key);
+    const name = entry?.name || key;
+    const subtitle = (names.get(name) || 0) > 1 ? (entry?.id || key) + ' · ' : '';
+    if (labels.size === 1) return <button key={key} onClick={() => open(key)}>
+      <span><strong>{name}</strong><small>{subtitle}{[...labels][0]}</small></span><ArrowUpRight size={12}/>
+    </button>;
+    return <details key={key} className="reference-record"><summary><strong>{name}</strong> <small>{subtitle}{labels.size} relationships</small></summary>
+      <ul>{[...labels].map(label => <li key={label}>{label}</li>)}</ul>
+      <button className="text-link" onClick={() => open(key)}>Open record <ArrowUpRight size={12}/></button>
+    </details>;
+  })}</div>;
 }
 export function Relationships({ detail, entries, open, compact = false }: {
   detail: Detail; entries: Map<string, Entry>; open: (key: string) => void; compact?: boolean;

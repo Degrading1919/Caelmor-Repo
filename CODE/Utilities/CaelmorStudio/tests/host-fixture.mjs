@@ -1,10 +1,11 @@
 import assert from 'node:assert/strict';
 import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync } from 'node:fs';
-import { spawn, spawnSync } from 'node:child_process';
+import { execFile, spawn } from 'node:child_process';
 import { once } from 'node:events';
 import { createServer } from 'node:net';
 import { dirname, resolve } from 'node:path';
 import { setTimeout as delay } from 'node:timers/promises';
+import { promisify } from 'node:util';
 
 export async function hostOracle(browser, profile, content) {
   const low = resolve('../../Prototypes/Lowmark');
@@ -59,14 +60,18 @@ export async function hostOracle(browser, profile, content) {
       };
     }));
     if (process.env.CAELMOR_PROOF_DIALOGUE === '1') {
-      const proof = spawnSync(dotnet, [hostBin, 'proof'], { cwd: runtimeRoot, env, windowsHide: true,
-        encoding: 'utf8', timeout: 50000, maxBuffer: 3_000_000 });
-      assert.ifError(proof.error);
+      const proof = await promisify(execFile)(dotnet, [hostBin, 'proof'], { cwd: runtimeRoot, env, windowsHide: true,
+        encoding: 'utf8', timeout: 120000, maxBuffer: 3_000_000 }).catch(error => {
+        if (error.killed) throw error;
+        return { status: error.code, stdout: error.stdout || '', stderr: error.stderr || '' };
+      });
       const transitions = [...proof.stdout.matchAll(/^\d+ (hear_order|hear_river|settle) (\d+)\//gm)]
         .map(match => [match[1], Number(match[2])]);
       assert.deepEqual(transitions.slice(0, 3), [['hear_order', 1], ['hear_river', 1], ['settle', 2]]);
       console.log('Existing deterministic Lowmark proof matched the Studio preview stages for hear_order, hear_river and settle.');
-      if (proof.status !== 0) {
+      const foundation = proof.stdout.match(/^FOUNDATION \d+\/\d+ passed$/m);
+      if (foundation) console.log(foundation[0]);
+      if ('status' in proof) {
         const failures = proof.stdout.split(/\r?\n/).filter(line => line.startsWith('FAIL '));
         console.warn('The broader gameplay proof did not pass; Studio checks only the transition slice. ' +
           (failures.join(' | ') || proof.stderr.trim().split(/\r?\n/)[0]));

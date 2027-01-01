@@ -8,6 +8,7 @@ import { Review } from './review.js';
 import { ReferenceList, Relationships } from './relationships.js';
 import { QuestFacts, QuestReading } from './quest-reader.js';
 import { Editing } from './editor.js';
+import { StructuredEditor } from './structured-editor.js';
 import { editFields, editSpec, type EditField } from '../shared/edits.js';
 import { object } from '../shared/quest.js';
 import { ConversationPreview } from './conversation-preview.js';
@@ -143,6 +144,7 @@ export function EntityPage({ detail, entries, open, navigateCategory, favorite, 
   const [source, setSource] = useState(detail.sources[0]);
   const [find, setFind] = useState('');
   const [editingField, selectEditingField] = useState<EditField>();
+  const [singleField, setSingleField] = useState(false);
   const f = detail.fields;
   const quest = detail.type === 'Quest';
   const document = docSource(detail);
@@ -170,7 +172,8 @@ export function EntityPage({ detail, entries, open, navigateCategory, favorite, 
     return [{ field, label: spec.label }];
   });
   const activeField = editingField || fieldsToEdit[0]?.field;
-  const tabs = ['Overview', ...(quest ? ['Timeline', 'Transcript', 'Preview', 'Dialogue', 'Authored material'] : []), 'Fields', 'References', 'Source', ...(activeField ? ['Edit'] : []), 'Review'];
+  const editable = !!activeField || detail.type === 'Tutorial instructions';
+  const tabs = ['Overview', ...(quest ? ['Timeline', 'Transcript', 'Preview', 'Dialogue', 'Authored material'] : []), 'Fields', 'References', 'Source', ...(editable ? ['Edit'] : []), 'Review'];
   const objectives = values(f.stages);
   const presentation = row(f.presentation);
   const questSignals = values(f.all);
@@ -251,11 +254,15 @@ export function EntityPage({ detail, entries, open, navigateCategory, favorite, 
       {source && <SourceReader source={source} fields={f}/>}
     </section>}
     {section === 'Review' && <Review entity={detail} notes={notes} save={save} openEntity={open}/>}
-    {section === 'Edit' && activeField && <>
+    {section === 'Edit' && editable && <>
+      {activeField && <div className="review-toolbar"><button className={!singleField ? 'selected' : ''} onClick={() => setSingleField(false)}>Structured form</button>
+        <button className={singleField ? 'selected' : ''} onClick={() => setSingleField(true)}>Single field and patch</button></div>}
+      {!singleField || !activeField ? <StructuredEditor entity={detail.key}/> : <>
       <div className="filter-bar"><label>Editable field <select aria-label="Editable field" value={activeField} onChange={e => selectEditingField(e.target.value as EditField)}>
         {fieldsToEdit.map(({ field, label }) => <option key={field} value={field}>{label}</option>)}
       </select></label></div>
       <Editing key={activeField} entity={detail.key} field={activeField}/>
+      </>}
     </>}
     </>}
   </article>;

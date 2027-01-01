@@ -152,6 +152,7 @@ try {
   await section('Source').click();
   await page.locator('.source-code').getByText(/crew_hatchet/).waitFor();
   await section('Edit').click();
+  await page.getByRole('button', { name: 'Single field and patch', exact: true }).click();
   await page.getByRole('button', { name: 'Edit field' }).click();
   const proposed = 'The Crew hatchet carries a bright edge. Studio rehearsal.';
   await page.getByLabel('Proposed value').fill(proposed);
@@ -251,10 +252,13 @@ try {
   await heading('Asset comparison').waitFor();
   await page.locator('.comparison-slot').nth(1).getByText(/triangles ·/).waitFor({ timeout: 15000 });
   const otherCanvas = page.locator('.comparison-slot').nth(1).locator('canvas');
-  const priorCamera = await otherCanvas.screenshot();
+  await page.locator('.comparison-slot').nth(1).locator('canvas[data-camera-pose]').waitFor();
+  const priorCamera = await otherCanvas.getAttribute('data-camera-pose');
   await page.locator('.comparison-slot').first().getByRole('combobox', { name: 'Camera view' }).selectOption('Rear');
-  const syncedCamera = await otherCanvas.screenshot();
-  assert.notDeepEqual(syncedCamera, priorCamera);
+  await page.waitForFunction(prior => {
+    const updated = document.querySelectorAll('.comparison-slot canvas')[1]?.getAttribute('data-camera-pose');
+    return !!updated && updated !== prior;
+  }, priorCamera);
   await page.getByRole('combobox', { name: 'Comparison view for Steel greatsword' }).selectOption('Concept');
   await page.getByRole('button', { name: 'Zoom image in' }).click();
   await page.getByText(/triangles ·/).waitFor({ timeout: 15000 });

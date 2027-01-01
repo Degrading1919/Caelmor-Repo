@@ -1,10 +1,10 @@
 import { useEffect, useState } from 'react';
 import { ArrowLeft, RotateCcw } from 'lucide-react';
-import { request, message } from './api.js';
+import { request, message, mediaUrl } from './api.js';
 import { TranscriptLines } from './quest-reader.js';
 import { Fields } from './detail.js';
 import { applyChoice, initialPreview, previewChoices, previewConditions, type PreviewModel, type PreviewState } from '../shared/preview.js';
-import { records, string } from '../shared/quest.js';
+import { dialogueLines, records, string } from '../shared/quest.js';
 import type { Data, Entry } from '../shared/types.js';
 
 type Exchange = { action: Data; speaker: string; before: PreviewState; after: PreviewState };
@@ -20,6 +20,8 @@ export function ConversationPreview({ quest, entries }: { quest: string; entries
   const [turns, setTurns] = useState<Exchange[]>([]);
   const [error, setError] = useState('');
   const [blocked, setBlocked] = useState(false);
+  const [playerView, setPlayerView] = useState(false);
+  const [lineIndex, setLineIndex] = useState(0);
   useEffect(() => {
     let live = true;
     setError(''); setModel(undefined);
@@ -31,7 +33,7 @@ export function ConversationPreview({ quest, entries }: { quest: string; entries
   }, [activeQuest]);
   if (error) return <p role="alert" className="error-inline">{error}</p>;
   if (!model || !state) return <p className="empty-state">Loading offline conversation data…</p>;
-  const reset = (stage: number) => { setStart(stage); setState(initialPreview(model, stage)); setTurns([]); };
+  const reset = (stage: number) => { setStart(stage); setState(initialPreview(model, stage)); setTurns([]); setLineIndex(0); };
   const stages = records(model.quest.stages);
   const options = previewChoices(model, state, target);
   const available = options.filter(c => !c.offered.length && !c.blocked.length);
@@ -40,19 +42,48 @@ export function ConversationPreview({ quest, entries }: { quest: string; entries
   const people = model.targets.filter(t => t.kind === 'npc' && model.actions.some(a => a.target === t.id && ['dialogue', 'inspect'].includes(string(a.kind))));
   const targetName = string(people.find(t => t.id === target)?.name);
   const last = turns.at(-1);
+  const choose = (action: Data) => {
+    const after = applyChoice(model, state, target, string(action.id));
+    setTurns([...turns, { action, speaker: targetName, before: state, after }]);
+    setLineIndex(0); setState(after);
+  };
+  const replies = last ? dialogueLines(string(last.action.text), last.speaker, string(last.action.kind)) : [];
+  const spoken = string(last?.action.label);
+  const lines = last && /[.?!"\u2019\u201d)]\s*$/.test(spoken.trim()) && replies[0]?.text !== spoken ?
+    [{ speaker: 'You', text: spoken }, ...replies] : replies;
+  const currentLine = lines[lineIndex];
+  const person = entries.get('lowmark:targets:' + target);
+  const speaking = currentLine?.speaker || targetName;
+  const image = currentLine && currentLine.speaker !== 'You' && speaking && targetName.startsWith(speaking) ? person?.image : undefined;
   return <section className="quest-reading conversation-preview">
-    <div className="section-line"><h2>Offline conversation preview</h2><span className="tag">Simulated session</span></div>
-    <p className="section-help">Assumes you are within reach of the selected NPC. The starting stage is seeded with known prior completion flags and minimum counters. Set branch conditions explicitly. Movement, timing, equipped tools, lessons, reminders, cutscenes, XP and world interactions are not run here.</p>
+    <div className="section-line"><h2>Offline conversation preview</h2><div className="entity-tools">
+      <button className={playerView ? 'selected' : ''} onClick={() => setPlayerView(true)}>Player View</button>
+      <button className={!playerView ? 'selected' : ''} onClick={() => setPlayerView(false)}>Technical view</button>
+    </div><span className="tag">Simulated session</span></div>
+    <p className="section-help">{playerView ? 'Dialogue only. Movement, combat and world interactions are outside this preview.' :
+      'Assumes you are within reach of the selected NPC. The starting stage is seeded with known prior completion flags and minimum counters. Set branch conditions explicitly. Movement, timing, equipped tools, lessons, reminders, cutscenes, XP and world interactions are not run here.'}</p>
     <div className="preview-settings">
       <label>Quest<select aria-label="Preview quest" value={activeQuest} onChange={e => setQuest(e.target.value)}>{[...entries.values()].filter(e => e.type === 'Quest').map(q => <option key={q.key} value={q.key}>{q.name}</option>)}</select></label>
       <label>Starting stage<select value={start} onChange={e => reset(Number(e.target.value))}>{stages.map((s, i) => <option key={i} value={i}>{i + 1}. {string(s.objective)}</option>)}<option value={stages.length}>After completion</option></select></label>
       <label>NPC<select aria-label="Preview NPC" value={target} onChange={e => setTarget(e.target.value)}><option value="">Choose an NPC</option>{people.map(t => <option key={string(t.id)} value={string(t.id)}>{string(t.name)}</option>)}</select></label>
     </div>
-    <p className="section-help"><strong>Current stage</strong> · {string(stages[state.stage]?.objective) || 'Completed'}</p>
+    {!playerView && <p className="section-help"><strong>Current stage</strong> · {string(stages[state.stage]?.objective) || 'Completed'}</p>}
     <div className="review-toolbar">
-      <button disabled={!last} onClick={() => { if (last) { setState(last.before); setTurns(turns.slice(0, -1)); } }}><ArrowLeft size={14}/> Previous choice</button>
+      <button disabled={!last} onClick={() => { if (last) { setState(last.before); setTurns(turns.slice(0, -1)); setLineIndex(0); } }}><ArrowLeft size={14}/> Previous choice</button>
       <button onClick={() => reset(start)}><RotateCcw size={14}/> Restart conversation</button>
     </div>
+    {playerView ? <section className="player-conversation">
+      <div className="player-speaker">
+        {image ? <img src={mediaUrl(image.path)} alt=""/> : <span aria-hidden="true">{speaking.split(' ').map(word => word[0]).slice(0, 2).join('') || '…'}</span>}
+        <strong>{speaking || 'Conversation'}</strong>
+      </div>
+      {currentLine ? <><blockquote className="verbatim" aria-live="polite">{currentLine.text}</blockquote>
+        <button className="primary" onClick={() => setLineIndex(lineIndex + 1)}>Continue</button></> :
+        <><h2>What do you say?</h2>
+          {available.map(({ action }) => <button className="preview-choice" key={string(action.id)} onClick={() => choose(action)}>{string(action.label)}</button>)}
+          {!available.length && <p className="section-help">{target ? 'There is nothing more to say here under the current conditions.' : 'Choose someone to talk to.'}</p>}
+        </>}
+    </section> : <>
     <details className="preview-state"><summary>Adjust preview conditions</summary>
       <div className="preview-settings">
         <label>Flag<select value={flag} onChange={e => setFlag(e.target.value)}><option value="">Choose flag</option>{cond.map(f => <option key={f}>{f}</option>)}</select></label>
@@ -76,13 +107,10 @@ export function ConversationPreview({ quest, entries }: { quest: string; entries
       }} complete/></details></div>
     </article>)}</div>}
     <h2>Available responses</h2>
-    {available.map(({ action }) => <button className="preview-choice" key={string(action.id)} onClick={() => {
-      const after = applyChoice(model, state, target, string(action.id));
-      setTurns([...turns, { action, speaker: targetName, before: state, after }]);
-      setState(after);
-    }}>{string(action.label) || string(action.id)}</button>)}
+    {available.map(({ action }) => <button className="preview-choice" key={string(action.id)} onClick={() => choose(action)}>{string(action.label) || string(action.id)}</button>)}
     {!available.length && <p className="section-help">{target ? 'No supported responses with the current preview conditions.' : 'Choose an NPC to see responses.'}</p>}
     {!!unavailable.length && <><button onClick={() => setBlocked(!blocked)}>{blocked ? 'Hide unavailable responses' : 'Show unavailable responses'} ({unavailable.length})</button>
       {blocked && unavailable.map(c => <div className="beat-variant" key={string(c.action.id)}><strong>{string(c.action.label)}</strong><p>{[...c.offered, ...c.blocked].join(' · ')}</p></div>)}</>}
+    </>}
   </section>;
 }

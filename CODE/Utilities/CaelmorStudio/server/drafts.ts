@@ -7,6 +7,7 @@ import { contentPath, decode, EditError, Editor, hash, recordAt, replaceString }
 import { within } from './catalogue.js';
 import { editSpec, type EditInput } from '../shared/edits.js';
 import type { Draft, DraftChange, DraftPreview, Pending, Publication } from '../shared/drafts.js';
+import { appendItem, newItem } from './item-drafts.js';
 
 type State = { root: string; drafts: Draft[]; history: Publication[] };
 const same = (first: unknown, second: unknown) => JSON.stringify(first) === JSON.stringify(second);
@@ -50,7 +51,17 @@ export class Drafts {
     let output = original;
     const changes: DraftChange[] = [];
     const revision = hash(original);
-    for (const draft of state.drafts) {
+    const ordered = [...state.drafts].sort((a, b) => Number(a.field.endsWith(':skill')) - Number(b.field.endsWith(':skill')));
+    for (const draft of ordered) {
+      if (draft.field === 'draftItem') {
+        try {
+          output = appendItem(output, draft.after as { id: string; name: string });
+          changes.push(draft);
+        } catch (error) {
+          changes.push({ ...draft, conflict: error instanceof Error ? error.message : 'The new definition conflicts with the source.' });
+        }
+        continue;
+      }
       const input = { operation: 'preview', entity: draft.entity, field: draft.field, value: draft.after } as EditInput;
       try {
         const current = recordAt(original, input).value;
@@ -115,21 +126,48 @@ export class Drafts {
     if (data.operation === 'preview') return this.candidate(this.state()).preview;
     return this.locked(() => {
       const state = this.state();
-      if (data.operation === 'queue') {
-        const spec = editSpec(data.entity, data.field);
-        if (!spec) throw new EditError(400, 'This field is outside the supported authoring scope.');
-        const input = { operation: 'preview', entity: data.entity, field: data.field, value: data.value } as EditInput;
+      if (data.operation === 'previewItem' || data.operation === 'queueItem') {
         const source = readFileSync(within(this.root, contentPath));
-        const previous = state.drafts.find(draft => draft.entity === data.entity && draft.field === data.field);
-        const field = recordAt(source, input);
-        if (!same(field.value, data.before) || previous && previous.updated !== data.updated) {
-          throw new EditError(409, 'The source or the saved draft changed. Reopen it before adding this edit.');
+        const item = newItem(source, data);
+        const entity = 'lowmark:items:' + item.id;
+        if (state.drafts.some(draft => draft.entity.toLowerCase() === entity.toLowerCase())) {
+          throw new EditError(409, 'This item ID is already reserved in Pending changes.');
         }
-        replaceString(source, input);
-        const draft: Draft = { id: previous?.id || randomUUID(), entity: input.entity, field: input.field,
-          title: spec.label + ' · ' + String(field.record.name || spec.id), before: field.value, after: data.value,
-          updated: new Date(Math.max(Date.now(), previous ? Date.parse(previous.updated) + 1 : 0)).toISOString(), sourceRevision: hash(source) };
-        state.drafts = [draft, ...state.drafts.filter(d => d.id !== draft.id)];
+        const output = appendItem(source, item);
+        const validate = this.editor.validate(output);
+        if (hash(readFileSync(within(this.root, contentPath))) !== hash(source)) throw new EditError(409, 'The source changed during validation.');
+        const token = hash(hash(source) + ':' + hash(output));
+        if (data.operation === 'previewItem') return { item, token, validate };
+        if (data.token !== token) throw new EditError(409, 'Review the generated definition again before saving the creation draft.');
+        state.drafts.unshift({ id: randomUUID(), entity, field: 'draftItem', title: 'New item · ' + item.name,
+          before: null, after: item, updated: new Date().toISOString(), sourceRevision: hash(source) });
+        this.save(state);
+        return this.list();
+      }
+      if (data.operation === 'queue' || data.operation === 'queueBatch') {
+        const fields = data.operation === 'queue' ? [data] : data.fields;
+        if (!Array.isArray(fields) || !fields.length || fields.length > 50) throw new EditError(400, 'Choose a batch of up to fifty fields.');
+        const source = readFileSync(within(this.root, contentPath));
+        for (const entry of fields) {
+          if (!entry || typeof entry !== 'object') throw new EditError(400, 'Invalid field in batch.');
+          const spec = editSpec(entry.entity, entry.field);
+          if (!spec) throw new EditError(400, 'This field is outside the supported authoring scope.');
+          const input = { operation: 'preview', entity: entry.entity, field: entry.field, value: entry.value } as EditInput;
+          const previous = state.drafts.find(draft => draft.entity === entry.entity && draft.field === entry.field);
+          const field = recordAt(source, input);
+          if (!same(field.value, entry.before) || previous && (previous.updated !== entry.updated || !same(previous.before, field.value))) {
+            throw new EditError(409, 'The source or the saved draft changed. Review the conflict in Pending changes.');
+          }
+          if (same(field.value, entry.value) && previous) {
+            state.drafts = state.drafts.filter(d => d.id !== previous.id);
+            continue;
+          }
+          replaceString(source, input);
+          const draft: Draft = { id: previous?.id || randomUUID(), entity: input.entity, field: input.field,
+            title: spec.label + ' · ' + String(field.record.name || spec.id), before: field.value, after: entry.value,
+            updated: new Date(Math.max(Date.now(), previous ? Date.parse(previous.updated) + 1 : 0)).toISOString(), sourceRevision: hash(source) };
+          state.drafts = [draft, ...state.drafts.filter(d => d.id !== draft.id)];
+        }
         this.save(state);
         return this.list();
       }

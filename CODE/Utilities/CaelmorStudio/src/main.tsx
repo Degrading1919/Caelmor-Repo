@@ -10,6 +10,8 @@ import { EntityPage, Inspector } from './detail.js';
 import { Review } from './review.js';
 import { AssetComparison } from './asset-inspection.js';
 import { PendingChanges } from './pending.js';
+import { CharacterLab } from './character-lab.js';
+import { ItemCreation } from './item-creation.js';
 import './studio.css';
 
 const icons = {
@@ -17,9 +19,9 @@ const icons = {
   'Skills & actions': Zap, 'Recipes & resources': Layers3, World: MapIcon,
   Assets: Box, Materials: Gem, 'Lore & factions': BookOpen, Validation: CircleAlert
 };
-type Page = Category | 'Favorites' | 'Recent' | 'Review queue' | 'Compare' | 'Pending changes';
+type Page = Category | 'Favorites' | 'Recent' | 'Review queue' | 'Compare' | 'Pending changes' | 'Character Lab' | 'Create item';
 const questKey = 'lowmark:quests:lowmark.main.01_true_line';
-const pageSet = new Set<string>([...categories, 'Favorites', 'Recent', 'Review queue', 'Compare', 'Pending changes']);
+const pageSet = new Set<string>([...categories, 'Favorites', 'Recent', 'Review queue', 'Compare', 'Pending changes', 'Character Lab', 'Create item']);
 const validPage = (value: string): value is Page => pageSet.has(value);
 const formatDate = (value: string) => new Date(value).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
 
@@ -296,6 +298,8 @@ function Studio() {
             {navButton('Review queue', MessageSquare, notes.filter(n => !n.resolved).length)}
             {navButton('Compare', Layers3, picked.length)}
             {navButton('Pending changes', FileText)}
+            {navButton('Character Lab', Users)}
+            {navButton('Create item', Plus)}
           </div>
           {!!recent.length && <div className="side-section side-recent"><div className="side-label">Recently opened</div>
             {recent.slice(0, 5).map(key => byKey.get(key) && <button className="nav-item" key={key} title={byKey.get(key)?.name} onClick={() => open(key)}><FileText size={14}/><span>{byKey.get(key)?.name}</span></button>)}
@@ -328,6 +332,8 @@ function Studio() {
             nav.key ? <div className="empty-state"><p>{detailError || 'Opening entity…'}</p>{detailError && <button onClick={() => navigate(nav.page)}>Return to catalogue</button>}</div> :
             nav.page === 'Compare' && !query ? <AssetComparison ids={picked} remove={pick}/> :
             nav.page === 'Pending changes' && !query ? <PendingChanges refresh={rebuild} open={open}/> :
+            nav.page === 'Character Lab' && !query ? <CharacterLab entries={byKey} save={save}/> :
+            nav.page === 'Create item' && !query ? <ItemCreation entries={byKey} pending={() => navigate('Pending changes')}/> :
             nav.page === 'Review queue' && !query ? <div className="browse"><div className="breadcrumbs">Workspace <ChevronRight size={13}/> Review queue</div><h1>Review queue</h1><p className="section-help">Personal notes stored separately from repository sources.</p><Review notes={notes} save={save} openEntity={open} catalogue={byKey}/></div> :
             nav.page === 'Validation' && !query ? <div className="browse"><div className="breadcrumbs">Catalogue <ChevronRight size={13}/> Validation</div><h1>Index findings</h1><p className="section-help">Findings from the current Studio scan. Run the normal repository validators for gameplay validation.</p>
               {!catalogue.findings.length ? <p className="empty-state">No index findings.</p> : <table className="catalogue-table"><thead><tr><th>Source</th><th>Finding</th></tr></thead><tbody>{catalogue.findings.map((f, i) => <tr key={i}><td>{byKey.has(f.source) ? <button className="text-link" onClick={() => open(f.source)}>{byKey.get(f.source)?.name}<ArrowUpRight size={12}/></button> : f.source}</td><td>{f.message}</td></tr>)}</tbody></table>}

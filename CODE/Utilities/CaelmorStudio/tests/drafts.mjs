@@ -57,5 +57,24 @@ try {
     assert.equal(readFileSync(authority, 'utf8'), baseline);
   }
   assert.deepEqual(readFileSync(source), original);
+  const controls = editor.controls(input.entity);
+  assert.ok(controls.some(field => field.field === 'equipmentSlot' && field.options.includes('main_hand')));
+  assert.ok(editor.controls('lowmark:quests:lowmark.main.01_true_line').some(field => field.field.startsWith('objective:')));
+  assert.ok(editor.controls('lowmark:instructions:landing_onboarding').some(field => field.field.startsWith('reminder:')));
+  const formation = { template: 'crew_hatchet', id: 'studio_fixture_hatchet', name: 'Rehearsal hatchet', examine: 'A disposable test definition.' };
+  assert.throws(() => restarted.action({ ...formation, id: 'crew_hatchet', operation: 'previewItem' }), /already uses/);
+  const create = restarted.action({ ...formation, operation: 'previewItem' });
+  const creation = restarted.action({ ...formation, operation: 'queueItem', token: create.token });
+  assert.equal(creation.drafts[0].field, 'draftItem');
+  assert.throws(() => restarted.action({ ...formation, operation: 'previewItem' }), /already reserved/);
+  const batch = restarted.action({ operation: 'preview' });
+  assert.ok(batch.validation.includes('0 errors'));
+  if (process.platform === 'win32') {
+    const published = restarted.action({ operation: 'apply', token: batch.token, confirm: true });
+    assert.equal(JSON.parse(readFileSync(authority, 'utf8')).items.find(item => item.id === formation.id).equipment.slot, 'main_hand');
+    restarted.action({ operation: 'undo', id: published.history[0].id });
+    assert.equal(readFileSync(authority, 'utf8'), baseline);
+  }
+  assert.deepEqual(readFileSync(source), original);
   console.log('Persistent drafts, field conflicts, unrelated changes, Windows publication and guarded undo verified on isolated content.');
 } finally { rmSync(fixture, { recursive: true, force: true }); }

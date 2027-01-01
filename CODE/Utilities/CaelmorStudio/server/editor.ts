@@ -5,7 +5,7 @@ import { spawnSync } from 'node:child_process';
 import { findNodeAtLocation, getNodeValue, parseTree } from 'jsonc-parser';
 import { createTwoFilesPatch } from 'diff';
 import { within } from './catalogue.js';
-import { editSpec, type EditInput, type EditResult } from '../shared/edits.js';
+import { editSpec, reminderSelection, type EditControl, type EditInput, type EditResult, type EditValue } from '../shared/edits.js';
 
 export const contentPath = '04_CONTENT_PRODUCTION/Quests/LowmarkGameplay.json';
 const schemaPath = 'DESIGNS/Templates & Schemas/GameplayContent.schema.json';
@@ -38,12 +38,25 @@ export function recordAt(bytes: Buffer, input: EditInput) {
     throw new EditError(400, 'Only existing dialogue and inspect text records are eligible.');
   }
   const tree = parseTree(text);
-  const pointer = [spec.group, matches[0], ...spec.keys];
+  const pointer: (string | number)[] = [spec.group, matches[0]];
+  if (spec.selector) {
+    const path = spec.selector.collection.split('.');
+    const rows = path.reduce<unknown>((value, key) => asObject(value)[key], record);
+    const key = spec.selector.kind;
+    const located = Array.isArray(rows) ? rows.map((row, index) => {
+      const obj = asObject(row);
+      return (key === 'reminder' ? reminderSelection(obj) : obj[key]) === spec.selector!.id ? index : -1;
+    }).filter(index => index >= 0) : [];
+    if (located.length !== 1) throw new EditError(409, 'The selected stage, requirement or reminder is missing or ambiguous.');
+    pointer.push(...path, located[0]);
+  }
+  pointer.push(...spec.keys);
   const node = tree && findNodeAtLocation(tree, pointer);
-  if (node?.type !== 'string') throw new EditError(409, 'The existing field must be a string.');
+  const expected = spec.type === 'integer' ? 'number' : spec.type;
+  if (node?.type !== expected) throw new EditError(409, 'The existing field is unavailable or has a different type.');
   const properties = node.parent?.parent?.children?.filter(property => property.children?.[0]?.value === spec.keys.at(-1));
   if (properties?.length !== 1) throw new EditError(409, 'The field name is duplicated.');
-  const value = String(getNodeValue(node));
+  const value = getNodeValue(node) as EditValue;
   return { whole, parsed, record, offset: node.offset + bom, length: node.length, value, spec };
 }
 const spoken = (text: string) => /[.?!"\u2019\u201d)]\s*$/.test(text.trim());
@@ -53,26 +66,33 @@ const signature = (text: string) => JSON.stringify(text.split(/(\r?\n)/).map(lin
 const firstReply = (text: string) => text.split(/\r?\n/).find(line => line.trim())?.trim().replace(/^[A-Z][A-Za-z'-]{0,15}(?: [A-Z][A-Za-z'-]{0,15})?: /, '') || '';
 export function replaceString(bytes: Buffer, input: EditInput) {
   const base = recordAt(bytes, input);
-  if (typeof input.value !== 'string' || !input.value.trim() || input.value.length > 6000 || /[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/u.test(input.value)) {
+  const value = input.value;
+  const matches = base.spec.type === 'number' ? typeof value === 'number' && Number.isFinite(value) :
+    base.spec.type === 'integer' ? typeof value === 'number' && Number.isSafeInteger(value) : typeof value === base.spec.type;
+  if (!matches) throw new EditError(400, 'The proposed value has the wrong type.');
+  if (typeof value === 'string' && (!value.trim() || value.length > 6000 || /[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/u.test(value))) {
     throw new EditError(400, 'Use nonempty text within 6,000 characters and without control characters.');
   }
-  if (base.spec.keys.at(-1) !== 'text' && /[\r\n]/.test(input.value)) throw new EditError(400, 'This field accepts one line of text.');
-  if (input.value === base.value) throw new EditError(400, 'The proposed value matches the current source.');
-  if (input.field === 'dialogueText' && (signature(input.value) !== signature(base.value) ||
-    (firstReply(base.value) === base.record.label) !== (firstReply(input.value) === base.record.label))) {
+  if (typeof value === 'string' && base.spec.keys.at(-1) !== 'text' && /[\r\n]/.test(value)) throw new EditError(400, 'This field accepts one line of text.');
+  if (value === base.value) throw new EditError(400, 'The proposed value matches the current source.');
+  const text = String(value), before = String(base.value);
+  if ((input.field === 'dialogueText' || base.spec.selector?.kind === 'reminder') && (signature(text) !== signature(before) ||
+    (firstReply(before) === base.record.label) !== (firstReply(text) === base.record.label))) {
     throw new EditError(400, 'Preserve speaker prefixes, line breaks, whitespace boundaries, control markers, and first-reply echo behavior.');
   }
   if (input.field === 'dialogueText' && (asObject(base.parsed).actions as unknown[]).some(action => asObject(action).text === input.value)) {
     throw new EditError(400, 'This would duplicate an existing action response and change speaker lookup.');
   }
-  if (input.field === 'responseLabel' && (spoken(input.value) !== spoken(base.value) ||
-    JSON.stringify(markers(input.value)) !== JSON.stringify(markers(base.value)) ||
-    (firstReply(String(base.record.text)) === base.value) !== (firstReply(String(base.record.text)) === input.value))) {
+  if (input.field === 'responseLabel' && (spoken(text) !== spoken(before) ||
+    JSON.stringify(markers(text)) !== JSON.stringify(markers(before)) ||
+    (firstReply(String(base.record.text)) === before) !== (firstReply(String(base.record.text)) === text))) {
     throw new EditError(400, 'Preserve whether the client speaks this option, its control markers, and first-reply echo behavior.');
   }
   const candidate = base.whole.slice(0, base.offset) + JSON.stringify(input.value) + base.whole.slice(base.offset + base.length);
   const output = Buffer.from(candidate);
-  const verified = recordAt(output, input);
+  const verification = base.spec.selector?.kind === 'skill' && base.spec.keys[0] === 'skill'
+    ? { ...input, field: ('requirement:' + text + ':skill') as EditInput['field'] } : input;
+  const verified = recordAt(output, verification);
   if (verified.value !== input.value || candidate.slice(0, base.offset) !== base.whole.slice(0, base.offset) ||
     candidate.slice(base.offset + verified.length) !== base.whole.slice(base.offset + base.length)) throw new EditError(409, 'The proposed changes could not be isolated.');
   return { base, output };
@@ -96,8 +116,42 @@ export class Editor {
   private path(input: EditInput) { return input.rehearsal ? this.fixture(input.rehearsal) : this.source(); }
   private result(bytes: Buffer, input: EditInput): EditResult {
     const data = recordAt(bytes, input);
-    return { original: data.value, revision: hash(bytes), source: contentPath, rehearsal: input.rehearsal,
+    return { original: String(data.value), revision: hash(bytes), source: contentPath, rehearsal: input.rehearsal,
       rehearsalPath: input.rehearsal ? relative(this.root, this.fixture(input.rehearsal)).replaceAll('\\', '/') : undefined };
+  }
+  controls(entity: string): EditControl[] {
+    const raw = readFileSync(this.source());
+    const content = JSON.parse(decode(raw).replace(/^\uFEFF/, ''));
+    const schema = JSON.parse(readFileSync(within(this.root, schemaPath), 'utf8').replace(/^\uFEFF/, ''));
+    const [, group, id] = entity.split(':');
+    const definition = Array.isArray(content[group]) && content[group].find((value: { id: string }) => value.id === id);
+    if (!definition) return [];
+    const fields = ['examine', 'itemName', 'heal', 'value', 'stackable', 'equipmentSlot', 'equipmentStyle', 'attackTicks', 'reach', 'ammunition', 'ammunitionFamily',
+      'questDescription', 'dialogueText', 'responseLabel',
+      ...['accuracy', 'power', 'defence'].flatMap(key => ['melee', 'ranged', 'magic'].map(style => 'bonus:' + key + ':' + style)),
+      ...(definition.equipment?.requirements || []).flatMap((value: { skill: string }) => ['requirement:' + value.skill + ':level', 'requirement:' + value.skill + ':skill']),
+      ...(definition.stages || []).map((value: { id: string }) => 'objective:' + value.id),
+      ...(definition.steps || []).flatMap((value: { id: string }) => ['title', 'text', 'task'].map(name => 'lesson:' + value.id + ':' + name)),
+      ...(definition.reminders || []).map((value: Record<string, unknown>) => 'reminder:' + encodeURIComponent(reminderSelection(value)))];
+    return fields.flatMap(field => {
+      const spec = editSpec(entity, field);
+      if (!spec) return [];
+      try {
+        const record = recordAt(raw, { operation: 'load', entity, field: field as EditInput['field'] });
+        const [def, ...keys] = spec.schema;
+        let config = keys.reduce((current, key) => {
+          const reference = current?.$ref ? schema.$defs[current.$ref.split('/').at(-1)] : current;
+          return reference?.properties?.[key];
+        }, schema.$defs[def]);
+        if (config?.$ref) config = { ...schema.$defs[config.$ref.split('/').at(-1)], ...config };
+        const options = field.endsWith(':skill') ? content.skills.map((item: { id: string }) => item.id) :
+          ['ammunition', 'ammunitionFamily'].includes(field) ? [...new Set(content.items.map((item: Record<string, unknown>) => asObject(item.equipment).ammunitionFamily).filter(Boolean))] :
+          config?.enum;
+        return [{ field, value: record.value, title: spec.label, group: spec.section, description: config?.description,
+          kind: spec.type, multiline: spec.keys.at(-1) === 'text', min: config?.minimum, max: config?.maximum,
+          exclusiveMinimum: config?.exclusiveMinimum, options }];
+      } catch { return []; }
+    });
   }
   validate(bytes: Buffer) {
     mkdirSync(this.scratch, { recursive: true });

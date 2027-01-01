@@ -27,7 +27,7 @@ const distance = (view: View, stage: Stage) => {
 };
 
 export function ModelViewer({ models, sync }: { models: Media[]; sync?: CameraBus }) {
-  const [variant, setVariant] = useState(0);
+  const [variant, setVariant] = useState(() => Math.max(0, models.findIndex(model => /(?:repainted|\bpainted|first-method painted)/i.test(model.label))));
   const [view, setView] = useState<View>('Orbit');
   const [wire, setWire] = useState(false);
   const [light, setLight] = useState('Studio');
@@ -170,10 +170,15 @@ export function ModelViewer({ models, sync }: { models: Media[]; sync?: CameraBu
   useEffect(() => {
     const active = stage.current;
     if (!active || !sync || !stats) return;
+    const canvasElement = canvas.current?.querySelector('canvas');
+    const markPose = (pose: CameraPose) => {
+      if (canvasElement) canvasElement.dataset.cameraPose = JSON.stringify(pose);
+    };
     const publish = () => {
       if (receiving.current) return;
       sync.pose = { position: active.camera.position.clone().divideScalar(active.fit).toArray(),
         target: active.controls.target.clone().divideScalar(active.fit).toArray() };
+      markPose(sync.pose);
       sync.dispatchEvent(new CustomEvent('camera', { detail: { active, pose: sync.pose } }));
     };
     const receive = (event: Event) => {
@@ -183,6 +188,7 @@ export function ModelViewer({ models, sync }: { models: Media[]; sync?: CameraBu
       active.camera.position.fromArray(pose.position).multiplyScalar(active.fit);
       active.controls.target.fromArray(pose.target).multiplyScalar(active.fit);
       active.controls.update();
+      markPose(pose);
       receiving.current = false;
     };
     active.controls.enableDamping = false;
