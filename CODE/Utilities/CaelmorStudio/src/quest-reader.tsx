@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { ArrowUpRight, ChevronDown, FileText } from 'lucide-react';
-import { api, message } from './api.js';
+import { api, message, pretty } from './api.js';
 import { Fields } from './detail.js';
 import { ReferenceList } from './relationships.js';
 import { dialogueLines, object, orderBeats, questBeats, records, string, words, type Beat } from '../shared/quest.js';
@@ -30,8 +30,20 @@ export function TranscriptLines({ text, name, kind }: { text: string; name: stri
     return <div key={index}>{heading && <strong className="speaker">{heading}</strong>}<span className="verbatim">{line.text || '\u00a0'}</span></div>;
   })}</div>;
 }
-function BeatCard({ beat, target, open, expanded = false }: { beat: Beat; target?: Entry; open: Props['open']; expanded?: boolean }) {
+function BeatCard({ beat, target, entries, open, expanded = false }: { beat: Beat; target?: Entry; entries: Props['entries']; open: Props['open']; expanded?: boolean }) {
   const f = beat.fields;
+  const when = object(f.when || f.trigger);
+  const flagList = (flags: string[]) => [...new Set(flags)].map(pretty).join(', ');
+  const all = flagList([...words(f.all), ...words(when.flags)]);
+  const none = flagList([...words(f.none), ...words(when.none)]);
+  const any = flagList([...words(f.any), ...words(when.any)]);
+  const items = [
+    ...records(f.inputs).map(r => ({ ...r, label: 'Consumes' })),
+    ...records(f.outputs).map(r => ({ ...r, label: 'Grants' })),
+    ...records(f.conditionalOutputs).map(r => ({ ...r, label: 'May grant' })),
+    ...(f.tool ? [{ id: f.tool, count: 1, label: 'Requires tool' }] : [])
+  ];
+  const skill = entries.get('lowmark:skills:' + string(f.skill));
   return <details className="beat-card" open={expanded}>
     <summary><span className="tag">{beat.type}</span><strong>{beat.title}</strong>{target && <span>{target.name}</span>}
       <small>{beat.gate}</small><ChevronDown size={13}/></summary>
@@ -45,7 +57,21 @@ function BeatCard({ beat, target, open, expanded = false }: { beat: Beat; target
       {records(f.shots).filter(shot => shot.caption).map((shot, i) => <div className="beat-variant" key={i}>
         <strong>Scene caption</strong><TranscriptLines text={string(shot.caption)} name="" kind=""/>
       </div>)}
-      <Fields data={f} omit={['id', 'label', 'text', 'task', 'title', 'variants']}/>
+      {(all || none || any) && <div className="reader-conditions">
+        {all && <p><strong>Requires</strong> {all}</p>}
+        {none && <p><strong>Unavailable after</strong> {none}</p>}
+        {any && <p><strong>Requires {String(f.anyCount || when.anyCount || 1)} from</strong> {any}</p>}
+      </div>}
+      {(items.length > 0 || skill) && <div className="reader-conditions">
+        {items.map((value, i) => {
+          const r = object(value);
+          const item = entries.get('lowmark:items:' + string(r.id));
+          return <p key={i}><strong>{string(r.label)}</strong> {String(r.count || 1)} × {item ?
+            <button className="text-link" onClick={() => open(item.key)}>{item.name}</button> : string(r.id)}</p>;
+        })}
+        {skill && <p><strong>Skill</strong> <button className="text-link" onClick={() => open(skill.key)}>{skill.name}</button></p>}
+      </div>}
+      <details className="reader-technical"><summary>Technical conditions and effects</summary><Fields data={f} omit={['id', 'label', 'text', 'task', 'title', 'variants']}/></details>
       <div className="beat-links">{target && <button className="text-link" onClick={() => open(target.key)}>{target.name}<ArrowUpRight size={12}/></button>}
         <button className="text-link" onClick={() => open(beat.link)}>Source record<ArrowUpRight size={12}/></button></div>
     </div>
@@ -65,9 +91,11 @@ export function QuestReading({ detail, entries, open, mode }: Props & { mode: 'T
   const [origin, setOrigin] = useState('Executable');
   const localTargets = [...new Set(beats.map(b => b.target).filter(Boolean))].filter(id => people.get(id)?.type === 'NPC placement');
   const chosenStage = objective === '' ? undefined : Number(objective);
-  const visible = beats.filter(b => (!speaker || b.target === speaker) && (!kind || b.type === kind) &&
+  const speakerName = people.get(speaker)?.name.split(' ')[0].toLowerCase();
+  const visible = beats.filter(b => (!speaker || b.target === speaker ||
+    dialogueLines(b.text, '', '').some(line => line.speaker.split(' ')[0].toLowerCase() === speakerName)) && (!kind || b.type === kind) &&
     (!availability || b.gate.includes(availability)) && (chosenStage === undefined || b.from !== undefined && b.from <= chosenStage && (b.to ?? b.from) >= chosenStage));
-  const render = (selected: Beat[]) => orderBeats(selected).map(b => <BeatCard key={b.key} beat={b} target={people.get(b.target)} open={open} expanded={mode === 'Transcript' || allOpen}/>);
+  const render = (selected: Beat[]) => orderBeats(selected).map(b => <BeatCard key={b.key} beat={b} target={people.get(b.target)} entries={entries} open={open} expanded={mode === 'Transcript' || allOpen}/>);
   const scoped = (index: number) => visible.filter(b => b.from !== undefined && b.from <= index && (b.to ?? b.from) >= index);
   const authoredLinks = detail.links.filter(l => l.label === 'Read authored material');
   return <section className="quest-reading">
@@ -123,5 +151,6 @@ export function QuestFacts({ detail, entries, open }: Props) {
   const id = detail.id.split('.');
   const classification = id[1] === 'side' ? 'Side quest' : id[1] === 'main' ? 'Main quest' : '';
   return <section className="data-section"><h2>Quest information</h2><Fields data={{ region: id[0], classification, implementation: 'Executable Lowmark content',
+    studioIndex: detail.validationFindings?.join('\n') || 'No direct index findings. Gameplay validation runs separately.',
     requirements: words(detail.fields.all) }}/><ReferenceList links={participating} entries={entries} open={open}/></section>;
 }

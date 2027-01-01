@@ -33,6 +33,10 @@ function recordAt(bytes: Buffer, input: EditInput) {
   const data: unknown[] = asObject(parsed)[spec.group] as unknown[];
   const matches = Array.isArray(data) ? data.map((row, index) => asObject(row).id === spec.id ? index : -1).filter(i => i >= 0) : [];
   if (matches.length !== 1) throw new EditError(409, 'The stable entity ID is missing or ambiguous. Reindex before continuing.');
+  const record = asObject(data[matches[0]]);
+  if (spec.group === 'actions' && !['dialogue', 'inspect'].includes(String(record.kind))) {
+    throw new EditError(400, 'Only existing dialogue and inspect text records are eligible.');
+  }
   const tree = parseTree(text);
   const pointer = [spec.group, matches[0], ...spec.keys];
   const node = tree && findNodeAtLocation(tree, pointer);
@@ -40,8 +44,13 @@ function recordAt(bytes: Buffer, input: EditInput) {
   const properties = node.parent?.parent?.children?.filter(property => property.children?.[0]?.value === spec.keys.at(-1));
   if (properties?.length !== 1) throw new EditError(409, 'The field name is duplicated.');
   const value = String(getNodeValue(node));
-  return { whole, parsed, offset: node.offset + bom, length: node.length, pointer, value, spec };
+  return { whole, parsed, record, offset: node.offset + bom, length: node.length, value, spec };
 }
+const spoken = (text: string) => /[.?!"\u2019\u201d)]\s*$/.test(text.trim());
+const speaker = (line: string) => (/^([A-Z][A-Za-z'-]{0,15}(?: [A-Z][A-Za-z'-]{0,15})?): (.+)$/.exec(line.trim()) || [])[1] || '';
+const markers = (line: string) => line.match(/<[^<>\n]+>|\{[^{}\n]+\}|\[[^\[\]\n]+\]|%[A-Z0-9_]+%|\x60[^\x60\n]+\x60|[\t\u200B-\u200F\u202A-\u202E\u2066-\u2069]/g) || [];
+const signature = (text: string) => JSON.stringify(text.split(/(\r?\n)/).map(line => [line.match(/^\s*/)?.[0], line.match(/\s*$/)?.[0], speaker(line), markers(line)]));
+const firstReply = (text: string) => text.split(/\r?\n/).find(line => line.trim())?.trim().replace(/^[A-Z][A-Za-z'-]{0,15}(?: [A-Z][A-Za-z'-]{0,15})?: /, '') || '';
 export function replaceString(bytes: Buffer, input: EditInput) {
   const base = recordAt(bytes, input);
   if (typeof input.value !== 'string' || !input.value.trim() || input.value.length > 6000 || /[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/u.test(input.value)) {
@@ -49,6 +58,18 @@ export function replaceString(bytes: Buffer, input: EditInput) {
   }
   if (base.spec.keys.at(-1) !== 'text' && /[\r\n]/.test(input.value)) throw new EditError(400, 'This field accepts one line of text.');
   if (input.value === base.value) throw new EditError(400, 'The proposed value matches the current source.');
+  if (input.field === 'dialogueText' && (signature(input.value) !== signature(base.value) ||
+    (firstReply(base.value) === base.record.label) !== (firstReply(input.value) === base.record.label))) {
+    throw new EditError(400, 'Preserve speaker prefixes, line breaks, whitespace boundaries, control markers, and first-reply echo behavior.');
+  }
+  if (input.field === 'dialogueText' && (asObject(base.parsed).actions as unknown[]).some(action => asObject(action).text === input.value)) {
+    throw new EditError(400, 'This would duplicate an existing action response and change speaker lookup.');
+  }
+  if (input.field === 'responseLabel' && (spoken(input.value) !== spoken(base.value) ||
+    JSON.stringify(markers(input.value)) !== JSON.stringify(markers(base.value)) ||
+    (firstReply(String(base.record.text)) === base.value) !== (firstReply(String(base.record.text)) === input.value))) {
+    throw new EditError(400, 'Preserve whether the client speaks this option, its control markers, and first-reply echo behavior.');
+  }
   const candidate = base.whole.slice(0, base.offset) + JSON.stringify(input.value) + base.whole.slice(base.offset + base.length);
   const output = Buffer.from(candidate);
   const verified = recordAt(output, input);
@@ -117,13 +138,14 @@ export class Editor {
     if (input.operation !== 'preview' && !input.rehearsal) throw new EditError(403, 'Production sources are served read-only. Export a validated patch.');
     if (input.operation === 'undo') {
       let recovery: { revision: string; prior: string };
-      try { recovery = JSON.parse(readFileSync(dest + '.undo.json', 'utf8')); }
+      const undoPath = dest + '.undo.' + start.revision + '.json';
+      try { recovery = JSON.parse(readFileSync(undoPath, 'utf8')); }
       catch { throw new EditError(409, 'There is no saved rehearsal edit to undo.'); }
       if (recovery.revision !== start.revision) throw new EditError(409, 'This rehearsal has changed since its saved edit.');
       const recovered = Buffer.from(recovery.prior, 'base64');
       const validator = this.validate(recovered);
       atomic(dest, recovered, start.revision);
-      rmSync(dest + '.undo.json', { force: true });
+      rmSync(undoPath, { force: true });
       return { ...this.result(recovered, input), validator };
     }
     const { output } = replaceString(original, input);
@@ -135,7 +157,7 @@ export class Editor {
     if (input.confirmed !== hash(output)) throw new EditError(409, 'Review the exact proposed diff before saving.');
     const recovery = { revision: hash(output), prior: original.toString('base64') };
     writeFileSync(dest + '.' + start.revision + '.bak', original, { flush: true });
-    writeFileSync(dest + '.undo.json', JSON.stringify(recovery), { flush: true });
+    writeFileSync(dest + '.undo.' + recovery.revision + '.json', JSON.stringify(recovery), { flush: true });
     atomic(dest, output, start.revision);
     return { ...this.result(output, input), validator, canUndo: true };
   }

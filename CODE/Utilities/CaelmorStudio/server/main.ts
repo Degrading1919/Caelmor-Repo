@@ -8,18 +8,19 @@ import { homedir } from 'node:os';
 import sharp from 'sharp';
 import { buildCatalogue, within } from './catalogue.js';
 import { EditError, Editor } from './editor.js';
-import { noteKinds, type Note } from '../shared/types.js';
+import { noteKinds, reviewDimensions, reviewRecipients, reviewStatuses, type Note, type ReviewChanges, type RevisionRecord } from '../shared/types.js';
 
 const studio = fileURLToPath(new URL('../../', import.meta.url));
 const root = realpathSync(process.env.CAELMOR_REPO || resolve(studio, '../../..'));
 const dist = join(studio, 'dist');
 const profile = process.env.CAELMOR_STUDIO_PROFILE || join(process.env.LOCALAPPDATA || homedir(), 'Caelmor', 'Studio');
 const notesPath = join(profile, 'review-notes.json');
+const reviewBaseline = join(profile, 'review-baseline.json');
 const port = Number(process.env.CAELMOR_STUDIO_PORT || 4276);
 const address = '127.0.0.1:' + port;
 const origin = 'http://' + address;
 let index = buildCatalogue(root);
-const editor = new Editor(root, join(studio, '.work', 'editing'));
+const editor = new Editor(root, process.env.CAELMOR_STUDIO_EDIT_SCRATCH || join(studio, '.work', 'editing'));
 const thumbnails = new Map<string, Promise<Buffer>>();
 
 const mime: Record<string, string> = {
@@ -53,13 +54,40 @@ function notes(): Note[] {
   if (data.version !== 1 || !Array.isArray(data.notes)) throw new Error('Unexpected review file; existing data was preserved');
   return data.notes;
 }
-function storeNotes(next: Note[]) {
+function storeProfile(path: string, value: unknown) {
   mkdirSync(profile, { recursive: true });
-  const temporary = join(profile, 'review-notes-' + randomUUID() + '.tmp');
+  const temporary = join(profile, 'studio-' + randomUUID() + '.tmp');
   try {
-    writeFileSync(temporary, JSON.stringify({ version: 1, notes: next }, null, 2) + '\n', { flag: 'wx', flush: true });
-    renameSync(temporary, notesPath);
+    writeFileSync(temporary, JSON.stringify(value, null, 2) + '\n', { flag: 'wx', flush: true });
+    renameSync(temporary, path);
   } finally { rmSync(temporary, { force: true }); }
+}
+function reviewState(note: Note): Note {
+  const entity = index.get(note.entity);
+  const revisionState = !entity ? 'Removed' : !note.fingerprint ? 'Untracked' :
+    index.revision(entity, note.dimension) === note.fingerprint ? 'Current' : 'Changed';
+  return { ...note, revisionState };
+}
+function compareRevisions(capture: boolean): ReviewChanges {
+  const prior: { date: string; records: RevisionRecord[] } | undefined = existsSync(reviewBaseline) ?
+    JSON.parse(readFileSync(reviewBaseline, 'utf8')) : undefined;
+  if (!capture && !prior) return { added: [], modified: [], removed: [] };
+  const current: RevisionRecord[] = index.catalogue.entries.map(entry => ({
+    key: entry.key, name: entry.name, category: entry.category, fingerprint: index.revision(index.get(entry.key)!)
+  }));
+  if (capture) {
+    const date = new Date().toISOString();
+    storeProfile(reviewBaseline, { date, records: current });
+    return { baseline: date, added: [], modified: [], removed: [] };
+  }
+  const old = new Map(prior!.records.map(record => [record.key, record]));
+  const now = new Set(current.map(record => record.key));
+  return {
+    baseline: prior!.date,
+    added: current.filter(record => !old.has(record.key)),
+    modified: current.filter(record => old.has(record.key) && old.get(record.key)?.fingerprint !== record.fingerprint),
+    removed: prior!.records.filter(record => !now.has(record.key))
+  };
 }
 function saveNote(data: Record<string, unknown>) {
   if (!data || typeof data !== 'object') throw new RequestError(400, 'A review note is required');
@@ -67,22 +95,33 @@ function saveNote(data: Record<string, unknown>) {
   const previous = typeof data.id === 'string' ? all.find(note => note.id === data.id) : undefined;
   if (data.id && !previous) throw new RequestError(404, 'This note is unavailable');
   if (previous && data.updated !== previous.updated) throw new RequestError(409, 'This note changed. Reload the review queue and try again.');
-  const entity = index.get(String(data.entity));
+  const entity = index.get(previous?.entity || String(data.entity));
   if (!entity && !previous) throw new RequestError(404, 'This entity is unavailable');
   const kind = noteKinds.find(value => value === data.kind);
   if (!kind) throw new RequestError(400, 'Choose a note type');
+  if (data.status !== undefined && !reviewStatuses.some(value => value === data.status) ||
+    data.dimension !== undefined && !reviewDimensions.some(value => value === data.dimension) ||
+    data.recipient && !reviewRecipients.some(value => value === data.recipient)) throw new RequestError(400, 'Choose a supported review status, area and recipient.');
   const text = typeof data.text === 'string' ? data.text.trim() : '';
   const scope = typeof data.scope === 'string' ? data.scope.trim() : '';
+  const status = reviewStatuses.find(value => value === data.status) || (data.resolved === true ? 'Resolved' : kind === 'Question' ? 'Question' : 'Review required');
+  const dimension = reviewDimensions.find(value => value === data.dimension) || previous?.dimension || 'Entity';
+  const recipient = reviewRecipients.find(value => value === data.recipient);
   if ((!text && kind !== 'Bookmark') || text.length > 20_000 || scope.length > 1_000) throw new RequestError(400, 'Supply note text within 20,000 characters and scope within 1,000 characters');
-  if (kind === 'Scoped decision' && !scope) throw new RequestError(400, 'Describe the scope of this decision');
+  if ((kind === 'Scoped decision' || status === 'Approved') && !scope) throw new RequestError(400, 'Describe the scope of this decision');
+  const refreshFingerprint = !previous || data.reinspect === true || previous.dimension !== dimension || (status === 'Approved' && previous.status !== 'Approved');
+  if (refreshFingerprint && !entity && status === 'Approved') throw new RequestError(409, 'This entity is unavailable for approval');
+  const assetFamily = index.catalogue.entries.find(e => e.key === entity?.key)?.facets?.['Asset family'];
   const note: Note = {
     id: previous?.id || randomUUID(), entity: previous?.entity || entity!.key,
-    entityName: entity?.name || previous!.entityName, kind, text, scope, resolved: data.resolved === true,
+    entityName: entity?.name || previous!.entityName, kind, text, scope, resolved: status === 'Resolved',
+    status, dimension, recipient, category: entity?.category || previous?.category, family: assetFamily?.join(', ') || previous?.family,
+    fingerprint: refreshFingerprint && entity ? index.revision(entity, dimension) : previous?.fingerprint,
     updated: new Date(Math.max(Date.now(), previous ? Date.parse(previous.updated) + 1 : 0)).toISOString(),
     source: entity?.sources[0] || previous?.source
   };
-  storeNotes([note, ...all.filter(n => n.id !== note.id)]);
-  return note;
+  storeProfile(notesPath, { version: 1, notes: [note, ...all.filter(n => n.id !== note.id)] });
+  return reviewState(note);
 }
 function localFile(path: string) {
   if (!index.files.has(path)) throw new RequestError(404, 'This source is unavailable in the current index');
@@ -191,9 +230,24 @@ const server = createServer(async (req, res) => {
           return json(res, { ok: true });
         }
         break;
+      case '/api/open-source':
+        if (mutate) {
+          const data = await body(req);
+          const file = localFile(String(data.path));
+          if (!textExtensions.has(extname(file).toLowerCase())) throw new RequestError(400, 'Only indexed text sources can be opened in the text editor.');
+          if (process.platform !== 'win32') throw new RequestError(501, 'Opening Notepad is available on Windows.');
+          const proc = spawn('notepad.exe', [file], { detached: true, stdio: 'ignore', windowsHide: false });
+          proc.on('error', err => console.error('Text editor:', err.message));
+          proc.unref();
+          return json(res, { ok: true });
+        }
+        break;
       case '/api/notes':
-        if (get) return json(res, notes());
+        if (get) return json(res, notes().map(reviewState));
         if (mutate) return json(res, saveNote(await body(req)), 200);
+        break;
+      case '/api/review-changes':
+        if (get || mutate) return json(res, compareRevisions(mutate));
         break;
       case '/api/edit':
         if (mutate) return json(res, editor.execute(await body(req)));

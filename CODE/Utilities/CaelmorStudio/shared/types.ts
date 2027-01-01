@@ -12,11 +12,19 @@ export type Entity = {
   facets?: Record<string, string[]>;
 };
 export type Entry = Omit<Entity, 'fields' | 'sources' | 'links' | 'models'> & { modelCount: number };
-export type Detail = Entity & { incoming: Link[] };
+export type Detail = Entity & { incoming: Link[]; validationFindings?: string[] };
 export const noteKinds = ['Bookmark', 'Proposed correction', 'Question', 'Review flag', 'Scoped decision'] as const;
+export const reviewStatuses = ['Review required', 'Approved', 'Revision requested', 'Question', 'Proposed change', 'Resolved', 'Needs reinspection'] as const;
+export const reviewDimensions = ['Entity', 'Design', 'Geometry', 'Texture', 'Fitting', 'Animation compatibility', 'Runtime integration'] as const;
+export const reviewRecipients = ['Collin', 'Sol', 'Opus'] as const;
+export type ReviewDimension = typeof reviewDimensions[number];
+export type RevisionRecord = { key: string; name: string; category: Category; fingerprint: string };
+export type ReviewChanges = { baseline?: string; added: RevisionRecord[]; modified: RevisionRecord[]; removed: RevisionRecord[] };
 export type Note = {
   id: string; entity: string; entityName: string; kind: typeof noteKinds[number];
   text: string; scope: string; resolved: boolean; updated: string; source?: Source;
+  status?: typeof reviewStatuses[number]; dimension?: ReviewDimension; recipient?: typeof reviewRecipients[number];
+  category?: Category; family?: string; fingerprint?: string; revisionState?: 'Current' | 'Changed' | 'Removed' | 'Untracked';
 };
 export type Finding = { source: string; message: string };
 export type Catalogue = { entries: Entry[]; findings: Finding[]; indexedAt: string };

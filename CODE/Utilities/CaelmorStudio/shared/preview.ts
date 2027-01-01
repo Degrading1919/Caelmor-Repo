@@ -61,6 +61,7 @@ export function previewChoices(model: PreviewModel, state: PreviewState, targetI
     const needed = inputs(model, state, action);
     if (needed.issue) offered.push(needed.issue);
     const blocked = Object.entries(needed.total).filter(([id, n]) => (state.items[id] || 0) < n).map(([id, n]) => 'Needs ' + n + ' × ' + id);
+    if (words(action.removeItems).some(id => needed.total[id] > 0)) blocked.push('This exchange consumes and clears the same inventory entry.');
     if (action.tool && !(state.items[string(action.tool)] > 0)) blocked.push('Needs tool ' + string(action.tool));
     if (action.flock || model.flockTargets.includes(targetId) || model.enemyLoot.includes(string(action.id)) || Number(action.cooldown) > 0 || Number(action.ticks) > 0) {
       blocked.push('This exchange depends on timing, an encounter, or world opportunity state');
@@ -87,7 +88,7 @@ export function applyChoice(model: PreviewModel, state: PreviewState, target: st
   next.flags = [...new Set([...state.flags, ...words(action.flags), string(action.once)].filter(Boolean))];
   if (action.carry) next.carry = action.carry === '-' ? '' : string(action.carry);
   const stages = records(model.quest.stages);
-  while (next.stage < stages.length && !misses(stages[next.stage], next.flags).length &&
+  while (next.stage < stages.length && !misses({ all: model.quest.all }, next.flags).length && !misses(stages[next.stage], next.flags).length &&
     records(stages[next.stage].counterRequirements).every(r => (next.counters[string(r.id)] || 0) >= Number(r.min))) next.stage++;
   return next;
 }

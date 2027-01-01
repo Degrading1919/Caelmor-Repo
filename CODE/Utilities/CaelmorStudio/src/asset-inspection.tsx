@@ -10,6 +10,7 @@ export type CameraBus = EventTarget & { pose?: CameraPose };
 export function ImageInspection({ image, name }: { image: Media; name: string }) {
   const panel = useRef<HTMLElement>(null);
   const img = useRef<HTMLImageElement>(null);
+  const viewport = useRef<HTMLDivElement>(null);
   const drag = useRef<{ x: number; y: number; left: number; top: number }>(undefined);
   const [zoom, setZoom] = useState(1);
   const [offset, setOffset] = useState({ x: 0, y: 0 });
@@ -17,6 +18,12 @@ export function ImageInspection({ image, name }: { image: Media; name: string })
   const [failed, setFailed] = useState(false);
   const change = (factor: number) => setZoom(n => Math.min(24, Math.max(.25, n * factor)));
   useEffect(() => { setZoom(1); setOffset({ x: 0, y: 0 }); setSize(''); setFailed(false); }, [image.path]);
+  useEffect(() => {
+    const target = viewport.current;
+    const zoomOnWheel = (event: WheelEvent) => { event.preventDefault(); change(event.deltaY > 0 ? .9 : 1.12); };
+    target?.addEventListener('wheel', zoomOnWheel, { passive: false });
+    return () => target?.removeEventListener('wheel', zoomOnWheel);
+  }, []);
   return <section className="model-section image-inspector" ref={panel}>
     <div className="viewer-bar">
       <span><ImageIcon size={15}/>{image.label}</span>
@@ -26,7 +33,7 @@ export function ImageInspection({ image, name }: { image: Media; name: string })
       <button aria-label="Fit image" onClick={() => { setZoom(1); setOffset({ x: 0, y: 0 }); }}><RotateCcw size={14}/></button>
       <button aria-label="Full-screen image" onClick={() => void (document.fullscreenElement ? document.exitFullscreen() : panel.current?.requestFullscreen())?.catch(() => undefined)}><Maximize size={14}/></button>
     </div>
-    <div className="image-pan"
+    <div className="image-pan" ref={viewport}
       onDoubleClick={() => change(1.25)}
       onPointerDown={e => { if (e.button !== 0) return; e.currentTarget.setPointerCapture(e.pointerId); drag.current = { x: e.clientX, y: e.clientY, left: offset.x, top: offset.y }; }}
       onPointerMove={e => { if (e.currentTarget.hasPointerCapture(e.pointerId) && drag.current) setOffset({ x: drag.current.left + e.clientX - drag.current.x, y: drag.current.top + e.clientY - drag.current.y }); }}
@@ -36,7 +43,7 @@ export function ImageInspection({ image, name }: { image: Media; name: string })
           style={{ transform: 'translate(' + offset.x + 'px, ' + offset.y + 'px) scale(' + zoom + ')' }}
           onLoad={e => setSize(e.currentTarget.naturalWidth + ' × ' + e.currentTarget.naturalHeight + ' px')}/>}
     </div>
-    <div className="viewer-meta"><span>{size || 'Original image'}</span><span>Drag to pan · Use + and − to zoom</span></div>
+    <div className="viewer-meta"><span>{size || 'Original image'}</span><span>Drag to pan · Scroll to zoom</span></div>
   </section>;
 }
 

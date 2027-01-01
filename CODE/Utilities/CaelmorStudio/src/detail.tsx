@@ -3,12 +3,13 @@ import { ArrowUpRight, Box, ChevronLeft, ChevronRight, Copy, FileCode2, FolderOp
 import Markdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import type { Data, Detail, Entry, Link, Note, Source } from '../shared/types.js';
-import { api, mediaUrl, message, pretty } from './api.js';
+import { api, message, pretty } from './api.js';
 import { Review } from './review.js';
 import { ReferenceList, Relationships } from './relationships.js';
 import { QuestFacts, QuestReading } from './quest-reader.js';
 import { Editing } from './editor.js';
-import { editSpec } from '../shared/edits.js';
+import { editFields, editSpec, type EditField } from '../shared/edits.js';
+import { object } from '../shared/quest.js';
 import { ConversationPreview } from './conversation-preview.js';
 import { ImageInspection } from './asset-inspection.js';
 
@@ -141,9 +142,16 @@ export function EntityPage({ detail, entries, open, navigateCategory, favorite, 
   const [section, setSection] = useState('Overview');
   const [source, setSource] = useState(detail.sources[0]);
   const [find, setFind] = useState('');
+  const [editingField, selectEditingField] = useState<EditField>();
   const f = detail.fields;
   const quest = detail.type === 'Quest';
   const document = docSource(detail);
+  const [documentText, setDocumentText] = useState('');
+  useEffect(() => {
+    let live = true;
+    if (document) api.source(document).then(result => { if (live) setDocumentText(result.text); }).catch(() => undefined);
+    return () => { live = false; };
+  }, [document]);
   const reviewCount = notes.filter(n => n.entity === detail.key && !n.resolved).length;
   const authored = detail.links.filter(l => l.label === 'Read authored material');
   const attachedMedia = detail.models?.length ? detail : detail.links.map(l => entries.get(l.key)).find(e => e && detail.links.some(l => l.key === e.key && l.label === 'Runtime model'));
@@ -155,8 +163,14 @@ export function EntityPage({ detail, entries, open, navigateCategory, favorite, 
     return () => { live = false; };
   }, [linkedKey]);
   const models = detail.models?.length ? detail.models : linked?.models;
-  const editable = !!editSpec(detail.key, 'examine');
-  const tabs = ['Overview', ...(quest ? ['Timeline', 'Transcript', 'Preview', 'Dialogue', 'Authored material'] : []), 'Fields', 'References', 'Source', ...(editable ? ['Edit'] : []), 'Review'];
+  const fieldsToEdit = editFields.flatMap(field => {
+    const spec = editSpec(detail.key, field);
+    if (!spec || spec.group === 'actions' && !['dialogue', 'inspect'].includes(String(f.kind)) ||
+      typeof spec.keys.reduce<unknown>((value, key) => object(value)[key], f) !== 'string') return [];
+    return [{ field, label: spec.label }];
+  });
+  const activeField = editingField || fieldsToEdit[0]?.field;
+  const tabs = ['Overview', ...(quest ? ['Timeline', 'Transcript', 'Preview', 'Dialogue', 'Authored material'] : []), 'Fields', 'References', 'Source', ...(activeField ? ['Edit'] : []), 'Review'];
   const objectives = values(f.stages);
   const presentation = row(f.presentation);
   const questSignals = values(f.all);
@@ -167,7 +181,9 @@ export function EntityPage({ detail, entries, open, navigateCategory, favorite, 
   const fieldMatches = Object.fromEntries(Object.entries(f).filter(([key, value]) =>
     (key + ' ' + JSON.stringify(value)).toLowerCase().includes(find.trim().toLowerCase())));
   const referenceMatches = [...detail.links, ...detail.incoming].filter(link =>
-    (link.label + ' ' + (entries.get(link.key)?.name || link.key)).toLowerCase().includes(find.trim().toLowerCase()));
+    [link.label, entries.get(link.key)?.name || link.key, entries.get(link.key)?.summary].join(' ').toLowerCase().includes(find.trim().toLowerCase()));
+  const matchingLines = documentText.split(/\r?\n/).map((text, i) => ({ text, line: i + (document?.from || 1) }))
+    .filter(line => line.text.toLowerCase().includes(find.trim().toLowerCase()));
   return <article className="entity-page">
     <div className="breadcrumbs"><button onClick={navigateCategory}>Catalogue</button><ChevronRight size={13}/><button onClick={navigateCategory}>{detail.category}</button><ChevronRight size={13}/><span>{detail.name}</span></div>
     <header className="entity-header">
@@ -183,7 +199,10 @@ export function EntityPage({ detail, entries, open, navigateCategory, favorite, 
     </header>
     <nav className="entity-tabs" aria-label="Entity sections">{tabs.map(tab => <button key={tab} className={section === tab ? 'selected' : ''} onClick={() => setSection(tab)}>{tab}{tab === 'Review' && reviewCount > 0 && <span className="small-count">{reviewCount}</span>}</button>)}</nav>
     <div className="entity-find"><input placeholder="Find in fields and references…" aria-label="Search within entity" value={find} onChange={e => setFind(e.target.value)}/>{find && <button onClick={() => setFind('')}>Clear</button>}</div>
-    {find.trim() ? <section className="data-section"><h2>Matching fields and references</h2><Fields data={fieldMatches} complete/><ReferenceList links={referenceMatches.filter((l, i, a) => a.findIndex(x => x.key === l.key && x.label === l.label) === i)} entries={entries} open={open}/></section> : <>
+    {find.trim() ? <section className="data-section"><h2>Matching fields and references</h2><Fields data={fieldMatches} complete/><ReferenceList links={referenceMatches.filter((l, i, a) => a.findIndex(x => x.key === l.key && x.label === l.label) === i)} entries={entries} open={open}/>
+      {document && <><h2>Document matches · {matchingLines.length}</h2>{matchingLines.slice(0, 100).map(line =>
+        <p key={line.line} className="verbatim"><code>{line.line}</code> · {line.text}</p>)}</>}
+    </section> : <>
     {section === 'Overview' && <>
       {document ? <SourceReader source={document}/> : <>
         {detail.summary && !['Dialogue action', 'Action', 'Crafting action', 'Gathering action'].includes(detail.type) && <p className="entity-summary verbatim">{detail.summary}</p>}
@@ -226,12 +245,18 @@ export function EntityPage({ detail, entries, open, navigateCategory, favorite, 
     {section === 'Source' && <section className="data-section">
       {detail.sources.map(value => <div className="source-action" key={JSON.stringify(value)}>
         <button className="text-link" onClick={() => showSource(value)}><FileCode2 size={15}/>{value.label}</button>
+        {/\.(md|json|txt|csv|cs|js|py|yaml|yml)$/i.test(value.path) && <button onClick={() => void api.openSource(value).catch(err => notify(message(err)))}>Open in Notepad</button>}
         <button onClick={() => reveal(value, false)}>Reveal file</button><button onClick={() => reveal(value, true)}><FolderOpen size={14}/> Open folder</button>
       </div>)}
       {source && <SourceReader source={source} fields={f}/>}
     </section>}
     {section === 'Review' && <Review entity={detail} notes={notes} save={save} openEntity={open}/>}
-    {section === 'Edit' && editable && <Editing entity={detail.key} field="examine"/>}
+    {section === 'Edit' && activeField && <>
+      <div className="filter-bar"><label>Editable field <select aria-label="Editable field" value={activeField} onChange={e => selectEditingField(e.target.value as EditField)}>
+        {fieldsToEdit.map(({ field, label }) => <option key={field} value={field}>{label}</option>)}
+      </select></label></div>
+      <Editing key={activeField} entity={detail.key} field={activeField}/>
+    </>}
     </>}
   </article>;
 }

@@ -32,7 +32,8 @@ const write = async (end, body = {}) => {
 let host;
 async function start() {
   host = spawn(process.execPath, ['dist-server/server/main.js'], {
-    env: { ...process.env, CAELMOR_STUDIO_PORT: String(port), CAELMOR_STUDIO_PROFILE: profile }, stdio: ['ignore', 'pipe', 'inherit']
+    env: { ...process.env, CAELMOR_STUDIO_PORT: String(port), CAELMOR_STUDIO_PROFILE: profile,
+      CAELMOR_STUDIO_EDIT_SCRATCH: resolve(profile, 'editing') }, stdio: ['ignore', 'pipe', 'inherit']
   });
   await new Promise((resolve, reject) => {
     host.once('exit', code => reject(new Error('Studio stopped with exit ' + code)));
@@ -157,6 +158,13 @@ try {
   await page.getByRole('button', { name: 'Validate and preview diff' }).click();
   await page.getByRole('heading', { name: 'Validated change' }).waitFor();
   await page.screenshot({ path: resolve(profile, 'editing.png') });
+  await page.getByRole('button', { name: 'Create rehearsal copy' }).click();
+  await page.getByText('Disposable rehearsal', { exact: true }).waitFor();
+  await page.getByRole('button', { name: 'Validate and preview diff' }).click();
+  await page.getByRole('button', { name: 'Save rehearsal', exact: true }).click();
+  await page.getByText('Rehearsal saved and reread.', { exact: false }).waitFor();
+  await page.getByRole('button', { name: 'Undo rehearsal save', exact: true }).click();
+  await page.getByLabel('Original value').waitFor();
   const input = { entity: hatchet, field: 'examine', value: proposed };
   const original = await write('/api/edit', { ...input, operation: 'load' });
   const deny = await fetch(url + '/api/edit', { method: 'POST', headers: { Origin: url, 'Content-Type': 'application/json' },
@@ -187,10 +195,30 @@ try {
   assert.equal(recovered.original, original.original);
   assert.deepEqual(readFileSync(rehearsalPath), baseline);
   assert.equal((await write('/api/edit', { ...input, operation: 'load' })).revision, original.revision);
+  for (const [entity, field, change] of [
+    [hatchet, 'itemName', text => text + ' (rehearsal)'],
+    [quest, 'questDescription', text => text + ' Rehearsal description.'],
+    ['lowmark:actions:hear_order', 'dialogueText', text => text.replace('Grain for', 'Cargo for')],
+    ['lowmark:actions:hear_order', 'responseLabel', text => text.replace('order', 'dispatch order')]
+  ]) {
+    const fieldInput = { entity, field };
+    const initial = await write('/api/edit', { ...fieldInput, operation: 'load' });
+    const next = await write('/api/edit', { ...fieldInput, operation: 'preview', revision: initial.revision, value: change(initial.original) });
+    assert.match(next.validator, /0 errors/);
+    assert.ok(next.patch.includes('LowmarkGameplay.json'));
+  }
+  const phrase = { entity: 'lowmark:actions:hear_order', field: 'dialogueText' };
+  const phraseStart = await write('/api/edit', { ...phrase, operation: 'load' });
+  const prefixChanged = await fetch(url + '/api/edit', { method: 'POST', headers: { Origin: url, 'Content-Type': 'application/json' },
+    body: JSON.stringify({ ...phrase, operation: 'preview', revision: phraseStart.revision, value: phraseStart.original.replace('Hollis:', 'Wynn:') }) });
+  assert.equal(prefixChanged.status, 400);
   await page.getByRole('button', { name: 'Add favorite' }).click();
   await section('Review').click();
   await page.getByRole('button', { name: 'New note' }).click();
   await page.getByLabel('Note type', { exact: true }).selectOption('Scoped decision');
+  await page.getByLabel('Note status', { exact: true }).selectOption('Approved');
+  await page.getByLabel('Review area', { exact: true }).selectOption('Runtime integration');
+  await page.getByLabel('Intended recipient', { exact: true }).selectOption('Opus');
   await page.getByLabel('Decision scope').fill('Smoke test, local disposable profile');
   await page.getByLabel('Review note').fill('Smoke note on the Crew hatchet.');
   await page.getByRole('button', { name: 'Save note' }).click();
@@ -221,6 +249,12 @@ try {
   await page.getByRole('checkbox', { name: 'Select Iron sword for comparison', exact: true }).check();
   await page.getByRole('button', { name: 'Compare selected (2)', exact: true }).click();
   await heading('Asset comparison').waitFor();
+  await page.locator('.comparison-slot').nth(1).getByText(/triangles ·/).waitFor({ timeout: 15000 });
+  const otherCanvas = page.locator('.comparison-slot').nth(1).locator('canvas');
+  const priorCamera = await otherCanvas.screenshot();
+  await page.locator('.comparison-slot').first().getByRole('combobox', { name: 'Camera view' }).selectOption('Rear');
+  const syncedCamera = await otherCanvas.screenshot();
+  assert.notDeepEqual(syncedCamera, priorCamera);
   await page.getByRole('combobox', { name: 'Comparison view for Steel greatsword' }).selectOption('Concept');
   await page.getByRole('button', { name: 'Zoom image in' }).click();
   await page.getByText(/triangles ·/).waitFor({ timeout: 15000 });
@@ -241,6 +275,16 @@ try {
   await page.getByRole('button', { name: /^Review queue/ }).first().click();
   await page.getByText('Smoke note on the Crew hatchet.').waitFor();
   assert.equal((await get('/api/notes'))[0].kind, 'Scoped decision');
+  assert.equal((await get('/api/notes'))[0].status, 'Approved');
+  assert.equal((await get('/api/notes'))[0].dimension, 'Runtime integration');
+  assert.equal((await get('/api/notes'))[0].revisionState, 'Current');
+  await page.getByLabel('Review recipient filter').selectOption('Sol');
+  await page.getByText('No review notes match this filter.').waitFor();
+  await page.getByLabel('Review recipient filter').selectOption('Opus');
+  await page.getByText('Smoke note on the Crew hatchet.').waitFor();
+  const baselineResult = await write('/api/review-changes');
+  assert.ok(baselineResult.baseline);
+  assert.deepEqual((await get('/api/review-changes')).modified, []);
   assert.deepEqual(errors, []);
   assert.deepEqual(unexpectedNetwork, []);
   console.log('Studio smoke passed with ' + catalogue.entries.length + ' records.');

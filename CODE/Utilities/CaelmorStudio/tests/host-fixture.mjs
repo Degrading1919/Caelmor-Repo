@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync } from 'node:fs';
-import { spawn } from 'node:child_process';
+import { spawn, spawnSync } from 'node:child_process';
 import { once } from 'node:events';
 import { createServer } from 'node:net';
 import { dirname, resolve } from 'node:path';
@@ -13,6 +13,7 @@ export async function hostOracle(browser, profile, content) {
   const dotnet = process.env.CAELMOR_PROOF_DOTNET || unity || 'dotnet';
   const hostBin = process.env.CAELMOR_PROOF_HOST || resolve(low, '.work/bin/LowmarkHost.dll');
   const runtimeRoot = resolve(profile, 'runtime-oracle/Lowmark');
+  mkdirSync(resolve(runtimeRoot, '.work/sys'), { recursive: true });
   const copy = (src, dest) => { mkdirSync(dirname(dest), { recursive: true }); copyFileSync(src, dest); };
   for (const rel of ['layout/build.py', 'index.html', '.work/world.json', '.work/world.bin']) {
     copy(resolve(low, rel), resolve(runtimeRoot, rel));
@@ -25,10 +26,11 @@ export async function hostOracle(browser, profile, content) {
   const port = probe.address().port;
   await new Promise(resolve => probe.close(resolve));
   const url = 'http://127.0.0.1:' + port;
+  const env = { ...process.env, LOWMARK_ROOT: runtimeRoot, LOWMARK_CONTENT: content,
+    LOWMARK_PORT: String(port), LOWMARK_BIND: '127.0.0.1', TRIAL_RUN: 'test' };
   const child = spawn(dotnet, [hostBin], {
     cwd: runtimeRoot, windowsHide: true,
-    env: { ...process.env, LOWMARK_ROOT: runtimeRoot, LOWMARK_CONTENT: content,
-      LOWMARK_PORT: String(port), LOWMARK_BIND: '127.0.0.1', TRIAL_RUN: 'test' },
+    env,
     stdio: ['ignore', 'ignore', 'pipe']
   });
   let errors = '';
@@ -44,7 +46,7 @@ export async function hostOracle(browser, profile, content) {
     assert.ok(ready, 'Normal Lowmark host did not start from disposable content: ' + errors);
     const page = await context.newPage();
     await page.goto(url + '/world.json');
-    return await page.evaluate(() => new Promise((resolve, reject) => {
+    const catalogue = await page.evaluate(() => new Promise((resolve, reject) => {
       const socket = new WebSocket('ws://' + location.host + '/live');
       const timer = setTimeout(() => { socket.close(); reject(new Error('Lowmark did not send a content catalogue')); }, 8000);
       socket.onerror = () => { clearTimeout(timer); reject(new Error('Lowmark catalogue connection failed')); };
@@ -56,6 +58,21 @@ export async function hostOracle(browser, profile, content) {
         resolve(frame.cat);
       };
     }));
+    if (process.env.CAELMOR_PROOF_DIALOGUE === '1') {
+      const proof = spawnSync(dotnet, [hostBin, 'proof'], { cwd: runtimeRoot, env, windowsHide: true,
+        encoding: 'utf8', timeout: 50000, maxBuffer: 3_000_000 });
+      assert.ifError(proof.error);
+      const transitions = [...proof.stdout.matchAll(/^\d+ (hear_order|hear_river|settle) (\d+)\//gm)]
+        .map(match => [match[1], Number(match[2])]);
+      assert.deepEqual(transitions.slice(0, 3), [['hear_order', 1], ['hear_river', 1], ['settle', 2]]);
+      console.log('Existing deterministic Lowmark proof matched the Studio preview stages for hear_order, hear_river and settle.');
+      if (proof.status !== 0) {
+        const failures = proof.stdout.split(/\r?\n/).filter(line => line.startsWith('FAIL '));
+        console.warn('The broader gameplay proof did not pass; Studio checks only the transition slice. ' +
+          (failures.join(' | ') || proof.stderr.trim().split(/\r?\n/)[0]));
+      }
+    }
+    return catalogue;
   } finally {
     await context.close();
     if (child.exitCode === null && child.pid) { const closed = once(child, 'exit'); child.kill(); await closed; }

@@ -4,6 +4,8 @@ import { DatabaseSync } from 'node:sqlite';
 import { parse } from 'csv-parse/sync';
 import type { Catalogue, Data, Detail, Entity, Media, Source, Status } from '../shared/types.js';
 import type { PreviewModel } from '../shared/preview.js';
+import { revisions } from './revisions.js';
+import { dialogueLines } from '../shared/quest.js';
 
 const low = 'CODE/Prototypes/Lowmark';
 const art = low + '/research/asset_production';
@@ -229,7 +231,17 @@ export function buildCatalogue(root: string) {
     }
     for (const [entity, group] of records) {
       scan(entity, entity.fields);
-      if (group === 'actions' && entity.fields.kind === 'dialogue') ref(entity, 'targets', entity.fields.target, 'Spoken by');
+      if (group === 'actions' && ['dialogue', 'inspect'].includes(str(entity.fields.kind))) {
+        const people = rows(data.targets).filter(t => t.kind === 'npc');
+        const target = people.find(t => t.id === entity.fields.target);
+        for (const line of dialogueLines(str(entity.fields.text), str(target?.name), str(entity.fields.kind))) {
+          if (!line.speaker) continue;
+          const first = line.speaker.split(' ')[0].toLowerCase();
+          const speaker = str(target?.name).split(' ')[0].toLowerCase() === first ? target :
+            people.find(t => str(t.name).split(' ')[0].toLowerCase() === first);
+          if (speaker) ref(entity, 'targets', speaker.id, 'Spoken by');
+        }
+      }
       conditions(entity, entity.fields, group === 'actions');
       if (group === 'targets') ref(entity, 'locations', placement.get(entity.id), 'Placed at');
     }
@@ -347,7 +359,8 @@ export function buildCatalogue(root: string) {
     for (const [key, models] of modelGroups) {
       const id = models.length ? stem(models[0].path) : key.slice('production:'.length);
       const inventoryRow = key.startsWith('production:') ? weapons.get(id) : undefined;
-      const reference = inventoryRow && weaponFamilyImage(inventoryRow);
+      const exactReference = sheets.get(id);
+      const reference = inventoryRow && (exactReference || weaponFamilyImage(inventoryRow));
       const painted = models.find(m => /\/textures\//.test(m.path));
       const recordSources = key.startsWith('production:') ? evidenceSources.filter(([path]) => evidence.get(path)?.[id]) : [];
       const review = row(evidence.get(art + '/models/review.json')?.[id]);
@@ -370,7 +383,7 @@ export function buildCatalogue(root: string) {
       });
       for (const model of models) assetsForModel.set(model.path, entry);
       if (key.startsWith('production:')) prod.set(id, entry);
-      if (reference) connect(entry, reference.key, 'Family / item reference sheet');
+      if (reference) connect(entry, reference.key, exactReference ? 'Item reference sheet' : 'Family or category reference sheet');
     }
     const prefixes: Record<string, string> = {
       stillwater_serpent: 'serpent', ridge_wool: 'ridgewool', riverwarden_linen: 'riverwarden',
@@ -485,7 +498,7 @@ export function buildCatalogue(root: string) {
       'Asset family': facet([fields.family, ...evidence.map(x => x.family)]),
       'Material family': facet(e.category === 'Materials' ? [fields.family] : []),
       Region: facet([...list(fields.regions), fields.region]),
-      'Production evidence': stages,
+      'Production stage evidence': stages,
       'Implementation status': facet([e.status?.['Runtime integration']]),
       Source: [e.origin],
       Availability: [...(models?.length ? ['3D export'] : []), ...(e.image ? ['Image'] : []), ...(!models?.length && !e.image ? ['Record only'] : [])]
@@ -494,9 +507,11 @@ export function buildCatalogue(root: string) {
   }).sort((a, b) => byName(a.name, b.name) || byName(a.key, b.key));
   return {
     files, previews, catalogue: { entries, findings, indexedAt: new Date().toISOString() } satisfies Catalogue,
+    revision: revisions(optional),
     get(key: string): Detail | undefined {
       const entity = entities.get(key);
-      return entity && { ...entity, incoming: reverse.get(key) || [] };
+      return entity && { ...entity, incoming: reverse.get(key) || [],
+        validationFindings: findings.filter(finding => finding.source === key).map(finding => finding.message) };
     }
   };
 }

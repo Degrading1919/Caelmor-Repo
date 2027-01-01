@@ -10,7 +10,7 @@
     "check": "tsc --noEmit",
     "build": "npm run check && tsc -p tsconfig.server.json && vite build",
     "start": "node dist-server/server/main.js",
-    "test": "node tests/smoke.mjs"
+    "test": "node tests/revisions.mjs && node tests/smoke.mjs"
   },
   "dependencies": {
     "csv-parse": "6.1.0",

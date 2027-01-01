@@ -17,7 +17,8 @@ export const api = {
   source: (source: Source) => request<{ text: string; markdown: boolean }>(
     '/api/source?' + new URLSearchParams({ path: source.path, from: String(source.from || 0), to: String(source.to || 0) })
   ),
-  reveal: (source: Source, folder: boolean) => request<{ ok: boolean }>('/api/reveal', { path: source.path, folder })
+  reveal: (source: Source, folder: boolean) => request<{ ok: boolean }>('/api/reveal', { path: source.path, folder }),
+  openSource: (source: Source) => request<{ ok: boolean }>('/api/open-source', { path: source.path })
 };
 export const pretty = (name: string) => name.replace(/([a-z0-9])([A-Z])/g, '$1 $2').replace(/[_-]/g, ' ').replace(/^./, c => c.toUpperCase());
 export const message = (e: unknown) => e instanceof Error ? e.message : String(e);

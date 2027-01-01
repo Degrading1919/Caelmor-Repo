@@ -31,11 +31,14 @@ function useStored<T>(key: string, fallback: T) {
   return [value, set] as const;
 }
 
-function route() {
-  const params = new URLSearchParams(location.hash.slice(1));
+function route(restore = true) {
+  let previous = '';
+  try { previous = localStorage.getItem('caelmor.studio.lastRoute') || ''; } catch { /* Workspace storage is optional. */ }
+  const hash = location.hash || (restore ? previous : '');
+  const params = new URLSearchParams(hash.slice(1));
   const page = params.get('page');
   return {
-    key: params.get('entity') || (!location.hash ? questKey : ''),
+    key: params.get('entity') || (!hash ? questKey : ''),
     page: page && validPage(page) ? page : 'Quests' as Page,
     query: params.get('search') || ''
   };
@@ -65,7 +68,8 @@ function Browser({ entries, name, query, open, layout, setLayout, picked, select
   const [tile, setTile] = useStored('thumbnailSize', 155);
   const isAssets = name === 'Assets' || name === 'Materials' || !!query && entries.some(e => e.facets);
   const reviewByKey = new Map<string, string[]>();
-  for (const note of notes) reviewByKey.set(note.entity, [...(reviewByKey.get(note.entity) || []), note.resolved ? 'Resolved' : note.kind]);
+  for (const note of notes) reviewByKey.set(note.entity, [...(reviewByKey.get(note.entity) || []), note.status || (note.resolved ? 'Resolved' : note.kind),
+    ...(note.revisionState === 'Changed' ? ['Needs reinspection'] : [])]);
   const facetValues = (entry: Entry, facet: string) => {
     const known = facet === 'Personal review' ? reviewByKey.get(entry.key) : entry.facets?.[facet];
     return known?.length ? known : ['Unrecorded'];
@@ -178,7 +182,11 @@ function Studio() {
   }, []);
   useEffect(() => { document.documentElement.dataset.theme = theme; }, [theme]);
   useEffect(() => {
-    const onHash = () => { const next = route(); setNav(next); setInput(next.query); };
+    try { localStorage.setItem('caelmor.studio.lastRoute', urlFor(nav.page, nav.key, nav.query)); } catch { /* Workspace storage is optional. */ }
+  }, [nav]);
+  useEffect(() => {
+    if (!location.hash) history.replaceState(null, '', urlFor(nav.page, nav.key, nav.query));
+    const onHash = () => { const next = route(false); setNav(next); setInput(next.query); };
     window.addEventListener('hashchange', onHash);
     const keys = (e: KeyboardEvent) => {
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); search.current?.focus(); search.current?.select(); }
@@ -223,7 +231,7 @@ function Studio() {
   }
   async function rebuild() {
     setRefreshing(true);
-    try { setCatalogue(await api.rebuild()); setNotice('Repository index refreshed'); }
+    try { setCatalogue(await api.rebuild()); setNotes(await api.notes()); setNotice('Repository index refreshed'); }
     catch (e) { setNotice(message(e)); }
     finally { setRefreshing(false); }
   }
@@ -317,7 +325,7 @@ function Studio() {
               setFavorite={() => setFavorites(items => items.includes(current.key) ? items.filter(id => id !== current.key) : [current.key, ...items])} notes={notes} save={save} notify={setNotice}/> :
             nav.key ? <div className="empty-state"><p>{detailError || 'Opening entity…'}</p>{detailError && <button onClick={() => navigate(nav.page)}>Return to catalogue</button>}</div> :
             nav.page === 'Compare' && !query ? <AssetComparison ids={picked} remove={pick}/> :
-            nav.page === 'Review queue' && !query ? <div className="browse"><div className="breadcrumbs">Workspace <ChevronRight size={13}/> Review queue</div><h1>Review queue</h1><p className="section-help">Personal notes stored separately from repository sources.</p><Review notes={notes} save={save} openEntity={open}/></div> :
+            nav.page === 'Review queue' && !query ? <div className="browse"><div className="breadcrumbs">Workspace <ChevronRight size={13}/> Review queue</div><h1>Review queue</h1><p className="section-help">Personal notes stored separately from repository sources.</p><Review notes={notes} save={save} openEntity={open} catalogue={byKey}/></div> :
             nav.page === 'Validation' && !query ? <div className="browse"><div className="breadcrumbs">Catalogue <ChevronRight size={13}/> Validation</div><h1>Index findings</h1><p className="section-help">Findings from the current Studio scan. Run the normal repository validators for gameplay validation.</p>
               {!catalogue.findings.length ? <p className="empty-state">No index findings.</p> : <table className="catalogue-table"><thead><tr><th>Source</th><th>Finding</th></tr></thead><tbody>{catalogue.findings.map((f, i) => <tr key={i}><td>{byKey.has(f.source) ? <button className="text-link" onClick={() => open(f.source)}>{byKey.get(f.source)?.name}<ArrowUpRight size={12}/></button> : f.source}</td><td>{f.message}</td></tr>)}</tbody></table>}
             </div> : <Browser key={heading + ':' + query} entries={records} name={heading} query={query} open={(key, order) => { setSequence(order); open(key); }} picked={picked} select={pick} compare={() => navigate('Compare')} notes={notes} layout={layout} setLayout={value => setLayouts(existing => ({ ...existing, [heading]: value }))}/>
