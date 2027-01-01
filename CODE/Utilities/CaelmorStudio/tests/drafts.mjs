@@ -58,6 +58,7 @@ try {
   }
   assert.deepEqual(readFileSync(source), original);
   const controls = editor.controls(input.entity);
+  assert.throws(() => restarted.action({ operation: 'queue', entity: input.entity, field: 'value', before: 33, value: 2147483648 }), /wrong type/);
   assert.ok(controls.some(field => field.field === 'equipmentSlot' && field.options.includes('main_hand')));
   assert.ok(editor.controls('lowmark:quests:lowmark.main.01_true_line').some(field => field.field.startsWith('objective:')));
   assert.ok(editor.controls('lowmark:instructions:landing_onboarding').some(field => field.field.startsWith('reminder:')));

@@ -45,7 +45,7 @@ The default profile stores notes at **%LOCALAPPDATA%\Caelmor\Studio\review-notes
 
 - Lowmark definitions, original narrative documents, and the optional generated world snapshot have distinct provenance. The catalogue links references through typed, namespaced IDs and links known runtime models explicitly.
 - Weapon inventory rows and armor briefs exist independently of gameplay items. GLB variants, concept sheets, paint exports, modeling measurements, and fitting evidence retain their own source references. Director approval remains unrecorded where the index has no explicit approval record. A filename association is labeled as such.
-- The generated economy SQLite is queried read-only. Studio does not run any generators, launch gameplay, write source content, or perform Git operations.
+- The generated economy SQLite and all content outside the supported Lowmark authoring fields are queried read-only. Studio changes the authoritative Lowmark file only after explicit publication. It does not run generators, launch gameplay, or perform Git operations.
 - Future adapters can supply records, sources, and references from a content compiler or a world-placement format. Authoring, graph editing, interactive branch simulation, and revision comparisons are later milestones.
 
 ## Verify

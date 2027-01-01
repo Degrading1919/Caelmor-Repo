@@ -270,7 +270,7 @@ export function EntityPage({ detail, entries, open, navigateCategory, favorite, 
 
 export function Inspector({ detail, catalog, open, notes }: { detail: Detail; catalog: EntityMap; open: Open; notes: Note[] }) {
   return <div className="inspector-content">
-    <div className="inspector-title"><span>Inspector</span><span className="muted">Read-only</span></div>
+    <div className="inspector-title"><span>Inspector</span><span className="muted">Source view</span></div>
     <section><h2>Provenance</h2><p>{detail.origin}</p>
       {detail.sources.slice(0, 3).map(s => <div className="source-preview" key={s.path + s.label}><FileCode2 size={14}/><span title={s.path}>{s.label}</span></div>)}
     </section>

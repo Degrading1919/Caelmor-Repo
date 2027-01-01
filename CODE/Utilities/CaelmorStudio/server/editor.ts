@@ -67,8 +67,9 @@ const firstReply = (text: string) => text.split(/\r?\n/).find(line => line.trim(
 export function replaceString(bytes: Buffer, input: EditInput) {
   const base = recordAt(bytes, input);
   const value = input.value;
-  const matches = base.spec.type === 'number' ? typeof value === 'number' && Number.isFinite(value) :
-    base.spec.type === 'integer' ? typeof value === 'number' && Number.isSafeInteger(value) : typeof value === base.spec.type;
+  const matches = base.spec.type === 'number' ? typeof value === 'number' && Number.isFinite(Math.fround(value)) && (value === 0 || Math.fround(value) !== 0) :
+    base.spec.type === 'integer' ? typeof value === 'number' && Number.isInteger(value) && value >= -2147483648 && value <= 2147483647 :
+      typeof value === base.spec.type;
   if (!matches) throw new EditError(400, 'The proposed value has the wrong type.');
   if (typeof value === 'string' && (!value.trim() || value.length > 6000 || /[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/u.test(value))) {
     throw new EditError(400, 'Use nonempty text within 6,000 characters and without control characters.');
@@ -148,7 +149,9 @@ export class Editor {
           ['ammunition', 'ammunitionFamily'].includes(field) ? [...new Set(content.items.map((item: Record<string, unknown>) => asObject(item.equipment).ammunitionFamily).filter(Boolean))] :
           config?.enum;
         return [{ field, value: record.value, title: spec.label, group: spec.section, description: config?.description,
-          kind: spec.type, multiline: spec.keys.at(-1) === 'text', min: config?.minimum, max: config?.maximum,
+          kind: spec.type, multiline: spec.keys.at(-1) === 'text',
+          min: config?.minimum ?? (spec.type === 'integer' ? -2147483648 : undefined),
+          max: config?.maximum ?? (spec.type === 'integer' ? 2147483647 : undefined),
           exclusiveMinimum: config?.exclusiveMinimum, options }];
       } catch { return []; }
     });

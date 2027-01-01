@@ -344,7 +344,7 @@ function Studio() {
       {showRight && current && <ResizeRail side="right" move={delta => setRight(n => Math.min(440, Math.max(194, n - delta)))} reset={() => setRight(268)}/>}
       {showRight && current && <aside className="inspector"><Inspector detail={current} catalog={byKey} open={open} notes={notes}/></aside>}
     </div>
-    <footer className="statusbar"><span><i/> Local workspace</span><span>Repository read-only</span><span className="status-right">{catalogue && <>{catalogue.entries.length.toLocaleString()} records <b>·</b> Indexed {formatDate(catalogue.indexedAt)}</>}</span></footer>
+    <footer className="statusbar"><span><i/> Local workspace</span><span>Changes apply through Pending changes</span><span className="status-right">{catalogue && <>{catalogue.entries.length.toLocaleString()} records <b>·</b> Indexed {formatDate(catalogue.indexedAt)}</>}</span></footer>
     {notice && <div className="toast" role="status">{notice}<button onClick={() => setNotice('')} aria-label="Dismiss notification"><X size={15}/></button></div>}
   </div>;
 }

@@ -319,6 +319,10 @@ details > summary { cursor: pointer; color: var(--muted); }
 .player-speaker { display: flex; align-items: center; gap: 10px; color: var(--brass); font-family: Georgia, serif; font-size: 17px; }
 .player-speaker img, .player-speaker span { width: 42px; height: 42px; border: 1px solid var(--line); border-radius: 5px; object-fit: cover; display: grid; place-items: center; }
 .reference-record ul { color: var(--muted); margin: 3px 0; padding-left: 17px; }
+@media (min-width: 961px) {
+  .workspace:has(.player-conversation):has(.inspector) .main-pane { grid-column: span 3; }
+  .workspace:has(.player-conversation) .inspector, .workspace:has(.player-conversation) .resize-rail.right { display: none; }
+}
 .lab-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(205px, 270px); gap: 14px; }
 .lab-viewer, .lab-config { border: 1px solid var(--line); border-radius: 6px; background: var(--pane); min-width: 0; }
 .lab-viewer iframe { width: 100%; height: clamp(330px, 59vh, 710px); display: block; border: 0; background: var(--viewport); }
