@@ -49,6 +49,8 @@ Point these at a running host with `TRIAL_RUN=test|bench`.
 
 See the [runtime optimization record](research/Runtime_Optimization.md) for the physical-hardware results, experiment flags and reproducible controls.
 
+The [architecture experiments](research/Runtime_Architecture_Frontier.md) compare a standalone renderer and alternative replication layouts using test workloads built from Caelmor assets.
+
 ### Deployment
 
 `py tools/stage.py` assembles the deployable bundle. The Dockerfile and Caddyfile are in `deploy/`.
