@@ -1,0 +1,7 @@
+{
+  "name": "caelmor-playable-lab",
+  "private": true,
+  "dependencies": {
+    "ws": "8.23.4"
+  }
+}
