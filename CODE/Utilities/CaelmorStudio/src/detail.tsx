@@ -1,0 +1,236 @@
+import { lazy, Suspense, useEffect, useMemo, useState } from 'react';
+import { ArrowDownLeft, ArrowUpRight, Box, ChevronRight, FileCode2, FolderOpen, Image, MessageSquare, Star } from 'lucide-react';
+import Markdown from 'react-markdown';
+import remarkGfm from 'remark-gfm';
+import type { Data, Detail, Entry, Link, Note, Source } from '../shared/types.js';
+import { api, mediaUrl, message, pretty } from './api.js';
+import { Review } from './review.js';
+
+type EntityMap = Map<string, Entry>;
+const ModelViewer = lazy(() => import('./viewer.js').then(module => ({ default: module.ModelViewer })));
+type Open = (key: string) => void;
+const row = (v: unknown) => v && typeof v === 'object' && !Array.isArray(v) ? v as Data : {};
+const values = (v: unknown) => Array.isArray(v) ? v : [];
+const string = (v: unknown) => typeof v === 'string' ? v : '';
+const populated = (v: unknown) => v !== undefined && v !== null && v !== '' && (!Array.isArray(v) || !!v.length);
+const shownField = (key: string, value: unknown) => populated(value) && key !== 'provenance';
+const docSource = (d: Detail) => d.type === 'Document' ? d.sources[0] : undefined;
+
+function Value({ value }: { value: unknown }) {
+  if (Array.isArray(value)) {
+    if (!value.length) return <span className="muted">None</span>;
+    return value.every(item => typeof item !== 'object') ? <div className="inline-values">{value.map((item, i) => <span className="tag" key={i}>{String(item)}</span>)}</div> :
+      <ol className="object-list">{value.map((item, i) => <li key={i}><Value value={item}/></li>)}</ol>;
+  }
+  if (value && typeof value === 'object') return <Fields data={value as Data}/>;
+  if (value === undefined || value === null || value === '') return <span className="muted">—</span>;
+  if (typeof value === 'boolean') return <span>{value ? 'Yes' : 'No'}</span>;
+  return <span className="verbatim">{String(value)}</span>;
+}
+
+function Fields({ data, omit = [] }: { data: Data; omit?: string[] }) {
+  const fields = Object.entries(data).filter(([key, value]) => !omit.includes(key) && shownField(key, value));
+  if (!fields.length) return <span className="muted">No fields recorded.</span>;
+  return <dl className="fields">{fields.map(([key, value]) => <div key={key}><dt>{pretty(key)}</dt><dd><Value value={value}/></dd></div>)}</dl>;
+}
+
+export function ReferenceList({ links, entries, open }: { links: Link[]; entries: EntityMap; open: Open }) {
+  return <div className="reference-list">{links.map(({ key, label }) => {
+    const linked = entries.get(key);
+    return <button key={key + ':' + label} onClick={() => open(key)} title={linked?.name || key}>
+      <span><strong>{linked?.name || key}</strong><small>{label}</small></span><ChevronRight size={13}/>
+    </button>;
+  })}</div>;
+}
+
+function SourceReader({ source, fields }: { source: Source; fields?: Data }) {
+  const [content, setContent] = useState<{ text: string; markdown: boolean }>();
+  const [error, setError] = useState('');
+  const [raw, setRaw] = useState(false);
+  const sourceKey = JSON.stringify(source);
+  const binary = !/\.(md|json|txt|csv|cs|js|py|yaml|yml)$/i.test(source.path);
+  const jsonPointer = source.path.endsWith('.json') && source.pointer?.startsWith('/');
+  useEffect(() => {
+    let live = true;
+    setContent(undefined);
+    setError('');
+    if (!binary) api.source(source).then(data => {
+      if (!live) return;
+      if (jsonPointer) {
+        const original = JSON.parse(data.text);
+        const value = source.pointer!.split('/').slice(1).reduce((parent, key) => parent?.[key.replace(/~1/g, '/').replace(/~0/g, '~')], original);
+        if (value === undefined) throw new Error('The source moved. Rebuild the Studio index and try again.');
+        setContent({ text: JSON.stringify(value, null, 2), markdown: false });
+      } else setContent(data);
+    }).catch(err => { if (live) setError(message(err)); });
+    return () => { live = false; };
+  }, [sourceKey, binary, jsonPointer]);
+  return <section className="source-reader">
+    <div className="section-line"><strong>{source.label}</strong>{content?.markdown && <button onClick={() => setRaw(!raw)}>{raw ? 'Read formatted' : 'View exact source'}</button>}</div>
+    <p className="source-path">{source.path}{source.pointer ? '  ·  ' + source.pointer : ''}{source.from ? '  ·  Lines ' + source.from + '–' + source.to : ''}</p>
+    {binary ? <p className="muted">Use Reveal file or Open folder to inspect this source in Windows.</p> : error ?
+      <p role="status" className="error-inline">{error}</p> : content ?
+        content.markdown && !raw ? <div className="markdown"><Markdown remarkPlugins={[remarkGfm]} components={{
+          a: ({ children, href }) => <span title={href}>{children}</span>,
+          img: ({ alt }) => <span>{alt || 'Image in source document'}</span>
+        }}>{content.text}</Markdown></div> : <pre className="source-code">{content.text}</pre> :
+        <p className="muted">{fields ? 'Reading the repository definition…' : 'Reading source…'}</p>}
+  </section>;
+}
+
+function DialogueBlock({ detail, entries, open }: { detail: Detail; entries: EntityMap; open: Open }) {
+  const f = detail.fields;
+  const target = entries.get(detail.links.find(l => l.label === 'Target')?.key || '');
+  return <article className="dialogue-block">
+    <div className="dialogue-heading">
+      <span className="tag">{detail.type}</span>
+      {target && <button className="text-link" onClick={() => open(target.key)}>{target.name}</button>}
+      <button className="text-link dialogue-id" onClick={() => open(detail.key)}>{detail.id}<ArrowUpRight size={12}/></button>
+    </div>
+    {populated(f.label) && <div className="player-line"><strong>Player option</strong><span className="verbatim">{String(f.label)}</span></div>}
+    {populated(f.text) && <div className="spoken verbatim">{String(f.text)}</div>}
+    <details>
+      <summary>{detail.type === 'Cutscene' ? 'Shots, captions and conditions' : detail.type === 'Tutorial instructions' ? 'Steps, variants and NPC reminders' : 'Conditions, effects and rewards'}</summary>
+      <Fields data={f} omit={['id', 'label', 'text']}/>
+    </details>
+  </article>;
+}
+
+function QuestDialogue({ detail, entries, open }: { detail: Detail; entries: EntityMap; open: Open }) {
+  const [records, setRecords] = useState<Detail[]>([]);
+  const [filter, setFilter] = useState('All content');
+  const [error, setError] = useState('');
+  const [ready, setReady] = useState(false);
+  const keys = useMemo(() => [...new Set(detail.links.filter(link => {
+    const item = entries.get(link.key);
+    return item && ['Dialogue action', 'Action', 'Crafting action', 'Gathering action', 'Tutorial instructions', 'Cutscene', 'Crossings'].includes(item.type);
+  }).map(link => link.key))], [detail, entries]);
+  useEffect(() => {
+    let live = true;
+    Promise.all(keys.map(api.entity)).then(results => {
+      if (!live) return;
+      setRecords(results.filter(result => result.category === 'Conversations' || result.type === 'Crossings' || populated(result.fields.label) || populated(result.fields.text)).sort((a, b) => {
+        const stage = (x: Detail) => typeof x.fields.minStage === 'number' && x.fields.quest ? x.fields.minStage : 100;
+        return stage(a) - stage(b);
+      }));
+    }).catch(err => { if (live) setError(message(err)); }).finally(() => { if (live) setReady(true); });
+    return () => { live = false; };
+  }, [keys]);
+  const targets = new Map<string, string>();
+  for (const r of records) {
+    const l = r.links.find(link => link.label === 'Target');
+    if (l) targets.set(l.key, entries.get(l.key)?.name || l.key);
+  }
+  const visible = records.filter(r => filter === 'All content' || (filter === 'Cutscenes and instructions' ?
+    ['Cutscene', 'Tutorial instructions', 'Crossings'].includes(r.type) : r.links.some(l => l.label === 'Target' && l.key === filter)));
+  return <section className="quest-dialogue">
+    <div className="section-line"><h2>Executable conversation record</h2>
+      <select aria-label="Conversation speaker or target" value={filter} onChange={e => setFilter(e.target.value)}>
+        <option>All content</option><option>Cutscenes and instructions</option>{[...targets].map(([key, name]) => <option key={key} value={key}>{name}</option>)}
+      </select>
+    </div>
+    <p className="section-help">Player options, target responses, reminders and scene captions from the gameplay source. Open conditions to inspect when each entry is available.</p>
+    {error ? <p className="error-inline">{error}</p> : !ready ? <p className="muted">Reading executable conversation data…</p> :
+      visible.length ? visible.map(r => <DialogueBlock detail={r} key={r.key} entries={entries} open={open}/>) : <p className="empty-state">No lines in this view.</p>}
+  </section>;
+}
+
+export function EntityPage({ detail, entries, open, navigateCategory, favorite, setFavorite, notes, save, notify }: {
+  detail: Detail; entries: EntityMap; open: Open; navigateCategory: () => void; favorite: boolean;
+  setFavorite: () => void; notes: Note[]; save: (note: Partial<Note>) => Promise<boolean>; notify: (message: string) => void;
+}) {
+  const [section, setSection] = useState('Overview');
+  const [source, setSource] = useState(detail.sources[0]);
+  const f = detail.fields;
+  const quest = detail.type === 'Quest';
+  const document = docSource(detail);
+  const reviewCount = notes.filter(n => n.entity === detail.key && !n.resolved).length;
+  const authored = detail.links.filter(l => l.label === 'Read authored material');
+  const attachedMedia = detail.models?.length ? detail : detail.links.map(l => entries.get(l.key)).find(e => e && detail.links.some(l => l.key === e.key && l.label === 'Runtime model'));
+  const [linked, setLinked] = useState<Detail>();
+  const linkedKey = attachedMedia?.key !== detail.key ? attachedMedia?.key : undefined;
+  useEffect(() => {
+    let live = true;
+    if (linkedKey) api.entity(linkedKey).then(v => { if (live) setLinked(v); }).catch(err => { if (live) notify(message(err)); });
+    return () => { live = false; };
+  }, [linkedKey]);
+  const models = detail.models?.length ? detail.models : linked?.models;
+  const tabs = ['Overview', ...(quest ? ['Dialogue', 'Authored material'] : []), 'References', 'Source', 'Review'];
+  const objectives = values(f.stages);
+  const presentation = row(f.presentation);
+  const questSignals = values(f.all);
+  const showSource = (value: Source) => { setSource(value); setSection('Source'); };
+  const reveal = (value: Source, folder: boolean) => { void api.reveal(value, folder).catch(err => notify(message(err))); };
+  return <article className="entity-page">
+    <div className="breadcrumbs"><button onClick={navigateCategory}>Catalogue</button><ChevronRight size={13}/><button onClick={navigateCategory}>{detail.category}</button><ChevronRight size={13}/><span>{detail.name}</span></div>
+    <header className="entity-header">
+      <div><div className="type-row"><span className="tag accent">{detail.type}</span><span className="muted">{detail.origin}</span></div>
+      <h1>{detail.name}</h1><code>{detail.type === 'Document' ? detail.sources[0]?.path.split('/').at(-1) : detail.id}</code></div>
+      <button className={favorite ? 'favorite on' : 'favorite'} onClick={setFavorite} aria-label={favorite ? 'Remove favorite' : 'Add favorite'} title={favorite ? 'Remove favorite' : 'Add favorite'}><Star size={18} fill={favorite ? 'currentColor' : 'none'}/></button>
+    </header>
+    <nav className="entity-tabs" aria-label="Entity sections">{tabs.map(tab => <button key={tab} className={section === tab ? 'selected' : ''} onClick={() => setSection(tab)}>{tab}{tab === 'Review' && reviewCount > 0 && <span className="small-count">{reviewCount}</span>}</button>)}</nav>
+    {section === 'Overview' && <>
+      {document ? <SourceReader source={document}/> : <>
+        {detail.summary && !['Dialogue action', 'Action', 'Crafting action', 'Gathering action'].includes(detail.type) && <p className="entity-summary verbatim">{detail.summary}</p>}
+        {!!models?.length && <Suspense fallback={<p className="empty-state">Opening model inspection…</p>}><ModelViewer models={models}/></Suspense>}
+        {detail.image && <details className="image-reference" open={!models?.length}><summary><Image size={15}/> {detail.image.label}</summary><img src={mediaUrl(detail.image.path)} alt={detail.name + ' reference'}/></details>}
+        {detail.status && <section className="data-section"><h2>Production evidence</h2><Fields data={detail.status}/></section>}
+        {quest ? <>
+          <section className="data-section"><div className="section-line"><h2>Objectives</h2><span className="muted">{objectives.length} stages</span></div>
+            <ol className="objectives">{objectives.map((value, i) => {
+              const objective = row(value);
+              return <li key={string(objective.id) || i}>
+                <span className="stage-index">{String(i + 1).padStart(2, '0')}</span>
+                <div><strong>{string(objective.objective)}</strong><details><summary>{string(objective.id)} · Completion conditions</summary><Fields data={objective} omit={['id', 'objective']}/></details></div>
+              </li>;
+            })}</ol>
+          </section>
+          <section className="data-section"><h2>Requirements and rewards</h2><Fields data={{
+            start: presentation.startHint, requiredFlags: questSignals, rewards: presentation.rewards,
+            questPoints: f.questPoints, xpRewards: f.xpRewards, authoredSource: presentation.source
+          }}/></section>
+        </> : ['Dialogue action', 'Action', 'Crafting action', 'Gathering action', 'Cutscene', 'Tutorial instructions', 'Crossings'].includes(detail.type) ?
+          <DialogueBlock detail={detail} entries={entries} open={open}/> :
+          Object.values(f).some(populated) && <section className="data-section">
+            <h2>Details</h2>{populated(f.provenance) && <p className="section-help">{String(f.provenance)}</p>}
+            <Fields data={f} omit={['id', 'name', 'examine']}/>
+          </section>}
+      </>}
+    </>}
+    {section === 'Dialogue' && <QuestDialogue detail={detail} entries={entries} open={open}/>}
+    {section === 'Authored material' && <section className="data-section"><h2>Written quest and dialogue packages</h2>
+      <p className="section-help">Repository narrative documents may contain scenes and variants beyond the executable quest.</p>
+      <ReferenceList links={authored} entries={entries} open={open}/>
+    </section>}
+    {section === 'References' && <section className="data-section refs-full">
+      <div><h2><ArrowUpRight size={16}/> Outgoing · {detail.links.length}</h2><ReferenceList links={detail.links} entries={entries} open={open}/></div>
+      <div><h2><ArrowDownLeft size={16}/> Incoming · {detail.incoming.length}</h2><ReferenceList links={detail.incoming} entries={entries} open={open}/></div>
+    </section>}
+    {section === 'Source' && <section className="data-section">
+      {detail.sources.map(value => <div className="source-action" key={JSON.stringify(value)}>
+        <button className="text-link" onClick={() => showSource(value)}><FileCode2 size={15}/>{value.label}</button>
+        <button onClick={() => reveal(value, false)}>Reveal file</button><button onClick={() => reveal(value, true)}><FolderOpen size={14}/> Open folder</button>
+      </div>)}
+      {source && <SourceReader source={source} fields={f}/>}
+    </section>}
+    {section === 'Review' && <Review entity={detail} notes={notes} save={save} openEntity={open}/>}
+  </article>;
+}
+
+export function Inspector({ detail, catalog, open, notes }: { detail: Detail; catalog: EntityMap; open: Open; notes: Note[] }) {
+  const prioritized = [...detail.links].sort((a, b) => {
+    const rank = (l: Link) => ['Quest location', 'Placed at', 'Runtime model', 'Read authored material', 'Requires tool', 'Grants'].includes(l.label) ? 0 : l.label === 'Involves' ? 1 : 2;
+    return rank(a) - rank(b);
+  });
+  const unique = (links: Link[]) => links.filter((l, i) => links.findIndex(other => other.key === l.key) === i);
+  return <div className="inspector-content">
+    <div className="inspector-title"><span>Inspector</span><span className="muted">Read-only</span></div>
+    <section><h2>Provenance</h2><p>{detail.origin}</p>
+      {detail.sources.slice(0, 3).map(s => <div className="source-preview" key={s.path + s.label}><FileCode2 size={14}/><span title={s.path}>{s.label}</span></div>)}
+    </section>
+    <section><h2><ArrowUpRight size={14}/> Outgoing <small>{detail.links.length}</small></h2>{detail.links.length ? <ReferenceList links={unique(prioritized).slice(0, 10)} entries={catalog} open={open}/> : <p className="muted">No confirmed references.</p>}</section>
+    <section><h2><ArrowDownLeft size={14}/> Incoming <small>{detail.incoming.length}</small></h2>{detail.incoming.length ? <ReferenceList links={unique(detail.incoming).slice(0, 10)} entries={catalog} open={open}/> : <p className="muted">No indexed references.</p>}</section>
+    <section><h2><MessageSquare size={14}/> Personal review</h2><p>{notes.filter(n => n.entity === detail.key && !n.resolved).length} outstanding</p></section>
+    <div className="inspector-footer"><Box size={13}/> Local project sources</div>
+  </div>;
+}

@@ -1,0 +1,227 @@
+import { createServer, type IncomingMessage, type ServerResponse } from 'node:http';
+import { createReadStream, existsSync, mkdirSync, readFileSync, realpathSync, renameSync, statSync, writeFileSync, rmSync } from 'node:fs';
+import { dirname, extname, join, resolve } from 'node:path';
+import { spawn } from 'node:child_process';
+import { randomUUID } from 'node:crypto';
+import { fileURLToPath } from 'node:url';
+import { homedir } from 'node:os';
+import sharp from 'sharp';
+import { buildCatalogue, within } from './catalogue.js';
+import { noteKinds, type Note } from '../shared/types.js';
+
+const studio = fileURLToPath(new URL('../../', import.meta.url));
+const root = realpathSync(process.env.CAELMOR_REPO || resolve(studio, '../../..'));
+const dist = join(studio, 'dist');
+const profile = process.env.CAELMOR_STUDIO_PROFILE || join(process.env.LOCALAPPDATA || homedir(), 'Caelmor', 'Studio');
+const notesPath = join(profile, 'review-notes.json');
+const port = Number(process.env.CAELMOR_STUDIO_PORT || 4276);
+const address = '127.0.0.1:' + port;
+const origin = 'http://' + address;
+let index = buildCatalogue(root);
+const thumbnails = new Map<string, Promise<Buffer>>();
+
+const mime: Record<string, string> = {
+  '.js': 'text/javascript', '.css': 'text/css', '.html': 'text/html; charset=utf-8',
+  '.png': 'image/png', '.webp': 'image/webp', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg',
+  '.glb': 'model/gltf-binary', '.svg': 'image/svg+xml'
+};
+const textExtensions = new Set(['.md', '.json', '.txt', '.csv', '.cs', '.js', '.py', '.yml', '.yaml']);
+
+class RequestError extends Error {
+  constructor(public status: number, message: string) { super(message); }
+}
+function json(res: ServerResponse, value: unknown, status = 200) {
+  res.writeHead(status, { 'Content-Type': 'application/json; charset=utf-8' });
+  res.end(JSON.stringify(value));
+}
+async function body(req: IncomingMessage) {
+  const parts: Buffer[] = [];
+  let size = 0;
+  for await (const chunk of req) {
+    size += chunk.length;
+    if (size > 128_000) throw new RequestError(413, 'Request is too large');
+    parts.push(chunk);
+  }
+  try { return JSON.parse(Buffer.concat(parts).toString('utf8')); }
+  catch { throw new RequestError(400, 'Invalid request document'); }
+}
+function notes(): Note[] {
+  if (!existsSync(notesPath)) return [];
+  const data = JSON.parse(readFileSync(notesPath, 'utf8'));
+  if (data.version !== 1 || !Array.isArray(data.notes)) throw new Error('Unexpected review file; existing data was preserved');
+  return data.notes;
+}
+function storeNotes(next: Note[]) {
+  mkdirSync(profile, { recursive: true });
+  const temporary = join(profile, 'review-notes-' + randomUUID() + '.tmp');
+  try {
+    writeFileSync(temporary, JSON.stringify({ version: 1, notes: next }, null, 2) + '\n', { flag: 'wx', flush: true });
+    renameSync(temporary, notesPath);
+  } finally { rmSync(temporary, { force: true }); }
+}
+function saveNote(data: Record<string, unknown>) {
+  if (!data || typeof data !== 'object') throw new RequestError(400, 'A review note is required');
+  const all = notes();
+  const previous = typeof data.id === 'string' ? all.find(note => note.id === data.id) : undefined;
+  if (data.id && !previous) throw new RequestError(404, 'This note is unavailable');
+  if (previous && data.updated !== previous.updated) throw new RequestError(409, 'This note changed. Reload the review queue and try again.');
+  const entity = index.get(String(data.entity));
+  if (!entity && !previous) throw new RequestError(404, 'This entity is unavailable');
+  const kind = noteKinds.find(value => value === data.kind);
+  if (!kind) throw new RequestError(400, 'Choose a note type');
+  const text = typeof data.text === 'string' ? data.text.trim() : '';
+  const scope = typeof data.scope === 'string' ? data.scope.trim() : '';
+  if ((!text && kind !== 'Bookmark') || text.length > 20_000 || scope.length > 1_000) throw new RequestError(400, 'Supply note text within 20,000 characters and scope within 1,000 characters');
+  if (kind === 'Scoped decision' && !scope) throw new RequestError(400, 'Describe the scope of this decision');
+  const note: Note = {
+    id: previous?.id || randomUUID(), entity: previous?.entity || entity!.key,
+    entityName: entity?.name || previous!.entityName, kind, text, scope, resolved: data.resolved === true,
+    updated: new Date(Math.max(Date.now(), previous ? Date.parse(previous.updated) + 1 : 0)).toISOString(),
+    source: entity?.sources[0] || previous?.source
+  };
+  storeNotes([note, ...all.filter(n => n.id !== note.id)]);
+  return note;
+}
+function localFile(path: string) {
+  if (!index.files.has(path)) throw new RequestError(404, 'This source is unavailable in the current index');
+  try { return within(root, path); }
+  catch { throw new RequestError(404, 'This file is missing or unavailable'); }
+}
+function sendFile(res: ServerResponse, path: string) {
+  const stat = statSync(path);
+  if (!stat.isFile()) throw new RequestError(404, 'This file is unavailable');
+  res.writeHead(200, { 'Content-Type': mime[extname(path).toLowerCase()] || 'application/octet-stream', 'Content-Length': stat.size });
+  const stream = createReadStream(path);
+  stream.on('error', () => res.destroy());
+  res.on('close', () => stream.destroy());
+  stream.pipe(res);
+}
+async function sendThumbnail(res: ServerResponse, path: string) {
+  const target = localFile(path);
+  const stamped = statSync(target);
+  const key = path + ':' + stamped.size + ':' + stamped.mtimeMs;
+  let thumbnail = thumbnails.get(key);
+  if (!thumbnail) {
+    thumbnail = sharp(target, { limitInputPixels: 80_000_000 }).rotate()
+      .resize({ width: 360, height: 240, fit: 'inside', withoutEnlargement: true })
+      .webp({ quality: 82 }).toBuffer();
+    thumbnails.set(key, thumbnail);
+    if (thumbnails.size > 192) thumbnails.delete(thumbnails.keys().next().value!);
+  }
+  let bytes: Buffer;
+  try { bytes = await thumbnail; } catch {
+    thumbnails.delete(key);
+    throw new RequestError(422, 'A thumbnail could not be prepared for this image');
+  }
+  res.writeHead(200, { 'Content-Type': 'image/webp', 'Content-Length': bytes.length });
+  res.end(bytes);
+}
+function openLocal(target: string, folder: boolean) {
+  if (process.platform !== 'win32') throw new RequestError(501, 'Opening Explorer is available on Windows');
+  const child = spawn('explorer.exe', folder ? [dirname(target)] : ['/select,', target], { detached: true, stdio: 'ignore', windowsHide: true });
+  child.on('error', err => console.error('Explorer:', err.message));
+  child.unref();
+}
+
+const server = createServer(async (req, res) => {
+  res.setHeader('X-Content-Type-Options', 'nosniff');
+  res.setHeader('Referrer-Policy', 'no-referrer');
+  res.setHeader('Cross-Origin-Resource-Policy', 'same-origin');
+  res.setHeader('Content-Security-Policy', "default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; connect-src 'self' blob: data:; font-src 'self'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'");
+  res.setHeader('Cache-Control', 'no-store');
+  try {
+    if (req.headers.host !== address) throw new RequestError(403, 'Use the Studio loopback address');
+    const url = new URL(req.url || '/', origin);
+    if (url.origin !== origin) throw new RequestError(403, 'Use the Studio loopback address');
+    const get = req.method === 'GET';
+    const mutate = req.method === 'POST';
+    if (!get && (!mutate || req.headers.origin !== origin || req.headers['content-type'] !== 'application/json')) {
+      throw new RequestError(403, 'Use the Studio interface to make this request');
+    }
+    const path = url.searchParams.get('path') || '';
+    switch (url.pathname) {
+      case '/api/health':
+        if (get) return json(res, { app: 'Caelmor Studio', root });
+        break;
+      case '/api/catalogue':
+        if (get) return json(res, index.catalogue);
+        break;
+      case '/api/reindex':
+        if (mutate) { index = buildCatalogue(root); return json(res, index.catalogue); }
+        break;
+      case '/api/entity':
+        if (get) {
+          const entity = index.get(url.searchParams.get('key') || '');
+          if (!entity) throw new RequestError(404, 'This entity is unavailable');
+          return json(res, entity);
+        }
+        break;
+      case '/api/media':
+        if (get && /\.(png|jpe?g|webp|glb)$/i.test(path)) return sendFile(res, localFile(path));
+        break;
+      case '/api/thumbnail':
+        if (get && /\.(png|jpe?g|webp)$/i.test(path)) return await sendThumbnail(res, path);
+        break;
+      case '/api/source':
+        if (get && textExtensions.has(extname(path).toLowerCase())) {
+          const file = localFile(path);
+          if (statSync(file).size > 5_000_000) throw new RequestError(413, 'Open the source in Explorer to read this large file');
+          let text = readFileSync(file, 'utf8');
+          const from = Number(url.searchParams.get('from'));
+          const to = Number(url.searchParams.get('to'));
+          if (from > 0 && to >= from && Number.isInteger(from) && Number.isInteger(to)) {
+            text = text.split(/(?<=\n)/).slice(from - 1, to).join('');
+          }
+          return json(res, { text, markdown: /\.md$/i.test(path), path });
+        }
+        break;
+      case '/api/reveal':
+        if (mutate) {
+          const data = await body(req);
+          openLocal(localFile(String(data.path)), data.folder === true);
+          return json(res, { ok: true });
+        }
+        break;
+      case '/api/notes':
+        if (get) return json(res, notes());
+        if (mutate) return json(res, saveNote(await body(req)), 200);
+        break;
+      default:
+        if (get && (url.pathname === '/' || /^\/assets\/[a-zA-Z0-9_.-]+$/.test(url.pathname))) {
+          const file = url.pathname === '/' ? join(dist, 'index.html') : join(dist, url.pathname);
+          if (existsSync(file)) return sendFile(res, file);
+        }
+    }
+    throw new RequestError(404, 'This Studio resource is unavailable');
+  } catch (err) {
+    if (res.headersSent) { res.destroy(); return; }
+    if (err instanceof RequestError) return json(res, { error: err.message }, err.status);
+    console.error(err);
+    return json(res, { error: 'Studio could not complete this operation. See the launcher console for details.' }, 500);
+  }
+});
+function openBrowser() {
+  if (process.platform !== 'win32') return;
+  const child = spawn('rundll32.exe', ['url.dll,FileProtocolHandler', origin], { detached: true, stdio: 'ignore', windowsHide: true });
+  child.on('error', err => console.error('Browser:', err.message));
+  child.unref();
+}
+server.on('error', async (err: NodeJS.ErrnoException) => {
+  if (err.code === 'EADDRINUSE' && process.argv.includes('--open')) {
+    try {
+      const response = await fetch(origin + '/api/health', { signal: AbortSignal.timeout(1000) });
+      const status = await response.json();
+      if (status.app === 'Caelmor Studio' && status.root === root) {
+        openBrowser();
+        return;
+      }
+    } catch { /* A different application may occupy the port. */ }
+  }
+  console.error('Studio could not start:', err.message);
+  process.exitCode = 1;
+});
+server.listen(port, '127.0.0.1', () => {
+  console.log('Caelmor Studio at ' + origin);
+  console.log(index.catalogue.entries.length + ' records indexed from ' + root);
+  if (process.argv.includes('--open')) openBrowser();
+});
