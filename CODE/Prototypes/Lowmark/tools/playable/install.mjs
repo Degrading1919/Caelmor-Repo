@@ -30,7 +30,7 @@ if (mode === 'capture') {
  input.set('/installed/catalogue.json', join(artifacts, 'catalogue.json'));
  input.set('/installed/wire.mjs', join(local, 'wire.mjs'));
  let net = await read('/core/net.js');
- net = 'import {decoder as installedDecoder, installKnowledge} from "/installed/wire.mjs";\nconst knownCatalogue = await installKnowledge();\n' + net;
+ net = 'import {decoder as installedDecoder, installKnowledge, applyFields} from "/installed/wire.mjs";\nconst knownCatalogue = await installKnowledge();\n' + net;
  const socket = "const socket = new WebSocket((location.protocol === 'https:' ? 'wss://' : 'ws://') + location.host + '/live');";
  net = replace(net, socket, socket.replace("'/live'", "'/live?known=' + (knownCatalogue?.hash || '')") + '\n const decode = installedDecoder(knownCatalogue);');
  if (args.includes('--fields')) {
@@ -38,8 +38,7 @@ if (mode === 'capture') {
    'const decode = installedDecoder(knownCatalogue); let fields;');
   net = replace(net, 'const f = JSON.parse(e.data);', `const f = decode(e.data);
    if (f.vi || f.vd) {
-    if (!f.vi && !fields) throw Error('Missing session view');
-    fields=f.vi || {...fields,...f.vd};
+    fields=applyFields(fields,f);
     f.v=structuredClone(fields);
     globalThis.fieldFrames=(globalThis.fieldFrames||0)+1;
    }`);

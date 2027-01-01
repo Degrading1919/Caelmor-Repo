@@ -10,7 +10,7 @@ import {PORT, RUN, cookie, sleep} from '../harness.mjs';
 import {distribution} from '../runtime-probe.mjs';
 import {gateway} from './gateway.mjs';
 import {openPack, workPath} from './pack.mjs';
-import {decoder} from './wire.mjs';
+import {decoder, applyFields} from './wire.mjs';
 
 const args = process.argv.slice(2);
 const opt = (k,d) => {const i = args.indexOf(k); return i < 0 ? d : args[i+1]};
@@ -106,10 +106,11 @@ function attach(bot, destination, origin, stats, reference) {
  ws.on('message', buffer => {
   if (bot.ws!==ws) return;
   try {
-   const frame = decode(buffer.toString());
+   const text=buffer.toString();
+   if(text.startsWith('["c",')) stats.catalogues++;
+   const frame = decode(text);
    if (frame.vi || frame.vd) {
-    if (frame.vd && !view) throw Error('Missing authoritative baseline');
-    view=frame.vi || {...view,...frame.vd};
+    view=applyFields(view,frame,stats);
     if (!view.journal || !view.near) throw Error('Invalid reconstructed view');
     if(frame.vi) stats.full++; else stats.partial++;
     frame.v=view;
@@ -140,7 +141,7 @@ async function until(fn, time) {
  return fn();
 }
 
-const fresh = () => ({full:0,partial:0,errors:0,unexpectedCloses:0, closeCodes:{},received:0,messages:0,views:0,joinMs:[],rejoinMs:[],rejoinDistances:[],ackMs:[]});
+const fresh = () => ({catalogues:0,references:0,full:0,partial:0,errors:0,unexpectedCloses:0, closeCodes:{},received:0,messages:0,views:0,joinMs:[],rejoinMs:[],rejoinDistances:[],ackMs:[]});
 const report = [];
 for (const mode of opt('--modes','plain,delta,deflate,delta-deflate').split(',')) {
  const direct=mode==='direct';
@@ -191,7 +192,7 @@ for (const mode of opt('--modes','plain,delta,deflate,delta-deflate').split(',')
   observe();
   const time=(performance.now()-measuredStart)/1000, playerSeconds=connectedMs/1000;
   const ready=bots.filter(b=>b.ready).length;
-  const round={mode, full:stats.full, partial:stats.partial, views:stats.views, options,time,playerSeconds,ready, errors:stats.errors,unexpectedCloses:stats.unexpectedCloses,closeCodes:stats.closeCodes,
+  const round={mode,catalogues:stats.catalogues,references:stats.references, full:stats.full, partial:stats.partial, views:stats.views, options,time,playerSeconds,ready, errors:stats.errors,unexpectedCloses:stats.unexpectedCloses,closeCodes:stats.closeCodes,
    joined:stats.joinMs.length, joinMs:distribution(stats.joinMs), rejoined:stats.rejoinMs.length,
    rejoinMs:distribution(stats.rejoinMs), rejoinDistance:distribution(stats.rejoinDistances),ackMs:distribution(stats.ackMs),
    delivery:{applicationIn:(stats.received-receivedStart)/playerSeconds,tcpDown:(proxy.totals.down-counts.down)/playerSeconds,
@@ -209,6 +210,7 @@ for (const mode of opt('--modes','plain,delta,deflate,delta-deflate').split(',')
  }
 }
 
+if(args.includes('--matrix')) process.exit(0);
 if(args.includes('--direct-only') && report.every(round=>round.mode==='direct')) process.exit(0);
 
 // Deliberately impossible link, then reconnect through a normal path. Queue

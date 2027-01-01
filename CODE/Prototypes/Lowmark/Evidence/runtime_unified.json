@@ -1,0 +1,5915 @@
+{
+  "revision": "5837f0af7111d5c43e9dd11a64478a4ca45b0c14",
+  "relay": [
+    {
+      "kind": "stock",
+      "spread": null,
+      "samples": [
+        {
+          "tick": 50,
+          "clients": 48,
+          "samples": 50,
+          "p50": 29.78949999999986,
+          "p95": 52.38850000000002,
+          "p99": 54.85199999999986,
+          "max": 120.32210000000009,
+          "deadlines": 1,
+          "collision": 12,
+          "loads": 234,
+          "drops": 222,
+          "joins": 48,
+          "worstJoinMs": 50.0553,
+          "saves": 41,
+          "saveFailures": 0,
+          "saveWorstMs": 12.8367,
+          "saveDepth": 0,
+          "kills": 0,
+          "sharedCredits": 0,
+          "deferredPlans": 38,
+          "phaseStep": 30.7914,
+          "phaseStream": 31.6771,
+          "phaseFrames": 48.89769999999999,
+          "paths": 130,
+          "pathMs": 165.73980000000006,
+          "worstPathMs": 10.7284,
+          "worstPath": "leg -22,-26->-35,-20 n=8",
+          "workingSet": 361127936,
+          "cpu": 3.34375,
+          "heap": 269490424,
+          "gen0": 1,
+          "gen2": 0,
+          "inbound": 5940,
+          "outbound": 20754465
+        },
+        {
+          "tick": 100,
+          "clients": 48,
+          "samples": 100,
+          "p50": 14.402099999999336,
+          "p95": 48.76040000000012,
+          "p99": 54.85199999999986,
+          "max": 120.32210000000009,
+          "deadlines": 1,
+          "collision": 12,
+          "loads": 253,
+          "drops": 241,
+          "joins": 56,
+          "worstJoinMs": 50.0553,
+          "saves": 49,
+          "saveFailures": 0,
+          "saveWorstMs": 14.7277,
+          "saveDepth": 0,
+          "kills": 0,
+          "sharedCredits": 0,
+          "deferredPlans": 45,
+          "phaseStep": 30.7914,
+          "phaseStream": 31.6771,
+          "phaseFrames": 48.89769999999999,
+          "paths": 393,
+          "pathMs": 272.38629999999984,
+          "worstPathMs": 10.7284,
+          "worstPath": "leg -22,-26->-35,-20 n=8",
+          "workingSet": 263823360,
+          "cpu": 4.75,
+          "heap": 140681696,
+          "gen0": 3,
+          "gen2": 0,
+          "inbound": 17418,
+          "outbound": 43106515
+        },
+        {
+          "tick": 150,
+          "clients": 48,
+          "samples": 150,
+          "p50": 12.338200000000143,
+          "p95": 40.802400000000034,
+          "p99": 53.22479999999996,
+          "max": 120.32210000000009,
+          "deadlines": 1,
+          "collision": 15,
+          "loads": 284,
+          "drops": 269,
+          "joins": 56,
+          "worstJoinMs": 50.0553,
+          "saves": 49,
+          "saveFailures": 0,
+          "saveWorstMs": 14.7277,
+          "saveDepth": 0,
+          "kills": 0,
+          "sharedCredits": 0,
+          "deferredPlans": 45,
+          "phaseStep": 30.7914,
+          "phaseStream": 31.6771,
+          "phaseFrames": 48.89769999999999,
+          "paths": 663,
+          "pathMs": 349.18649999999985,
+          "worstPathMs": 10.7284,
+          "worstPath": "leg -22,-26->-35,-20 n=8",
+          "workingSet": 304254976,
+          "cpu": 5.59375,
+          "heap": 163893376,
+          "gen0": 6,
+          "gen2": 0,
+          "inbound": 29595,
+          "outbound": 55715357
+        }
+      ],
+      "projection": [],
+      "live": {
+        "mode": "delta-deflate-context",
+        "full": 0,
+        "partial": 0,
+        "views": 3280,
+        "options": {
+          "n": 48,
+          "seconds": 16,
+          "waves": 1,
+          "rtt": 120,
+          "jitter": 25,
+          "down": 22000,
+          "up": 12000
+        },
+        "time": 16.0066768,
+        "playerSeconds": 760.9743732999999,
+        "ready": 48,
+        "errors": 0,
+        "unexpectedCloses": 0,
+        "closeCodes": {
+          "1006": 8
+        },
+        "joined": 48,
+        "joinMs": {
+          "samples": 48,
+          "p50": 402.52,
+          "p95": 528.83,
+          "p99": 596.99,
+          "p999": 596.99,
+          "max": 596.99
+        },
+        "rejoined": 8,
+        "rejoinMs": {
+          "samples": 8,
+          "p50": 369.73,
+          "p95": 461.81,
+          "p99": 461.81,
+          "p999": 461.81,
+          "max": 461.81
+        },
+        "rejoinDistance": {
+          "samples": 8,
+          "p50": 0.3,
+          "p95": 0.31,
+          "p99": 0.31,
+          "p999": 0.31,
+          "max": 0.31
+        },
+        "ackMs": {
+          "samples": 833,
+          "p50": 218.93,
+          "p95": 266.94,
+          "p99": 305.26,
+          "p999": 340.47,
+          "max": 340.47
+        },
+        "delivery": {
+          "applicationIn": 9669.171864607915,
+          "tcpDown": 2620.149994478139,
+          "tcpUp": 27.937865907106758,
+          "original": 67220.27809973822
+        },
+        "startup": {
+          "tcpDown": 178988,
+          "rawGame": 9192250,
+          "encodedGame": 958457
+        },
+        "queue": {
+          "down": 2172855,
+          "up": 42668,
+          "peakQueuedDown": 3908,
+          "peakQueuedUp": 446,
+          "paused": 0,
+          "drains": 0
+        },
+        "stats": {
+          "wire": "delta-deflate-context",
+          "installed": true,
+          "verifiedFrames": 8203,
+          "verifiedViewFrames": 3294,
+          "frames": 8203,
+          "rawGameBytes": 60345159,
+          "encodedGameBytes": 8359740,
+          "authorityAssetRequests": 0,
+          "authorityAssetBytes": 0,
+          "bootstrapRequests": 0,
+          "assetRequests": 0,
+          "installedBytes": 0,
+          "installedRanges": 0,
+          "assetByPath": {},
+          "upstreamBytes": 37843,
+          "catalogueRefs": 56,
+          "viewDeltas": 3198,
+          "connections": 56,
+          "closed": 8,
+          "socketWireBytes": 144633,
+          "overflows": 2,
+          "failures": 0,
+          "active": 48,
+          "peakActive": 48,
+          "sentMessages": 8198,
+          "sentBytes": 8355207,
+          "peakQueueBytes": 18728,
+          "peakQueueDepth": 2,
+          "peakLeaseBytes": 32768,
+          "peakSendWaitMs": 3.9304000000011,
+          "sendErrors": 2
+        },
+        "replayCpuMicros": {
+          "user": 2953000,
+          "system": 984000
+        },
+        "memoryStart": {
+          "rss": 108351488,
+          "heapTotal": 75423744,
+          "heapUsed": 39171616,
+          "external": 4683841,
+          "arrayBuffers": 575794
+        },
+        "memorySamples": [
+          {
+            "seconds": 2.01,
+            "rss": 189853696,
+            "heap": 63620688,
+            "external": 13505745
+          },
+          {
+            "seconds": 4.02,
+            "rss": 189321216,
+            "heap": 55643688,
+            "external": 12619573
+          },
+          {
+            "seconds": 6.02,
+            "rss": 199847936,
+            "heap": 46305960,
+            "external": 14429264
+          },
+          {
+            "seconds": 8.02,
+            "rss": 199790592,
+            "heap": 54788496,
+            "external": 14405433
+          },
+          {
+            "seconds": 10.03,
+            "rss": 202350592,
+            "heap": 47095936,
+            "external": 14756740
+          },
+          {
+            "seconds": 12.03,
+            "rss": 201691136,
+            "heap": 58148968,
+            "external": 15659250
+          },
+          {
+            "seconds": 14.03,
+            "rss": 202498048,
+            "heap": 51957648,
+            "external": 16037431
+          }
+        ],
+        "memoryEnd": {
+          "rss": 203464704,
+          "heapTotal": 114323456,
+          "heapUsed": 51774376,
+          "external": 17240713,
+          "arrayBuffers": 13099307
+        }
+      }
+    },
+    {
+      "kind": "fields",
+      "spread": null,
+      "samples": [
+        {
+          "tick": 50,
+          "clients": 48,
+          "samples": 50,
+          "p50": 23.961099999999533,
+          "p95": 38.70089999999982,
+          "p99": 48.11499999999978,
+          "max": 118.78929999999997,
+          "deadlines": 1,
+          "collision": 15,
+          "loads": 245,
+          "drops": 230,
+          "joins": 48,
+          "worstJoinMs": 52.434,
+          "saves": 41,
+          "saveFailures": 0,
+          "saveWorstMs": 13.6496,
+          "saveDepth": 0,
+          "kills": 0,
+          "sharedCredits": 0,
+          "deferredPlans": 24,
+          "phaseStep": 31.543,
+          "phaseStream": 32.5138,
+          "phaseFrames": 50.26220000000001,
+          "paths": 119,
+          "pathMs": 127.92739999999996,
+          "worstPathMs": 11.0859,
+          "worstPath": "leg -22,-26->-35,-20 n=8",
+          "workingSet": 343015424,
+          "cpu": 3.515625,
+          "heap": 233940304,
+          "gen0": 1,
+          "gen2": 0,
+          "inbound": 5494,
+          "outbound": 4320222
+        },
+        {
+          "tick": 100,
+          "clients": 48,
+          "samples": 100,
+          "p50": 14.405999999999949,
+          "p95": 37.102499999999964,
+          "p99": 48.11499999999978,
+          "max": 118.78929999999997,
+          "deadlines": 1,
+          "collision": 12,
+          "loads": 269,
+          "drops": 257,
+          "joins": 56,
+          "worstJoinMs": 52.434,
+          "saves": 49,
+          "saveFailures": 0,
+          "saveWorstMs": 13.6496,
+          "saveDepth": 0,
+          "kills": 0,
+          "sharedCredits": 0,
+          "deferredPlans": 24,
+          "phaseStep": 31.543,
+          "phaseStream": 32.5138,
+          "phaseFrames": 50.26220000000001,
+          "paths": 381,
+          "pathMs": 221.22079999999988,
+          "worstPathMs": 11.0859,
+          "worstPath": "leg -22,-26->-35,-20 n=8",
+          "workingSet": 381669376,
+          "cpu": 4.75,
+          "heap": 92684272,
+          "gen0": 3,
+          "gen2": 0,
+          "inbound": 16923,
+          "outbound": 11718786
+        },
+        {
+          "tick": 150,
+          "clients": 48,
+          "samples": 150,
+          "p50": 12.063200000000506,
+          "p95": 35.62559999999985,
+          "p99": 40.02850000000035,
+          "max": 118.78929999999997,
+          "deadlines": 1,
+          "collision": 15,
+          "loads": 290,
+          "drops": 275,
+          "joins": 56,
+          "worstJoinMs": 52.434,
+          "saves": 49,
+          "saveFailures": 0,
+          "saveWorstMs": 13.6496,
+          "saveDepth": 0,
+          "kills": 0,
+          "sharedCredits": 0,
+          "deferredPlans": 24,
+          "phaseStep": 31.543,
+          "phaseStream": 32.5138,
+          "phaseFrames": 50.26220000000001,
+          "paths": 651,
+          "pathMs": 298.0894999999999,
+          "worstPathMs": 11.0859,
+          "worstPath": "leg -22,-26->-35,-20 n=8",
+          "workingSet": 379924480,
+          "cpu": 5.328125,
+          "heap": 61651408,
+          "gen0": 6,
+          "gen2": 0,
+          "inbound": 29049,
+          "outbound": 15666130
+        }
+      ],
+      "projection": [
+        [
+          1000,
+          0,
+          233535184
+        ],
+        [
+          2000,
+          0,
+          422910280
+        ],
+        [
+          3000,
+          0,
+          614859624
+        ],
+        [
+          4000,
+          0,
+          810650472
+        ],
+        [
+          5000,
+          0,
+          1001635368
+        ],
+        [
+          6000,
+          0,
+          1190096456
+        ],
+        [
+          7000,
+          0,
+          1378914848
+        ],
+        [
+          8000,
+          0,
+          1569516568
+        ]
+      ],
+      "live": {
+        "mode": "deflate-context",
+        "full": 93,
+        "partial": 3023,
+        "views": 3116,
+        "options": {
+          "n": 48,
+          "seconds": 16,
+          "waves": 1,
+          "rtt": 120,
+          "jitter": 25,
+          "down": 22000,
+          "up": 12000
+        },
+        "time": 15.9993324,
+        "playerSeconds": 759.4032711999998,
+        "ready": 48,
+        "errors": 0,
+        "unexpectedCloses": 0,
+        "closeCodes": {
+          "1006": 8
+        },
+        "joined": 48,
+        "joinMs": {
+          "samples": 48,
+          "p50": 619.5,
+          "p95": 678.78,
+          "p99": 694.44,
+          "p999": 694.44,
+          "max": 694.44
+        },
+        "rejoined": 8,
+        "rejoinMs": {
+          "samples": 8,
+          "p50": 645.36,
+          "p95": 738.96,
+          "p99": 738.96,
+          "p999": 738.96,
+          "max": 738.96
+        },
+        "rejoinDistance": {
+          "samples": 8,
+          "p50": 0.3,
+          "p95": 0.31,
+          "p99": 0.31,
+          "p999": 0.31,
+          "max": 0.31
+        },
+        "ackMs": {
+          "samples": 831,
+          "p50": 218.07,
+          "p95": 265.33,
+          "p99": 281.34,
+          "p999": 316.32,
+          "max": 316.32
+        },
+        "delivery": {
+          "applicationIn": 19922.767749067873,
+          "tcpDown": 2934.1590752947504,
+          "tcpUp": 27.93245802915894,
+          "original": 19961.819463913846
+        },
+        "startup": {
+          "tcpDown": 429387,
+          "rawGame": 3370143,
+          "encodedGame": 3370143
+        },
+        "queue": {
+          "down": 2657597,
+          "up": 42620,
+          "peakQueuedDown": 9118,
+          "peakQueuedUp": 446,
+          "paused": 0,
+          "drains": 0
+        },
+        "stats": {
+          "wire": "deflate-context",
+          "installed": true,
+          "verifiedFrames": 8311,
+          "verifiedViewFrames": 0,
+          "frames": 8311,
+          "rawGameBytes": 18529214,
+          "encodedGameBytes": 18529214,
+          "authorityAssetRequests": 0,
+          "authorityAssetBytes": 0,
+          "bootstrapRequests": 0,
+          "assetRequests": 0,
+          "installedBytes": 0,
+          "installedRanges": 0,
+          "assetByPath": {},
+          "upstreamBytes": 37745,
+          "catalogueRefs": 0,
+          "viewDeltas": 0,
+          "connections": 56,
+          "closed": 8,
+          "socketWireBytes": 207579,
+          "overflows": 0,
+          "failures": 0,
+          "active": 48,
+          "peakActive": 48,
+          "sentMessages": 8308,
+          "sentBytes": 18526673,
+          "peakQueueBytes": 31974,
+          "peakQueueDepth": 2,
+          "peakLeaseBytes": 32768,
+          "peakSendWaitMs": 2.90319999999997,
+          "sendErrors": 0
+        },
+        "replayCpuMicros": {
+          "user": 2203000,
+          "system": 1047000
+        },
+        "memoryStart": {
+          "rss": 108175360,
+          "heapTotal": 75161600,
+          "heapUsed": 39227960,
+          "external": 4683841,
+          "arrayBuffers": 575794
+        },
+        "memorySamples": [
+          {
+            "seconds": 2,
+            "rss": 157184000,
+            "heap": 50537136,
+            "external": 12447773
+          },
+          {
+            "seconds": 4,
+            "rss": 169377792,
+            "heap": 64097376,
+            "external": 15827483
+          },
+          {
+            "seconds": 6,
+            "rss": 191639552,
+            "heap": 66914408,
+            "external": 17835905
+          },
+          {
+            "seconds": 8,
+            "rss": 194363392,
+            "heap": 69862896,
+            "external": 20286991
+          },
+          {
+            "seconds": 10,
+            "rss": 192552960,
+            "heap": 53222624,
+            "external": 14922512
+          },
+          {
+            "seconds": 12,
+            "rss": 193609728,
+            "heap": 58007680,
+            "external": 15803533
+          },
+          {
+            "seconds": 14,
+            "rss": 194011136,
+            "heap": 69332928,
+            "external": 17770849
+          }
+        ],
+        "memoryEnd": {
+          "rss": 192548864,
+          "heapTotal": 113799168,
+          "heapUsed": 47920912,
+          "external": 15024734,
+          "arrayBuffers": 10883328
+        }
+      }
+    },
+    {
+      "kind": "keyed",
+      "spread": null,
+      "samples": [
+        {
+          "tick": 50,
+          "clients": 48,
+          "samples": 50,
+          "p50": 25.00890000000004,
+          "p95": 37.67439999999988,
+          "p99": 43.84930000000031,
+          "max": 128.37160000000006,
+          "deadlines": 1,
+          "collision": 12,
+          "loads": 233,
+          "drops": 221,
+          "joins": 48,
+          "worstJoinMs": 53.2503,
+          "saves": 41,
+          "saveFailures": 0,
+          "saveWorstMs": 13.8589,
+          "saveDepth": 0,
+          "kills": 0,
+          "sharedCredits": 0,
+          "deferredPlans": 23,
+          "phaseStep": 31.5448,
+          "phaseStream": 32.4464,
+          "phaseFrames": 52.817899999999995,
+          "paths": 134,
+          "pathMs": 145.15779999999998,
+          "worstPathMs": 11.0036,
+          "worstPath": "leg -22,-26->-35,-20 n=8",
+          "workingSet": 344854528,
+          "cpu": 3.328125,
+          "heap": 249983424,
+          "gen0": 1,
+          "gen2": 0,
+          "inbound": 5940,
+          "outbound": 6171252
+        },
+        {
+          "tick": 100,
+          "clients": 48,
+          "samples": 100,
+          "p50": 13.142800000000534,
+          "p95": 36.05809999999974,
+          "p99": 43.84930000000031,
+          "max": 128.37160000000006,
+          "deadlines": 1,
+          "collision": 12,
+          "loads": 258,
+          "drops": 246,
+          "joins": 56,
+          "worstJoinMs": 53.2503,
+          "saves": 49,
+          "saveFailures": 0,
+          "saveWorstMs": 13.8589,
+          "saveDepth": 0,
+          "kills": 0,
+          "sharedCredits": 0,
+          "deferredPlans": 23,
+          "phaseStep": 31.5448,
+          "phaseStream": 32.4464,
+          "phaseFrames": 52.817899999999995,
+          "paths": 393,
+          "pathMs": 234.42849999999981,
+          "worstPathMs": 11.0036,
+          "worstPath": "leg -22,-26->-35,-20 n=8",
+          "workingSet": 381767680,
+          "cpu": 4.125,
+          "heap": 116988960,
+          "gen0": 3,
+          "gen2": 0,
+          "inbound": 17414,
+          "outbound": 12727052
+        },
+        {
+          "tick": 150,
+          "clients": 48,
+          "samples": 150,
+          "p50": 12.087900000000445,
+          "p95": 34.433,
+          "p99": 40.74860000000035,
+          "max": 128.37160000000006,
+          "deadlines": 1,
+          "collision": 15,
+          "loads": 279,
+          "drops": 264,
+          "joins": 56,
+          "worstJoinMs": 53.2503,
+          "saves": 49,
+          "saveFailures": 0,
+          "saveWorstMs": 13.8589,
+          "saveDepth": 0,
+          "kills": 0,
+          "sharedCredits": 0,
+          "deferredPlans": 23,
+          "phaseStep": 31.5448,
+          "phaseStream": 32.4464,
+          "phaseFrames": 52.817899999999995,
+          "paths": 663,
+          "pathMs": 309.66640000000007,
+          "worstPathMs": 11.0036,
+          "worstPath": "leg -22,-26->-35,-20 n=8",
+          "workingSet": 379674624,
+          "cpu": 5.0625,
+          "heap": 95263472,
+          "gen0": 6,
+          "gen2": 0,
+          "inbound": 29593,
+          "outbound": 17050628
+        }
+      ],
+      "projection": [
+        [
+          1000,
+          0,
+          242131896
+        ],
+        [
+          2000,
+          0,
+          432426016
+        ],
+        [
+          3000,
+          0,
+          619367544
+        ],
+        [
+          4000,
+          0,
+          819080072
+        ],
+        [
+          5000,
+          0,
+          1009085968
+        ],
+        [
+          6000,
+          0,
+          1201233472
+        ],
+        [
+          7000,
+          0,
+          1390800648
+        ],
+        [
+          8000,
+          0,
+          1580700736
+        ]
+      ],
+      "live": {
+        "mode": "delta-deflate-context",
+        "full": 96,
+        "partial": 3136,
+        "views": 3232,
+        "options": {
+          "n": 48,
+          "seconds": 16,
+          "waves": 1,
+          "rtt": 120,
+          "jitter": 25,
+          "down": 22000,
+          "up": 12000
+        },
+        "time": 16.007755500000002,
+        "playerSeconds": 761.4786850999999,
+        "ready": 48,
+        "errors": 0,
+        "unexpectedCloses": 0,
+        "closeCodes": {
+          "1006": 8
+        },
+        "joined": 48,
+        "joinMs": {
+          "samples": 48,
+          "p50": 386.59,
+          "p95": 513.07,
+          "p99": 585.83,
+          "p999": 585.83,
+          "max": 585.83
+        },
+        "rejoined": 8,
+        "rejoinMs": {
+          "samples": 8,
+          "p50": 389.78,
+          "p95": 466.84,
+          "p99": 466.84,
+          "p999": 466.84,
+          "max": 466.84
+        },
+        "rejoinDistance": {
+          "samples": 8,
+          "p50": 0.3,
+          "p95": 0.31,
+          "p99": 0.31,
+          "p999": 0.31,
+          "max": 0.31
+        },
+        "ackMs": {
+          "samples": 833,
+          "p50": 218.25,
+          "p95": 264.71,
+          "p99": 277.91,
+          "p999": 357.9,
+          "max": 357.9
+        },
+        "delivery": {
+          "applicationIn": 9230.020665748509,
+          "tcpDown": 2586.2326005111713,
+          "tcpUp": 27.91148382204402,
+          "original": 21027.865012265203
+        },
+        "startup": {
+          "tcpDown": 165540,
+          "rawGame": 3074416,
+          "encodedGame": 595321
+        },
+        "queue": {
+          "down": 2134901,
+          "up": 42662,
+          "peakQueuedDown": 3643,
+          "peakQueuedUp": 446,
+          "paused": 0,
+          "drains": 0
+        },
+        "stats": {
+          "wire": "delta-deflate-context",
+          "installed": true,
+          "verifiedFrames": 8193,
+          "verifiedViewFrames": 0,
+          "frames": 8193,
+          "rawGameBytes": 19086687,
+          "encodedGameBytes": 7666345,
+          "authorityAssetRequests": 0,
+          "authorityAssetBytes": 0,
+          "bootstrapRequests": 0,
+          "assetRequests": 0,
+          "installedBytes": 0,
+          "installedRanges": 0,
+          "assetByPath": {},
+          "upstreamBytes": 37841,
+          "catalogueRefs": 56,
+          "viewDeltas": 3148,
+          "connections": 56,
+          "closed": 8,
+          "socketWireBytes": 143477,
+          "overflows": 0,
+          "failures": 0,
+          "active": 48,
+          "peakActive": 48,
+          "sentMessages": 8193,
+          "sentBytes": 7666345,
+          "peakQueueBytes": 11279,
+          "peakQueueDepth": 2,
+          "peakLeaseBytes": 16384,
+          "peakSendWaitMs": 2.3901999999998225,
+          "sendErrors": 0
+        },
+        "replayCpuMicros": {
+          "user": 2578000,
+          "system": 1078000
+        },
+        "memoryStart": {
+          "rss": 108142592,
+          "heapTotal": 74637312,
+          "heapUsed": 39136200,
+          "external": 4683841,
+          "arrayBuffers": 575794
+        },
+        "memorySamples": [
+          {
+            "seconds": 2.01,
+            "rss": 156975104,
+            "heap": 46409432,
+            "external": 11227440
+          },
+          {
+            "seconds": 4.02,
+            "rss": 159277056,
+            "heap": 54493016,
+            "external": 12577602
+          },
+          {
+            "seconds": 6.04,
+            "rss": 187113472,
+            "heap": 69441360,
+            "external": 13815293
+          },
+          {
+            "seconds": 8.05,
+            "rss": 187944960,
+            "heap": 46658344,
+            "external": 11877309
+          },
+          {
+            "seconds": 10.06,
+            "rss": 190107648,
+            "heap": 64672544,
+            "external": 14066186
+          },
+          {
+            "seconds": 12.07,
+            "rss": 190898176,
+            "heap": 66382528,
+            "external": 16041407
+          },
+          {
+            "seconds": 14.07,
+            "rss": 192942080,
+            "heap": 49485616,
+            "external": 16004184
+          }
+        ],
+        "memoryEnd": {
+          "rss": 193318912,
+          "heapTotal": 113274880,
+          "heapUsed": 59537808,
+          "external": 16638764,
+          "arrayBuffers": 12497358
+        }
+      }
+    },
+    {
+      "kind": "early",
+      "spread": null,
+      "samples": [
+        {
+          "tick": 50,
+          "clients": 48,
+          "samples": 50,
+          "p50": 23.79370000000017,
+          "p95": 35.2879,
+          "p99": 38.92450000000008,
+          "max": 119.98569999999995,
+          "deadlines": 1,
+          "collision": 12,
+          "loads": 250,
+          "drops": 238,
+          "joins": 48,
+          "worstJoinMs": 50.8907,
+          "saves": 42,
+          "saveFailures": 0,
+          "saveWorstMs": 12.6037,
+          "saveDepth": 0,
+          "kills": 0,
+          "sharedCredits": 0,
+          "deferredPlans": 47,
+          "phaseStep": 32.2624,
+          "phaseStream": 33.1715,
+          "phaseFrames": 48.804700000000004,
+          "paths": 130,
+          "pathMs": 162.35160000000002,
+          "worstPathMs": 11.8029,
+          "worstPath": "leg -22,-26->-35,-20 n=8",
+          "workingSet": 345264128,
+          "cpu": 3.3125,
+          "heap": 241967960,
+          "gen0": 1,
+          "gen2": 0,
+          "inbound": 5940,
+          "outbound": 4481556
+        },
+        {
+          "tick": 100,
+          "clients": 48,
+          "samples": 100,
+          "p50": 15.065200000000004,
+          "p95": 33.10330000000022,
+          "p99": 38.92450000000008,
+          "max": 119.98569999999995,
+          "deadlines": 1,
+          "collision": 12,
+          "loads": 269,
+          "drops": 257,
+          "joins": 56,
+          "worstJoinMs": 50.8907,
+          "saves": 50,
+          "saveFailures": 0,
+          "saveWorstMs": 14.0648,
+          "saveDepth": 0,
+          "kills": 0,
+          "sharedCredits": 0,
+          "deferredPlans": 54,
+          "phaseStep": 32.2624,
+          "phaseStream": 33.1715,
+          "phaseFrames": 48.804700000000004,
+          "paths": 385,
+          "pathMs": 265.98479999999995,
+          "worstPathMs": 11.8029,
+          "worstPath": "leg -22,-26->-35,-20 n=8",
+          "workingSet": 381759488,
+          "cpu": 4.84375,
+          "heap": 92132680,
+          "gen0": 3,
+          "gen2": 0,
+          "inbound": 17418,
+          "outbound": 11723448
+        },
+        {
+          "tick": 150,
+          "clients": 48,
+          "samples": 150,
+          "p50": 12.339500000000044,
+          "p95": 32.144399999999905,
+          "p99": 38.30799999999999,
+          "max": 119.98569999999995,
+          "deadlines": 1,
+          "collision": 15,
+          "loads": 288,
+          "drops": 273,
+          "joins": 56,
+          "worstJoinMs": 50.8907,
+          "saves": 50,
+          "saveFailures": 0,
+          "saveWorstMs": 14.0648,
+          "saveDepth": 0,
+          "kills": 0,
+          "sharedCredits": 0,
+          "deferredPlans": 54,
+          "phaseStep": 32.2624,
+          "phaseStream": 33.1715,
+          "phaseFrames": 48.804700000000004,
+          "paths": 664,
+          "pathMs": 346.27049999999946,
+          "worstPathMs": 11.8029,
+          "worstPath": "leg -22,-26->-35,-20 n=8",
+          "workingSet": 379621376,
+          "cpu": 6.0625,
+          "heap": 56495888,
+          "gen0": 6,
+          "gen2": 0,
+          "inbound": 29640,
+          "outbound": 15742314
+        }
+      ],
+      "projection": [
+        [
+          1000,
+          951,
+          239176944
+        ],
+        [
+          2000,
+          1951,
+          425729056
+        ],
+        [
+          3000,
+          2951,
+          616307640
+        ],
+        [
+          4000,
+          3943,
+          808780944
+        ],
+        [
+          5000,
+          4943,
+          997103528
+        ],
+        [
+          6000,
+          5943,
+          1180817368
+        ],
+        [
+          7000,
+          6943,
+          1366692384
+        ],
+        [
+          8000,
+          7943,
+          1554309288
+        ]
+      ],
+      "live": {
+        "mode": "delta-deflate-context",
+        "full": 91,
+        "partial": 3010,
+        "views": 3101,
+        "options": {
+          "n": 48,
+          "seconds": 16,
+          "waves": 1,
+          "rtt": 120,
+          "jitter": 25,
+          "down": 22000,
+          "up": 12000
+        },
+        "time": 16.0082235,
+        "playerSeconds": 761.0979223999998,
+        "ready": 48,
+        "errors": 0,
+        "unexpectedCloses": 0,
+        "closeCodes": {
+          "1006": 8
+        },
+        "joined": 48,
+        "joinMs": {
+          "samples": 48,
+          "p50": 375.97,
+          "p95": 459.81,
+          "p99": 506.42,
+          "p999": 506.42,
+          "max": 506.42
+        },
+        "rejoined": 8,
+        "rejoinMs": {
+          "samples": 8,
+          "p50": 352.58,
+          "p95": 444.47,
+          "p99": 444.47,
+          "p999": 444.47,
+          "max": 444.47
+        },
+        "rejoinDistance": {
+          "samples": 8,
+          "p50": 0.3,
+          "p95": 0.31,
+          "p99": 0.31,
+          "p999": 0.31,
+          "max": 0.31
+        },
+        "ackMs": {
+          "samples": 830,
+          "p50": 218.28,
+          "p95": 260.34,
+          "p99": 283.9,
+          "p999": 373.52,
+          "max": 373.52
+        },
+        "delivery": {
+          "applicationIn": 9124.678698505408,
+          "tcpDown": 2542.6780747181297,
+          "tcpUp": 27.8860306609083,
+          "original": 20165.273808136735
+        },
+        "startup": {
+          "tcpDown": 159168,
+          "rawGame": 3124481,
+          "encodedGame": 563370
+        },
+        "queue": {
+          "down": 2094395,
+          "up": 42632,
+          "peakQueuedDown": 3597,
+          "peakQueuedUp": 446,
+          "paused": 0,
+          "drains": 0
+        },
+        "stats": {
+          "wire": "delta-deflate-context",
+          "installed": true,
+          "verifiedFrames": 8220,
+          "verifiedViewFrames": 0,
+          "frames": 8220,
+          "rawGameBytes": 18472229,
+          "encodedGameBytes": 7554115,
+          "authorityAssetRequests": 0,
+          "authorityAssetBytes": 0,
+          "bootstrapRequests": 0,
+          "assetRequests": 0,
+          "installedBytes": 0,
+          "installedRanges": 0,
+          "assetByPath": {},
+          "upstreamBytes": 37663,
+          "catalogueRefs": 56,
+          "viewDeltas": 3020,
+          "connections": 56,
+          "closed": 8,
+          "socketWireBytes": 140235,
+          "overflows": 1,
+          "failures": 0,
+          "active": 48,
+          "peakActive": 48,
+          "sentMessages": 8213,
+          "sentBytes": 7547708,
+          "peakQueueBytes": 10854,
+          "peakQueueDepth": 2,
+          "peakLeaseBytes": 16384,
+          "peakSendWaitMs": 1.7942000000002736,
+          "sendErrors": 1
+        },
+        "replayCpuMicros": {
+          "user": 2688000,
+          "system": 719000
+        },
+        "memoryStart": {
+          "rss": 108904448,
+          "heapTotal": 74899456,
+          "heapUsed": 39191624,
+          "external": 4683841,
+          "arrayBuffers": 575794
+        },
+        "memorySamples": [
+          {
+            "seconds": 2.01,
+            "rss": 158076928,
+            "heap": 47079792,
+            "external": 11104681
+          },
+          {
+            "seconds": 4.02,
+            "rss": 160800768,
+            "heap": 52492696,
+            "external": 12344626
+          },
+          {
+            "seconds": 6.04,
+            "rss": 174698496,
+            "heap": 54201504,
+            "external": 13079026
+          },
+          {
+            "seconds": 8.04,
+            "rss": 187912192,
+            "heap": 52659168,
+            "external": 12179608
+          },
+          {
+            "seconds": 10.04,
+            "rss": 189952000,
+            "heap": 46031264,
+            "external": 13088677
+          },
+          {
+            "seconds": 12.04,
+            "rss": 190279680,
+            "heap": 54645560,
+            "external": 14529317
+          },
+          {
+            "seconds": 14.04,
+            "rss": 192471040,
+            "heap": 44258760,
+            "external": 15004620
+          }
+        ],
+        "memoryEnd": {
+          "rss": 192622592,
+          "heapTotal": 112488448,
+          "heapUsed": 60980288,
+          "external": 16396651,
+          "arrayBuffers": 12261388
+        }
+      }
+    },
+    {
+      "kind": "early",
+      "spread": null,
+      "samples": [
+        {
+          "tick": 50,
+          "clients": 48,
+          "samples": 50,
+          "p50": 23.95139999999992,
+          "p95": 36.39339999999993,
+          "p99": 43.84400000000005,
+          "max": 121.31419999999997,
+          "deadlines": 1,
+          "collision": 12,
+          "loads": 247,
+          "drops": 235,
+          "joins": 48,
+          "worstJoinMs": 52.5674,
+          "saves": 41,
+          "saveFailures": 0,
+          "saveWorstMs": 12.8981,
+          "saveDepth": 0,
+          "kills": 0,
+          "sharedCredits": 0,
+          "deferredPlans": 39,
+          "phaseStep": 31.9909,
+          "phaseStream": 32.895,
+          "phaseFrames": 50.92320000000001,
+          "paths": 130,
+          "pathMs": 147.13939999999988,
+          "worstPathMs": 11.4441,
+          "worstPath": "leg -22,-26->-35,-20 n=8",
+          "workingSet": 357818368,
+          "cpu": 3.296875,
+          "heap": 248431256,
+          "gen0": 1,
+          "gen2": 0,
+          "inbound": 5940,
+          "outbound": 4460862
+        },
+        {
+          "tick": 100,
+          "clients": 48,
+          "samples": 100,
+          "p50": 14.202500000001237,
+          "p95": 35.57769999999982,
+          "p99": 43.84400000000005,
+          "max": 121.31419999999997,
+          "deadlines": 1,
+          "collision": 12,
+          "loads": 266,
+          "drops": 254,
+          "joins": 56,
+          "worstJoinMs": 52.5674,
+          "saves": 49,
+          "saveFailures": 0,
+          "saveWorstMs": 12.8981,
+          "saveDepth": 0,
+          "kills": 0,
+          "sharedCredits": 0,
+          "deferredPlans": 48,
+          "phaseStep": 31.9909,
+          "phaseStream": 32.895,
+          "phaseFrames": 50.92320000000001,
+          "paths": 394,
+          "pathMs": 249.54269999999983,
+          "worstPathMs": 12.3891,
+          "worstPath": "leg -18,-23->-33,-19 n=11",
+          "workingSet": 383098880,
+          "cpu": 4.4375,
+          "heap": 92311888,
+          "gen0": 3,
+          "gen2": 0,
+          "inbound": 17462,
+          "outbound": 11719969
+        },
+        {
+          "tick": 150,
+          "clients": 48,
+          "samples": 150,
+          "p50": 12.149199999999837,
+          "p95": 32.05580000000009,
+          "p99": 37.42169999999987,
+          "max": 121.31419999999997,
+          "deadlines": 1,
+          "collision": 15,
+          "loads": 285,
+          "drops": 270,
+          "joins": 56,
+          "worstJoinMs": 52.5674,
+          "saves": 49,
+          "saveFailures": 0,
+          "saveWorstMs": 12.8981,
+          "saveDepth": 0,
+          "kills": 0,
+          "sharedCredits": 0,
+          "deferredPlans": 48,
+          "phaseStep": 31.9909,
+          "phaseStream": 32.895,
+          "phaseFrames": 50.92320000000001,
+          "paths": 664,
+          "pathMs": 323.98479999999995,
+          "worstPathMs": 12.3891,
+          "worstPath": "leg -18,-23->-33,-19 n=11",
+          "workingSet": 380956672,
+          "cpu": 5.296875,
+          "heap": 58298216,
+          "gen0": 6,
+          "gen2": 0,
+          "inbound": 29640,
+          "outbound": 15713758
+        }
+      ],
+      "projection": [
+        [
+          1000,
+          951,
+          245440320
+        ],
+        [
+          2000,
+          1951,
+          430039936
+        ],
+        [
+          3000,
+          2951,
+          620679048
+        ],
+        [
+          4000,
+          3943,
+          813212112
+        ],
+        [
+          5000,
+          4943,
+          1001476336
+        ],
+        [
+          6000,
+          5943,
+          1186916064
+        ],
+        [
+          7000,
+          6943,
+          1371003496
+        ],
+        [
+          8000,
+          7943,
+          1558702432
+        ]
+      ],
+      "live": {
+        "mode": "delta-deflate-context",
+        "full": 92,
+        "partial": 2994,
+        "views": 3086,
+        "options": {
+          "n": 48,
+          "seconds": 16,
+          "waves": 1,
+          "rtt": 120,
+          "jitter": 25,
+          "down": 22000,
+          "up": 12000
+        },
+        "time": 16.0049884,
+        "playerSeconds": 761.052452,
+        "ready": 48,
+        "errors": 0,
+        "unexpectedCloses": 0,
+        "closeCodes": {
+          "1006": 8
+        },
+        "joined": 48,
+        "joinMs": {
+          "samples": 48,
+          "p50": 378.1,
+          "p95": 437.59,
+          "p99": 500.54,
+          "p999": 500.54,
+          "max": 500.54
+        },
+        "rejoined": 8,
+        "rejoinMs": {
+          "samples": 8,
+          "p50": 356.17,
+          "p95": 447.44,
+          "p99": 447.44,
+          "p999": 447.44,
+          "max": 447.44
+        },
+        "rejoinDistance": {
+          "samples": 8,
+          "p50": 0.3,
+          "p95": 0.31,
+          "p99": 0.31,
+          "p999": 0.31,
+          "max": 0.31
+        },
+        "ackMs": {
+          "samples": 834,
+          "p50": 217.12,
+          "p95": 264.69,
+          "p99": 277.64,
+          "p999": 288.15,
+          "max": 288.15
+        },
+        "delivery": {
+          "applicationIn": 9139.062599065117,
+          "tcpDown": 2552.407517898648,
+          "tcpUp": 27.958651133811735,
+          "original": 20175.672464688414
+        },
+        "startup": {
+          "tcpDown": 158965,
+          "rawGame": 3098050,
+          "encodedGame": 562587
+        },
+        "queue": {
+          "down": 2101481,
+          "up": 42686,
+          "peakQueuedDown": 3595,
+          "peakQueuedUp": 446,
+          "paused": 0,
+          "drains": 0
+        },
+        "stats": {
+          "wire": "delta-deflate-context",
+          "installed": true,
+          "verifiedFrames": 8212,
+          "verifiedViewFrames": 0,
+          "frames": 8212,
+          "rawGameBytes": 18452795,
+          "encodedGameBytes": 7564738,
+          "authorityAssetRequests": 0,
+          "authorityAssetBytes": 0,
+          "bootstrapRequests": 0,
+          "assetRequests": 0,
+          "installedBytes": 0,
+          "installedRanges": 0,
+          "assetByPath": {},
+          "upstreamBytes": 37888,
+          "catalogueRefs": 56,
+          "viewDeltas": 3008,
+          "connections": 56,
+          "closed": 8,
+          "socketWireBytes": 139228,
+          "overflows": 1,
+          "failures": 0,
+          "active": 48,
+          "peakActive": 48,
+          "sentMessages": 8205,
+          "sentBytes": 7557928,
+          "peakQueueBytes": 10854,
+          "peakQueueDepth": 2,
+          "peakLeaseBytes": 16384,
+          "peakSendWaitMs": 1.744100000000003,
+          "sendErrors": 1
+        },
+        "replayCpuMicros": {
+          "user": 2250000,
+          "system": 1093000
+        },
+        "memoryStart": {
+          "rss": 107786240,
+          "heapTotal": 75161600,
+          "heapUsed": 39202656,
+          "external": 4683841,
+          "arrayBuffers": 575794
+        },
+        "memorySamples": [
+          {
+            "seconds": 2.01,
+            "rss": 156680192,
+            "heap": 52249416,
+            "external": 11267092
+          },
+          {
+            "seconds": 4.02,
+            "rss": 158404608,
+            "heap": 43735896,
+            "external": 10230446
+          },
+          {
+            "seconds": 6.03,
+            "rss": 188137472,
+            "heap": 63794576,
+            "external": 13401052
+          },
+          {
+            "seconds": 8.03,
+            "rss": 188473344,
+            "heap": 57513576,
+            "external": 12302451
+          },
+          {
+            "seconds": 10.04,
+            "rss": 190984192,
+            "heap": 53792384,
+            "external": 13371297
+          },
+          {
+            "seconds": 12.04,
+            "rss": 191148032,
+            "heap": 62608760,
+            "external": 15145355
+          },
+          {
+            "seconds": 14.04,
+            "rss": 193372160,
+            "heap": 50864512,
+            "external": 15109300
+          }
+        ],
+        "memoryEnd": {
+          "rss": 193454080,
+          "heapTotal": 113799168,
+          "heapUsed": 68738416,
+          "external": 16772237,
+          "arrayBuffers": 12630831
+        }
+      }
+    },
+    {
+      "kind": "keyed",
+      "spread": null,
+      "samples": [
+        {
+          "tick": 50,
+          "clients": 48,
+          "samples": 50,
+          "p50": 28.192800000000716,
+          "p95": 43.728799999999865,
+          "p99": 46.49070000000029,
+          "max": 119.80809999999997,
+          "deadlines": 1,
+          "collision": 12,
+          "loads": 250,
+          "drops": 238,
+          "joins": 48,
+          "worstJoinMs": 47.4563,
+          "saves": 42,
+          "saveFailures": 0,
+          "saveWorstMs": 14.0131,
+          "saveDepth": 0,
+          "kills": 0,
+          "sharedCredits": 0,
+          "deferredPlans": 55,
+          "phaseStep": 31.0364,
+          "phaseStream": 31.9369,
+          "phaseFrames": 52.446200000000005,
+          "paths": 128,
+          "pathMs": 172.75469999999999,
+          "worstPathMs": 11.0106,
+          "worstPath": "leg -22,-26->-35,-20 n=8",
+          "workingSet": 356843520,
+          "cpu": 3.671875,
+          "heap": 255986848,
+          "gen0": 1,
+          "gen2": 0,
+          "inbound": 5940,
+          "outbound": 4472475
+        },
+        {
+          "tick": 100,
+          "clients": 48,
+          "samples": 100,
+          "p50": 14.845099999999547,
+          "p95": 42.88619999999992,
+          "p99": 46.49070000000029,
+          "max": 119.80809999999997,
+          "deadlines": 1,
+          "collision": 12,
+          "loads": 269,
+          "drops": 257,
+          "joins": 56,
+          "worstJoinMs": 47.4563,
+          "saves": 50,
+          "saveFailures": 0,
+          "saveWorstMs": 14.0131,
+          "saveDepth": 0,
+          "kills": 0,
+          "sharedCredits": 0,
+          "deferredPlans": 57,
+          "phaseStep": 31.0364,
+          "phaseStream": 31.9369,
+          "phaseFrames": 52.446200000000005,
+          "paths": 393,
+          "pathMs": 277.36709999999994,
+          "worstPathMs": 11.0106,
+          "worstPath": "leg -22,-26->-35,-20 n=8",
+          "workingSet": 382648320,
+          "cpu": 4.765625,
+          "heap": 111965232,
+          "gen0": 3,
+          "gen2": 0,
+          "inbound": 17418,
+          "outbound": 11724664
+        },
+        {
+          "tick": 150,
+          "clients": 48,
+          "samples": 150,
+          "p50": 12.251099999999497,
+          "p95": 37.90129999999999,
+          "p99": 43.864100000000235,
+          "max": 119.80809999999997,
+          "deadlines": 1,
+          "collision": 15,
+          "loads": 289,
+          "drops": 274,
+          "joins": 56,
+          "worstJoinMs": 47.4563,
+          "saves": 50,
+          "saveFailures": 0,
+          "saveWorstMs": 14.0131,
+          "saveDepth": 0,
+          "kills": 0,
+          "sharedCredits": 0,
+          "deferredPlans": 57,
+          "phaseStep": 31.0364,
+          "phaseStream": 31.9369,
+          "phaseFrames": 52.446200000000005,
+          "paths": 663,
+          "pathMs": 352.84120000000024,
+          "worstPathMs": 11.0106,
+          "worstPath": "leg -22,-26->-35,-20 n=8",
+          "workingSet": 380542976,
+          "cpu": 5.3125,
+          "heap": 86275656,
+          "gen0": 6,
+          "gen2": 0,
+          "inbound": 29597,
+          "outbound": 15684131
+        }
+      ],
+      "projection": [
+        [
+          1000,
+          0,
+          251062344
+        ],
+        [
+          2000,
+          0,
+          440621064
+        ],
+        [
+          3000,
+          0,
+          634195456
+        ],
+        [
+          4000,
+          0,
+          829646624
+        ],
+        [
+          5000,
+          0,
+          1020909960
+        ],
+        [
+          6000,
+          0,
+          1207523792
+        ],
+        [
+          7000,
+          0,
+          1396290832
+        ],
+        [
+          8000,
+          0,
+          1586883016
+        ]
+      ],
+      "live": {
+        "mode": "delta-deflate-context",
+        "full": 91,
+        "partial": 2993,
+        "views": 3084,
+        "options": {
+          "n": 48,
+          "seconds": 16,
+          "waves": 1,
+          "rtt": 120,
+          "jitter": 25,
+          "down": 22000,
+          "up": 12000
+        },
+        "time": 16.004514200000003,
+        "playerSeconds": 762.2121262,
+        "ready": 48,
+        "errors": 0,
+        "unexpectedCloses": 0,
+        "closeCodes": {
+          "1006": 8
+        },
+        "joined": 48,
+        "joinMs": {
+          "samples": 48,
+          "p50": 371.08,
+          "p95": 436.84,
+          "p99": 488.42,
+          "p999": 488.42,
+          "max": 488.42
+        },
+        "rejoined": 8,
+        "rejoinMs": {
+          "samples": 8,
+          "p50": 338.74,
+          "p95": 448.34,
+          "p99": 448.34,
+          "p999": 448.34,
+          "max": 448.34
+        },
+        "rejoinDistance": {
+          "samples": 8,
+          "p50": 0.3,
+          "p95": 0.31,
+          "p99": 0.31,
+          "p999": 0.31,
+          "max": 0.31
+        },
+        "ackMs": {
+          "samples": 831,
+          "p50": 218.57,
+          "p95": 265.47,
+          "p99": 294,
+          "p999": 356.39,
+          "max": 356.39
+        },
+        "delivery": {
+          "applicationIn": 9097.190613549177,
+          "tcpDown": 2545.0605327826916,
+          "tcpUp": 27.870194227828335,
+          "original": 20054.274229677038
+        },
+        "startup": {
+          "tcpDown": 159322,
+          "rawGame": 3117873,
+          "encodedGame": 563174
+        },
+        "queue": {
+          "down": 2099198,
+          "up": 42651,
+          "peakQueuedDown": 3586,
+          "peakQueuedUp": 446,
+          "paused": 0,
+          "drains": 0
+        },
+        "stats": {
+          "wire": "delta-deflate-context",
+          "installed": true,
+          "verifiedFrames": 8218,
+          "verifiedViewFrames": 0,
+          "frames": 8218,
+          "rawGameBytes": 18403484,
+          "encodedGameBytes": 7542293,
+          "authorityAssetRequests": 0,
+          "authorityAssetBytes": 0,
+          "bootstrapRequests": 0,
+          "assetRequests": 0,
+          "installedBytes": 0,
+          "installedRanges": 0,
+          "assetByPath": {},
+          "upstreamBytes": 37485,
+          "catalogueRefs": 56,
+          "viewDeltas": 3002,
+          "connections": 56,
+          "closed": 8,
+          "socketWireBytes": 141240,
+          "overflows": 2,
+          "failures": 0,
+          "active": 48,
+          "peakActive": 48,
+          "sentMessages": 8210,
+          "sentBytes": 7535238,
+          "peakQueueBytes": 10854,
+          "peakQueueDepth": 2,
+          "peakLeaseBytes": 16384,
+          "peakSendWaitMs": 1.5375000000003638,
+          "sendErrors": 2
+        },
+        "replayCpuMicros": {
+          "user": 2031000,
+          "system": 1359000
+        },
+        "memoryStart": {
+          "rss": 107859968,
+          "heapTotal": 75161600,
+          "heapUsed": 39186272,
+          "external": 4683841,
+          "arrayBuffers": 575794
+        },
+        "memorySamples": [
+          {
+            "seconds": 2.01,
+            "rss": 157200384,
+            "heap": 47424352,
+            "external": 11118055
+          },
+          {
+            "seconds": 4.01,
+            "rss": 158572544,
+            "heap": 51822136,
+            "external": 10710846
+          },
+          {
+            "seconds": 6.02,
+            "rss": 188452864,
+            "heap": 45306576,
+            "external": 12575104
+          },
+          {
+            "seconds": 8.02,
+            "rss": 188080128,
+            "heap": 52124104,
+            "external": 12169092
+          },
+          {
+            "seconds": 10.03,
+            "rss": 191336448,
+            "heap": 48025464,
+            "external": 13308361
+          },
+          {
+            "seconds": 12.04,
+            "rss": 192073728,
+            "heap": 56335040,
+            "external": 14515749
+          },
+          {
+            "seconds": 14.04,
+            "rss": 193298432,
+            "heap": 71431912,
+            "external": 16487424
+          }
+        ],
+        "memoryEnd": {
+          "rss": 193794048,
+          "heapTotal": 113537024,
+          "heapUsed": 61722240,
+          "external": 16397698,
+          "arrayBuffers": 12256292
+        }
+      }
+    },
+    {
+      "kind": "verify",
+      "spread": null,
+      "samples": [
+        {
+          "tick": 50,
+          "clients": 12,
+          "samples": 50,
+          "p50": 11.878299999999854,
+          "p95": 32.62940000000003,
+          "p99": 43.2381,
+          "max": 134.2006,
+          "deadlines": 1,
+          "collision": 12,
+          "loads": 226,
+          "drops": 214,
+          "joins": 12,
+          "worstJoinMs": 55.3615,
+          "saves": 6,
+          "saveFailures": 0,
+          "saveWorstMs": 12.2719,
+          "saveDepth": 0,
+          "kills": 0,
+          "sharedCredits": 0,
+          "deferredPlans": 1,
+          "phaseStep": 39.2268,
+          "phaseStream": 40.1945,
+          "phaseFrames": 58.917500000000004,
+          "paths": 50,
+          "pathMs": 71.94590000000001,
+          "worstPathMs": 10.2255,
+          "worstPath": "leg -22,-26->-35,-20 n=8",
+          "workingSet": 257032192,
+          "cpu": 2.6875,
+          "heap": 110308240,
+          "gen0": 1,
+          "gen2": 0,
+          "inbound": 2234,
+          "outbound": 1223816
+        },
+        {
+          "tick": 100,
+          "clients": 12,
+          "samples": 100,
+          "p50": 7.164200000001074,
+          "p95": 25.40719999999999,
+          "p99": 43.2381,
+          "max": 134.2006,
+          "deadlines": 1,
+          "collision": 12,
+          "loads": 230,
+          "drops": 218,
+          "joins": 14,
+          "worstJoinMs": 55.3615,
+          "saves": 8,
+          "saveFailures": 0,
+          "saveWorstMs": 14.6872,
+          "saveDepth": 0,
+          "kills": 0,
+          "sharedCredits": 0,
+          "deferredPlans": 1,
+          "phaseStep": 39.2268,
+          "phaseStream": 40.1945,
+          "phaseFrames": 58.917500000000004,
+          "paths": 115,
+          "pathMs": 84.66630000000004,
+          "worstPathMs": 10.2255,
+          "worstPath": "leg -22,-26->-35,-20 n=8",
+          "workingSet": 439414784,
+          "cpu": 3.171875,
+          "heap": 355990992,
+          "gen0": 1,
+          "gen2": 0,
+          "inbound": 5124,
+          "outbound": 2724708
+        }
+      ],
+      "projection": [
+        [
+          1000,
+          0,
+          459406944
+        ]
+      ],
+      "live": {
+        "mode": "delta-deflate-context",
+        "full": 24,
+        "partial": 686,
+        "views": 710,
+        "options": {
+          "n": 12,
+          "seconds": 10,
+          "waves": 1,
+          "rtt": 120,
+          "jitter": 25,
+          "down": 22000,
+          "up": 12000
+        },
+        "time": 10.0074667,
+        "playerSeconds": 118.26134760000001,
+        "ready": 12,
+        "errors": 0,
+        "unexpectedCloses": 0,
+        "closeCodes": {
+          "1006": 2
+        },
+        "joined": 12,
+        "joinMs": {
+          "samples": 12,
+          "p50": 379.65,
+          "p95": 515.35,
+          "p99": 515.35,
+          "p999": 515.35,
+          "max": 515.35
+        },
+        "rejoined": 2,
+        "rejoinMs": {
+          "samples": 2,
+          "p50": 308.58,
+          "p95": 324.71,
+          "p99": 324.71,
+          "p999": 324.71,
+          "max": 324.71
+        },
+        "rejoinDistance": {
+          "samples": 2,
+          "p50": 0.3,
+          "p95": 0.3,
+          "p99": 0.3,
+          "p999": 0.3,
+          "max": 0.3
+        },
+        "ackMs": {
+          "samples": 127,
+          "p50": 202.15,
+          "p95": 249.62,
+          "p99": 276.97,
+          "p999": 310.2,
+          "max": 310.2
+        },
+        "delivery": {
+          "applicationIn": 3760.273403141907,
+          "tcpDown": 1000.6735286009881,
+          "tcpUp": 32.14067890428808,
+          "original": 21837.929741297823
+        },
+        "startup": {
+          "tcpDown": 35365,
+          "rawGame": 501056,
+          "encodedGame": 113354
+        },
+        "queue": {
+          "down": 153706,
+          "up": 9153,
+          "peakQueuedDown": 2969,
+          "peakQueuedUp": 446,
+          "paused": 0,
+          "drains": 0
+        },
+        "stats": {
+          "wire": "delta-deflate-context",
+          "installed": true,
+          "verifiedFrames": 1261,
+          "verifiedViewFrames": 0,
+          "frames": 1261,
+          "rawGameBytes": 3083639,
+          "encodedGameBytes": 560801,
+          "authorityAssetRequests": 0,
+          "authorityAssetBytes": 0,
+          "bootstrapRequests": 0,
+          "assetRequests": 0,
+          "installedBytes": 0,
+          "installedRanges": 0,
+          "assetByPath": {},
+          "upstreamBytes": 5796,
+          "catalogueRefs": 14,
+          "viewDeltas": 687,
+          "connections": 14,
+          "closed": 2,
+          "socketWireBytes": 12181,
+          "overflows": 0,
+          "failures": 0,
+          "active": 12,
+          "peakActive": 12,
+          "sentMessages": 1261,
+          "sentBytes": 560801,
+          "peakQueueBytes": 9304,
+          "peakQueueDepth": 2,
+          "peakLeaseBytes": 16384,
+          "peakSendWaitMs": 0.5454999999999472,
+          "sendErrors": 0
+        },
+        "replayCpuMicros": {
+          "user": 500000,
+          "system": 219000
+        },
+        "memoryStart": {
+          "rss": 108314624,
+          "heapTotal": 74637312,
+          "heapUsed": 39163272,
+          "external": 4683841,
+          "arrayBuffers": 575794
+        },
+        "memorySamples": [
+          {
+            "seconds": 2.01,
+            "rss": 126140416,
+            "heap": 48594912,
+            "external": 6089648
+          },
+          {
+            "seconds": 4.02,
+            "rss": 125358080,
+            "heap": 42158216,
+            "external": 6144671
+          },
+          {
+            "seconds": 6.03,
+            "rss": 132341760,
+            "heap": 45404776,
+            "external": 6475556
+          },
+          {
+            "seconds": 8.04,
+            "rss": 131801088,
+            "heap": 46787888,
+            "external": 6667880
+          }
+        ],
+        "memoryEnd": {
+          "rss": 105259008,
+          "heapTotal": 44593152,
+          "heapUsed": 41687760,
+          "external": 6171452,
+          "arrayBuffers": 2030046
+        }
+      }
+    }
+  ],
+  "direct": [
+    {
+      "kind": "early",
+      "spread": null,
+      "samples": [
+        {
+          "tick": 50,
+          "clients": 48,
+          "samples": 50,
+          "p50": 24.26830000000018,
+          "p95": 38.01240000000007,
+          "p99": 40.50109999999995,
+          "max": 122.58190000000002,
+          "deadlines": 1,
+          "collision": 12,
+          "loads": 249,
+          "drops": 237,
+          "joins": 48,
+          "worstJoinMs": 50.5353,
+          "saves": 41,
+          "saveFailures": 0,
+          "saveWorstMs": 13.9048,
+          "saveDepth": 0,
+          "kills": 0,
+          "sharedCredits": 0,
+          "deferredPlans": 37,
+          "phaseStep": 31.9382,
+          "phaseStream": 32.9669,
+          "phaseFrames": 52.349799999999995,
+          "paths": 128,
+          "pathMs": 156.70129999999992,
+          "worstPathMs": 9.8375,
+          "worstPath": "leg -22,-26->-35,-20 n=8",
+          "workingSet": 370409472,
+          "cpu": 3.734375,
+          "heap": 258439632,
+          "gen0": 1,
+          "gen2": 0,
+          "inbound": 5940,
+          "outbound": 3454550
+        },
+        {
+          "tick": 100,
+          "clients": 48,
+          "samples": 100,
+          "p50": 14.449599999999919,
+          "p95": 35.607,
+          "p99": 40.50109999999995,
+          "max": 122.58190000000002,
+          "deadlines": 1,
+          "collision": 12,
+          "loads": 271,
+          "drops": 259,
+          "joins": 56,
+          "worstJoinMs": 50.5353,
+          "saves": 49,
+          "saveFailures": 0,
+          "saveWorstMs": 13.9048,
+          "saveDepth": 0,
+          "kills": 0,
+          "sharedCredits": 0,
+          "deferredPlans": 37,
+          "phaseStep": 31.9382,
+          "phaseStream": 32.9669,
+          "phaseFrames": 52.349799999999995,
+          "paths": 392,
+          "pathMs": 261.18319999999966,
+          "worstPathMs": 9.8375,
+          "worstPath": "leg -22,-26->-35,-20 n=8",
+          "workingSet": 395227136,
+          "cpu": 5.3125,
+          "heap": 115985344,
+          "gen0": 3,
+          "gen2": 0,
+          "inbound": 17370,
+          "outbound": 10505310
+        },
+        {
+          "tick": 150,
+          "clients": 48,
+          "samples": 150,
+          "p50": 12.093200000001161,
+          "p95": 35.022399999999834,
+          "p99": 38.01690000000008,
+          "max": 122.58190000000002,
+          "deadlines": 1,
+          "collision": 15,
+          "loads": 303,
+          "drops": 288,
+          "joins": 56,
+          "worstJoinMs": 50.5353,
+          "saves": 49,
+          "saveFailures": 0,
+          "saveWorstMs": 13.9048,
+          "saveDepth": 0,
+          "kills": 0,
+          "sharedCredits": 0,
+          "deferredPlans": 37,
+          "phaseStep": 31.9382,
+          "phaseStream": 32.9669,
+          "phaseFrames": 52.349799999999995,
+          "paths": 662,
+          "pathMs": 339.9173999999998,
+          "worstPathMs": 9.8375,
+          "worstPath": "leg -22,-26->-35,-20 n=8",
+          "workingSet": 393420800,
+          "cpu": 6.109375,
+          "heap": 82559592,
+          "gen0": 6,
+          "gen2": 0,
+          "inbound": 29548,
+          "outbound": 14468362
+        }
+      ],
+      "projection": [
+        [
+          1000,
+          951,
+          255175608
+        ],
+        [
+          2000,
+          1951,
+          441583168
+        ],
+        [
+          3000,
+          2951,
+          630474736
+        ],
+        [
+          4000,
+          3943,
+          822809400
+        ],
+        [
+          5000,
+          4943,
+          1011012920
+        ],
+        [
+          6000,
+          5943,
+          1196498488
+        ],
+        [
+          7000,
+          6943,
+          1382346976
+        ],
+        [
+          8000,
+          7943,
+          1570065216
+        ]
+      ],
+      "live": {
+        "mode": "direct",
+        "catalogues": 56,
+        "references": 0,
+        "full": 90,
+        "partial": 2985,
+        "views": 3075,
+        "options": {
+          "n": 48,
+          "seconds": 16,
+          "waves": 1,
+          "rtt": 120,
+          "jitter": 25,
+          "down": 22000,
+          "up": 12000
+        },
+        "time": 16.001404,
+        "playerSeconds": 760.8977928,
+        "ready": 48,
+        "errors": 0,
+        "unexpectedCloses": 0,
+        "closeCodes": {
+          "1006": 8
+        },
+        "joined": 48,
+        "joinMs": {
+          "samples": 48,
+          "p50": 372.98,
+          "p95": 433.11,
+          "p99": 479.64,
+          "p999": 479.64,
+          "max": 479.64
+        },
+        "rejoined": 8,
+        "rejoinMs": {
+          "samples": 8,
+          "p50": 435.71,
+          "p95": 542.19,
+          "p99": 542.19,
+          "p999": 542.19,
+          "max": 542.19
+        },
+        "rejoinDistance": {
+          "samples": 8,
+          "p50": 0.29,
+          "p95": 0.3,
+          "p99": 0.3,
+          "p999": 0.3,
+          "max": 0.3
+        },
+        "ackMs": {
+          "samples": 830,
+          "p50": 220.17,
+          "p95": 266.51,
+          "p99": 290.4,
+          "p999": 325.29,
+          "max": 325.29
+        },
+        "delivery": {
+          "applicationIn": 20025.790775299512,
+          "tcpDown": 3210.9371628078666,
+          "tcpUp": 27.672573372196013,
+          "original": null
+        },
+        "startup": {
+          "tcpDown": 183686,
+          "rawGame": null
+        },
+        "queue": {
+          "down": 2626881,
+          "up": 42464,
+          "peakQueuedDown": 3712,
+          "peakQueuedUp": 446,
+          "paused": 0,
+          "drains": 0
+        },
+        "stats": {
+          "failures": 0,
+          "rawGameBytes": 0
+        },
+        "replayCpuMicros": {
+          "user": 921000,
+          "system": 391000
+        },
+        "memoryStart": {
+          "rss": 108298240,
+          "heapTotal": 74997760,
+          "heapUsed": 38722720,
+          "external": 4587639,
+          "arrayBuffers": 479592
+        },
+        "memorySamples": [
+          {
+            "seconds": 2,
+            "rss": 132583424,
+            "heap": 48414960,
+            "external": 7725808
+          },
+          {
+            "seconds": 4.01,
+            "rss": 141156352,
+            "heap": 51816696,
+            "external": 10450840
+          },
+          {
+            "seconds": 6.01,
+            "rss": 140824576,
+            "heap": 46419416,
+            "external": 8574954
+          },
+          {
+            "seconds": 8.01,
+            "rss": 144138240,
+            "heap": 51915472,
+            "external": 12118908
+          },
+          {
+            "seconds": 10.02,
+            "rss": 145125376,
+            "heap": 53627240,
+            "external": 11900933
+          },
+          {
+            "seconds": 12.02,
+            "rss": 144015360,
+            "heap": 52521832,
+            "external": 11422327
+          },
+          {
+            "seconds": 14.02,
+            "rss": 114933760,
+            "heap": 41804648,
+            "external": 8201846
+          }
+        ],
+        "memoryEnd": {
+          "rss": 119414784,
+          "heapTotal": 51769344,
+          "heapUsed": 44125824,
+          "external": 10718343,
+          "arrayBuffers": 6608208
+        }
+      }
+    },
+    {
+      "kind": "keyed",
+      "spread": null,
+      "samples": [
+        {
+          "tick": 50,
+          "clients": 48,
+          "samples": 50,
+          "p50": 27.82080000000019,
+          "p95": 38.41339999999991,
+          "p99": 49.726,
+          "max": 117.969,
+          "deadlines": 1,
+          "collision": 12,
+          "loads": 247,
+          "drops": 235,
+          "joins": 48,
+          "worstJoinMs": 47.4779,
+          "saves": 41,
+          "saveFailures": 0,
+          "saveWorstMs": 13.6496,
+          "saveDepth": 0,
+          "kills": 0,
+          "sharedCredits": 0,
+          "deferredPlans": 60,
+          "phaseStep": 46.5505,
+          "phaseStream": 47.4201,
+          "phaseFrames": 53.018899999999995,
+          "paths": 130,
+          "pathMs": 158.0897,
+          "worstPathMs": 9.9576,
+          "worstPath": "leg -22,-26->-35,-20 n=8",
+          "workingSet": 373542912,
+          "cpu": 3.5,
+          "heap": 262437936,
+          "gen0": 1,
+          "gen2": 0,
+          "inbound": 5940,
+          "outbound": 1623515
+        },
+        {
+          "tick": 100,
+          "clients": 48,
+          "samples": 100,
+          "p50": 15.701500000000124,
+          "p95": 36.962099999999964,
+          "p99": 49.726,
+          "max": 117.969,
+          "deadlines": 1,
+          "collision": 12,
+          "loads": 268,
+          "drops": 256,
+          "joins": 56,
+          "worstJoinMs": 47.4779,
+          "saves": 49,
+          "saveFailures": 0,
+          "saveWorstMs": 13.6496,
+          "saveDepth": 0,
+          "kills": 0,
+          "sharedCredits": 0,
+          "deferredPlans": 67,
+          "phaseStep": 46.5505,
+          "phaseStream": 47.4201,
+          "phaseFrames": 53.018899999999995,
+          "paths": 394,
+          "pathMs": 270.2984999999999,
+          "worstPathMs": 9.9576,
+          "worstPath": "leg -22,-26->-35,-20 n=8",
+          "workingSet": 395567104,
+          "cpu": 5.203125,
+          "heap": 112644904,
+          "gen0": 3,
+          "gen2": 0,
+          "inbound": 17462,
+          "outbound": 4522230
+        },
+        {
+          "tick": 150,
+          "clients": 48,
+          "samples": 150,
+          "p50": 12.313099999999395,
+          "p95": 35.58789999999999,
+          "p99": 39.48959999999988,
+          "max": 117.969,
+          "deadlines": 1,
+          "collision": 15,
+          "loads": 287,
+          "drops": 272,
+          "joins": 56,
+          "worstJoinMs": 47.4779,
+          "saves": 49,
+          "saveFailures": 0,
+          "saveWorstMs": 13.6496,
+          "saveDepth": 0,
+          "kills": 0,
+          "sharedCredits": 0,
+          "deferredPlans": 68,
+          "phaseStep": 46.5505,
+          "phaseStream": 47.4201,
+          "phaseFrames": 53.018899999999995,
+          "paths": 664,
+          "pathMs": 347.26210000000003,
+          "worstPathMs": 9.9576,
+          "worstPath": "leg -22,-26->-35,-20 n=8",
+          "workingSet": 394141696,
+          "cpu": 6.578125,
+          "heap": 85283056,
+          "gen0": 6,
+          "gen2": 0,
+          "inbound": 29640,
+          "outbound": 7026972
+        }
+      ],
+      "projection": [
+        [
+          1000,
+          951,
+          263491400
+        ],
+        [
+          2000,
+          1951,
+          448554720
+        ],
+        [
+          3000,
+          2951,
+          643832016
+        ],
+        [
+          4000,
+          3943,
+          839307520
+        ],
+        [
+          5000,
+          4943,
+          1030806808
+        ],
+        [
+          6000,
+          5943,
+          1216782832
+        ],
+        [
+          7000,
+          6943,
+          1401499808
+        ],
+        [
+          8000,
+          7943,
+          1590720544
+        ]
+      ],
+      "live": {
+        "mode": "direct",
+        "catalogues": 56,
+        "references": 44429,
+        "full": 91,
+        "partial": 3011,
+        "views": 3102,
+        "options": {
+          "n": 48,
+          "seconds": 16,
+          "waves": 1,
+          "rtt": 120,
+          "jitter": 25,
+          "down": 22000,
+          "up": 12000
+        },
+        "time": 16.006507999999997,
+        "playerSeconds": 761.0055847999997,
+        "ready": 48,
+        "errors": 0,
+        "unexpectedCloses": 0,
+        "closeCodes": {
+          "1006": 8
+        },
+        "joined": 48,
+        "joinMs": {
+          "samples": 48,
+          "p50": 387.07,
+          "p95": 436.82,
+          "p99": 457.88,
+          "p999": 457.88,
+          "max": 457.88
+        },
+        "rejoined": 8,
+        "rejoinMs": {
+          "samples": 8,
+          "p50": 357.14,
+          "p95": 449.89,
+          "p99": 449.89,
+          "p999": 449.89,
+          "max": 449.89
+        },
+        "rejoinDistance": {
+          "samples": 8,
+          "p50": 0.3,
+          "p95": 0.31,
+          "p99": 0.31,
+          "p999": 0.31,
+          "max": 0.31
+        },
+        "ackMs": {
+          "samples": 834,
+          "p50": 217.33,
+          "p95": 264.87,
+          "p99": 281.5,
+          "p999": 309.4,
+          "max": 309.4
+        },
+        "delivery": {
+          "applicationIn": 10417.696214520609,
+          "tcpDown": 2813.0332322891,
+          "tcpUp": 27.960372991995957,
+          "original": null
+        },
+        "startup": {
+          "tcpDown": 166339,
+          "rawGame": null
+        },
+        "queue": {
+          "down": 2307073,
+          "up": 42686,
+          "peakQueuedDown": 3668,
+          "peakQueuedUp": 446,
+          "paused": 0,
+          "drains": 0
+        },
+        "stats": {
+          "failures": 0,
+          "rawGameBytes": 0
+        },
+        "replayCpuMicros": {
+          "user": 1000000,
+          "system": 375000
+        },
+        "memoryStart": {
+          "rss": 107900928,
+          "heapTotal": 73949184,
+          "heapUsed": 38766208,
+          "external": 4587639,
+          "arrayBuffers": 479592
+        },
+        "memorySamples": [
+          {
+            "seconds": 2.01,
+            "rss": 131428352,
+            "heap": 47819192,
+            "external": 7228675
+          },
+          {
+            "seconds": 4.02,
+            "rss": 139079680,
+            "heap": 47902968,
+            "external": 8511232
+          },
+          {
+            "seconds": 6.03,
+            "rss": 140234752,
+            "heap": 49870648,
+            "external": 9104009
+          },
+          {
+            "seconds": 8.03,
+            "rss": 140451840,
+            "heap": 50253048,
+            "external": 9796553
+          },
+          {
+            "seconds": 10.03,
+            "rss": 112054272,
+            "heap": 41246552,
+            "external": 7543202
+          },
+          {
+            "seconds": 12.04,
+            "rss": 115183616,
+            "heap": 42159016,
+            "external": 8744138
+          },
+          {
+            "seconds": 14.03,
+            "rss": 116375552,
+            "heap": 42492400,
+            "external": 10059135
+          }
+        ],
+        "memoryEnd": {
+          "rss": 116191232,
+          "heapTotal": 50982912,
+          "heapUsed": 38934680,
+          "external": 7573325,
+          "arrayBuffers": 3463190
+        }
+      }
+    },
+    {
+      "kind": "keyed",
+      "spread": null,
+      "samples": [
+        {
+          "tick": 50,
+          "clients": 48,
+          "samples": 50,
+          "p50": 29.88640000000032,
+          "p95": 42.888600000000224,
+          "p99": 44.40589999999975,
+          "max": 123.51920000000001,
+          "deadlines": 1,
+          "collision": 12,
+          "loads": 251,
+          "drops": 239,
+          "joins": 48,
+          "worstJoinMs": 53.0868,
+          "saves": 41,
+          "saveFailures": 0,
+          "saveWorstMs": 15.3392,
+          "saveDepth": 0,
+          "kills": 0,
+          "sharedCredits": 0,
+          "deferredPlans": 50,
+          "phaseStep": 34.0379,
+          "phaseStream": 35.0698,
+          "phaseFrames": 52.7958,
+          "paths": 132,
+          "pathMs": 187.74059999999994,
+          "worstPathMs": 11.7659,
+          "worstPath": "leg -22,-26->-35,-20 n=8",
+          "workingSet": 373051392,
+          "cpu": 3.53125,
+          "heap": 268751896,
+          "gen0": 1,
+          "gen2": 0,
+          "inbound": 6386,
+          "outbound": 1663640
+        },
+        {
+          "tick": 100,
+          "clients": 48,
+          "samples": 100,
+          "p50": 18.390399999998408,
+          "p95": 41.615099999999984,
+          "p99": 44.40589999999975,
+          "max": 123.51920000000001,
+          "deadlines": 1,
+          "collision": 12,
+          "loads": 271,
+          "drops": 259,
+          "joins": 56,
+          "worstJoinMs": 53.0868,
+          "saves": 49,
+          "saveFailures": 0,
+          "saveWorstMs": 15.5908,
+          "saveDepth": 0,
+          "kills": 0,
+          "sharedCredits": 0,
+          "deferredPlans": 59,
+          "phaseStep": 34.0379,
+          "phaseStream": 35.0698,
+          "phaseFrames": 52.7958,
+          "paths": 403,
+          "pathMs": 308.5375000000002,
+          "worstPathMs": 11.7659,
+          "worstPath": "leg -22,-26->-35,-20 n=8",
+          "workingSet": 395227136,
+          "cpu": 5.71875,
+          "heap": 113881240,
+          "gen0": 3,
+          "gen2": 0,
+          "inbound": 17858,
+          "outbound": 4552187
+        },
+        {
+          "tick": 150,
+          "clients": 48,
+          "samples": 150,
+          "p50": 13.506400000000212,
+          "p95": 38.68209999999999,
+          "p99": 43.902300000000196,
+          "max": 123.51920000000001,
+          "deadlines": 1,
+          "collision": 15,
+          "loads": 298,
+          "drops": 283,
+          "joins": 56,
+          "worstJoinMs": 53.0868,
+          "saves": 49,
+          "saveFailures": 0,
+          "saveWorstMs": 15.5908,
+          "saveDepth": 0,
+          "kills": 0,
+          "sharedCredits": 0,
+          "deferredPlans": 59,
+          "phaseStep": 34.0379,
+          "phaseStream": 35.0698,
+          "phaseFrames": 52.7958,
+          "paths": 672,
+          "pathMs": 385.9381000000007,
+          "worstPathMs": 11.7659,
+          "worstPath": "leg -22,-26->-35,-20 n=8",
+          "workingSet": 393617408,
+          "cpu": 6.578125,
+          "heap": 86346856,
+          "gen0": 6,
+          "gen2": 0,
+          "inbound": 30003,
+          "outbound": 7049480
+        }
+      ],
+      "projection": [
+        [
+          1000,
+          951,
+          268279048
+        ],
+        [
+          2000,
+          1951,
+          453281584
+        ],
+        [
+          3000,
+          2951,
+          648414392
+        ],
+        [
+          4000,
+          3943,
+          843718864
+        ],
+        [
+          5000,
+          4943,
+          1035391704
+        ],
+        [
+          6000,
+          5943,
+          1221435592
+        ],
+        [
+          7000,
+          6943,
+          1406315232
+        ],
+        [
+          8000,
+          7943,
+          1595654408
+        ]
+      ],
+      "live": {
+        "mode": "direct",
+        "catalogues": 56,
+        "references": 44214,
+        "full": 89,
+        "partial": 2998,
+        "views": 3087,
+        "options": {
+          "n": 48,
+          "seconds": 16,
+          "waves": 1,
+          "rtt": 120,
+          "jitter": 25,
+          "down": 22000,
+          "up": 12000
+        },
+        "time": 16.012999299999997,
+        "playerSeconds": 762.5208105999998,
+        "ready": 48,
+        "errors": 0,
+        "unexpectedCloses": 0,
+        "closeCodes": {
+          "1006": 8
+        },
+        "joined": 48,
+        "joinMs": {
+          "samples": 48,
+          "p50": 385.71,
+          "p95": 447.21,
+          "p99": 474.58,
+          "p999": 474.58,
+          "max": 474.58
+        },
+        "rejoined": 8,
+        "rejoinMs": {
+          "samples": 8,
+          "p50": 338.19,
+          "p95": 448.89,
+          "p99": 448.89,
+          "p999": 448.89,
+          "max": 448.89
+        },
+        "rejoinDistance": {
+          "samples": 8,
+          "p50": 0.29,
+          "p95": 0.31,
+          "p99": 0.31,
+          "p999": 0.31,
+          "max": 0.31
+        },
+        "ackMs": {
+          "samples": 841,
+          "p50": 217.99,
+          "p95": 270.68,
+          "p99": 292.69,
+          "p999": 340.02,
+          "max": 340.02
+        },
+        "delivery": {
+          "applicationIn": 10401.00268707342,
+          "tcpDown": 2811.587526789004,
+          "tcpUp": 27.881206262778957,
+          "original": null
+        },
+        "startup": {
+          "tcpDown": 165468,
+          "rawGame": null
+        },
+        "queue": {
+          "down": 2309362,
+          "up": 42668,
+          "peakQueuedDown": 3639,
+          "peakQueuedUp": 446,
+          "paused": 0,
+          "drains": 0
+        },
+        "stats": {
+          "failures": 0,
+          "rawGameBytes": 0
+        },
+        "replayCpuMicros": {
+          "user": 1172000,
+          "system": 500000
+        },
+        "memoryStart": {
+          "rss": 108490752,
+          "heapTotal": 75522048,
+          "heapUsed": 38702240,
+          "external": 4587639,
+          "arrayBuffers": 479592
+        },
+        "memorySamples": [
+          {
+            "seconds": 2,
+            "rss": 132440064,
+            "heap": 47874936,
+            "external": 7227794
+          },
+          {
+            "seconds": 4,
+            "rss": 140627968,
+            "heap": 47944200,
+            "external": 8380255
+          },
+          {
+            "seconds": 6.01,
+            "rss": 141901824,
+            "heap": 49701648,
+            "external": 9113244
+          },
+          {
+            "seconds": 8.02,
+            "rss": 142503936,
+            "heap": 50346800,
+            "external": 9801144
+          },
+          {
+            "seconds": 10.02,
+            "rss": 114118656,
+            "heap": 41229728,
+            "external": 7420838
+          },
+          {
+            "seconds": 12.02,
+            "rss": 115077120,
+            "heap": 41370432,
+            "external": 8656758
+          },
+          {
+            "seconds": 14.02,
+            "rss": 116572160,
+            "heap": 41557168,
+            "external": 9964870
+          }
+        ],
+        "memoryEnd": {
+          "rss": 115015680,
+          "heapTotal": 50720768,
+          "heapUsed": 38234632,
+          "external": 7461276,
+          "arrayBuffers": 3351141
+        }
+      }
+    },
+    {
+      "kind": "early",
+      "spread": null,
+      "samples": [
+        {
+          "tick": 50,
+          "clients": 48,
+          "samples": 50,
+          "p50": 23.18010000000004,
+          "p95": 35.61000000000013,
+          "p99": 39.642199999999775,
+          "max": 118.37300000000005,
+          "deadlines": 1,
+          "collision": 12,
+          "loads": 249,
+          "drops": 237,
+          "joins": 48,
+          "worstJoinMs": 51.1875,
+          "saves": 41,
+          "saveFailures": 0,
+          "saveWorstMs": 15.8314,
+          "saveDepth": 0,
+          "kills": 0,
+          "sharedCredits": 0,
+          "deferredPlans": 43,
+          "phaseStep": 31.1855,
+          "phaseStream": 32.0071,
+          "phaseFrames": 49.1191,
+          "paths": 130,
+          "pathMs": 149.84729999999996,
+          "worstPathMs": 12.1101,
+          "worstPath": "leg -22,-26->-35,-20 n=8",
+          "workingSet": 389599232,
+          "cpu": 3.703125,
+          "heap": 271166920,
+          "gen0": 1,
+          "gen2": 0,
+          "inbound": 5940,
+          "outbound": 3478175
+        },
+        {
+          "tick": 100,
+          "clients": 48,
+          "samples": 100,
+          "p50": 13.315999999999804,
+          "p95": 34.597,
+          "p99": 39.642199999999775,
+          "max": 118.37300000000005,
+          "deadlines": 1,
+          "collision": 12,
+          "loads": 270,
+          "drops": 258,
+          "joins": 56,
+          "worstJoinMs": 51.1875,
+          "saves": 49,
+          "saveFailures": 0,
+          "saveWorstMs": 15.8314,
+          "saveDepth": 0,
+          "kills": 0,
+          "sharedCredits": 0,
+          "deferredPlans": 50,
+          "phaseStep": 31.1855,
+          "phaseStream": 32.0071,
+          "phaseFrames": 49.1191,
+          "paths": 393,
+          "pathMs": 256.8654999999998,
+          "worstPathMs": 12.1101,
+          "worstPath": "leg -22,-26->-35,-20 n=8",
+          "workingSet": 394809344,
+          "cpu": 5.140625,
+          "heap": 122812992,
+          "gen0": 3,
+          "gen2": 0,
+          "inbound": 17418,
+          "outbound": 10641807
+        },
+        {
+          "tick": 150,
+          "clients": 48,
+          "samples": 150,
+          "p50": 12.222100000000864,
+          "p95": 31.045200000000023,
+          "p99": 37.92689999999993,
+          "max": 118.37300000000005,
+          "deadlines": 1,
+          "collision": 15,
+          "loads": 289,
+          "drops": 274,
+          "joins": 56,
+          "worstJoinMs": 51.1875,
+          "saves": 49,
+          "saveFailures": 0,
+          "saveWorstMs": 15.8314,
+          "saveDepth": 0,
+          "kills": 0,
+          "sharedCredits": 0,
+          "deferredPlans": 50,
+          "phaseStep": 31.1855,
+          "phaseStream": 32.0071,
+          "phaseFrames": 49.1191,
+          "paths": 663,
+          "pathMs": 334.15949999999987,
+          "worstPathMs": 12.1101,
+          "worstPath": "leg -22,-26->-35,-20 n=8",
+          "workingSet": 393076736,
+          "cpu": 6.171875,
+          "heap": 84302592,
+          "gen0": 6,
+          "gen2": 0,
+          "inbound": 29597,
+          "outbound": 14650661
+        }
+      ],
+      "projection": [
+        [
+          1000,
+          951,
+          266986808
+        ],
+        [
+          2000,
+          1951,
+          453615184
+        ],
+        [
+          3000,
+          2951,
+          644372456
+        ],
+        [
+          4000,
+          3943,
+          836928840
+        ],
+        [
+          5000,
+          4943,
+          1025226736
+        ],
+        [
+          6000,
+          5943,
+          1210613064
+        ],
+        [
+          7000,
+          6943,
+          1394636496
+        ],
+        [
+          8000,
+          7943,
+          1582277152
+        ]
+      ],
+      "live": {
+        "mode": "direct",
+        "catalogues": 56,
+        "references": 0,
+        "full": 92,
+        "partial": 3027,
+        "views": 3119,
+        "options": {
+          "n": 48,
+          "seconds": 16,
+          "waves": 1,
+          "rtt": 120,
+          "jitter": 25,
+          "down": 22000,
+          "up": 12000
+        },
+        "time": 16.0067255,
+        "playerSeconds": 762.3196169999997,
+        "ready": 48,
+        "errors": 0,
+        "unexpectedCloses": 0,
+        "closeCodes": {
+          "1006": 8
+        },
+        "joined": 48,
+        "joinMs": {
+          "samples": 48,
+          "p50": 373.16,
+          "p95": 432.76,
+          "p99": 474.89,
+          "p999": 474.89,
+          "max": 474.89
+        },
+        "rejoined": 8,
+        "rejoinMs": {
+          "samples": 8,
+          "p50": 340.56,
+          "p95": 463.13,
+          "p99": 463.13,
+          "p999": 463.13,
+          "max": 463.13
+        },
+        "rejoinDistance": {
+          "samples": 8,
+          "p50": 0.3,
+          "p95": 0.59,
+          "p99": 0.59,
+          "p999": 0.59,
+          "max": 0.59
+        },
+        "ackMs": {
+          "samples": 835,
+          "p50": 218.83,
+          "p95": 266.38,
+          "p99": 293.64,
+          "p999": 326.44,
+          "max": 326.44
+        },
+        "delivery": {
+          "applicationIn": 20108.973530455543,
+          "tcpDown": 3212.925320797564,
+          "tcpUp": 27.88856475144337,
+          "original": null
+        },
+        "startup": {
+          "tcpDown": 185260,
+          "rawGame": null
+        },
+        "queue": {
+          "down": 2634536,
+          "up": 42668,
+          "peakQueuedDown": 3673,
+          "peakQueuedUp": 446,
+          "paused": 0,
+          "drains": 0
+        },
+        "stats": {
+          "failures": 0,
+          "rawGameBytes": 0
+        },
+        "replayCpuMicros": {
+          "user": 1172000,
+          "system": 546000
+        },
+        "memoryStart": {
+          "rss": 108277760,
+          "heapTotal": 75259904,
+          "heapUsed": 38676184,
+          "external": 4587639,
+          "arrayBuffers": 479592
+        },
+        "memorySamples": [
+          {
+            "seconds": 2,
+            "rss": 132341760,
+            "heap": 48468728,
+            "external": 7662672
+          },
+          {
+            "seconds": 4,
+            "rss": 140455936,
+            "heap": 51845024,
+            "external": 10318416
+          },
+          {
+            "seconds": 6.01,
+            "rss": 140042240,
+            "heap": 45997672,
+            "external": 8422974
+          },
+          {
+            "seconds": 8.02,
+            "rss": 143437824,
+            "heap": 51296632,
+            "external": 12171149
+          },
+          {
+            "seconds": 10.02,
+            "rss": 144379904,
+            "heap": 53559848,
+            "external": 11913555
+          },
+          {
+            "seconds": 12.02,
+            "rss": 143282176,
+            "heap": 52595016,
+            "external": 11442249
+          },
+          {
+            "seconds": 14.03,
+            "rss": 114814976,
+            "heap": 41529136,
+            "external": 8059927
+          }
+        ],
+        "memoryEnd": {
+          "rss": 118558720,
+          "heapTotal": 50982912,
+          "heapUsed": 42267096,
+          "external": 10294591,
+          "arrayBuffers": 6184456
+        }
+      }
+    },
+    {
+      "kind": "verify",
+      "spread": null,
+      "samples": [
+        {
+          "tick": 50,
+          "clients": 12,
+          "samples": 50,
+          "p50": 12.549200000000383,
+          "p95": 31.57190000000014,
+          "p99": 40.06410000000005,
+          "max": 132.03269999999998,
+          "deadlines": 1,
+          "collision": 12,
+          "loads": 226,
+          "drops": 214,
+          "joins": 12,
+          "worstJoinMs": 55.8739,
+          "saves": 6,
+          "saveFailures": 0,
+          "saveWorstMs": 13.2545,
+          "saveDepth": 0,
+          "kills": 0,
+          "sharedCredits": 0,
+          "deferredPlans": 1,
+          "phaseStep": 30.9282,
+          "phaseStream": 31.765,
+          "phaseFrames": 56.903600000000004,
+          "paths": 50,
+          "pathMs": 78.89430000000002,
+          "worstPathMs": 11.1941,
+          "worstPath": "leg -22,-26->-35,-20 n=8",
+          "workingSet": 269979648,
+          "cpu": 2.765625,
+          "heap": 126192016,
+          "gen0": 1,
+          "gen2": 0,
+          "inbound": 2234,
+          "outbound": 298181
+        },
+        {
+          "tick": 100,
+          "clients": 12,
+          "samples": 100,
+          "p50": 8.42069999999967,
+          "p95": 26.197599999999966,
+          "p99": 40.06410000000005,
+          "max": 132.03269999999998,
+          "deadlines": 1,
+          "collision": 12,
+          "loads": 230,
+          "drops": 218,
+          "joins": 14,
+          "worstJoinMs": 55.8739,
+          "saves": 8,
+          "saveFailures": 0,
+          "saveWorstMs": 13.6503,
+          "saveDepth": 0,
+          "kills": 0,
+          "sharedCredits": 0,
+          "deferredPlans": 1,
+          "phaseStep": 30.9282,
+          "phaseStream": 31.765,
+          "phaseFrames": 56.903600000000004,
+          "paths": 115,
+          "pathMs": 96.43590000000006,
+          "worstPathMs": 11.1941,
+          "worstPath": "leg -22,-26->-35,-20 n=8",
+          "workingSet": 452218880,
+          "cpu": 3.40625,
+          "heap": 365514896,
+          "gen0": 1,
+          "gen2": 0,
+          "inbound": 5124,
+          "outbound": 686485
+        }
+      ],
+      "projection": [
+        [
+          1000,
+          0,
+          470169416
+        ]
+      ],
+      "live": {
+        "mode": "direct",
+        "catalogues": 14,
+        "references": 10329,
+        "full": 24,
+        "partial": 683,
+        "views": 707,
+        "options": {
+          "n": 12,
+          "seconds": 10,
+          "waves": 1,
+          "rtt": 120,
+          "jitter": 25,
+          "down": 22000,
+          "up": 12000
+        },
+        "time": 10.0092833,
+        "playerSeconds": 118.66405639999999,
+        "ready": 12,
+        "errors": 0,
+        "unexpectedCloses": 0,
+        "closeCodes": {
+          "1006": 2
+        },
+        "joined": 12,
+        "joinMs": {
+          "samples": 12,
+          "p50": 362.84,
+          "p95": 489.94,
+          "p99": 489.94,
+          "p999": 489.94,
+          "max": 489.94
+        },
+        "rejoined": 2,
+        "rejoinMs": {
+          "samples": 2,
+          "p50": 384.94,
+          "p95": 390,
+          "p99": 390,
+          "p999": 390,
+          "max": 390
+        },
+        "rejoinDistance": {
+          "samples": 2,
+          "p50": 0.3,
+          "p95": 0.3,
+          "p99": 0.3,
+          "p999": 0.3,
+          "max": 0.3
+        },
+        "ackMs": {
+          "samples": 127,
+          "p50": 204.71,
+          "p95": 250.6,
+          "p99": 262.18,
+          "p999": 262.71,
+          "max": 262.71
+        },
+        "delivery": {
+          "applicationIn": 5552.692365234196,
+          "tcpDown": 1114.768903180694,
+          "tcpUp": 32.031603463709004,
+          "original": null
+        },
+        "startup": {
+          "tcpDown": 36790,
+          "rawGame": null
+        },
+        "queue": {
+          "down": 169073,
+          "up": 9153,
+          "peakQueuedDown": 2931,
+          "peakQueuedUp": 446,
+          "paused": 0,
+          "drains": 0
+        },
+        "stats": {
+          "failures": 0,
+          "rawGameBytes": 0
+        },
+        "replayCpuMicros": {
+          "user": 234000,
+          "system": 63000
+        },
+        "memoryStart": {
+          "rss": 108040192,
+          "heapTotal": 74735616,
+          "heapUsed": 38692440,
+          "external": 4587639,
+          "arrayBuffers": 479592
+        },
+        "memorySamples": [
+          {
+            "seconds": 2.01,
+            "rss": 113758208,
+            "heap": 44792880,
+            "external": 5569368
+          },
+          {
+            "seconds": 4.02,
+            "rss": 114139136,
+            "heap": 47266664,
+            "external": 5613499
+          },
+          {
+            "seconds": 6.03,
+            "rss": 117424128,
+            "heap": 50316568,
+            "external": 6001781
+          },
+          {
+            "seconds": 8.04,
+            "rss": 97361920,
+            "heap": 39649632,
+            "external": 5186381
+          }
+        ],
+        "memoryEnd": {
+          "rss": 98308096,
+          "heapTotal": 42594304,
+          "heapUsed": 40508272,
+          "external": 5473101,
+          "arrayBuffers": 1362966
+        }
+      }
+    }
+  ],
+  "coop": {
+    "players": 2,
+    "fightTicks": 119,
+    "kills": 5,
+    "sharedCredits": 10,
+    "soloEquivalentKills": 10,
+    "stages": [
+      2,
+      2
+    ],
+    "health": [
+      40,
+      44
+    ],
+    "persistedAfterReconnect": true,
+    "metrics": {
+      "tick": 15901,
+      "clients": 2,
+      "samples": 0,
+      "p50": 0,
+      "p95": 0,
+      "p99": 0,
+      "max": 0,
+      "deadlines": 0,
+      "collision": 9,
+      "loads": 8192,
+      "drops": 8183,
+      "joins": 4,
+      "worstJoinMs": 46.416,
+      "saves": 2,
+      "saveFailures": 0,
+      "saveWorstMs": 13.6549,
+      "saveDepth": 0,
+      "kills": 15,
+      "sharedCredits": 20,
+      "deferredPlans": 1,
+      "phaseStep": 37.2229,
+      "phaseStream": 38.344,
+      "phaseFrames": 52.7542,
+      "paths": 114,
+      "pathMs": 57.06870000000004,
+      "worstPathMs": 15.2181,
+      "worstPath": "graph 44,-1->-33,-19 n=0",
+      "workingSet": 298192896,
+      "cpu": 12.796875,
+      "heap": 150224288,
+      "gen0": 58,
+      "gen2": 0,
+      "inbound": 0,
+      "outbound": 4218306
+    }
+  },
+  "field": [
+    {
+      "count": 1000,
+      "compileMs": 0.704400000000021,
+      "templateBytes": 76,
+      "jsonBytes": 47630,
+      "raw": 12000,
+      "index": 505,
+      "jsonGzip": 7646,
+      "packedGzip": 6045,
+      "modes": [
+        {
+          "mode": "flat",
+          "stats": {
+            "loads": 1,
+            "hits": 14,
+            "evictions": 0,
+            "bytes": 12000,
+            "peak": 1,
+            "peakBuffer": 64000,
+            "events": 18
+          },
+          "calls": 3,
+          "triangles": 20000,
+          "gpu": "ANGLE (AMD, AMD Radeon 780M Graphics (0x00001900) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+          "matching": 15,
+          "draws": {
+            "samples": 60,
+            "p50": 0.8,
+            "p95": 1.2,
+            "p99": 1.5,
+            "p999": 1.5,
+            "max": 1.5
+          },
+          "cold": 48.30000001192093,
+          "travel": {
+            "samples": 14,
+            "p50": 1,
+            "p95": 1.3,
+            "p99": 1.3,
+            "p999": 1.3,
+            "max": 1.3
+          },
+          "selection": {
+            "samples": 9,
+            "p50": 0.2,
+            "p95": 1.9,
+            "p99": 1.9,
+            "p999": 1.9,
+            "max": 1.9
+          }
+        },
+        {
+          "mode": "cells",
+          "stats": {
+            "loads": 4,
+            "hits": 56,
+            "evictions": 0,
+            "bytes": 12000,
+            "peak": 4,
+            "peakBuffer": 64000,
+            "events": 18
+          },
+          "calls": 6,
+          "triangles": 10240,
+          "gpu": "ANGLE (AMD, AMD Radeon 780M Graphics (0x00001900) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+          "matching": 15,
+          "draws": {
+            "samples": 60,
+            "p50": 0.8,
+            "p95": 1.2,
+            "p99": 1.6,
+            "p999": 1.6,
+            "max": 1.6
+          },
+          "cold": 33.59999996423721,
+          "travel": {
+            "samples": 14,
+            "p50": 1.2,
+            "p95": 1.8,
+            "p99": 1.8,
+            "p999": 1.8,
+            "max": 1.8
+          },
+          "selection": {
+            "samples": 9,
+            "p50": 0.1,
+            "p95": 1.4,
+            "p99": 1.4,
+            "p999": 1.4,
+            "max": 1.4
+          }
+        },
+        {
+          "mode": "batch",
+          "stats": {
+            "loads": 4,
+            "hits": 56,
+            "evictions": 0,
+            "bytes": 12000,
+            "peak": 4,
+            "peakBuffer": 64000,
+            "events": 18
+          },
+          "calls": 6,
+          "triangles": 10240,
+          "gpu": "ANGLE (AMD, AMD Radeon 780M Graphics (0x00001900) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+          "matching": 15,
+          "draws": {
+            "samples": 60,
+            "p50": 0.9,
+            "p95": 1.3,
+            "p99": 1.5,
+            "p999": 1.5,
+            "max": 1.5
+          },
+          "cold": 30.5,
+          "travel": {
+            "samples": 14,
+            "p50": 1.2,
+            "p95": 1.7,
+            "p99": 1.7,
+            "p999": 1.7,
+            "max": 1.7
+          },
+          "selection": {
+            "samples": 9,
+            "p50": 0.2,
+            "p95": 1.5,
+            "p99": 1.5,
+            "p999": 1.5,
+            "max": 1.5
+          }
+        },
+        {
+          "mode": "merged",
+          "stats": {
+            "loads": 4,
+            "hits": 56,
+            "evictions": 0,
+            "bytes": 12000,
+            "peak": 4,
+            "peakBuffer": 2160000,
+            "events": 18
+          },
+          "calls": 3,
+          "triangles": 5120,
+          "gpu": "ANGLE (AMD, AMD Radeon 780M Graphics (0x00001900) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+          "matching": 15,
+          "draws": {
+            "samples": 60,
+            "p50": 0.9,
+            "p95": 1.2,
+            "p99": 1.5,
+            "p999": 1.5,
+            "max": 1.5
+          },
+          "cold": 54.10000002384186,
+          "travel": {
+            "samples": 14,
+            "p50": 1.1,
+            "p95": 5.6,
+            "p99": 5.6,
+            "p999": 5.6,
+            "max": 5.6
+          },
+          "selection": {
+            "samples": 9,
+            "p50": 0.3,
+            "p95": 1.9,
+            "p99": 1.9,
+            "p999": 1.9,
+            "max": 1.9
+          }
+        }
+      ]
+    },
+    {
+      "count": 10000,
+      "compileMs": 3.342999999999847,
+      "templateBytes": 77,
+      "jsonBytes": 495998,
+      "raw": 120000,
+      "index": 3115,
+      "jsonGzip": 75145,
+      "packedGzip": 63766,
+      "modes": [
+        {
+          "mode": "flat",
+          "stats": {
+            "loads": 1,
+            "hits": 14,
+            "evictions": 0,
+            "bytes": 120000,
+            "peak": 1,
+            "peakBuffer": 640000,
+            "events": 30
+          },
+          "calls": 3,
+          "triangles": 200000,
+          "gpu": "ANGLE (AMD, AMD Radeon 780M Graphics (0x00001900) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+          "matching": 15,
+          "draws": {
+            "samples": 60,
+            "p50": 1.1,
+            "p95": 1.7,
+            "p99": 2.3,
+            "p999": 2.3,
+            "max": 2.3
+          },
+          "cold": 36.80000001192093,
+          "travel": {
+            "samples": 14,
+            "p50": 1.4,
+            "p95": 1.7,
+            "p99": 1.7,
+            "p999": 1.7,
+            "max": 1.7
+          },
+          "selection": {
+            "samples": 15,
+            "p50": 0.9,
+            "p95": 3.2,
+            "p99": 3.2,
+            "p999": 3.2,
+            "max": 3.2
+          }
+        },
+        {
+          "mode": "cells",
+          "stats": {
+            "loads": 46,
+            "hits": 74,
+            "evictions": 34,
+            "bytes": 129216,
+            "peak": 12,
+            "peakBuffer": 196608,
+            "events": 30
+          },
+          "calls": 6,
+          "triangles": 10240,
+          "gpu": "ANGLE (AMD, AMD Radeon 780M Graphics (0x00001900) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+          "matching": 15,
+          "draws": {
+            "samples": 60,
+            "p50": 0.9,
+            "p95": 1.2,
+            "p99": 1.5,
+            "p999": 1.5,
+            "max": 1.5
+          },
+          "cold": 32.30000001192093,
+          "travel": {
+            "samples": 14,
+            "p50": 6.7,
+            "p95": 8.6,
+            "p99": 8.6,
+            "p999": 8.6,
+            "max": 8.6
+          },
+          "selection": {
+            "samples": 15,
+            "p50": 0.1,
+            "p95": 1.2,
+            "p99": 1.2,
+            "p999": 1.2,
+            "max": 1.2
+          }
+        },
+        {
+          "mode": "batch",
+          "stats": {
+            "loads": 46,
+            "hits": 74,
+            "evictions": 34,
+            "bytes": 129216,
+            "peak": 12,
+            "peakBuffer": 196608,
+            "events": 30
+          },
+          "calls": 6,
+          "triangles": 10240,
+          "gpu": "ANGLE (AMD, AMD Radeon 780M Graphics (0x00001900) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+          "matching": 15,
+          "draws": {
+            "samples": 60,
+            "p50": 0.9,
+            "p95": 1.3,
+            "p99": 1.6,
+            "p999": 1.6,
+            "max": 1.6
+          },
+          "cold": 31.19999998807907,
+          "travel": {
+            "samples": 14,
+            "p50": 4.3,
+            "p95": 5.5,
+            "p99": 5.5,
+            "p999": 5.5,
+            "max": 5.5
+          },
+          "selection": {
+            "samples": 15,
+            "p50": 0.1,
+            "p95": 1.2,
+            "p99": 1.2,
+            "p999": 1.2,
+            "max": 1.2
+          }
+        },
+        {
+          "mode": "merged",
+          "stats": {
+            "loads": 46,
+            "hits": 74,
+            "evictions": 34,
+            "bytes": 129216,
+            "peak": 12,
+            "peakBuffer": 6635520,
+            "events": 30
+          },
+          "calls": 3,
+          "triangles": 5120,
+          "gpu": "ANGLE (AMD, AMD Radeon 780M Graphics (0x00001900) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+          "matching": 15,
+          "draws": {
+            "samples": 60,
+            "p50": 0.9,
+            "p95": 1.5,
+            "p99": 2.1,
+            "p999": 2.1,
+            "max": 2.1
+          },
+          "cold": 36.69999998807907,
+          "travel": {
+            "samples": 14,
+            "p50": 10.1,
+            "p95": 15.9,
+            "p99": 15.9,
+            "p999": 15.9,
+            "max": 15.9
+          },
+          "selection": {
+            "samples": 15,
+            "p50": 0.3,
+            "p95": 2.4,
+            "p99": 2.4,
+            "p999": 2.4,
+            "max": 2.4
+          }
+        }
+      ]
+    },
+    {
+      "count": 100000,
+      "compileMs": 25.3158999999996,
+      "templateBytes": 78,
+      "jsonBytes": 5078030,
+      "raw": 1200000,
+      "index": 24312,
+      "jsonGzip": 767840,
+      "packedGzip": 657730,
+      "modes": [
+        {
+          "mode": "flat",
+          "stats": {
+            "loads": 1,
+            "hits": 14,
+            "evictions": 0,
+            "bytes": 1200000,
+            "peak": 1,
+            "peakBuffer": 6400000,
+            "events": 30
+          },
+          "calls": 3,
+          "triangles": 2000000,
+          "gpu": "ANGLE (AMD, AMD Radeon 780M Graphics (0x00001900) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+          "matching": 15,
+          "draws": {
+            "samples": 60,
+            "p50": 3.4,
+            "p95": 6.4,
+            "p99": 6.9,
+            "p999": 6.9,
+            "max": 6.9
+          },
+          "cold": 103.19999998807907,
+          "travel": {
+            "samples": 14,
+            "p50": 3.6,
+            "p95": 4.9,
+            "p99": 4.9,
+            "p999": 4.9,
+            "max": 4.9
+          },
+          "selection": {
+            "samples": 15,
+            "p50": 7.3,
+            "p95": 14.1,
+            "p99": 14.1,
+            "p999": 14.1,
+            "max": 14.1
+          }
+        },
+        {
+          "mode": "cells",
+          "stats": {
+            "loads": 108,
+            "hits": 12,
+            "evictions": 96,
+            "bytes": 328884,
+            "peak": 12,
+            "peakBuffer": 196608,
+            "events": 30
+          },
+          "calls": 6,
+          "triangles": 10240,
+          "gpu": "ANGLE (AMD, AMD Radeon 780M Graphics (0x00001900) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+          "matching": 15,
+          "draws": {
+            "samples": 60,
+            "p50": 1,
+            "p95": 1.4,
+            "p99": 1.6,
+            "p999": 1.6,
+            "max": 1.6
+          },
+          "cold": 31.19999998807907,
+          "travel": {
+            "samples": 14,
+            "p50": 10.4,
+            "p95": 12.8,
+            "p99": 12.8,
+            "p999": 12.8,
+            "max": 12.8
+          },
+          "selection": {
+            "samples": 15,
+            "p50": 0.1,
+            "p95": 1.2,
+            "p99": 1.2,
+            "p999": 1.2,
+            "max": 1.2
+          }
+        },
+        {
+          "mode": "batch",
+          "stats": {
+            "loads": 108,
+            "hits": 12,
+            "evictions": 96,
+            "bytes": 328884,
+            "peak": 12,
+            "peakBuffer": 196608,
+            "events": 30
+          },
+          "calls": 6,
+          "triangles": 10240,
+          "gpu": "ANGLE (AMD, AMD Radeon 780M Graphics (0x00001900) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+          "matching": 15,
+          "draws": {
+            "samples": 60,
+            "p50": 0.9,
+            "p95": 1.3,
+            "p99": 1.7,
+            "p999": 1.7,
+            "max": 1.7
+          },
+          "cold": 28.30000001192093,
+          "travel": {
+            "samples": 14,
+            "p50": 5.1,
+            "p95": 6.1,
+            "p99": 6.1,
+            "p999": 6.1,
+            "max": 6.1
+          },
+          "selection": {
+            "samples": 15,
+            "p50": 0.1,
+            "p95": 1.1,
+            "p99": 1.1,
+            "p999": 1.1,
+            "max": 1.1
+          }
+        },
+        {
+          "mode": "merged",
+          "stats": {
+            "loads": 108,
+            "hits": 12,
+            "evictions": 96,
+            "bytes": 328884,
+            "peak": 12,
+            "peakBuffer": 6635520,
+            "events": 30
+          },
+          "calls": 3,
+          "triangles": 5120,
+          "gpu": "ANGLE (AMD, AMD Radeon 780M Graphics (0x00001900) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+          "matching": 15,
+          "draws": {
+            "samples": 60,
+            "p50": 1,
+            "p95": 1.5,
+            "p99": 1.6,
+            "p999": 1.6,
+            "max": 1.6
+          },
+          "cold": 38.40000003576279,
+          "travel": {
+            "samples": 14,
+            "p50": 20,
+            "p95": 23.7,
+            "p99": 23.7,
+            "p999": 23.7,
+            "max": 23.7
+          },
+          "selection": {
+            "samples": 15,
+            "p50": 0.2,
+            "p95": 2.1,
+            "p99": 2.1,
+            "p999": 2.1,
+            "max": 2.1
+          }
+        }
+      ]
+    }
+  ],
+  "crowd": [
+    {
+      "name": "profile",
+      "variant": "shore",
+      "gpu": {
+        "vendor": "Google Inc. (AMD)",
+        "renderer": "ANGLE (AMD, AMD Radeon 780M Graphics (0x00001900) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+      },
+      "walk": {
+        "where": [
+          876.11,
+          243.95
+        ],
+        "stage": [
+          11,
+          1,
+          0
+        ],
+        "started": true,
+        "peers": 96,
+        "importedAvatar": "female",
+        "costs": {
+          "reuse": {
+            "actions": 1862,
+            "exact": 1862,
+            "hz30": 1448,
+            "frames": 19
+          },
+          "all": {
+            "mix": {
+              "samples": 1953,
+              "p50": 0.3,
+              "p95": 2.9,
+              "p99": 3.7,
+              "p999": 4.7,
+              "max": 5.2
+            },
+            "bones": {
+              "samples": 1953,
+              "p50": 0.1,
+              "p95": 2.7,
+              "p99": 3.3,
+              "p999": 5.2,
+              "max": 5.9
+            },
+            "render": {
+              "samples": 1953,
+              "p50": 5.4,
+              "p95": 16.6,
+              "p99": 22,
+              "p999": 241.2,
+              "max": 256.3
+            },
+            "shadow": {
+              "samples": 1953,
+              "p50": 0,
+              "p95": 4.7,
+              "p99": 6.1,
+              "p999": 89,
+              "max": 237.4
+            },
+            "skinned": {
+              "samples": 1953,
+              "p50": 0.2,
+              "p95": 2.2,
+              "p99": 3,
+              "p999": 5.1,
+              "max": 182.2
+            },
+            "mixers": {
+              "samples": 1953,
+              "p50": 1,
+              "p95": 97,
+              "p99": 97,
+              "p999": 97,
+              "max": 97
+            },
+            "palettes": {
+              "samples": 1953,
+              "p50": 2,
+              "p95": 194,
+              "p99": 194,
+              "p999": 386,
+              "max": 386
+            },
+            "rigDraws": {
+              "samples": 1953,
+              "p50": 2,
+              "p95": 194,
+              "p99": 194,
+              "p999": 386,
+              "max": 386
+            },
+            "updates": {
+              "samples": 1953,
+              "p50": 0,
+              "p95": 2,
+              "p99": 2,
+              "p999": 2,
+              "max": 2
+            },
+            "gap": {
+              "samples": 1953,
+              "p50": 9.1,
+              "p95": 26.5,
+              "p99": 37,
+              "p999": 253.1,
+              "max": 287.8
+            }
+          },
+          "crowded": {
+            "mix": {
+              "samples": 282,
+              "p50": 2.6,
+              "p95": 3.8,
+              "p99": 4.5,
+              "p999": 5.2,
+              "max": 5.2
+            },
+            "bones": {
+              "samples": 282,
+              "p50": 2.5,
+              "p95": 3.4,
+              "p99": 4.8,
+              "p999": 5.9,
+              "max": 5.9
+            },
+            "render": {
+              "samples": 282,
+              "p50": 14.1,
+              "p95": 22.3,
+              "p99": 25.5,
+              "p999": 27.6,
+              "max": 27.6
+            },
+            "shadow": {
+              "samples": 282,
+              "p50": 0,
+              "p95": 6.3,
+              "p99": 8.1,
+              "p999": 9,
+              "max": 9
+            },
+            "skinned": {
+              "samples": 282,
+              "p50": 2,
+              "p95": 3.1,
+              "p99": 3.9,
+              "p999": 5.1,
+              "max": 5.1
+            },
+            "mixers": {
+              "samples": 282,
+              "p50": 97,
+              "p95": 97,
+              "p99": 97,
+              "p999": 97,
+              "max": 97
+            },
+            "palettes": {
+              "samples": 282,
+              "p50": 194,
+              "p95": 194,
+              "p99": 386,
+              "p999": 386,
+              "max": 386
+            },
+            "rigDraws": {
+              "samples": 282,
+              "p50": 194,
+              "p95": 194,
+              "p99": 386,
+              "p999": 386,
+              "max": 386
+            },
+            "updates": {
+              "samples": 282,
+              "p50": 0,
+              "p95": 2,
+              "p99": 2,
+              "p999": 2,
+              "max": 2
+            },
+            "gap": {
+              "samples": 282,
+              "p50": 21.4,
+              "p95": 31.9,
+              "p99": 41.8,
+              "p999": 49.4,
+              "max": 49.4
+            }
+          },
+          "refresh": {
+            "mix": {
+              "samples": 108,
+              "p50": 2.6,
+              "p95": 3.7,
+              "p99": 4.3,
+              "p999": 4.5,
+              "max": 4.5
+            },
+            "bones": {
+              "samples": 108,
+              "p50": 2.5,
+              "p95": 3.4,
+              "p99": 4.8,
+              "p999": 5.2,
+              "max": 5.2
+            },
+            "render": {
+              "samples": 108,
+              "p50": 18.2,
+              "p95": 24.9,
+              "p99": 25.7,
+              "p999": 27.6,
+              "max": 27.6
+            },
+            "shadow": {
+              "samples": 108,
+              "p50": 5.2,
+              "p95": 7.1,
+              "p99": 8.2,
+              "p999": 9,
+              "max": 9
+            },
+            "skinned": {
+              "samples": 108,
+              "p50": 1.5,
+              "p95": 2.2,
+              "p99": 3,
+              "p999": 3.3,
+              "max": 3.3
+            },
+            "mixers": {
+              "samples": 108,
+              "p50": 97,
+              "p95": 97,
+              "p99": 97,
+              "p999": 97,
+              "max": 97
+            },
+            "palettes": {
+              "samples": 108,
+              "p50": 194,
+              "p95": 194,
+              "p99": 386,
+              "p999": 386,
+              "max": 386
+            },
+            "rigDraws": {
+              "samples": 108,
+              "p50": 194,
+              "p95": 194,
+              "p99": 386,
+              "p999": 386,
+              "max": 386
+            },
+            "updates": {
+              "samples": 108,
+              "p50": 1,
+              "p95": 2,
+              "p99": 2,
+              "p999": 2,
+              "max": 2
+            },
+            "gap": {
+              "samples": 108,
+              "p50": 20.5,
+              "p95": 33.4,
+              "p99": 43.6,
+              "p999": 49.4,
+              "max": 49.4
+            }
+          },
+          "cached": {
+            "mix": {
+              "samples": 174,
+              "p50": 2.6,
+              "p95": 3.8,
+              "p99": 4.7,
+              "p999": 5.2,
+              "max": 5.2
+            },
+            "bones": {
+              "samples": 174,
+              "p50": 2.5,
+              "p95": 3.5,
+              "p99": 4.6,
+              "p999": 5.9,
+              "max": 5.9
+            },
+            "render": {
+              "samples": 174,
+              "p50": 12.9,
+              "p95": 15.4,
+              "p99": 18.8,
+              "p999": 23.9,
+              "max": 23.9
+            },
+            "shadow": {
+              "samples": 174,
+              "p50": 0,
+              "p95": 0,
+              "p99": 0,
+              "p999": 0.1,
+              "max": 0.1
+            },
+            "skinned": {
+              "samples": 174,
+              "p50": 2.2,
+              "p95": 3.4,
+              "p99": 4.4,
+              "p999": 5.1,
+              "max": 5.1
+            },
+            "mixers": {
+              "samples": 174,
+              "p50": 97,
+              "p95": 97,
+              "p99": 97,
+              "p999": 97,
+              "max": 97
+            },
+            "palettes": {
+              "samples": 174,
+              "p50": 194,
+              "p95": 194,
+              "p99": 194,
+              "p999": 386,
+              "max": 386
+            },
+            "rigDraws": {
+              "samples": 174,
+              "p50": 194,
+              "p95": 194,
+              "p99": 194,
+              "p999": 386,
+              "max": 386
+            },
+            "updates": {
+              "samples": 174,
+              "p50": 0,
+              "p95": 0,
+              "p99": 0,
+              "p999": 0,
+              "max": 0
+            },
+            "gap": {
+              "samples": 174,
+              "p50": 22.2,
+              "p95": 29.8,
+              "p99": 37,
+              "p999": 37.3,
+              "max": 37.3
+            }
+          },
+          "worst": [
+            {
+              "mix": 0.3999999761581421,
+              "bones": 0,
+              "render": 241.19999998807907,
+              "shadow": 237.4000000357628,
+              "skinned": 0.10000002384185791,
+              "mixers": 1,
+              "palettes": 2,
+              "rigDraws": 2,
+              "updates": 1,
+              "gap": 287.8000000000011
+            },
+            {
+              "mix": 0,
+              "bones": 0,
+              "render": 3.5,
+              "shadow": 0,
+              "skinned": 0,
+              "mixers": 0,
+              "palettes": 0,
+              "rigDraws": 0,
+              "updates": 0,
+              "gap": 253.09999999999854
+            },
+            {
+              "mix": 0.19999998807907104,
+              "bones": 0,
+              "render": 4.700000047683716,
+              "shadow": 1.2999999523162842,
+              "skinned": 0.09999996423721313,
+              "mixers": 1,
+              "palettes": 2,
+              "rigDraws": 2,
+              "updates": 2,
+              "gap": 248.1999999999989
+            },
+            {
+              "mix": 0.10000002384185791,
+              "bones": 0,
+              "render": 4.099999964237213,
+              "shadow": 0,
+              "skinned": 0,
+              "mixers": 1,
+              "palettes": 2,
+              "rigDraws": 2,
+              "updates": 0,
+              "gap": 202.10000000000036
+            },
+            {
+              "mix": 0.10000002384185791,
+              "bones": 0,
+              "render": 5.599999964237213,
+              "shadow": 1.100000023841858,
+              "skinned": 0.09999996423721313,
+              "mixers": 1,
+              "palettes": 2,
+              "rigDraws": 2,
+              "updates": 2,
+              "gap": 93.10000000000036
+            },
+            {
+              "mix": 0.19999998807907104,
+              "bones": 0,
+              "render": 7.199999988079071,
+              "shadow": 1.300000011920929,
+              "skinned": 0.09999996423721313,
+              "mixers": 1,
+              "palettes": 2,
+              "rigDraws": 2,
+              "updates": 2,
+              "gap": 91.20000000000073
+            },
+            {
+              "mix": 0.30000001192092896,
+              "bones": 0,
+              "render": 7.300000011920929,
+              "shadow": 2.899999976158142,
+              "skinned": 0.10000002384185791,
+              "mixers": 1,
+              "palettes": 2,
+              "rigDraws": 2,
+              "updates": 1,
+              "gap": 84.29999999999927
+            },
+            {
+              "mix": 0.19999998807907104,
+              "bones": 0,
+              "render": 5.599999964237213,
+              "shadow": 1,
+              "skinned": 0,
+              "mixers": 1,
+              "palettes": 2,
+              "rigDraws": 2,
+              "updates": 2,
+              "gap": 67.5
+            },
+            {
+              "mix": 0.3999999761581421,
+              "bones": 0,
+              "render": 3.300000011920929,
+              "shadow": 0,
+              "skinned": 0.10000002384185791,
+              "mixers": 1,
+              "palettes": 2,
+              "rigDraws": 2,
+              "updates": 0,
+              "gap": 56.399999999999636
+            },
+            {
+              "mix": 2.0999999046325684,
+              "bones": 3,
+              "render": 23.900000035762787,
+              "shadow": 6.300000011920929,
+              "skinned": 2.100000023841858,
+              "mixers": 97,
+              "palettes": 194,
+              "rigDraws": 194,
+              "updates": 2,
+              "gap": 49.39999999999782
+            }
+          ],
+          "gc": {
+            "samples": 98,
+            "p50": 0.84,
+            "p95": 1.69,
+            "p99": 1.99,
+            "p999": 1.99,
+            "max": 1.99
+          },
+          "major": 0
+        },
+        "cpuSlices": [
+          {
+            "samples": 1963,
+            "p50": 0,
+            "p95": 0.1,
+            "p99": 0.6,
+            "p999": 1.2,
+            "max": 1.3
+          },
+          {
+            "samples": 1963,
+            "p50": 0,
+            "p95": 0.6,
+            "p99": 8,
+            "p999": 13.2,
+            "max": 19.4
+          },
+          {
+            "samples": 1963,
+            "p50": 0,
+            "p95": 1.9,
+            "p99": 4.6,
+            "p999": 10,
+            "max": 89.3
+          },
+          {
+            "samples": 1963,
+            "p50": 1.5,
+            "p95": 2.5,
+            "p99": 3.5,
+            "p999": 12.4,
+            "max": 14.3
+          },
+          {
+            "samples": 1963,
+            "p50": 5.2,
+            "p95": 16.1,
+            "p99": 19.2,
+            "p999": 241.2,
+            "max": 256.4
+          },
+          {
+            "samples": 1963,
+            "p50": 343,
+            "p95": 864,
+            "p99": 927,
+            "p999": 935,
+            "max": 936
+          }
+        ],
+        "frameMeanMs": 12.211897435897436,
+        "over": [
+          378,
+          21,
+          4
+        ],
+        "gpu": {
+          "timing": {
+            "samples": 1955,
+            "p50": 7.78,
+            "p95": 15.32,
+            "p99": 20.68,
+            "p999": 40.28,
+            "max": 46.77
+          },
+          "supported": true,
+          "rejected": 7,
+          "remaining": 2,
+          "renderSubmissions": 4120
+        },
+        "frames": {
+          "samples": 1950,
+          "p50": 9.1,
+          "p95": 26.4,
+          "p99": 34.6,
+          "p999": 253.1,
+          "max": 287.8
+        }
+      },
+      "verifiedQuest": true
+    },
+    {
+      "name": "profile",
+      "variant": "rig",
+      "gpu": {
+        "vendor": "Google Inc. (AMD)",
+        "renderer": "ANGLE (AMD, AMD Radeon 780M Graphics (0x00001900) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+      },
+      "walk": {
+        "where": [
+          876.11,
+          243.95
+        ],
+        "stage": [
+          11,
+          1,
+          0
+        ],
+        "started": true,
+        "peers": 96,
+        "importedAvatar": "female",
+        "pass": {
+          "built": 0,
+          "buildMs": 0,
+          "eligible": 0,
+          "omitted": 0,
+          "ranges": 0,
+          "calls": 0,
+          "bytes": 0,
+          "culled": 0,
+          "rigChecks": 0
+        },
+        "costs": {
+          "reuse": {
+            "actions": 2156,
+            "exact": 2156,
+            "hz30": 1610,
+            "frames": 22
+          },
+          "all": {
+            "mix": {
+              "samples": 2060,
+              "p50": 0.3,
+              "p95": 2.8,
+              "p99": 3.4,
+              "p999": 4.1,
+              "max": 4.3
+            },
+            "bones": {
+              "samples": 2060,
+              "p50": 0.1,
+              "p95": 2,
+              "p99": 2.4,
+              "p999": 3.4,
+              "max": 4.2
+            },
+            "render": {
+              "samples": 2060,
+              "p50": 5.6,
+              "p95": 14.6,
+              "p99": 18.7,
+              "p999": 26.9,
+              "max": 318.2
+            },
+            "shadow": {
+              "samples": 2060,
+              "p50": 0,
+              "p95": 3.9,
+              "p99": 5.2,
+              "p999": 7.5,
+              "max": 314.6
+            },
+            "skinned": {
+              "samples": 2060,
+              "p50": 0.2,
+              "p95": 1.8,
+              "p99": 2.4,
+              "p999": 3.9,
+              "max": 190.4
+            },
+            "mixers": {
+              "samples": 2060,
+              "p50": 1,
+              "p95": 97,
+              "p99": 97,
+              "p999": 97,
+              "max": 97
+            },
+            "palettes": {
+              "samples": 2060,
+              "p50": 1,
+              "p95": 97,
+              "p99": 97,
+              "p999": 193,
+              "max": 193
+            },
+            "rigDraws": {
+              "samples": 2060,
+              "p50": 2,
+              "p95": 194,
+              "p99": 194,
+              "p999": 386,
+              "max": 386
+            },
+            "updates": {
+              "samples": 2060,
+              "p50": 0,
+              "p95": 2,
+              "p99": 2,
+              "p999": 2,
+              "max": 2
+            },
+            "gap": {
+              "samples": 2060,
+              "p50": 9.1,
+              "p95": 27.2,
+              "p99": 33.3,
+              "p999": 219.5,
+              "max": 325.6
+            }
+          },
+          "crowded": {
+            "mix": {
+              "samples": 331,
+              "p50": 2.5,
+              "p95": 3.2,
+              "p99": 3.6,
+              "p999": 3.9,
+              "max": 3.9
+            },
+            "bones": {
+              "samples": 331,
+              "p50": 1.8,
+              "p95": 2.4,
+              "p99": 3,
+              "p999": 4.2,
+              "max": 4.2
+            },
+            "render": {
+              "samples": 331,
+              "p50": 11.6,
+              "p95": 19.2,
+              "p99": 21.3,
+              "p999": 26.9,
+              "max": 26.9
+            },
+            "shadow": {
+              "samples": 331,
+              "p50": 0,
+              "p95": 5.2,
+              "p99": 5.9,
+              "p999": 7.5,
+              "max": 7.5
+            },
+            "skinned": {
+              "samples": 331,
+              "p50": 1.6,
+              "p95": 2.4,
+              "p99": 3.1,
+              "p999": 7.1,
+              "max": 7.1
+            },
+            "mixers": {
+              "samples": 331,
+              "p50": 97,
+              "p95": 97,
+              "p99": 97,
+              "p999": 97,
+              "max": 97
+            },
+            "palettes": {
+              "samples": 331,
+              "p50": 97,
+              "p95": 97,
+              "p99": 97,
+              "p999": 193,
+              "max": 193
+            },
+            "rigDraws": {
+              "samples": 331,
+              "p50": 194,
+              "p95": 194,
+              "p99": 194,
+              "p999": 386,
+              "max": 386
+            },
+            "updates": {
+              "samples": 331,
+              "p50": 0,
+              "p95": 2,
+              "p99": 2,
+              "p999": 2,
+              "max": 2
+            },
+            "gap": {
+              "samples": 331,
+              "p50": 18.4,
+              "p95": 33,
+              "p99": 33.8,
+              "p999": 38.2,
+              "max": 38.2
+            }
+          },
+          "refresh": {
+            "mix": {
+              "samples": 122,
+              "p50": 2.5,
+              "p95": 3.1,
+              "p99": 3.6,
+              "p999": 3.8,
+              "max": 3.8
+            },
+            "bones": {
+              "samples": 122,
+              "p50": 1.8,
+              "p95": 2.4,
+              "p99": 2.7,
+              "p999": 4.2,
+              "max": 4.2
+            },
+            "render": {
+              "samples": 122,
+              "p50": 15.1,
+              "p95": 20.5,
+              "p99": 23.6,
+              "p999": 26.9,
+              "max": 26.9
+            },
+            "shadow": {
+              "samples": 122,
+              "p50": 4.1,
+              "p95": 5.7,
+              "p99": 6.2,
+              "p999": 7.5,
+              "max": 7.5
+            },
+            "skinned": {
+              "samples": 122,
+              "p50": 1.4,
+              "p95": 2,
+              "p99": 2.8,
+              "p999": 3.1,
+              "max": 3.1
+            },
+            "mixers": {
+              "samples": 122,
+              "p50": 97,
+              "p95": 97,
+              "p99": 97,
+              "p999": 97,
+              "max": 97
+            },
+            "palettes": {
+              "samples": 122,
+              "p50": 97,
+              "p95": 97,
+              "p99": 97,
+              "p999": 193,
+              "max": 193
+            },
+            "rigDraws": {
+              "samples": 122,
+              "p50": 194,
+              "p95": 194,
+              "p99": 194,
+              "p999": 386,
+              "max": 386
+            },
+            "updates": {
+              "samples": 122,
+              "p50": 1,
+              "p95": 2,
+              "p99": 2,
+              "p999": 2,
+              "max": 2
+            },
+            "gap": {
+              "samples": 122,
+              "p50": 17.9,
+              "p95": 33.1,
+              "p99": 33.8,
+              "p999": 33.8,
+              "max": 33.8
+            }
+          },
+          "cached": {
+            "mix": {
+              "samples": 209,
+              "p50": 2.5,
+              "p95": 3.2,
+              "p99": 3.6,
+              "p999": 3.9,
+              "max": 3.9
+            },
+            "bones": {
+              "samples": 209,
+              "p50": 1.8,
+              "p95": 2.5,
+              "p99": 3,
+              "p999": 3.7,
+              "max": 3.7
+            },
+            "render": {
+              "samples": 209,
+              "p50": 11,
+              "p95": 13,
+              "p99": 18.1,
+              "p999": 19.9,
+              "max": 19.9
+            },
+            "shadow": {
+              "samples": 209,
+              "p50": 0,
+              "p95": 0,
+              "p99": 0,
+              "p999": 0.1,
+              "max": 0.1
+            },
+            "skinned": {
+              "samples": 209,
+              "p50": 1.7,
+              "p95": 2.5,
+              "p99": 3.3,
+              "p999": 7.1,
+              "max": 7.1
+            },
+            "mixers": {
+              "samples": 209,
+              "p50": 97,
+              "p95": 97,
+              "p99": 97,
+              "p999": 97,
+              "max": 97
+            },
+            "palettes": {
+              "samples": 209,
+              "p50": 97,
+              "p95": 97,
+              "p99": 97,
+              "p999": 193,
+              "max": 193
+            },
+            "rigDraws": {
+              "samples": 209,
+              "p50": 194,
+              "p95": 194,
+              "p99": 194,
+              "p999": 386,
+              "max": 386
+            },
+            "updates": {
+              "samples": 209,
+              "p50": 0,
+              "p95": 0,
+              "p99": 0,
+              "p999": 0,
+              "max": 0
+            },
+            "gap": {
+              "samples": 209,
+              "p50": 18.5,
+              "p95": 32.8,
+              "p99": 33.7,
+              "p999": 38.2,
+              "max": 38.2
+            }
+          },
+          "worst": [
+            {
+              "mix": 0.2999999523162842,
+              "bones": 0.09999996423721313,
+              "render": 4.399999976158142,
+              "shadow": 1.3000000715255737,
+              "skinned": 0,
+              "mixers": 1,
+              "palettes": 1,
+              "rigDraws": 2,
+              "updates": 2,
+              "gap": 325.60000000000036
+            },
+            {
+              "mix": 0.5,
+              "bones": 0.10000002384185791,
+              "render": 318.19999998807907,
+              "shadow": 314.60000002384186,
+              "skinned": 0.10000002384185791,
+              "mixers": 1,
+              "palettes": 1,
+              "rigDraws": 2,
+              "updates": 1,
+              "gap": 288.8000000000011
+            },
+            {
+              "mix": 0.09999996423721313,
+              "bones": 0,
+              "render": 5.699999928474426,
+              "shadow": 1.5,
+              "skinned": 0,
+              "mixers": 1,
+              "palettes": 1,
+              "rigDraws": 2,
+              "updates": 2,
+              "gap": 219.5
+            },
+            {
+              "mix": 0.19999998807907104,
+              "bones": 0.10000002384185791,
+              "render": 7.5,
+              "shadow": 2.5,
+              "skinned": 0.10000002384185791,
+              "mixers": 1,
+              "palettes": 1,
+              "rigDraws": 2,
+              "updates": 1,
+              "gap": 109.40000000000146
+            },
+            {
+              "mix": 0.30000001192092896,
+              "bones": 0,
+              "render": 4.5,
+              "shadow": 1.5,
+              "skinned": 0,
+              "mixers": 1,
+              "palettes": 1,
+              "rigDraws": 2,
+              "updates": 1,
+              "gap": 71.29999999999927
+            },
+            {
+              "mix": 0.10000002384185791,
+              "bones": 0,
+              "render": 6.200000047683716,
+              "shadow": 1.300000011920929,
+              "skinned": 0,
+              "mixers": 1,
+              "palettes": 1,
+              "rigDraws": 2,
+              "updates": 2,
+              "gap": 64.39999999999964
+            },
+            {
+              "mix": 0.30000001192092896,
+              "bones": 0.10000002384185791,
+              "render": 7.900000035762787,
+              "shadow": 1.300000011920929,
+              "skinned": 0,
+              "mixers": 1,
+              "palettes": 1,
+              "rigDraws": 2,
+              "updates": 2,
+              "gap": 41.69999999999891
+            },
+            {
+              "mix": 3.5000000596046448,
+              "bones": 2.300000011920929,
+              "render": 11.199999988079071,
+              "shadow": 0,
+              "skinned": 1.9000000357627869,
+              "mixers": 97,
+              "palettes": 97,
+              "rigDraws": 194,
+              "updates": 0,
+              "gap": 38.20000000000073
+            },
+            {
+              "mix": 2.399999976158142,
+              "bones": 1.4999998807907104,
+              "render": 19.100000023841858,
+              "shadow": 4.600000023841858,
+              "skinned": 1.199999988079071,
+              "mixers": 76,
+              "palettes": 76,
+              "rigDraws": 152,
+              "updates": 2,
+              "gap": 38
+            },
+            {
+              "mix": 0.20000004768371582,
+              "bones": 0.10000002384185791,
+              "render": 5,
+              "shadow": 1.5,
+              "skinned": 0,
+              "mixers": 1,
+              "palettes": 1,
+              "rigDraws": 2,
+              "updates": 2,
+              "gap": 36
+            }
+          ],
+          "gc": {
+            "samples": 103,
+            "p50": 0.76,
+            "p95": 1.48,
+            "p99": 1.67,
+            "p999": 1.8,
+            "max": 1.8
+          },
+          "major": 0
+        },
+        "cpuSlices": [
+          {
+            "samples": 2067,
+            "p50": 0,
+            "p95": 0,
+            "p99": 0.6,
+            "p999": 1.1,
+            "max": 1.8
+          },
+          {
+            "samples": 2067,
+            "p50": 0,
+            "p95": 0.4,
+            "p99": 8.6,
+            "p999": 12.9,
+            "max": 13
+          },
+          {
+            "samples": 2067,
+            "p50": 0,
+            "p95": 2,
+            "p99": 5.3,
+            "p999": 9.3,
+            "max": 9.7
+          },
+          {
+            "samples": 2067,
+            "p50": 1.4,
+            "p95": 2.4,
+            "p99": 3.5,
+            "p999": 11.2,
+            "max": 12
+          },
+          {
+            "samples": 2067,
+            "p50": 5.3,
+            "p95": 14.1,
+            "p99": 16.6,
+            "p999": 20.3,
+            "max": 318.3
+          },
+          {
+            "samples": 2067,
+            "p50": 380,
+            "p95": 866,
+            "p99": 928,
+            "p999": 935,
+            "max": 935
+          }
+        ],
+        "frameMeanMs": 11.66421973748177,
+        "over": [
+          340,
+          19,
+          4
+        ],
+        "gpu": {
+          "timing": {
+            "samples": 2059,
+            "p50": 7.31,
+            "p95": 14.1,
+            "p99": 17.68,
+            "p999": 79.2,
+            "max": 302
+          },
+          "supported": true,
+          "rejected": 7,
+          "remaining": 2,
+          "renderSubmissions": 4356
+        },
+        "frames": {
+          "samples": 2057,
+          "p50": 9.1,
+          "p95": 27.2,
+          "p99": 33.3,
+          "p999": 219.5,
+          "max": 325.6
+        }
+      },
+      "verifiedQuest": true,
+      "parity": {
+        "rigs": 97,
+        "shared": 679,
+        "changed": 0,
+        "max": 0,
+        "mean": 0,
+        "triangles": [
+          4722835,
+          4722835
+        ],
+        "calls": [
+          948,
+          948
+        ],
+        "error": 0
+      }
+    },
+    {
+      "name": "driver",
+      "variant": "rig",
+      "gpu": {
+        "vendor": "Google Inc. (AMD)",
+        "renderer": "ANGLE (AMD, AMD Radeon 780M Graphics (0x00001900) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+      },
+      "walk": {
+        "where": [
+          876.11,
+          243.95
+        ],
+        "stage": [
+          11,
+          1,
+          0
+        ],
+        "started": true,
+        "peers": 96,
+        "importedAvatar": "female",
+        "pass": {
+          "built": 0,
+          "buildMs": 0,
+          "eligible": 0,
+          "omitted": 0,
+          "ranges": 0,
+          "calls": 0,
+          "bytes": 0,
+          "culled": 0,
+          "rigChecks": 0
+        },
+        "costs": {
+          "reuse": {
+            "actions": 2156,
+            "exact": 2156,
+            "hz30": 1663,
+            "frames": 22
+          },
+          "stalls": [],
+          "all": {
+            "mix": {
+              "samples": 2197,
+              "p50": 0.2,
+              "p95": 2.6,
+              "p99": 3.1,
+              "p999": 3.6,
+              "max": 3.7
+            },
+            "bones": {
+              "samples": 2197,
+              "p50": 0.1,
+              "p95": 2,
+              "p99": 2.4,
+              "p999": 3.7,
+              "max": 3.9
+            },
+            "render": {
+              "samples": 2197,
+              "p50": 5.7,
+              "p95": 15.1,
+              "p99": 19.3,
+              "p999": 23.8,
+              "max": 69.8
+            },
+            "shadow": {
+              "samples": 2197,
+              "p50": 0,
+              "p95": 4.2,
+              "p99": 5.6,
+              "p999": 6.6,
+              "max": 6.7
+            },
+            "skinned": {
+              "samples": 2197,
+              "p50": 0.1,
+              "p95": 2,
+              "p99": 2.4,
+              "p999": 4.2,
+              "max": 5.8
+            },
+            "mixers": {
+              "samples": 2197,
+              "p50": 1,
+              "p95": 97,
+              "p99": 97,
+              "p999": 97,
+              "max": 97
+            },
+            "palettes": {
+              "samples": 2197,
+              "p50": 1,
+              "p95": 97,
+              "p99": 97,
+              "p999": 193,
+              "max": 193
+            },
+            "rigDraws": {
+              "samples": 2197,
+              "p50": 2,
+              "p95": 194,
+              "p99": 194,
+              "p999": 386,
+              "max": 386
+            },
+            "updates": {
+              "samples": 2197,
+              "p50": 0,
+              "p95": 2,
+              "p99": 2,
+              "p999": 2,
+              "max": 2
+            },
+            "gap": {
+              "samples": 2197,
+              "p50": 8.8,
+              "p95": 24.7,
+              "p99": 32.9,
+              "p999": 58.4,
+              "max": 72.7
+            }
+          },
+          "crowded": {
+            "mix": {
+              "samples": 331,
+              "p50": 2.4,
+              "p95": 3.1,
+              "p99": 3.5,
+              "p999": 3.7,
+              "max": 3.7
+            },
+            "bones": {
+              "samples": 331,
+              "p50": 1.8,
+              "p95": 2.5,
+              "p99": 3.5,
+              "p999": 3.9,
+              "max": 3.9
+            },
+            "render": {
+              "samples": 331,
+              "p50": 12,
+              "p95": 19.7,
+              "p99": 22.7,
+              "p999": 24.1,
+              "max": 24.1
+            },
+            "shadow": {
+              "samples": 331,
+              "p50": 0,
+              "p95": 5.7,
+              "p99": 6.5,
+              "p999": 6.7,
+              "max": 6.7
+            },
+            "skinned": {
+              "samples": 331,
+              "p50": 1.9,
+              "p95": 2.6,
+              "p99": 4,
+              "p999": 5.8,
+              "max": 5.8
+            },
+            "mixers": {
+              "samples": 331,
+              "p50": 97,
+              "p95": 97,
+              "p99": 97,
+              "p999": 97,
+              "max": 97
+            },
+            "palettes": {
+              "samples": 331,
+              "p50": 97,
+              "p95": 97,
+              "p99": 97,
+              "p999": 193,
+              "max": 193
+            },
+            "rigDraws": {
+              "samples": 331,
+              "p50": 194,
+              "p95": 194,
+              "p99": 194,
+              "p999": 386,
+              "max": 386
+            },
+            "updates": {
+              "samples": 331,
+              "p50": 0,
+              "p95": 2,
+              "p99": 2,
+              "p999": 2,
+              "max": 2
+            },
+            "gap": {
+              "samples": 331,
+              "p50": 18.7,
+              "p95": 32.7,
+              "p99": 34.2,
+              "p999": 39.4,
+              "max": 39.4
+            }
+          },
+          "refresh": {
+            "mix": {
+              "samples": 125,
+              "p50": 2.3,
+              "p95": 3,
+              "p99": 3.5,
+              "p999": 3.6,
+              "max": 3.6
+            },
+            "bones": {
+              "samples": 125,
+              "p50": 1.8,
+              "p95": 2.4,
+              "p99": 2.8,
+              "p999": 2.9,
+              "max": 2.9
+            },
+            "render": {
+              "samples": 125,
+              "p50": 15.8,
+              "p95": 20.5,
+              "p99": 23.3,
+              "p999": 24.1,
+              "max": 24.1
+            },
+            "shadow": {
+              "samples": 125,
+              "p50": 4.5,
+              "p95": 6.2,
+              "p99": 6.7,
+              "p999": 6.7,
+              "max": 6.7
+            },
+            "skinned": {
+              "samples": 125,
+              "p50": 1.6,
+              "p95": 2.1,
+              "p99": 2.4,
+              "p999": 2.7,
+              "max": 2.7
+            },
+            "mixers": {
+              "samples": 125,
+              "p50": 97,
+              "p95": 97,
+              "p99": 97,
+              "p999": 97,
+              "max": 97
+            },
+            "palettes": {
+              "samples": 125,
+              "p50": 97,
+              "p95": 97,
+              "p99": 97,
+              "p999": 97,
+              "max": 97
+            },
+            "rigDraws": {
+              "samples": 125,
+              "p50": 194,
+              "p95": 194,
+              "p99": 194,
+              "p999": 194,
+              "max": 194
+            },
+            "updates": {
+              "samples": 125,
+              "p50": 1,
+              "p95": 2,
+              "p99": 2,
+              "p999": 2,
+              "max": 2
+            },
+            "gap": {
+              "samples": 125,
+              "p50": 18.1,
+              "p95": 33.3,
+              "p99": 37.4,
+              "p999": 39.4,
+              "max": 39.4
+            }
+          },
+          "cached": {
+            "mix": {
+              "samples": 206,
+              "p50": 2.4,
+              "p95": 3.1,
+              "p99": 3.4,
+              "p999": 3.7,
+              "max": 3.7
+            },
+            "bones": {
+              "samples": 206,
+              "p50": 1.8,
+              "p95": 2.6,
+              "p99": 3.7,
+              "p999": 3.9,
+              "max": 3.9
+            },
+            "render": {
+              "samples": 206,
+              "p50": 11.3,
+              "p95": 13.3,
+              "p99": 19.4,
+              "p999": 23.8,
+              "max": 23.8
+            },
+            "shadow": {
+              "samples": 206,
+              "p50": 0,
+              "p95": 0,
+              "p99": 0,
+              "p999": 0.1,
+              "max": 0.1
+            },
+            "skinned": {
+              "samples": 206,
+              "p50": 2,
+              "p95": 2.7,
+              "p99": 4.2,
+              "p999": 5.8,
+              "max": 5.8
+            },
+            "mixers": {
+              "samples": 206,
+              "p50": 97,
+              "p95": 97,
+              "p99": 97,
+              "p999": 97,
+              "max": 97
+            },
+            "palettes": {
+              "samples": 206,
+              "p50": 97,
+              "p95": 97,
+              "p99": 193,
+              "p999": 193,
+              "max": 193
+            },
+            "rigDraws": {
+              "samples": 206,
+              "p50": 194,
+              "p95": 194,
+              "p99": 386,
+              "p999": 386,
+              "max": 386
+            },
+            "updates": {
+              "samples": 206,
+              "p50": 0,
+              "p95": 0,
+              "p99": 0,
+              "p999": 0,
+              "max": 0
+            },
+            "gap": {
+              "samples": 206,
+              "p50": 19.3,
+              "p95": 31.5,
+              "p99": 33.1,
+              "p999": 34.2,
+              "max": 34.2
+            }
+          },
+          "worst": [
+            {
+              "mix": 0.09999996423721313,
+              "bones": 0,
+              "render": 4.5,
+              "shadow": 1.399999976158142,
+              "skinned": 0.10000002384185791,
+              "mixers": 1,
+              "palettes": 1,
+              "rigDraws": 2,
+              "updates": 1,
+              "gap": 72.69999999999891
+            },
+            {
+              "mix": 0.20000004768371582,
+              "bones": 0,
+              "render": 5.100000023841858,
+              "shadow": 1.399999976158142,
+              "skinned": 0,
+              "mixers": 1,
+              "palettes": 1,
+              "rigDraws": 2,
+              "updates": 1,
+              "gap": 71.20000000000073
+            },
+            {
+              "mix": 0.09999996423721313,
+              "bones": 0,
+              "render": 3.199999988079071,
+              "shadow": 0,
+              "skinned": 0.10000002384185791,
+              "mixers": 1,
+              "palettes": 1,
+              "rigDraws": 2,
+              "updates": 0,
+              "gap": 58.400000000001455
+            },
+            {
+              "mix": 1.5999999642372131,
+              "bones": 1.3999999165534973,
+              "render": 20.200000047683716,
+              "shadow": 5.699999988079071,
+              "skinned": 1.199999988079071,
+              "mixers": 86,
+              "palettes": 86,
+              "rigDraws": 172,
+              "updates": 2,
+              "gap": 39.400000000001455
+            },
+            {
+              "mix": 2.1999999284744263,
+              "bones": 1.7999998927116394,
+              "render": 19.30000001192093,
+              "shadow": 5.699999988079071,
+              "skinned": 1.600000023841858,
+              "mixers": 97,
+              "palettes": 97,
+              "rigDraws": 194,
+              "updates": 2,
+              "gap": 37.39999999999782
+            },
+            {
+              "mix": 2.4999999403953552,
+              "bones": 1.5999999642372131,
+              "render": 19,
+              "shadow": 5,
+              "skinned": 1.5,
+              "mixers": 78,
+              "palettes": 78,
+              "rigDraws": 156,
+              "updates": 2,
+              "gap": 37
+            },
+            {
+              "mix": 2.5,
+              "bones": 1.3000001311302185,
+              "render": 16,
+              "shadow": 4.199999988079071,
+              "skinned": 1.3999999165534973,
+              "mixers": 97,
+              "palettes": 97,
+              "rigDraws": 194,
+              "updates": 1,
+              "gap": 34.29999999999927
+            },
+            {
+              "mix": 1.7000001072883606,
+              "bones": 1.399999976158142,
+              "render": 10.700000047683716,
+              "shadow": 0,
+              "skinned": 2.099999964237213,
+              "mixers": 97,
+              "palettes": 97,
+              "rigDraws": 194,
+              "updates": 0,
+              "gap": 34.20000000000073
+            },
+            {
+              "mix": 2,
+              "bones": 1,
+              "render": 8.5,
+              "shadow": 0,
+              "skinned": 1.5,
+              "mixers": 72,
+              "palettes": 72,
+              "rigDraws": 144,
+              "updates": 0,
+              "gap": 34
+            },
+            {
+              "mix": 2.5000000596046448,
+              "bones": 1.4999998807907104,
+              "render": 11,
+              "shadow": 0,
+              "skinned": 1.899999976158142,
+              "mixers": 97,
+              "palettes": 97,
+              "rigDraws": 194,
+              "updates": 0,
+              "gap": 34
+            }
+          ],
+          "gc": {
+            "samples": 104,
+            "p50": 0.82,
+            "p95": 1.68,
+            "p99": 1.99,
+            "p999": 15.07,
+            "max": 15.07
+          },
+          "major": 1
+        },
+        "cpuSlices": [
+          {
+            "samples": 2210,
+            "p50": 0,
+            "p95": 0,
+            "p99": 0.6,
+            "p999": 1.4,
+            "max": 1.8
+          },
+          {
+            "samples": 2210,
+            "p50": 0,
+            "p95": 0.2,
+            "p99": 7.6,
+            "p999": 11.9,
+            "max": 13.6
+          },
+          {
+            "samples": 2210,
+            "p50": 0,
+            "p95": 1.9,
+            "p99": 4.8,
+            "p999": 8,
+            "max": 8.5
+          },
+          {
+            "samples": 2210,
+            "p50": 1.4,
+            "p95": 2.2,
+            "p99": 3.3,
+            "p999": 10.8,
+            "max": 12
+          },
+          {
+            "samples": 2210,
+            "p50": 5.5,
+            "p95": 14.3,
+            "p99": 16.8,
+            "p999": 20.3,
+            "max": 69.9
+          },
+          {
+            "samples": 2210,
+            "p50": 334,
+            "p95": 864,
+            "p99": 928,
+            "p999": 934,
+            "max": 935
+          }
+        ],
+        "frameMeanMs": 10.986912904696764,
+        "over": [
+          366,
+          13,
+          0
+        ],
+        "gpu": {
+          "timing": {
+            "samples": 2209,
+            "p50": 6.8,
+            "p95": 14.15,
+            "p99": 17.63,
+            "p999": 25.57,
+            "max": 27.64
+          },
+          "supported": true,
+          "rejected": 0,
+          "remaining": 2,
+          "renderSubmissions": 4645
+        },
+        "frames": {
+          "samples": 2193,
+          "p50": 8.8,
+          "p95": 24.7,
+          "p99": 32.9,
+          "p999": 58.4,
+          "max": 72.7
+        }
+      },
+      "verifiedQuest": true,
+      "parity": {
+        "rigs": 97,
+        "shared": 679,
+        "changed": 0,
+        "max": 0,
+        "mean": 0,
+        "triangles": [
+          4722835,
+          4722835
+        ],
+        "calls": [
+          948,
+          948
+        ],
+        "error": 0
+      }
+    }
+  ]
+}

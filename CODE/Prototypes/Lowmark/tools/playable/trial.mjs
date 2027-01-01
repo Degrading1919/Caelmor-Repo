@@ -155,6 +155,7 @@ for (const [i, variant] of variants.entries()) {
   await page.waitForFunction(() => window.lab.live.journal.flags.includes('BW_started'), null, {timeout:12000});
   if(args.includes('--gpu-timing')) await page.evaluate(installTraversalProbe,{policy:'stock',gpuTiming:true});
   await page.evaluate(()=>{window.lab.trace=[]});
+  const finishCosts=args.includes('--costs')?await (await import('./costs.mjs')).costs(page,args.includes('--driver')):null;
   await page.evaluate(beginProbe);
   await walk(page, ...at(0,22), 120000);
   const walked = await page.evaluate(() => {
@@ -165,6 +166,7 @@ for (const [i, variant] of variants.entries()) {
     importedAvatar: L.player.userData.body?.name || null,
     trace:L.trace.splice(0), fieldViews:globalThis.fieldFrames, pass: L.r.rangePass?.stats, profile: window.__readTraversalProbe?.()};
   });
+  if(finishCosts)walked.costs=await finishCosts();
   if(population)assert.equal(population.ready,crowdCount);
   if(crowdCount)assert(walked.peers>=Math.floor(crowdCount*.65),'The market did not receive its representative peer population');
   if(args.includes('--glb'))assert(walked.importedAvatar,'The imported player rig did not load');

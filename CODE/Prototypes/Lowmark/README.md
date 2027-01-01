@@ -51,6 +51,8 @@ See the [runtime optimization record](research/Runtime_Optimization.md) for the 
 
 The [architecture experiments](research/Runtime_Architecture_Frontier.md) compare a standalone renderer and alternative replication layouts using test workloads built from Caelmor assets.
 
+The [unified runtime experiments](research/Runtime_Unified.md) measure direct replication, 96-player character costs and compiled fields up to 100,000 placements.
+
 The [renderer and authority trials](research/Runtime_Renderer_Trials.md) compare WebGL2 draw paths, WebGPU presentation, character palettes and direct authority field replication.
 
 The [playable runtime comparison](research/Runtime_Playable_Comparison.md) includes launch commands, local archive formats, matched progression checks and constrained live socket tests.

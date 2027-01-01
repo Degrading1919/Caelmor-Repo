@@ -67,6 +67,16 @@ export function encoder({knownCatalogue = null, authorityCatalogue = null, size 
   if (frame.cat && knownCatalogue && authorityCatalogue?.hash === knownCatalogue && text === authorityCatalogue.text) {
    return {kind: 'catalogue', text: JSON.stringify(['c', knownCatalogue])};
   }
+  if (frame.vi) previous=frame.vi;
+  if (frame.vd) {
+   if(!previous)throw Error('Missing full field view');
+   const changes={};
+   for(const [name,value] of Object.entries(frame.vd)) changes[name]=patch(previous[name],value);
+   previous={...previous,...frame.vd};
+   const {vd,...events}=frame;
+   const candidate=JSON.stringify(['fields',events,changes]);
+   if(size(candidate)<size(text))return {kind:'view',text:candidate};
+  }
   if (typeof frame.v !== 'string') return {kind: 'raw', text};
   const body = JSON.parse(frame.v);
   const base = revision++;
@@ -88,13 +98,40 @@ export function decoder(catalogue = null) {
   const frame = JSON.parse(text);
   if (Array.isArray(frame)) {
    if (frame[0] === 'c' && catalogue?.hash === frame[1]) return catalogue.frame;
+   if(frame[0]==='fields'){
+    if(!previous)throw Error('Missing field baseline');
+    const vd={};
+    for(const [name,delta] of Object.entries(frame[2])) vd[name]=restore(previous[name],delta);
+    previous={...previous,...vd};
+    return {...frame[1],vd};
+   }
    if (frame[0] !== 'v' || frame[1] !== revision++ || previous === undefined) throw new Error('Unexpected carrier state');
    previous = restore(previous, frame[3]);
    return {...frame[2], v: JSON.stringify(previous)};
   }
+  if(frame.vi)previous=frame.vi;
+  if(frame.vd)previous={...previous,...frame.vd};
   if (typeof frame.v === 'string') {previous = JSON.parse(frame.v); revision++}
   return frame;
  };
+}
+
+// A native field message preserves row order and uses a string only for
+// an unchanged target. Absence removes a target from the subscription.
+export function applyFields(view,frame,stats) {
+ if(frame.vi)return frame.vi;
+ if(!view || !frame.vd)throw Error('Missing session view');
+ const next={...view,...frame.vd};
+ if(frame.vd.near) {
+  const prior=new Map(view.near.map(item=>[item.id,item]));
+  next.near=frame.vd.near.map(item=>{
+   if(typeof item!=='string')return item;
+   if(!prior.has(item))throw Error('Unknown cached target');
+   if(stats)stats.references++;
+   return prior.get(item);
+  });
+ }
+ return next;
 }
 
 export function semantic(frame) {

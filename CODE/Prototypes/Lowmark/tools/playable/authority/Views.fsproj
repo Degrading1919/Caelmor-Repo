@@ -8,6 +8,7 @@
     <Reference Include="FSharp.Core">
       <HintPath>$(MSBuildSDKsPath)/../FSharp/FSharp.Core.dll</HintPath>
     </Reference>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
     <Compile Include="Views.fs" />
   </ItemGroup>
 </Project>

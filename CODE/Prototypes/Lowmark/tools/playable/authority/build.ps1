@@ -22,6 +22,58 @@ foreach ($pair in @(@('Serialize','Prepare'),@('SerializeToUtf8Bytes','Emit'))) 
     $processor.InsertBefore($calls[0],$processor.Create([Mono.Cecil.Cil.OpCodes]::Ldarg_0))
     $calls[0].Operand=$module.ImportReference($method)
 }
+if ($env:LAB_PROJECTION -eq '1') {
+    $extra=$module.GetType('Resident').Methods | Where-Object Name -eq Extra
+    $il=$extra.Body.GetILProcessor()
+    $code=$extra.Body.Instructions
+    $label=$code | Where-Object { $_.OpCode.Name -eq 'ldstr' -and $_.Operand -eq 'skills' }
+    $after=($code | Where-Object { $_.OpCode.Name -eq 'ldstr' -and $_.Operand -eq 'bag' }).Previous
+    $game=$module.GetType('Resident').Fields | Where-Object Name -eq Game
+    if ($label.Previous.OpCode.Name -ne 'ldarg.1' -or $label.Next.Next.Operand.Name -ne 'skills' -or
+        $after.Previous.Operand.Name -ne 'set_Item') {throw 'Recheck skill projection boundaries'}
+    $ops=[Mono.Cecil.Cil.OpCodes]
+    $before=$label.Previous
+    foreach ($name in 'Skip','Remember') {
+        $target=if($name -eq 'Skip'){$before}else{$after}
+        $il.InsertBefore($target,$il.Create($ops::Ldarg_0))
+        $il.InsertBefore($target,$il.Create($ops::Ldfld,$game))
+        $il.InsertBefore($target,$il.Create($ops::Ldarg_1))
+        if($name -eq 'Skip') {
+            $il.InsertBefore($target,$il.Create($ops::Call,$label.Next.Operand))
+            $il.InsertBefore($target,$il.Create($ops::Ldfld,$label.Next.Next.Operand))
+            $il.InsertBefore($target,$il.Create($ops::Ldlen))
+            $il.InsertBefore($target,$il.Create($ops::Conv_I4))
+        }
+        $method=$codec.MainModule.GetType('LowmarkExperiment.Codec').Methods | Where-Object Name -eq $name
+        $il.InsertBefore($target,$il.Create($ops::Call,$module.ImportReference($method)))
+        if($name -eq 'Skip') {$il.InsertBefore($target,$il.Create($ops::Brtrue,$after))}
+    }
+}
+if ($env:LAB_NATIVE -eq '1') {
+    $hostType=$module.GetType('Host')
+    $socket=$hostType.NestedTypes | Where-Object Name -like '<Socket>*'
+    $body=($socket.Methods | Where-Object Name -eq MoveNext).Body
+    $il=$body.GetILProcessor()
+    $ops=[Mono.Cecil.Cil.OpCodes]
+    $codecType=$codec.MainModule.GetType('LowmarkExperiment.Codec')
+    $accept=$body.Instructions | Where-Object { $_.Operand.Name -eq 'AcceptWebSocketAsync' }
+    $accept.OpCode=$ops::Call
+    $accept.Operand=$module.ImportReference(($codecType.Methods | Where-Object Name -eq Accept))
+    $ctor=$body.Instructions | Where-Object { $_.OpCode.Name -eq 'newobj' -and $_.Operand.DeclaringType.Name -eq 'Link' }
+    $target=$ctor.Next
+    $il.InsertBefore($target,$il.Create($ops::Dup))
+    $il.InsertBefore($target,$il.Create($ops::Ldarg_0))
+    $il.InsertBefore($target,$il.Create($ops::Ldfld,($socket.Fields | Where-Object Name -eq ctx)))
+    $il.InsertBefore($target,$il.Create($ops::Call,$module.ImportReference(($codecType.Methods | Where-Object Name -eq Register))))
+    $body=($hostType.Methods | Where-Object Name -eq Frame).Body
+    $il=$body.GetILProcessor()
+    $load=$body.Instructions | Where-Object { $_.Operand.Name -eq 'Catalogue' -and $_.Next.Operand.Name -eq 'TryWrite' }
+    $local=$load.Previous.Previous.Previous.Operand
+    if ($local.VariableType.Name -ne 'Link') {throw 'Inspect session local'}
+    $target=$load.Next
+    $il.InsertBefore($target,$il.Create($ops::Ldloc,$local))
+    $il.InsertBefore($target,$il.Create($ops::Call,$module.ImportReference(($codecType.Methods | Where-Object Name -eq Catalogue))))
+}
 $assembly.Write("$dest/LowmarkHost.dll")
 $assembly.Dispose()
 $codec.Dispose()
