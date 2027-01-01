@@ -33,7 +33,18 @@ if (mode === 'capture') {
  net = 'import {decoder as installedDecoder, installKnowledge} from "/installed/wire.mjs";\nconst knownCatalogue = await installKnowledge();\n' + net;
  const socket = "const socket = new WebSocket((location.protocol === 'https:' ? 'wss://' : 'ws://') + location.host + '/live');";
  net = replace(net, socket, socket.replace("'/live'", "'/live?known=' + (knownCatalogue?.hash || '')") + '\n const decode = installedDecoder(knownCatalogue);');
- net = replace(net, 'const f = JSON.parse(e.data);', 'const f = decode(e.data);');
+ if (args.includes('--fields')) {
+  net = replace(net, 'const decode = installedDecoder(knownCatalogue);',
+   'const decode = installedDecoder(knownCatalogue); let fields;');
+  net = replace(net, 'const f = JSON.parse(e.data);', `const f = decode(e.data);
+   if (f.vi || f.vd) {
+    if (!f.vi && !fields) throw Error('Missing session view');
+    fields=f.vi || {...fields,...f.vd};
+    f.v=structuredClone(fields);
+    globalThis.fieldFrames=(globalThis.fieldFrames||0)+1;
+   }`);
+  net=replace(net,'view = JSON.parse(f.v);',"view = typeof f.v === 'string' ? JSON.parse(f.v) : f.v;");
+ } else net = replace(net, 'const f = JSON.parse(e.data);', 'const f = decode(e.data);');
  put('/core/net.js', net);
 
  if (variant !== 'procedural') {
@@ -105,6 +116,72 @@ if (mode === 'capture') {
   const existing = input.get(key);
   put(key, (Buffer.isBuffer(existing) ? existing.toString('utf8') : await read(key)) + '\n// Launcher patch rehearsal.\n');
  }
- const built = await buildPack(index, input, {gzip: !args.includes('--raw'), previous: opt('--previous', null), metadata: {variant}});
+ const engine = opt('--engine', '');
+ if (engine) {
+  const supported = new Set(['direct','range','fine','rig','bounds','depth','gpu']);
+  const parts = engine.split('-');
+  if (parts.some(part => !supported.has(part)) ||
+      (parts.includes('bounds') && !parts.includes('rig')) ||
+      (parts.includes('fine') && !parts.includes('range'))) {
+   throw Error('Invalid rendering experiment '+engine);
+  }
+  if (!opt('--index')) throw Error('Give each rendering experiment a separate --index path');
+  const module = '/node_modules/three/build/three.module.js';
+  input.set('/installed/ranges.mjs', join(local,'ranges.mjs'));
+  const call = 'renderer.render( drawStart, drawCount );';
+  const sort = 'currentRenderList.sort( _opaqueSort, _transparentSort );';
+  let driver = replace(await read(module), sort,
+   'currentRenderList.sort( _this.rangePass?.active && _this.rangePass.sort || _opaqueSort, _transparentSort );');
+  if (engine.includes('rig')) {
+   const body='/kit/body.js';
+   const create='const bones = {}, parts = {};';
+   put(body,replace(await read(body),create,create+`
+ const palettes=[];
+ root.traverse(mesh=>{
+  if (!mesh.isSkinnedMesh) return;
+  const {bones,boneInverses}=mesh.skeleton;
+  const prior=palettes.find(p=>p.bones.length===bones.length &&
+   p.bones.every((b,i)=>b===bones[i] && p.boneInverses[i].equals(boneInverses[i])));
+  if (prior) {
+   const original=mesh.skeleton;
+   mesh.skeleton=prior;
+   mesh.selectPalette=shared=>{mesh.skeleton=shared?prior:original};
+  }
+  else palettes.push(mesh.skeleton);
+ });
+ root.userData.paletteCount=palettes.length;`));
+  }
+  if(engine.includes('bounds')) {
+   const visit='function projectObject( object, camera, groupOrder, sortObjects ) {';
+   driver=replace(driver,visit,visit+'\nif (_this.rangePass?.reject(object,_frustum,camera)) return;');
+  }
+  const direct=engine.includes('direct');
+  if(direct) {
+   input.set('/installed/commands.mjs',join(local,'commands.mjs'));
+   const first='this.renderBufferDirect = function ( camera, scene, geometry, material, object, group ) {';
+   const list='function renderObjects( renderList, scene, camera ) {';
+   driver=replace(driver,first,first+
+    '\nif (_this.direct?.issue(camera,scene,geometry,material,object,group,state,bindingStates,attributes,properties,info)) return;');
+   driver=replace(driver,list,list+'\n_this.direct?.reset();');
+  }
+  put(module, replace(driver,call,
+   'if (!_this.rangePass?.submit(renderer,object,geometry,material,camera,drawStart,drawCount,extensions)) '+call));
+  const hybrid = engine.includes('gpu');
+  if (hybrid) {
+   input.set('/installed/composite.mjs',join(local,'composite.mjs'));
+   const fx='/whisperflow/finish.js';
+   put(fx,replace(await read(fx),'r.render(screen,camera)','if (!r.present(image)) r.render(screen,camera)'));
+  }
+  const app = '/core/app.js';
+  const hook = 'const draw = finish(r);';
+  let appSource=await read(app);
+  if(hybrid) appSource=replace(appSource,'else draw(scene, cam);',
+   'else {r.rangePass.active=!talk?.open;draw(scene, cam);}');
+  put(app, 'import {createRanges} from "/installed/ranges.mjs";\n' + replace(appSource,hook,hook+
+   '\nr.rangePass=createRanges(T,'+JSON.stringify(engine)+'); globalThis.renderTrial={draw,pass:r.rangePass};'+
+   (direct ? 'r.direct=(await import("/installed/commands.mjs")).commands(T,r,'+JSON.stringify(engine)+');' : '')+
+   (hybrid ? 'r.present=await (await import("/installed/composite.mjs")).presenter(T,r);' : '')));
+ }
+ const built = await buildPack(index, input, {gzip: !args.includes('--raw'), previous: opt('--previous', null), metadata: engine ? {variant,engine,fields:args.includes('--fields')} : {variant}});
  console.log(JSON.stringify({index, variant, ...built.totals}));
 } else throw new Error('Use capture or install');

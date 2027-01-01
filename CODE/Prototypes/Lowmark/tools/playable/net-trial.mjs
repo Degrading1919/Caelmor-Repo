@@ -92,6 +92,7 @@ async function link(destination) {
 
 function attach(bot, destination, origin, stats, reference) {
  const decode = decoder(reference);
+ let view;
  bot.ready=false; bot.intent=new Map(); bot.started=performance.now();
  const url = destination + (reference ? `?known=${reference.hash}` : '');
  const ws=bot.ws=new WebSocket(url,{origin,headers:{Host:new URL(origin).host,Cookie:'lowmark='+cookie(bot.id)}});
@@ -106,6 +107,13 @@ function attach(bot, destination, origin, stats, reference) {
   if (bot.ws!==ws) return;
   try {
    const frame = decode(buffer.toString());
+   if (frame.vi || frame.vd) {
+    if (frame.vd && !view) throw Error('Missing authoritative baseline');
+    view=frame.vi || {...view,...frame.vd};
+    if (!view.journal || !view.near) throw Error('Invalid reconstructed view');
+    if(frame.vi) stats.full++; else stats.partial++;
+    frame.v=view;
+   }
    const now=performance.now();
    stats.received += buffer.length; stats.messages++;
    if (frame.me !== undefined) {
@@ -132,10 +140,11 @@ async function until(fn, time) {
  return fn();
 }
 
-const fresh = () => ({errors:0,unexpectedCloses:0, closeCodes:{},received:0,messages:0,views:0,joinMs:[],rejoinMs:[],rejoinDistances:[],ackMs:[]});
+const fresh = () => ({full:0,partial:0,errors:0,unexpectedCloses:0, closeCodes:{},received:0,messages:0,views:0,joinMs:[],rejoinMs:[],rejoinDistances:[],ackMs:[]});
 const report = [];
 for (const mode of opt('--modes','plain,delta,deflate,delta-deflate').split(',')) {
- const gatewayCase=await gateway({hostPort:+PORT,indexPath,wire:mode,verify:true});
+ const direct=mode==='direct';
+ const gatewayCase=direct ? {url:'http://127.0.0.1:'+PORT,stats:{failures:0,rawGameBytes:0},async close(){}} : await gateway({hostPort:+PORT,indexPath,wire:mode,verify:true});
  const proxy=await link(gatewayCase.url);
  const stats=fresh();
  const memoryStart=process.memoryUsage();
@@ -173,7 +182,7 @@ for (const mode of opt('--modes','plain,delta,deflate,delta-deflate').split(',')
     const cohort=bots.filter(b=>b.ready && (b.index+wave)%6===0);
     for(const b of cohort){b.planned=true;b.before=b.at;b.ws.terminate()}
     assert(await until(()=>cohort.every(b=>b.ws.readyState===WebSocket.CLOSED),6000),'Old client sockets did not close');
-    assert(await until(()=>gatewayCase.stats.active<=bots.length-cohort.length,6000),'Old relay sessions did not release');
+    if(!direct) assert(await until(()=>gatewayCase.stats.active<=bots.length-cohort.length,6000),'Old relay sessions did not release');
     await sleep(400);
     for(const b of cohort){b.planned=false;attach(b,proxy.url,gatewayCase.url,stats,known)}
    }
@@ -182,12 +191,12 @@ for (const mode of opt('--modes','plain,delta,deflate,delta-deflate').split(',')
   observe();
   const time=(performance.now()-measuredStart)/1000, playerSeconds=connectedMs/1000;
   const ready=bots.filter(b=>b.ready).length;
-  const round={mode, options,time,playerSeconds,ready, errors:stats.errors,unexpectedCloses:stats.unexpectedCloses,closeCodes:stats.closeCodes,
+  const round={mode, full:stats.full, partial:stats.partial, views:stats.views, options,time,playerSeconds,ready, errors:stats.errors,unexpectedCloses:stats.unexpectedCloses,closeCodes:stats.closeCodes,
    joined:stats.joinMs.length, joinMs:distribution(stats.joinMs), rejoined:stats.rejoinMs.length,
    rejoinMs:distribution(stats.rejoinMs), rejoinDistance:distribution(stats.rejoinDistances),ackMs:distribution(stats.ackMs),
    delivery:{applicationIn:(stats.received-receivedStart)/playerSeconds,tcpDown:(proxy.totals.down-counts.down)/playerSeconds,
-    tcpUp:(proxy.totals.up-counts.up)/playerSeconds, original:(gatewayCase.stats.rawGameBytes-atStart.rawGameBytes)/playerSeconds},
-   startup:{tcpDown:counts.down,rawGame:atStart.rawGameBytes,encodedGame:atStart.encodedGameBytes},
+    tcpUp:(proxy.totals.up-counts.up)/playerSeconds, original:direct ? null : (gatewayCase.stats.rawGameBytes-atStart.rawGameBytes)/playerSeconds},
+   startup:{tcpDown:counts.down,rawGame:direct ? null : atStart.rawGameBytes,encodedGame:atStart.encodedGameBytes},
    queue:{...proxy.totals},stats:{...gatewayCase.stats},replayCpuMicros:process.cpuUsage(cpuStart),memoryStart,memorySamples,memoryEnd:process.memoryUsage()};
   report.push(round);
   console.log(JSON.stringify(round));
@@ -199,6 +208,8 @@ for (const mode of opt('--modes','plain,delta,deflate,delta-deflate').split(',')
   await proxy.close();await gatewayCase.close();
  }
 }
+
+if(args.includes('--direct-only') && report.every(round=>round.mode==='direct')) process.exit(0);
 
 // Deliberately impossible link, then reconnect through a normal path. Queue
 // exhaustion fails closed rather than losing ordered authority events.

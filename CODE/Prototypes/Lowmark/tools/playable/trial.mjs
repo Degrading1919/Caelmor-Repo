@@ -21,6 +21,7 @@ const source = process.env.ID || '0000000000000000000000000000b047';
 const variants = opt('--variants','stock,procedural,shore,compiled,compiled-raw').split(',');
 if(variants.includes('native')&&!opt('--native'))throw new Error('Supply the running native archive URL');
 const installed = opt('--installed','.work/installed');
+const fields=args.includes('--fields');
 const crowdCount = Number(opt('--crowd',0));
 const template = JSON.parse(await readFile(`.work/${RUN}/${source}.save`, 'utf8'));
 const modes = [];
@@ -121,7 +122,7 @@ for (const [i, variant] of variants.entries()) {
  const pack = variant !== 'stock';
  const indexPath = pack ? join(installed, `${variant === 'native' ? 'compiled' : variant}.json`) : undefined;
  const gw = await gateway({hostPort: Number(PORT), indexPath, nativeUrl: variant === 'native' ? opt('--native') : undefined,
-  wire: pack ? 'delta' : 'plain', verify: true});
+  wire: pack && !fields ? 'delta' : 'plain', verify: true});
  const browser = await launch({gpu, extra: ['--disable-gpu-vsync','--disable-frame-rate-limit']});
  let population;
  try {
@@ -131,7 +132,7 @@ for (const [i, variant] of variants.entries()) {
   await context.addCookies([{name:'lowmark', value:cookie(id), domain:'127.0.0.1', path:'/', httpOnly:true, sameSite:'Strict'}]);
   const page = await context.newPage();
   const errors = [];
-  page.on('pageerror', e => errors.push(String(e)));
+  page.on('pageerror', e => {errors.push(String(e)); console.error(String(e))});
   page.on('console', m => {if (m.type() === 'error') errors.push(m.text())});
   await page.addInitScript(beginProbe);
   await page.goto(gw.url + '/?auto' + (args.includes('--glb') ? '&body=glb' : ''));
@@ -153,6 +154,7 @@ for (const [i, variant] of variants.entries()) {
   await page.evaluate(() => window.lab.live.send('act', 'BW_start', 0, 0));
   await page.waitForFunction(() => window.lab.live.journal.flags.includes('BW_started'), null, {timeout:12000});
   if(args.includes('--gpu-timing')) await page.evaluate(installTraversalProbe,{policy:'stock',gpuTiming:true});
+  await page.evaluate(()=>{window.lab.trace=[]});
   await page.evaluate(beginProbe);
   await walk(page, ...at(0,22), 120000);
   const walked = await page.evaluate(() => {
@@ -161,7 +163,7 @@ for (const [i, variant] of variants.entries()) {
    return {where: [L.live.state.me.x,L.live.state.me.z], stage: L.live.journal.stages,
     started: L.live.journal.flags.includes('BW_started'), frames: p.frames, peers: L.live.state.peers.length,
     importedAvatar: L.player.userData.body?.name || null,
-    profile: window.__readTraversalProbe?.()};
+    trace:L.trace.splice(0), fieldViews:globalThis.fieldFrames, pass: L.r.rangePass?.stats, profile: window.__readTraversalProbe?.()};
   });
   if(population)assert.equal(population.ready,crowdCount);
   if(crowdCount)assert(walked.peers>=Math.floor(crowdCount*.65),'The market did not receive its representative peer population');
@@ -170,20 +172,88 @@ for (const [i, variant] of variants.entries()) {
   await page.evaluate(([x,z]) => window.lab.shot([x,2,z,22,.6 - Math.PI/4,24,50]), at(0,22));
   await settle(page, 1000);
   await page.screenshot({path: join(out, `${i}-${variant}.jpg`), quality: 93});
+  const compare = () => page.evaluate(async () => {
+   if (!globalThis.renderTrial) return;
+   const {draw,pass}=renderTrial, {r,scene,cam}=window.lab;
+   const gl=r.getContext(), width=gl.drawingBufferWidth, height=gl.drawingBufferHeight;
+   function snapshot(active) {
+    pass.active=active;
+    scene.traverse(o=>o.selectPalette?.(active));
+    r.shadowMap.needsUpdate=true;
+    r.info.reset();
+    draw(scene,cam);
+    const bytes=new Uint8Array(width*height*4);
+    gl.readPixels(0,0,width,height,gl.RGBA,gl.UNSIGNED_BYTE,bytes);
+    return {bytes,triangles:r.info.render.triangles,calls:r.info.render.calls};
+   }
+   const a=snapshot(false);
+   if(r.present) pass.capture=true;
+   const b=snapshot(true);
+   if(r.present) b.bytes=await pass.read();
+   let changed=0,max=0,total=0;
+   for(let i=0;i<a.bytes.length;i++) {
+    const d=Math.abs(a.bytes[i]-b.bytes[i]);
+    if(d) changed++;
+    max=Math.max(max,d);total+=d;
+   }
+   let rigs=0,shared=0;
+   scene.traverse(o=>{if(o.userData.paletteCount)rigs++;if(o.selectPalette)shared++});
+   return {rigs,shared,changed,max,mean:total/a.bytes.length,triangles:[a.triangles,b.triangles],calls:[a.calls,b.calls],error:gl.getError()};
+  });
+  const parity=await compare();
+  const views=[], blocks=[];
+  if (args.includes('--paired')) {
+   assert(parity && !variant.includes('gpu'));
+   for(const angle of [1.3,3.4,5.6]) {
+    await page.evaluate(([x,z,a])=>window.lab.shot([x,2,z,22,a,24,50]),[...at(0,22),angle]);
+    await settle(page,350);
+    views.push(await compare());
+   }
+   for(const enabled of [false,true,true,false,true,false,false,true]) {
+    const samples=await page.evaluate(async enabled=>{
+     const {r}=window.lab;
+     r.rangePass.active=enabled;
+     window.lab.scene.traverse(o=>o.selectPalette?.(enabled));
+     const next=()=>new Promise(ok=>requestAnimationFrame(ok));
+     for(let i=0;i<16;i++)await next();
+     const render=r.render, cpu=[],frames=[];
+     let work=0;
+     r.render=function(...args) {
+      const start=performance.now();
+      render.apply(this,args);
+      work+=performance.now()-start;
+     };
+     try {
+      let last=await next();
+      for(let i=0;i<120;i++) {
+       work=0;
+       const now=await next();
+       frames.push(now-last);cpu.push(work);last=now;
+      }
+     } finally {r.render=render}
+     return {frames,cpu};
+    },enabled);
+    blocks.push({enabled,frames:distribution(samples.frames),submission:distribution(samples.cpu)});
+   }
+  }
   const endProcess = memory ? await readBrowserMemory(memory) : null;
   if (errors.length) throw new Error(errors.join('\n'));
   if (variant.startsWith('compiled') || variant === 'native') assert(cold.scene?.shore === 1 && cold.scene?.town === 1, 'Compiled hydration did not run');
   if (variant === 'shore') assert(cold.scene?.shore === 1 && cold.scene?.town === 0, 'Shore hydration did not run');
-  if (pack) assert(gw.stats.authorityAssetRequests === 0 && gw.stats.installedBytes > 0 && gw.stats.catalogueRefs === 1 + crowdCount);
+  if (pack) assert(gw.stats.authorityAssetRequests === 0 && gw.stats.installedBytes > 0 && gw.stats.catalogueRefs === (fields ? 0 : 1 + crowdCount));
+  if(fields)assert(walked.fieldViews>1,'No authority field updates');
   if (modes.length) assert.deepEqual(geometry, modes[0].geometry, 'Playable scene geometry or presentation flags differed');
   const {frames: cFrames, ...c} = cold;
-  const {frames: wFrames, profile, ...w} = walked;
+  const {frames: wFrames, profile, trace, ...w} = walked;
+  w.cpuSlices=[1,2,3,4,5,6].map(index=>distribution(trace.map(row=>row[index])));
+  w.frameMeanMs=wFrames.reduce((sum,x)=>sum+x,0)/wFrames.length;
+  w.over=[16.67,33.33,100].map(limit=>wFrames.filter(ms=>ms>limit).length);
   if (profile) w.gpu={timing:distribution(profile.gpu),supported:profile.gpuTimerSupported,rejected:profile.gpuDropped,remaining:profile.gpuUnresolved,renderSubmissions:profile.submittedRenderCalls};
-  const row = {variant, gpu: await renderer(page), width, height, geometry, cold: {...c, frames: distribution(cFrames)},
+  const row = {variant, parity, views, blocks, gpu: await renderer(page), width, height, geometry, cold: {...c, frames: distribution(cFrames)},
    walk: {...w, frames: distribution(wFrames)}, verifiedQuest: walked.started, startProcess, endProcess, net: {...gw.stats}};
   modes.push(row);
   await writeFile(join(out,'playable.json'), JSON.stringify(modes,null,2));
   console.log(JSON.stringify({variant, resident: c.residentMs, cold: row.cold.frames, walk: row.walk.frames, scene: c.scene, quest: true,
-   wire: row.net.encodedGameBytes, fromAuthority: row.net.authorityAssetBytes, installed: row.net.installedBytes}));
+   pass:w.pass, parity, wire: row.net.encodedGameBytes, fromAuthority: row.net.authorityAssetBytes, installed: row.net.installedBytes}));
  } finally {population?.close();await browser.close(); await gw.close()}
 }

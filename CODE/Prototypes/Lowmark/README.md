@@ -51,6 +51,8 @@ See the [runtime optimization record](research/Runtime_Optimization.md) for the 
 
 The [architecture experiments](research/Runtime_Architecture_Frontier.md) compare a standalone renderer and alternative replication layouts using test workloads built from Caelmor assets.
 
+The [renderer and authority trials](research/Runtime_Renderer_Trials.md) compare WebGL2 draw paths, WebGPU presentation, character palettes and direct authority field replication.
+
 The [playable runtime comparison](research/Runtime_Playable_Comparison.md) includes launch commands, local archive formats, matched progression checks and constrained live socket tests.
 
 ### Deployment
