@@ -1,5 +1,7 @@
 import * as T from 'three';
 import { Mesher } from './kit/mesher.js';
+import { plantKit } from './core/verge.js';
+import { rng } from './core/world.js';
 import { riverTree, stump } from './kit/trees.js';
 import { barrel, crate, sack, bench, hurdle, basket, slatCrate, bucket, trestle, wheelbarrow, logPile, chair, table } from './kit/props.js';
 import { H } from './whisperflow/land.js';
@@ -34,7 +36,8 @@ export function setTransform(group, transform) {
 }
 export function makeInstance(asset) {
   if (!library.has(asset)) {
-    const mesher = new Mesher(9041);
+    const plant = asset === 'river-tree' || asset === 'stump' ? plantKit({ value: 0 }, { value: 0 }, rng) : undefined;
+    const mesher = new Mesher(9041, plant ? { bark: plant.bark, leaf: plant.leaf } : {});
     factories[asset](mesher, 0, 0, 0);
     library.set(asset, Object.freeze(mesher.build(asset)));
   }

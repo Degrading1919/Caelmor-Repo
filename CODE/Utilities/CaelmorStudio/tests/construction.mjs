@@ -69,8 +69,19 @@ try {
   await props.locator('canvas[data-frame-ready]').waitFor();
   await page.screenshot({ path: resolve(shots,'01-expanded-environment-library.png') });
   await props.getByLabel('Asset category', { exact: true }).selectOption('Vegetation');
-  await props.getByRole('button', { name: 'Place River tree' }).waitFor();
+  const canopy = props.getByRole('button', { name: 'Place River tree' }).locator('img');
+  await canopy.waitFor();
+  const shades = await canopy.evaluate(async img => {
+    await img.decode();
+    const canvas = document.createElement('canvas');
+    canvas.width = img.naturalWidth; canvas.height = img.naturalHeight;
+    const ctx = canvas.getContext('2d'); ctx.drawImage(img,0,0);
+    const p = ctx.getImageData(0,0,canvas.width,canvas.height).data, values = new Set();
+    for (let i=0; i<p.length; i+=4) values.add((p[i] << 16) | (p[i+1] << 8) | p[i+2]);
+    return values.size;
+  });
   await page.screenshot({ path: resolve(shots,'01b-vegetation-catalogue.png') });
+  assert.ok(shades > 8, 'Vegetation thumbnail contains rendered geometry (' + shades + ' colors)');
   await page.getByRole('button',{ name:'Build shed' }).click();
   const frame = page.frameLocator('iframe[title="Landing construction lab"]');
   await frame.getByRole('button',{ name:'New empty' }).waitFor().catch(async err => { throw Error((await frame.locator('#status').textContent()) + '\n' + err.message); });

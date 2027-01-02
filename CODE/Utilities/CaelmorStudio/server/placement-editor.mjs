@@ -313,6 +313,8 @@ export function setupEditor({ atlas, view, mount, scene, panel, camera, control,
         const prop = makeInstance(asset.id);
         const box = new T.Box3().setFromObject(prop), center = box.getCenter(new T.Vector3()), size = box.getSize(new T.Vector3());
         const distance = Math.max(size.x, size.y, size.z) * 2.5;
+        cam.far = Math.max(30, distance * 3);
+        cam.updateProjectionMatrix();
         cam.position.copy(center).add(new T.Vector3(.9, .63, .88).multiplyScalar(distance)); cam.lookAt(center);
         stage.add(prop); renderer.render(stage, cam); stage.remove(prop);
         thumbnails.set(asset.id, { uri: renderer.domElement.toDataURL(), size: size.toArray().map(num) });

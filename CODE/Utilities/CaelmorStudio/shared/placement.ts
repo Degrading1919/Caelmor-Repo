@@ -22,9 +22,9 @@ export const placementAssets: PlacementAsset[] = [
   { id: 'chair', name: 'Timber chair', category: 'Furniture', source: kit + ' · chair', size: [.5, .84, .46] },
   { id: 'table', name: 'Plank table', category: 'Furniture', source: kit + ' · table', size: [1.5, .81, .75] },
   { id: 'river-tree', name: 'River tree', category: 'Vegetation', source: 'CODE/Prototypes/Lowmark/kit/trees.js · riverTree',
-    size: [6, 9, 6], requirement: 'Terrain contact. Decorative roots and trunk have no host collider in this draft.' },
+    size: [12.77, 12.09, 11.02], requirement: 'Terrain contact. Decorative roots and trunk have no host collider in this draft.' },
   { id: 'stump', name: 'Cut stump', category: 'Vegetation', source: 'CODE/Prototypes/Lowmark/kit/trees.js · stump',
-    size: [1.2, .55, 1.2], requirement: 'Terrain contact. Decorative only.' }
+    size: [.85, .62, .81], requirement: 'Terrain contact. Decorative only.' }
 ];
 export const transformsEqual = (a: Transform, b: Transform) =>
   a.x === b.x && a.z === b.z && a.offset === b.offset && a.yaw === b.yaw;
