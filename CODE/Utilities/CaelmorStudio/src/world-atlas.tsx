@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Box, ChevronRight, Crosshair, Layers3, MapPin, Search } from 'lucide-react';
 import { atlasLayers, type Atlas, type AtlasLayer, type AtlasObject, type Bounds, type Point } from '../shared/atlas.js';
+import type { HostPlacement, Placement } from '../shared/placement.js';
 import type { Detail, Entry, Note } from '../shared/types.js';
 import { api, message, request } from './api.js';
 import { Inspector } from './detail.js';
@@ -11,10 +12,10 @@ import './atlas.css';
 const initialLayers = atlasLayers.filter(l => !['Navigation', 'Collision', 'Quadrants', 'Snapshot'].includes(l));
 const metric = (p: Point) => p.map(n => n.toFixed(2)).join(', ');
 const prefKey = 'caelmor.studio.atlas';
-function preferences(): { layers: AtlasLayer[]; focus: string; view?: View; labels: boolean } {
+function preferences(): { layers: AtlasLayer[]; focus: string; view?: View; labels: boolean; opacity?: Partial<Record<AtlasLayer, number>> } {
   try {
     const value = JSON.parse(localStorage.getItem(prefKey) || '{}');
-    return { layers: Array.isArray(value.layers) ? atlasLayers.filter(l => value.layers.includes(l)) : initialLayers,
+    return { opacity: typeof value.opacity === 'object' && value.opacity ? value.opacity : {}, layers: Array.isArray(value.layers) ? atlasLayers.filter(l => value.layers.includes(l)) : initialLayers,
       focus: typeof value.focus === 'string' ? value.focus : '', labels: value.labels !== false,
       view: value.view && Array.isArray(value.view.center) && value.view.center.length === 2 &&
         value.view.center.every(Number.isFinite) && Number.isFinite(value.view.width) && value.view.width >= 12 &&
@@ -92,6 +93,10 @@ export function WorldAtlas({ focusKey, revision, catalogue, open, notes, save }:
   const [error, setError] = useState('');
   const [layers, setLayers] = useState(stored.layers);
   const [labels, setLabels] = useState(stored.labels);
+  const [opacity, setOpacity] = useState(stored.opacity || {});
+  const [measure, setMeasure] = useState<'off' | 'distance' | 'area'>('off');
+  const [draftOverlay, showDraftOverlay] = useState(false);
+  const atlasShell = useRef<HTMLElement>(null);
   const [focus, setFocus] = useState(stored.focus);
   const [view, setView] = useState<View | undefined>(stored.view);
   const [selected, setSelected] = useState<string>();
@@ -99,7 +104,20 @@ export function WorldAtlas({ focusKey, revision, catalogue, open, notes, save }:
   const [type, setType] = useState<AtlasLayer | ''>('');
   const [authority, setAuthority] = useState<AtlasObject['authority'] | ''>('');
   const [layerPanel, setLayerPanel] = useState(false);
-  const [mode, setMode] = useState<'map' | 'scene'>('map');
+  const [mode, setMode] = useState<'map' | 'scene' | 'editor'>('map');
+  const [immersive, setImmersive] = useState(false);
+  const [drafts, setDrafts] = useState<Placement[]>([]);
+  const [fixture, setFixture] = useState<number>();
+  const [host, setHost] = useState<HostPlacement>();
+  const [hostError, setHostError] = useState('');
+  const [hostBusy, setHostBusy] = useState(false);
+  useEffect(() => {
+    if (!data?.inspection) return;
+    let active = true;
+    request<{ state: { placements: Placement[] } }>('/api/world-placement')
+      .then(p => { if (active) setDrafts(p.state.placements); }).catch(() => undefined);
+    return () => { active = false; };
+  }, [data?.inspection]);
   const [capture, setCapture] = useState('');
   const [ratio, setRatio] = useState(1.5);
   const object = data?.objects.find(o => o.id === selected);
@@ -110,8 +128,8 @@ export function WorldAtlas({ focusKey, revision, catalogue, open, notes, save }:
     return () => { active = false; };
   }, [revision]);
   useEffect(() => {
-    try { localStorage.setItem(prefKey, JSON.stringify({ view, layers, focus, labels })); } catch { /* Display storage is optional. */ }
-  }, [view, layers, focus, labels]);
+    try { localStorage.setItem(prefKey, JSON.stringify({ view, layers, focus, labels, opacity })); } catch { /* Display storage is optional. */ }
+  }, [view, layers, focus, labels, opacity]);
   const fit = ([w, s, e, n]: Bounds, padding = 1.14): View =>
     ({ center: [(w + e) / 2, (s + n) / 2], width: Math.max(20, e - w, (n - s) * ratio) * padding });
   const choose = (o: AtlasObject, center = false) => {
@@ -159,13 +177,37 @@ export function WorldAtlas({ focusKey, revision, catalogue, open, notes, save }:
     if (!landing) return;
     setSelected(landing.id); setFocus('whisperflow'); setMode('scene'); setCapture('');
   }
-  return <section className="atlas">
+  return <section ref={atlasShell} className={'atlas' + (immersive ? ' atlas-immersive' : '') + (mode === 'editor' ? ' atlas-editing' : '')}>
     <div className="atlas-header"><div className="breadcrumbs">Workspace <ChevronRight size={13}/> World Atlas</div>
       <div className="atlas-title"><div><h1>World Atlas</h1><p>Lowmark Vale · {data.width.toLocaleString()} × {data.height.toLocaleString()} m · {data.width * data.height / (384 * 384)} sectors</p></div>
         <div className="segmented"><button aria-pressed={mode === 'map'} className={mode === 'map' ? 'selected' : ''} onClick={() => setMode('map')}>Map</button>
           <button aria-pressed={mode === 'scene'} className={mode === 'scene' ? 'selected' : ''} disabled={!data.inspection || !data.locations.some(l => l.id === 'whisperflow')}
-            onClick={openScene}><Box size={15}/> Landing 3D</button></div></div>
+            onClick={openScene}><Box size={15}/> Landing 3D</button>
+          <button aria-pressed={mode === 'editor'} className={mode === 'editor' ? 'selected' : ''} disabled={!data.inspection}
+            onClick={() => { setMode('editor'); setSelected(undefined); setFixture(undefined); }}>Edit Landing</button>
+          <button onClick={() => {
+            const task = document.fullscreenElement ? document.exitFullscreen() : atlasShell.current?.requestFullscreen();
+            void task?.catch(() => setImmersive(true));
+          }}>Fullscreen</button>
+          <button aria-pressed={immersive} onClick={() => setImmersive(v => !v)}>{immersive ? 'Exit immersive view' : 'Immersive view'}</button></div></div>
     </div>
+    {mode === 'editor' && <div className="atlas-toolbar">
+      <span>{fixture === undefined ? 'Local placement drafts · isolated fixture only' : 'Rebuilt isolated fixture · read-only'}</span>
+      {fixture !== undefined && <button onClick={() => setFixture(undefined)}>Return to draft</button>}
+      <button disabled={hostBusy} onClick={() => {
+        setHostBusy(true); setHostError('');
+        request<HostPlacement>('/api/world-placement/host').then(setHost)
+          .catch(e => setHostError(message(e))).finally(() => setHostBusy(false));
+      }}>{hostBusy ? 'Resolving host anchorsâ€¦' : 'Export host placements'}</button>
+      {host && <a download="Lowmark host placements.json" href={'data:application/json;charset=utf-8,' + encodeURIComponent(JSON.stringify(host, null, 2))}>Download host export ({host.records.length})</a>}
+      {host && <details><summary>Resolution differences</summary><p>{host.freshness}</p>
+        {host.records.filter(r => (r.hostSnapMetres || 0) >= .5 || (r.layoutSnapshotDifferenceMetres || 0) >= .5)
+          .sort((a, b) => (b.hostSnapMetres || 0) - (a.hostSnapMetres || 0)).map(r =>
+            <div key={r.id}>{r.catalogue && catalogue.has(r.catalogue) ? <button onClick={() => open(r.catalogue!)}>{catalogue.get(r.catalogue)?.name}</button> : r.target}
+              {' · ' + (r.hostSnapMetres ?? 0).toFixed(2) + ' m host snap · ' + (r.layoutSnapshotDifferenceMetres ?? 0).toFixed(2) + ' m from current layout'}</div>)}
+      </details>}
+      {hostError && <span role="alert">{hostError}</span>}
+    </div>}
     {mode === 'map' && <div className="atlas-toolbar">
       <label className="atlas-search"><Search size={15}/><input aria-label="Search mapped entities" placeholder="Find a place or entity…" value={query} onChange={e => setQuery(e.target.value)}
         onKeyDown={e => { if (e.key === 'Escape') setQuery(''); if (e.key === 'Enter' && results?.length) { choose(results[0], true); setQuery(''); } }}/></label>
@@ -178,6 +220,9 @@ export function WorldAtlas({ focusKey, revision, catalogue, open, notes, save }:
       <select aria-label="Source authority filter" value={authority} onChange={e => setAuthority(e.target.value as typeof authority)}><option value="">All authorities</option>
         {['Planned', 'Authored', 'Generated', 'Implemented'].map(a => <option key={a}>{a}</option>)}</select>
       <button title="Reset view to regional extent" aria-label="Regional overview" onClick={() => setSettlement('')}><Crosshair size={16}/></button>
+      <select aria-label="Map measurement" value={measure} onChange={e => setMeasure(e.target.value as typeof measure)}>
+        <option value="off">Measure</option><option value="distance">Distance</option><option value="area">Area</option>
+      </select>
       <button aria-expanded={layerPanel} onClick={() => setLayerPanel(v => !v)}><Layers3 size={15}/> Layers</button>
       {results && <div className="atlas-results">{results.length ? results.map(o => <button key={o.id} onClick={() => { choose(o, true); setQuery(''); }}>
         <MapPin size={14}/><span>{o.name}<small>{o.location || o.authority} · {o.layer} · {o.id}</small></span></button>) : <p>No mapped records match.</p>}</div>}
@@ -185,12 +230,25 @@ export function WorldAtlas({ focusKey, revision, catalogue, open, notes, save }:
     <div className={'atlas-work' + (object ? ' has-selection' : '')}>
       <div className="atlas-stage">
         {mode === 'map' ? <MapDrawing data={data} view={camera} visible={visible} selected={object} layers={layers} labels={labels}
-          resize={setRatio} select={choose} zoom={zoom}
+          resize={setRatio} select={choose} zoom={zoom} drafts={draftOverlay ? drafts : undefined} opacity={opacity} measure={measure}
           move={(dx, dy) => setView(old => { const v = old || camera; return { ...v, center: [v.center[0] - dx, v.center[1] + dy] }; })}/>
-          : <Scene data={data} onSelect={id => setSelected(id)} onCapture={setCapture}/>}
+          : <Scene data={data} onSelect={id => setSelected(id)} onCapture={setCapture} edit={mode === 'editor'} fixture={fixture}
+            onFixture={() => setFixture(Date.now())} onDraft={setDrafts} onCatalogue={id => open('placeable:' + id)}/>}
         {mode === 'map' && layerPanel && <div className="atlas-layer-panel" aria-label="Available map layers">
-          <h2>Map layers</h2>{atlasLayers.map(l => <label key={l}><input type="checkbox" checked={layers.includes(l)} onChange={e =>
-            setLayers(old => e.target.checked ? [...old, l] : old.filter(item => item !== l))}/><i style={{ background: colors[l] }}/>{l}</label>)}
+          <h2>Map layers</h2>
+          <select aria-label="Layer preset" defaultValue="" onChange={e => {
+            if (e.target.value === 'Overview') setLayers(initialLayers);
+            if (e.target.value === 'Settlement') setLayers(['Terrain','Settlements','Routes','Buildings','Characters','Interactions','Resources','Enemies','Quest sites']);
+            if (e.target.value === 'Navigation review') setLayers(['Terrain','Settlements','Buildings','Hydrology','Routes','Navigation','Collision']);
+            e.target.value = '';
+          }}><option value="">Choose preset</option><option>Overview</option><option>Settlement</option><option>Navigation review</option></select>
+          {atlasLayers.map(l => <div className="atlas-layer-row" key={l}>
+            <label><input type="checkbox" aria-label={l} checked={layers.includes(l)} onChange={e =>
+              setLayers(old => e.target.checked ? [...old, l] : old.filter(item => item !== l))}/><i style={{ background: colors[l] }}/>{l}</label>
+            <input type="range" aria-label={l + ' opacity'} min=".1" max="1" step=".05" value={opacity[l] ?? 1}
+              disabled={!layers.includes(l)} onChange={e => setOpacity(o => ({ ...o, [l]: Number(e.target.value) }))}/>
+          </div>)}
+          <label><input type="checkbox" checked={draftOverlay} onChange={e => showDraftOverlay(e.target.checked)}/> Saved placement drafts</label>
           <label><input type="checkbox" checked={labels} onChange={e => setLabels(e.target.checked)}/> Map labels</label>
         </div>}
       </div>
@@ -206,17 +264,24 @@ export function WorldAtlas({ focusKey, revision, catalogue, open, notes, save }:
   </section>;
 }
 
-function Scene({ data, onSelect, onCapture }: { data: Atlas; onSelect: (id: string) => void; onCapture: (text: string) => void }) {
+function Scene({ data, onSelect, onCapture, edit, fixture, onFixture, onDraft, onCatalogue }: {
+  data: Atlas; onSelect: (id: string) => void; onCapture: (text: string) => void; edit: boolean; fixture?: number;
+  onFixture: () => void; onDraft: (placements: Placement[]) => void; onCatalogue: (id: string) => void;
+}) {
   const frame = useRef<HTMLIFrameElement>(null);
   useEffect(() => {
     function receive(e: MessageEvent) {
       if (e.origin !== location.origin || e.source !== frame.current?.contentWindow) return;
       if (e.data?.type === 'atlas-camera' && typeof e.data.text === 'string') onCapture(e.data.text);
-      if (e.data?.type === 'atlas-selection' && data.objects.some(o => o.id === e.data.id && o.location === 'whisperflow')) onSelect(e.data.id);
+      if (edit && e.data?.type === 'atlas-placement-fixture') onFixture();
+      if (edit && e.data?.type === 'atlas-placement-saved' && Array.isArray(e.data.placements)) onDraft(e.data.placements);
+      if (edit && e.data?.type === 'atlas-placement-catalogue' && typeof e.data.id === 'string') onCatalogue(e.data.id);
+      if (!edit && e.data?.type === 'atlas-selection' && data.objects.some(o => o.id === e.data.id && o.location === 'whisperflow')) onSelect(e.data.id);
     }
     window.addEventListener('message', receive);
     return () => window.removeEventListener('message', receive);
-  }, [data, onSelect, onCapture]);
-  return <iframe ref={frame} className="atlas-scene" title="Whisperflow Landing 3D inspection" src="/studio-atlas/landing.html"
+  }, [data, onSelect, onCapture, edit, onFixture, onDraft, onCatalogue]);
+  return <iframe ref={frame} className="atlas-scene" title={edit ? fixture === undefined ? 'Whisperflow placement editor' : 'Rebuilt Landing fixture' : 'Whisperflow Landing 3D inspection'}
+    src={edit ? fixture === undefined ? '/studio-atlas/editor/landing.html' : '/studio-atlas/fixture/landing.html?built=' + fixture : '/studio-atlas/landing.html'}
     sandbox="allow-scripts allow-same-origin allow-downloads"/>;
 }

@@ -64,3 +64,9 @@ From this folder, run:
     npm.cmd test
 
 The browser tests use Microsoft Edge and disposable profiles under **.work**. They verify catalogue browsing, the three quest packs, transcript and stage preview, image/model comparison, missing assets, editing recovery, invalid and stale edit rejection, Player View, Character Lab, scoped reviews, and persistence. The publishing tests use disposable copies of actual content. To prove an edited Examine value reaches the normal Lowmark catalogue, set **CAELMOR_PROOF_RUNTIME=1** before running the test. This needs a built Lowmark host and layout, .NET 8 and ASP.NET Core 8. Set **CAELMOR_PROOF_HOST** to a freshly built DLL to avoid the stale default binary, and **CAELMOR_PROOF_DIALOGUE=1** to compare the preview's first Hollis/Maelin stage transitions with the deterministic host proof. Runtime proof files and saves stay inside the disposable Studio test profile.
+
+## Placement rehearsal
+
+In **World Atlas → Edit Landing**, move or rotate the outlined timber, or place a new kit prop. Save the local draft and choose **Review isolated apply** to compare and rebuild the disposable scene. The ordinary **Landing 3D** entry remains a read-only look at the repository's own scene. The host export is optional and uses the existing local build without a running host. See [placement workflow and proposed contract](WORLD-PLACEMENT.md).
+
+Run **npm.cmd run test:placement** after building Studio. Set **CAELMOR_VERIFY_HOST_PLACEMENT=1** to include the optional installed-host export proof. Captures and the measured original/rebuilt/restored transforms are written under **.work/world-placement-screenshots**.

@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { randomBytes } from 'node:crypto';
 import type { ServerResponse } from 'node:http';
+import type { WorldPlacement } from './placement.js';
 import { within } from './catalogue.js';
 
 const modulePaths = new Set([
@@ -11,8 +12,10 @@ const modulePaths = new Set([
   'whisperflow/caravan.js', 'whisperflow/dock.js', 'whisperflow/joinery.js', 'whisperflow/land.js',
   'whisperflow/river.js', 'whisperflow/surface.js', 'whisperflow/traces.js', 'whisperflow/yard.js'
 ]);
-export function serveAtlasScene(root: string, studio: string, url: URL, res: ServerResponse) {
-  const path = url.pathname.slice('/studio-atlas/'.length);
+export function serveAtlasScene(root: string, studio: string, url: URL, res: ServerResponse, placement: WorldPlacement) {
+  const target = url.pathname.slice('/studio-atlas/'.length);
+  const workspace = /^(editor|fixture)\//.exec(target)?.[1];
+  const path = workspace ? target.slice(workspace.length + 1) : target;
   function send(kind: string, data: string | Buffer) {
     res.writeHead(200, { 'Content-Type': kind }); res.end(data);
   }
@@ -21,7 +24,8 @@ export function serveAtlasScene(root: string, studio: string, url: URL, res: Ser
       const nonce = randomBytes(18).toString('base64');
       res.setHeader('Content-Security-Policy', "default-src 'none'; script-src 'self' 'nonce-" + nonce +
         "'; style-src 'self'; img-src 'self' blob: data:; connect-src 'self'; frame-ancestors 'self'; base-uri 'none'");
-      const html = readFileSync(join(studio, 'server/atlas-landing.html'), 'utf8').replaceAll('{{nonce}}', nonce);
+      const html = readFileSync(join(studio, 'server/atlas-landing.html'), 'utf8').replaceAll('{{nonce}}', nonce)
+        .replace('<body>', workspace === 'editor' ? '<link href="placement.css" rel="stylesheet"><body>' : '<body>');
       send('text/html; charset=utf-8', html);
       return;
     }
@@ -35,6 +39,14 @@ export function serveAtlasScene(root: string, studio: string, url: URL, res: Ser
     }
     if (path === 'bend.bin') {
       send('application/octet-stream', readFileSync(within(root, 'CODE/Prototypes/Whisperflow/bend.bin')));
+      return;
+    }
+    if (workspace && ['placement-geometry.mjs', 'placement-editor.mjs', 'placement.css'].includes(path)) {
+      send(path.endsWith('.css') ? 'text/css' : 'text/javascript', readFileSync(join(studio, 'server', path)));
+      return;
+    }
+    if (workspace && path === 'locations/whisperflow/props.js') {
+      send('text/javascript', placement.source().module);
       return;
     }
     if (modulePaths.has(path)) {

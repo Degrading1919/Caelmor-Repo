@@ -133,12 +133,25 @@ try {
   await page.getByRole('checkbox', { name: 'Quadrants', exact: true }).check();
   await settlement.selectOption('whisperflow');
   await page.screenshot({ path: resolve(evidence, '05-map-layers.png') });
+  await page.getByRole('slider', { name: 'Hydrology opacity' }).fill('0.5');
+  await page.getByRole('button', { name: 'Layers', exact: true }).click();
+  await page.getByLabel('Map measurement').selectOption('distance');
+  await map.click({ position: { x: 310, y: 200 } });
+  await map.click({ position: { x: 410, y: 200 } });
+  await page.getByText(/^[1-9][0-9.]* m .* 2 points$/).waitFor();
+  await page.getByLabel('Map measurement').selectOption('area');
+  await map.click({ position: { x: 310, y: 200 } });
+  await map.click({ position: { x: 410, y: 200 } });
+  await map.click({ position: { x: 410, y: 300 } });
+  await page.locator('.atlas-measure').getByText(/^[1-9][0-9.]* m/).waitFor();
+  await page.getByLabel('Map measurement').selectOption('off');
   const before = await map.getAttribute('viewBox');
   await map.focus(); await page.keyboard.press('ArrowRight');
   assert.notEqual(await map.getAttribute('viewBox'), before);
   await page.reload();
   await page.getByRole('button', { name: 'Layers', exact: true }).click();
   assert.equal(await page.getByRole('checkbox', { name: 'Collision', exact: true }).isChecked(), true);
+  assert.equal(await page.getByRole('slider', { name: 'Hydrology opacity' }).inputValue(), '0.5');
 
   assert.ok(!urls.some(url => url.includes('/studio-atlas/whisperflow/')), '2D does not load 3D modules');
   await page.getByRole('button', { name: 'Landing 3D' }).click();
@@ -151,6 +164,11 @@ try {
   await scene.getByRole('button', { name: 'Capture camera' }).click();
   const capture = JSON.parse(await scene.getByRole('textbox', { name: 'Camera settings' }).inputValue());
   assert.equal(capture.mode, 'overhead');
+  await scene.getByRole('textbox', { name: 'Saved camera name' }).fill('Overhead proof');
+  await scene.getByRole('button', { name: 'Save position' }).click();
+  await scene.getByLabel('Camera', { exact: true }).selectOption('play');
+  await scene.getByLabel('Saved camera positions').selectOption('Overhead proof');
+  assert.equal(await scene.getByLabel('Camera', { exact: true }).inputValue(), 'overhead');
   await page.getByLabel('Camera review note').fill('Atlas deterministic camera proof.');
   await page.getByRole('button', { name: 'Save note with camera' }).click();
   await page.getByText('Personal review note saved', { exact: true }).waitFor();

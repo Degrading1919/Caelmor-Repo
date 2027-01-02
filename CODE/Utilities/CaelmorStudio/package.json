@@ -10,6 +10,7 @@
     "check": "tsc --noEmit",
     "build": "npm run check && tsc -p tsconfig.server.json && vite build",
     "start": "node dist-server/server/main.js",
+    "test:placement": "node tests/placement.mjs",
     "test:atlas": "node tests/atlas.mjs",
     "test": "node tests/revisions.mjs && node tests/drafts.mjs && node tests/authoring-ui.mjs && node tests/lab.mjs && node tests/smoke.mjs"
   },

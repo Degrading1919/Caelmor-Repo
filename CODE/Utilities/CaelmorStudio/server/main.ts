@@ -6,6 +6,7 @@ import { randomUUID } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { homedir } from 'node:os';
 import sharp from 'sharp';
+import { hostPlacement, PlacementError, WorldPlacement } from './placement.js';
 import { serveAtlasScene } from './atlas-scene.js';
 import { buildAtlas } from './atlas.js';
 import { buildCatalogue, within } from './catalogue.js';
@@ -32,6 +33,7 @@ function readAtlas(): ReturnType<typeof buildAtlas> {
       terrain: undefined, mask: undefined };
   }
 }
+const placements = new WorldPlacement(root, profile);
 let atlas = readAtlas();
 let index = buildCatalogue(root, atlas.data.objects);
 function refreshIndex() {
@@ -201,7 +203,7 @@ const server = createServer(async (req, res) => {
       throw new RequestError(403, 'Use the Studio interface to make this request');
     }
     const path = url.searchParams.get('path') || '';
-    if (get && url.pathname.startsWith('/studio-atlas/')) return serveAtlasScene(root, studio, url, res);
+    if (get && url.pathname.startsWith('/studio-atlas/')) return serveAtlasScene(root, studio, url, res, placements);
     if (get && url.pathname.startsWith('/studio-lab/')) return await serveLab(root, studio, url, res);
     switch (url.pathname) {
       case '/api/health':
@@ -209,6 +211,16 @@ const server = createServer(async (req, res) => {
         break;
       case '/api/catalogue':
         if (get) return json(res, index.catalogue);
+        break;
+      case '/api/world-placement':
+        if (get) return json(res, placements.get());
+        if (mutate) return json(res, placements.act(await body(req)));
+        break;
+      case '/api/world-placement/fixture':
+        if (get) return json(res, placements.fixture());
+        break;
+      case '/api/world-placement/host':
+        if (get) return json(res, await hostPlacement(root, studio, atlas.data.objects));
         break;
       case '/api/atlas':
         if (get) return json(res, atlas.data);
@@ -312,7 +324,7 @@ const server = createServer(async (req, res) => {
     throw new RequestError(404, 'This Studio resource is unavailable');
   } catch (err) {
     if (res.headersSent) { res.destroy(); return; }
-    if (err instanceof RequestError || err instanceof EditError) return json(res, { error: err.message }, err.status);
+    if (err instanceof RequestError || err instanceof EditError || err instanceof PlacementError) return json(res, { error: err.message }, err.status);
     console.error(err);
     return json(res, { error: 'Studio could not complete this operation. See the launcher console for details.' }, 500);
   }

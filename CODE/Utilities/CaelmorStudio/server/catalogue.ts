@@ -1,3 +1,4 @@
+import { placementAssets } from '../shared/placement.js';
 import type { AtlasObject } from '../shared/atlas.js';
 import { existsSync, readdirSync, readFileSync, realpathSync } from 'node:fs';
 import { basename, dirname, extname, join, relative, resolve } from 'node:path';
@@ -509,6 +510,15 @@ export function buildCatalogue(root: string, spatial: AtlasObject[] = []) {
         footprint: object.points, alternate: object.alternate }
     });
     for (const key of object.related || []) connect(entry, key, key.startsWith('world:location:') ? 'Placed at' : 'Related entity');
+  }
+
+  for (const asset of placementAssets) {
+    const path = asset.source.split(' · ')[0];
+    if (!found(path)) continue;
+    add({ key: 'placeable:' + asset.id, id: asset.id, name: asset.name, type: 'Placeable decoration',
+      category: 'Assets', origin: 'Lowmark shared prop kit', summary: 'Eligible for the isolated Landing placement workspace.',
+      fields: { placement: 'Decoration only', Category: asset.category, approximateDimensions: asset.size },
+      sources: [source(path, asset.source.split(' · ')[1])] });
   }
 
   const reverse = new Map<string, Entity['links']>();

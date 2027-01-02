@@ -22,7 +22,9 @@
   <p id="status" role="status">Preparing Landing scene…</p>
 </main>
 <footer><span id="coords"></span><small>Drag to orbit · right-drag to pan · wheel to zoom</small></footer>
-<details><summary>Captured camera / restore</summary><textarea id="camera" aria-label="Camera settings"></textarea><button id="restore">Restore camera</button></details>
+<details><summary>Captured camera / restore</summary><textarea id="camera" aria-label="Camera settings"></textarea><button id="restore">Restore camera</button>
+<input id="camera-name" aria-label="Saved camera name" placeholder="Camera name"><button id="save-camera">Save position</button>
+<select id="saved-cameras" aria-label="Saved camera positions"></select></details>
 <script nonce="{{nonce}}" type="module">
 import('./landing.mjs').catch(error => {
   document.getElementById('status').textContent = 'Landing scene dependency unavailable · ' + error.message;

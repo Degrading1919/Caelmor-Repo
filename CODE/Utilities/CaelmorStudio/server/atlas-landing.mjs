@@ -135,6 +135,7 @@ async function start() {
     }
     const [e, n] = sourceToMap(control.target.x, control.target.z);
     get('coords').textContent = 'Focus E ' + fmt(e) + ' · N ' + fmt(n) + ' m';
+    renderer.domElement.dataset.frameReady = 'true';
     dirty = false;
   }
   renderer.setAnimationLoop(() => { if (dirty && mount.clientWidth && mount.clientHeight) draw(); });
@@ -162,6 +163,24 @@ async function start() {
       status.textContent = 'Camera restored.';
     } catch { status.textContent = 'Supply a captured Whisperflow Landing camera record.'; }
   };
+  const cameraKey = 'caelmor.studio.whisperflow-cameras';
+  let saved = {};
+  try { saved = JSON.parse(localStorage.getItem(cameraKey) || '{}'); } catch { /* Camera preferences are optional. */ }
+  function cameraOptions() {
+    get('saved-cameras').replaceChildren(new Option('Saved positions', ''), ...Object.keys(saved).sort().map(key => new Option(key)));
+  }
+  get('save-camera').onclick = () => {
+    const name = get('camera-name').value.trim().slice(0, 65);
+    if (!name || ['__proto__', 'constructor', 'prototype'].includes(name)) return;
+    saved = { ...saved, [name]: cameraRecord() };
+    try { localStorage.setItem(cameraKey, JSON.stringify(saved)); cameraOptions(); } catch { /* Camera preferences are optional. */ }
+  };
+  get('saved-cameras').onchange = e => {
+    const record = saved[e.target.value];
+    if (typeof record !== 'string') return;
+    get('camera').value = record; get('restore').click();
+  };
+  cameraOptions();
   get('screenshot').onclick = () => {
     draw();
     renderer.domElement.toBlob(blob => {
@@ -173,5 +192,19 @@ async function start() {
   };
   get('capture').disabled = get('screenshot').disabled = false;
   status.textContent = 'Scene ready · placement pins represent authored records.';
+  if (location.pathname.includes('/editor/')) {
+    document.querySelector('header div small').textContent = 'Placement draft workspace · decorative props only';
+    const { setupEditor } = await import('./placement-editor.mjs');
+    setupEditor({ atlas, view: mount, mount, scene, panel, camera, control, ray, landing, invalidate: () => { dirty = true; } });
+  } else if (location.pathname.includes('/fixture/')) {
+    const focus = panel.getObjectByName('decor:whisperflow:camp-spare-timber');
+    if (focus) {
+      const t = focus.position.clone(); t.y += .35;
+      plate(t.x, t.y, t.z, 6.4, 2.7, 32, 49);
+      status.dataset.worldTransform = JSON.stringify({ position: focus.getWorldPosition(new T.Vector3()).toArray(), yaw: focus.rotation.y });
+      status.textContent = 'Isolated fixture loaded · camp timber X ' + fmt(t.x) + ' / Z ' + fmt(t.z) + ' m · yaw ' +
+        fmt(focus.rotation.y * 180 / Math.PI) + '°';
+    }
+  }
 }
 start().catch(error => { status.textContent = 'Landing scene unavailable · ' + error.message; console.error(error); });

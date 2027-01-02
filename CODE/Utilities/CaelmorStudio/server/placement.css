@@ -1,0 +1,41 @@
+body.placement-active .editing-view { min-height: 300px; }
+.edit-strip { display: flex; flex-wrap: wrap; gap: 6px; padding: 6px 9px; border-top: 1px solid #453d32; align-items: center; }
+.edit-strip input[type=number] { width: 45px; }
+.edit-strip button[aria-pressed=true] { background: #604c2c; color: #f9deb1; }
+#asset-browser, #placement-inspector { position: absolute; inset-block: 0; z-index: 2; padding: 10px; background: #24211deF; overflow: auto; }
+#asset-browser { left: 0; width: 194px; border-right: 1px solid #6c5b3c; }
+#placement-inspector { right: 0; width: 270px; border-left: 1px solid #6c5b3c; }
+#asset-browser h2, #placement-inspector h2 { font: 600 19px Georgia,serif; margin: 0 0 8px; }
+#asset-browser input:not([type=checkbox]), #asset-filter { width: 100%; margin-bottom: 6px; }
+input { font: inherit; color: inherit; padding: 4px; border: 1px solid #65583f; border-radius: 3px; background: #302a22; }
+#asset-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; }
+.placeable-tile { position: relative; background: #332d25; min-width: 0; }
+.placeable-tile > button:first-child { padding: 0 0 3px; text-align: left; width: 100%; display: block; }
+.placeable-tile img { width: 100%; display: block; aspect-ratio: 112 / 74; }
+.placeable-tile strong { color: #e8d4ad; font-size: 10px; padding: 3px 3px 0; }
+.placeable-tile small { font-size: 9px; padding: 2px 3px; display: block; }
+.placeable-star { position: absolute; top: 2px; right: 2px; background: #29241cde; padding: 1px 3px; }
+.placeable-source { border: 0; font-size: 9px; padding: 1px 3px; background: transparent; }
+.repeat { margin-top: 8px; }
+#placement-inspector label { margin: 3px 0; }
+#instance { max-width: 195px; }
+#identity { font: 10px ui-monospace,monospace; color: #bfb5a4; margin: 7px 0; overflow-wrap: anywhere; }
+.transform-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; }
+.transform-fields input { width: 64px; }
+.edit-actions { display: flex; flex-wrap: wrap; gap: 3px; margin: 7px 0; }
+#placement-inspector h3 { margin: 9px 0 4px; font-size: 12px; color: #dcb37d; }
+#comparison, #diagnostics { white-space: pre-line; font: 10px ui-monospace,monospace; line-height: 1.5; margin-bottom: 5px; }
+#diagnostics { border-left: 2px solid #d0a66e; padding-left: 5px; }
+#placement-map-wrap { padding: 6px 0 0; }
+#placement-map { width: 100%; background: #30392d; }
+#fixture-actions p { margin: 6px 0; }
+#edit-status { color: #dacaad; margin: 4px 0; font-size: 11px; }
+.placement-active #pins, .placement-active main > #status { display: none; }
+.placement-active footer { padding-block: 5px; }
+@media(max-width: 700px) {
+ #asset-browser { width: 130px; }
+ #placement-inspector { width: 190px; }
+ #asset-grid { grid-template-columns: 1fr; }
+}
+
+.placement-active header .checkbox { display: none; }
