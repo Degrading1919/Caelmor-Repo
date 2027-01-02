@@ -167,7 +167,7 @@ export function CharacterLab({ entries, save }: { entries: Map<string, Entry>; s
             {compatible.filter(p => p.slot === slot).map(p => <option key={p.path} value={p.path}>{p.label}</option>)}</select></label>)}
         <div className="section-line"><input aria-label="Outfit name" value={outfitName} placeholder="Personal outfit name" onChange={e => setOutfitName(e.target.value)}/>
           <button disabled={!ready || !outfitName.trim()} onClick={saveOutfit}><Save size={14}/> Save outfit</button></div>
-        {outfits.length > 0 && <select aria-label="Load personal outfit" value="" onChange={e => loadOutfit(e.target.value)}>
+        {outfits.length > 0 && <select aria-label="Load personal outfit" value="" disabled={!manifest} onChange={e => loadOutfit(e.target.value)}>
           <option value="">Load outfit…</option>{outfits.map(o => <option key={o.name}>{o.name}</option>)}</select>}
       </div>
     </div>
