@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Whisperflow Landing inspection</title>
+<link href="landing.css" rel="stylesheet">
+<script nonce="{{nonce}}" type="importmap">
+{"imports":{"three":"./three/build/three.module.js","three/addons/":"./three/examples/jsm/"}}
+</script>
+<body>
+<header>
+  <div><strong>Whisperflow Landing</strong><small>Read-only scene · local geometry and placement markers</small></div>
+  <label><span>Camera</span>
+    <select id="mode" aria-label="Camera"><option value="overview">Free inspection</option><option value="overhead">Overhead</option>
+      <option value="play">Gameplay · 7.5 m</option><option value="near">Gameplay closest · 3.3 m</option></select>
+  </label>
+  <label class="checkbox"><input type="checkbox" id="markers" checked> Markers</label>
+  <button id="capture" disabled>Capture camera</button><button id="screenshot" disabled>Capture PNG</button>
+</header>
+<main aria-label="Landing scene">
+  <div id="view"></div>
+  <div id="pins"></div>
+  <p id="status" role="status">Preparing Landing scene…</p>
+</main>
+<footer><span id="coords"></span><small>Drag to orbit · right-drag to pan · wheel to zoom</small></footer>
+<details><summary>Captured camera / restore</summary><textarea id="camera" aria-label="Camera settings"></textarea><button id="restore">Restore camera</button></details>
+<script nonce="{{nonce}}" type="module">
+import('./landing.mjs').catch(error => {
+  document.getElementById('status').textContent = 'Landing scene dependency unavailable · ' + error.message;
+  console.error(error);
+});
+</script>
+</body>
+</html>

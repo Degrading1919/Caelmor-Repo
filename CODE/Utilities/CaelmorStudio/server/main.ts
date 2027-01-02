@@ -6,6 +6,8 @@ import { randomUUID } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { homedir } from 'node:os';
 import sharp from 'sharp';
+import { serveAtlasScene } from './atlas-scene.js';
+import { buildAtlas } from './atlas.js';
 import { buildCatalogue, within } from './catalogue.js';
 import { EditError, Editor } from './editor.js';
 import { Drafts } from './drafts.js';
@@ -21,7 +23,23 @@ const reviewBaseline = join(profile, 'review-baseline.json');
 const port = Number(process.env.CAELMOR_STUDIO_PORT || 4276);
 const address = '127.0.0.1:' + port;
 const origin = 'http://' + address;
-let index = buildCatalogue(root);
+function readAtlas(): ReturnType<typeof buildAtlas> {
+  try { return buildAtlas(root, studio); }
+  catch (err) {
+    console.error('World Atlas:', err instanceof Error ? err.message : err);
+    return { data: { width: 0, height: 0, terrain: false, inspection: false, objects: [], locations: [],
+      notices: ['The Atlas could not read a spatial source. Check the launcher console and refresh the index.'] },
+      terrain: undefined, mask: undefined };
+  }
+}
+let atlas = readAtlas();
+let index = buildCatalogue(root, atlas.data.objects);
+function refreshIndex() {
+  const updated = readAtlas();
+  index = buildCatalogue(root, updated.data.objects);
+  atlas = updated;
+  return index.catalogue;
+}
 const editor = new Editor(root, process.env.CAELMOR_STUDIO_EDIT_SCRATCH || join(studio, '.work', 'editing'));
 const drafts = new Drafts(root, profile, join(studio, 'server', 'publish.ps1'), editor);
 const thumbnails = new Map<string, Promise<Buffer>>();
@@ -183,6 +201,7 @@ const server = createServer(async (req, res) => {
       throw new RequestError(403, 'Use the Studio interface to make this request');
     }
     const path = url.searchParams.get('path') || '';
+    if (get && url.pathname.startsWith('/studio-atlas/')) return serveAtlasScene(root, studio, url, res);
     if (get && url.pathname.startsWith('/studio-lab/')) return await serveLab(root, studio, url, res);
     switch (url.pathname) {
       case '/api/health':
@@ -191,11 +210,24 @@ const server = createServer(async (req, res) => {
       case '/api/catalogue':
         if (get) return json(res, index.catalogue);
         break;
+      case '/api/atlas':
+        if (get) return json(res, atlas.data);
+        break;
+      case '/api/atlas/terrain':
+      case '/api/atlas/mask':
+        if (get) {
+          const image = url.pathname.endsWith('terrain') ? atlas.terrain : atlas.mask;
+          if (!image) throw new RequestError(404, 'This Atlas raster is unavailable.');
+          const png = await image();
+          res.writeHead(200, { 'Content-Type': 'image/png', 'Content-Length': png.length });
+          return res.end(png);
+        }
+        break;
       case '/api/lab':
         if (get) return json(res, labManifest(root));
         break;
       case '/api/reindex':
-        if (mutate) { index = buildCatalogue(root); return json(res, index.catalogue); }
+        if (mutate) return json(res, refreshIndex());
         break;
       case '/api/entity':
         if (get) {
@@ -267,7 +299,7 @@ const server = createServer(async (req, res) => {
         if (mutate) {
           const input = await body(req);
           const result = drafts.action(input);
-          if (['apply', 'undo', 'recover'].includes(input.operation)) index = buildCatalogue(root);
+          if (['apply', 'undo', 'recover'].includes(input.operation)) refreshIndex();
           return json(res, result);
         }
         break;

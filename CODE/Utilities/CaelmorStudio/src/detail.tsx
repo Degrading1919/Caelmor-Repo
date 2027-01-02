@@ -135,10 +135,10 @@ function QuestDialogue({ detail, entries, open }: { detail: Detail; entries: Ent
   </section>;
 }
 
-export function EntityPage({ detail, entries, open, navigateCategory, favorite, setFavorite, notes, save, notify, previous, next }: {
+export function EntityPage({ detail, entries, open, navigateCategory, favorite, setFavorite, notes, save, notify, previous, next, locate }: {
   detail: Detail; entries: EntityMap; open: Open; navigateCategory: () => void; favorite: boolean;
   setFavorite: () => void; notes: Note[]; save: (note: Partial<Note>) => Promise<boolean>; notify: (message: string) => void;
-  previous?: () => void; next?: () => void;
+  previous?: () => void; next?: () => void; locate?: () => void;
 }) {
   const [section, setSection] = useState('Overview');
   const [source, setSource] = useState(detail.sources[0]);
@@ -193,6 +193,7 @@ export function EntityPage({ detail, entries, open, navigateCategory, favorite, 
       <div><div className="type-row"><span className="tag accent">{detail.type}</span><span className="muted">{detail.origin}</span></div>
       <h1>{detail.name}</h1><code>{detail.type === 'Document' ? detail.sources[0]?.path.split('/').at(-1) : detail.id}</code></div>
       <div className="entity-tools">
+        {locate && <button onClick={locate}>Locate in World Atlas</button>}
         {previous && <button aria-label="Previous catalogue result" title="Previous catalogue result" onClick={previous}><ChevronLeft size={14}/></button>}
         {next && <button aria-label="Next catalogue result" title="Next catalogue result" onClick={next}><ChevronRight size={14}/></button>}
         <button title="Copy entity ID" aria-label="Copy entity ID" onClick={() => copy(detail.id, 'Entity ID')}><Copy size={14}/> ID</button>

@@ -2,7 +2,15 @@
 
 Double-click **Launch Studio.cmd** on Windows. The launcher starts the local server and opens the default browser at http://127.0.0.1:4276. Keep the launcher window open while using Studio. Node.js 24 or later is required. First setup installs the locked npm dependencies and builds the app. Subsequent launches use the installed files and work offline, with the gameplay host stopped. After updating Studio, close the running launcher and run **Launch Studio.cmd --build**. If an update adds a dependency, run **npm.cmd ci** once before rebuilding.
 
-Studio defaults to the checkout containing this folder. The server considers only loopback requests, indexes configured project sources in memory, and restricts media and source access to indexed repository files. Use **Refresh index** to read external repository edits. Placement uses the optional existing Lowmark world build snapshot. Studio can browse the other sources before that snapshot exists.
+Studio defaults to the checkout containing this folder. The server considers only loopback requests, indexes configured project sources in memory, and restricts media and source access to indexed repository files. Use **Refresh index** to read external repository edits. World Atlas reads current spatial sources and keeps the optional Lowmark build snapshot separate.
+
+## World Atlas
+
+Open **Workspace → World Atlas** for the Lowmark overview, or use **Locate in World Atlas** from a mapped catalogue entity. Choose a settlement, pan and zoom, or search for a particular location, character or placed object. **Layers** toggles planning, terrain, the 384 m sector and 192 m quadrant grid, placements, snapshot differences and navigation evidence. Selection opens the source, relationships and private review notes. Refresh the index after changes to external layout files.
+
+Current settlement extraction uses Python 3 and the repository's layout builder. It reads the layout functions and controls locally without building or running the game. The optional **Landing 3D** tab uses the existing procedural panel and bend height payload. Capture a PNG or store the camera transform in a private review note. Paste a camera record into **Captured camera / restore** to reproduce the view. The 3D viewport inspects source geometry and placement markers independently of live gameplay state.
+
+Run **npm.cmd run test:atlas** from the Studio directory after a build to verify source transforms, map navigation, offline rendering and camera capture using Edge. The test stores screenshots under the ignored **.work/atlas-screenshots** directory. See [the spatial audit](WORLD-ATLAS.md) for provenance, discrepancies and the proposed editing path.
 
 ## Browse
 

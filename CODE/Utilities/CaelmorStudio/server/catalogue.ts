@@ -1,3 +1,4 @@
+import type { AtlasObject } from '../shared/atlas.js';
 import { existsSync, readdirSync, readFileSync, realpathSync } from 'node:fs';
 import { basename, dirname, extname, join, relative, resolve } from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
@@ -40,7 +41,7 @@ export function within(root: string, path: string) {
   return location;
 }
 
-export function buildCatalogue(root: string) {
+export function buildCatalogue(root: string, spatial: AtlasObject[] = []) {
   const entities = new Map<string, Entity>();
   const findings: Catalogue['findings'] = [];
   const files = new Set<string>();
@@ -483,6 +484,33 @@ export function buildCatalogue(root: string) {
     document(path, title, 'Repository lore', 'Lore & factions');
   });
 
+  for (const object of spatial) {
+    if (found(object.source)) files.add(object.source);
+    if (object.alternate && found(object.alternate.source)) files.add(object.alternate.source);
+    if (!object.catalogue?.startsWith('atlas:')) {
+      const existing = object.catalogue && entities.get(object.catalogue);
+      if (existing && object.layer !== 'Snapshot') {
+        existing.fields.atlasPlacement = {
+          eastNorth: object.center, local: object.local, world: object.world, runtimeMaskProjection: object.runtime
+        };
+        if (found(object.source) && !existing.sources.some(s => s.path === object.source)) {
+          existing.sources.push(source(object.source, 'Atlas placement source', object.pointer));
+        }
+        if (object.location) connect(existing, 'world:location:' + object.location, 'Mapped at');
+      }
+      continue;
+    }
+    const entry = add({
+      key: object.catalogue, id: object.id, name: object.name, category: 'World', type: object.layer,
+      summary: object.description, origin: object.authority + ' spatial record',
+      sources: [source(object.source, 'Spatial source', object.pointer),
+        ...(object.alternate ? [source(object.alternate.source, object.alternate.label)] : [])],
+      fields: { settlement: object.location, eastNorth: object.center, local: object.local, world: object.world,
+        footprint: object.points, alternate: object.alternate }
+    });
+    for (const key of object.related || []) connect(entry, key, key.startsWith('world:location:') ? 'Placed at' : 'Related entity');
+  }
+
   const reverse = new Map<string, Entity['links']>();
   for (const entity of entities.values()) for (const link of entity.links) {
     const incoming = reverse.get(link.key) || [];
@@ -506,7 +534,9 @@ export function buildCatalogue(root: string) {
     return { ...e, facets, modelCount: models?.length || 0 };
   }).sort((a, b) => byName(a.name, b.name) || byName(a.key, b.key));
   return {
-    files, previews, catalogue: { entries, findings, indexedAt: new Date().toISOString() } satisfies Catalogue,
+    files, previews, catalogue: { entries, findings, indexedAt: new Date().toISOString(),
+      atlasKeys: [...new Set(spatial.flatMap(object => [object.catalogue, ...(object.related || [])]
+        .filter((key): key is string => !!key && entities.has(key))))] } satisfies Catalogue,
     revision: revisions(optional),
     get(key: string): Detail | undefined {
       const entity = entities.get(key);

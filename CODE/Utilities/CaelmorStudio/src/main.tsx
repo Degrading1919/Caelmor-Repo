@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import {
   ArrowLeft, ArrowRight, ArrowUpRight, BookOpen, Box, ChevronRight, CircleAlert, Clock3, FileText, Gem, Grid2X2, Layers3,
@@ -14,14 +14,16 @@ import { CharacterLab } from './character-lab.js';
 import { ItemCreation } from './item-creation.js';
 import './studio.css';
 
+const WorldAtlas = lazy(() => import('./world-atlas.js').then(module => ({ default: module.WorldAtlas })));
+
 const icons = {
   Quests: ScrollText, Conversations: MessageSquare, Characters: Users, Items: Swords,
   'Skills & actions': Zap, 'Recipes & resources': Layers3, World: MapIcon,
   Assets: Box, Materials: Gem, 'Lore & factions': BookOpen, Validation: CircleAlert
 };
-type Page = Category | 'Favorites' | 'Recent' | 'Review queue' | 'Compare' | 'Pending changes' | 'Character Lab' | 'Create item';
+type Page = Category | 'Favorites' | 'Recent' | 'Review queue' | 'Compare' | 'Pending changes' | 'Character Lab' | 'Create item' | 'World Atlas';
 const questKey = 'lowmark:quests:lowmark.main.01_true_line';
-const pageSet = new Set<string>([...categories, 'Favorites', 'Recent', 'Review queue', 'Compare', 'Pending changes', 'Character Lab', 'Create item']);
+const pageSet = new Set<string>([...categories, 'Favorites', 'Recent', 'Review queue', 'Compare', 'Pending changes', 'Character Lab', 'Create item', 'World Atlas']);
 const validPage = (value: string): value is Page => pageSet.has(value);
 const formatDate = (value: string) => new Date(value).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
 
@@ -175,7 +177,7 @@ function Studio() {
     for (const e of byKey.values()) result.set(e.category, (result.get(e.category) || 0) + 1);
     return result;
   }, [byKey]);
-  const current = detail?.key === nav.key ? detail : undefined;
+  const current = nav.page !== 'World Atlas' && detail?.key === nav.key ? detail : undefined;
   const sequenceIndex = current ? sequence.indexOf(current.key) : -1;
   const pick = (key: string) => setPicked(previous => previous.includes(key) ? previous.filter(id => id !== key) : [...previous, key].slice(0, 4));
 
@@ -200,7 +202,7 @@ function Studio() {
   useEffect(() => {
     content.current?.scrollTo(0, 0);
     setDetailError('');
-    if (!nav.key || !catalogue) return;
+    if (!nav.key || !catalogue || nav.page === 'World Atlas') return;
     let live = true;
     api.entity(nav.key).then(data => {
       if (!live) return;
@@ -299,6 +301,7 @@ function Studio() {
             {navButton('Compare', Layers3, picked.length)}
             {navButton('Pending changes', FileText)}
             {navButton('Character Lab', Users)}
+            {navButton('World Atlas', MapIcon)}
             {navButton('Create item', Plus)}
           </div>
           {!!recent.length && <div className="side-section side-recent"><div className="side-label">Recently opened</div>
@@ -325,9 +328,11 @@ function Studio() {
         </div>
         <div className="content-scroll" ref={content}>
           {error ? <p role="alert" className="empty-state">{error}</p> : !catalogue ? <p className="empty-state">Building catalogue…</p> :
+            nav.page === 'World Atlas' && !query ? <Suspense fallback={<p className="empty-state">Opening World Atlas…</p>}><WorldAtlas focusKey={nav.key} revision={catalogue.indexedAt} catalogue={byKey} open={open} notes={notes} save={save}/></Suspense> :
             current && !detailError ? <EntityPage key={current.key} detail={current} entries={byKey} open={open} navigateCategory={() => navigate(current.category)} favorite={favorites.includes(current.key)}
               previous={sequenceIndex > 0 ? () => open(sequence[sequenceIndex - 1]) : undefined}
               next={sequenceIndex >= 0 && sequenceIndex < sequence.length - 1 ? () => open(sequence[sequenceIndex + 1]) : undefined}
+              locate={catalogue.atlasKeys?.includes(current.key) ? () => navigate('World Atlas', current.key) : undefined}
               setFavorite={() => setFavorites(items => items.includes(current.key) ? items.filter(id => id !== current.key) : [current.key, ...items])} notes={notes} save={save} notify={setNotice}/> :
             nav.key ? <div className="empty-state"><p>{detailError || 'Opening entity…'}</p>{detailError && <button onClick={() => navigate(nav.page)}>Return to catalogue</button>}</div> :
             nav.page === 'Compare' && !query ? <AssetComparison ids={picked} remove={pick}/> :

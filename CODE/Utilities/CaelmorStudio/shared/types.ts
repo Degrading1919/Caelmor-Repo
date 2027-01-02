@@ -27,4 +27,4 @@ export type Note = {
   category?: Category; family?: string; fingerprint?: string; revisionState?: 'Current' | 'Changed' | 'Removed' | 'Untracked';
 };
 export type Finding = { source: string; message: string };
-export type Catalogue = { entries: Entry[]; findings: Finding[]; indexedAt: string };
+export type Catalogue = { entries: Entry[]; findings: Finding[]; indexedAt: string; atlasKeys?: string[] };
