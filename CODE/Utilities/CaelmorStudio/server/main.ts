@@ -6,6 +6,7 @@ import { randomUUID } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { homedir } from 'node:os';
 import sharp from 'sharp';
+import { constructionNavigation } from './construction-nav.js';
 import { hostPlacement, PlacementError, WorldPlacement } from './placement.js';
 import { serveAtlasScene } from './atlas-scene.js';
 import { buildAtlas } from './atlas.js';
@@ -211,6 +212,9 @@ const server = createServer(async (req, res) => {
         break;
       case '/api/catalogue':
         if (get) return json(res, index.catalogue);
+        break;
+      case '/api/world-construction/navigation':
+        if (mutate) return json(res, await constructionNavigation(root, studio, await body(req)));
         break;
       case '/api/world-placement':
         if (get) return json(res, placements.get());
