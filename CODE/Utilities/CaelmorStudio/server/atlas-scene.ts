@@ -14,7 +14,7 @@ const modulePaths = new Set([
 ]);
 export function serveAtlasScene(root: string, studio: string, url: URL, res: ServerResponse, placement: WorldPlacement) {
   const target = url.pathname.slice('/studio-atlas/'.length);
-  const workspace = /^(editor|fixture)\//.exec(target)?.[1];
+  const workspace = /^(editor|fixture|build)\//.exec(target)?.[1];
   const path = workspace ? target.slice(workspace.length + 1) : target;
   function send(kind: string, data: string | Buffer) {
     res.writeHead(200, { 'Content-Type': kind }); res.end(data);
@@ -25,7 +25,8 @@ export function serveAtlasScene(root: string, studio: string, url: URL, res: Ser
       res.setHeader('Content-Security-Policy', "default-src 'none'; script-src 'self' 'nonce-" + nonce +
         "'; style-src 'self'; img-src 'self' blob: data:; connect-src 'self'; frame-ancestors 'self'; base-uri 'none'");
       const html = readFileSync(join(studio, 'server/atlas-landing.html'), 'utf8').replaceAll('{{nonce}}', nonce)
-        .replace('<body>', workspace === 'editor' ? '<link href="placement.css" rel="stylesheet"><body>' : '<body>');
+        .replace('<body>', workspace === 'editor' ? '<link href="placement.css" rel="stylesheet"><body>' :
+          workspace === 'build' ? '<link href="construction.css" rel="stylesheet"><body>' : '<body>');
       send('text/html; charset=utf-8', html);
       return;
     }
@@ -45,7 +46,15 @@ export function serveAtlasScene(root: string, studio: string, url: URL, res: Ser
       send(path.endsWith('.css') ? 'text/css' : 'text/javascript', readFileSync(join(studio, 'server', path)));
       return;
     }
-    if (workspace && path === 'locations/whisperflow/props.js') {
+    if (workspace === 'build' && ['construction-editor.mjs', 'construction-mesh.mjs', 'construction.css'].includes(path)) {
+      send(path.endsWith('.css') ? 'text/css' : 'text/javascript', readFileSync(join(studio, 'server', path)));
+      return;
+    }
+    if (workspace === 'build' && path === 'construction-contract.js') {
+      send('text/javascript', readFileSync(join(studio, 'dist-server/shared/construction.js')));
+      return;
+    }
+    if ((workspace === 'editor' || workspace === 'fixture') && path === 'locations/whisperflow/props.js') {
       send('text/javascript', placement.source().module);
       return;
     }

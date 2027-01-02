@@ -1,0 +1,71 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Caelmor proposed world placement contract, isolated fixture",
+  "description": "Studio authoring and compiled projection proposal. No production consumer.",
+  "type": "object",
+  "required": ["version", "stage", "frame", "location", "instances"],
+  "additionalProperties": false,
+  "properties": {
+    "version": { "const": 1 },
+    "stage": { "const": "proposal-fixture" },
+    "frame": { "const": "lowmark-runtime-xz-y-up-metres" },
+    "location": { "$ref": "#/$defs/key" },
+    "instances": { "type": "array", "maxItems": 1200, "items": { "$ref": "#/$defs/instance" } }
+  },
+  "$defs": {
+    "key": { "type": "string", "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_:/.-]{0,160}$" },
+    "vector": { "type": "array", "minItems": 3, "maxItems": 3, "items": { "type": "number" } },
+    "attachment": {
+      "oneOf": [
+        { "type": "object", "required": ["type"], "properties": { "type": { "const": "parent-local" } }, "additionalProperties": false },
+        { "type": "object", "required": ["type", "policy"], "properties": { "type": { "const": "terrain" }, "policy": { "const": "height-offset" } }, "additionalProperties": false },
+        { "type": "object", "required": ["type", "surface", "socket"], "properties": { "type": { "const": "surface" }, "surface": { "$ref": "#/$defs/key" }, "socket": { "$ref": "#/$defs/key" } }, "additionalProperties": false },
+        { "type": "object", "required": ["type", "component", "socket", "ownSocket"], "properties": { "type": { "const": "socket" }, "component": { "$ref": "#/$defs/key" }, "socket": { "$ref": "#/$defs/key" }, "ownSocket": { "$ref": "#/$defs/key" } }, "additionalProperties": false }
+      ]
+    },
+    "instance": {
+      "type": "object",
+      "required": ["id", "asset", "parent", "transform", "attachment", "collision", "navigation", "interactions", "overrides", "provenance"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "$ref": "#/$defs/key" },
+        "asset": { "$ref": "#/$defs/key" },
+        "parent": { "anyOf": [ { "$ref": "#/$defs/key" }, { "type": "null" } ] },
+        "transform": {
+          "type": "object", "required": ["translation", "rotationDegrees", "scale"], "additionalProperties": false,
+          "properties": {
+            "translation": { "$ref": "#/$defs/vector" },
+            "rotationDegrees": { "$ref": "#/$defs/vector" },
+            "scale": { "const": [1, 1, 1] }
+          }
+        },
+        "attachment": { "$ref": "#/$defs/attachment" },
+        "dimensions": { "$ref": "#/$defs/vector", "items": { "exclusiveMinimum": 0 } },
+        "materialVariant": { "type": ["string", "null"] },
+        "collision": {
+          "type": "object", "required": ["mode"], "additionalProperties": false,
+          "properties": { "mode": { "enum": ["none", "preview-proxy", "installed-proxy"] }, "proxy": { "$ref": "#/$defs/key" } }
+        },
+        "navigation": {
+          "type": "object", "required": ["mode"], "additionalProperties": false,
+          "properties": { "mode": { "enum": ["none", "check-obstruction", "maintain-approach"] }, "approachSockets": { "type": "array", "items": { "$ref": "#/$defs/key" } } }
+        },
+        "interactions": { "type": "array", "uniqueItems": true, "items": { "$ref": "#/$defs/key" } },
+        "overrides": {
+          "type": "object", "required": ["locked"], "additionalProperties": false,
+          "properties": { "locked": { "type": "boolean" }, "manual": { "type": "boolean" }, "omittedSlots": { "type": "array", "uniqueItems": true, "items": { "$ref": "#/$defs/key" } } }
+        },
+        "provenance": {
+          "type": "object", "required": ["provider"], "additionalProperties": false,
+          "properties": {
+            "provider": { "$ref": "#/$defs/key" },
+            "slot": { "type": ["string", "null"] },
+            "recipe": { "type": ["object", "null"] },
+            "sourcePath": { "type": "string" },
+            "sourceRevision": { "type": "string" }
+          }
+        }
+      }
+    }
+  }
+}

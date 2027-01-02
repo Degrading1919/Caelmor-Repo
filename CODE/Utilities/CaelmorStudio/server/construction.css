@@ -1,0 +1,33 @@
+.shed-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 5px 9px; padding: 6px 8px; }
+.shed-active #pins, .shed-active main > #status, .shed-active header .checkbox { display: none; }
+.shed-assets, .shed-inspector { position: absolute; top: 0; bottom: 0; z-index: 2; overflow: auto; padding: 10px; background: #27241eee; }
+.shed-assets { left: 0; width: 182px; border-right: 1px solid #665739; }
+.shed-inspector { right: 0; width: 310px; border-left: 1px solid #665739; }
+.shed-assets h2,.shed-inspector h2 { font: 600 19px Georgia,serif; margin: 2px 0 7px; }
+.shed-assets p { margin: 0 0 7px; font-size: 11px; color: #cab79a; }
+.shed-active input:not([type=checkbox]) { background: #322c23; color: #e6ddca; padding: 4px; border: 1px solid #514635; border-radius: 4px; font: inherit; }
+#shed-search { width: 100%; margin-bottom: 7px; }
+#shed-kit { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; margin-bottom: 8px; }
+#shed-kit button { min-width: 0; text-align: left; padding: 3px; }
+#shed-kit img { width: 100%; display: block; aspect-ratio: 1.5; }
+#shed-kit strong, #shed-kit small { font-size: 10px; display: block; }
+.shed-row { display: flex; flex-wrap: wrap; gap: 4px 5px; margin: 5px 0; align-items: center; }
+.shed-row select { max-width: 198px; }
+.shed-row input[type=number] { width: 53px; }
+.shed-row input:not([type=number]) { width: 135px; }
+.shed-inspector details { border-top: 1px solid #504535; padding: 7px 0 3px; }
+.shed-inspector summary { color: #e2bf84; }
+#shed-status { color: #e5ca9b; margin: 8px 0; }
+#shed-metrics, #shed-diagnostics { white-space: pre-line; overflow-wrap: anywhere; font: 10px ui-monospace,monospace; }
+#shed-nav-diagram { display: block; width: 135px; height: 135px; background: #252b23; }
+#shed-nav-diagram[hidden] { display: none; }
+@media(max-width: 710px) {
+ .shed-assets { width: 125px; }
+ .shed-inspector { width: 205px; }
+ #shed-kit { grid-template-columns: 1fr; }
+}
+.shed-nav-overlay { position: absolute; left: 194px; bottom: 12px; z-index: 2; background: #29251deF; padding: 7px 9px; border: 1px solid #786446; border-radius: 4px; width: min(275px, 32%); }
+.shed-nav-overlay[hidden] { display: none; }
+.shed-nav-overlay summary { color: #e4be85; }
+.shed-nav-overlay #shed-diagnostics { max-height: 110px; overflow: auto; }
+.shed-nav-overlay #shed-nav-diagram { margin-top: 4px; }

@@ -86,6 +86,7 @@ async function start() {
   }
 
   const mode = get('mode');
+  let constructionCamera;
   function plate(x, y, z, distance, yaw, pitch, fov) {
     const tilt = pitch * Math.PI / 180;
     control.target.set(x, y, z);
@@ -94,9 +95,14 @@ async function start() {
     camera.updateProjectionMatrix(); control.update(); dirty = true;
   }
   function setMode() {
-    const [x, z] = selected?.runtime || selected?.world || [0, -7];
+    const [x, z] = location.pathname.includes('/build/') ? [control.target.x, control.target.z] :
+      selected?.runtime || selected?.world || [0, -7];
     if (mode.value === 'overhead') plate(0, 0, -12, 105, -Math.PI / 4, 89.8, 51);
-    else if (mode.value === 'play' || mode.value === 'near') plate(x, ground(x, z) + 1.17, z, mode.value === 'near' ? 3.3 : 7.5, -Math.PI / 4, 32, 58);
+    else if (mode.value === 'play' || mode.value === 'near') {
+      const a = constructionCamera?.();
+      const [px, pz] = a?.at || [x, z];
+      plate(px, ground(px, pz) + 1.17, pz, mode.value === 'near' ? 3.3 : 7.5, a?.yaw ?? -Math.PI / 4, 32, 58);
+    }
     else plate(...landing.overview);
   }
   const observer = new ResizeObserver(() => {
@@ -192,7 +198,11 @@ async function start() {
   };
   get('capture').disabled = get('screenshot').disabled = false;
   status.textContent = 'Scene ready · placement pins represent authored records.';
-  if (location.pathname.includes('/editor/')) {
+  if (location.pathname.includes('/build/')) {
+    document.querySelector('header div small').textContent = 'Construction lab / local prototype';
+    const { construction } = await import('./construction-editor.mjs');
+    constructionCamera = construction({ scene, panel, mount, camera, control, ray, landing, invalidate: () => { dirty = true; } });
+  } else if (location.pathname.includes('/editor/')) {
     document.querySelector('header div small').textContent = 'Placement draft workspace · decorative props only';
     const { setupEditor } = await import('./placement-editor.mjs');
     setupEditor({ atlas, view: mount, mount, scene, panel, camera, control, ray, landing, invalidate: () => { dirty = true; } });

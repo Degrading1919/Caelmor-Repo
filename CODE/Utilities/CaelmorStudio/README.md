@@ -70,3 +70,9 @@ The browser tests use Microsoft Edge and disposable profiles under **.work**. Th
 In **World Atlas → Edit Landing**, move or rotate the outlined timber, or place a new kit prop. Save the local draft and choose **Review isolated apply** to compare and rebuild the disposable scene. The ordinary **Landing 3D** entry remains a read-only look at the repository's own scene. The host export is optional and uses the existing local build without a running host. See [placement workflow and proposed contract](WORLD-PLACEMENT.md).
 
 Run **npm.cmd run test:placement** after building Studio. Set **CAELMOR_VERIFY_HOST_PLACEMENT=1** to include the optional installed-host export proof. Captures and the measured original/rebuilt/restored transforms are written under **.work/world-placement-screenshots**.
+
+## Construction lab
+
+Open **World Atlas → Build shed** to create a local covered shed, edit parts manually or place a saved assembly copy. The lab leaves the authoritative Landing scene untouched. **Compare host navigation** is optional and uses an installed Lowmark host build and PowerShell 7. See [construction controls, placement proposal and measurements](CONSTRUCTION-LAB.md).
+
+After building Studio, run **npm.cmd run test:construction** for the deterministic browser workflow. Set **CAELMOR_VERIFY_HOST_PLACEMENT=1** to include the real host navigation sample and JSON Schema validation. Screenshots and measurements are generated in **.work/construction-screenshots**.

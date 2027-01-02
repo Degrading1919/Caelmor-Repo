@@ -11,6 +11,7 @@ import './atlas.css';
 
 const initialLayers = atlasLayers.filter(l => !['Navigation', 'Collision', 'Quadrants', 'Snapshot'].includes(l));
 const metric = (p: Point) => p.map(n => n.toFixed(2)).join(', ');
+const byBenchmark = (catalogue: Map<string, Entry>) => catalogue.has('atlas:reference:covered-grain-shed');
 const prefKey = 'caelmor.studio.atlas';
 function preferences(): { layers: AtlasLayer[]; focus: string; view?: View; labels: boolean; opacity?: Partial<Record<AtlasLayer, number>> } {
   try {
@@ -104,7 +105,7 @@ export function WorldAtlas({ focusKey, revision, catalogue, open, notes, save }:
   const [type, setType] = useState<AtlasLayer | ''>('');
   const [authority, setAuthority] = useState<AtlasObject['authority'] | ''>('');
   const [layerPanel, setLayerPanel] = useState(false);
-  const [mode, setMode] = useState<'map' | 'scene' | 'editor'>('map');
+  const [mode, setMode] = useState<'map' | 'scene' | 'editor' | 'construction'>('map');
   const [immersive, setImmersive] = useState(false);
   const [drafts, setDrafts] = useState<Placement[]>([]);
   const [fixture, setFixture] = useState<number>();
@@ -177,7 +178,7 @@ export function WorldAtlas({ focusKey, revision, catalogue, open, notes, save }:
     if (!landing) return;
     setSelected(landing.id); setFocus('whisperflow'); setMode('scene'); setCapture('');
   }
-  return <section ref={atlasShell} className={'atlas' + (immersive ? ' atlas-immersive' : '') + (mode === 'editor' ? ' atlas-editing' : '')}>
+  return <section ref={atlasShell} className={'atlas' + (immersive ? ' atlas-immersive' : '') + (mode === 'editor' || mode === 'construction' ? ' atlas-editing' : '')}>
     <div className="atlas-header"><div className="breadcrumbs">Workspace <ChevronRight size={13}/> World Atlas</div>
       <div className="atlas-title"><div><h1>World Atlas</h1><p>Lowmark Vale · {data.width.toLocaleString()} × {data.height.toLocaleString()} m · {data.width * data.height / (384 * 384)} sectors</p></div>
         <div className="segmented"><button aria-pressed={mode === 'map'} className={mode === 'map' ? 'selected' : ''} onClick={() => setMode('map')}>Map</button>
@@ -185,12 +186,15 @@ export function WorldAtlas({ focusKey, revision, catalogue, open, notes, save }:
             onClick={openScene}><Box size={15}/> Landing 3D</button>
           <button aria-pressed={mode === 'editor'} className={mode === 'editor' ? 'selected' : ''} disabled={!data.inspection}
             onClick={() => { setMode('editor'); setSelected(undefined); setFixture(undefined); }}>Edit Landing</button>
+          <button aria-pressed={mode === 'construction'} className={mode === 'construction' ? 'selected' : ''} disabled={!data.inspection}
+            onClick={() => { setMode('construction'); setSelected(undefined); setFixture(undefined); }}>Build shed</button>
           <button onClick={() => {
             const task = document.fullscreenElement ? document.exitFullscreen() : atlasShell.current?.requestFullscreen();
             void task?.catch(() => setImmersive(true));
           }}>Fullscreen</button>
           <button aria-pressed={immersive} onClick={() => setImmersive(v => !v)}>{immersive ? 'Exit immersive view' : 'Immersive view'}</button></div></div>
     </div>
+    {mode === 'construction' && <div className="atlas-toolbar">Local construction prototype · runtime scene read-only</div>}
     {mode === 'editor' && <div className="atlas-toolbar">
       <span>{fixture === undefined ? 'Local placement drafts · isolated fixture only' : 'Rebuilt isolated fixture · read-only'}</span>
       {fixture !== undefined && <button onClick={() => setFixture(undefined)}>Return to draft</button>}
@@ -232,8 +236,9 @@ export function WorldAtlas({ focusKey, revision, catalogue, open, notes, save }:
         {mode === 'map' ? <MapDrawing data={data} view={camera} visible={visible} selected={object} layers={layers} labels={labels}
           resize={setRatio} select={choose} zoom={zoom} drafts={draftOverlay ? drafts : undefined} opacity={opacity} measure={measure}
           move={(dx, dy) => setView(old => { const v = old || camera; return { ...v, center: [v.center[0] - dx, v.center[1] + dy] }; })}/>
-          : <Scene data={data} onSelect={id => setSelected(id)} onCapture={setCapture} edit={mode === 'editor'} fixture={fixture}
-            onFixture={() => setFixture(Date.now())} onDraft={setDrafts} onCatalogue={id => open('placeable:' + id)}/>}
+          : <Scene data={data} onSelect={id => setSelected(id)} onCapture={setCapture} edit={mode === 'editor'} build={mode === 'construction'} fixture={fixture}
+            onFixture={() => setFixture(Date.now())} onDraft={setDrafts} onCatalogue={id => open('placeable:' + id)}
+            onBenchmark={byBenchmark(catalogue) ? () => open('atlas:reference:covered-grain-shed') : undefined}/>}
         {mode === 'map' && layerPanel && <div className="atlas-layer-panel" aria-label="Available map layers">
           <h2>Map layers</h2>
           <select aria-label="Layer preset" defaultValue="" onChange={e => {
@@ -264,9 +269,9 @@ export function WorldAtlas({ focusKey, revision, catalogue, open, notes, save }:
   </section>;
 }
 
-function Scene({ data, onSelect, onCapture, edit, fixture, onFixture, onDraft, onCatalogue }: {
-  data: Atlas; onSelect: (id: string) => void; onCapture: (text: string) => void; edit: boolean; fixture?: number;
-  onFixture: () => void; onDraft: (placements: Placement[]) => void; onCatalogue: (id: string) => void;
+function Scene({ data, onSelect, onCapture, edit, build, fixture, onFixture, onDraft, onCatalogue, onBenchmark }: {
+  data: Atlas; onSelect: (id: string) => void; onCapture: (text: string) => void; edit: boolean; build: boolean; fixture?: number;
+  onFixture: () => void; onDraft: (placements: Placement[]) => void; onCatalogue: (id: string) => void; onBenchmark?: () => void;
 }) {
   const frame = useRef<HTMLIFrameElement>(null);
   useEffect(() => {
@@ -276,12 +281,13 @@ function Scene({ data, onSelect, onCapture, edit, fixture, onFixture, onDraft, o
       if (edit && e.data?.type === 'atlas-placement-fixture') onFixture();
       if (edit && e.data?.type === 'atlas-placement-saved' && Array.isArray(e.data.placements)) onDraft(e.data.placements);
       if (edit && e.data?.type === 'atlas-placement-catalogue' && typeof e.data.id === 'string') onCatalogue(e.data.id);
-      if (!edit && e.data?.type === 'atlas-selection' && data.objects.some(o => o.id === e.data.id && o.location === 'whisperflow')) onSelect(e.data.id);
+      if (build && e.data?.type === 'atlas-shed-benchmark') onBenchmark?.();
+      if (!edit && !build && e.data?.type === 'atlas-selection' && data.objects.some(o => o.id === e.data.id && o.location === 'whisperflow')) onSelect(e.data.id);
     }
     window.addEventListener('message', receive);
     return () => window.removeEventListener('message', receive);
-  }, [data, onSelect, onCapture, edit, onFixture, onDraft, onCatalogue]);
-  return <iframe ref={frame} className="atlas-scene" title={edit ? fixture === undefined ? 'Whisperflow placement editor' : 'Rebuilt Landing fixture' : 'Whisperflow Landing 3D inspection'}
-    src={edit ? fixture === undefined ? '/studio-atlas/editor/landing.html' : '/studio-atlas/fixture/landing.html?built=' + fixture : '/studio-atlas/landing.html'}
+  }, [data, onSelect, onCapture, edit, build, onFixture, onDraft, onCatalogue, onBenchmark]);
+  return <iframe ref={frame} className="atlas-scene" title={build ? 'Landing construction lab' : edit ? fixture === undefined ? 'Whisperflow placement editor' : 'Rebuilt Landing fixture' : 'Whisperflow Landing 3D inspection'}
+    src={build ? '/studio-atlas/build/landing.html' + (onBenchmark ? '?reference=1' : '') : edit ? fixture === undefined ? '/studio-atlas/editor/landing.html' : '/studio-atlas/fixture/landing.html?built=' + fixture : '/studio-atlas/landing.html'}
     sandbox="allow-scripts allow-same-origin allow-downloads"/>;
 }
