@@ -25,7 +25,7 @@
       "required": ["id", "asset", "transform", "locked"],
       "properties": {
         "id": { "type": "string", "pattern": "^(decor:whisperflow:camp-spare-timber|draft:whisperflow:[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12})$" },
-        "asset": { "enum": ["camp-timber", "barrel", "crate", "sack", "bench", "hurdle"] },
+        "asset": { "enum": ["camp-timber", "barrel", "crate", "sack", "bench", "hurdle", "basket", "slat-crate", "bucket", "trestle", "wheelbarrow", "log-pile", "chair", "table", "river-tree", "stump"] },
         "locked": { "type": "boolean" },
         "transform": {
           "type": "object",

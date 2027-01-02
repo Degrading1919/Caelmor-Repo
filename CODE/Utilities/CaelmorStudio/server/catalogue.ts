@@ -517,9 +517,15 @@ export function buildCatalogue(root: string, spatial: AtlasObject[] = []) {
     if (!found(path)) continue;
     add({ key: 'placeable:' + asset.id, id: asset.id, name: asset.name, type: 'Placeable decoration',
       category: 'Assets', origin: 'Lowmark shared prop kit', summary: 'Eligible for the isolated Landing placement workspace.',
-      fields: { placement: 'Decoration only', Category: asset.category, approximateDimensions: asset.size },
+      fields: { placement: asset.requirement || 'Dry terrain or compatible deck. Decorative only.', Category: asset.category, approximateDimensions: asset.size },
       sources: [source(path, asset.source.split(' · ')[1])] });
   }
+
+  const referenceShed = 'MEDIA/Maps/Lowmark_Blockout/covered_grain_holding_shed_joined.glb';
+  if (found(referenceShed)) add({ key: 'atlas:reference:covered-grain-shed', id: 'covered-grain-shed', name: 'Covered grain holding shed',
+    category: 'Assets', type: 'Construction benchmark', origin: 'Local authored blockout export',
+    fields: { eligibility: 'Visual and technical benchmark. No approved modular socket or collision records.' },
+    models: [{ path: referenceShed, label: 'Local joined shed export' }], sources: [source(referenceShed, 'Joined GLB')] });
 
   const reverse = new Map<string, Entity['links']>();
   for (const entity of entities.values()) for (const link of entity.links) {

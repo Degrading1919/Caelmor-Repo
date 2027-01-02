@@ -1,6 +1,7 @@
 import * as T from 'three';
 import { Mesher } from './kit/mesher.js';
-import { barrel, crate, sack, bench, hurdle } from './kit/props.js';
+import { riverTree, stump } from './kit/trees.js';
+import { barrel, crate, sack, bench, hurdle, basket, slatCrate, bucket, trestle, wheelbarrow, logPile, chair, table } from './kit/props.js';
 import { H } from './whisperflow/land.js';
 
 const draftScene = location.pathname.includes('/editor/');
@@ -11,7 +12,9 @@ export const placement = await response.json();
 const baseline = placement.original.transform;
 const baseY = H(baseline.x, baseline.z);
 export const library = new Map();
-const factories = { barrel, crate, sack, bench, hurdle };
+const factories = { barrel, crate, sack, bench, hurdle, basket, bucket, trestle, wheelbarrow, chair, table,
+  'slat-crate': slatCrate, 'log-pile': logPile, 'river-tree': riverTree,
+  stump: (k, x, y, z) => stump(k, x, y, z, .34) };
 
 export function isolateTimber(mesher, draw) {
   const original = mesher.f;

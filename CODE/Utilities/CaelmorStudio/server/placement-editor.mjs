@@ -338,7 +338,7 @@ export function setupEditor({ atlas, view, mount, scene, panel, camera, control,
       if (image) { const thumb = new Image(); thumb.src = image.uri; thumb.alt = ''; add.append(thumb); }
       const name = document.createElement('strong'); name.textContent = asset.name; add.append(name);
       const dims = document.createElement('small'); dims.textContent = (image?.size || asset.size).join(' × ') + ' m'; add.append(dims);
-      add.title = asset.source + ' · Decorative only';
+      add.title = asset.source + ' | ' + (asset.requirement || 'Dry terrain or compatible deck. Decorative only.');
       add.onclick = () => {
         cancel(false); pendingAsset = asset.id; pendingYaw = 0;
         preview = ghostOf(asset.id, { x: 0, z: 0, offset: 0, yaw: 0 }, 0xc4d6a9); preview.visible = false;

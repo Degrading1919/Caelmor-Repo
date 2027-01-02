@@ -7,7 +7,7 @@ import { within } from './catalogue.js';
 
 const modulePaths = new Set([
   'core/anim.js', 'core/atmosphere.js', 'core/audio.js', 'core/sight.js', 'core/world.js',
-  'kit/crowd.js', 'kit/figure.js', 'kit/finishes.js', 'kit/lights.js', 'kit/masonry.js', 'kit/mesher.js', 'kit/props.js', 'kit/substance.js',
+  'kit/crowd.js', 'kit/figure.js', 'kit/finishes.js', 'kit/lights.js', 'kit/masonry.js', 'kit/mesher.js', 'kit/props.js', 'kit/substance.js', 'kit/trees.js',
   'locations/whisperflow/grove.js', 'locations/whisperflow/location.js', 'locations/whisperflow/props.js',
   'whisperflow/caravan.js', 'whisperflow/dock.js', 'whisperflow/joinery.js', 'whisperflow/land.js',
   'whisperflow/river.js', 'whisperflow/surface.js', 'whisperflow/traces.js', 'whisperflow/yard.js'
